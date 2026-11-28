@@ -53,6 +53,7 @@ PAGES = [
     ("explorations.html", "walk", "Explorations", "Words to take apart and build: note, notate, notation; contractions; write, wrote, written."),
     ("contractions.html", "walk", "Squeezed into oblivion", "Contractions: the vowel squeezed out, the apostrophe in its place: the apostrophe catastrophe."),
     ("ablaut.html", "walk", "What's that ablaut?", "write, wrote, written: the vowel changes to mark time, and the spelling around it does its usual jobs."),
+    ("fv-grid.html", "walk", "The f and v grid", "Every f word that can turn to v, by plural, verb, adjectives and related words: clusters, gaps and breaks."),
     ("fv.html", "walk", "From f to v", "knife, knives; leaf, leaves; wolf, wolves: every f-to-v plural, half and halve, and th and s doing the same."),
     ("parts.html", "parts", "Parts", "Prefixes, suffixes, roots and joins, each with every word that has it."),
     ("roots/leg.html", "parts", "*leg-: to gather", "The first root family: Greek and Latin words for gathering, choosing, reading and saying."),
@@ -93,7 +94,7 @@ SHELF_PARENT = {"gym.html": "constructions.html", "ufli.html": "connections.html
 # Pages built and kept at their address, but linked from nowhere: no site map, search, door or step-page link (18 November 2026:
 # the gym, while it needs work). Take a page out of this set to list it again.
 UNLISTED = {"gym.html"}
-WORDS_PARENT = {"contractions.html": "explorations.html", "ablaut.html": "explorations.html", "fv.html": "explorations.html"}
+WORDS_PARENT = {"contractions.html": "explorations.html", "ablaut.html": "explorations.html", "fv.html": "explorations.html", "fv-grid.html": "explorations.html"}
 # Pages on the teachers' shelf that the board view still shows.
 BOARD_OK = {"constructions.html"}
 TEACHERS = {s for s, *_, w in DOORS if w is None}
@@ -333,7 +334,7 @@ def write(OUT, page, header, footer, X):
     fam = "".join(f'<figure class="word" id="{word_id(w)}">{svg_of(w, 58, label=f"{w}, marked")}<figcaption><span class="ws">{s}</span><span class="t-only">{c}</span></figcaption></figure>'
                   for w, s, c in X["morph"])
     door_page("explorations", "Explorations · Sounds and Words, Assembled", "Words to take apart and build: families and contrasts.", f"""{door_head("explorations")}
-<section class="about"><div class="wrap"><div class="door-tiles"><a class="dtile" href="#note-family"><b>A family: <i>note</i>, <i>notate</i>, <i>notation</i></b><span class="t-only">A word built in three moves, each from the one before.</span></a><a class="dtile" href="contractions.html"><b>Squeezed into oblivion</b><span class="t-only">Contractions: the vowel squeezed out and the apostrophe in its place.</span></a><a class="dtile" href="ablaut.html"><b>What&rsquo;s that ablaut?</b><span class="t-only"><i>write</i>, <i>wrote</i>, <i>written</i>: the vowel changes to mark time, and the spelling around it does its usual jobs.</span></a><a class="dtile" href="fv.html"><b>From f to v</b><span class="t-only"><i>knife</i>, <i>knives</i>; <i>leaf</i>, <i>leaves</i>; <i>half</i>, <i>halve</i>: the f turns to v, and the spelling shows it.</span></a></div></div></section>
+<section class="about"><div class="wrap"><div class="door-tiles"><a class="dtile" href="#note-family"><b>A family: <i>note</i>, <i>notate</i>, <i>notation</i></b><span class="t-only">A word built in three moves, each from the one before.</span></a><a class="dtile" href="contractions.html"><b>Squeezed into oblivion</b><span class="t-only">Contractions: the vowel squeezed out and the apostrophe in its place.</span></a><a class="dtile" href="ablaut.html"><b>What&rsquo;s that ablaut?</b><span class="t-only"><i>write</i>, <i>wrote</i>, <i>written</i>: the vowel changes to mark time, and the spelling around it does its usual jobs.</span></a><a class="dtile" href="fv.html"><b>From f to v</b><span class="t-only"><i>knife</i>, <i>knives</i>; <i>leaf</i>, <i>leaves</i>; <i>half</i>, <i>halve</i>: the f turns to v, and the spelling shows it.</span></a><a class="dtile" href="fv-grid.html"><b>The f and v grid</b><span class="t-only">Every f word that can turn to v, by plural, verb, adjectives and related words: where the pattern holds and where it breaks.</span></a></div></div></section>
 <section class="about" id="note-family" aria-labelledby="nf-h"><div class="wrap">
 <h2 id="nf-h">A family: <i>note</i>, <i>notate</i>, <i>notation</i></h2>
 <p class="sub t-only">Each word is built from the one before it. At each seam the <i>e</i> drops, and its job, making the <i>o</i> spell its name, passes to the next vowel.</p>
@@ -350,6 +351,7 @@ def write(OUT, page, header, footer, X):
     import ablaut, contractions
     import fv                                             # from f to v (28 November 2026)
     X["ablaut_words"] = ablaut.write(OUT, door_page, X) + contractions.write(OUT, door_page, X) + fv.write(OUT, door_page, X)
+    import fv_grid; fv_grid.write(door_page)              # the f and v grid (28 November 2026)
 
     # Constructions: the Dialogue Team and the sentence cards.
     import characters, sessions

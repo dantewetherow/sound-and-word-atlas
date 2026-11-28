@@ -125,7 +125,7 @@ def write(OUT, door_page, X):
 <p class="lead">In a few old words, f changes to v when the word becomes a plural or a verb: <i>knife, knives</i>; <i>half, halve</i>.</p>
 <p class="sub t-only">Every common English noun that makes its plural this way is here. So are the ones that go both ways and the ones that just add s. Then the same change making verbs, and in th and s, where the spelling can&rsquo;t show it.</p>
 <nav class="ph-toc" aria-label="Sets">{toc}</nav>
-<p class="deck-links"><a class="btn" href="studies/fv.html">Word study: Knife, knives</a> <a class="btn" href="studies/voice.html">Word study: Voiced and unvoiced</a></p>
+<p class="deck-links"><a class="btn" href="studies/fv.html">Word study: Knife, knives</a> <a class="btn" href="studies/voice.html">Word study: Voiced and unvoiced</a> <a class="btn" href="fv-grid.html">The f and v grid</a></p>
 </div></section>
 <section class="about" id="knife"><div class="wrap">
 <h2><i>knife</i>, <i>knives</i></h2>
