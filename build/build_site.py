@@ -31,6 +31,9 @@ import apart                                                  # pairs spelled ap
 for w, c in apart.CODES.items(): codes.setdefault(w, c)
 import ablaut                                                 # write, wrote, written and the other ablaut sets (13 November 2026)
 for w, c in ablaut.CODES.items(): codes.setdefault(w, c)
+import fv                                                     # from f to v: knife, knives and every other one (28 November 2026)
+for w, c in fv.CODES.items(): codes.setdefault(w, c)
+codes.update(fv.RULED)                                        # leaves and wolves: the seam where their sums put it
 import contractions                                           # contractions, drawn with the red apostrophe (13 November 2026)
 for w, c in contractions.CODES.items(): codes.setdefault(w, c)
 import word_sum_codes as WSC                                  # the grade 3 word sum cards' markings, for Words and Parts

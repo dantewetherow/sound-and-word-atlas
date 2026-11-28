@@ -93,6 +93,8 @@ SUMS = {
     "flossing": ["floss", "-ing"], "sniffing": ["sniff", "-ing"], "jazzy": ["jazz", "-y"], "said": ["say>i", "-d"],
     "knives": ["knife>ve", "-s"], "wives": ["wife>ve", "-s"], "wolves": ["wolf>v", "-es"], "leaves": ["leaf>v", "-es"],
 }
+import fv as _fv                    # every f-to-v plural, and the -fs words beside them (28 November 2026)
+for _w, _p in _fv.SUMS.items(): SUMS.setdefault(_w, _p)
 # Misspellings the decks draw on purpose, to show what a rule prevents: not words.
 NOT_WORDS = {"flosing", "kising", "snifing", "jazy"}
 
