@@ -125,6 +125,7 @@ def write(OUT, door_page, X):
 <p class="lead">Say <i>knife</i>, then <i>knives</i>. The f turns to v, and the spelling shows it.</p>
 <p class="sub t-only">Every common English noun that makes its plural this way is here. So are the ones that go both ways and the ones that just add s. Then the same change making verbs, and in th and s, where the spelling can&rsquo;t show it.</p>
 <nav class="ph-toc" aria-label="Sets">{toc}</nav>
+<p class="deck-links"><a class="btn" href="studies/fv.html">Open the word study: Knife, knives</a></p>
 </div></section>
 <section class="about" id="knife"><div class="wrap">
 <h2><i>knife</i>, <i>knives</i></h2>
