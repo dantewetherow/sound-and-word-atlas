@@ -113,7 +113,7 @@ def write(OUT, door_page, X):
 
     ids = ["fe", "team", "lf", "both", "add-s"]
     secs = "".join(sec(i, *s) for i, s in zip(ids, SETS))
-    core = fig("knife", "", 58) + fig("knives", "kni(f&rarr;v)e + s", 58, "The f sound turns to v, and the spelling shows it.")
+    core = fig("knife", "", 58) + fig("knives", "kni(f&rarr;v)e + s", 58, "The f changes to v, in sound and in spelling.")
     lives = (fig("lives", "nine lives", 46, "The plural: long i, from <i>life</i>.") +
              fig("lives", "the frog lives here", 46, "The verb: short i, from <i>live</i>, like <i>give</i>.", code=LIVE_VERB["lives"]))
     of = fig("of", "", 46, "Said with a v, spelled with an f, the Old English way.") + fig("off", "", 46, "Said with an f: the ff shows it.")
@@ -122,10 +122,10 @@ def write(OUT, door_page, X):
     body = f"""<section class="hero"><div class="wrap">
 <p class="eyebrow t-only"><a href="explorations.html">Explorations</a></p>
 <h1>From f to v</h1>
-<p class="lead">Say <i>knife</i>, then <i>knives</i>. The f turns to v, and the spelling shows it.</p>
+<p class="lead">In a few old words, f changes to v when the word becomes a plural or a verb: <i>knife, knives</i>; <i>half, halve</i>.</p>
 <p class="sub t-only">Every common English noun that makes its plural this way is here. So are the ones that go both ways and the ones that just add s. Then the same change making verbs, and in th and s, where the spelling can&rsquo;t show it.</p>
 <nav class="ph-toc" aria-label="Sets">{toc}</nav>
-<p class="deck-links"><a class="btn" href="studies/fv.html">Open the word study: Knife, knives</a></p>
+<p class="deck-links"><a class="btn" href="studies/fv.html">Word study: Knife, knives</a> <a class="btn" href="studies/voice.html">Word study: Voiced and unvoiced</a></p>
 </div></section>
 <section class="about" id="knife"><div class="wrap">
 <h2><i>knife</i>, <i>knives</i></h2>

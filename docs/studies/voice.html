@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Voiced and unvoiced: a word study</title>
+<meta name="description" content="A word study for learners: consonants that come in pairs, built a piece at a time.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#ede5d3;--panel:#f4eddd;--line:#dacdb5;--ink:#2b2b2b;--soft:#6b6256;--subject:#3a7d44;--verb:#b5402f;--modal:#3f6488;
+  --serif:"Fraunces",Georgia,serif;--sans:"Lexend",system-ui,sans-serif;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#1d1b18;--panel:#26231f;--line:#3b362f;--ink:#ece5d8;--soft:#a89e8f;--subject:#7dbb87;--verb:#e2836e;--modal:#95b6db;}}
+:root[data-theme="dark"]{--paper:#1d1b18;--panel:#26231f;--line:#3b362f;--ink:#ece5d8;--soft:#a89e8f;--subject:#7dbb87;--verb:#e2836e;--modal:#95b6db;}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased}
+#viewport{position:relative;width:100%;height:100%;overflow:hidden}
+#stage{position:absolute;top:0;left:0;width:1600px;height:900px;transform-origin:0 0;background:var(--paper)}
+.slide{position:absolute;inset:0;padding:84px 132px 110px;display:flex;flex-direction:column;visibility:hidden}
+.slide.on{visibility:visible}
+.slide.mid{justify-content:center}
+.num{position:absolute;left:132px;bottom:34px;font-size:20px;color:var(--soft);font-variant-numeric:tabular-nums}
+.progress{position:absolute;left:0;bottom:0;height:4px;background:var(--soft);opacity:.28;transition:width .35s ease}
+.kicker{font-size:24px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:0 0 18px}
+.display{font-family:var(--serif);font-weight:600;font-size:132px;line-height:1;letter-spacing:-.018em;margin:0}
+.subtitle{font-family:var(--serif);font-style:italic;font-size:48px;margin:18px 0 0}
+.head{font-family:var(--serif);font-weight:500;font-size:68px;line-height:1.1;letter-spacing:-.012em;margin:0 0 34px}
+.head i,.q i,.lede i{font-family:var(--serif);font-style:italic}
+.lede{font-size:38px;line-height:1.35;color:var(--soft);margin:22px 0 0;max-width:1250px}
+.q{font-family:var(--serif);font-style:italic;font-size:52px;line-height:1.2;margin:34px 0 0;max-width:1300px}
+.q.end{font-size:46px;margin-top:30px;padding-top:24px;border-top:1.5px solid var(--line);font-style:normal}
+.q b{color:var(--verb);font-weight:600}
+.r{color:var(--verb)}
+.pair{display:flex;align-items:flex-end;gap:60px;margin-top:56px;flex-wrap:wrap}
+.stack{display:grid;gap:26px;margin:6px 0 0}
+.mw{display:block;width:auto;max-width:100%}
+.tw{font-family:var(--sans);line-height:1;display:block}
+.typed{font-size:96px;line-height:1.1;letter-spacing:.01em;margin:0}
+.same{color:var(--modal)}
+.diff{color:var(--verb);text-decoration:underline;text-decoration-thickness:6px;text-underline-offset:14px}
+.felt{display:grid;grid-template-columns:repeat(2,1fr);gap:26px 70px;margin:4px 0 0}
+.felt > div{display:flex;align-items:baseline;gap:22px;border-bottom:1.5px solid var(--line);padding-bottom:16px}
+.felt .w{font-size:64px;line-height:1}
+.felt .w b{color:var(--verb);font-weight:500}
+.felt .g{font-family:var(--serif);font-style:italic;font-size:36px;color:var(--soft)}
+.fam{display:grid;grid-template-columns:repeat(2,1fr);gap:26px 70px}
+.wrow{display:flex;flex-wrap:wrap;gap:18px 44px;align-items:flex-end;margin-top:20px}
+.wrow.dim{opacity:.5}
+.wrow .aside{font-family:var(--serif);font-style:italic;font-size:34px;color:var(--soft);margin:0 0 12px}
+.wrow .aside.old{font-family:var(--sans);font-style:normal;font-size:64px;color:var(--ink);margin:0 0 4px}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:40px 80px;margin-top:10px}
+.cols2 .lede{margin-top:0}
+.sorted{display:grid;gap:8px;margin-top:6px}
+.sorted > div{display:flex;align-items:flex-end;gap:30px}
+.sorted > div > b{font-size:40px;min-width:120px;color:var(--verb)}
+.sorted .wrow{margin-top:0}
+.fam > div{display:flex;align-items:flex-end;gap:28px}
+.fam .g{font-family:var(--serif);font-style:italic;font-size:34px;color:var(--soft);padding-bottom:12px}
+.ishas{display:grid;grid-template-columns:1fr 1fr;gap:10px 80px;margin-top:4px}
+.ishas h3{margin:0 0 8px;font-family:var(--sans);font-weight:400;font-size:28px;color:var(--soft);border-bottom:1.5px solid var(--line);padding-bottom:10px}
+.ishas h3 b{color:var(--verb);font-weight:500}
+.ishas p{margin:0;font-size:50px;line-height:1.25}
+.ishas p b{color:var(--verb);font-weight:inherit}
+.ishas.tight p{font-size:38px;line-height:1.15}
+.tri{grid-template-columns:repeat(3,1fr);gap:10px 50px}
+.tri p{font-size:46px}
+.ladder{grid-template-columns:1fr;gap:22px}
+.edgrid{gap:4px 50px}
+/* the cognate on a slide (25 November 2026) */
+.cog-slide .cog{display:grid;gap:12px;margin:0 0 14px}
+.cog-slide .cog-row{display:grid;grid-template-columns:240px repeat(4,auto) 1fr;align-items:center;gap:0 14px;justify-content:start}
+.cog-slide .cog-lab{font-size:30px;color:var(--soft)}
+.cog-slide .cg{display:inline-block;text-align:center;font-size:62px;line-height:1.1;padding:4px 20px;border:3px solid var(--kc);border-radius:14px;color:var(--kc)}
+.cog-slide .cg-pre{--kc:var(--modal)} .cog-slide .cg-base{--kc:var(--ink)} .cog-slide .cg-suf{--kc:var(--verb)} .cog-slide .cg-end{--kc:var(--soft);border-style:dashed}
+.cog-slide .cg-none{border-color:transparent}
+.cog-slide .cog-say{font-size:30px;color:var(--soft);padding-left:18px}
+.cog-slide .cog-say i{display:block;font-size:26px}
+.cog-slide .cog-g{font-size:24px;color:var(--soft);text-align:center;line-height:1.2;max-width:9em}
+.edgrid > div{min-height:96px}
+/* one word turning into the next (grow): stacked in one cell; a later word fading in fades the earlier ones out */
+.ovr{display:none}   /* weak and borrowed sounds stay hidden in the decks too, while they are checked (23 November 2026) */
+.grow{display:grid;justify-items:start;margin-top:6px}
+.grow > *{grid-area:1/1;transition:opacity .5s ease}
+.grow > .gw:has(~ .in),.grow > .gc:has(~ .in){opacity:0}
+.gcaps{margin-top:18px}
+.gcaps .gc{font-family:var(--serif);font-style:italic;font-size:42px;color:var(--soft)}
+.gcaps .gc b{font-style:normal;color:var(--verb);font-weight:500}
+.cloud{display:flex;flex-wrap:wrap;gap:26px 56px;font-size:60px;line-height:1.1;max-width:1300px;margin-top:6px}
+.cloud span:nth-child(3n+2){transform:translateY(18px)}
+.duo{display:flex;gap:120px;align-items:flex-end;margin-top:40px}
+.duo figure{margin:0;display:grid;justify-items:start;gap:14px}
+.duo figcaption{font-family:var(--serif);font-style:italic;font-size:38px;color:var(--soft)}
+.matrix{display:flex;align-items:center;gap:0;margin:10px 0 0;font-family:var(--sans)}
+.matrix .mbox{border:3px solid var(--ink);padding:12px 26px;display:grid;gap:0;font-size:31px;line-height:1.12;background:var(--panel)}
+.matrix .mbase{font-size:80px;line-height:1;font-family:var(--serif);color:var(--verb);padding:20px 40px;border-width:4px;margin:0 -3px}
+.matrix .mcols{display:flex;border:3px solid var(--ink);background:var(--panel)}
+.matrix .mcols .mbox{border:0;border-left:3px solid var(--line)}
+.matrix .mcols .mbox:first-child{border-left:0}
+.paths{display:flex;gap:40px;flex-wrap:wrap;margin-top:18px;font-size:30px;color:var(--soft)}
+.paths b{color:var(--ink);font-weight:500}
+.fork{display:grid;grid-template-columns:1fr 1fr;gap:0 90px;margin:0 60px}
+.fork .top{grid-column:1/-1;text-align:center;padding-bottom:14px;margin-bottom:16px;border-bottom:4px solid var(--line)}
+.fork .lw{font-family:var(--serif);font-size:84px;line-height:1}
+.fork .lw b{color:var(--verb);font-weight:inherit}
+.fork .g{display:block;font-family:var(--serif);font-style:italic;font-size:34px;color:var(--soft);margin-top:4px}
+.fork .g b{font-style:normal;color:var(--verb);font-weight:inherit}
+.fork h3{font-family:var(--serif);font-weight:500;font-size:40px;margin:0 0 8px}
+.fork h3 small{font-family:var(--serif);font-size:36px;color:var(--soft);font-weight:400;margin-left:14px}
+.fork p{font-family:var(--serif);font-size:44px;line-height:1.05;margin:0 0 12px;padding-left:34px;position:relative}
+.fork p::before{content:"↓";position:absolute;left:0;top:2px;font-size:30px;color:var(--soft)}
+.fork p small{display:block;font-family:var(--sans);font-size:23px;color:var(--soft);margin-top:4px}
+.roads3{display:grid;grid-template-columns:repeat(3,1fr);gap:0 46px;margin-top:4px}
+.roads3 > div{border-top:4px solid var(--line);padding-top:16px;display:grid;gap:12px;align-content:start}
+.roads3 h3{font-family:var(--serif);font-weight:500;font-size:46px;margin:0 0 4px}
+.roads3 h3 small{display:block;font-family:var(--sans);font-size:22px;color:var(--soft);font-weight:400;margin-top:4px}
+.roads3 .tw2{font-size:44px;line-height:1.1}
+.roads3 .tw2 b{color:var(--verb);font-weight:500}
+.chain{display:grid;gap:22px;margin-top:6px}
+.chain p{margin:0;font-size:72px;line-height:1}
+.chain p small{font-family:var(--serif);font-style:italic;font-size:36px;color:var(--soft);margin-left:24px}
+.fam6{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 50px;align-items:end;margin-top:10px}
+.syl{display:flex;gap:16px;font-size:96px;line-height:1.1;margin:0 0 10px}
+.syl span{color:var(--soft)}
+.syl .hit{color:var(--verb);font-weight:500}
+.syl .dot{color:var(--line)}
+.blanks{list-style:none;margin:0;padding:0;display:grid;gap:34px;font-size:52px}
+.blanks .gap{display:inline-block;min-width:330px;border-bottom:3px solid var(--soft);text-align:center;margin:0 10px}
+.blanks .ans{font-family:var(--serif);font-style:italic;color:var(--verb)}
+/* parts joining: the tiles, what each means, then they close up, then the word */
+.pieces{display:flex;align-items:flex-start;gap:26px;padding-bottom:72px;transition:gap .6s ease}
+.pc{position:relative;display:block}
+.pc b{display:inline-block;font-weight:500;font-size:110px;line-height:1;padding:10px 26px 18px;border:2px solid var(--line);border-radius:22px;background:var(--panel);transition:border-color .6s ease,background .6s ease,padding .6s ease,border-radius .6s ease}
+.pc em{position:absolute;top:calc(100% + 16px);left:-240px;right:-240px;text-align:center;white-space:nowrap;font-family:var(--serif);font-size:36px;color:var(--soft)}
+.trig.in ~ .pieces .pc em{opacity:0}   /* the parts have joined: their meanings come back in the line read from the end */
+.plus{font-size:80px;line-height:1;color:var(--soft);padding-top:20px;max-width:80px;overflow:hidden;transition:max-width .6s ease,opacity .4s ease}
+.trig{display:none}
+.trig.in ~ .pieces{gap:0}
+.trig.in ~ .pieces .plus{max-width:0;opacity:0}
+.xx{display:inline-block;max-width:1.2em;overflow:hidden;vertical-align:bottom;color:var(--verb);transition:max-width .7s ease .2s,opacity .5s ease .2s}
+.trig.in ~ .pieces .xx{max-width:0;opacity:0}
+.trig.in ~ .pieces .pc b{border-color:transparent;background:transparent;padding-left:0;padding-right:0}
+.joined{margin-top:26px}
+/* the teacher's notes: a strip along the bottom, hidden until N or the Notes button */
+.tnote{position:absolute;left:132px;right:132px;bottom:76px;font-size:22px;line-height:1.45;color:var(--soft);border-top:1.5px solid var(--line);padding-top:14px;display:none}
+.tnote i{font-family:var(--serif)}
+.tnote a{color:var(--modal)}
+body.notes .tnote{display:block}
+body.notes .slide{padding-bottom:230px}
+/* builds: a click brings the next part in */
+[data-s]{opacity:0;transition:opacity .45s ease,transform .45s ease;transform:translateY(10px)}
+[data-s].in{opacity:1;transform:none}
+.trig[data-s]{opacity:1;transform:none}
+svg [data-s]{transform:none}
+@media (prefers-reduced-motion: reduce){[data-s],.pieces,.plus,.pc b{transition:none}}
+#controls{position:fixed;right:18px;bottom:16px;display:flex;gap:8px;opacity:0;transition:opacity .3s ease}
+body.awake #controls,#controls:focus-within{opacity:1}
+#controls a,#controls button{font:inherit;font-size:22px;min-width:44px;height:44px;padding:0 10px;display:grid;place-items:center;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);text-decoration:none;cursor:pointer}
+#controls #notes{font-size:17px}
+#controls button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+#controls a:focus-visible,#controls button:focus-visible{outline:3px solid var(--modal);outline-offset:3px}
+</style>
+</head>
+<body data-slug="voice">
+<div id="viewport"><div id="stage">
+<section class="slide mid" aria-label="Title">
+<p class="kicker">A word study &middot; sounds</p>
+<h1 class="display">Voiced and unvoiced</h1>
+<p class="subtitle">consonants that come in pairs</p>
+<aside class="tnote" aria-label="Teacher&rsquo;s note">A study for learners. Click, tap, or press the right arrow for each next piece; N shows and hides these notes. The point: many consonants come in pairs made the same way in the mouth, and the only difference is the voice. Plural s and past -ed use this.</aside>
+</section>
+<section class="slide " aria-label="Your voice" data-max="3">
+<h2 class="head">Feel your voice</h2>
+<p class="lede" data-s="1">Put your hand on the front of your throat.</p>
+<p class="q" data-s="2">Say <b>aaa</b>. Your throat shakes.</p>
+<p class="lede" data-s="3">That shaking is your voice.</p>
+<aside class="tnote" aria-label="Teacher&rsquo;s note">The shaking is the vocal folds vibrating. All vowels are voiced, so a vowel is the easiest place to feel it.</aside>
+</section>
+<section class="slide " aria-label="f and v" data-max="5">
+<h2 class="head">Voiced and unvoiced</h2>
+<p class="q" data-s="1">Say <b>ffff</b>. Your throat doesn&rsquo;t shake.</p>
+<p class="lede" data-s="2">f is <b class="r">unvoiced</b>: just air.</p>
+<p class="q" data-s="3">Say <b>vvvv</b>. Your throat shakes.</p>
+<p class="lede" data-s="4">v is <b class="r">voiced</b>: air and your voice.</p>
+<p class="q" data-s="5">Your lips and teeth are in the same place for both.</p>
+<aside class="tnote" aria-label="Teacher&rsquo;s note">Unvoiced is also called voiceless. Keep the hand on the throat, and go back and forth between ffff and vvvv without stopping. The mouth doesn&rsquo;t move; only the voice switches on and off.</aside>
+</section>
+<section class="slide " aria-label="The pairs" data-max="8">
+<h2 class="head">Eight pairs</h2>
+<div class="ishas tight" style="max-width:900px"><h3>unvoiced</h3><h3>voiced</h3>
+<p data-s="1"><b>f</b>an</p><p data-s="1"><b>v</b>an</p><p data-s="2"><b>s</b>ip</p><p data-s="2"><b>z</b>ip</p><p data-s="3"><b>p</b>at</p><p data-s="3"><b>b</b>at</p><p data-s="4"><b>t</b>en</p><p data-s="4"><b>d</b>en</p><p data-s="5"><b>c</b>oat</p><p data-s="5"><b>g</b>oat</p><p data-s="6"><b>ch</b>eap</p><p data-s="6"><b>j</b>eep</p><p data-s="7"><b>th</b>in</p><p data-s="7"><b>th</b>is</p><p data-s="8"><b>sh</b>ip</p><p data-s="8"><b>s</b> in measure</p></div>
+<aside class="tnote" aria-label="Teacher&rsquo;s note">Say each pair with a hand on the throat. Each pair is made in the same place in the mouth. Th spells both sounds of a pair: unvoiced in <i>thin</i>, voiced in <i>this</i>. The voiced partner of sh has no letters of its own: it is the s of <i>measure</i>.</aside>
+</section>
+<section class="slide " aria-label="No pair" data-max="3">
+<h2 class="head">Sounds with no pair</h2>
+<p class="lede" data-s="1">Every vowel is voiced.</p>
+<p class="q" data-s="2">So are <b>m</b>, <b>n</b>, <b>ng</b>, <b>l</b>, <b>r</b>, <b>w</b> and <b>y</b>.</p>
+<p class="lede" data-s="3">h is unvoiced. It is just a breath.</p>
+<aside class="tnote" aria-label="Teacher&rsquo;s note">These sounds have no partner in English, so they never switch. The next slides need one fact from this: a vowel or one of these sounds counts as voiced.</aside>
+</section>
+<section class="slide " aria-label="Plural s" data-max="4">
+<h2 class="head">The s at the end of a plural</h2>
+<div class="fam ladder"><div data-s="1"><svg class="mw" viewBox="0 0 350 248" style="height:110px" role="img" aria-label="cats, marked"><line x1="242.0" y1="49.0" x2="242.0" y2="190.0" stroke="var(--modal)" stroke-width="3.0" stroke-dasharray="5.7 5.7"/><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--ink)">c</text><text x="130.5" y="144.0" fill="var(--verb)">a</text><text x="197.5" y="144.0" fill="var(--ink)">t</text><text x="286.5" y="144.0" fill="var(--ink)">s</text></g><path d="M104.8 46.5 Q130.5 66.5 156.2 46.5" fill="none" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="286.5" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M52.8 229.0 Q175.0 249.0 297.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg><span class="g">after t, unvoiced: s says /s/</span></div><div data-s="2"><svg class="mw" viewBox="0 0 350 248" style="height:110px" role="img" aria-label="dogs, marked"><line x1="242.0" y1="49.0" x2="242.0" y2="190.0" stroke="var(--modal)" stroke-width="3.0" stroke-dasharray="5.7 5.7"/><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--ink)">d</text><text x="130.5" y="144.0" fill="var(--verb)">o</text><text x="197.5" y="144.0" fill="var(--ink)">g</text><text x="286.5" y="144.0" fill="var(--ink)">s</text></g><path d="M104.8 46.5 Q130.5 66.5 156.2 46.5" fill="none" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="286.5" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M52.8 229.0 Q175.0 249.0 297.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg><span class="g">after g, voiced: s says /z/</span></div><div data-s="3"><svg class="mw" viewBox="0 0 484 248" style="height:110px" role="img" aria-label="dishes, marked"><line x1="309.0" y1="49.0" x2="309.0" y2="190.0" stroke="var(--modal)" stroke-width="3.0" stroke-dasharray="5.7 5.7"/><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--ink)">d</text><text x="130.5" y="144.0" fill="var(--verb)">i</text><text x="197.5" y="144.0" fill="var(--subject)">s</text><text x="264.5" y="144.0" fill="var(--subject)">h</text><text x="353.5" y="144.0" fill="var(--verb)">e</text><text x="420.5" y="144.0" fill="var(--ink)">s</text></g><path d="M104.8 46.5 Q130.5 66.5 156.2 46.5" fill="none" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><line x1="171.8" y1="177.0" x2="290.2" y2="177.0" stroke="var(--subject)" stroke-width="5.0" stroke-linecap="round"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="231.0" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="231.0" cy="200.0" r="7.2" fill="var(--subject)"/><circle cx="353.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="353.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="420.5" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M52.8 229.0 Q147.2 249.0 241.7 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/><path d="M342.8 229.0 Q387.0 249.0 431.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg><span class="g">after sh: es adds a syllable</span></div></div>
+<p class="q" data-s="4">The s matches the sound before it.</p>
+<aside class="tnote" aria-label="Teacher&rsquo;s note">After an unvoiced sound, plural s is unvoiced, /s/. After a voiced sound, it is voiced, /z/. After s, z, sh, ch and j sounds it takes a vowel and adds a syllable. The spelling is s or es every time.</aside>
+</section>
+<section class="slide " aria-label="Sort the s" data-max="5">
+<h2 class="head">Does the s say /s/ or /z/?</h2>
+<div class="ishas" style="max-width:900px"><h3>s says /s/</h3><h3>s says /z/</h3>
+<p data-s="1">cups</p><p data-s="1">bugs</p><p data-s="2">maps</p><p data-s="2">pens</p><p data-s="3">books</p><p data-s="3">cars</p><p data-s="4">hats</p><p data-s="4">trees</p></div>
+<p class="q" data-s="5">Check the sound before the s.</p>
+<aside class="tnote" aria-label="Teacher&rsquo;s note">Before each click, say both words and ask which column each goes in. <i>Trees</i> and <i>cars</i> end in a voiced sound before the s (a vowel, an r), so their s says /z/.</aside>
+</section>
+<section class="slide " aria-label="Past -ed" data-max="4">
+<h2 class="head">The same thing happens with <b class="r">-ed</b></h2>
+<div class="fam ladder"><div data-s="1"><svg class="mw" viewBox="0 0 538 248" style="height:110px" role="img" aria-label="jumped, marked"><line x1="345.0" y1="49.0" x2="345.0" y2="190.0" stroke="var(--modal)" stroke-width="3.0" stroke-dasharray="5.7 5.7"/><circle cx="394.0" cy="118.0" r="37.0" fill="none" stroke="var(--soft)" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="1.2 7.8"/><rect x="172.7" y="60.0" width="158.6" height="96.0" rx="10.0" fill="none" stroke="var(--modal)" stroke-width="3.6"/><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="68.0" y="144.0" fill="var(--ink)">j</text><text x="144.0" y="144.0" fill="var(--verb)">u</text><text x="220.0" y="144.0" fill="var(--ink)">m</text><text x="296.0" y="144.0" fill="var(--ink)">p</text><text x="394.0" y="144.0" fill="var(--verb)">e</text><text x="470.0" y="144.0" fill="var(--ink)">d</text></g><path d="M118.3 46.5 Q144.0 66.5 169.7 46.5" fill="none" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><path d="M394.0 70.0 Q336.0 -8.0 265.0 37.0" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round"/><path d="M250.0 29.0 L266.0 45.0 M266.0 29.0 L250.0 45.0" fill="none" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><circle cx="68.0" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="144.0" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="144.0" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="220.0" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="296.0" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="470.0" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M57.3 229.0 Q269.0 249.0 480.7 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg><span class="g">after p, unvoiced: -ed says /t/</span></div><div data-s="2"><svg class="mw" viewBox="0 0 484 248" style="height:110px" role="img" aria-label="rained, marked"><line x1="309.0" y1="49.0" x2="309.0" y2="190.0" stroke="var(--modal)" stroke-width="3.0" stroke-dasharray="5.7 5.7"/><circle cx="353.5" cy="118.0" r="37.0" fill="none" stroke="var(--soft)" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="1.2 7.8"/><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--ink)">r</text><text x="130.5" y="144.0" fill="var(--verb)">a</text><text x="197.5" y="144.0" fill="var(--verb)">i</text><text x="264.5" y="144.0" fill="var(--ink)">n</text><text x="353.5" y="144.0" fill="var(--verb)">e</text><text x="420.5" y="144.0" fill="var(--ink)">d</text></g><line x1="104.8" y1="177.0" x2="223.2" y2="177.0" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="164.0" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="164.0" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="264.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="420.5" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M52.8 229.0 Q242.0 249.0 431.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg><span class="g">after n, voiced: -ed says /d/</span></div><div data-s="3"><svg class="mw" viewBox="0 0 538 248" style="height:110px" role="img" aria-label="wanted, marked"><line x1="345.0" y1="49.0" x2="345.0" y2="190.0" stroke="var(--modal)" stroke-width="3.0" stroke-dasharray="5.7 5.7"/><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="68.0" y="144.0" fill="var(--ink)">w</text><text x="144.0" y="144.0" fill="var(--verb)">a</text><text x="220.0" y="144.0" fill="var(--ink)">n</text><text x="296.0" y="144.0" fill="var(--ink)">t</text><text x="394.0" y="144.0" fill="var(--verb)">e</text><text x="470.0" y="144.0" fill="var(--ink)">d</text></g><circle cx="68.0" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="144.0" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="144.0" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="220.0" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="296.0" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="394.0" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="394.0" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="470.0" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M57.3 229.0 Q182.0 249.0 306.7 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/><path d="M383.3 229.0 Q432.0 249.0 480.7 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg><span class="g">after t: -ed adds a syllable</span></div></div>
+<p class="q" data-s="4">The -ed matches the sound before it too.</p>
+<aside class="tnote" aria-label="Teacher&rsquo;s note">After an unvoiced sound, -ed says /t/; after a voiced sound, /d/. After t or d it adds a syllable. The <i>protect</i> word study shows this with the syllable marks.</aside>
+</section>
+<section class="slide " aria-label="f and v in a few words" data-max="3">
+<h2 class="head">One more place: f and v</h2>
+<div class="pair" data-s="1"><svg class="mw" viewBox="0 0 395 248" style="height:110px" role="img" aria-label="knife, marked"><circle cx="331.5" cy="118.0" r="37.0" fill="none" stroke="var(--soft)" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="1.2 7.8"/><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--ink)">k</text><text x="130.5" y="144.0" fill="var(--ink)">n</text><text x="197.5" y="144.0" fill="var(--verb)">i</text><text x="264.5" y="144.0" fill="var(--ink)">f</text><text x="331.5" y="144.0" fill="var(--verb)">e</text></g><line x1="37.8" y1="177.0" x2="156.2" y2="177.0" stroke="var(--ink)" stroke-width="5.0" stroke-linecap="round"/><line x1="169.6" y1="53.0" x2="225.4" y2="53.0" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><path d="M331.5 81.0 C327.5 4.0 243.5 4.0 202.5 32.0" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round"/><path d="M214.4 30.8 L202.5 32.0 L208.0 21.3" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="97.0" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="264.5" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M86.3 229.0 Q180.8 249.0 275.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg><svg class="mw" viewBox="0 0 486 248" style="height:110px" role="img" aria-label="knives, marked"><circle cx="333.6" cy="118.0" r="37.0" fill="none" stroke="var(--soft)" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="1.2 7.8"/><line x1="378.1" y1="49.0" x2="378.1" y2="190.0" stroke="var(--modal)" stroke-width="3.0" stroke-dasharray="5.7 5.7"/><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--ink)">k</text><text x="130.5" y="144.0" fill="var(--ink)">n</text><text x="197.5" y="144.0" fill="var(--verb)">i</text><text x="264.5" y="144.0" fill="var(--ink)">v</text><text x="333.6" y="144.0" fill="var(--verb)">e</text><text x="422.6" y="144.0" fill="var(--ink)">s</text></g><line x1="37.8" y1="177.0" x2="156.2" y2="177.0" stroke="var(--ink)" stroke-width="5.0" stroke-linecap="round"/><line x1="169.6" y1="53.0" x2="225.4" y2="53.0" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><path d="M333.6 81.0 C329.6 4.0 243.5 4.0 202.5 32.0" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round"/><path d="M214.4 30.8 L202.5 32.0 L208.0 21.3" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="97.0" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="264.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="422.6" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M86.3 229.0 Q259.8 249.0 433.3 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg></div>
+<p class="lede" data-s="2">In a few old words, f changes to v in the plural.</p>
+<p class="q" data-s="3">The word study <i>Knife, knives</i> tells why.</p>
+<aside class="tnote" aria-label="Teacher&rsquo;s note">Plural s and -ed change with every word, and the spelling doesn&rsquo;t show it. The f-to-v change happens in only a few words, and the spelling does show it. The <a href="fv.html">Knife, knives</a> study goes through them.</aside>
+</section>
+<section class="slide " aria-label="Your turn" data-max="6">
+<h2 class="head">Voiced or unvoiced?</h2>
+<ol class="blanks" style="gap:22px;font-size:48px"><li>z in <i>zoo</i> <span class="gap"><span class="ans" data-s="1">voiced</span></span></li><li>s in <i>sun</i> <span class="gap"><span class="ans" data-s="2">unvoiced</span></span></li><li>b in <i>bus</i> <span class="gap"><span class="ans" data-s="3">voiced</span></span></li><li>p in <i>pig</i> <span class="gap"><span class="ans" data-s="4">unvoiced</span></span></li><li>g in <i>goat</i> <span class="gap"><span class="ans" data-s="5">voiced</span></span></li><li>k in <i>kite</i> <span class="gap"><span class="ans" data-s="6">unvoiced</span></span></li></ol>
+<aside class="tnote" aria-label="Teacher&rsquo;s note">Hand on the throat for each one, before the click. Then ask for the partner of each sound: z and s, b and p, g and k.</aside>
+</section>
+<section class="slide mid" aria-label="For teachers">
+<h2 class="head">For teachers</h2>
+<p class="lede">Voiced sounds are made with the vocal folds vibrating; unvoiced (voiceless) sounds are not. English has eight voiced and unvoiced pairs of consonants.</p>
+<p class="lede">Plural s, possessive s, third person s and past -ed all take the voicing of the sound before them. The change is automatic, and English spells each ending one way.</p>
+<p class="lede">The <a href="fv.html">Knife, knives</a> study is the follow-on: an old voicing change that the spelling does show.</p>
+
+</section>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="num" id="num" aria-live="polite"></div>
+</div>
+<div id="controls">
+  <a id="home" href="../studies.html" title="All word studies" aria-label="All word studies on legomorphics.ca" onclick="event.stopPropagation()">&#8962;</a>
+  <button id="notes" aria-pressed="false" title="Teacher&rsquo;s notes (N)">Notes</button>
+  <button id="prev" aria-label="Previous slide">&lsaquo;</button>
+  <button id="next" aria-label="Next slide">&rsaquo;</button>
+  <button data-ptr aria-pressed="false" title="Pointer for the board (P)" aria-label="Pointer for the board">&#9678;</button>
+  <button id="full" aria-label="Full screen">&#10530;</button>
+</div>
+</div>
+<script>
+(function(){
+  var vp = document.getElementById("viewport"), stage = document.getElementById("stage");
+  var slides = [].slice.call(document.querySelectorAll(".slide")), N = slides.length, cur = 0, KEY = "study:" + document.body.dataset.slug;
+  var num = document.getElementById("num"), prog = document.getElementById("progress"), nb = document.getElementById("notes");
+  function fit(){ var s = Math.min(vp.clientWidth / 1600, vp.clientHeight / 900);
+    stage.style.transform = "translate(" + (vp.clientWidth - 1600 * s) / 2 + "px," + (vp.clientHeight - 900 * s) / 2 + "px) scale(" + s + ")"; }
+  window.addEventListener("resize", fit); fit();
+  function max(sl){ return parseInt(sl.getAttribute("data-max") || "0", 10); }
+  function step(sl, k){ sl._k = k; sl.querySelectorAll("[data-s]").forEach(function(el){
+    var on = parseInt(el.getAttribute("data-s"), 10) <= k;
+    if (el.classList.contains("in") !== on) el.classList.toggle("in", on); }); }
+  function show(n, back){
+    n = Math.max(0, Math.min(N - 1, n));
+    slides.forEach(function(sl, i){ var on = i === n; sl.classList.toggle("on", on); sl.setAttribute("aria-hidden", on ? "false" : "true"); });
+    cur = n; step(slides[n], back ? max(slides[n]) : 0);
+    num.textContent = (n + 1) + " / " + N; prog.style.width = ((n + 1) / N * 100) + "%";
+    try { history.replaceState(null, "", "#" + (n + 1)); } catch (e) {}
+    try { localStorage.setItem(KEY, String(n)); } catch (e) {}
+  }
+  function next(){ var sl = slides[cur]; if ((sl._k || 0) < max(sl)) { step(sl, (sl._k || 0) + 1); return; } if (cur < N - 1) show(cur + 1); }
+  function prev(){ var sl = slides[cur]; if ((sl._k || 0) > 0) { step(sl, sl._k - 1); return; } if (cur > 0) show(cur - 1, true); }
+  function full(){ try { if (!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen(); } catch (e) {} }
+  function notes(on){ document.body.classList.toggle("notes", on); nb.setAttribute("aria-pressed", String(on)); try { localStorage.setItem("study:notes", on ? "1" : ""); } catch (e) {} }
+  document.getElementById("prev").addEventListener("click", function(e){ e.stopPropagation(); prev(); });
+  document.getElementById("next").addEventListener("click", function(e){ e.stopPropagation(); next(); });
+  document.getElementById("full").addEventListener("click", function(e){ e.stopPropagation(); full(); });
+  nb.addEventListener("click", function(e){ e.stopPropagation(); notes(!document.body.classList.contains("notes")); });
+  document.addEventListener("keydown", function(e){
+    if (e.target && e.target.closest && e.target.closest("button,a") && (e.key === " " || e.key === "Enter")) return;
+    if (["ArrowRight", "ArrowDown", "PageDown", " "].indexOf(e.key) > -1){ e.preventDefault(); next(); }
+    else if (["ArrowLeft", "ArrowUp", "PageUp"].indexOf(e.key) > -1){ e.preventDefault(); prev(); }
+    else if (e.key === "Home") show(0); else if (e.key === "End") show(N - 1);
+    else if (e.key === "f" || e.key === "F") full();
+    else if (e.key === "n" || e.key === "N") notes(!document.body.classList.contains("notes"));
+  });
+  stage.addEventListener("click", function(e){ if (e.target.closest("a,button,.tnote")) return;
+    var r = stage.getBoundingClientRect(); if (e.clientX - r.left < r.width / 3) prev(); else next(); });
+  var tx = null, ty = null;
+  vp.addEventListener("touchstart", function(e){ tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, {passive: true});
+  vp.addEventListener("touchend", function(e){ if (tx === null) return; var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) { if (dx < 0) next(); else prev(); } tx = null; }, {passive: true});
+  var idle; function wake(){ document.body.classList.add("awake"); clearTimeout(idle); idle = setTimeout(function(){ document.body.classList.remove("awake"); }, 2600); }
+  ["mousemove", "touchstart", "keydown"].forEach(function(ev){ document.addEventListener(ev, wake, {passive: true}); });
+  window.addEventListener("hashchange", function(){ var h = parseInt((location.hash || "").replace("#", ""), 10); if (h >= 1 && h <= N && h - 1 !== cur) show(h - 1); });
+  try { notes(localStorage.getItem("study:notes") === "1"); } catch (e) { notes(false); }
+  var h = parseInt((location.hash || "").replace("#", ""), 10), s0 = 0;
+  if (h >= 1 && h <= N) s0 = h - 1; else { try { var v = parseInt(localStorage.getItem(KEY), 10); if (v >= 0 && v < N) s0 = v; } catch (e) {} }
+  show(s0);
+})();
+</script>
+<style>
+#lm-ptr{position:fixed;left:0;top:0;width:66px;height:66px;margin:-33px 0 0 -33px;border-radius:50%;box-sizing:border-box;
+ border:6px solid #ff4d1a;background:rgba(255,77,26,.16);box-shadow:0 0 0 3px rgba(255,255,255,.95),0 0 22px 4px rgba(255,77,26,.55);
+ pointer-events:none;z-index:2147483647;opacity:0;transition:opacity .3s ease}
+#lm-ptr.on{opacity:1}
+#lm-ptr.press{animation:lm-ptr-press .35s ease-out}
+@keyframes lm-ptr-press{0%{scale:1}40%{scale:1.35}100%{scale:1}}
+@media (prefers-reduced-motion:reduce){#lm-ptr.press{animation:none}}
+html.ptr-on [data-ptr]{background:#ff4d1a!important;color:#fff!important;border-color:#ff4d1a!important}
+@media (hover:none){html.ptr-on body *:not(input):not(textarea):not(select):not([contenteditable]){-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}}
+html.ptr-hold,html.ptr-hold *{-webkit-touch-callout:none!important;-webkit-user-select:none!important;user-select:none!important}
+</style>
+<script>(() => {
+  const root = document.documentElement, KEY = 'lm-pointer', HOLD = 350, SLOP = 10;
+  let on = false; try { on = localStorage.getItem(KEY) === 'on'; } catch (e) {}
+  const ring = document.createElement('div'); ring.id = 'lm-ptr'; ring.setAttribute('aria-hidden', 'true');
+  let fade = null, timer = null, start = null, holding = false, swallow = false;
+  const place = (x, y) => { ring.style.transform = 'translate(' + x + 'px,' + y + 'px)'; };
+  const show = () => { clearTimeout(fade); ring.classList.add('on'); };
+  const pulse = () => { ring.classList.remove('press'); void ring.offsetWidth; ring.classList.add('press'); };
+  const hideSoon = ms => { clearTimeout(fade); fade = setTimeout(() => ring.classList.remove('on'), ms); };
+  function set(v) {
+    on = v; root.classList.toggle('ptr-on', on);
+    document.querySelectorAll('[data-ptr]').forEach(b => { b.hidden = false; b.setAttribute('aria-pressed', on); });
+    if (!on) { ring.classList.remove('on'); endHold(); }
+    try { localStorage.setItem(KEY, on ? 'on' : 'off'); } catch (e) {}
+  }
+  function ready() {
+    document.body.appendChild(ring); set(on);
+    document.addEventListener('click', e => { const b = e.target.closest('[data-ptr]'); if (b) { e.stopPropagation(); set(!on); } }, true);
+  }
+  // a mouse: the ring follows it all the time
+  addEventListener('pointermove', e => { if (on && e.pointerType === 'mouse') { place(e.clientX, e.clientY); show(); } }, { passive: true });
+  addEventListener('pointerdown', e => { if (on && e.pointerType === 'mouse') { place(e.clientX, e.clientY); show(); pulse(); } }, { passive: true });
+  document.addEventListener('mouseleave', () => { if (on) ring.classList.remove('on'); });
+  // a finger or pen: light touches scroll and tap as usual; press and hold to point, and the page holds still
+  function endHold() {
+    clearTimeout(timer); timer = null; start = null;
+    if (holding) { holding = false; root.classList.remove('ptr-hold'); hideSoon(1500); setTimeout(() => { swallow = false; }, 700); }
+  }
+  addEventListener('touchstart', e => {
+    if (!on) return;
+    if (e.touches.length !== 1) { endHold(); return; }
+    const t = e.touches[0]; start = { x: t.clientX, y: t.clientY }; swallow = false;
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      timer = null; holding = true; swallow = true; root.classList.add('ptr-hold');
+      place(start.x, start.y); show(); pulse();
+      try { navigator.vibrate && navigator.vibrate(12); } catch (err) {}
+    }, HOLD);
+  }, { passive: true });
+  addEventListener('touchmove', e => {
+    if (!on) return;
+    const t = e.touches[0]; if (!t) return;
+    if (holding) { e.preventDefault(); e.stopPropagation(); place(t.clientX, t.clientY); return; }
+    if (timer && start && Math.hypot(t.clientX - start.x, t.clientY - start.y) > SLOP) { clearTimeout(timer); timer = null; }
+  }, { capture: true, passive: false });
+  // a hold that ends is not a swipe: a deck doesn't move on
+  addEventListener('touchend', e => { if (!on) return; if (holding) e.stopPropagation(); if (!e.touches.length) endHold(); }, { capture: true, passive: true });
+  addEventListener('touchcancel', () => { if (on) endHold(); }, { passive: true });
+  // a hold points; it never taps what is under it or opens the long-press menu
+  addEventListener('click', e => { if (swallow) { swallow = false; e.preventDefault(); e.stopPropagation(); } }, true);
+  addEventListener('contextmenu', e => { if (on && (holding || swallow)) e.preventDefault(); }, true);
+  addEventListener('keydown', e => {
+    if ((e.key === 'p' || e.key === 'P') && !e.metaKey && !e.ctrlKey && !e.altKey && !e.target.closest('input, textarea, select, [contenteditable]')) set(!on);
+  });
+  // last, so everything above exists before set() runs (28 November 2026: endHold ran before timer was declared, and
+  // the error stopped the whole script, so the Pointer button did nothing)
+  if (document.body) ready(); else document.addEventListener('DOMContentLoaded', ready);
+})();</script>
+</body>
+</html>

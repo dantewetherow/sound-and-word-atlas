@@ -81,17 +81,25 @@ STUDIES = [{
              "between form and -ation. Then the beat moves, two prefixes share the spelling in-, and the same parts turn up "
              "in Ukrainian: &#1110;&#1085;&#1092;&#1086;&#1088;&#1084;&#1072;&#1094;&#1110;&#1103;.",
 }, {
+    "slug": "voice",
+    "title": "Voiced and unvoiced",
+    "sub": "consonants that come in pairs",
+    "root": "sounds", "root_page": "teams.html", "list": "teams.html",
+    "words": ["cats", "dogs", "dishes", "jumped", "rained", "wanted"],
+    "blurb": "Learners feel the difference at the throat: f is unvoiced, v is voiced, and the mouth is the same for both. "
+             "They meet eight consonant pairs and the sounds with no pair. Then they find the pattern in plural s and past "
+             "-ed: each ending takes the voicing of the sound before it.",
+}, {
     "slug": "fv",
     "title": "Knife, knives",
-    "sub": "f, v, and the buzz between them",
+    "sub": "why some f words change to v",
     "root": "f and v", "root_page": "fv.html", "list": "fv.html",
     "words": ["knife", "knives", "leaf", "leaves", "wolf", "wolves", "half", "halves", "halve", "shelf", "shelves", "shelve",
               "calf", "calves", "loaf", "loaves", "wife", "wives", "life", "lives", "elf", "elves", "self", "selves", "thief",
-              "thieves", "safe", "save", "belief", "believe", "proof", "prove", "bath", "bathe", "breath", "breathe"],
-    "blurb": "Hand on the throat: f is air, v is air with a buzz. Learners hear <i>knife</i> turn into <i>knives</i>. They sort "
-             "the f words that turn to v from the ones that add s, and find out why v takes an e. Then the history: Old "
-             "English had no letter v, and its f buzzed between vowels. Then <i>half</i> and <i>halve</i>, <i>safe</i> and "
-             "<i>save</i> from French, th and s buzzing where the spelling can&rsquo;t show it, and plural s with three sounds.",
+              "thieves", "safe", "save", "belief", "believe", "proof", "prove", "bath", "bathe"],
+    "blurb": "A few old words change f to v in the plural or as a verb: <i>knife, knives</i>; <i>half, halve</i>. Learners "
+             "sort which words do it and find out why v has an e after it. They learn where the change came from: Old "
+             "English said f as v between vowels. Then <i>safe</i> and <i>save</i> from French, and th and s doing the same thing.",
 }, {
     "slug": "phonesthemes",
     "title": "Glow, gleam, glitter",
@@ -1430,117 +1438,200 @@ def form_deck_marked():
     return with_codes(form_deck, ["form", "inform", "information", "informal", "transform", "uniform", "reform"])
 
 
+# ------------------------------------------------------------------ voiced and unvoiced sounds (28 November 2026)
+def voice_deck():
+    """For learners: what voiced and unvoiced mean, felt at the throat; the consonant pairs; the sounds with no pair; and
+    where English uses it: plural s and past -ed take the voicing of the sound before them. Dante asked for this as a
+    lesson of its own, split from the f-to-v study, plainly written, with its point stated (28 November 2026)."""
+    D = Deck()
+    D.slide("Title", """<p class="kicker">A word study &middot; sounds</p>
+<h1 class="display">Voiced and unvoiced</h1>
+<p class="subtitle">consonants that come in pairs</p>""",
+            "A study for learners. Click, tap, or press the right arrow for each next piece; N shows and hides these notes. "
+            "The point: many consonants come in pairs made the same way in the mouth, and the only difference is the voice. "
+            "Plural s and past -ed use this.", "mid")
+
+    D.slide("Your voice", """<h2 class="head">Feel your voice</h2>
+<p class="lede" data-s="1">Put your hand on the front of your throat.</p>
+<p class="q" data-s="2">Say <b>aaa</b>. Your throat shakes.</p>
+<p class="lede" data-s="3">That shaking is your voice.</p>""",
+            "The shaking is the vocal folds vibrating. All vowels are voiced, so a vowel is the easiest place to feel it.", steps=3)
+
+    D.slide("f and v", """<h2 class="head">Voiced and unvoiced</h2>
+<p class="q" data-s="1">Say <b>ffff</b>. Your throat doesn&rsquo;t shake.</p>
+<p class="lede" data-s="2">f is <b class="r">unvoiced</b>: just air.</p>
+<p class="q" data-s="3">Say <b>vvvv</b>. Your throat shakes.</p>
+<p class="lede" data-s="4">v is <b class="r">voiced</b>: air and your voice.</p>
+<p class="q" data-s="5">Your lips and teeth are in the same place for both.</p>""",
+            "Unvoiced is also called voiceless. Keep the hand on the throat, and go back and forth between ffff and vvvv "
+            "without stopping. The mouth doesn&rsquo;t move; only the voice switches on and off.", steps=5)
+
+    pairs = [("f", "an", "v", "an"), ("s", "ip", "z", "ip"), ("p", "at", "b", "at"), ("t", "en", "d", "en"), ("c", "oat", "g", "oat"),
+             ("ch", "eap", "j", "eep"), ("th", "in", "th", "is"), ("sh", "ip", "s", " in measure")]
+    rows = "".join(f'<p data-s="{k + 1}"><b>{a}</b>{b}</p><p data-s="{k + 1}"><b>{c}</b>{d}</p>' for k, (a, b, c, d) in enumerate(pairs))
+    D.slide("The pairs", f"""<h2 class="head">Eight pairs</h2>
+<div class="ishas tight" style="max-width:900px"><h3>unvoiced</h3><h3>voiced</h3>
+{rows}</div>""",
+            "Say each pair with a hand on the throat. Each pair is made in the same place in the mouth. Th spells both sounds "
+            "of a pair: unvoiced in <i>thin</i>, voiced in <i>this</i>. The voiced partner of sh has no letters of its own: it "
+            "is the s of <i>measure</i>.", steps=len(pairs))
+
+    D.slide("No pair", """<h2 class="head">Sounds with no pair</h2>
+<p class="lede" data-s="1">Every vowel is voiced.</p>
+<p class="q" data-s="2">So are <b>m</b>, <b>n</b>, <b>ng</b>, <b>l</b>, <b>r</b>, <b>w</b> and <b>y</b>.</p>
+<p class="lede" data-s="3">h is unvoiced. It is just a breath.</p>""",
+            "These sounds have no partner in English, so they never switch. The next slides need one fact from this: a vowel "
+            "or one of these sounds counts as voiced.", steps=3)
+
+    rows = "".join(f'<div data-s="{k + 1}">{word(w, 110)}<span class="g">{g}</span></div>' for k, (w, g) in
+                   enumerate([("cats", "after t, unvoiced: s says /s/"), ("dogs", "after g, voiced: s says /z/"),
+                              ("dishes", "after sh: es adds a syllable")]))
+    D.slide("Plural s", f"""<h2 class="head">The s at the end of a plural</h2>
+<div class="fam ladder">{rows}</div>
+<p class="q" data-s="4">The s matches the sound before it.</p>""",
+            "After an unvoiced sound, plural s is unvoiced, /s/. After a voiced sound, it is voiced, /z/. After s, z, sh, ch "
+            "and j sounds it takes a vowel and adds a syllable. The spelling is s or es every time.", steps=4)
+
+    sorts = [("cups", "bugs"), ("maps", "pens"), ("books", "cars"), ("hats", "trees")]
+    rows = "".join(f'<p data-s="{k + 1}">{a}</p><p data-s="{k + 1}">{b}</p>' for k, (a, b) in enumerate(sorts))
+    D.slide("Sort the s", f"""<h2 class="head">Does the s say /s/ or /z/?</h2>
+<div class="ishas" style="max-width:900px"><h3>s says /s/</h3><h3>s says /z/</h3>
+{rows}</div>
+<p class="q" data-s="{len(sorts) + 1}">Check the sound before the s.</p>""",
+            "Before each click, say both words and ask which column each goes in. <i>Trees</i> and <i>cars</i> end in a voiced "
+            "sound before the s (a vowel, an r), so their s says /z/.", steps=len(sorts) + 1)
+
+    rows = "".join(f'<div data-s="{k + 1}">{word(w, 110)}<span class="g">{g}</span></div>' for k, (w, g) in
+                   enumerate([("jumped", "after p, unvoiced: -ed says /t/"), ("rained", "after n, voiced: -ed says /d/"),
+                              ("wanted", "after t: -ed adds a syllable")]))
+    D.slide("Past -ed", f"""<h2 class="head">The same thing happens with <b class="r">-ed</b></h2>
+<div class="fam ladder">{rows}</div>
+<p class="q" data-s="4">The -ed matches the sound before it too.</p>""",
+            "After an unvoiced sound, -ed says /t/; after a voiced sound, /d/. After t or d it adds a syllable. The "
+            "<i>protect</i> word study shows this with the syllable marks.", steps=4)
+
+    D.slide("f and v in a few words", f"""<h2 class="head">One more place: f and v</h2>
+<div class="pair" data-s="1">{word("knife", 110)}{word("knives", 110)}</div>
+<p class="lede" data-s="2">In a few old words, f changes to v in the plural.</p>
+<p class="q" data-s="3">The word study <i>Knife, knives</i> tells why.</p>""",
+            "Plural s and -ed change with every word, and the spelling doesn&rsquo;t show it. The f-to-v change happens in "
+            "only a few words, and the spelling does show it. The <a href=\"fv.html\">Knife, knives</a> study goes through them.", steps=3)
+
+    qs = [("z in <i>zoo</i>", "voiced"), ("s in <i>sun</i>", "unvoiced"), ("b in <i>bus</i>", "voiced"), ("p in <i>pig</i>", "unvoiced"),
+          ("g in <i>goat</i>", "voiced"), ("k in <i>kite</i>", "unvoiced")]
+    items = "".join(f'<li>{q} <span class="gap"><span class="ans" data-s="{k + 1}">{a}</span></span></li>' for k, (q, a) in enumerate(qs))
+    D.slide("Your turn", f"""<h2 class="head">Voiced or unvoiced?</h2>
+<ol class="blanks" style="gap:22px;font-size:48px">{items}</ol>""",
+            "Hand on the throat for each one, before the click. Then ask for the partner of each sound: z and s, b and p, g and k.",
+            steps=len(qs))
+
+    D.slide("For teachers", """<h2 class="head">For teachers</h2>
+<p class="lede">Voiced sounds are made with the vocal folds vibrating; unvoiced (voiceless) sounds are not. English has eight voiced and unvoiced pairs of consonants.</p>
+<p class="lede">Plural s, possessive s, third person s and past -ed all take the voicing of the sound before them. The change is automatic, and English spells each ending one way.</p>
+<p class="lede">The <a href="fv.html">Knife, knives</a> study is the follow-on: an old voicing change that the spelling does show.</p>""", cls="mid")
+    return D
+
+
+def voice_deck_marked():
+    return with_codes(voice_deck, ["cats", "dogs", "dishes", "jumped", "rained", "wanted", "knife", "knives"], strict=False)
+
+
 # ------------------------------------------------------------------ f and v: Knife, knives (28 November 2026)
 def fv_deck():
-    """For learners: the buzz (voiced and voiceless, felt at the throat), knife and knives, which f words turn to v, why v
-    takes an e, the Old English rule behind it, half and halve, safe and save from French, th and s doing the same thing
-    unseen, and plural s with three sounds and one spelling. Dante asked for a history of the spelling and a lesson on
-    voiced and unvoiced (28 November 2026). The teacher's page is fv.html, with every word and the sources."""
+    """For learners: the f-to-v pattern, stated first (some f words change f to v in the plural or as a verb); which
+    words have it; why v takes an e; where it came from (Old English said f as v between vowels); the same change in
+    verbs, in words from French, and in th and s; and a summary. Rewritten plainly on 28 November 2026 at Dante's
+    request, with voicing moved to its own study (voice) and touched on here in one slide."""
     D = Deck()
     D.slide("Title", f"""<p class="kicker">A word study &middot; <i>f</i> and <i>v</i></p>
 <h1 class="display">Knife, knives</h1>
-<p class="subtitle">f, v, and the buzz between them</p>
+<p class="subtitle">why some f words change to v</p>
 <div class="pair">{word("knife", 120)}{word("knives", 120)}</div>""",
             "A word study for learners. Click, tap, or press the right arrow for each next piece; N shows and hides these notes. "
-            "The page for teachers is <a href=\"../fv.html\">From f to v</a>, with every f-to-v word and the sources.", "mid")
+            "The point: a few old English words change f to v in the plural or as a verb. The reason is how Old English "
+            "was said. The teacher&rsquo;s page is <a href=\"../fv.html\">From f to v</a>.", "mid")
 
-    D.slide("Feel the buzz", """<h2 class="head">Feel the buzz</h2>
-<p class="lede" data-s="1">Put your hand on your throat.</p>
-<p class="q" data-s="2">Say <b>ffff</b>. Now say <b>vvvv</b>.</p>
-<p class="lede" data-s="3">f is just air. v is air with a buzz.</p>
-<p class="q" data-s="4">Your lips and teeth stay put. Only the buzz changes.</p>""",
-            "The buzz is the vocal folds vibrating. Linguists call a sound with it voiced, and one without it voiceless (or "
-            "unvoiced). Let everyone feel it before naming it. A second test: say both under your breath, without voice. Then f and v "
-            "sound almost the same.", steps=4)
+    pats = [("knife", "knives"), ("leaf", "leaves"), ("wolf", "wolves")]
+    cells = "".join(f'<div data-s="{k + 1}">{word(a, 100)}</div><div data-s="{k + 1}">{word(b, 100)}</div>' for k, (a, b) in enumerate(pats))
+    D.slide("The pattern", f"""<h2 class="head">The pattern</h2>
+<div class="fam" style="gap:14px 90px;max-width:900px">{cells}</div>
+<p class="q" data-s="4">In these words, f changes to v in the plural.</p>""",
+            "Say each pair before the click shows it. The rest of the study answers three questions: which words do this, "
+            "why v has an e after it, and where the change came from.", steps=4)
 
-    pairs = [("f", "an", "v", "an"), ("s", "ip", "z", "ip"), ("p", "at", "b", "at"), ("t", "en", "d", "en"), ("c", "oat", "g", "oat"),
-             ("ch", "eap", "j", "eep"), ("th", "in", "th", "is")]
-    rows = "".join(f'<p data-s="{k + 1}"><b>{a}</b>{b}</p><p data-s="{k + 1}"><b>{c}</b>{d}</p>' for k, (a, b, c, d) in enumerate(pairs))
-    D.slide("Air or buzz?", f"""<h2 class="head">Air, or air with a buzz?</h2>
-<div class="ishas tight" style="max-width:900px"><h3>air only</h3><h3>air with a buzz</h3>
-{rows}</div>
-<p class="q" data-s="{len(pairs) + 1}">Each pair is made the same way. One adds a buzz.</p>""",
-            "Voiceless and voiced pairs: f and v, s and z, p and b, t and d, k and g, ch and j. Th spells a pair of its own. "
-            "The th of <i>thin</i> is voiceless, and the th of <i>this</i> is voiced. The site&rsquo;s Letter teams "
-            "page drills both.", steps=len(pairs) + 1)
-
-    D.slide("knife, knives", f"""<h2 class="head">Say them. Which one buzzes?</h2>
-{grow(["knife", "knives"], ["One knife: f, just air.", "Two knives: v, a buzz."], 170, 1)}
-<p class="q" data-s="2">The sound changes, and the spelling shows it.</p>""",
-            "The second word grows from the first in place. The silent e of <i>knife</i> stays in <i>knives</i>, and it still "
-            "makes the i say its name.", steps=2)
+    D.slide("Hear it", """<h2 class="head">You can hear the change</h2>
+<p class="lede" data-s="1">f is unvoiced: just air.</p>
+<p class="lede" data-s="2">v is voiced: air and your voice.</p>
+<p class="q" data-s="3">Hand on your throat. Say <b>knife</b>, then <b>knives</b>.</p>""",
+            "If the class hasn&rsquo;t met voiced and unvoiced, the <a href=\"voice.html\">Voiced and unvoiced</a> study comes "
+            "first. Here, one slide is enough: the v of <i>knives</i> is voiced.", steps=3)
 
     D.slide("Build knives", f"""<h2 class="head">Build it</h2>
 {join(["kni(f&rarr;v)e", "s"], ["a tool that cuts", "more than one"], word("knives", 150), 1,
       "From the end: <b>more than one</b> knife.")}""",
             "Word sum: kni(f&rarr;v)e + s &rarr; <i>knives</i>. The base keeps its e; only the f changes. Words ending in f take "
-            "-es instead: lea(f&rarr;v) + es &rarr; <i>leaves</i>.", steps=4)
+            "-es: lea(f&rarr;v) + es &rarr; <i>leaves</i>.", steps=4)
 
     sorts = [("leaves", "roofs"), ("wolves", "chiefs"), ("halves", "cliffs"), ("loaves", "beliefs"), ("shelves", "safes")]
     rows = "".join(f'<p data-s="{k + 1}">{a}</p><p data-s="{k + 1}">{b}</p>' for k, (a, b) in enumerate(sorts))
-    D.slide("Which ones turn?", f"""<h2 class="head">Two of each. Does the f turn to v?</h2>
-<div class="ishas" style="max-width:1000px"><h3>f turns to <b>v</b></h3><h3>f stays</h3>
+    D.slide("Which ones change?", f"""<h2 class="head">Not every f word changes</h2>
+<div class="ishas" style="max-width:1000px"><h3>f changes to <b>v</b></h3><h3>f stays</h3>
 {rows}</div>
-<p class="q" data-s="{len(sorts) + 1}">The spelling won&rsquo;t tell you. Say it, or look it up.</p>""",
-            "Before each click, say the singular and ask for the plural. The f-to-v words are a closed list of old words: "
-            "<i>calf, elf, half, knife, leaf, life, loaf, self, sheaf, shelf, thief, wife, wolf</i>. New words just add s. "
-            "<i>Hooves</i> and <i>hoofs</i>, <i>scarves</i> and <i>scarfs</i>, <i>dwarves</i> and <i>dwarfs</i> are both right.", steps=len(sorts) + 1)
+<p class="q" data-s="{len(sorts) + 1}">No rule tells you which. Learn these words as a list.</p>""",
+            "Before each click, say the singular and ask for the plural. The f-to-v words: <i>calf, elf, half, knife, leaf, "
+            "life, loaf, self, sheaf, shelf, thief, wife, wolf</i>. New words just add s. <i>Hooves</i> and <i>hoofs</i>, "
+            "<i>scarves</i> and <i>scarfs</i> are both right.", steps=len(sorts) + 1)
 
-    D.slide("v takes an e", f"""<h2 class="head">Why <b class="r">leaves</b>, not leavs?</h2>
-<p class="lede" data-s="1">An English word almost never ends in v.</p>
+    D.slide("v takes an e", f"""<h2 class="head">Why there is an e after the v</h2>
+<p class="lede" data-s="1">English words almost never end in v.</p>
 <div class="pair" data-s="2">{word("have", 120)}{word("give", 120)}{word("leaves", 120)}</div>
-<p class="q" data-s="3">So v takes an e: have, give, leaves.</p>""",
+<p class="q" data-s="3">So an e comes after the v: have, give, leaves.</p>""",
             "Knife, wife and life keep their own e: kni(f&rarr;v)e + s. Leaf, wolf and half take -es: lea(f&rarr;v) + es. "
-            "Either way the e is silent, and it keeps v from ending the word. This one is a live spelling rule: new words follow it.", steps=3)
+            "Either way the e is silent. This rule still works: new words follow it.", steps=3)
 
-    D.slide("Why? An old rule", """<h2 class="head">Why? An old English rule</h2>
-<p class="lede" data-s="1">Long ago, English had no letter v.</p>
-<p class="q" data-s="2">Old English: one <b>wulf</b>, two <b>wulfas</b>.</p>
-<p class="lede" data-s="3">Between two vowels, that f buzzed: wul-vas.</p>
-<p class="lede" data-s="4">Later, writers spelled the buzz with a v.</p>
-<p class="q" data-s="5">The ending got shorter. The buzz stayed: wolves.</p>""",
-            "In Old English, f, th and s buzzed between voiced sounds after a stressed syllable. At the start and end of a "
-            "word they didn&rsquo;t. Both f sounds were written f. The plural ending had a vowel, so it put the f between "
-            "voiced sounds. By Middle English, f and v were separate sounds, and the spelling began to show v. Sources: "
-            "Wikipedia, Old English phonology; linguisticsgirl.com on plural allomorphs.", steps=5)
+    D.slide("Where it came from", """<h2 class="head">Where the pattern came from</h2>
+<p class="lede" data-s="1">Old English was spoken over 1,000 years ago.</p>
+<p class="lede" data-s="2">It had no letter v. It used f for both sounds.</p>
+<p class="lede" data-s="3">Between two vowels, people said that f as v.</p>
+<p class="q" data-s="4">One <b>wulf</b>, two <b>wulfas</b>. They said wul-vas.</p>
+<p class="lede" data-s="5">Later, writers spelled that sound with a v.</p>
+<p class="q" data-s="6">The ending changed to -es, and the v stayed: wolves.</p>""",
+            "In Old English, f, th and s were voiced between voiced sounds after a stressed syllable. At the start and end "
+            "of a word they were not. The plural ending had a vowel, so the f of <i>wulfas</i> was said v. By Middle English, "
+            "f and v were separate sounds. Sources: Wikipedia, Old English phonology; linguisticsgirl.com on plural allomorphs.", steps=6)
 
     nv = [("half", "halve"), ("shelf", "shelve"), ("belief", "believe"), ("proof", "prove")]
     cells = "".join(f'<div data-s="{k + 1}">{word(a, 92)}</div><div data-s="{k + 1}">{word(b, 92)}</div>' for k, (a, b) in enumerate(nv))
-    D.slide("half, halve", f"""<h2 class="head">A thing, and an action</h2>
+    D.slide("Verbs", f"""<h2 class="head">The same change in verbs</h2>
 <div class="fam" style="gap:14px 90px;max-width:900px">{cells}</div>
-<p class="q" data-s="{len(nv) + 1}">The thing has an f. The action has a v.</p>""",
-            "The same change makes verbs from nouns: <i>half, halve</i>; <i>shelf, shelve</i>; <i>thief, thieve</i>; "
-            "<i>grief, grieve</i>; <i>belief, believe</i>; <i>relief, relieve</i>; <i>proof, prove</i>. Old English verbs "
-            "ended in a vowel, so their f buzzed. The e of <i>halve</i> sits where that ending was.", steps=len(nv) + 1)
+<p class="q" data-s="{len(nv) + 1}">The noun ends in f. The verb ends in ve.</p>""",
+            "More pairs: <i>calf, calve</i>; <i>thief, thieve</i>; <i>grief, grieve</i>; <i>relief, relieve</i>. Old English "
+            "verbs ended in a vowel, so their f was said v. The e of <i>halve</i> is where that ending was.", steps=len(nv) + 1)
 
-    D.slide("safe, save", f"""<h2 class="head"><i>safe</i> and <i>save</i></h2>
+    D.slide("From French", f"""<h2 class="head">Two words from French</h2>
 <div class="pair" data-s="1">{word("safe", 130)}{word("save", 130)}</div>
-<p class="lede" data-s="2">Both came from French. French had the pair already.</p>
-<p class="q" data-s="3">French still does it: <b>neuf</b>, <b>neuve</b> and <b>vif</b>, <b>vive</b>.</p>""",
-            "Latin <i>salvus</i> (safe) and <i>salvare</i> (to save) had a v inside. Old French turned a v at the end of a "
-            "word into f: <i>sauf</i>, and the verb <i>sauver</i>. English took both. <i>Strife</i> and <i>strive</i> came the "
-            "same way (Old French <i>estrif</i>, <i>estriver</i>). <i>Salvage</i> keeps the Latin salv. Learners who speak "
-            "French can give more: <i>actif, active</i>.", steps=3)
+<p class="lede" data-s="2">safe and save came into English from French.</p>
+<p class="q" data-s="3">French makes the same change: <b>neuf</b>, <b>neuve</b> and <b>vif</b>, <b>vive</b>.</p>""",
+            "Latin <i>salvus</i> (safe) and <i>salvare</i> (to save) had a v inside. Old French changed a v at the end of a "
+            "word to f: <i>sauf</i>, and the verb <i>sauver</i>. <i>Strife</i> and <i>strive</i> came the same way. Learners "
+            "who speak French can add more: <i>actif, active</i>.", steps=3)
 
-    tq = [("bath", "bathe"), ("breath", "breathe"), ("house", "houses")]
+    tq = [("bath", "bathe"), ("house", "houses")]
     cells = "".join(f'<div data-s="{k + 1}">{word(a, 100)}</div><div data-s="{k + 1}">{word(b, 100)}</div>' for k, (a, b) in enumerate(tq))
-    D.slide("th and s", f"""<h2 class="head"><b class="r">th</b> and <b class="r">s</b> can buzz too</h2>
+    D.slide("th and s", f"""<h2 class="head"><b class="r">th</b> and <b class="r">s</b> change too</h2>
 <div class="fam" style="gap:14px 90px;max-width:900px">{cells}</div>
-<p class="lede" data-s="4">Th and s spell both sounds. The spelling can&rsquo;t show the buzz.</p>
-<p class="q" data-s="5">Hand on your throat: bath, bathe.</p>""",
-            "The same Old English rule, in th and s. The th of <i>bath</i> is voiceless and the th of <i>bathe</i> is voiced. "
-            "The s of <i>house</i> says s, and the s of <i>houses</i> says z. English has a letter for each of f and v, so only "
-            "f and v show the change. Many speakers also buzz the th of <i>mouths</i> and <i>paths</i>.", steps=5)
+<p class="lede" data-s="3">The th in bathe is voiced. The s in houses says /z/.</p>
+<p class="q" data-s="4">The spelling stays the same, because th and s spell both sounds.</p>""",
+            "The same Old English rule, in th and s. English has a letter for f and a letter for v, so only f and v show the "
+            "change in spelling. <i>Breath, breathe</i> and <i>cloth, clothe</i> work like <i>bath, bathe</i>.", steps=4)
 
-    ps = [("cats", "s: just air"), ("dogs", "s: a buzz, z"), ("dishes", "es: its own beat")]
-    cells = "".join(f'<div data-s="{k + 1}">{word(w, 110)}<span class="g">{g}</span></div>' for k, (w, g) in enumerate(ps))
-    D.slide("One s, three sounds", f"""<h2 class="head">One spelling, three sounds</h2>
-<div class="fam ladder">{cells}</div>
-<p class="q" data-s="4">The sound changes. The spelling stays s.</p>""",
-            "Plural s is voiceless after a voiceless sound (<i>cats</i>) and voiced after a voiced one (<i>dogs</i>). After "
-            "s, z, sh, ch and j sounds it is its own syllable (<i>dishes</i>). That change is automatic, so English never spells it. "
-            "The f-to-v change is no longer automatic (<i>roofs</i>, <i>hooves</i>), so the spelling shows it. Past -ed works "
-            "like plural s: see the <i>protect</i> study.", steps=4)
+    D.slide("What we found", """<h2 class="head">What we found</h2>
+<p class="lede" data-s="1">Some old words change f to v in a plural or verb.</p>
+<p class="lede" data-s="2">The change comes from how Old English was said.</p>
+<p class="lede" data-s="3">Only a few words kept it. New words just add s.</p>
+<p class="q" data-s="4">English words rarely end in v, so an e follows it.</p>""",
+            "This is the so-what to leave with the class. Nothing here is a rule to apply to new words, except the e after v. "
+            "It is a pattern to notice, with a history behind it.", steps=4)
 
     D.slide("Your turn", """<h2 class="head">Your turn</h2>
 <ol class="blanks" style="gap:26px;font-size:48px">
@@ -1550,13 +1641,13 @@ def fv_deck():
 <li>The <span class="gap"><span class="ans" data-s="4">wolves</span></span> howled at the moon.</li>
 <li>We <span class="gap"><span class="ans" data-s="5">save</span></span> our coins in a jar.</li>
 </ol>""",
-            "Say each sentence with the blank first, and let the class say and spell the word before the click shows it. Ask "
-            "which ones buzz. The <a href=\"../fv.html\">From f to v</a> page has every word to build and sort.", steps=5)
+            "Say each sentence with the blank first, and let the class say and spell the word before the click shows it. The "
+            "<a href=\"../fv.html\">From f to v</a> page has every word to build and sort.", steps=5)
 
     D.slide("For teachers", """<h2 class="head">For teachers</h2>
 <p class="lede">Word sums: kni(f&rarr;v)e + s &rarr; <i>knives</i>; wi(f&rarr;v)e + s; li(f&rarr;v)e + s; lea(f&rarr;v) + es &rarr; <i>leaves</i>; wol(f&rarr;v) + es; hal(f&rarr;v) + es; shel(f&rarr;v) + es. Compare roof + s, chief + s.</p>
-<p class="lede">The pattern began as a sound rule in Old English, and stays only in these words. Plural s and past -ed still change with the sound before them, and their spelling stays the same.</p>
-<p class="lede">The teacher&rsquo;s page is <a href="../fv.html">From f to v</a>. It has every f-to-v plural, the ones that go both ways, the noun-verb pairs, and <i>of</i> and <i>off</i>. Its sources include Swan and the Middle English Dictionary.</p>""", cls="mid")
+<p class="lede">The teacher&rsquo;s page is <a href="../fv.html">From f to v</a>. It has every f-to-v plural, the ones that go both ways, the noun-verb pairs, and <i>of</i> and <i>off</i>. Its sources include Swan and the Middle English Dictionary.</p>
+<p class="lede">Before this study: <a href="voice.html">Voiced and unvoiced</a>.</p>""", cls="mid")
     return D
 
 
@@ -1565,14 +1656,14 @@ def fv_deck_marked():
     lent = {w: c for w, c in fv.CODES.items() if w not in LW.W}
     LW.W.update(lent)
     try:
-        return with_codes(fv_deck, ["knife", "knives", "leaves", "have", "give", "half", "halve", "shelf", "shelve", "belief",
-                                    "believe", "proof", "prove", "safe", "save", "bath", "bathe", "breath", "breathe", "house",
-                                    "houses", "cats", "dogs", "dishes"], strict=False)
+        return with_codes(fv_deck, ["knife", "knives", "leaf", "leaves", "wolf", "wolves", "have", "give", "half", "halve", "shelf",
+                                    "shelve", "belief", "believe", "proof", "prove", "safe", "save", "bath", "bathe", "house",
+                                    "houses"], strict=False)
     finally:
         for w in lent: LW.W.pop(w, None)
 
 
-DECKS = {"per": per_deck_marked, "education": educ_deck, "leg": leg_deck, "sign": sign_deck, "phonesthemes": phon_deck_marked, "protect": protect_deck_marked, "form": form_deck_marked, "fv": fv_deck_marked}
+DECKS = {"per": per_deck_marked, "education": educ_deck, "leg": leg_deck, "sign": sign_deck, "phonesthemes": phon_deck_marked, "protect": protect_deck_marked, "form": form_deck_marked, "voice": voice_deck_marked, "fv": fv_deck_marked}
 
 
 def write(OUT, door_page):
