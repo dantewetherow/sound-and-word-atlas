@@ -85,13 +85,14 @@
 @keyframes lm-ptr-press{0%{scale:1}40%{scale:1.35}100%{scale:1}}
 @media (prefers-reduced-motion:reduce){#lm-ptr.press{animation:none}}
 html.ptr-on [data-ptr]{background:#ff4d1a!important;color:#fff!important;border-color:#ff4d1a!important}
+@media (hover:none){html.ptr-on body *:not(input):not(textarea):not(select):not([contenteditable]){-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}}
 html.ptr-hold,html.ptr-hold *{-webkit-touch-callout:none!important;-webkit-user-select:none!important;user-select:none!important}
 </style>
 <script>(() => {
   const root = document.documentElement, KEY = 'lm-pointer', HOLD = 350, SLOP = 10;
   let on = false; try { on = localStorage.getItem(KEY) === 'on'; } catch (e) {}
   const ring = document.createElement('div'); ring.id = 'lm-ptr'; ring.setAttribute('aria-hidden', 'true');
-  let fade = null;
+  let fade = null, timer = null, start = null, holding = false, swallow = false;
   const place = (x, y) => { ring.style.transform = 'translate(' + x + 'px,' + y + 'px)'; };
   const show = () => { clearTimeout(fade); ring.classList.add('on'); };
   const pulse = () => { ring.classList.remove('press'); void ring.offsetWidth; ring.classList.add('press'); };
@@ -106,13 +107,11 @@ html.ptr-hold,html.ptr-hold *{-webkit-touch-callout:none!important;-webkit-user-
     document.body.appendChild(ring); set(on);
     document.addEventListener('click', e => { const b = e.target.closest('[data-ptr]'); if (b) { e.stopPropagation(); set(!on); } }, true);
   }
-  if (document.body) ready(); else document.addEventListener('DOMContentLoaded', ready);
   // a mouse: the ring follows it all the time
   addEventListener('pointermove', e => { if (on && e.pointerType === 'mouse') { place(e.clientX, e.clientY); show(); } }, { passive: true });
   addEventListener('pointerdown', e => { if (on && e.pointerType === 'mouse') { place(e.clientX, e.clientY); show(); pulse(); } }, { passive: true });
   document.addEventListener('mouseleave', () => { if (on) ring.classList.remove('on'); });
   // a finger or pen: light touches scroll and tap as usual; press and hold to point, and the page holds still
-  let timer = null, start = null, holding = false, swallow = false;
   function endHold() {
     clearTimeout(timer); timer = null; start = null;
     if (holding) { holding = false; root.classList.remove('ptr-hold'); hideSoon(1500); setTimeout(() => { swallow = false; }, 700); }
@@ -143,6 +142,9 @@ html.ptr-hold,html.ptr-hold *{-webkit-touch-callout:none!important;-webkit-user-
   addEventListener('keydown', e => {
     if ((e.key === 'p' || e.key === 'P') && !e.metaKey && !e.ctrlKey && !e.altKey && !e.target.closest('input, textarea, select, [contenteditable]')) set(!on);
   });
+  // last, so everything above exists before set() runs (28 November 2026: endHold ran before timer was declared, and
+  // the error stopped the whole script, so the Pointer button did nothing)
+  if (document.body) ready(); else document.addEventListener('DOMContentLoaded', ready);
 })();</script>
 <script>(() => {
   const head = document.querySelector('header.site'), b = head && head.querySelector('.menu');
