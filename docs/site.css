@@ -1316,3 +1316,14 @@ html[data-view="student"] .cx .cgroup, html[data-view="student"] .cx .pcard, htm
   .walk-stage svg .jv, .pwalk .wstage svg .jv, .walk-stage svg .jt, .pwalk .wstage svg .jt { animation: none; opacity: 0; }
   .walk-stage svg .jb, .pwalk .wstage svg .jb { animation: none; stroke-dashoffset: 0; opacity: 1; } .walk-stage svg .jxx, .pwalk .wstage svg .jxx { animation: none; opacity: 1; }
 }
+
+/* the chapter strip (29 November 2026): where a page sits on the path, with back and next */
+.chap { border-bottom: 1px solid var(--line); background: var(--card); font-size: 0.95rem; }
+.chap .wrap { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: center; padding-top: 8px; padding-bottom: 8px; }
+.chap a { text-decoration: none; color: var(--ink); min-height: 32px; display: inline-flex; align-items: center; }
+.chap a:hover { text-decoration: underline; }
+.chap .cc { color: var(--soft); text-align: center; justify-self: center; }
+.chap .cn { justify-self: end; text-align: right; }
+.chap .cb, .chap .cn { font-weight: 600; }
+@media (max-width: 640px) { .chap .wrap { grid-template-columns: 1fr 1fr; } .chap .cc { grid-column: 1 / -1; grid-row: 1; } }
+@media print { .chap { display: none; } }

@@ -210,8 +210,8 @@ def tools_body(doors_html):
     """tools.html: the buttons that were the home page, in their bands."""
     return f"""<style>{css()}</style>
 <section class="landing solo" aria-labelledby="tools-h"><div class="wrap">
-<h1 id="tools-h">The tools</h1>
-<p class="sublead">Everything on the site, from single letters to word families. Pick the one that fits the lesson.</p>
+<h1 id="tools-h">The path</h1>
+<p class="sublead">Seven chapters, from the first sound to the word families. Start at the top, or step in where the lesson is.</p>
 <p class="sub">None of it is levelled by grade. Any learner, at any age, may need any part of it.</p>
 {doors_html}
 </div></section>"""

@@ -459,7 +459,7 @@ home_body = f"""{header(0, home=True)}
 </main>
 {footer(0)}"""
 # the buttons, in their bands, behind the Welcome button (27 November 2026)
-(OUT / "tools.html").write_text(page("The tools · Sounds and Words, Assembled", f"""{header(0)}
+(OUT / "tools.html").write_text(page("The path · Sounds and Words, Assembled", f"""{header(0)}
 <main>
 {landing.tools_body(doors.home_grid())}
 </main>

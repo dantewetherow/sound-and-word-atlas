@@ -43,7 +43,7 @@ HEADS = {
 # The tree: (path, layer, title, one-line summary). Steps join it in tree().
 PAGES = [
     ("index.html", None, "Home", "Welcome: Legomorphics assembling, what the site is, and the way in."),
-    ("tools.html", None, "The tools", "Every tool on the site in bands, from the alphabet to word families and the teachers' shelf."),
+    ("tools.html", None, "The path", "The site as seven chapters, from the first sound to the word families, with the teachers' shelf."),
     ("progressions.html", "progressions", "Steps", "The legomorphic path through English spelling: the steps in their bands."),
     ("letters.html", "progressions", "Letters, names and sounds", "Before step 1: the alphabet in the song's units, as tiles to reveal, with a sound circle under each letter."),
     ("teams.html", "progressions", "Letter teams", "The common digraphs and trigraphs in their colours, each with a key word, and a drill."),
@@ -463,22 +463,54 @@ def write(OUT, page, header, footer, X):
 
 # Every major button on the home page (22 November 2026, Dante's list): the word walk first, then the rest.
 # (href, name, one line, for teachers only)
+# The path as chapters (29 November 2026, Dante: "it just feels like a website ... I want a sense that you walk in and the
+# path walks you through, and you can jump off the path"). Seven chapters in the order orthographic mapping builds a word:
+# sounds, letters, units and their jobs, the parts that carry meaning, the word in its family. The steps are the spine;
+# everything else is a jump-off from a chapter, or sits on the teachers' shelf. This replaces the five bands of 25 November.
+CHAPTERS = [(1, "Sounds", "before step 1", None),
+            (2, "Sounds and syllables", "steps 1 to 4", (1, 4)),
+            (3, "Units", "steps 5 to 8", (5, 8)),
+            (4, "Jobs across letters", "steps 9 to 12", (9, 12)),
+            (5, "Morphemes", "steps 13 to 15", (13, 15)),
+            (6, "Longer words", "steps 16 to 26", (16, 26)),
+            (7, "Families", "steps 27 to 32", (27, 32))]
+CHAPTER = {n: name for n, name, _, _ in CHAPTERS}
+
+
+def chapter_of(step): return next(n for n, _, _, r in CHAPTERS if r and r[0] <= step <= r[1])
+
+
 HOME_BANDS = [   # (band, what it holds, [(href, name for teachers, name in Board view or None, one line, for teachers only)])
-    # Least complex to most (25 November 2026, Dante): letters, then words, then the parts inside them, then sentences,
-    # then the teachers' shelf. Each band carries its theme on the side, as the steps do.
-    ("Letters and sounds", "one letter, then letters in teams", [
+    ("Start here", "how the site works", [
+        ("system.html", "How it fits together", None, "Sound, letter, part, word and sentence as one system.", True),
+        ("progressions.html", "The steps", None, "All 32 steps in teaching order, on one page.", False),
+        ("walk.html", "Word walk", None, "Look up any word and step through its marks one at a time, then its parts.", False),
+        ("lists/index.html", "Spelling lists", None, "A list for each step and word family, each with a check.", True)]),
+    ("1 Sounds", "before step 1", [
         ("letters.html", "The alphabet", None, "Letters, names and sounds, with a sound circle under each letter.", False),
         ("teams.html", "Letter teams", None, "Digraphs and trigraphs in their colours, each with a key word, and a drill.", False),
         ("notations.html", "The marks", None, "Each mark in the notation, shown on one word.", False)]),
-    ("Words", "reading and spelling, a step at a time", [
-        ("progressions.html", "The steps", None, "Scope and sequence: the reading and spelling steps in teaching order.", False),
-        ("walk.html", "Word walk", None, "Look up any word and step through its marks one at a time, then its parts.", False),
-        ("lists/index.html", "Spelling lists", None, "A list for each step and word family, each with a check.", True)]),
-    ("Parts", "the morphemes inside words", [
-        ("parts.html", "Morphemes", "Parts", "Prefixes, suffixes, roots and joins, each with the words on the site that use it.", False),
-        ("derivations.html", "Word families", None, "Families built on one root or base, with word sums and a matrix for each.", False),
-        ("studies.html", "Word studies", None, "Presentations for learners: one word family per deck.", False),
-        ("explorations.html", "Explorations", None, "Contractions, ablaut (write, wrote, written), f to v (knife, knives), and words to take apart.", False)]),
+    ("2 Sounds and syllables", "steps 1 to 4", [
+        ("steps/01.html", "Steps 1 to 4", None, "Open and closed syllables, and the first prefixes.", False)]),
+    ("3 Units", "steps 5 to 8", [
+        ("steps/05.html", "Steps 5 to 8", None, "Two letters, one sound; the kernel words; the e after v.", False)]),
+    ("4 Jobs across letters", "steps 9 to 12", [
+        ("steps/09.html", "Steps 9 to 12", None, "The vault, the nice-nudge, vowel teams, r-controlled units.", False),
+        ("silent-e.html", "Silent e", None, "From step 9: the history of the e, its jobs, and how far the rule holds.", True),
+        ("studies/hope.html", "Hop, hope", None, "From step 9: a word study on the e at the end.", False)]),
+    ("5 Morphemes", "steps 13 to 15", [
+        ("steps/13.html", "Steps 13 to 15", None, "The seam, the box, and the e that drops.", False),
+        ("parts.html", "Morphemes", "Parts", "A lookup: prefixes, suffixes, roots and joins, with the words that use each.", False),
+        ("ablaut.html", "What&rsquo;s that ablaut?", None, "Showing time by a vowel change: write, wrote, written.", False),
+        ("fv.html", "From f to v", None, "From step 13: knife, knives; leaf, leaves.", False)]),
+    ("6 Longer words", "steps 16 to 26", [
+        ("steps/16.html", "Steps 16 to 26", None, "Longer words, -le, the vowel teams and their second sounds, silent letters.", False),
+        ("studies.html", "Word studies", None, "Presentations for learners: one word family per deck.", False)]),
+    ("7 Families", "steps 27 to 32", [
+        ("steps/27.html", "Steps 27 to 32", None, "Contractions, the th and wh words, and the Latin families.", False),
+        ("derivations.html", "Word families", None, "Twelve root families, with word sums and a matrix for each.", False),
+        ("contractions.html", "Contractions", None, "From step 27: the vowel squeezed out, the apostrophe in its place.", False),
+        ("surprising.html", "Surprising connections", None, "Words from one root that no longer look related.", False)]),
     ("Sentences", "words working together", [
         ("gym.html", "Sentence gym", "Gym", "Build sentences from each step&rsquo;s words.", False)]),
     ("For teachers", "to print, present and look up", [
@@ -500,7 +532,7 @@ def home_grid():
         return (f'<a class="door-tile{" t-only" if t else ""}" href="{h}">'
                 f'<span class="dn">{name}</span><span class="pw">{line}</span></a>')
     bands = "".join(
-        f'<section class="hb{" t-only" if all(x[4] for x in ts) else ""}" aria-label="{band}"><div class="hb-side"><b>{band}</b><span class="t-only">{what}</span></div>'
+        f'<section class="hb{" t-only" if all(x[4] for x in ts) else ""}" id="{("ch-" + band[0]) if band[0].isdigit() else band.lower().replace(" ", "-")}" aria-label="{band}"><div class="hb-side"><b>{band}</b><span class="t-only">{what}</span></div>'
         f'<div class="hb-tiles">{"".join(tile(*x) for x in ts)}</div></section>' for band, what, ts in HOME_BANDS)
     return f'<nav class="home-grid" aria-label="The site">{bands}</nav>'
 
@@ -611,6 +643,45 @@ def door_label(d):
     return DOOR[d][1]
 
 
+# Where a page sits (29 November 2026): the path in order, and the pages that are jump-offs from a step or a chapter.
+PATH = (["tools.html", "system.html", "progressions.html", "letters.html", "teams.html", "notations.html"]
+        + [f"steps/{n:02d}.html" for n in range(1, 33)] + ["derivations.html"])
+PATH_NAME = {"tools.html": "The path", "progressions.html": "The steps", "derivations.html": "Word families"}
+# a jump-off: the step it comes from (a number), or the page it sits behind
+JUMPS = {"silent-e.html": 9, "studies/hope.html": 9, "fv.html": 13, "fv-grid.html": "fv.html", "studies/fv.html": 13,
+         "studies/voice.html": "teams.html", "ablaut.html": 13, "parts.html": 13, "contractions.html": 27, "surprising.html": "derivations.html",
+         "studies.html": 16, "explorations.html": "tools.html", "about.html": "system.html"}
+
+
+def chapter_strip(p, pages, up):
+    """The strip under the header that says where a page sits: back and next along the path with the chapter between,
+    or, for a jump-off, the way back to the step it came from."""
+    title = {p2: t2 for p2, _, t2, _ in pages}
+    def name(q):
+        if q.startswith("steps/"): return f"Step {int(q[6:8])}"
+        return PATH_NAME.get(q) or html.escape(title.get(q, q).split(":")[0])
+    def chap(q):
+        if q.startswith("steps/"): return chapter_of(int(q[6:8]))
+        return {"letters.html": 1, "teams.html": 1, "notations.html": 1, "derivations.html": 7}.get(q)
+    if p in PATH:
+        i = PATH.index(p); c = chap(p)
+        back = f'<a class="cb" href="{up}{PATH[i - 1]}">&larr; {name(PATH[i - 1])}</a>' if i else '<span class="cb"></span>'
+        nxt = f'<a class="cn" href="{up}{PATH[i + 1]}">{name(PATH[i + 1])} &rarr;</a>' if i + 1 < len(PATH) else f'<a class="cn" href="{up}teachers.html">For teachers &rarr;</a>'
+        mid = (f'<a class="cc" href="{up}tools.html#ch-{c}">Chapter {c} &middot; {CHAPTER[c]}</a>' if c
+               else f'<a class="cc" href="{up}tools.html">Start here</a>')
+        return f'<nav class="chap" aria-label="Where this page sits"><div class="wrap">{back}{mid}{nxt}</div></nav>'
+    j = JUMPS.get(p) or (("derivations.html") if p.startswith("roots/") else None)
+    if j is None: return ""
+    if isinstance(j, int):
+        c = chapter_of(j)
+        return (f'<nav class="chap jump" aria-label="Where this page sits"><div class="wrap"><a class="cb" href="{up}steps/{j:02d}.html">&larr; Back to step {j}</a>'
+                f'<a class="cc" href="{up}tools.html#ch-{c}">A jump-off from chapter {c} &middot; {CHAPTER[c]}</a><span class="cn"></span></div></nav>')
+    c = chap(j)
+    mid = f'<a class="cc" href="{up}tools.html#ch-{c}">Part of chapter {c} &middot; {CHAPTER[c]}</a>' if c else '<span class="cc"></span>'
+    return (f'<nav class="chap jump" aria-label="Where this page sits"><div class="wrap"><a class="cb" href="{up}{j}">&larr; Back to {name(j)}</a>'
+            f'{mid}<span class="cn"></span></div></nav>')
+
+
 def finish(OUT, pages):
     """Every page built: put its breadcrumb where header() left <!--crumbs-->, mark its door as the current one, and
     tell a student who lands on a teachers' page that it's for teachers."""
@@ -648,7 +719,7 @@ def finish(OUT, pages):
         if d in TEACHERS and p not in BOARD_OK:
             notice = (f'<div class="for-teachers s-only"><div class="wrap"><p>This page is all details, so the board has nothing to show. To read it, pick Details at the top '
                        f'of the page, or go <a href="{up}index.html">back to the start</a>.</p></div></div>')
-        src = src.replace("<!--crumbs-->", crumbs, 1).replace("<!--after-head-->", notice, 1)
+        src = src.replace("<!--crumbs-->", crumbs, 1).replace("<!--after-head-->", notice + chapter_strip(p, pages, up), 1)
         if d:
             src = src.replace(f'data-door="{d}">', f'data-door="{d}" aria-current="{"page" if p == f"{d}.html" else "true"}">', 1)
         f.write_text(src, encoding="utf-8")
