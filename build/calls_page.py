@@ -85,8 +85,8 @@ RULED = {
     "A7": ("21 November", "The final e makes the i long and sends a vault, which lands beside the ee: elite, police, expertise."),
     "B5": ("29 November", "morph | ics. The swoop ends with the part, since both papers put the ph with the stressed syllable.",
            "Daniel Kahn&rsquo;s rules start a syllable with as many consonants as the language allows, but only in slow speech. "
-           "In ordinary speech, a consonant after a stressed vowel and before an unstressed one belongs to both syllables, as in "
-           "<i>happy</i> and <i>pony</i> "
+           "In ordinary speech, a consonant after a stressed vowel and before an unstressed one belongs to both syllables. "
+           "His examples are <i>happy</i> and <i>pony</i> "
            "(<a href=\"https://dspace.mit.edu/handle/1721.1/16397\"><i>Syllable-based Generalizations in English Phonology</i>, 1976</a>, pp. 47&ndash;51). "
            "John Wells goes further "
            "(<a href=\"https://www.phon.ucl.ac.uk/home/wells/syllabif\">&ldquo;Syllabification and allophony,&rdquo; 1990</a>). "
