@@ -33,8 +33,31 @@ SCRIPT = """<script>(() => {
     if (f.parts.length > 1) S.push({ show: [9], cap: 'The parts: ' + f.parts.map(it).join(' + ') + '.' });
     return S;
   }
+  // A word with parts is built first (28 November 2026): its base walked, each join with what changes struck through
+  // and the part added beside it, then the word's own walk. Each step carries its drawing (d).
+  let curD = null, cur = null;
+  function buildPlan(f) {
+    const own = plan(f).map(s => Object.assign(s, { d: f }));
+    if (!f.build) return own;
+    const S = [];
+    f.build.forEach(b => {
+      if (b.kind === 'walk') { const p = plan(b).map(s => Object.assign(s, { d: b })); p[0].cap = 'Start with ' + it(b.w) + '. ' + p[0].cap; S.push(...p); }
+      else S.push({ show: [], d: b, cap: b.kind === 'join' ? b.cap : it(b.w) + '.' });
+    });
+    own.shift();
+    own[0].cap = 'Now ' + it(cur.w) + '. ' + own[0].cap;
+    const last = own[own.length - 1]; if (f.sumtxt && last.show[0] === 9) last.cap = 'The parts: ' + f.sumtxt + '.';
+    return S.concat(own);
+  }
+  function setD(d) {
+    wstage.innerHTML = `<svg viewBox="0 0 ${d.W} ${d.H}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${d.svg}</svg>`;
+    wstage.querySelectorAll('line.nz4').forEach(l => { l.setAttribute('pathLength', '1'); l.classList.add('dr'); });
+    curD = d; wstage.getBoundingClientRect();
+  }
   function wapply() {
-    const shown = new Set(); wsteps.slice(0, wstep + 1).forEach(x => x.show.forEach(n => shown.add(n)));
+    if (wsteps[wstep].d !== curD) setD(wsteps[wstep].d);
+    let s0 = wstep; while (s0 > 0 && wsteps[s0 - 1].d === wsteps[wstep].d) s0--;      // the marks shown so far on this drawing
+    const shown = new Set(); wsteps.slice(s0, wstep + 1).forEach(x => x.show.forEach(n => shown.add(n)));
     const layer = el => +((el.getAttribute('class') || '').match(/nz(\\d)/) || [])[1];
     const els = [...wstage.querySelectorAll('[class*="nz"]')], fresh = els.filter(el => shown.has(layer(el)) && !el.classList.contains('on'));
     const mid = el => { const b = el.getBBox(); return b.x + b.width / 2; };
@@ -45,6 +68,7 @@ SCRIPT = """<script>(() => {
       if (on && fresh.includes(el)) {
         if (el.tagName === 'g') { const ts = [...el.querySelectorAll('text')]; ts.forEach(t => { t.style.transition = 'none'; t.style.opacity = '0'; }); el.getBBox();
           requestAnimationFrame(() => ts.forEach(t => { t.style.transition = 'opacity .4s ease ' + at(+t.getAttribute('x')); t.style.opacity = '1'; })); }
+        else if (el.classList.contains('tip') && el.previousElementSibling) el.style.transitionDelay = (parseFloat(el.previousElementSibling.style.transitionDelay || '0') + 0.8).toFixed(2) + 's';   // an arrowhead waits for its arc
         else el.style.transitionDelay = layer(el) === 4 ? (parseFloat(at(mid(el))) + 0.25).toFixed(2) + 's' : at(mid(el));
       }
       el.classList.toggle('on', on);
@@ -60,12 +84,10 @@ SCRIPT = """<script>(() => {
     let rec = cache[id];
     if (!rec) { try { rec = cache[id] = await (await fetch(up + 'walk/' + id + '.json')).json(); } catch (e) { return; } }
     const f = (rec.forms || [])[k] || (rec.forms || [])[0]; if (!f) return;
-    wstage.innerHTML = `<svg viewBox="0 0 ${f.W} ${f.H}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${f.svg}</svg>`;
-    wstage.querySelectorAll('line.nz4').forEach(l => { l.setAttribute('pathLength', '1'); l.classList.add('dr'); });
-    wstage.setAttribute('aria-label', 'The word ' + rec.w);
+    cur = rec; wstage.setAttribute('aria-label', 'The word ' + rec.w);
     dlg.querySelector('.top h2').textContent = 'Walk the word' + (f.gloss ? ' (' + f.gloss + ')' : '');
     dlg.querySelector('.open').href = up + 'walk.html?w=' + encodeURIComponent(rec.w);
-    wsteps = plan(f); wstep = 0; if (!dlg.open) dlg.showModal(); wstage.focus({ preventScroll: true }); wstage.getBoundingClientRect(); requestAnimationFrame(wapply);
+    wsteps = buildPlan(f); wstep = 0; curD = null; if (!dlg.open) dlg.showModal(); setD(wsteps[0].d); wstage.focus({ preventScroll: true }); requestAnimationFrame(wapply);
   }
   const wnext = d => { const n = Math.max(0, Math.min(wsteps.length - 1, wstep + d)); if (n !== wstep) { wstep = n; wapply(); } };
   // Swipe left for the next step, right to go back, as in the gym. Sideways locks the page; up or down scrolls as usual.

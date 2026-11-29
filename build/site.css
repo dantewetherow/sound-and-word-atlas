@@ -520,6 +520,7 @@ table.cw-table td:first-of-type { width: 46%; }
 .walk-stage svg .on { opacity: 1; }
 .walk-stage svg .dr { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.8s ease, opacity 0.2s ease; }
 .walk-stage svg .dr.on { stroke-dashoffset: 0; }
+.walk-stage svg .tip { transition: opacity 0.15s ease; }      /* an arrowhead comes on once its arc has drawn (the walk sets the delay) */
 /* Try it: the learner marks the word on the stage, with a mark picked from the tools; the site's marks can go underneath */
 .walk.trying .walk-cap, .walk.trying .walk-nav, .walk.trying.texting .walk-stage { display: none; }
 .walk.trying .walk-stage { touch-action: none; cursor: crosshair; -webkit-touch-callout: none; }
@@ -1262,6 +1263,7 @@ dialog.pwalk::backdrop { background: color-mix(in srgb, var(--ink) 45%, transpar
 .pwalk .wstage svg .on { opacity: 1; }
 .pwalk .wstage svg .dr { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .8s ease, opacity .2s ease; }
 .pwalk .wstage svg .dr.on { stroke-dashoffset: 0; }
+.pwalk .wstage svg .tip { transition: opacity .15s ease; }
 .pwalk .wstage.plain .nz5, .pwalk .wstage.plain .nz5 * { fill: var(--ink) !important; }
 .pwalk .gcap { text-align: center; font-size: clamp(1.05rem, 1.8vw, 1.3rem); min-height: 3em; margin: 0 auto; max-width: 52ch; }
 .pwalk .nav { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 8px; }
@@ -1275,3 +1277,10 @@ dialog.pwalk::backdrop { background: color-mix(in srgb, var(--ink) 45%, transpar
 @media (prefers-reduced-motion: reduce) { .pwalk .wstage svg * { transition: none !important; } }
 .pwalk .wstage:focus { outline: none; }
 .pwalk .wstage:focus-visible { outline: 2px solid var(--modal); outline-offset: 4px; border-radius: 12px; }
+
+/* a join in the walk (28 November 2026): what changes is struck through, then the part added fades in beside the word */
+.walk-stage svg .jx, .pwalk .wstage svg .jx { stroke-dasharray: 1; stroke-dashoffset: 1; animation: wjx .45s ease .35s forwards; }
+.walk-stage svg .ja, .pwalk .wstage svg .ja { opacity: 0; animation: wja .45s ease .9s forwards; }
+@keyframes wjx { to { stroke-dashoffset: 0; } }
+@keyframes wja { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .walk-stage svg .jx, .pwalk .wstage svg .jx { animation: none; stroke-dashoffset: 0; } .walk-stage svg .ja, .pwalk .wstage svg .ja { animation: none; opacity: 1; } }

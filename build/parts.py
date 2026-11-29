@@ -131,8 +131,11 @@ def bare(p): return p.strip("-")
 def shown(p): return html.escape(bare(p))
 
 
-def from_seams(word, pieces, known):
-    """Parts read off a code's seams, with the base put back where the join changed it. Returns (parts, joins)."""
+def from_seams(word, pieces, known, known_e=None):
+    """Parts read off a code's seams, with the base put back where the join changed it. Returns (parts, joins).
+    known_e: words that may be the base of a dropped e (known plus the words marked by rule, so cycling reads
+    cycl(e) + ing, 28 November 2026); a piece that is itself a known word keeps its spelling."""
+    known_e = known if known_e is None else known_e
     parts, joins = [], set()
     for i, p in enumerate(pieces):
         nxt = pieces[i + 1] if i + 1 < len(pieces) else ""
@@ -143,11 +146,30 @@ def from_seams(word, pieces, known):
         if not last and nxt[:1] in VOWELS:
             if len(p) > 2 and p[-1] == p[-2] and p[-1] not in VOWELS and (p[:-1] in known or p not in known):
                 parts.append(p[:-1] + f"+{p[-1]}"); joins.add("double"); continue
-            if p + "e" in known and p not in known: parts.append(p + "(e)"); joins.add("e-drop"); continue
+            if p + "e" in known_e and p not in known: parts.append(p + "(e)"); joins.add("e-drop"); continue
         if not last and p.endswith("i") and p[:-1] + "y" in known:
             parts.append(p[:-1] + "y>i"); joins.add("y-to-i"); continue
         parts.append(p)
     return parts, joins
+
+
+def fix_long(word, parts, LW, known_e):
+    """A base read off the seams as a word of its own when its vowel is marked long: hop + ed in hoped is hope with its e
+    dropped (the code's long mark on the o says so), so it becomes hop(e) + ed (28 November 2026)."""
+    if len(parts) < 2: return parts
+    try: p = LW.parse(word)
+    except Exception: return parts
+    longs = {m["col"] for m in p["marks"] if m["type"] == "macron"}
+    out, pos = [], 0
+    for i, part in enumerate(parts):
+        b = part.strip("-"); nxt = parts[i + 1].strip("-") if i + 1 < len(parts) else ""
+        plain = not any(c in part for c in "(+>") and not part.startswith("-") and not part.endswith("-")
+        if plain and nxt[:1] in VOWELS and b[-1:] not in VOWELS and (b + "e") in known_e:
+            vs = [k for k in range(pos, pos + len(b)) if word[k] in "aeiou"]
+            if vs and vs[-1] in longs and vs[-1] == pos + len(b) - 2:
+                part = b + "(e)"
+        out.append(part); pos += len(b)
+    return out
 
 
 def collect(X):
@@ -207,7 +229,9 @@ def collect(X):
         try: pieces = walk.facts(LW, w)["parts"]
         except Exception: continue
         if len(pieces) < 2: continue
-        parts, js = from_seams(w, pieces, known)
+        ke = known | {x.lower() for x in X.get("auto_codes", {})}
+        parts, js = from_seams(w, pieces, known, ke)
+        parts = fix_long(w, parts, LW, ke)
         add(w, parts, js)
     return words, means, root_means
 
@@ -386,7 +410,7 @@ def write(OUT, door_page, X):
         for p in d["parts"]:
             k, s = split_part(p)
             row.append({"s": s, "k": k, "r": int(index[k]["kind"] == "root"), "u": f"parts.html#{pid(k)}", "m": re.sub(r"<[^>]+>", "", html.unescape(root_means.get(k) or means.get(k, "")))})
-        sums[w] = {"parts": row, "mean": re.sub(r"<[^>]+>", "", html.unescape(d["mean"])), "home": d["home"]}
+        sums[w] = {"parts": row, "mean": re.sub(r"<[^>]+>", "", html.unescape(d["mean"])), "home": d["home"], "raw": d["parts"]}
     # for the popup on a word's sum (Words): each part's meaning and the words that share it
     pop = {k: {"m": root_means.get(k) or means.get(k, "") or (f"Latin <i>{ASSIM[k]}</i>, written another way" if k in ASSIM else ""),
                "u": f"parts.html#{pid(k)}", "w": sorted(w for w, _ in e["words"])} for k, e in index.items()}

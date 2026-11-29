@@ -38,6 +38,112 @@ def drawn(LW, word, F=80.0):
     return g, w, H
 
 
+# ------------------------------------------------------------------ building a word from its parts (28 November 2026)
+# Dante asked for the walk to build a word with more than one part from its base: walk cycle, then add -ing, with the e
+# that drops struck out, then walk cycling. A word's build is a list of stages that come before its own walk: the base,
+# walked mark by mark; each join, drawn with what changes struck through and the part added beside it; and any word on
+# the way that is marked (protect, protective, then protectively), drawn whole.
+
+def surface(p, last):
+    """How a part of a sum is spelled: whole where it ends a stretch (cycle), joined where another part follows (cycl)."""
+    b = p.strip("-")
+    if "+" in b: base, dbl = b.split("+", 1); return base if last else base + dbl
+    if "(e)" in b: return b.replace("(e)", "e") if last else b.replace("(e)", "")
+    if ">" in b:
+        base, d = b.split(">", 1)
+        if d == "i": return base if last else base[:-1] + "i"
+        if d == "ve": return base if last else base[:-2] + "ve"
+        if d == "v": return base if last else base[:-1] + "v"
+    return b
+
+
+def disp(p):
+    """A part as a sum names it, without its dashes or join: -at(e) is ate, carry>i is carry, hop+p is hop."""
+    return p.strip("-").replace("(e)", "e").split(">")[0].split("+")[0]
+
+
+def chunk(parts, i, j): return "".join(surface(parts[k], k == j - 1) for k in range(i, j))
+
+
+def join_notes(parts, j0, j1):
+    """What changes where suffixes parts[j0:j1] are added: the join on each part they follow."""
+    notes = []
+    for k in range(j0 - 1, j1 - 1):
+        b = parts[k].strip("-")
+        if "(e)" in b: n = "The <i>e</i> drops."
+        elif "+" in b: n = f"The <i>{b.split('+')[1]}</i> doubles."
+        elif b.endswith(">i"): n = "The <i>y</i> changes to <i>i</i>."
+        elif b.endswith((">ve", ">v")): n = "The <i>f</i> changes to <i>v</i>."
+        else: continue
+        if n not in notes: notes.append(n)
+    return notes
+
+
+def strike_at(part, word_len):
+    """The letter of a stretch that its last part changes when a suffix is added: the dropped e, the y, the f."""
+    b = part.strip("-")
+    if "(e)" in b or b.endswith(">i") or b.endswith(">v"): return word_len - 1
+    if b.endswith(">ve"): return word_len - 2
+    return None
+
+
+def join_svg(LW, a, parts, i, j, i2, j2, F=80.0):
+    """The stretch a, every mark on, with the letter its join changes struck through, and the parts added set beside it."""
+    pre = [disp(parts[k]) for k in range(i2, i)]
+    suf = [disp(parts[k]) for k in range(j, j2)]
+    if j2 > j and "+" in parts[j - 1]: suf = [parts[j - 1].split("+")[1]] + suf     # the doubled letter: hop + p + ing
+    fs = 0.8 * F; cw = 0.62 * fs
+    ptxt = " + ".join(pre) + " +" if pre else ""
+    stxt = "+ " + " + ".join(suf) if suf else ""
+    px = (len(ptxt) * cw + 0.25 * F) if pre else 0.0
+    g, wd, H = LW.svg_word(a, F, px, cls=False)
+    B = 1.44 * F
+    xs = [float(x) for x in re.findall(r'<text x="([\d.]+)" y="[\d.]+" fill=', re.search(r'<g font-family.*?</g>', g, re.S).group(0))]
+    k = strike_at(parts[j - 1], len(xs)) if j2 > j else None
+    out = [g]
+    if k is not None and k < len(xs):
+        x = xs[k]
+        out.append(f'<line class="jx" pathLength="1" x1="{x - 0.30 * F:.1f}" y1="{B + 0.08 * F:.1f}" x2="{x + 0.30 * F:.1f}" y2="{B - 0.70 * F:.1f}" stroke="var(--verb)" stroke-width="{0.07 * F:.1f}" stroke-linecap="round"/>')
+    if pre:
+        out.append(f'<text class="ja" x="{0.15 * F:.1f}" y="{B:.1f}" font-family="Lexend, system-ui, sans-serif" font-size="{fs:.1f}" fill="var(--modal)">{html.escape(ptxt)}</text>')
+    W = px + wd
+    if suf:
+        out.append(f'<text class="ja" x="{W:.1f}" y="{B:.1f}" font-family="Lexend, system-ui, sans-serif" font-size="{fs:.1f}" fill="var(--modal)">{html.escape(stxt)}</text>')
+        W += len(stxt) * cw + 0.3 * F
+    return "".join(out), round(W, 1), round(H, 1)
+
+
+def build_stages(LW, w, parts, can_draw, drawing):
+    """The stages before w's own walk, or [] where there is nothing to build from. can_draw(x): x is marked here.
+    drawing(x, fn): run fn with x's code in place (a word marked by rule lends its code while it's drawn)."""
+    n = len(parts)
+    bases = [k for k, p in enumerate(parts) if not p.startswith("-") and not p.endswith("-")]
+    if n < 2 or len(bases) != 1: return []
+    b = bases[0]
+    spans = sorted(((i, j) for i in range(0, b + 1) for j in range(b + 1, n + 1) if (i, j) != (0, n)), key=lambda t: (t[1] - t[0], -t[0]))
+    start = next(((i, j) for i, j in spans if can_draw(chunk(parts, i, j))), None)
+    if not start: return []
+    i, j = start
+    a = chunk(parts, i, j)
+    st = [drawing(a, lambda: {"kind": "walk", "w": a, **dict(zip(("svg", "W", "H"), drawn(LW, a))), **facts(LW, a)})]
+    st[0]["W"], st[0]["H"] = round(st[0]["W"], 1), round(st[0]["H"], 1)
+    while (i, j) != (0, n):
+        opts = ([(i, j + 1)] if j < n else []) + ([(i - 1, j)] if i > 0 else [])
+        nxt = next((o for o in opts if o == (0, n) or can_draw(chunk(parts, *o))), (0, n))
+        i2, j2 = nxt
+        added = [parts[k] for k in range(i2, i)] + [parts[k] for k in range(j, j2)]
+        cap = "Add " + " and ".join(f"<i>{html.escape(('-' if p.startswith('-') else '') + disp(p) + ('-' if p.endswith('-') else ''))}</i>" for p in added) + "."
+        notes = join_notes(parts, j, j2) if j2 > j else []
+        js = drawing(a, lambda: join_svg(LW, a, parts, i, j, i2, j2))
+        st.append({"kind": "join", "svg": js[0], "W": js[1], "H": js[2], "cap": " ".join([cap] + notes)})
+        i, j = i2, j2
+        a = chunk(parts, i, j)
+        if (i, j) != (0, n):
+            g, wd, H = drawing(a, lambda: LW.svg_word(a, 80.0, 0.0, cls=False))
+            st.append({"kind": "word", "w": a, "svg": g, "W": round(wd, 1), "H": round(H, 1)})
+    return st
+
+
 def facts(LW, word):
     """What the captions name: the units, the bars, the sounds, the syllables, the vowel marks, the jobs and the parts."""
     words = PAIRS.get(word) or HYPHENED.get(word) or (word,)
@@ -117,6 +223,17 @@ def write(OUT, door_page, X):
     elp = {w for L in X["elp"]["lists"].values() for w in L["words"]}
     d220 = {w for l in X["dolch"]["levels"] for w in l["words"]}
     nouns = X["dolch"]["nouns"]
+    def can_draw(x):
+        return (x in LW.W or x in AUTO) and x not in SC.UNMARKED and not SC.VARIANTS.get(x)
+    def drawing(x, fn):
+        u = with_code(x, AUTO[x]) if x not in LW.W and x in AUTO else None
+        try: return fn()
+        finally:
+            if u: u()
+    build_fail = []
+    import parts as PT
+    known = {x.lower() for x in LW.W} | {x.lower() for x in X["list_words"]}
+    known_e = known | {x.lower() for x in AUTO}
     (OUT / "walk").mkdir(exist_ok=True)
     for f in (OUT / "walk").glob("*.json"): f.unlink()
     index, skipped = [], []
@@ -151,6 +268,15 @@ def write(OUT, door_page, X):
                     out.append({"gloss": gloss, "svg": g, "W": round(wd, 1), "H": round(H, 1), **facts(LW, w)})
                 finally:
                     if u2: u2()
+            raw = (sum_ or {}).get("raw")
+            if not raw and len(out) == 1 and len(out[0]["parts"]) > 1:      # a word marked by rule: its parts from its seams
+                raw = PT.fix_long(w, PT.from_seams(w, out[0]["parts"], known, known_e)[0], LW, known_e)
+            if raw and len(out) == 1:                                       # build the word from its base, where the base is marked
+                try:
+                    bs = build_stages(LW, w, raw, can_draw, drawing)
+                except Exception as e:
+                    bs = []; build_fail.append((w, repr(e)))
+                if bs: out[0]["build"], out[0]["sumtxt"] = bs, " + ".join(f"<i>{PT.split_part(x)[1]}</i>" for x in raw)
         finally:
             for u in reversed(undo): u()
         links = list(where.get(w, []))
@@ -167,6 +293,7 @@ def write(OUT, door_page, X):
         if sum_: rec["sum"], rec["mean"] = sum_["parts"], sum_["mean"]
         (OUT / "walk" / f"{wid}.json").write_text(json.dumps(rec, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         index.append([w, wid])
+    if build_fail: print("walk builds that failed:", build_fail[:10])
     (OUT / "walk" / "index.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     body = f"""<section class="hero walk-hero"><div class="wrap">
@@ -232,7 +359,7 @@ WALK_JS = r"""<script>(() => {
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   const it = s => '<i>' + esc(s) + '</i>';
   const and = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
-  let index = [], word = null, form_ = 0, mode = root.dataset.mode0 || 'read', step = 0, steps = [];
+  let index = [], word = null, form_ = 0, mode = root.dataset.mode0 || 'read', step = 0, steps = [], curD = null;
   const params = new URLSearchParams(location.search);
   if (['read', 'spell', 'try'].includes(params.get('m'))) mode = params.get('m');
 
@@ -258,9 +385,31 @@ WALK_JS = r"""<script>(() => {
     }
     return S;
   }
+  // A word with parts is built first (28 November 2026): its base walked, then each join drawn with what changes struck
+  // through and the part added beside it, then the word's own walk. Each step carries its drawing (d).
+  function buildPlan(f) {
+    const own = plan(f).map(s => Object.assign(s, {d: f}));
+    if (mode !== 'read' || !f.build) return own;
+    const S = [];
+    f.build.forEach(b => {
+      if (b.kind === 'walk') { const p = plan(b).map(s => Object.assign(s, {d: b})); p[0].cap = 'Start with ' + it(b.w) + '. ' + p[0].cap; S.push(...p); }
+      else S.push({show: [], d: b, cap: b.kind === 'join' ? b.cap : it(b.w) + '.'});
+    });
+    own.shift();
+    own[0].cap = 'Now ' + it(word.w) + '. ' + own[0].cap;
+    const last = own[own.length - 1]; if (f.sumtxt && last.show[0] === 9) last.cap = 'The parts: ' + f.sumtxt + '.';
+    return S.concat(own);
+  }
+  function setD(d) {
+    stage.innerHTML = '<svg viewBox="0 0 ' + d.W + ' ' + d.H + '" role="img" aria-label="' + esc(d.w || word.w) + ', marked">' + d.svg + '</svg>';
+    stage.querySelectorAll('line.nz4').forEach(l => { l.setAttribute('pathLength', '1'); l.classList.add('dr'); });   // a bar draws across, left to right
+    curD = d; stage.getBoundingClientRect();
+  }
   function apply() {
     const shown = new Set(); let band = false;
-    steps.slice(0, step + 1).forEach(s => { s.show.forEach(n => shown.add(n)); band = !!s.band; });
+    if (steps[step] && steps[step].d && steps[step].d !== curD) setD(steps[step].d);
+    let s0 = step; while (s0 > 0 && steps[s0 - 1].d === steps[step].d) s0--;      // the marks shown so far on this drawing
+    steps.slice(s0, step + 1).forEach(s => { s.show.forEach(n => shown.add(n)); band = !!s.band; });
     // what comes on at this step comes on from left to right, a mark's place in the word setting its moment (SWEEP
     // seconds across the whole word), so a bond bar arrives with the sound circle under it; reading, a bar comes just
     // after its letters. What goes off goes at once.
@@ -278,7 +427,10 @@ WALK_JS = r"""<script>(() => {
           ts.forEach(t => { t.style.transition = 'none'; t.style.opacity = '0'; }); el.getBBox();
           requestAnimationFrame(() => ts.forEach(t => { t.style.transition = 'opacity 0.4s ease ' + at(+t.getAttribute('x')); t.style.opacity = '1'; }));
         } else {
-          const x = mid(el); el.style.transitionDelay = mode === 'read' && layer(el) === 4 ? (parseFloat(at(x)) + 0.25).toFixed(2) + 's' : at(x);
+          const x = mid(el), arc = el.classList.contains('tip') && el.previousElementSibling;
+          // an arrowhead waits for its arc (the path just before it) to finish drawing, then pops on
+          el.style.transitionDelay = arc ? (parseFloat(arc.style.transitionDelay || '0') + 0.8).toFixed(2) + 's'
+            : mode === 'read' && layer(el) === 4 ? (parseFloat(at(x)) + 0.25).toFixed(2) + 's' : at(x);
         }
       }
       el.classList.toggle('on', on);
@@ -304,8 +456,7 @@ WALK_JS = r"""<script>(() => {
     stage.innerHTML = '<svg viewBox="0 0 ' + f.W + ' ' + f.H + '" role="img" aria-label="' + esc(word.w) + (trying ? ', to mark' : ', marked') + '">' + f.svg + '</svg>';
     if (trying) { steps = []; step = 0; tryOpen(); return; }
     stage.classList.remove('plain');
-    stage.querySelectorAll('line.nz4').forEach(l => { l.setAttribute('pathLength', '1'); l.classList.add('dr'); });   // a bar draws across, left to right
-    steps = plan(f); step = 0; stage.getBoundingClientRect(); requestAnimationFrame(apply);
+    steps = buildPlan(f); step = 0; curD = null; setD(steps[0].d); requestAnimationFrame(apply);
     root.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
   }
   function show(w) {

@@ -382,10 +382,13 @@ def svg_word(word, F=80.0, x0=0.0, cls=True):
     takes = {m["from"] for m in p["marks"] if m["type"] == "vault"}    # vowels a vault lands on
     sends = {m["to"] for m in p["marks"] if m["type"] == "vault"}      # and vowels that send one
     dots = [{"x": mid(m["cols"]) + m.get("dx", 0) * F, "lo": min(m["cols"]), "hi": max(m["cols"]), "color": m["color"]} for m in p["marks"] if m["type"] == "dot"]
-    def arrow(x, y, dx, dy, size, sw, colour, layer):
+    def arrow(x, y, dx, dy, size, sw, colour, layer, tip=False):
+        """An arrowhead. tip: it ends an arc (a vault or a nudge), and carries the class tip so a walk can bring it in
+        once its arc has finished drawing (28 November 2026)."""
         d = math.hypot(dx, dy) or 1; dx, dy = dx / d, dy / d; th = 0.5; c, s = math.cos(th), math.sin(th)
         a = (x + size * (-dx * c + dy * s), y + size * (-dx * s - dy * c)); b = (x + size * (-dx * c - dy * s), y + size * (dx * s - dy * c))
-        return f'<path{k(layer)} d="M{f(a[0])} {f(a[1])} L{f(x)} {f(y)} L{f(b[0])} {f(b[1])}" fill="none" stroke="{colour}" stroke-width="{f(sw)}" stroke-linecap="round" stroke-linejoin="round"/>'
+        kk = f' class="nz{layer} tip"' if (cls and tip) else k(layer)
+        return f'<path{kk} d="M{f(a[0])} {f(a[1])} L{f(x)} {f(y)} L{f(b[0])} {f(b[1])}" fill="none" stroke="{colour}" stroke-width="{f(sw)}" stroke-linecap="round" stroke-linejoin="round"/>'
     for m in p["marks"]:                                    # boxes and seams sit behind the letters
         if m["type"] == "block":
             x1 = X(m["from"]) - max(0.30, INKX[p["letters"][m["from"]]["ch"]][0] + 0.075) * F     # the box clears the ink of a wide letter (the k of pick)
@@ -431,7 +434,7 @@ def svg_word(word, F=80.0, x0=0.0, cls=True):
             if m["from"] in over_cols: ex, ey = xt + 0.40 * F, B - 1.00 * F   # the vault lands beside the borrowed sound, not through it (elite)
             c1 = (xs - 0.04 * F, B - 1.40 * F); c2 = (ex + 0.41 * F, B - 1.40 * F)
             out.append(f'<path{k(8)} d="M{f(xs)} {f(ys)} C{f(c1[0])} {f(c1[1])} {f(c2[0])} {f(c2[1])} {f(ex)} {f(ey)}" fill="none" stroke="{BLUE}" stroke-width="{f(0.043 * F)}" stroke-linecap="round"/>')
-            out.append(arrow(ex, ey, ex - c2[0], ey - c2[1], 0.12 * F, 0.043 * F, BLUE, 8))
+            out.append(arrow(ex, ey, ex - c2[0], ey - c2[1], 0.12 * F, 0.043 * F, BLUE, 8, tip=True))
         elif t == "blockedvault":
             kb = ' class="nz8 bvx"' if cls else ""          # bvx: the blocked vault can be hidden site-wide (the switch on the Notations page)
             xv, bx = X(m["from"]), (X(m["blockFrom"]) + X(m["blockTo"])) / 2
@@ -441,14 +444,20 @@ def svg_word(word, F=80.0, x0=0.0, cls=True):
             d = 0.08 * F
             out.append(f'<path{kb} d="M{f(bx - d)} {f(yx - d)} L{f(bx + d)} {f(yx + d)} M{f(bx + d)} {f(yx - d)} L{f(bx - d)} {f(yx + d)}" fill="none" stroke="{RED}" stroke-width="{f(0.05 * F)}" stroke-linecap="round"/>')
         elif t == "nudge":
+            # Under the letters, from the vowel back to the c or g (tightened 28 November 2026). Where nothing hangs below the
+            # baseline between its ends, it dips just under the letters. Where a letter's tail (g, y, p, q, j) or a bond bar
+            # (the ei of ceiling, the dg of nudge) is in its way, it runs flatter, in the gap between the bar and the circles.
             sx, tx = X(m["from"]), X(m["to"]); d = 1 if sx > tx else -1
-            low = p["letters"][m["to"]]["ch"] in "gypqj"
-            y0, yd = (B + 0.20 * F, B + 0.50 * F) if not low else (B + 0.36 * F, B + 0.46 * F)
-            if any(b["type"] == "blendbar" and b["from"] <= m["to"] <= b["to"] for b in p["marks"]):
-                y0, yd = B + 0.45 * F, B + 0.55 * F             # the g of a boxed dg has a bar under it: the nudge runs below the bar
+            lo_c, hi_c = min(m["from"], m["to"]), max(m["from"], m["to"])
+            tails = any(p["letters"][c]["ch"] in "gypqj" for c in range(lo_c, hi_c + 1))
+            barred = any(b["type"] == "blendbar" and b["from"] <= hi_c and b["to"] >= lo_c for b in p["marks"])
             a, b = sx - d * 0.07 * F, tx + d * 0.08 * F          # from under the vowel to under the c or g, clear of a cone
+            if barred or tails:
+                y0, yd = B + 0.405 * F, B + 0.475 * F
+            else:
+                y0, yd = B + 0.17 * F, B + 0.45 * F
             out.append(f'<path{k(8)} d="M{f(a)} {f(y0)} Q{f((a + b) / 2)} {f(yd)} {f(b)} {f(y0)}" fill="none" stroke="{BLUE}" stroke-width="{f(0.043 * F)}" stroke-linecap="round"/>')
-            out.append(arrow(b, y0, b - (a + b) / 2, y0 - yd, 0.11 * F, 0.043 * F, BLUE, 8))
+            out.append(arrow(b, y0, b - (a + b) / 2, y0 - yd, (0.09 if barred or tails else 0.11) * F, 0.043 * F, BLUE, 8, tip=True))
     for d in dots:
         out.append(f'<circle{k(1)} cx="{f(d["x"])}" cy="{f(B + 0.56 * F)}" r="{f(0.072 * F)}" fill="{INK}"/>')
         if d["color"] != "consonant":
@@ -517,7 +526,7 @@ def svg_one_mark(word, mark, F=58.0, label=None, css_height=None):
     if mark in ("schwa", "says"):                     # the small text over a vowel: the ə, or the sound it borrows
         tx = re.findall(r'<text class="nz6(?: ovr)?"[^>]*>[^<]+</text>', g)
         keep = [t for t in tx if (t.endswith(">ə</text>")) == (mark == "schwa")]
-        body = "".join(re.sub(r' class="nz\d"', "", e) for e in keep) + re.sub(r' class="nz5"', "", letters)
+        body = "".join(re.sub(r' class="nz\d[^"]*"', "", e) for e in keep) + re.sub(r' class="nz5"', "", letters)
         style = f' style="width:{wd:.0f}px;max-width:100%;height:auto"' if css_height is None else f' style="height:{css_height}px;width:auto;max-width:100%"'
         return f'<svg class="nz one-mark" viewBox="0 0 {wd:.0f} {H:.0f}" role="img" aria-label="{label or word}"{style}>' + body + "</svg>"
     if mark == "r":                                   # the red bar, and the one circle under it
@@ -529,7 +538,7 @@ def svg_one_mark(word, mark, F=58.0, label=None, css_height=None):
         keep = bars + [e for e in els if layer(e) in ("nz1", "nz2") and under(e)]
     else:
         keep = [e for e in els if test[mark](e)]
-    body = "".join(re.sub(r' class="nz\d"', "", e) for e in keep) + re.sub(r' class="nz5"', "", letters)
+    body = "".join(re.sub(r' class="nz\d[^"]*"', "", e) for e in keep) + re.sub(r' class="nz5"', "", letters)
     label = label or f"{word}, with only its {mark} marks"
     style = f' style="width:{wd:.0f}px;max-width:100%;height:auto"' if css_height is None else f' style="height:{css_height}px;width:auto;max-width:100%"'
     return f'<svg class="nz one-mark" viewBox="0 0 {wd:.0f} {H:.0f}" role="img" aria-label="{label}"{style}>' + body + "</svg>"
