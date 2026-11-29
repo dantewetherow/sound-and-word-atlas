@@ -156,6 +156,7 @@ def write(OUT, door_page, X):
 <h3>Why v takes an e</h3>
 <p>In old English words, a final v sound appeared only after a final vowel was lost. <i>Five</i> and <i>twelve</i> come from the inflected <i>f&iacute;fe</i> and <i>twelfe</i>, not from <i>f&iacute;f</i> and <i>twelf</i> (Upward and Davidson, p. 42). <i>Of</i> never had a vowel after its f, and it is still spelled with f.</p>
 <p>Until the 1600s, u and v were one letter. So writers put an e after a final v, in <i>have</i> and <i>love</i> as much as in French words (Upward and Davidson, p. 165). Scragg (p. 80) puts v with z and the th of <i>seethe</i>: letters that never end a word in standard spelling.</p>
+<p>The history of the e, with final v beside it, is in the article <a href="silent-e.html">Silent e</a>.</p>
 <p>The part stays the same and its sound shifts as it joins an ending: that is <a href="system.html#sys-morphophonemics">morphophonemics</a>. In <i>sign</i> and <i>signal</i> the spelling holds still while the sound moves. Here the spelling moves with it, because English has a letter for each sound.</p>
 <h3>Sources</h3>
 <ul class="src">{src}</ul>
