@@ -1586,36 +1586,57 @@ AUG = {
 # Allen and Greenough, section 15.6: scriptus for scribtus, b unvoiced to p before t. scribble's sum is scrib(e)+b + le:
 # the e of scribe drops and the b doubles before -le, so the matrix for scribe holds it.
 SKRIBH_ROADS = [("Latin <i>scrībere</i>, to write: first, to scratch marks", "write", [("scribe", "scribe")]),
-                ("its past form <i>scrīptus</i>", "written", [("script", "script")])]
+                ("its past form <i>scrīptus</i>", "written", [("script", "script")]),
+                ("Old English <i>scrīfan</i>, taken from Latin early", "to set down a penance", [("shrive", "shrive")])]
 SKRIBH_CLUSTERS = [
     {"key": "scribe", "label": "scribe", "spells": ["scribe"], "head": "write",
      "road": "Latin <i>scrībere</i>, to write, through French and straight from Latin; <i>scribble</i> from Medieval Latin <i>scrībillāre</i>",
-     "note": "Read against scribe, <i>scribble</i> shows two changes: the e is gone and the b is doubled, which keeps the i short. "
-             "The matrix shows the parts; the joins are the lesson to work out.",
+     "note": "The verbs keep scribe, with a long i and a silent e. Read against scribe, <i>scribble</i> shows two changes: the e is gone "
+             "and the b is doubled, which keeps the i short. The matrix shows the parts; the joins are the lesson to work out.",
      "groups": [
-         [("scribe", ["scribe"], "someone who writes things out by hand"), ("scribes", ["scribe", "-s"], "more than one scribe")],
+         [("scribe", ["scribe"], "someone who writes things out by hand; to mark a line by scratching"), ("scribes", ["scribe", "-s"], "more than one scribe"),
+          ("scribal", ["scrib(e)", "-al"], "having to do with scribes or copying by hand")],
          [("scribble", ["scrib(e)+b", "-le"], "write or draw quickly, in messy marks"),
           ("scribbler", ["scrib(e)+b", "-l(e)", "-er"], "someone who scribbles")],
          [("describe", ["de-", "scribe"], "write down: tell what something is like"), ("described", ["de-", "scrib(e)", "-ed"], "told what it was like"),
-          ("describing", ["de-", "scrib(e)", "-ing"], "telling what it is like")],
+          ("describing", ["de-", "scrib(e)", "-ing"], "telling what it is like"), ("describable", ["de-", "scrib(e)", "-able"], "able to be described"),
+          ("indescribable", ["in-", "de-", "scrib(e)", "-able"], "too great or too strange to describe")],
          [("prescribe", ["pre-", "scribe"], "write before: set down what to do, as a doctor does"),
-          ("subscribe", ["sub-", "scribe"], "write under: sign up"), ("subscriber", ["sub-", "scrib(e)", "-er"], "someone who signs up")],
-         [("inscribe", ["in-", "scribe"], "write in: cut words into stone or metal"), ("circumscribe", ["circum-", "scribe"], "draw a line around")],
+          ("proscribe", ["pro-", "scribe"], "write in public as forbidden: ban")],
+         [("subscribe", ["sub-", "scribe"], "write under: sign up"), ("subscriber", ["sub-", "scrib(e)", "-er"], "someone who signs up")],
+         [("inscribe", ["in-", "scribe"], "write in: cut words into stone or metal"), ("inscribed", ["in-", "scrib(e)", "-ed"], "cut in as words")],
+         [("transcribe", ["tran-", "scribe"], "write across: copy out from one form into another"),
+          ("transcriber", ["tran-", "scrib(e)", "-er"], "someone who transcribes"),
+          ("circumscribe", ["circum-", "scribe"], "draw a line around: set limits to")],
      ]},
     {"key": "script", "label": "script", "spells": ["script"], "head": "written",
      "road": "Latin <i>scrīptus</i>, written, the past form of <i>scrībere</i>, and <i>scrīptūra</i>, a writing",
      "note": "Latin&rsquo;s b became p before the t of the past form. So the verbs have scribe and the nouns script: "
-             "<i>describe</i>, <i>description</i>.",
+             "<i>describe</i>, <i>description</i>. In script the i is short: two consonants close it.",
      "groups": [
-         [("script", ["script"], "writing; the words of a play"), ("scripture", ["script", "-ure"], "a holy writing")],
+         [("script", ["script"], "writing; the words of a play"), ("scripts", ["script", "-s"], "more than one script"),
+          ("scripted", ["script", "-ed"], "planned word for word"), ("unscripted", ["un-", "script", "-ed"], "not planned: made up on the spot")],
+         [("scripture", ["script", "-ure"], "a holy writing")],
          [("description", ["de-", "script", "-ion"], "words that describe"), ("descriptive", ["de-", "script", "-ive"], "that describes")],
-         [("prescription", ["pre-", "script", "-ion"], "a doctor&rsquo;s written order"),
-          ("subscription", ["sub-", "script", "-ion"], "a signing up"), ("inscription", ["in-", "script", "-ion"], "words cut into stone or metal")],
+         [("prescription", ["pre-", "script", "-ion"], "a doctor&rsquo;s written order"), ("prescriptive", ["pre-", "script", "-ive"], "that sets down what to do")],
+         [("subscription", ["sub-", "script", "-ion"], "a signing up"), ("subscript", ["sub-", "script"], "a small letter or number written low, as the 2 of H&#8322;O"),
+          ("superscript", ["super-", "script"], "a small letter or number written high, as the 2 of x&sup2;")],
+         [("inscription", ["in-", "script", "-ion"], "words cut into stone or metal")],
+         [("transcript", ["tran-", "script"], "a written copy"), ("transcription", ["tran-", "script", "-ion"], "the act of copying out; a written copy")],
+         [("conscript", ["con-", "script"], "someone written onto the list for the army"), ("conscription", ["con-", "script", "-ion"], "the writing of people onto that list")],
          [("manuscript", ["manu", "script"], "written by hand"), ("postscript", ["post-", "script"], "written after: the PS of a letter"),
           ("nondescript", ["non-", "de-", "script"], "hard to describe: plain")],
      ]},
+    {"key": "shrive", "label": "shrive", "spells": ["shrive"], "head": "set down a penance",
+     "road": "Old English <i>scrīfan</i>, to decree, to set down a penance: Latin <i>scrībere</i>, taken into English before the Normans came",
+     "note": "An old borrowing, said the English way: sc became sh, as in <i>ship</i> and <i>shall</i>. It is rare now.",
+     "groups": [
+         [("shrive", [], "hear someone&rsquo;s confession and set a penance: an old word", "")],
+     ]},
 ]
 for _k, _v in {"pre-": "before: Latin <i>prae</i>", "circum-": "around: Latin <i>circum</i>", "post-": "after: Latin <i>post</i>",
+               "tran-": "across: Latin <i>trans-</i>, its s dropped before the s of scribe and script",
+               "super-": "above, over: Latin <i>super</i>",
                "non-": "not: Latin <i>n&omacr;n</i>", "-le": "an ending of verbs: in <i>scribble</i>, from Medieval Latin <i>scr&imacr;bill&amacr;re</i>"}.items():
     PARTS.setdefault(_k, _v)
 ROOT_PARTS.update({
@@ -1652,6 +1673,19 @@ SKRIBH = {
           "short, as in <i>nibble</i> and <i>pebble</i>. The site writes the sum scrib(e) + b + le, so <i>scribble</i> sits in "
           "the scribe matrix with the rest of the family."],
          [("scribe", "the i long: a vault from the e"), ("scribble", "scrib(e) + b + le: the i short behind bb")]),
+        ("trans", "transcribe: one s, not two",
+         ["<i>Transcribe</i> is trans + scribe, but it has one s. Where trans- meets a part that starts with s, the two s&rsquo;s "
+          "are written once: <i>transcribe</i>, <i>transcript</i>, <i>transcription</i>. The sum writes the prefix tran-, the "
+          "form it takes here, as <i>collect</i> writes col- for com-."],
+         [("transcribe", "tran + scribe"), ("transcript", "tran + script")]),
+        ("cut", "Writing that was cut",
+         ["The root meant to cut, and the first writing was cut: &ldquo;the original notion is of carving marks in stone, wood, "
+          "etc.&rdquo; (Etymonline, <i>script</i>). The sense is still there. A woodworker&rsquo;s scribe is a pointed tool. To "
+          "scribe a board is to mark a line on it by scratching (Indo-European Lexicon). "
+          "An <i>inscription</i> is cut into stone.",
+          "The Germanic and Celtic words for write come from <i>scrībere</i> too (Etymonline): German <i>schreiben</i> is one. "
+          "Old English took it as <i>scrīfan</i>, to set down a penance, which gives the old word <i>shrive</i>."],
+         [("scribe", "a writer, and a tool that scratches a line"), ("inscription", "words cut in")]),
         ("vowel", "Long i, short i",
          ["In <i>scribe</i> and <i>describe</i> the i spells its name: the silent e sends a vault back to it. In <i>script</i> "
           "and <i>description</i> two consonants follow the i, and it is short. The part changes its spelling, and the vowel "
@@ -1666,9 +1700,10 @@ SKRIBH = {
                 "<b>describe</b> has a b. <b>description</b> has a p.",
                 "<b>manu + script</b>: written by hand."],
     "uc": "the family follows Etymonline (<i>script</i>), the Indo-European Lexicon and Merriam-Webster, read on 28 November 2026. "
-          "Next: <i>transcribe</i> and <i>transcript</i>, where trans- and scribe share one s, and <i>ascribe</i> and <i>conscript</i>.",
+          "Its words are placed on the steps where their patterns are taught (steps 6, 9, 13, 15, 17, 18, 30 and 31). Next: "
+          "<i>ascribe</i>, where ad- loses its d, and <i>scrivener</i>.",
     "label": "Root family: *skribh-",
-    "desc": "A family of scribe and script: the root *skribh-, to cut, and scribe, scribble, describe, prescribe, subscribe, script, description, manuscript and the rest, with the b that becomes p before t.",
+    "desc": "A family of scribe and script: the root *skribh-, to cut, and scribe, scribble, describe, prescribe, subscribe, transcribe, script, description, prescription, transcript, manuscript and the rest, with the b that becomes p before t, a matrix for each, and shrive.",
 }
 ROOTS = [LEG, HAP, DEUK, SEM, MED, LEUK, PER, SIGN, STEG, FORM, AUG, SKRIBH]
 
@@ -1781,11 +1816,11 @@ def clusters_html(R):
 <p class="sub">{("The root came into English " + doors.NUMBER[len(R["roads"])].lower() + " ways, each with its own spellings.") if len(R["roads"]) > 1 else "The base came into English one way, with one spelling."} This is the time-lapse, or <a href="../definitions.html#def-diachronic">diachronic</a>, view.{" Pick a spelling to see its words." if len(R["clusters"]) > 1 else ""}</p>
 <div class="roads-wrap"><table class="roads"><thead><tr><th>From</th><th>Meaning</th><th>Spellings in English</th></tr></thead><tbody>{roads}</tbody></table></div>
 </div></section>
-<section class="about t-only cx" aria-labelledby="fam-h"><div class="wrap">
+<section class="about cx" aria-labelledby="fam-h"><div class="wrap">
 <h2 id="fam-h">The family, spelling by spelling</h2>
-<p class="sub">Each word is written as a <a href="../definitions.html#def-word-sum">word sum</a>: the root&rsquo;s spelling in red, the parts that join it on either side. Tap any part to see what it means and which other words carry it. Each word links to its history in Etymonline.</p>
-<div class="mx-switch" role="radiogroup" aria-label="View"><button type="button" role="radio" aria-checked="true" data-v="sums">Word sums</button><button type="button" role="radio" aria-checked="false" data-v="matrix">Matrix</button></div>
-<p class="sub mx-note">The matrix is Melvyn Ramsden&rsquo;s, as Pete Bowers uses it in structured word inquiry. One base sits in the middle, with the parts found beside it on either side. Build a path left to right, skipping any box, then check whether it makes a word.</p>
+<p class="sub t-only">Each word is written as a <a href="../definitions.html#def-word-sum">word sum</a>: the root&rsquo;s spelling in red, the parts that join it on either side. Tap any part to see what it means and which other words carry it. Each word links to its history in Etymonline.</p>
+<div class="mx-switch t-only" role="radiogroup" aria-label="View"><button type="button" role="radio" aria-checked="true" data-v="sums">Word sums</button><button type="button" role="radio" aria-checked="false" data-v="matrix">Matrix</button></div>
+<p class="sub mx-note t-only">The matrix is Melvyn Ramsden&rsquo;s, as Pete Bowers uses it in structured word inquiry. One base sits in the middle, with the parts found beside it on either side. Build a path left to right, skipping any box, then check whether it makes a word.</p>
 <nav class="cchips" role="tablist" aria-label="The root&rsquo;s spellings">{chips}</nav>
 <div class="cpanels">{"".join(panels)}</div>
 <div class="pcard" hidden aria-live="polite"></div>

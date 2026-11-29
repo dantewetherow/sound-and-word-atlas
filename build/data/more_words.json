@@ -147,7 +147,8 @@
    "yell",
    "pass",
    "boss",
-   "dress"
+   "dress",
+   "script"
   ]
  },
  "9": {
@@ -191,6 +192,10 @@
    [
     "cut",
     "cute"
+   ],
+   [
+    "script",
+    "scribe"
    ]
   ],
   "words": [
@@ -201,7 +206,11 @@
    "tape",
    "cave",
    "wave",
-   "save"
+   "save",
+   "describe",
+   "inscribe",
+   "subscribe",
+   "prescribe"
   ]
  },
  "10": {
@@ -353,6 +362,14 @@
    [
     "box",
     "boxes"
+   ],
+   [
+    "script",
+    "scripts"
+   ],
+   [
+    "scribe",
+    "scribes"
    ]
   ],
   "words": [
@@ -367,7 +384,8 @@
    "crying",
    "trying",
    "frying",
-   "fished"
+   "fished",
+   "scripted"
   ]
  },
  "14": {
@@ -429,6 +447,14 @@
    [
     "planed",
     "planned"
+   ],
+   [
+    "describe",
+    "describing"
+   ],
+   [
+    "subscribe",
+    "subscriber"
    ]
   ],
   "words": [
@@ -445,7 +471,9 @@
    "stony",
    "lacy",
    "icy",
-   "hoping"
+   "hoping",
+   "described",
+   "inscribed"
   ]
  },
  "16": {
@@ -495,6 +523,10 @@
    [
     "noble",
     "nibble"
+   ],
+   [
+    "scribe",
+    "scribble"
    ]
   ],
   "words": [
@@ -552,7 +584,8 @@
    "mind",
    "blind",
    "grind",
-   "behind"
+   "behind",
+   "postscript"
   ]
  },
  "19": {
@@ -1002,7 +1035,33 @@
    "restart",
    "recheck",
    "reheat",
-   "renew"
+   "renew",
+   "unscripted"
+  ]
+ },
+ "31": {
+  "pairs": [
+   [
+    "describe",
+    "description"
+   ],
+   [
+    "prescribe",
+    "prescription"
+   ],
+   [
+    "subscribe",
+    "subscription"
+   ],
+   [
+    "inscribe",
+    "inscription"
+   ]
+  ],
+  "words": [
+   "descriptive",
+   "prescriptive",
+   "transcription"
   ]
  }
 }

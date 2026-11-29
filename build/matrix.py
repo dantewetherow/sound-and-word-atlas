@@ -214,7 +214,7 @@ JS = """<script>(() => {
     const set = v => { cx.classList.toggle('mtxview', v === 'matrix'); bs.forEach(b => b.setAttribute('aria-checked', b.dataset.v === v));
       try { localStorage.setItem('familyview', v); } catch (e) {} };
     bs.forEach(b => b.addEventListener('click', () => set(b.dataset.v)));
-    let v = 'sums'; try { v = localStorage.getItem('familyview') || 'sums'; } catch (e) {}
+    let v = 'matrix'; try { v = localStorage.getItem('familyview') || 'matrix'; } catch (e) {}   // the matrix first (28 November 2026)
     set(v);
   });
 })();</script>"""

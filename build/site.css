@@ -1292,3 +1292,7 @@ dialog.pwalk::backdrop { background: color-mix(in srgb, var(--ink) 45%, transpar
 /* Show ours sits just under its button, above the learner's word, so the eye reads down from ours to theirs (28 November 2026) */
 .walk-main > .try-ours { margin: 0 0 10px; }
 .walk-main > .try-open { margin: 0 0 8px; }
+
+/* the family pages on the board (28 November 2026): the matrices show, the word sums and the teachers' notes don't */
+html[data-view="student"] .cx:not(.mtxview) .mtx { display: block; }
+html[data-view="student"] .cx .cgroup, html[data-view="student"] .cx .pcard, html[data-view="student"] .cx .cnote, html[data-view="student"] .cx .rh { display: none; }
