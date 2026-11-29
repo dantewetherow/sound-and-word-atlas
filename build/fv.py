@@ -2,7 +2,7 @@
 wife, wives; knife, knives; life, lives; leaf, leaves; wolf, wolves; loaf, loaves; strife and strive.
 
 Every -ves plural in Swan's Practical English Usage list is here (calf, elf, half, knife, leaf, life, loaf, self, sheaf,
-shelf, thief, wife, wolf), with the four that go both ways (dwarf, hoof, scarf, wharf) and the -f words that just add
+shelf, thief, wife, wolf), with the five that go both ways (dwarf, hoof, scarf, turf, wharf) and the -f words that just add
 s. Then the noun-verb pairs (half, halve; belief, believe; strife, strive), the th and s words that make the same
 change where the spelling can't show it (bath, bathe; house, houses), and of beside off.
 
@@ -27,6 +27,7 @@ CODES = {
     "shelves": "g.sh s.e c.lv + e0 c.s ; box 2 ; bv 3>2",
     "hoof": "c.h t.oo c.f", "hooves": "c.h t.oo c.v + e0 c.s", "hoofs": "c.h t.oo c.f + c.s",
     "scarves": "c.sc r.ar c.v + e0 c.s", "scarfs": "c.sc r.ar c.f + c.s",
+    "turf": "c.t r.ur c.f", "turves": "c.t r.ur c.v + e0 c.s", "turfs": "c.t r.ur c.f + c.s",
     "wharf": "k.wh r.ar c.f", "wharves": "k.wh r.ar c.v + e0 c.s", "wharfs": "k.wh r.ar c.f + c.s",
     "dwarf": "c.dw r.ar c.f", "dwarfs": "c.dw r.ar c.f + c.s", "dwarves": "c.dw r.ar c.v + e0 c.s",
     "roofs": "c.r t.oo c.f + c.s", "chief": "g.ch t.ie c.f", "chiefs": "g.ch t.ie c.f + c.s",
@@ -46,11 +47,11 @@ SUMS = {w: [s + ">ve", "-s"] for s, w in [("knife", "knives"), ("wife", "wives")
 SUMS.update({w: [s + ">v", "-es"] for s, w in [
     ("leaf", "leaves"), ("loaf", "loaves"), ("sheaf", "sheaves"), ("thief", "thieves"), ("wolf", "wolves"), ("calf", "calves"),
     ("half", "halves"), ("elf", "elves"), ("self", "selves"), ("shelf", "shelves"), ("hoof", "hooves"), ("scarf", "scarves"),
-    ("wharf", "wharves"), ("dwarf", "dwarves")]})
+    ("wharf", "wharves"), ("dwarf", "dwarves"), ("turf", "turves")]})
 # The site's leaves and wolves (from the flsz deck) put the seam before the s; their sums put it before the e of -es.
 # Rule 15 goes with the sum, as in helped and goes, and the box with helped's.
 RULED = {"leaves": "c.l t.ea c.v + e0 c.s", "wolves": "c.w b.o c.lv + e0 c.s ; says 1 ʊ ; box 2 ; bv 3>2"}
-SUMS.update({w: [w[:-1], "-s"] for w in ("hoofs", "scarfs", "wharfs", "dwarfs", "roofs", "chiefs", "beliefs", "proofs", "safes",
+SUMS.update({w: [w[:-1], "-s"] for w in ("hoofs", "turfs", "scarfs", "wharfs", "dwarfs", "roofs", "chiefs", "beliefs", "proofs", "safes",
                                           "cliffs", "reefs", "mouths", "paths")})
 LIVE_VERB = {"live": "c.l s.i c.v e0", "lives": "c.l s.i c.v e0 + c.s"}     # the verb, drawn here only: the site's live is long
 
@@ -68,11 +69,11 @@ SETS = [
      [[("wolf", ""), ("wolves", "wol(f&rarr;v) + es")], [("calf", ""), ("calves", "cal(f&rarr;v) + es")], [("half", ""), ("halves", "hal(f&rarr;v) + es")],
       [("elf", ""), ("elves", "el(f&rarr;v) + es")], [("self", ""), ("selves", "sel(f&rarr;v) + es")], [("shelf", ""), ("shelves", "shel(f&rarr;v) + es")]]),
     ("Both ways", "These have two plurals. Either one is right.",
-     "Swan finds <i>hooves</i>, <i>scarves</i> and <i>wharves</i> more common than the -fs forms. <i>Dwarfs</i> came first; J. R. R. Tolkien&rsquo;s <i>dwarves</i> spread the other.",
+     "Swan finds <i>hooves</i>, <i>scarves</i> and <i>wharves</i> more common than the -fs forms. Upward and Davidson add <i>turves</i> beside <i>turfs</i>. <i>Dwarfs</i> came first; J. R. R. Tolkien&rsquo;s <i>dwarves</i> spread the other.",
      [[("hoof", ""), ("hooves", ""), ("hoofs", "")], [("scarf", ""), ("scarves", ""), ("scarfs", "")],
-      [("wharf", ""), ("wharves", ""), ("wharfs", "")], [("dwarf", ""), ("dwarfs", ""), ("dwarves", "")]]),
+      [("wharf", ""), ("wharves", ""), ("wharfs", "")], [("turf", ""), ("turves", ""), ("turfs", "")], [("dwarf", ""), ("dwarfs", ""), ("dwarves", "")]]),
     ("Just add s", "These keep the f and add s.",
-     "<i>Chief</i> came from French after the change, so it never had it. <i>Roof</i> is Old English, and it adds s now anyway. The Toronto Maple Leafs keep the f because it&rsquo;s a team&rsquo;s name.",
+     "<i>Chief</i> came from French after the change, so it never had it. <i>Roof</i> is Old English: <i>rooves</i> is recorded in the 1400s, and <i>roofs</i> is often said with v, but it is spelled with f. The Toronto Maple Leafs keep the f because it&rsquo;s a team&rsquo;s name.",
      [[("roof", ""), ("roofs", "")], [("chief", ""), ("chiefs", "")], [("belief", ""), ("beliefs", "")], [("proof", ""), ("proofs", "")],
       [("safe", ""), ("safes", "")], [("cliff", ""), ("cliffs", "")], [("reef", ""), ("reefs", "")]]),
 ]
@@ -87,6 +88,8 @@ QUIET = ("th and s do it too", "Th and s spell both sounds, so the spelling stay
           [("house", ""), ("houses", "")], [("mouth", ""), ("mouths", "")], [("path", ""), ("paths", "")]])
 
 SOURCES = [
+    ("D. G. Scragg, <i>A History of English Spelling</i> (1974), pp. 13&ndash;14 and 79&ndash;81", None),
+    ("Christopher Upward and George Davidson, <i>The History of English Spelling</i> (2011), pp. 42&ndash;43 and 164&ndash;65", "https://onlinelibrary.wiley.com/doi/book/10.1002/9781444342994"),
     ("Michael Swan, <i>Practical English Usage</i>: irregular and special plurals",
      "https://learnercraft.github.io/docugrammar/english-grammar/peu/peu_entries/grammar/nouns-and-noun-phrases-agreement/irregular-and-special-plurals"),
     ("Old English phonology: f, th and s voiced between voiced sounds", "https://en.wikipedia.org/wiki/Old_English_phonology"),
@@ -118,7 +121,7 @@ def write(OUT, door_page, X):
              fig("lives", "the frog lives here", 46, "The verb: short i, from <i>live</i>, like <i>give</i>.", code=LIVE_VERB["lives"]))
     of = fig("of", "", 46, "Said with a v, spelled with an f, the Old English way.") + fig("off", "", 46, "Said with an f: the ff shows it.")
     toc = "".join(f'<a href="#{i}">{h}</a>' for i, (h, *_) in zip(ids, SETS)) + '<a href="#verbs">Noun f, verb v</a><a href="#th-s">th and s</a><a href="#of">of and off</a>'
-    src = "".join(f'<li><a href="{u}">{t}</a></li>' for t, u in SOURCES)
+    src = "".join(f'<li><a href="{u}">{t}</a></li>' if u else f'<li>{t}</li>' for t, u in SOURCES)
     body = f"""<section class="hero"><div class="wrap">
 <p class="eyebrow t-only"><a href="explorations.html">Explorations</a></p>
 <h1>From f to v</h1>
@@ -150,6 +153,9 @@ def write(OUT, door_page, X):
 <h2>Why: one sound with two forms</h2>
 <p>Old English most likely had one f sound with two forms. It was said f at the start and end of a word, and v between voiced sounds after a stressed syllable. Both were written f, and th and s worked the same way. So <i>&#267;ealf</i>, calf, ended in f, and its plural <i>&#267;ealfru</i> was said with a v.</p>
 <p>Endings with a vowel put the f between voiced sounds, and it was said v. By Middle English, f and v were separate sounds, and the spellings came to show the v. Words that came in later, like <i>chief</i> from French, never had the change. The pattern is still alive enough to spread: <i>dwarves</i>.</p>
+<h3>Why v takes an e</h3>
+<p>In old English words, a final v sound appeared only after a final vowel was lost. <i>Five</i> and <i>twelve</i> come from the inflected <i>f&iacute;fe</i> and <i>twelfe</i>, not from <i>f&iacute;f</i> and <i>twelf</i> (Upward and Davidson, p. 42). <i>Of</i> never had a vowel after its f, and it is still spelled with f.</p>
+<p>Until the 1600s, u and v were one letter. So writers put an e after a final v, in <i>have</i> and <i>love</i> as much as in French words (Upward and Davidson, p. 165). Scragg (p. 80) puts v with z and the th of <i>seethe</i>: letters that never end a word in standard spelling.</p>
 <p>The part stays the same and its sound shifts as it joins an ending: that is <a href="system.html#sys-morphophonemics">morphophonemics</a>. In <i>sign</i> and <i>signal</i> the spelling holds still while the sound moves. Here the spelling moves with it, because English has a letter for each sound.</p>
 <h3>Sources</h3>
 <ul class="src">{src}</ul>

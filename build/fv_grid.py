@@ -1,5 +1,5 @@
 """The f and v grid (28 November 2026): fv-grid.html, beside From f to v in Explorations. Every f word that can turn to v
-(28 words in six clusters), by plural, verb forms, adjectives and related words, with the findings, the breaks and the
+(29 words in six clusters; turf added 28 November from Upward and Davidson), by plural, verb forms, adjectives and related words, with the findings, the breaks and the
 sources. First published as a private page for Dante to look at; posted here at his request the same day.
 
 The body, with its data and script, is fv_grid_body.html: each cell is "text|note", with [f] and [v] marking the
