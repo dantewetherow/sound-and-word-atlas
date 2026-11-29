@@ -120,14 +120,16 @@ def word_cells(group, F, seen=None):
         tag = ""
         if seen is not None and w not in seen:
             seen.add(w); tag = f' id="{doors.word_id(w)}"'
+        # data-walk: tap the word to walk it in a pop-up (popwalk.py, 28 November 2026); data-form picks a variant's drawing
+        wk = lambda k=0: f' data-walk="{doors.word_id(w)}" data-w="{html.escape(w)}"{f" data-form={k}" if k else ""} tabindex="0" role="button"'
         if w in SC.VARIANTS:
             for k, (code, gloss) in enumerate(SC.VARIANTS[w]):
-                cells.append(f'<figure class="word"{tag if k == 0 else ""}>{svg_of(w, F, code, f"{w}, as in {gloss}, marked")}<figcaption>{html.escape(gloss)}</figcaption></figure>')
+                cells.append(f'<figure class="word"{tag if k == 0 else ""}{wk(k)} aria-label="Walk the word {html.escape(w)}, as in {html.escape(gloss)}">{svg_of(w, F, code, f"{w}, as in {gloss}, marked")}<figcaption>{html.escape(gloss)}</figcaption></figure>')
         elif w in SC.UNMARKED or w not in LW.W:
             cells.append(f'<figure class="word unmarked"{tag}><span class="plain" style="font-size:{F:.0f}px">{html.escape(w)}</span>'
                          f'<figcaption>(under construction)</figcaption></figure>')
         else:
-            cells.append(f'<figure class="word"{tag}>{svg_of(w, F)}</figure>')
+            cells.append(f'<figure class="word"{tag}{wk()} aria-label="Walk the word {html.escape(w)}">{svg_of(w, F)}</figure>')
     return cells
 
 def page(title, body, depth, desc):
@@ -254,6 +256,7 @@ def new_marks(m):
     return md(m)
 
 # ------------------------------------------------------------------ step pages
+import popwalk
 for i, s in enumerate(STEPS):
     n = s["n"]; band = s["band"]
     prev_s = STEPS[i - 1] if i else None; next_s = STEPS[i + 1] if i + 1 < N else None
@@ -341,7 +344,7 @@ for i, s in enumerate(STEPS):
 <h1 class="t-only">{md(s['title'])}</h1>
 <h1 class="s-only s-step">Step {n}</h1>
 {draft}
-<p class="board t-only"><a href="?view=board">Open this step on the board</a>: the words big, the notes hidden.</p>
+<p class="board t-only"><a href="?view=board">Open this step on the board</a>: the words big, without the notes. Tap any word to walk it, a mark at a time.</p>
 </div>
 <div class="plate">
 <section class="words" aria-label="The step's words, marked">
@@ -354,7 +357,9 @@ for i, s in enumerate(STEPS):
 </div>
 {pn}
 </main>
-{footer(1)}"""
+{popwalk.DIALOG}
+{footer(1)}
+{popwalk.SCRIPT}"""
     t = f"Step {n}: {plain(s['title'])}"
     (OUT / "steps" / fname(n)).write_text(page(t, body, 1, f"{t}: a step on the path, a lesson in reading and spelling."), encoding="utf-8")
 

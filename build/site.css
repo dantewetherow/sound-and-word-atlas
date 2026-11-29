@@ -1246,3 +1246,32 @@ body.mfs-on { overflow: hidden; }
 /* the board pointer's switch in the header (27 November 2026); pointer.py draws the ring */
 .ptr-btn { font: inherit; font-size: 0.8rem; line-height: 1; padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--soft); cursor: pointer; }
 .ptr-btn:focus-visible { outline: 2px solid var(--modal); outline-offset: 2px; }
+
+/* the pop-up word walk on the step pages (28 November 2026); popwalk.py has the script. Tap a marked word to walk it. */
+figure.word[data-walk] { cursor: pointer; border-radius: 10px; }
+figure.word[data-walk]:hover { background: color-mix(in srgb, var(--modal) 8%, transparent); }
+figure.word[data-walk]:focus-visible { outline: 2px solid var(--modal); outline-offset: 3px; }
+dialog.pwalk { border: 1px solid var(--line); border-radius: 18px; background: var(--card); color: var(--ink); padding: 18px 18px 14px; width: min(94vw, 980px); }
+dialog.pwalk::backdrop { background: color-mix(in srgb, var(--ink) 45%, transparent); }
+.pwalk .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.pwalk .top h2 { margin: 0; font-size: 1.3rem; font-weight: 600; }
+.pwalk .x { font: inherit; cursor: pointer; border: 1px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 999px; min-height: 44px; padding: 6px 18px; }
+.pwalk .wstage { display: grid; place-items: center; padding: 10px 0; cursor: pointer; min-height: 40vh; touch-action: pan-y pinch-zoom; -webkit-user-select: none; user-select: none; }
+.pwalk .wstage svg { width: auto; max-width: 100%; height: min(46vh, 380px); }
+.pwalk .wstage svg [class*="nz"], .pwalk .wstage svg .wt { opacity: 0; transition: opacity .45s ease; }
+.pwalk .wstage svg .on { opacity: 1; }
+.pwalk .wstage svg .dr { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .8s ease, opacity .2s ease; }
+.pwalk .wstage svg .dr.on { stroke-dashoffset: 0; }
+.pwalk .wstage.plain .nz5, .pwalk .wstage.plain .nz5 * { fill: var(--ink) !important; }
+.pwalk .gcap { text-align: center; font-size: clamp(1.05rem, 1.8vw, 1.3rem); min-height: 3em; margin: 0 auto; max-width: 52ch; }
+.pwalk .nav { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 8px; }
+.pwalk .nav button { font: inherit; font-size: 1rem; cursor: pointer; border: 1px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 999px; min-height: 48px; padding: 8px 22px; }
+.pwalk .nav .next { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.pwalk .nav button[disabled] { opacity: .4; cursor: default; }
+.pwalk .dots { display: flex; gap: 6px; }
+.pwalk .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+.pwalk .dots i.done { background: var(--soft); } .pwalk .dots i.now { background: var(--modal); }
+.pwalk .more { text-align: center; margin: 10px 0 0; font-size: 0.9rem; }
+@media (prefers-reduced-motion: reduce) { .pwalk .wstage svg * { transition: none !important; } }
+.pwalk .wstage:focus { outline: none; }
+.pwalk .wstage:focus-visible { outline: 2px solid var(--modal); outline-offset: 4px; border-radius: 12px; }

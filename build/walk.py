@@ -97,6 +97,11 @@ def write(OUT, door_page, X):
                 w = w.strip()
                 if w and not any(l["t"] == f"Step {st['n']}" for l in where.get(w, [])):
                     where.setdefault(w, []).append({"t": f"Step {st['n']}, contrast", "u": f"steps/{st['n']:02d}.html"})
+    more = json.loads((pathlib.Path(__file__).resolve().parent / "data" / "more_words.json").read_text(encoding="utf-8"))
+    for n, m in more.items():                # the steps' More words, so each can pop up in a walk (28 November 2026)
+        for w in [x for g in m["pairs"] for x in g] + m["words"]:
+            if not any(l["t"].startswith(f"Step {n}") for l in where.get(w, [])):
+                where.setdefault(w, []).append({"t": f"Step {n}, more words", "u": f"steps/{int(n):02d}.html#more"})
     fam = {}
     for w, u, label in X.get("roots", []):   # the families behind Derivations, for their words that are drawn
         fam.setdefault(w, []).append({"t": label, "u": u})
