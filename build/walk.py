@@ -47,7 +47,7 @@ def drawn(LW, word, F=80.0):
 def surface(p, last):
     """How a part of a sum is spelled: whole where it ends a stretch (cycle), joined where another part follows (cycl)."""
     b = p.strip("-")
-    if "+" in b: base, dbl = b.split("+", 1); return base if last else base + dbl
+    if "+" in b: base, dbl = b.split("+", 1); return base.replace("(e)", "e") if last else base.replace("(e)", "") + dbl
     if "(e)" in b: return b.replace("(e)", "e") if last else b.replace("(e)", "")
     if ">" in b:
         base, d = b.split(">", 1)
@@ -70,12 +70,12 @@ def join_notes(parts, j0, j1):
     notes = []
     for k in range(j0 - 1, j1 - 1):
         b = parts[k].strip("-")
-        if "(e)" in b: n = "The <i>e</i> drops."
-        elif "+" in b: n = f"The <i>{b.split('+')[1]}</i> doubles."
-        elif b.endswith(">i"): n = "The <i>y</i> changes to <i>i</i>."
-        elif b.endswith((">ve", ">v")): n = "The <i>f</i> changes to <i>v</i>."
-        else: continue
-        if n not in notes: notes.append(n)
+        ns = []
+        if "(e)" in b: ns.append("The <i>e</i> drops.")
+        if "+" in b: ns.append(f"The <i>{b.split('+')[1]}</i> doubles.")
+        if b.endswith(">i"): ns.append("The <i>y</i> changes to <i>i</i>.")
+        if b.endswith((">ve", ">v")): ns.append("The <i>f</i> changes to <i>v</i>.")
+        notes += [n for n in ns if n not in notes]
     return notes
 
 
@@ -100,13 +100,26 @@ def join_svg(LW, a, parts, i, j, i2, j2, F=80.0):
     g, wd, H = LW.svg_word(a, F, px, cls=False)
     xs = [float(x) for x in re.findall(r'<text x="([\d.]+)" y="[\d.]+" fill=', re.search(r'<g font-family.*?</g>', g, re.S).group(0))]
     k = strike_at(parts[j - 1], len(xs)) if j2 > j else None
+    last = parts[j - 1].strip("-") if j2 > j else ""
+    rep = "i" if last.endswith(">i") else "v" if last.endswith((">v", ">ve")) else ""
+    late = ' style="animation-delay:{}s"'
+    if rep and k is not None and k < len(xs):      # the struck letter will go: it carries jo, so it can fade out
+        n = [0]
+        def tag(m):
+            n[0] += 1
+            return m.group(0).replace("<text ", '<text class="jo" ', 1) if n[0] - 1 == k else m.group(0)
+        g = re.sub(r'<text x="[\d.]+" y="[\d.]+" fill="[^"]+">', tag, g, count=len(xs))
     out = [g]
     if k is not None and k < len(xs):
         x = xs[k]
-        out.append(f'<line class="jx" pathLength="1" x1="{x - 0.30 * F:.1f}" y1="{B + 0.08 * F:.1f}" x2="{x + 0.30 * F:.1f}" y2="{B - 0.70 * F:.1f}" stroke="var(--verb)" stroke-width="{0.07 * F:.1f}" stroke-linecap="round"/>')
-    seam = lambda x: (f'<line class="js" x1="{x:.1f}" y1="{B - 0.95 * F:.1f}" x2="{x:.1f}" y2="{B + 0.46 * F:.1f}" stroke="var(--modal)" '
+        out.append(f'<line class="jx{" jo" if rep else ""}" pathLength="1" x1="{x - 0.30 * F:.1f}" y1="{B + 0.08 * F:.1f}" x2="{x + 0.30 * F:.1f}" y2="{B - 0.70 * F:.1f}" stroke="var(--verb)" stroke-width="{0.07 * F:.1f}" stroke-linecap="round"/>')
+        if rep:                                       # y to i, f to v: once struck, the letter goes and its replacement takes its place
+            fill = re.findall(r'<text[^>]*x="[\d.]+" y="[\d.]+" fill="([^"]+)">', g)[k]
+            out.append(f'<text class="jr" x="{x:.1f}" y="{B:.1f}" font-family="Lexend, system-ui, sans-serif" font-size="{F:.1f}" text-anchor="middle" fill="{fill}">{rep}</text>')
+    sd, ad = (late.format(1.65), late.format(2.05)) if rep else ("", "")     # with a replacement, the seam and the part wait for it
+    seam = lambda x: (f'<line class="js"{sd} x1="{x:.1f}" y1="{B - 0.95 * F:.1f}" x2="{x:.1f}" y2="{B + 0.46 * F:.1f}" stroke="var(--modal)" '
                       f'stroke-width="{0.03 * F:.1f}" stroke-dasharray="{0.057 * F:.1f} {0.057 * F:.1f}"/>')
-    letters = lambda x0, txt: "".join(f'<text class="ja" x="{x0 + S * n:.1f}" y="{B:.1f}" font-family="Lexend, system-ui, sans-serif" '
+    letters = lambda x0, txt: "".join(f'<text class="ja"{ad} x="{x0 + S * n:.1f}" y="{B:.1f}" font-family="Lexend, system-ui, sans-serif" '
                                       f'font-size="{F:.1f}" text-anchor="middle" fill="var(--ink)">{html.escape(ch)}</text>' for n, ch in enumerate(txt))
     x = (xs[0] - S) if xs else 0.0
     for part in reversed(pre):                                # prefixes, right to left from the word: seam, then the part

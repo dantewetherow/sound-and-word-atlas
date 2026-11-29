@@ -64,6 +64,8 @@ PAGES = [
     ("surprising.html", "parts", "Surprising connections", "Words from one root that no longer look related: experiment, pirate and fear; gold and yellow; two and twig; educate, tug and team; sign and seal."),
     ("roots/per.html", "parts", "*per-: to try, to risk", "A word study: experiment and experience, two words that were one, with expert, peril, pirate, empirical and fear."),
     ("roots/sign.html", "parts", "sign: a mark", "A base family: why sign keeps a g that signal says, with design, assign, signature, signify and seal."),
+    ("roots/aug.html", "parts", "*aug-: to increase", "A root family: author, authority, authorship, authorize, augment and auction, with eke, wax and nickname, and the h that came into author."),
+    ("roots/skribh.html", "parts", "*skribh-: to cut", "A root family: scribe, scribble, describe and prescribe; script, description and manuscript, and why the b becomes p."),
     ("roots/hap.html", "parts", "hap: chance, luck", "A base family: happy, happen, mishap and haphazard, and why happy has two p's and mishap one."),
     ("derivations.html", "parts", "Roots and their sources", "Where words come from, and the sources the roots cite."),
     ("teachers.html", "teachers", "For teachers", "To print and present, connections to programs, and the reasons and sources."),

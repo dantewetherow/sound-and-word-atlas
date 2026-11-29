@@ -1479,13 +1479,207 @@ FORM = {
 ROOTS = [LEG, HAP, DEUK, SEM, MED, LEUK, PER, SIGN, STEG, FORM]
 
 
+# ------------------------------------------------------------------ *aug-: author (28 November 2026)
+# Dante asked for a family around author (authority, authorship and the rest), with its root. Sources: Etymonline
+# (author: Latin auctor, "one who causes to grow", from augere, PIE *aug- (1) "to increase"; the th spelling from the
+# early 1400s, on a Medieval Latin model that wrongly took the word for Greek), the Indo-European Lexicon (*aug-:
+# author, authority, authorize, auction, augment, eke, wax, waist, nickname), and Upward and Davidson (2011): the h
+# first appears in the 1500s (aucthor), and not until 1617 is it recorded as said (p. 160); a spelling pronunciation,
+# as in anthem, theatre and throne (p. 192).
+AUG_ROADS = [("Latin <i>augēre</i>, to increase, and its past form <i>auctus</i>", "to make grow", [("author", "author"), ("aug", "aug, auct")]),
+             ("Old English <i>ēacian</i> and <i>weaxan</i>", "to increase, to grow", [("eke", "eke, wax")])]
+AUG_CLUSTERS = [
+    {"key": "author", "label": "author", "spells": ["author"], "head": "one who makes something grow: a maker, a writer",
+     "road": "Latin <i>auctor</i>, one who makes something grow, from <i>auctus</i>, the past form of <i>augēre</i>; through Old French <i>autor</i>. The h came in later",
+     "note": "The part is author every time. Before -ity the beat moves onto its second syllable (au-THOR-i-ty), and the au goes weak, but the spelling holds.",
+     "groups": [
+         [("author", ["author"], "someone who makes something; a writer"), ("authors", ["author", "-s"], "more than one author"),
+          ("authored", ["author", "-ed"], "wrote"), ("coauthor", ["co-", "author"], "an author who writes with another")],
+         [("authorship", ["author", "-ship"], "the fact of being the author: who wrote it")],
+         [("authority", ["author", "-ity"], "the right to decide; someone whose word can be trusted"),
+          ("authorities", ["author", "-ity>i", "-es"], "the people in charge")],
+         [("authorize", ["author", "-ize"], "give the right to: allow officially"), ("authorized", ["author", "-iz(e)", "-ed"], "allowed officially"),
+          ("unauthorized", ["un-", "author", "-iz(e)", "-ed"], "not allowed officially"),
+          ("authorization", ["author", "-iz(e)", "-ation"], "official permission")],
+     ]},
+    {"key": "aug", "label": "aug, auct", "spells": ["aug", "auct"], "head": "increase",
+     "road": "Latin <i>augēre</i>, to increase, and <i>auctiō</i>, an increase",
+     "note": "Latin&rsquo;s g became c before the t of the past form: <i>augēre</i>, <i>auctus</i>. The same change is in <a href=\"steg.html\">*(s)teg-</a>.",
+     "groups": [
+         [("augment", ["aug", "-ment"], "make bigger; add to"), ("augmentation", ["aug", "-ment", "-ation"], "an increase")],
+         [("auction", ["auct", "-ion"], "a sale where the price grows with each bid")],
+     ]},
+    {"key": "eke", "label": "eke, wax", "spells": ["eke", "wax"], "head": "grow, add to",
+     "road": "Old English <i>ēacian</i>, to increase, and <i>weaxan</i>, to grow: the root on its Germanic road, never through Latin",
+     "note": "This <i>wax</i> is the one the moon does when it grows. The wax of a candle is a different word.",
+     "groups": [
+         [("eke", ["eke"], "add to, a little at a time: eke out"), ("wax", ["wax"], "grow, as the moon waxes")],
+         [("waist", [], "the middle of the body; Old English, from the root&rsquo;s sense of growing"),
+          ("nickname", [], "an added name: an <i>ekename</i>, heard as <i>a nekename</i>")],
+     ]},
+]
+for _k, _v in {"co-": "together, with: Latin <i>co-</i>, a form of <i>com-</i>",
+               "-ship": "the state or role of being: Old English <i>-scipe</i>"}.items():
+    PARTS.setdefault(_k, _v)
+ROOT_PARTS.update({
+    "author": "one who makes something grow: Latin <i>auctor</i>",
+    "aug": "increase: Latin <i>augēre</i>",
+    "auct": "increased: Latin <i>auctus</i>, the past form of <i>augēre</i>",
+    "eke": "add to, increase: Old English <i>ēacian</i>",
+    "wax": "grow: Old English <i>weaxan</i>",
+})
+AUG = {
+    "slug": "aug", "root": "*aug-", "gloss": "to increase", "kind": "a root family",
+    "h1_s": "*aug- means &lsquo;to increase&rsquo;",
+    "lead": "To increase, to make grow. Latin made <i>augēre</i>, to increase, and from its past form <i>auctus</i>, <i>auctor</i>: "
+            "one who makes something grow, a founder, a maker (Etymonline). English took it through French as <i>autour</i>, and "
+            "later put an h in it. An <i>author</i> makes a book; an <i>authority</i> has the right that comes from being the "
+            "source. The same root came into English a second way, through Old English: <i>eke</i> and <i>wax</i>.",
+    "drawn": ("authority", "authority, marked: author + ity, with the beat on thor and the au weak"),
+    "sources": [("Etymonline, <i>author</i>", "https://www.etymonline.com/word/author"),
+                ("Indo-European Lexicon, *aug-, after Pokorny", "https://lrc.la.utexas.edu/lex/master/0139"),
+                ("Christopher Upward and George Davidson, <i>The History of English Spelling</i> (2011), pp. 160 and 192", "https://onlinelibrary.wiley.com/doi/book/10.1002/9781444342994")],
+    "roads": AUG_ROADS, "clusters": AUG_CLUSTERS, "parts": PARTS, "root_parts": ROOT_PARTS,
+    "extra": [
+        ("th", "The h in author",
+         ["Latin wrote <i>auctor</i>, and French <i>autor</i>, with no h. English had <i>autour</i> and <i>autorite</i>. The h "
+          "first appears in the 1500s, in forms such as <i>aucthor</i> (Upward and Davidson, p. 160). Writers copied a Medieval "
+          "Latin spelling that wrongly took the word for Greek, mixing it up with <i>authentic</i> (Etymonline).",
+          "For a while the h was only written. The first sign that anyone said it as th comes in 1617 (Upward and Davidson, "
+          "p. 160). Today everyone does: the spelling changed the sound. <i>Anthem</i>, <i>theatre</i> and <i>throne</i> did "
+          "the same (p. 192)."],
+         [("author", "the h written from the 1500s, said from the 1600s"), ("authority", "the same h")]),
+        ("beat", "The beat moves in authority",
+         ["Say them: AU-thor, AU-thor-ship, au-THOR-i-ty, AU-thor-ize. Most endings leave the beat on au. <i>-ity</i> puts it "
+          "on the syllable just before it, so in <i>authority</i> it moves to thor, and the au goes weak.",
+          "The spelling doesn&rsquo;t change: author is in every word. <i>Formality</i> on the <a href=\"form.html\">form page</a> "
+          "does the same."],
+         [("author", "AU-thor"), ("authority", "au-THOR-i-ty")]),
+        ("grow", "An author makes something grow",
+         ["Etymonline glosses <i>auctor</i> as one who causes to grow. A Latin <i>auctor</i> could be a founder, a maker or a "
+          "leader, as well as a writer. An <i>auction</i> grows too: Latin <i>auctiō</i> was an increase, and the price "
+          "increases with each bid.",
+          "<i>Nickname</i> is the root on its English road. Old English had <i>ēaca</i>, an addition, and Middle English "
+          "<i>ekename</i>, an added name. <i>An ekename</i> was heard as <i>a nekename</i>, and the n moved (Indo-European "
+          "Lexicon)."],
+         [("auction", "auct + ion: an increase"), ("eke", "add to")]),
+    ],
+    "students": ["author", "authority", "authorize", "coauthor", "augment", "auction"],
+    "s_lead": "These words are built on <b>author</b>. An author makes something grow.",
+    "s_pair": [("author", "Someone who makes something: a writer."), ("authority", "The right to decide.")],
+    "s_paras": ["Say them: AU-thor, au-THOR-i-ty. The beat moves; the part stays <b>author</b>.",
+                "<b>co + author</b>: an author who writes with another.",
+                "Long ago, <b>author</b> had no h. Writers added it later.",
+                "An <b>auction</b> grows: the price goes up with each bid."],
+    "uc": "the family follows Etymonline (<i>author</i>), the Indo-European Lexicon (*aug-) and Upward and Davidson, read on 28 "
+          "November 2026. Next: <i>augur</i> and <i>inaugurate</i>, whose link to the root is less certain, and <i>auxiliary</i>.",
+    "label": "Root family: *aug-",
+    "desc": "A family of author: the root *aug-, to increase, and author, authority, authorship, authorize, coauthor, augment and auction, with the h that came into author in the 1500s and the beat that moves in authority.",
+}
+
+
+# ------------------------------------------------------------------ *skribh-: scribe and script (28 November 2026)
+# Dante asked for the scribe and scribble family, a matrix for scribe that includes scribble, and its root. Sources:
+# Etymonline (script: Latin scribere, PIE *skribh- "to cut, separate, sift"; "the original notion is of carving marks
+# in stone, wood, etc."), the Indo-European Lexicon, (s)ker- 4, which files the family under *sker-, to cut;
+# Merriam-Webster (scribble: Middle English scriblen, Medieval Latin scribillare, from scribere; 15th century), and
+# Allen and Greenough, section 15.6: scriptus for scribtus, b unvoiced to p before t. scribble's sum is scrib(e)+b + le:
+# the e of scribe drops and the b doubles before -le, so the matrix for scribe holds it.
+SKRIBH_ROADS = [("Latin <i>scrībere</i>, to write: first, to scratch marks", "write", [("scribe", "scribe")]),
+                ("its past form <i>scrīptus</i>", "written", [("script", "script")])]
+SKRIBH_CLUSTERS = [
+    {"key": "scribe", "label": "scribe", "spells": ["scribe"], "head": "write",
+     "road": "Latin <i>scrībere</i>, to write, through French and straight from Latin; <i>scribble</i> from Medieval Latin <i>scrībillāre</i>",
+     "note": "Read against scribe, <i>scribble</i> shows two changes: the e is gone and the b is doubled, which keeps the i short. "
+             "The matrix shows the parts; the joins are the lesson to work out.",
+     "groups": [
+         [("scribe", ["scribe"], "someone who writes things out by hand"), ("scribes", ["scribe", "-s"], "more than one scribe")],
+         [("scribble", ["scrib(e)+b", "-le"], "write or draw quickly, in messy marks"),
+          ("scribbler", ["scrib(e)+b", "-l(e)", "-er"], "someone who scribbles")],
+         [("describe", ["de-", "scribe"], "write down: tell what something is like"), ("described", ["de-", "scrib(e)", "-ed"], "told what it was like"),
+          ("describing", ["de-", "scrib(e)", "-ing"], "telling what it is like")],
+         [("prescribe", ["pre-", "scribe"], "write before: set down what to do, as a doctor does"),
+          ("subscribe", ["sub-", "scribe"], "write under: sign up"), ("subscriber", ["sub-", "scrib(e)", "-er"], "someone who signs up")],
+         [("inscribe", ["in-", "scribe"], "write in: cut words into stone or metal"), ("circumscribe", ["circum-", "scribe"], "draw a line around")],
+     ]},
+    {"key": "script", "label": "script", "spells": ["script"], "head": "written",
+     "road": "Latin <i>scrīptus</i>, written, the past form of <i>scrībere</i>, and <i>scrīptūra</i>, a writing",
+     "note": "Latin&rsquo;s b became p before the t of the past form. So the verbs have scribe and the nouns script: "
+             "<i>describe</i>, <i>description</i>.",
+     "groups": [
+         [("script", ["script"], "writing; the words of a play"), ("scripture", ["script", "-ure"], "a holy writing")],
+         [("description", ["de-", "script", "-ion"], "words that describe"), ("descriptive", ["de-", "script", "-ive"], "that describes")],
+         [("prescription", ["pre-", "script", "-ion"], "a doctor&rsquo;s written order"),
+          ("subscription", ["sub-", "script", "-ion"], "a signing up"), ("inscription", ["in-", "script", "-ion"], "words cut into stone or metal")],
+         [("manuscript", ["manu", "script"], "written by hand"), ("postscript", ["post-", "script"], "written after: the PS of a letter"),
+          ("nondescript", ["non-", "de-", "script"], "hard to describe: plain")],
+     ]},
+]
+for _k, _v in {"pre-": "before: Latin <i>prae</i>", "circum-": "around: Latin <i>circum</i>", "post-": "after: Latin <i>post</i>",
+               "non-": "not: Latin <i>n&omacr;n</i>", "-le": "an ending of verbs: in <i>scribble</i>, from Medieval Latin <i>scr&imacr;bill&amacr;re</i>"}.items():
+    PARTS.setdefault(_k, _v)
+ROOT_PARTS.update({
+    "scribe": "write: Latin <i>scrībere</i>",
+    "script": "written: Latin <i>scrīptus</i>",
+    "manu": "by hand: Latin <i>manus</i>, a hand",
+})
+SKRIBH = {
+    "slug": "skribh", "root": "*skribh-", "gloss": "to cut, to separate", "kind": "a root family",
+    "h1_s": "*skribh- means &lsquo;to cut&rsquo;",
+    "lead": "To cut. Latin made <i>scrībere</i>, to write, and the first writing was cut: &ldquo;the original notion is of carving "
+            "marks in stone, wood, etc.&rdquo; (Etymonline). A <i>scribe</i> writes; to <i>describe</i> is to write down; a "
+            "<i>script</i> is written. The verbs keep scribe and the nouns take script, from the past form <i>scrīptus</i>. "
+            "<i>Scribble</i> came in the 1400s from Medieval Latin <i>scrībillāre</i>.",
+    "drawn": ("description", "description, marked: de + script + ion, with the t and the i of -ion spelling sh"),
+    "sources": [("Etymonline, <i>script</i>", "https://www.etymonline.com/word/script"),
+                ("Indo-European Lexicon, (s)ker- 4, after Pokorny", "https://lrc.la.utexas.edu/lex/master/1742"),
+                ("Merriam-Webster, <i>scribble</i>", "https://www.merriam-webster.com/dictionary/scribble"),
+                ("Allen and Greenough&rsquo;s <i>New Latin Grammar</i>, &sect;15.6: scrīptus for scrībtus (Dickinson College Commentaries)", "https://dcc.dickinson.edu/node/26546")],
+    "roads": SKRIBH_ROADS, "clusters": SKRIBH_CLUSTERS, "parts": PARTS, "root_parts": ROOT_PARTS,
+    "extra": [
+        ("bp", "scribe and script: b becomes p before t",
+         ["Latin&rsquo;s verb was <i>scrībere</i>, with a b. Its past form was <i>scrīptus</i>, with a p. Before the t, the b "
+          "lost its voice: Allen and Greenough give <i>scrīptus</i> for <i>scrībtus</i> (&sect;15.6). b and p are made with the "
+          "lips in the same way; p is b without the voice.",
+          "English borrowed both forms. The verbs have scribe and the nouns script: <i>describe</i> and <i>description</i>, "
+          "<i>prescribe</i> and <i>prescription</i>, <i>subscribe</i> and <i>subscription</i>. The <a href=\"steg.html\">*(s)teg-</a> "
+          "family has the same change with g and c: <i>tegere</i>, <i>tectus</i>."],
+         [("describe", "de + scribe: the b"), ("description", "de + script + ion: the p")]),
+        ("scribble", "scribble: scribe, the e dropped, the b doubled",
+         ["<i>Scribble</i> came into English in the 1400s from Medieval Latin <i>scrībillāre</i>, built on <i>scrībere</i> "
+          "(Merriam-Webster). English took it whole: no ordinary suffixing rule turns scribe into scribble.",
+          "Read against scribe, though, its spelling shows two changes. The e is gone, and the b is doubled, which keeps the i "
+          "short, as in <i>nibble</i> and <i>pebble</i>. The site writes the sum scrib(e) + b + le, so <i>scribble</i> sits in "
+          "the scribe matrix with the rest of the family."],
+         [("scribe", "the i long: a vault from the e"), ("scribble", "scrib(e) + b + le: the i short behind bb")]),
+        ("vowel", "Long i, short i",
+         ["In <i>scribe</i> and <i>describe</i> the i spells its name: the silent e sends a vault back to it. In <i>script</i> "
+          "and <i>description</i> two consonants follow the i, and it is short. The part changes its spelling, and the vowel "
+          "changes with it."],
+         [("describe", "a long i"), ("description", "a short i")]),
+    ],
+    "students": ["scribe", "scribble", "describe", "description", "script", "manuscript"],
+    "s_lead": "These words are built on <b>scribe</b> and <b>script</b>. They mean <i>write</i>.",
+    "s_pair": [("scribe", "Someone who writes by hand."), ("scribble", "Write in quick, messy marks.")],
+    "s_paras": ["Long ago, writing meant cutting marks into wood or stone.",
+                "<b>de + scribe</b>: write down what something is like.",
+                "<b>describe</b> has a b. <b>description</b> has a p.",
+                "<b>manu + script</b>: written by hand."],
+    "uc": "the family follows Etymonline (<i>script</i>), the Indo-European Lexicon and Merriam-Webster, read on 28 November 2026. "
+          "Next: <i>transcribe</i> and <i>transcript</i>, where trans- and scribe share one s, and <i>ascribe</i> and <i>conscript</i>.",
+    "label": "Root family: *skribh-",
+    "desc": "A family of scribe and script: the root *skribh-, to cut, and scribe, scribble, describe, prescribe, subscribe, script, description, manuscript and the rest, with the b that becomes p before t.",
+}
+ROOTS = [LEG, HAP, DEUK, SEM, MED, LEUK, PER, SIGN, STEG, FORM, AUG, SKRIBH]
+
+
 def bold_root(word, spelling):
     i = word.find(spelling)
     return html.escape(word) if i < 0 else html.escape(word[:i]) + "<b>" + html.escape(spelling) + "</b>" + html.escape(word[i + len(spelling):])
 
 
 # ------------------------------------------------------------------ the clusters
-def part_key(p): return p.replace("(", "").replace(")", "")          # -ur(e) is the suffix -ure, its e dropped
+def part_key(p): return p.replace("(", "").replace(")", "").split("+")[0].split(">")[0]   # -ur(e) is -ure; scrib(e)+b is scribe; -ity>i is -ity
 def part_kind(p, spells):
     if p.endswith("-"): return "pre"
     if p.startswith("-"): return "suf"
@@ -1499,7 +1693,9 @@ def cluster_words(R):
         for group in c["groups"]:
             for item in group:
                 w, parts, mean = item[:3]
-                bold = item[3] if len(item) > 3 else next(p for p in parts if p in c["spells"])
+                bold = item[3] if len(item) > 3 else next((p for p in parts if p in c["spells"]), None)
+                if bold is None:                   # a base with a join (scrib(e), scrib(e)+b): bold what the word shows; none for a word with no sum
+                    bold = next((p.split("+")[0].split("(")[0] for p in parts if part_key(p) in c["spells"]), "")
                 out.append((c, w, parts, mean, bold))
     return out
 
@@ -1530,7 +1726,7 @@ def clusters_html(R):
             return (f'<div class="wsum" id="{doors.word_id(w)}"><span class="sum plainw">{link}</span>'
                     f'<span class="rm">{mean}</span></div>')
         btns = '<span class="pl"> + </span>'.join(
-            f'<button type="button" class="part {part_kind(p, c["spells"])}" data-p="{html.escape(part_key(p))}">{html.escape(p.strip("-"))}</button>'
+            f'<button type="button" class="part {part_kind(p, c["spells"])}" data-p="{html.escape(part_key(p))}">{PT.split_part(p)[1]}</button>'
             for p in parts)
         return (f'<div class="wsum" id="{doors.word_id(w)}"><span class="sum">{btns}<span class="to"> &rarr; </span>{link}</span>'
                 f'<span class="rm">{mean}</span></div>')

@@ -84,6 +84,26 @@ def contrasts_of(s):
         if g: out.append(g)
     return out
 
+def clusters(words):
+    """Words in clusters that share a spelling (28 November 2026, at Dante's request: examples clustered or in
+    contrast, not loose): first by a shared ending (cave, wave, save; cake, lake; the -ly words), then by a shared
+    beginning (game, gate; un-, re-), each cluster in the order the words came. A shared spelling that takes in more
+    than ten words is the step's own pattern (every -le word at step 17), so those are split by a longer one.
+    Whatever is left goes last, together."""
+    left, out = list(words), []
+    def take(key):
+        groups = {}
+        for w in left: groups.setdefault(key(w), []).append(w)
+        for k, g in sorted(groups.items(), key=lambda kv: -len(kv[1])):
+            if k and 1 < len(g) <= 10:
+                out.append(g)
+                for w in g: left.remove(w)
+    for n in (2, 3, 4): take(lambda w: w.lower()[-n:] if len(w) > n else None)
+    for n in (2, 3): take(lambda w: w.lower()[:n] if len(w) > n else None)
+    out.sort(key=lambda g: words.index(g[0]))
+    if left: out.append(left)
+    return out
+
 def groups_of(words_md):
     """The step's words, kept in the groups the manual writes them in (be/bed is a pair)."""
     return [g for _, groups in sets_of(words_md) for g in groups]
@@ -281,7 +301,8 @@ for i, s in enumerate(STEPS):
         for g in more["pairs"]:
             cells.append('<div class="group pair">' + "".join(word_cells(g, 58)) + "</div>")
         singles = [w for w in more["words"] if w not in own]
-        if singles: cells.append('<div class="group more">' + "".join(word_cells(singles, 58, seen)) + "</div>")
+        for cl in clusters(singles):         # clustered by a shared ending or beginning (28 November 2026), not left loose
+            cells.append('<div class="group more">' + "".join(word_cells(cl, 58, seen)) + "</div>")
     # The affixes and roots placed at this step (the manual's "Parts on the steps"): each marked as the step's words are,
     # with its meaning, and a link to every word that has it.
     if s.get("parts"):

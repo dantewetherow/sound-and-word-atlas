@@ -19,7 +19,7 @@ STUDIES = [{
     "title": "Hop, hope",
     "sub": "the e at the end",
     "root": "step 9", "root_page": "steps/09.html", "list": "steps/09.html",
-    "words": ["hop", "hope", "hopping", "hoping", "not", "note", "dim", "dime", "cub", "cube", "mad", "made", "make", "like",
+    "words": ["hop", "hope", "hopping", "hoping", "not", "note", "dim", "dime", "cub", "cube", "mad", "made", "them", "theme", "these", "type", "make", "like",
               "time", "home", "name"],
     "blurb": "An e at the end changes the vowel: <i>hop</i>, <i>hope</i>; <i>not</i>, <i>note</i>. Learners see the e reach "
              "back to the vowel, and learn to look to the end of a word before they say it. They find out the e was once said. "
@@ -1689,7 +1689,7 @@ def hope_deck():
             "The step is <a href=\"../steps/09.html\">step 9, the vault</a>. The teacher&rsquo;s article is "
             "<a href=\"../silent-e.html\">Silent e</a>.", "mid")
 
-    prs = [("hop", "hope"), ("not", "note"), ("dim", "dime"), ("cub", "cube"), ("mad", "made")]
+    prs = [("mad", "made"), ("them", "theme"), ("dim", "dime"), ("not", "note"), ("cub", "cube")]      # a, e, i, o, u, as step 9 has them
     cells = "".join(f'<div data-s="{k + 1}">{word(a, 80)}</div><div data-s="{k + 1}">{word(b, 80)}</div>' for k, (a, b) in enumerate(prs))
     D.slide("Add an e", f"""<h2 class="head">Add an <b class="r">e</b></h2>
 <div class="fam" style="gap:10px 90px;max-width:900px">{cells}</div>
@@ -1704,7 +1704,7 @@ def hope_deck():
             "The marks come in a layer at a time. First the circles, the swoop and the long mark over the o; then the cone "
             "over the e and the vault. The cone shows the e isn&rsquo;t said. The vault shows what it does.", steps=8)
 
-    looks = ["time", "home", "name", "like", "make"]
+    looks = ["name", "these", "time", "home", "cube", "type"]                # a, e, i, o, u, y
     D.slide("Look to the end", f"""<h2 class="head">Look to the end first</h2>
 <div class="pair" style="margin-top:0;gap:50px">{"".join(f'<span data-s="{k + 1}">{word(w, 96)}</span>' for k, w in enumerate(looks))}</div>
 <p class="lede" data-s="{len(looks) + 1}">The e comes after the vowel, so look ahead.</p>
@@ -1793,7 +1793,7 @@ def hope_deck():
 
 def hope_deck_marked():
     return with_codes(hope_deck, ["hop", "hope", "hopping", "hoping", "not", "note", "dim", "dime", "cub", "cube", "mad", "made",
-                                  "time", "home", "name", "like", "make", "tap", "tape", "kit", "kite", "rod", "rode", "tub",
+                                  "time", "home", "name", "like", "make", "these", "theme", "them", "type", "tap", "tape", "kit", "kite", "rod", "rode", "tub",
                                   "tube", "pin", "pine", "have", "give", "love", "lace", "page", "blue"], strict=False)
 
 

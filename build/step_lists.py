@@ -498,4 +498,32 @@ L.append(F("form", "<b>form</b> means a shape. <i>Inform</i> is to put a shape i
     ["English has no <i>informate</i>, so -ation is written whole: in + form + ation. <i>Education</i> keeps <i>educate</i> inside it: educat(e) + ion.",
      "<i>Perform</i> and the adjective <i>former</i> look like form words and aren&rsquo;t: the family page explains."]))
 
+L.append(F("aug", "<b>author</b> comes from Latin <i>auctor</i>, one who makes something grow. Every word here keeps author, even where the beat moves off its first syllable.",
+    [("author", "We read a book by a famous author."), ("authority", "The town has the authority to close the road."),
+     ("authorize", "Only the office can authorize a trip."), ("authorship", "The authorship of the poem is unknown."),
+     ("coauthor", "The book was written with a coauthor."), ("authorized", "Only authorized cars can park here."),
+     ("unauthorized", "No unauthorized cars may park in the lot."), ("authorization", "The trip needs authorization from the school."),
+     ("augment", "Lamps augment the sunlight in the room."), ("auction", "The old desk sold at an auction.")],
+    ("Say AU-thor, then au-THOR-i-ty. The beat moves; the part stays author.", ["author", "authority"]),
+    ["co + author", "author + ity", "author + ize", "author + ship", "un + author + iz(e) + ed", "aug + ment"],
+    [("The town has the", "author + ity", "to close the road."), ("We read a book by a famous", "author", "."),
+     ("Only", "author + iz(e) + ed", "cars can park here."), ("The old desk sold at an", "auct + ion", ".")],
+    [("author + iz(e) + ation", "authorization"), ("aug + ment + ation", "augmentation"), ("co + author + s", "coauthors"), ("author + ship", "authorship")],
+    ["The h of <i>author</i> came in the 1500s, and the first sign it was said is from 1617 (Upward and Davidson, p. 160).",
+     "Before -ity the beat moves: au-THOR-i-ty. The spelling of author holds."]))
+
+L.append(F("skribh", "<b>scribe</b> and <b>script</b> mean write. The verbs keep scribe and the nouns take script: Latin&rsquo;s b became p before t.",
+    [("scribe", "Long ago, books were copied by a scribe."), ("scribble", "Please don&rsquo;t scribble on the desk."),
+     ("describe", "Describe the weather today."), ("description", "Write a description of your room."),
+     ("prescribe", "Rules prescribe how the game is played."), ("prescription", "The pharmacy filled the prescription."),
+     ("subscribe", "Click here to subscribe to the newsletter."), ("subscription", "The magazine comes with a subscription."),
+     ("script", "The play has a long script."), ("manuscript", "The old manuscript was written by hand.")],
+    ("<i>describe</i> has a b; <i>description</i> has a p.", ["describe", "description"]),
+    ["de + scribe", "de + script + ion", "pre + script + ion", "sub + scribe", "manu + script", "scrib(e) + b + le"],
+    [("Write a", "de + script + ion", "of your room."), ("The pharmacy filled the", "pre + script + ion", "."),
+     ("Please don&rsquo;t", "scrib(e) + b + le", "on the desk."), ("The old", "manu + script", "was written by hand.")],
+    [("in + script + ion", "inscription"), ("sub + script + ion", "subscription"), ("de + script + ive", "descriptive"), ("non + de + script", "nondescript")],
+    ["Latin&rsquo;s b became p before t: <i>scr&imacr;bere</i>, <i>scr&imacr;ptus</i>. So the verbs have scribe and the nouns script.",
+     "English took <i>scribble</i> whole. Read against scribe, the e is gone and the b is doubled, which keeps the i short."]))
+
 STEP_LISTS = L

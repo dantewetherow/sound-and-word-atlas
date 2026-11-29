@@ -238,7 +238,7 @@ def collect(X):
 
 def split_part(p):
     """A sum's part as (key, what the sum shows): hap+p is the base hap, shown hap + p; mak(e) is make; carry>i is carry."""
-    if "+" in p: b, d = p.split("+"); return b, f"{html.escape(b)} + {html.escape(d)}"
+    if "+" in p: b, d = p.split("+"); return key_of(b), f"{html.escape(b)} + {html.escape(d)}"      # scrib(e)+b is the base scribe
     if ">" in p:
         b, d = p.split(">"); k = b.strip("-")
         if d == "ve": return b, f"{html.escape(k[:-2])}(f&rarr;v)e"

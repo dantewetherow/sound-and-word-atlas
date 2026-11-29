@@ -375,7 +375,9 @@ def svg_word(word, F=80.0, x0=0.0, cls=True):
         x1 = X(0) - (INKX[p["letters"][0]["ch"]][0] + 0.05) * F
         x2 = X(n - 1) + (INKX[p["letters"][n - 1]["ch"]][1] + 0.05) * F
         out.append(f'<rect class="wt" x="{f(x1)}" y="{f(B - 0.56 * F)}" width="{f(x2 - x1)}" height="{f(0.56 * F)}" rx="{f(0.12 * F)}" fill="var(--line)"/>')
-    has_top = {m["col"] for m in p["marks"] if m["type"] in ("breve", "macron")} | {c for m in p["marks"] if m["type"] == "over" for c in m["cols"]}
+    # A vault leaves over a cup or a bar. It leaves over a borrowed sound (the ee over the y of quickly) only where that
+    # sound is drawn: it is hidden for now (SHOW_OVER), so a y sends its vault from just over the y (28 November 2026).
+    has_top = {m["col"] for m in p["marks"] if m["type"] in ("breve", "macron")} | ({c for m in p["marks"] if m["type"] == "over" for c in m["cols"]} if SHOW_OVER else set())
     def leaves(col):                                         # how far above the baseline a vault leaves its sender: over its cup or bar, over the dot of an i or j, or over the letter
         if col in has_top: return 1.10
         return 0.97 if p["letters"][col]["ch"] in "ij" else 0.74
