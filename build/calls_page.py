@@ -71,6 +71,9 @@ RULES = [
       ("photograph", "k.ph l.o | c.t b.o | c.gr s.a k.ph ; schwa 3", "")],
      "Both are still shown in plain letters, so neither side is the site's marking yet. Rule 17 points to the seam: structured word inquiry writes tele + phone and "
      "photo + graph, and the family pages already seam homo + phone and techno + log.", ("With a seam", "No seam")),
+    ("B5", "mor-phics or morph-ics: where the swoop breaks", "Does the syllable swoop of legomorphics break before the ph, or after it with the part?",
+     [("legomorphic", None, "mor | phic: the swoop by sound")], [],
+     "Asked by Dante on 29 November 2026, of the word on the welcome page."),
 ]
 # Calls in A and B that Dante has ruled on: (id, date, ruling). They move to "Ruled" at the foot of the page.
 RULED = {
@@ -80,6 +83,15 @@ RULED = {
     "A6": ("21 November", "A short mark, in every -ible word: legible, eligible, reducible, intelligible."),
     "A3": ("21 November", "ʊ, the International Phonetic Alphabet's letter for the vowel of book, over the u of put and the oo of book; do keeps oo."),
     "A7": ("21 November", "The final e makes the i long and sends a vault, which lands beside the ee: elite, police, expertise."),
+    "B5": ("29 November", "Keep mor | phics. The swoop follows the sound and the seam follows the parts.",
+           "The break before <i>ph</i> follows the site&rsquo;s rule: before one consonant after a long or r-controlled vowel. "
+           "Phonologists call this maximizing the onset: a consonant between vowels starts the next syllable when it can (Daniel Kahn, "
+           "<i>Syllable-based Generalizations in English Phonology</i>, 1976). "
+           "John Wells argues the other way "
+           "(<a href=\"https://www.phon.ucl.ac.uk/home/wells/syllabif\">&ldquo;Syllabification and allophony,&rdquo; 1990</a>). "
+           "In his account a consonant goes with the more strongly stressed syllable. In a word of several parts it stays with its own part. "
+           "That gives morph | ics on both counts. Where an English syllable ends is partly convention, and the two accounts "
+           "disagree here. The marks keep both readings: the swoop gives mor | phics, and the seam gives morph + ic + s."),
 }
 # Older calls: status by the call's first field. Default "open".
 STATUS = {
@@ -180,10 +192,10 @@ CSS = """<style>
 
 def _ruled(LW, c):
     cid, title = c[0], c[1]
-    date, text = RULED[cid]
+    date, text, *more = RULED[cid]
     w = (c[3] or c[4])[0][0]
     return f"""<tr class="cl-ruled"><td class="cl-st">ruled</td><td class="cl-w">{_draw(LW, w, None, F=38)}<div><b>{cid}</b></div></td>
-<td>{title}<div class="cl-now">{date}: {text}</div></td></tr>"""
+<td>{title}<div class="cl-now">{date}: {text}</div>{f'<p class="cl-case">{more[0]}</p>' if more else ""}</td></tr>"""
 
 
 def write(OUT, door_page, LW):

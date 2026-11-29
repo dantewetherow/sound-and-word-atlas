@@ -1412,3 +1412,6 @@ a svg.wk { cursor: inherit; }
 .mtx.mfs { align-content: start; }
 .mtx.mfs .masm-stage svg [class*="nz"] { opacity: 0; transition: opacity .45s ease; }
 .mtx.mfs .masm-stage svg .on { opacity: 1; }
+
+.cl-case { margin: 8px 0 0; font-size: 0.92rem; color: var(--soft); max-width: 62ch; }
+.cl-case a { color: var(--modal); }
