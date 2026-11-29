@@ -45,6 +45,9 @@ PAGES = [
     ("index.html", None, "Home", "Welcome: Legomorphics assembling, what the site is, and the way in."),
     ("tools.html", None, "The path", "The site as seven chapters, from the first sound to the word families, with the teachers' shelf."),
     ("progressions.html", "progressions", "Steps", "The legomorphic path through English spelling: the steps in their bands."),
+    ("guide.html", None, "The tools along the path", "An introduction to each tool that runs through the site: the word walk, spelling, matrices, the dictionary, the marks and word studies."),
+    ("vowels.html", "progressions", "The vowels", "B of ABC: a, e, i, o, u and y, short against long, and every vowel sound with the step where its spelling arrives."),
+    ("contrasts.html", "progressions", "Consonant contrasts", "C of ABC: voiced against unvoiced, stop against flow, and where each consonant is made in the mouth."),
     ("letters.html", "progressions", "Letters, names and sounds", "Before step 1: the alphabet in the song's units, as tiles to reveal, with a sound circle under each letter."),
     ("teams.html", "progressions", "Letter teams", "The common digraphs and trigraphs in their colours, each with a key word, and a drill."),
     ("notations.html", "progressions", "The marks", "The marks of Legomorphic Notation, each drawn alone on one word."),
@@ -355,6 +358,7 @@ def write(OUT, page, header, footer, X):
     import fv                                             # from f to v (28 November 2026)
     X["ablaut_words"] = ablaut.write(OUT, door_page, X) + contractions.write(OUT, door_page, X) + fv.write(OUT, door_page, X)
     import fv_grid; fv_grid.write(door_page)              # the f and v grid (28 November 2026)
+    import path as _path; _path.write(door_page, X)        # the ABC pages and the guide to the tools (29 November 2026)
     import silent_e; silent_e.write(door_page, X)         # the silent e article (28 November 2026)
 
     # Constructions: the Dialogue Team and the sentence cards.
@@ -467,7 +471,7 @@ def write(OUT, page, header, footer, X):
 # path walks you through, and you can jump off the path"). Seven chapters in the order orthographic mapping builds a word:
 # sounds, letters, units and their jobs, the parts that carry meaning, the word in its family. The steps are the spine;
 # everything else is a jump-off from a chapter, or sits on the teachers' shelf. This replaces the five bands of 25 November.
-CHAPTERS = [(1, "Sounds", "before step 1", None),
+CHAPTERS = [(1, "ABC", "before step 1: the alphabet, the vowels, the consonant contrasts", None),
             (2, "Sounds and syllables", "steps 1 to 4", (1, 4)),
             (3, "Units", "steps 5 to 8", (5, 8)),
             (4, "Jobs across letters", "steps 9 to 12", (9, 12)),
@@ -484,10 +488,13 @@ HOME_BANDS = [   # (band, what it holds, [(href, name for teachers, name in Boar
     ("Start here", "how the site works", [
         ("system.html", "How it fits together", None, "Sound, letter, part, word and sentence as one system.", True),
         ("progressions.html", "The steps", None, "All 32 steps in teaching order, on one page.", False),
+        ("guide.html", "The tools along the path", None, "The word walk, spelling, matrices, the dictionary, the marks and word studies: what each is and where it lives.", False),
         ("walk.html", "Word walk", None, "Look up any word and step through its marks one at a time, then its parts.", False),
         ("lists/index.html", "Spelling lists", None, "A list for each step and word family, each with a check.", True)]),
-    ("1 Sounds", "before step 1", [
-        ("letters.html", "The alphabet", None, "Letters, names and sounds, with a sound circle under each letter.", False),
+    ("1 ABC", "before step 1", [
+        ("letters.html", "A: the alphabet", None, "Letters, names and sounds, with a sound circle under each letter.", False),
+        ("vowels.html", "B: the vowels", None, "a, e, i, o, u and y: short against long, and every vowel sound.", False),
+        ("contrasts.html", "C: consonant contrasts", None, "Voice on or off, stop or flow, and where in the mouth.", False),
         ("teams.html", "Letter teams", None, "Digraphs and trigraphs in their colours, each with a key word, and a drill.", False),
         ("notations.html", "The marks", None, "Each mark in the notation, shown on one word.", False)]),
     ("2 Sounds and syllables", "steps 1 to 4", [
@@ -500,7 +507,7 @@ HOME_BANDS = [   # (band, what it holds, [(href, name for teachers, name in Boar
         ("studies/hope.html", "Hop, hope", None, "From step 9: a word study on the e at the end.", False)]),
     ("5 Morphemes", "steps 13 to 15", [
         ("steps/13.html", "Steps 13 to 15", None, "The seam, the box, and the e that drops.", False),
-        ("parts.html", "Morphemes", "Parts", "A lookup: prefixes, suffixes, roots and joins, with the words that use each.", False),
+        ("parts.html", "The dictionary", "Parts", "Every part: prefixes, suffixes, roots and joins, with the words that use each.", False),
         ("ablaut.html", "What&rsquo;s that ablaut?", None, "Showing time by a vowel change: write, wrote, written.", False),
         ("fv.html", "From f to v", None, "From step 13: knife, knives; leaf, leaves.", False)]),
     ("6 Longer words", "steps 16 to 26", [
@@ -525,7 +532,7 @@ HOME_BANDS = [x for x in HOME_BANDS if x[2]]
 HOME_TILES = [t for _, _, ts in HOME_BANDS for t in ts]   # the All pages menu reads them in the same order
 
 
-def home_grid():
+def home_grid(matrix=""):
     """The home page's buttons in bands, least complex to most, each band's theme on its left (25 November 2026)."""
     def tile(h, n, board, line, t):
         name = f'<span class="t-only">{n}</span><span class="s-only">{board}</span>' if board else n
@@ -533,8 +540,10 @@ def home_grid():
                 f'<span class="dn">{name}</span><span class="pw">{line}</span></a>')
     bands = "".join(
         f'<section class="hb{" t-only" if all(x[4] for x in ts) else ""}" id="{("ch-" + band[0]) if band[0].isdigit() else band.lower().replace(" ", "-")}" aria-label="{band}"><div class="hb-side"><b>{band}</b><span class="t-only">{what}</span></div>'
-        f'<div class="hb-tiles">{"".join(tile(*x) for x in ts)}</div></section>' for band, what, ts in HOME_BANDS)
-    return f'<nav class="home-grid" aria-label="The site">{bands}</nav>'
+        f'<div class="hb-tiles">{"".join(tile(*x) for x in ts)}</div></section>' for band, what, ts in HOME_BANDS
+        if not band[0].isdigit() and band != "Start here")
+    import path as _path                      # 29 November 2026: the chapters are the lesson matrix now
+    return f'<nav class="home-grid" aria-label="The site">{_path.start_band()}</nav>{matrix}<nav class="home-grid" aria-label="For teachers">{bands}</nav>'
 
 
 def door_grid(order=None):
@@ -644,13 +653,16 @@ def door_label(d):
 
 
 # Where a page sits (29 November 2026): the path in order, and the pages that are jump-offs from a step or a chapter.
-PATH = (["tools.html", "system.html", "progressions.html", "letters.html", "teams.html", "notations.html"]
+PATH = (["tools.html", "guide.html", "letters.html", "vowels.html", "contrasts.html"]
         + [f"steps/{n:02d}.html" for n in range(1, 33)] + ["derivations.html"])
-PATH_NAME = {"tools.html": "The path", "progressions.html": "The steps", "derivations.html": "Word families"}
+PATH_NAME = {"tools.html": "The path", "guide.html": "The tools", "progressions.html": "The steps", "derivations.html": "Word families",
+             "letters.html": "A: the alphabet", "vowels.html": "B: the vowels", "contrasts.html": "C: consonant contrasts"}
 # a jump-off: the step it comes from (a number), or the page it sits behind
 JUMPS = {"silent-e.html": 9, "studies/hope.html": 9, "fv.html": 13, "fv-grid.html": "fv.html", "studies/fv.html": 13,
-         "studies/voice.html": "teams.html", "ablaut.html": 13, "parts.html": 13, "contractions.html": 27, "surprising.html": "derivations.html",
-         "studies.html": 16, "explorations.html": "tools.html", "about.html": "system.html"}
+         "studies/voice.html": "contrasts.html", "teams.html": 5, "notations.html": "guide.html", "system.html": "tools.html", "progressions.html": "tools.html",
+         "walk.html": "guide.html", "lists/index.html": "guide.html", "studies/phonesthemes.html": 6, "studies/protect.html": 13, "studies/education.html": 15,
+         "studies/sign.html": 25, "studies/form.html": 30, "studies/leg.html": 31, "studies/per.html": 31, "ablaut.html": 13, "parts.html": 13, "contractions.html": 27, "surprising.html": "derivations.html",
+         "studies.html": "guide.html", "explorations.html": "tools.html", "about.html": "system.html"}
 
 
 def chapter_strip(p, pages, up):
@@ -662,7 +674,7 @@ def chapter_strip(p, pages, up):
         return PATH_NAME.get(q) or html.escape(title.get(q, q).split(":")[0])
     def chap(q):
         if q.startswith("steps/"): return chapter_of(int(q[6:8]))
-        return {"letters.html": 1, "teams.html": 1, "notations.html": 1, "derivations.html": 7}.get(q)
+        return {"letters.html": 1, "vowels.html": 1, "contrasts.html": 1, "derivations.html": 7}.get(q)
     if p in PATH:
         i = PATH.index(p); c = chap(p)
         back = f'<a class="cb" href="{up}{PATH[i - 1]}">&larr; {name(PATH[i - 1])}</a>' if i else '<span class="cb"></span>'
@@ -720,6 +732,19 @@ def finish(OUT, pages):
             notice = (f'<div class="for-teachers s-only"><div class="wrap"><p>This page is all details, so the board has nothing to show. To read it, pick Details at the top '
                        f'of the page, or go <a href="{up}index.html">back to the start</a>.</p></div></div>')
         src = src.replace("<!--crumbs-->", crumbs, 1).replace("<!--after-head-->", notice + chapter_strip(p, pages, up), 1)
+        # Every drawn word walks (29 November 2026): outside the steps, which tag their own figures, and the decks and
+        # the Word walk page, where a tap already means something, a marked word with a drawing opens the pop-up walk.
+        if not p.startswith(("steps/", "studies/", "tents/", "cards/", "sessions/")) and p not in ("walk.html", "gym.html") and 'dialog class="pwalk"' not in src:
+            import popwalk
+            hit = []
+            def tag(m):
+                w = m.group(2)
+                if not (OUT / "walk" / f"{word_id(w)}.json").exists(): return m.group(0)
+                hit.append(w)
+                return f'<svg class="nz wk" data-walk="{word_id(w)}" data-w="{html.escape(w)}" tabindex="0"{m.group(1)} aria-label="{w}, marked"'
+            src = re.sub(r'<svg class="nz"([^>]*?) aria-label="([a-z\'’-]+), marked"', tag, src)
+            if hit and "</body>" in src:
+                src = src.replace("</body>", f"{popwalk.DIALOG}\n{popwalk.SCRIPT}\n</body>", 1)
         if d:
             src = src.replace(f'data-door="{d}">', f'data-door="{d}" aria-current="{"page" if p == f"{d}.html" else "true"}">', 1)
         f.write_text(src, encoding="utf-8")

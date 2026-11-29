@@ -1,0 +1,273 @@
+"""The lesson matrix, the ABC pages and the guide to the site's tools (29 November 2026).
+
+Dante, after the site became a path of seven chapters: chapter 1 is ABC (A the alphabet, B the vowels, C the consonant
+contrasts); contrasts and clusters organize everything; the 32 steps are the rows of one lesson matrix, and the columns
+are what goes with each step: its contrast, a word study, a spelling list, a family with its matrix, an exploration,
+and teaching notes. A cell with nothing in it yet says so in Details, so the gaps can be seen and filled a few at a
+time. Each tool that runs through the site (the word walk, spelling, matrices, the dictionary of parts, the marks, word
+studies) gets an introduction: what it is, how to use it, and where it turns up.
+
+The placements in STUDY, FAMILY, EXPLORE and NOTES are a first, rough sorting of what was already built. Move a page
+by moving its line."""
+import html, json, pathlib, re
+
+HERE = pathlib.Path(__file__).resolve().parent
+
+# ------------------------------------------------------------------ what goes with each row
+ABC = [("A", "letters.html", "The alphabet", "*name/sound*"),
+       ("B", "vowels.html", "The vowels", "*short/long*"),
+       ("C", "contrasts.html", "Consonant contrasts", "*voiced/unvoiced, stop/flow*")]
+STUDY = {"C": [("studies/voice.html", "Voiced and unvoiced")],
+         6: [("studies/phonesthemes.html", "Sound and meaning")],
+         9: [("studies/hope.html", "Hop, hope")],
+         13: [("studies/protect.html", "Protect"), ("studies/fv.html", "From f to v")],
+         15: [("studies/education.html", "Education")],
+         25: [("studies/sign.html", "Sign")],
+         30: [("studies/form.html", "Form")],
+         31: [("studies/leg.html", "Legend"), ("studies/per.html", "Experiment")]}
+FAMILY = {9: [("skribh", "scribe, script")], 13: [("steg", "tect")], 15: [("deuk", "duce, duct"), ("med", "mod, med")],
+          21: [("leuk", "lumin, luc")], 23: [("aug", "author")], 25: [("sign", "sign")], 29: [("hap", "hap")],
+          30: [("form", "form")], 31: [("leg", "leg, lect"), ("per", "peri, pert"), ("sem", "simil, semble")]}
+EXPLORE = {5: [("teams.html", "Letter teams")],
+           6: [("lists/phonesthemes.html", "Phonesthemes")],
+           11: [("teams.html", "Letter teams")],
+           13: [("ablaut.html", "Showing time: write, wrote, written"), ("fv.html", "From f to v")],
+           20: [("lists/say-pay-lay.html", "say, pay, lay")],
+           27: [("contractions.html", "Contractions")],
+           31: [("surprising.html", "Surprising connections")]}
+NOTES = {9: [("silent-e.html", "Silent e")]}
+SPELL = {1: "open-or-closed", 15: "the-e-drops", 28: "this-that-then"}       # a step whose list has a name of its own
+COLS = [("Contrast or cluster", False), ("Word study", False), ("Spelling", False), ("Family and matrix", False),
+        ("Exploration", False), ("Teaching notes", True)]
+
+
+def _links(items, up=""):
+    return "<br>".join(f'<a href="{up}{h}">{html.escape(n)}</a>' for h, n in items)
+
+
+def _cells(key, contrast, slugs, up=""):
+    """The six cells that go with a row: each is HTML, or "" where nothing is built yet."""
+    spell = ""
+    if isinstance(key, int):
+        s = SPELL.get(key) or f"step-{key:02d}"
+        if s in slugs: spell = f'<a href="{up}lists/{s}.html">List</a> &middot; <a href="{up}lists/{s}-check.html">Check</a>'
+    fam = "<br>".join(f'<a href="{up}roots/{s}.html">{html.escape(n)}</a>' for s, n in FAMILY.get(key, []))
+    return [contrast, _links(STUDY.get(key, []), up), spell, fam, _links(EXPLORE.get(key, []), up), _links(NOTES.get(key, []), up)]
+
+
+def _contrast(s, MORE, md):
+    c = (s.get("contrast_md") or "").strip()
+    if c: return md(c)
+    pairs = (MORE.get(str(s["n"])) or {}).get("pairs") or []
+    return "<i>" + ", ".join("/".join(html.escape(w) for w in p) for p in pairs[:2]) + "</i>" if pairs else ""
+
+
+def matrix(STEPS, MORE, md, slugs, chapters):
+    """The lesson matrix for the path page: ABC and the 32 steps down the side, what goes with each across."""
+    gap = '<span class="lm-gap t-only">to build</span>'
+    def row(key, href, name, cells):
+        tds = "".join(f'<td class="{"t-only" if t else ""}" data-col="{html.escape(c)}">{x or gap}</td>' for (c, t), x in zip(COLS, cells))
+        return f'<tr><th scope="row"><a href="{href}"><b>{key}</b><span>{name}</span></a></th>{tds}</tr>'
+    out = []
+    for n, cname, what, rng in chapters:
+        out.append(f'<tr class="lm-ch" id="ch-{n}"><th colspan="{len(COLS) + 1}" scope="colgroup"><b>{n} {cname}</b><span class="t-only">{what}</span></th></tr>')
+        if rng is None:
+            for k, href, name, con in ABC: out.append(row(k, href, name, _cells(k, md(con), slugs)))
+        else:
+            for s in STEPS:
+                if rng[0] <= s["n"] <= rng[1]:
+                    out.append(row(s["n"], f'steps/{s["n"]:02d}.html', md(s["title"]), _cells(s["n"], _contrast(s, MORE, md), slugs)))
+    head = "".join(f'<th scope="col" class="{"t-only" if t else ""}">{c}</th>' for c, t in COLS)
+    return f"""<section class="lm-wrap" id="matrix" aria-labelledby="lm-h">
+<h2 id="lm-h">The lesson matrix</h2>
+<p class="sub t-only">Each row is a lesson. Read across for what goes with it: a contrast, a word study, a spelling list, a family and an exploration. A cell marked <i>to build</i> has nothing in it yet.</p>
+<div class="lm-scroll" tabindex="0" role="region" aria-label="The lesson matrix, scrolls sideways"><table class="lm">
+<thead><tr><th scope="col">Lesson</th>{head}</tr></thead>
+<tbody>{"".join(out)}</tbody></table></div>
+</section>"""
+
+
+def step_row(n, slugs):
+    """On a step page: the rest of the step's row, so its list, study, family and exploration are one click away."""
+    names = [c for c, _ in COLS]
+    cells = _cells(n, "", slugs, "../")
+    bits = [f'<span class="{"t-only" if COLS[i][1] else ""}"><b>{names[i]}</b> {x.replace("<br>", " &middot; ")}</span>' for i, x in enumerate(cells) if x]
+    return (f'<nav class="step-row" aria-label="With this step">{"".join(bits)}'
+            f'<a class="sr-all" href="../tools.html#matrix">The lesson matrix</a></nav>')
+
+
+def start_band():
+    """Start here, on the path page: a button for each tool that runs through the site, each opening its introduction."""
+    tiles = [("guide.html#walk", "Word walk", "Tap any marked word and step through its marks, then its parts."),
+             ("guide.html#spelling", "Spelling", "A list and a check for each step and each family."),
+             ("guide.html#matrices", "Matrices", "A family on one grid: build its words from their parts."),
+             ("guide.html#dictionary", "The dictionary", "Every prefix, suffix and root, with the words that use it."),
+             ("guide.html#marks", "The marks", "Each mark in the notation, shown on one word."),
+             ("guide.html#studies", "Word studies", "Presentations for learners, one for a step or a family.")]
+    t = "".join(f'<a class="door-tile" href="{h}"><span class="dn">{n}</span><span class="pw">{l}</span></a>' for h, n, l in tiles)
+    return (f'<section class="hb" id="start-here" aria-label="Start here"><div class="hb-side"><b>Start here</b>'
+            f'<span class="t-only">the tools you meet all along the path</span></div><div class="hb-tiles">{t}'
+            f'<a class="door-tile t-only" href="system.html"><span class="dn">How it fits together</span><span class="pw">Sound, letter, part, word and sentence as one system.</span></a></div></section>')
+
+
+# ------------------------------------------------------------------ the pages
+VOWELS = [   # (letter, short word, long word, what the letter does further along: (text, step))
+    ("a", "mad", "made", [("<i>ar</i> in <i>car</i>", 12), ("<i>ai</i> and <i>ay</i> in <i>rain</i>, <i>day</i>", 20), ("<i>aw</i> in <i>saw</i>", 23)]),
+    ("e", "them", "theme", [("<i>ee</i> in <i>see</i>", 11), ("<i>er</i> in <i>her</i>", 12), ("<i>ea</i> in <i>eat</i> and <i>head</i>", 22)]),
+    ("i", "dim", "dime", [("<i>igh</i> in <i>night</i>", 11), ("<i>ir</i> in <i>bird</i>", 12), ("<i>ie</i> in <i>pie</i>", 20)]),
+    ("o", "not", "note", [("<i>or</i> in <i>for</i>", 12), ("<i>oo</i> in <i>moon</i> and <i>book</i>", 22), ("<i>ou</i>, <i>ow</i>, <i>oi</i>, <i>oy</i>", 24)]),
+    ("u", "cub", "cube", [("<i>ur</i> in <i>turn</i>", 12), ("<i>ue</i> and <i>ew</i> in <i>blue</i>, <i>new</i>", 21)]),
+    ("y", "gym", "type", [("long <i>i</i> at the end of <i>my</i>", 3), ("<i>ay</i> in <i>day</i>", 11), ("long <i>e</i> at the end of <i>happy</i>", 29)]),
+]
+SOUNDS = [   # every vowel sound, with a key word and the step where its spelling arrives
+    ("The short vowels", [("cat", 4), ("bed", 4), ("pig", 4), ("hot", 4), ("cup", 4)]),
+    ("The long vowels", [("cake", 9), ("these", 9), ("time", 9), ("home", 9), ("cube", 9)]),
+    ("Two more from <i>oo</i>", [("moon", 21), ("book", 22)]),
+    ("The glides", [("cow", 24), ("coin", 24)]),
+    ("The <i>aw</i> sound", [("saw", 23)]),
+    ("With <i>r</i>", [("car", 12), ("for", 12), ("her", 12)]),
+    ("The schwa", [("about", 16)]),
+]
+PAIRS = [   # (unvoiced letter, word, voiced letter, word, note for teachers)
+    ("p", "pat", "b", "bat", ""), ("t", "ten", "d", "den", ""), ("c, k", "cap", "g", "gap", ""),
+    ("f", "fan", "v", "van", ""), ("s", "sip", "z", "zip", ""), ("th", "thin", "th", "this", "One spelling for both sounds."),
+    ("ch", "chunk", "j", "junk", ""), ("sh", "ship", "s", "vision", "The voiced partner of <i>sh</i> has no letter of its own."),
+]
+PLACES = [   # (where, stop unvoiced, stop voiced, flow unvoiced, flow voiced, through the nose)
+    ("Both lips", "p", "b", "", "w", "m"),
+    ("Lip and teeth", "", "", "f", "v", ""),
+    ("Tongue and teeth", "", "", "th", "th", ""),
+    ("Behind the top teeth", "t", "d", "s", "z, l", "n"),
+    ("The roof of the mouth", "ch", "j", "sh", "r, y", ""),
+    ("The back of the mouth", "k", "g", "", "", "ng"),
+    ("The throat", "", "", "h", "", ""),
+]
+
+
+def write(door_page, X):
+    LW = X["LW"]
+    pool = dict(X["auto_codes"])
+    for fn in ("more_codes.json", "family_codes.json"):
+        pool.update(json.loads((HERE / "data" / fn).read_text(encoding="utf-8")))
+
+    def fig(w, cap="", F=58):
+        if w not in LW.W and w not in pool:
+            print(f"path.py: no code for {w}"); return f'<figure class="word unmarked"><span class="plain" style="font-size:{F}px">{w}</span></figure>'
+        code = None if w in LW.W else pool[w]
+        return (f'<figure class="word">{X["svg_of"](w, F, code=code, label=f"{w}, marked")}'
+                + (f"<figcaption>{cap}</figcaption>" if cap else "") + "</figure>")
+    step = lambda n: f'<a href="steps/{n:02d}.html">step {n}</a>'
+
+    # ---- B: the vowels
+    btns = "".join(f'<button type="button" class="vb" data-v="{l}" aria-pressed="{"true" if i == 0 else "false"}">{l}</button>' for i, (l, *_) in enumerate(VOWELS))
+    panels = []
+    for i, (l, sh, lo, later) in enumerate(VOWELS):
+        cap_s = "short: a cup" if l != "y" else "short, like <i>i</i>"
+        cap_l = f"long: a bar, and <i>{l}</i> spells its name" if l != "y" else "long, like <i>i</i>"
+        more = "".join(f"<li>{t}, {step(n)}</li>" for t, n in later)
+        panels.append(f'<section class="vp" id="v-{l}" data-v="{l}"{" hidden" if i else ""} aria-label="The letter {l}">'
+                      f'<div class="group pair">{fig(sh, cap_s, 76)}{fig(lo, cap_l, 76)}</div>'
+                      f'<div class="vp-later t-only"><b>Further along, <i>{l}</i> also helps spell</b><ul>{more}</ul></div></section>')
+    rows = "".join(f'<tr><th scope="row">{name}</th><td><div class="group">{"".join(fig(w, step(n), 44) for w, n in ws)}</div></td></tr>' for name, ws in SOUNDS)
+    door_page("vowels", "The vowels · Sounds and Words, Assembled",
+              "B of ABC: a, e, i, o, u and y, each with its short sound against its long one, and every vowel sound with the step where its spelling arrives.",
+              f"""<section class="about"><div class="wrap">
+<p class="eyebrow">ABC &middot; B</p>
+<h1>The vowels</h1>
+<p class="lead t-only">Six letters spell the vowel sounds: <i>a, e, i, o, u</i> and sometimes <i>y</i>. Each has a short sound, and a long one where it spells its name. Short against long is the first contrast, and the steps keep returning to it.</p>
+<p class="lead">Press a letter. Read the short word, then the long one.</p>
+<div class="vbs" role="group" aria-label="The vowel letters">{btns}</div>
+{"".join(panels)}
+<p class="sub t-only">The long words carry the vault, a mark from step 9. Here the work is by ear: hear the two sounds, and see the cup and the bar. <i>Y</i> has no vowel sound of its own. It borrows from <i>i</i> and, at the end of longer words, from <i>e</i>.</p>
+</div></section>
+<section class="about" id="sounds"><div class="wrap">
+<h2>Every vowel sound</h2>
+<p class="sub t-only">English has more vowel sounds than vowel letters, so letters work in teams and with <i>r</i>. Each sound is here once, on a key word, with the step where its spelling arrives. None of them needs teaching before its step.</p>
+<table class="vs"><tbody>{rows}</tbody></table>
+</div></section>
+<script>(() => {{ const bs = [...document.querySelectorAll('.vb')], ps = [...document.querySelectorAll('.vp')];
+  const show = v => {{ bs.forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); ps.forEach(p => p.hidden = p.dataset.v !== v); }};
+  bs.forEach(b => b.addEventListener('click', () => show(b.dataset.v)));
+  const h = location.hash.replace('#v-', ''); if (bs.some(b => b.dataset.v === h)) show(h); }})();</script>""")
+
+    # ---- C: the consonant contrasts
+    prow = "".join(f'<tr><td><b class="cl">{a}</b>{fig(wa, "", 50)}</td><td><b class="cl">{b}</b>{fig(wb, "", 50)}</td>'
+                   f'<td class="t-only">{note}</td></tr>' for a, wa, b, wb, note in PAIRS)
+    grid = "".join(f'<tr><th scope="row">{p}</th>' + "".join(f"<td>{x}</td>" for x in rest) + "</tr>" for p, *rest in PLACES)
+    door_page("contrasts", "Consonant contrasts · Sounds and Words, Assembled",
+              "C of ABC: consonants in contrast, voiced against unvoiced and stop against flow, with where each is made in the mouth.",
+              f"""<section class="about"><div class="wrap">
+<p class="eyebrow">ABC &middot; C</p>
+<h1>Consonant contrasts</h1>
+<p class="lead t-only">Three questions sort the consonants: is the voice on, does the air stop, and where in the mouth is it made? Each question is a contrast a learner can feel with a hand on the throat or in front of the lips.</p>
+</div></section>
+<section class="about" id="voice"><div class="wrap">
+<h2>Voice on, voice off</h2>
+<p class="lead">Put a hand on your throat. Read each pair. Which word starts with a shake?</p>
+<table class="cp"><thead><tr><th scope="col">Voice off</th><th scope="col">Voice on</th><th scope="col" class="t-only">Note</th></tr></thead><tbody>{prow}</tbody></table>
+<p class="sub t-only">Each pair is made the same way in the mouth. Only the voice differs. The word study <a href="studies/voice.html">Voiced and unvoiced</a> presents this to a class.</p>
+</div></section>
+<section class="about" id="stop"><div class="wrap">
+<h2>Stop or flow</h2>
+<p class="lead">Hold <b>sss</b> for three seconds. Now try to hold <b>t</b>.</p>
+<div class="sf"><div><h3>Stops</h3><p class="sf-l">p &nbsp;b &nbsp;t &nbsp;d &nbsp;k &nbsp;g</p><p>The air stops, then pops out.</p></div>
+<div><h3>Flows</h3><p class="sf-l">f &nbsp;v &nbsp;s &nbsp;z &nbsp;th &nbsp;sh &nbsp;m &nbsp;n &nbsp;l &nbsp;r</p><p>The air keeps moving. You can hold the sound.</p></div></div>
+<p class="sub t-only">Linguists call the flows continuants. <i>Ch</i> and <i>j</i> are both at once: each starts as a stop and lets go as a flow. Hold a hand in front of the lips to feel the puff of air on <i>p</i>, and how much less there is on <i>b</i>.</p>
+</div></section>
+<section class="about" id="where"><div class="wrap">
+<h2>Where in the mouth</h2>
+<p class="lead">Say each sound slowly. What moves: lips, teeth or tongue?</p>
+<div class="lm-scroll" tabindex="0" role="region" aria-label="Where each consonant is made, scrolls sideways"><table class="pl"><thead><tr><th></th><th scope="col">Stop, voice off</th><th scope="col">Stop, voice on</th><th scope="col">Flow, voice off</th><th scope="col">Flow, voice on</th><th scope="col">Through the nose</th></tr></thead><tbody>{grid}</tbody></table></div>
+<p class="sub t-only">The three nose sounds are voiced flows: close the nose and they stop. <i>Qu</i> and <i>x</i> are not in the grid, since each spells two sounds: <i>kw</i> and <i>ks</i>.</p>
+</div></section>
+<section class="about t-only" id="why"><div class="wrap">
+<h2>Where the contrasts come back</h2>
+<ul>
+<li>The plural <i>s</i> is unvoiced in <i>cats</i> and voiced in <i>dogs</i>. It takes the voicing of the sound before it.</li>
+<li>The ending <i>-ed</i> does the same: unvoiced in <i>jumped</i>, voiced in <i>played</i> ({step(13)}).</li>
+<li><i>Knife</i> and <i>knives</i> swap an unvoiced sound for its voiced partner (<a href="fv.html">From f to v</a>).</li>
+<li><i>Thin</i> and <i>this</i> share a spelling across the pair ({step(28)}).</li>
+</ul>
+<p class="lm-gap">Teaching notes for this page, on why to teach by contrast and how to vary it for different learners, are to write.</p>
+</div></section>""")
+
+    # ---- the guide: an introduction to each tool that runs through the site
+    demo = '<div class="group">' + "".join(fig(w, "", 50) for w in ("hoping", "because", "scribble")) + "</div>"
+    def sec(i, name, what, how, where, href, go, extra=""):
+        return f"""<section class="about gd" id="{i}"><div class="wrap">
+<h2>{name}</h2>
+<p class="lead">{what}</p>
+{extra}
+<dl class="gd-dl"><dt>How to use it</dt><dd>{how}</dd><dt>Where you find it</dt><dd>{where}</dd></dl>
+<p><a class="btn" href="{href}">{go}</a></p>
+</div></section>"""
+    door_page("guide", "The tools along the path · Sounds and Words, Assembled",
+              "An introduction to each tool that runs through the site: the word walk, spelling lists, family matrices, the dictionary of parts, the marks and the word studies.",
+              f"""<section class="about"><div class="wrap">
+<h1>The tools along the path</h1>
+<p class="lead t-only">Six tools turn up all along the path. Each is introduced here: what it is, how to use it, and where it lives.</p>
+</div></section>"""
+              + sec("walk", "Word walk", "A word walk builds one word a mark at a time: letters, sounds, vowel marks, jobs, syllables, then parts.",
+                    "Tap any marked word. Press Next, or swipe, for each mark. A word with parts is built a part at a time. Under the walk are the word&rsquo;s parts and the pages it sits on.",
+                    "On every marked word: in the steps, the families, the spelling lists and the articles. The Word walk page looks up any word and lets a learner try the marks first.",
+                    "walk.html", "Open the Word walk page", f'<p class="sub">Try it: tap one of these.</p>{demo}')
+              + sec("spelling", "Spelling", "A spelling list gathers one pattern: its words, a contrast, a word to build, and sentences. Each list has a check.",
+                    "Read the principle, then the words. Build the word shown. Dictate the check, which uses new words with the same pattern.",
+                    "In the Spelling column of the lesson matrix, at the top of each step, and on each family page.",
+                    "lists/index.html", "Open the spelling lists")
+              + sec("matrices", "Matrices", "A matrix puts one family on a grid: prefixes on the left, the base in the middle, suffixes on the right.",
+                    "Pick a prefix, a base and a suffix to build a word. The page writes the word sum and says whether the word is in the family.",
+                    "On each family page, under Family and matrix in the lesson matrix. A word&rsquo;s walk links to its family.",
+                    "derivations.html", "Open the word families")
+              + sec("dictionary", "The dictionary", "The dictionary holds every part: prefixes, suffixes, roots and joins. Each part gathers all the words that use it.",
+                    "Type a part or a word to find it. The parts are sorted by kind: prefixes, suffixes, roots, bases and joins. Open a part for its meaning and its words.",
+                    "From the parts under any word walk, from Affixes and roots on a step, and from every word sum in a family.",
+                    "parts.html", "Open the dictionary")
+              + sec("marks", "The marks", "The notation has a small set of marks. Each is drawn alone on one word, with what it tells a reader.",
+                    "Read them in order, or look one up when it first appears on a step.",
+                    "Each step lists its new marks in the notes beside its words.",
+                    "notations.html", "Open the marks")
+              + sec("studies", "Word studies", "A word study is a presentation for learners. It builds one idea a piece at a time, on the board.",
+                    "Open it full screen. Click or tap for each next piece. Press N for the teacher&rsquo;s notes.",
+                    "In the Word study column of the lesson matrix. Most steps don&rsquo;t have one yet.",
+                    "studies.html", "Open the word studies"))

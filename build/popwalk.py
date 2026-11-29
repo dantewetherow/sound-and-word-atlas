@@ -11,6 +11,8 @@ DIALOG = """<dialog class="pwalk" aria-label="Word walk">
 <div class="wstage" role="img" tabindex="0"></div>
 <p class="gcap" aria-live="polite"></p>
 <div class="nav"><button type="button" class="back">Back</button><span class="dots"></span><button type="button" class="next">Next</button></div>
+<p class="pw-links pw-parts"></p>
+<p class="pw-links pw-where"></p>
 <p class="more"><a class="open">Try it on the Word walk page</a></p>
 </dialog>"""
 
@@ -88,6 +90,10 @@ SCRIPT = """<script>(() => {
     cur = rec; wstage.setAttribute('aria-label', 'The word ' + rec.w);
     dlg.querySelector('.top h2').textContent = 'Walk the word' + (f.gloss ? ' (' + f.gloss + ')' : '');
     dlg.querySelector('.open').href = up + 'walk.html?w=' + encodeURIComponent(rec.w);
+    // the dictionary and the word's pages, one click away (29 November 2026)
+    const esc = x => String(x).replace(/[<&"]/g, ''), dot = ' \u00b7 ';
+    dlg.querySelector('.pw-parts').innerHTML = (rec.sum || []).length ? 'In the dictionary: ' + rec.sum.map(s => s.u ? `<a href="${up}${s.u}">${esc(s.k)}</a>` : esc(s.k)).join(dot) : '';
+    dlg.querySelector('.pw-where').innerHTML = (rec.where || []).length ? 'Where it lives: ' + rec.where.map(l => `<a href="${up}${l.u}">${esc(l.t)}</a>`).join(dot) : '';
     wsteps = buildPlan(f); wstep = 0; curD = null; if (!dlg.open) dlg.showModal(); setD(wsteps[0].d); wstage.focus({ preventScroll: true }); requestAnimationFrame(wapply);
   }
   const wnext = d => { const n = Math.max(0, Math.min(wsteps.length - 1, wstep + d)); if (n !== wstep) { wstep = n; wapply(); } };

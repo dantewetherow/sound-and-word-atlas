@@ -276,7 +276,8 @@ def new_marks(m):
     return md(m)
 
 # ------------------------------------------------------------------ step pages
-import popwalk
+import popwalk, path
+import lists as _lists
 for i, s in enumerate(STEPS):
     n = s["n"]; band = s["band"]
     prev_s = STEPS[i - 1] if i else None; next_s = STEPS[i + 1] if i + 1 < N else None
@@ -366,6 +367,7 @@ for i, s in enumerate(STEPS):
 <h1 class="s-only s-step">Step {n}</h1>
 {draft}
 <p class="board t-only"><a href="?view=board">Open this step on the board</a>: the words big, without the notes. Tap any word to walk it, a mark at a time.</p>
+{path.step_row(n, {L['slug'] for L in _lists.LISTS})}
 </div>
 <div class="plate">
 <section class="words" aria-label="The step's words, marked">
@@ -461,7 +463,7 @@ home_body = f"""{header(0, home=True)}
 # the buttons, in their bands, behind the Welcome button (27 November 2026)
 (OUT / "tools.html").write_text(page("The path · Sounds and Words, Assembled", f"""{header(0)}
 <main>
-{landing.tools_body(doors.home_grid())}
+{landing.tools_body(doors.home_grid(path.matrix(STEPS, MORE, md, {L['slug'] for L in _lists.LISTS}, doors.CHAPTERS)))}
 </main>
 {footer(0)}""", 0, "Every tool on the site in bands, from the alphabet and letter teams to word families, word studies and the teachers' shelf."), encoding="utf-8")
 if STANDALONE:
