@@ -29,7 +29,7 @@ VOWEL_PH = {"AA", "AE", "AH", "AO", "AW", "AY", "EH", "ER", "EY", "IH", "IY", "O
 
 # consonant graphemes: letters -> (phoneme options, token kind)
 CONS = [
-    ("tch", ["CH"], "g"), ("dge", None, None), ("ti", ["SH"], "g"), ("si", ["ZH", "SH"], "k"), ("ci", ["SH"], "k"),
+    ("tch", ["CH"], "g"), ("dge", None, None), ("ti", ["SH"], "g"), ("si", ["ZH", "SH"], "g"), ("ci", ["SH"], "g"),
     ("sh", ["SH"], "g"), ("th", ["TH", "DH"], "g"), ("ch", ["CH"], "g"), ("ch", ["K"], "k"),
     ("ck", ["K"], "k"), ("wh", ["W", "HH"], "k"), ("ph", ["F"], "k"), ("ng", ["NG"], "k"), ("kn", ["N"], "k"), ("wr", ["R"], "k"),
     ("mb", ["M"], "k"), ("gn", ["N"], "k"), ("gh", ["G"], "k"), ("qu", ["K W"], "q"), ("dg", ["JH"], "k"),
@@ -320,7 +320,7 @@ def code(word, heads=(), lexicon=frozenset()):
             le = kinds[i + 2] == "le" and not seam_after_unit.get(i + 1)   # the silent e of -le (table), 21 November 2026
             if seam_after_unit.get(i + 1) or text[i + 2].endswith("y") or civ or le:
                 ann.append(f"vault {i + 2}>{i}")
-        elif kinds[i + 1] == "g" and text[i + 1] == "ti":
+        elif kinds[i + 1] == "g" and text[i + 1] in ("ti", "ci", "si"):
             ann.append(f"vault {i + 1}>{i}")
     # nudges: a c or g said soft (/s/, /j/) by the vowel letter after it
     softpos, p0 = set(), 0

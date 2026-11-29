@@ -1042,6 +1042,18 @@
  "31": {
   "pairs": [
    [
+    "special",
+    "specific"
+   ],
+   [
+    "face",
+    "facial"
+   ],
+   [
+    "music",
+    "musician"
+   ],
+   [
     "describe",
     "description"
    ],
@@ -1059,6 +1071,14 @@
    ]
   ],
   "words": [
+   "social",
+   "official",
+   "magician",
+   "delicious",
+   "precious",
+   "ancient",
+   "species",
+   "suspicion",
    "descriptive",
    "prescriptive",
    "transcription"

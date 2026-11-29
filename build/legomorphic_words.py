@@ -20,7 +20,8 @@ THE CODE, unit by unit, left to right
             red, as the silent u of k.bu in buy does (8 November 2026)
     g.sh    sh, th, ch (green letters, green bond bar, one green circle). g.ti is the sh sound spelled ti (notation): a
             green bar and circle for the sound, with the t black and the i red, since the letters keep their own
-            colours (8 November 2026)
+            colours (8 November 2026). The same goes for g.ci (special), g.si (vision, mansion) and g.ssi (mission):
+            two or three letters spelling one sound that none of them spells alone (Dante, 29 November 2026)
     x.ll    a pair in a block box (black bond bar, one circle): the vowel protector, boxed only where a vowel comes after
             it in the word and the box stops that vowel's reach (filling, hopping, edge). The bar stays when the box comes:
             the bar says the two letters spell one sound, and the box says a reach is stopped. A cluster takes 'box N' on
@@ -220,7 +221,7 @@ def parse(word):
             for c in cols: marks.append({"type": "dot", "cols": [c], "color": "consonant"})
         elif kind == "g":
             sl = s.lower()                                    # a capital at the start of a sentence: She, The (13 November 2026)
-            assert sl in ("sh", "th", "ch", "tch", "ti"), (word, tok)
+            assert sl in ("sh", "th", "ch", "tch", "ti", "ci", "si", "ssi"), (word, tok)
             for ch in s: letters.append({"ch": ch, "type": "team" if sl in ("sh", "th", "ch") or (sl == "tch" and ch.lower() != "t") else own(ch)})
             marks += [{"type": "blendbar", "from": cols[0], "to": cols[-1], "color": "team"}, {"type": "dot", "cols": cols, "color": "team"}]
         elif kind == "x":                                    # the box adds to the bar, never replaces it: a green digraph gets its bar below

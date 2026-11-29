@@ -1708,6 +1708,159 @@ SKRIBH = {
 ROOTS = [LEG, HAP, DEUK, SEM, MED, LEUK, PER, SIGN, STEG, FORM, AUG, SKRIBH]
 
 
+# ------------------------------------------------------------------ *spek-: to look (29 November 2026)
+# Dante asked where special sits and what it patterns with, then for a family around spec: special, species, spectacle.
+# Read on 29 November 2026: Etymonline (especial, with special and species) and the Indo-European Lexicon (spek-), which
+# lists species, spectacle, expect, auspice, despise, spy, spice, scope, skeptic and bishop under the root.
+SPEK_ROADS = [("Latin <i>specere</i>, to look at, and <i>speci&emacr;s</i>, a look, then a kind", "a look, a kind", [("spec", "spec"), ("spice", "spice")]),
+              ("Latin <i>spect&amacr;re</i>, to watch, and <i>-spicere</i> after a prefix", "look at, watch", [("spect", "spect"), ("spic", "spic")]),
+              ("Greek <i>skopein</i>, to look at, with the p and k swapped", "look at, aim", [("scope", "scope")]),
+              ("Old High German <i>speh&omacr;n</i>, through Old French <i>espier</i>", "watch without being seen", [("spy", "spy")])]
+SPEK_CLUSTERS = [
+    {"key": "spec", "label": "spec", "spells": ["spec"], "head": "a look, a kind",
+     "road": "Latin <i>speci&emacr;s</i>, a sight, a look, then a particular kind, from <i>specere</i>, to look at; <i>speci&amacr;lis</i>, belonging to a particular kind",
+     "note": "A species is a kind, told by its look. What is special belongs to one kind. Before a vowel the c and the i spell "
+             "one sound, as in <i>special</i>. Before a consonant they spell two, as in <i>specific</i>.",
+     "groups": [
+         [("special", ["spec", "-ial"], "of one particular kind; not ordinary"), ("specially", ["spec", "-ial", "-ly"], "for one particular purpose"),
+          ("specialist", ["spec", "-ial", "-ist"], "someone who knows one kind of work well"),
+          ("specialty", ["spec", "-ial", "-ty"], "the thing someone is known for"),
+          ("specialize", ["spec", "-ial", "-ize"], "keep to one kind of work or study")],
+         [("especially", [], "more than the rest: <i>special</i> with the e that Old French put before sp", "")],
+         [("species", ["spec", "-ies"], "a kind of living thing")],
+         [("specific", ["spec", "-ific"], "exact; of one kind and no other"), ("specify", ["spec", "-ify"], "say exactly which"),
+          ("specimen", ["spec", "-imen"], "one example to look at, taken to show the kind")],
+     ]},
+    {"key": "spect", "label": "spect", "spells": ["spect", "pect"], "head": "look at, watch",
+     "road": "Latin <i>spect&amacr;re</i>, to watch, built on <i>spectus</i>, the past form of <i>specere</i>",
+     "note": "Every prefix joins spect without change, except one. After <i>ex-</i> the s is not written again: the x already "
+             "ends in that sound. So <i>expect</i> has pect.",
+     "groups": [
+         [("spectacle", ["spect", "-acle"], "something to look at: a show"), ("spectacles", ["spect", "-acle", "-s"], "glasses: things to look through"),
+          ("spectator", ["spect", "-at(e)", "-or"], "someone who watches")],
+         [("inspect", ["in-", "spect"], "look into: check closely"), ("inspector", ["in-", "spect", "-or"], "someone who inspects"),
+          ("inspection", ["in-", "spect", "-ion"], "a close check")],
+         [("respect", ["re-", "spect"], "look back at: think well of"), ("respectful", ["re-", "spect", "-ful"], "showing respect"),
+          ("disrespect", ["dis-", "re-", "spect"], "a lack of respect")],
+         [("expect", ["ex-", "pect"], "look out for: think something will come"), ("expected", ["ex-", "pect", "-ed"], "looked for"),
+          ("unexpected", ["un-", "ex-", "pect", "-ed"], "not looked for: a surprise"),
+          ("expectation", ["ex-", "pect", "-ation"], "what someone thinks will come")],
+         [("suspect", ["su-", "spect"], "look at from under: think someone may have done it"),
+          ("prospect", ["pro-", "spect"], "a look forward: what may come"),
+          ("retrospect", ["retro-", "spect"], "a look back")],
+     ]},
+    {"key": "spic", "label": "spic", "spells": ["spic"], "head": "look",
+     "road": "Latin <i>-spicere</i>, the form <i>specere</i> takes after a prefix: <i>suspicere</i>, <i>c&omacr;nspicere</i>, <i>d&emacr;spicere</i>",
+     "note": "After a prefix, Latin&rsquo;s e weakened to i. Before <i>-ion</i> and <i>-ious</i> the c and the i spell one sound, "
+             "as they do in <i>special</i>.",
+     "groups": [
+         [("suspicion", ["su-", "spic", "-ion"], "a feeling that something is wrong"), ("suspicious", ["su-", "spic", "-ious"], "full of suspicion")],
+         [("conspicuous", ["con-", "spic", "-uous"], "easy to see"), ("despicable", ["de-", "spic", "-able"], "fit to be looked down on")],
+         [("auspicious", ["au", "spic", "-ious"], "promising well: from watching birds for signs")],
+     ]},
+    {"key": "scope", "label": "scope", "spells": ["scope", "skept"], "head": "look at, aim",
+     "road": "Greek <i>skopein</i>, to look at, and <i>skopos</i>, a watcher, an aim; <i>skeptesthai</i>, to look into",
+     "note": "Greek swapped the p and the k of the root: spek became skep and skop. The tools for looking are named in Greek. "
+             "A <i>bishop</i> is Greek <i>episkopos</i>, an overseer, worn down in Old English.",
+     "groups": [
+         [("scope", ["scope"], "how far something reaches; a tool for looking")],
+         [("telescope", ["tele", "scope"], "a tool for looking far"), ("microscope", ["micro", "scope"], "a tool for looking at small things"),
+          ("microscopic", ["micro", "scop(e)", "-ic"], "too small to see without one"), ("periscope", ["peri-", "scope"], "a tool for looking around a corner")],
+         [("skeptic", ["skept", "-ic"], "someone who looks into a claim before believing it")],
+         [("bishop", [], "an overseer in a church: Greek <i>episkopos</i>, through Old English", "")],
+     ]},
+    {"key": "spy", "label": "spy", "spells": ["spy"], "head": "watch without being seen",
+     "road": "Old French <i>espier</i>, from a Germanic word: Old High German <i>speh&omacr;n</i>, to watch",
+     "note": "The same root came down through the Germanic languages, and French borrowed it. <i>Espionage</i> is its French noun. "
+             "The y becomes i before <i>-es</i> and <i>-ed</i>, and stays before <i>-ing</i>.",
+     "groups": [
+         [("spy", ["spy"], "watch without being seen; someone who does"), ("spies", ["spy>i", "-es"], "more than one spy; watches without being seen"),
+          ("spied", ["spy>i", "-ed"], "caught sight of"), ("spying", ["spy", "-ing"], "watching without being seen")],
+     ]},
+    {"key": "spice", "label": "spice", "spells": ["spice"], "head": "a kind of goods",
+     "road": "Old French <i>espice</i>, from Latin <i>speci&emacr;s</i>, a kind",
+     "note": "<i>Spice</i> is <i>species</i> worn down in French: first kinds of goods, then the kind kept for flavour. The silent "
+             "e marks the long i and keeps the c soft.",
+     "groups": [
+         [("spice", ["spice"], "a seed, bark or root used for flavour"), ("spices", ["spice", "-s"], "more than one spice"),
+          ("spicy", ["spic(e)", "-y"], "full of spice")],
+     ]},
+]
+for _k, _v in {"-ies": "a Latin noun ending: <i>species</i>, <i>series</i>", "-ific": "making: Latin <i>-ficus</i>, from <i>facere</i>, to make",
+               "-ify": "make: Latin <i>-fic&amacr;re</i>", "-imen": "the result of an action: Latin <i>-men</i>", "-ist": "one who",
+               "-acle": "a thing for, a thing that: Latin <i>-&amacr;culum</i>",
+               "su-": "under, up from under: Latin <i>sub-</i>, its b dropped before sp",
+               "retro-": "backward: Latin <i>retr&omacr;</i>", "-uous": "full of, given to", "peri-": "around: Greek <i>peri</i>"}.items():
+    PARTS.setdefault(_k, _v)
+ROOT_PARTS.update({
+    "spec": "a look, a kind: Latin <i>speci&emacr;s</i>, from <i>specere</i>, to look at",
+    "spect": "look at, watch: Latin <i>spect&amacr;re</i>",
+    "pect": "spect after ex-: the s is not written again",
+    "spic": "look: Latin <i>-spicere</i>, the form of <i>specere</i> after a prefix",
+    "scope": "look at, aim: Greek <i>skopein</i>",
+    "skept": "look into: Greek <i>skeptesthai</i>",
+    "spy": "watch without being seen: Old French <i>espier</i>, from Germanic",
+    "spice": "a kind of goods: Old French <i>espice</i>, from Latin <i>speci&emacr;s</i>",
+    "au": "a bird: Latin <i>avis</i>",
+    "tele": "far: Greek <i>t&emacr;le</i>",
+    "micro": "small: Greek <i>m&imacr;kros</i>",
+})
+SPEK = {
+    "slug": "spek", "root": "*spek-", "gloss": "to look, to observe", "kind": "a root family",
+    "h1_s": "*spek- means &lsquo;to look&rsquo;",
+    "lead": "To look. Latin made <i>specere</i>, to look at, and <i>speci&emacr;s</i>: first a sight or a look, then a kind, told by its "
+            "look. What is <i>special</i> belongs to one kind. To <i>inspect</i> is to look into, and a <i>spectacle</i> is a thing "
+            "to look at. Greek swapped two sounds and made <i>scope</i>. <i>Spy</i> came down the Germanic road, and <i>spice</i> "
+            "is <i>species</i> worn down in French.",
+    "drawn": ("special", "special, marked: spec + ial, with the c and the i spelling sh across the seam"),
+    "sources": [("Etymonline, <i>especial</i>, with <i>special</i> and <i>species</i>", "https://www.etymonline.com/word/especial"),
+                ("Indo-European Lexicon, spek&#785;-, after Pokorny", "https://lrc.la.utexas.edu/lex/master/1831")],
+    "roads": SPEK_ROADS, "clusters": SPEK_CLUSTERS, "parts": PARTS, "root_parts": ROOT_PARTS,
+    "extra": [
+        ("ci", "special and specific: one sound or two",
+         ["In <i>special</i> a vowel follows the <i>ci</i>, and the two letters spell one sound, the sh of <i>ship</i>. The c "
+          "belongs to spec and the i to <i class=\"nw\">-ial</i>, so the sound is spelled across the seam. <i>Action</i> does the "
+          "same with t and i.",
+          "In <i>specific</i> a consonant follows, and the letters spell two sounds: the c is soft, and the i is short. The "
+          "base is spelled the same in both.",
+          "The base picks the letter. <i>Face</i> gives <i>facial</i> and <i>part</i> gives <i>partial</i>. <i>Music</i> gives "
+          "<i>musician</i>, where the c changes its sound and keeps its spelling."],
+         [("special", "spec + ial: ci, one sound"), ("specific", "spec + ific: c and i, two sounds")]),
+        ("species", "A special species",
+         ["<i>Species</i> and <i>special</i> are one word and its describing form: Latin <i>speci&emacr;s</i>, a kind, and "
+          "<i>speci&amacr;lis</i>, belonging to a particular kind (Etymonline). Something special was, at first, something of "
+          "its own species.",
+          "<i>Species</i> first meant a sight or an outward look. A kind of thing is told by how it looks, and the word moved "
+          "from the look to the kind. Its biological sense dates from about 1600.",
+          "The first e differs. It is long in <i>species</i> and short in <i>special</i>."],
+         [("species", "a long e"), ("special", "a short e")]),
+        ("expect", "expect: where the s went",
+         ["<i>Expect</i> is ex + spect, and Latin wrote it both ways: <i>exspect&amacr;re</i> and <i>expect&amacr;re</i>. The x "
+          "already ends in the sound of s, so English writes it once. The sum gives the base as pect, the form it takes here.",
+          "<i>Suspect</i> loses a letter on the other side. Its prefix is sub-, and the b drops before sp."],
+         [("inspect", "in + spect"), ("expect", "ex + pect")]),
+        ("e", "especially: a French e",
+         ["Old French put an e before Latin words that began with sp, st or sc (Etymonline). English took <i>especial</i> from "
+          "that French and <i>special</i> from the Latin, and kept both. <i>Spy</i> and <i>espionage</i> are the same kind of "
+          "pair, and so are <i>state</i> and <i>estate</i>."],
+         [("special", "from Latin"), ("especially", "through French")]),
+    ],
+    "students": ["special", "species", "inspect", "expect", "spectacle", "telescope"],
+    "s_lead": "These words are built on <b>spec</b> and <b>spect</b>. They mean <i>look</i>.",
+    "s_pair": [("species", "A kind of living thing."), ("special", "Of one kind. Not ordinary.")],
+    "s_paras": ["A species is a kind. You can tell it by its look.",
+                "<b>in + spect</b>: look into something closely.",
+                "<b>ex + pect</b>: look out for what is coming.",
+                "<b>tele + scope</b>: a tool for looking far."],
+    "uc": "the family follows Etymonline (<i>especial</i>) and the Indo-European Lexicon, read on 29 November 2026. Its marks "
+          "use the green bar for <i>ci</i>, as for <i>ti</i>. Next: <i>aspect</i>, <i>spectrum</i>, <i>spectacular</i>, "
+          "<i>despise</i> and <i>respite</i>.",
+    "label": "Root family: *spek-",
+    "desc": "A family of spec and spect: the root *spek-, to look, and special, species, specific, spectacle, inspect, respect, expect, suspicion, telescope, spy and spice, with the ci that spells sh across a seam and a matrix for each.",
+}
+ROOTS = [LEG, HAP, DEUK, SEM, MED, LEUK, PER, SIGN, STEG, FORM, AUG, SKRIBH, SPEK]
+
+
 def bold_root(word, spelling):
     i = word.find(spelling)
     return html.escape(word) if i < 0 else html.escape(word[:i]) + "<b>" + html.escape(spelling) + "</b>" + html.escape(word[i + len(spelling):])

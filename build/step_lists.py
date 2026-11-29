@@ -512,6 +512,20 @@ L.append(F("aug", "<b>author</b> comes from Latin <i>auctor</i>, one who makes s
     ["The h of <i>author</i> came in the 1500s, and the first sign it was said is from 1617 (Upward and Davidson, p. 160).",
      "Before -ity the beat moves: au-THOR-i-ty. The spelling of author holds."]))
 
+L.append(F("spek", "<b>spec</b> and <b>spect</b> mean look. Before a vowel, <i>ci</i> spells one sound: <i>special</i>. Before a consonant it spells two: <i>specific</i>.",
+    [("special", "Today is a special day."), ("species", "This species of frog lives in trees."),
+     ("specific", "Give one specific example."), ("spectacle", "The fireworks were a spectacle."),
+     ("inspect", "Inspect the bike before the ride."), ("respect", "We respect the rules of the game."),
+     ("expect", "We expect rain by noon."), ("suspicion", "The open gate raised suspicion."),
+     ("telescope", "The telescope showed the rings of Saturn."), ("spice", "Cinnamon is a spice.")],
+    ("<i>special</i>: ci spells one sound. <i>specific</i>: c and i spell two.", ["special", "specific"]),
+    ["spec + ial", "spec + ific", "in + spect + ion", "ex + pect", "su + spic + ion", "tele + scope"],
+    [("The museum has a", "spec + imen", "of every beetle."), ("The", "in + spect + or", "checked each seat belt."),
+     ("The storm was", "un + ex + pect + ed", "."), ("A", "micro + scope", "shows what the eye can&rsquo;t.")],
+    [("spec + ial + ist", "specialist"), ("re + spect + ful", "respectful"), ("su + spic + ious", "suspicious"), ("ex + pect + ation", "expectation")],
+    ["<i>Expect</i> is ex + spect with one s: the x already ends in that sound.",
+     "In <i>special</i> and <i>suspicion</i> the seam falls between the c and the i, as it falls between t and i in <i>action</i>."]))
+
 L.append(F("skribh", "<b>scribe</b> and <b>script</b> mean write. The verbs keep scribe and the nouns take script: Latin&rsquo;s b became p before t.",
     [("scribe", "Long ago, books were copied by a scribe."), ("scribble", "Please don&rsquo;t scribble on the desk."),
      ("describe", "Describe the weather today."), ("description", "Write a description of your room."),
