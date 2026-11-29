@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hop, hope: a word study</title>
+<meta name="description" content="A word study for learners: the e at the end, built a piece at a time.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#ede5d3;--panel:#f4eddd;--line:#dacdb5;--ink:#2b2b2b;--soft:#6b6256;--subject:#3a7d44;--verb:#b5402f;--modal:#3f6488;
+  --serif:"Fraunces",Georgia,serif;--sans:"Lexend",system-ui,sans-serif;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#1d1b18;--panel:#26231f;--line:#3b362f;--ink:#ece5d8;--soft:#a89e8f;--subject:#7dbb87;--verb:#e2836e;--modal:#95b6db;}}
+:root[data-theme="dark"]{--paper:#1d1b18;--panel:#26231f;--line:#3b362f;--ink:#ece5d8;--soft:#a89e8f;--subject:#7dbb87;--verb:#e2836e;--modal:#95b6db;}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased}
+#viewport{position:relative;width:100%;height:100%;overflow:hidden}
+#stage{position:absolute;top:0;left:0;width:1600px;height:900px;transform-origin:0 0;background:var(--paper)}
+.slide{position:absolute;inset:0;padding:84px 132px 110px;display:flex;flex-direction:column;visibility:hidden}
+.slide.on{visibility:visible}
+.slide.mid{justify-content:center}
+.num{position:absolute;left:132px;bottom:34px;font-size:20px;color:var(--soft);font-variant-numeric:tabular-nums}
+.progress{position:absolute;left:0;bottom:0;height:4px;background:var(--soft);opacity:.28;transition:width .35s ease}
+.kicker{font-size:24px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:0 0 18px}
+.display{font-family:var(--serif);font-weight:600;font-size:132px;line-height:1;letter-spacing:-.018em;margin:0}
+.subtitle{font-family:var(--serif);font-style:italic;font-size:48px;margin:18px 0 0}
+.head{font-family:var(--serif);font-weight:500;font-size:68px;line-height:1.1;letter-spacing:-.012em;margin:0 0 34px}
+.head i,.q i,.lede i{font-family:var(--serif);font-style:italic}
+.lede{font-size:38px;line-height:1.35;color:var(--soft);margin:22px 0 0;max-width:1250px}
+.q{font-family:var(--serif);font-style:italic;font-size:52px;line-height:1.2;margin:34px 0 0;max-width:1300px}
+.q.end{font-size:46px;margin-top:30px;padding-top:24px;border-top:1.5px solid var(--line);font-style:normal}
+.q b{color:var(--verb);font-weight:600}
+.r{color:var(--verb)}
+.pair{display:flex;align-items:flex-end;gap:60px;margin-top:56px;flex-wrap:wrap}
+.stack{display:grid;gap:26px;margin:6px 0 0}
+.mw{display:block;width:auto;max-width:100%}
+.tw{font-family:var(--sans);line-height:1;display:block}
+.typed{font-size:96px;line-height:1.1;letter-spacing:.01em;margin:0}
+.same{color:var(--modal)}
+.diff{color:var(--verb);text-decoration:underline;text-decoration-thickness:6px;text-underline-offset:14px}
+.felt{display:grid;grid-template-columns:repeat(2,1fr);gap:26px 70px;margin:4px 0 0}
+.felt > div{display:flex;align-items:baseline;gap:22px;border-bottom:1.5px solid var(--line);padding-bottom:16px}
+.felt .w{font-size:64px;line-height:1}
+.felt .w b{color:var(--verb);font-weight:500}
+.felt .g{font-family:var(--serif);font-style:italic;font-size:36px;color:var(--soft)}
+.fam{display:grid;grid-template-columns:repeat(2,1fr);gap:26px 70px}
+.wrow{display:flex;flex-wrap:wrap;gap:18px 44px;align-items:flex-end;margin-top:20px}
+.wrow.dim{opacity:.5}
+.wrow .aside{font-family:var(--serif);font-style:italic;font-size:34px;color:var(--soft);margin:0 0 12px}
+.wrow .aside.old{font-family:var(--sans);font-style:normal;font-size:64px;color:var(--ink);margin:0 0 4px}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:40px 80px;margin-top:10px}
+.cols2 .lede{margin-top:0}
+.sorted{display:grid;gap:8px;margin-top:6px}
+.sorted > div{display:flex;align-items:flex-end;gap:30px}
+.sorted > div > b{font-size:40px;min-width:120px;color:var(--verb)}
+.sorted .wrow{margin-top:0}
+.fam > div{display:flex;align-items:flex-end;gap:28px}
+.fam .g{font-family:var(--serif);font-style:italic;font-size:34px;color:var(--soft);padding-bottom:12px}
+.ishas{display:grid;grid-template-columns:1fr 1fr;gap:10px 80px;margin-top:4px}
+.ishas h3{margin:0 0 8px;font-family:var(--sans);font-weight:400;font-size:28px;color:var(--soft);border-bottom:1.5px solid var(--line);padding-bottom:10px}
+.ishas h3 b{color:var(--verb);font-weight:500}
+.ishas p{margin:0;font-size:50px;line-height:1.25}
+.ishas p b{color:var(--verb);font-weight:inherit}
+.ishas.tight p{font-size:38px;line-height:1.15}
+.tri{grid-template-columns:repeat(3,1fr);gap:10px 50px}
+.tri p{font-size:46px}
+.ladder{grid-template-columns:1fr;gap:22px}
+.edgrid{gap:4px 50px}
+/* the cognate on a slide (25 November 2026) */
+.cog-slide .cog{display:grid;gap:12px;margin:0 0 14px}
+.cog-slide .cog-row{display:grid;grid-template-columns:240px repeat(4,auto) 1fr;align-items:center;gap:0 14px;justify-content:start}
+.cog-slide .cog-lab{font-size:30px;color:var(--soft)}
+.cog-slide .cg{display:inline-block;text-align:center;font-size:62px;line-height:1.1;padding:4px 20px;border:3px solid var(--kc);border-radius:14px;color:var(--kc)}
+.cog-slide .cg-pre{--kc:var(--modal)} .cog-slide .cg-base{--kc:var(--ink)} .cog-slide .cg-suf{--kc:var(--verb)} .cog-slide .cg-end{--kc:var(--soft);border-style:dashed}
+.cog-slide .cg-none{border-color:transparent}
+.cog-slide .cog-say{font-size:30px;color:var(--soft);padding-left:18px}
+.cog-slide .cog-say i{display:block;font-size:26px}
+.cog-slide .cog-g{font-size:24px;color:var(--soft);text-align:center;line-height:1.2;max-width:9em}
+.edgrid > div{min-height:96px}
+/* one word turning into the next (grow): stacked in one cell; a later word fading in fades the earlier ones out */
+.ovr{display:none}   /* weak and borrowed sounds stay hidden in the decks too, while they are checked (23 November 2026) */
+.grow{display:grid;justify-items:start;margin-top:6px}
+.grow > *{grid-area:1/1;transition:opacity .5s ease}
+.grow > .gw:has(~ .in),.grow > .gc:has(~ .in){opacity:0}
+.gcaps{margin-top:18px}
+.gcaps .gc{font-family:var(--serif);font-style:italic;font-size:42px;color:var(--soft)}
+.gcaps .gc b{font-style:normal;color:var(--verb);font-weight:500}
+.cloud{display:flex;flex-wrap:wrap;gap:26px 56px;font-size:60px;line-height:1.1;max-width:1300px;margin-top:6px}
+.cloud span:nth-child(3n+2){transform:translateY(18px)}
+.duo{display:flex;gap:120px;align-items:flex-end;margin-top:40px}
+.duo figure{margin:0;display:grid;justify-items:start;gap:14px}
+.duo figcaption{font-family:var(--serif);font-style:italic;font-size:38px;color:var(--soft)}
+.matrix{display:flex;align-items:center;gap:0;margin:10px 0 0;font-family:var(--sans)}
+.matrix .mbox{border:3px solid var(--ink);padding:12px 26px;display:grid;gap:0;font-size:31px;line-height:1.12;background:var(--panel)}
+.matrix .mbase{font-size:80px;line-height:1;font-family:var(--serif);color:var(--verb);padding:20px 40px;border-width:4px;margin:0 -3px}
+.matrix .mcols{display:flex;border:3px solid var(--ink);background:var(--panel)}
+.matrix .mcols .mbox{border:0;border-left:3px solid var(--line)}
+.matrix .mcols .mbox:first-child{border-left:0}
+.paths{display:flex;gap:40px;flex-wrap:wrap;margin-top:18px;font-size:30px;color:var(--soft)}
+.paths b{color:var(--ink);font-weight:500}
+.fork{display:grid;grid-template-columns:1fr 1fr;gap:0 90px;margin:0 60px}
+.fork .top{grid-column:1/-1;text-align:center;padding-bottom:14px;margin-bottom:16px;border-bottom:4px solid var(--line)}
+.fork .lw{font-family:var(--serif);font-size:84px;line-height:1}
+.fork .lw b{color:var(--verb);font-weight:inherit}
+.fork .g{display:block;font-family:var(--serif);font-style:italic;font-size:34px;color:var(--soft);margin-top:4px}
+.fork .g b{font-style:normal;color:var(--verb);font-weight:inherit}
+.fork h3{font-family:var(--serif);font-weight:500;font-size:40px;margin:0 0 8px}
+.fork h3 small{font-family:var(--serif);font-size:36px;color:var(--soft);font-weight:400;margin-left:14px}
+.fork p{font-family:var(--serif);font-size:44px;line-height:1.05;margin:0 0 12px;padding-left:34px;position:relative}
+.fork p::before{content:"↓";position:absolute;left:0;top:2px;font-size:30px;color:var(--soft)}
+.fork p small{display:block;font-family:var(--sans);font-size:23px;color:var(--soft);margin-top:4px}
+.roads3{display:grid;grid-template-columns:repeat(3,1fr);gap:0 46px;margin-top:4px}
+.roads3 > div{border-top:4px solid var(--line);padding-top:16px;display:grid;gap:12px;align-content:start}
+.roads3 h3{font-family:var(--serif);font-weight:500;font-size:46px;margin:0 0 4px}
+.roads3 h3 small{display:block;font-family:var(--sans);font-size:22px;color:var(--soft);font-weight:400;margin-top:4px}
+.roads3 .tw2{font-size:44px;line-height:1.1}
+.roads3 .tw2 b{color:var(--verb);font-weight:500}
+.chain{display:grid;gap:22px;margin-top:6px}
+.chain p{margin:0;font-size:72px;line-height:1}
+.chain p small{font-family:var(--serif);font-style:italic;font-size:36px;color:var(--soft);margin-left:24px}
+.fam6{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 50px;align-items:end;margin-top:10px}
+.syl{display:flex;gap:16px;font-size:96px;line-height:1.1;margin:0 0 10px}
+.syl span{color:var(--soft)}
+.syl .hit{color:var(--verb);font-weight:500}
+.syl .dot{color:var(--line)}
+.blanks{list-style:none;margin:0;padding:0;display:grid;gap:34px;font-size:52px}
+.blanks .gap{display:inline-block;min-width:330px;border-bottom:3px solid var(--soft);text-align:center;margin:0 10px}
+.blanks .ans{font-family:var(--serif);font-style:italic;color:var(--verb)}
+/* parts joining: the tiles, what each means, then they close up, then the word */
+.pieces{display:flex;align-items:flex-start;gap:26px;padding-bottom:72px;transition:gap .6s ease}
+.pc{position:relative;display:block}
+.pc b{display:inline-block;font-weight:500;font-size:110px;line-height:1;padding:10px 26px 18px;border:2px solid var(--line);border-radius:22px;background:var(--panel);transition:border-color .6s ease,background .6s ease,padding .6s ease,border-radius .6s ease}
+.pc em{position:absolute;top:calc(100% + 16px);left:-240px;right:-240px;text-align:center;white-space:nowrap;font-family:var(--serif);font-size:36px;color:var(--soft)}
+.trig.in ~ .pieces .pc em{opacity:0}   /* the parts have joined: their meanings come back in the line read from the end */
+.plus{font-size:80px;line-height:1;color:var(--soft);padding-top:20px;max-width:80px;overflow:hidden;transition:max-width .6s ease,opacity .4s ease}
+.trig{display:none}
+.trig.in ~ .pieces{gap:0}
+.trig.in ~ .pieces .plus{max-width:0;opacity:0}
+.xx{display:inline-block;max-width:1.2em;overflow:hidden;vertical-align:bottom;color:var(--verb);transition:max-width .7s ease .2s,opacity .5s ease .2s}
+.trig.in ~ .pieces .xx{max-width:0;opacity:0}
+.trig.in ~ .pieces .pc b{border-color:transparent;background:transparent;padding-left:0;padding-right:0}
+.joined{margin-top:26px}
+/* the teacher's notes: a strip along the bottom, hidden until N or the Notes button */
+.tnote{position:absolute;left:132px;right:132px;bottom:76px;font-size:22px;line-height:1.45;color:var(--soft);border-top:1.5px solid var(--line);padding-top:14px;display:none}
+.tnote i{font-family:var(--serif)}
+.tnote a{color:var(--modal)}
+body.notes .tnote{display:block}
+body.notes .slide{padding-bottom:230px}
+/* builds: a click brings the next part in */
+[data-s]{opacity:0;transition:opacity .45s ease,transform .45s ease;transform:translateY(10px)}
+[data-s].in{opacity:1;transform:none}
+.trig[data-s]{opacity:1;transform:none}
+svg [data-s]{transform:none}
+@media (prefers-reduced-motion: reduce){[data-s],.pieces,.plus,.pc b{transition:none}}
+#controls{position:fixed;right:18px;bottom:16px;display:flex;gap:8px;opacity:0;transition:opacity .3s ease}
+body.awake #controls,#controls:focus-within{opacity:1}
+#controls a,#controls button{font:inherit;font-size:22px;min-width:44px;height:44px;padding:0 10px;display:grid;place-items:center;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);text-decoration:none;cursor:pointer}
+#controls #notes{font-size:17px}
+#controls button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+#controls a:focus-visible,#controls button:focus-visible{outline:3px solid var(--modal);outline-offset:3px}
+</style>
+</head>
+<body data-slug="hope">
+<div id="viewport"><div id="stage">
+<section class="slide mid" aria-label="Title">
+<p class="kicker">A word study &middot; step 9</p>
+<h1 class="display">Hop, hope</h1>
+<p class="subtitle">the e at the end</p>
+<div class="pair"><svg class="mw" viewBox="0 0 261 248" style="height:120px" role="img" aria-label="hop, marked"><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--ink)">h</text><text x="130.5" y="144.0" fill="var(--verb)">o</text><text x="197.5" y="144.0" fill="var(--ink)">p</text></g><path d="M104.8 46.5 Q130.5 66.5 156.2 46.5" fill="none" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M52.8 229.0 Q130.5 249.0 208.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg><svg class="mw" viewBox="0 0 330 248" style="height:120px" role="img" aria-label="hope, marked"><circle cx="266.8" cy="118.0" r="37.0" fill="none" stroke="var(--soft)" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="1.2 7.8"/><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--ink)">h</text><text x="130.5" y="144.0" fill="var(--verb)">o</text><text x="197.5" y="144.0" fill="var(--ink)">p</text><text x="266.8" y="144.0" fill="var(--verb)">e</text></g><line x1="102.6" y1="53.0" x2="158.4" y2="53.0" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><path d="M266.8 81.0 C262.8 4.0 176.5 4.0 135.5 32.0" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round"/><path d="M147.4 30.8 L135.5 32.0 L141.0 21.3" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M52.8 229.0 Q130.5 249.0 208.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg></div>
+<aside class="tnote" aria-label="Teacher&rsquo;s note">A word study for learners. Click, tap, or press the right arrow for each next piece; N shows and hides these notes. The point: an e at the end is silent, and it tells the reader how to read the vowel. The step is <a href="../steps/09.html">step 9, the vault</a>. The teacher&rsquo;s article is <a href="../silent-e.html">Silent e</a>.</aside>
+</section>
+<section class="slide " aria-label="Add an e" data-max="6">
+<h2 class="head">Add an <b class="r">e</b></h2>
+<div class="fam" style="gap:10px 90px;max-width:900px"><div data-s="1"><svg class="mw" viewBox="0 0 261 248" style="height:80px" role="img" aria-label="hop, marked"><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--ink)">h</text><text x="130.5" y="144.0" fill="var(--verb)">o</text><text x="197.5" y="144.0" fill="var(--ink)">p</text></g><path d="M104.8 46.5 Q130.5 66.5 156.2 46.5" fill="none" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M52.8 229.0 Q130.5 249.0 208.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg></div><div data-s="1"><svg class="mw" viewBox="0 0 330 248" style="height:80px" role="img" aria-label="hope, marked"><circle cx="266.8" cy="118.0" r="37.0" fill="none" stroke="var(--soft)" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="1.2 7.8"/><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--ink)">h</text><text x="130.5" y="144.0" fill="var(--verb)">o</text><text x="197.5" y="144.0" fill="var(--ink)">p</text><text x="266.8" y="144.0" fill="var(--verb)">e</text></g><line x1="102.6" y1="53.0" x2="158.4" y2="53.0" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><path d="M266.8 81.0 C262.8 4.0 176.5 4.0 135.5 32.0" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round"/><path d="M147.4 30.8 L135.5 32.0 L141.0 21.3" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M52.8 229.0 Q130.5 249.0 208.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg></div><div data-s="2"><svg class="mw" viewBox="0 0 261 248" style="height:80px" role="img" aria-label="not, marked"><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--ink)">n</text><text x="130.5" y="144.0" fill="var(--verb)">o</text><text x="197.5" y="144.0" fill="var(--ink)">t</text></g><path d="M104.8 46.5 Q130.5 66.5 156.2 46.5" fill="none" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M52.8 229.0 Q130.5 249.0 208.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg></div><div data-s="2"><svg class="mw" viewBox="0 0 328 248" style="height:80px" role="img" aria-label="note, marked"><circle cx="264.5" cy="118.0" r="37.0" fill="none" stroke="var(--soft)" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="1.2 7.8"/><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--ink)">n</text><text x="130.5" y="144.0" fill="var(--verb)">o</text><text x="197.5" y="144.0" fill="var(--ink)">t</text><text x="264.5" y="144.0" fill="var(--verb)">e</text></g><line x1="102.6" y1="53.0" x2="158.4" y2="53.0" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><path d="M264.5 81.0 C260.5 4.0 176.5 4.0 135.5 32.0" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round"/><path d="M147.4 30.8 L135.5 32.0 L141.0 21.3" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M52.8 229.0 Q130.5 249.0 208.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg></div><div data-s="3"><svg class="mw" viewBox="0 0 288 248" style="height:80px" role="img" aria-label="dim, marked"><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="68.0" y="144.0" fill="var(--ink)">d</text><text x="144.0" y="144.0" fill="var(--verb)">i</text><text x="220.0" y="144.0" fill="var(--ink)">m</text></g><path d="M118.3 46.5 Q144.0 66.5 169.7 46.5" fill="none" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><circle cx="68.0" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="144.0" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="144.0" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="220.0" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M57.3 229.0 Q144.0 249.0 230.7 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg></div><div data-s="3"><svg class="mw" viewBox="0 0 369 248" style="height:80px" role="img" aria-label="dime, marked"><circle cx="301.4" cy="118.0" r="37.0" fill="none" stroke="var(--soft)" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="1.2 7.8"/><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="68.0" y="144.0" fill="var(--ink)">d</text><text x="144.0" y="144.0" fill="var(--verb)">i</text><text x="220.0" y="144.0" fill="var(--ink)">m</text><text x="301.4" y="144.0" fill="var(--verb)">e</text></g><line x1="116.1" y1="53.0" x2="171.9" y2="53.0" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><path d="M301.4 81.0 C297.4 4.0 190.0 4.0 149.0 32.0" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round"/><path d="M160.9 30.8 L149.0 32.0 L154.5 21.3" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="68.0" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="144.0" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="144.0" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="220.0" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M57.3 229.0 Q144.0 249.0 230.7 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg></div><div data-s="4"><svg class="mw" viewBox="0 0 261 248" style="height:80px" role="img" aria-label="cub, marked"><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--ink)">c</text><text x="130.5" y="144.0" fill="var(--verb)">u</text><text x="197.5" y="144.0" fill="var(--ink)">b</text></g><path d="M104.8 46.5 Q130.5 66.5 156.2 46.5" fill="none" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M52.8 229.0 Q130.5 249.0 208.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg></div><div data-s="4"><svg class="mw" viewBox="0 0 330 248" style="height:80px" role="img" aria-label="cube, marked"><circle cx="266.9" cy="118.0" r="37.0" fill="none" stroke="var(--soft)" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="1.2 7.8"/><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--ink)">c</text><text x="130.5" y="144.0" fill="var(--verb)">u</text><text x="197.5" y="144.0" fill="var(--ink)">b</text><text x="266.9" y="144.0" fill="var(--verb)">e</text></g><line x1="102.6" y1="53.0" x2="158.4" y2="53.0" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><path d="M266.9 81.0 C262.9 4.0 176.5 4.0 135.5 32.0" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round"/><path d="M147.4 30.8 L135.5 32.0 L141.0 21.3" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M52.8 229.0 Q130.5 249.0 208.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg></div><div data-s="5"><svg class="mw" viewBox="0 0 288 248" style="height:80px" role="img" aria-label="mad, marked"><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="68.0" y="144.0" fill="var(--ink)">m</text><text x="144.0" y="144.0" fill="var(--verb)">a</text><text x="220.0" y="144.0" fill="var(--ink)">d</text></g><path d="M118.3 46.5 Q144.0 66.5 169.7 46.5" fill="none" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><circle cx="68.0" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="144.0" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="144.0" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="220.0" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M57.3 229.0 Q144.0 249.0 230.7 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg></div><div data-s="5"><svg class="mw" viewBox="0 0 364 248" style="height:80px" role="img" aria-label="made, marked"><circle cx="296.0" cy="118.0" r="37.0" fill="none" stroke="var(--soft)" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="1.2 7.8"/><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="68.0" y="144.0" fill="var(--ink)">m</text><text x="144.0" y="144.0" fill="var(--verb)">a</text><text x="220.0" y="144.0" fill="var(--ink)">d</text><text x="296.0" y="144.0" fill="var(--verb)">e</text></g><line x1="116.1" y1="53.0" x2="171.9" y2="53.0" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><path d="M296.0 81.0 C292.0 4.0 190.0 4.0 149.0 32.0" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round"/><path d="M160.9 30.8 L149.0 32.0 L154.5 21.3" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="68.0" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="144.0" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="144.0" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="220.0" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M57.3 229.0 Q144.0 249.0 230.7 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg></div></div>
+<p class="q" data-s="6">The e is silent. The vowel spells its name.</p>
+<aside class="tnote" aria-label="Teacher&rsquo;s note">Say each pair before the click shows it. Ask what changed in the sound and what changed in the spelling. The e isn&rsquo;t said, yet the vowel changes.</aside>
+</section>
+<section class="slide " aria-label="The vault" data-max="8">
+<h2 class="head">The <b class="r">vault</b></h2>
+<div class="pair" style="margin-top:0"><svg class="mw" viewBox="0 0 330 248" style="height:190px" role="img" aria-label="hope, marked"><circle class="nz8" data-s="5" cx="266.8" cy="118.0" r="37.0" fill="none" stroke="var(--soft)" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="1.2 7.8"/><g class="nz5" data-s="1" font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--ink)">h</text><text x="130.5" y="144.0" fill="var(--verb)">o</text><text x="197.5" y="144.0" fill="var(--ink)">p</text><text x="266.8" y="144.0" fill="var(--verb)">e</text></g><line class="nz6" data-s="3" x1="102.6" y1="53.0" x2="158.4" y2="53.0" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><path class="nz8" data-s="5" d="M266.8 81.0 C262.8 4.0 176.5 4.0 135.5 32.0" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round"/><path class="nz8" data-s="5" d="M147.4 30.8 L135.5 32.0 L141.0 21.3" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/><circle class="nz1" data-s="2" cx="63.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle class="nz1" data-s="2" cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle class="nz2" data-s="2" cx="130.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle class="nz1" data-s="2" cx="197.5" cy="200.0" r="7.2" fill="var(--ink)"/><path class="nz3" data-s="4" d="M52.8 229.0 Q130.5 249.0 208.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg></div>
+<p class="lede" data-s="7">The e reaches back over the p to the o.</p>
+<p class="q" data-s="8">We draw that reach as an arc: the vault.</p>
+<aside class="tnote" aria-label="Teacher&rsquo;s note">The marks come in a layer at a time. First the circles, the swoop and the long mark over the o; then the cone over the e and the vault. The cone shows the e isn&rsquo;t said. The vault shows what it does.</aside>
+</section>
+<section class="slide " aria-label="Look to the end" data-max="7">
+<h2 class="head">Look to the end first</h2>
+<div class="pair" style="margin-top:0;gap:50px"><span data-s="1"><svg class="mw" viewBox="0 0 369 248" style="height:96px" role="img" aria-label="time, marked"><circle cx="301.4" cy="118.0" r="37.0" fill="none" stroke="var(--soft)" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="1.2 7.8"/><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="68.0" y="144.0" fill="var(--ink)">t</text><text x="144.0" y="144.0" fill="var(--verb)">i</text><text x="220.0" y="144.0" fill="var(--ink)">m</text><text x="301.4" y="144.0" fill="var(--verb)">e</text></g><line x1="116.1" y1="53.0" x2="171.9" y2="53.0" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><path d="M301.4 81.0 C297.4 4.0 190.0 4.0 149.0 32.0" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round"/><path d="M160.9 30.8 L149.0 32.0 L154.5 21.3" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="68.0" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="144.0" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="144.0" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="220.0" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M57.3 229.0 Q144.0 249.0 230.7 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg></span><span data-s="2"><svg class="mw" viewBox="0 0 369 248" style="height:96px" role="img" aria-label="home, marked"><circle cx="301.4" cy="118.0" r="37.0" fill="none" stroke="var(--soft)" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="1.2 7.8"/><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="68.0" y="144.0" fill="var(--ink)">h</text><text x="144.0" y="144.0" fill="var(--verb)">o</text><text x="220.0" y="144.0" fill="var(--ink)">m</text><text x="301.4" y="144.0" fill="var(--verb)">e</text></g><line x1="116.1" y1="53.0" x2="171.9" y2="53.0" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><path d="M301.4 81.0 C297.4 4.0 190.0 4.0 149.0 32.0" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round"/><path d="M160.9 30.8 L149.0 32.0 L154.5 21.3" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="68.0" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="144.0" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="144.0" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="220.0" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M57.3 229.0 Q144.0 249.0 230.7 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg></span><span data-s="3"><svg class="mw" viewBox="0 0 369 248" style="height:96px" role="img" aria-label="name, marked"><circle cx="301.4" cy="118.0" r="37.0" fill="none" stroke="var(--soft)" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="1.2 7.8"/><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="68.0" y="144.0" fill="var(--ink)">n</text><text x="144.0" y="144.0" fill="var(--verb)">a</text><text x="220.0" y="144.0" fill="var(--ink)">m</text><text x="301.4" y="144.0" fill="var(--verb)">e</text></g><line x1="116.1" y1="53.0" x2="171.9" y2="53.0" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><path d="M301.4 81.0 C297.4 4.0 190.0 4.0 149.0 32.0" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round"/><path d="M160.9 30.8 L149.0 32.0 L154.5 21.3" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="68.0" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="144.0" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="144.0" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="220.0" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M57.3 229.0 Q144.0 249.0 230.7 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg></span><span data-s="4"><svg class="mw" viewBox="0 0 330 248" style="height:96px" role="img" aria-label="like, marked"><circle cx="266.9" cy="118.0" r="37.0" fill="none" stroke="var(--soft)" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="1.2 7.8"/><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--ink)">l</text><text x="130.5" y="144.0" fill="var(--verb)">i</text><text x="197.5" y="144.0" fill="var(--ink)">k</text><text x="266.9" y="144.0" fill="var(--verb)">e</text></g><line x1="102.6" y1="53.0" x2="158.4" y2="53.0" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><path d="M266.9 81.0 C262.9 4.0 176.5 4.0 135.5 32.0" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round"/><path d="M147.4 30.8 L135.5 32.0 L141.0 21.3" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M52.8 229.0 Q130.5 249.0 208.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg></span><span data-s="5"><svg class="mw" viewBox="0 0 364 248" style="height:96px" role="img" aria-label="make, marked"><circle cx="296.0" cy="118.0" r="37.0" fill="none" stroke="var(--soft)" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="1.2 7.8"/><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="68.0" y="144.0" fill="var(--ink)">m</text><text x="144.0" y="144.0" fill="var(--verb)">a</text><text x="220.0" y="144.0" fill="var(--ink)">k</text><text x="296.0" y="144.0" fill="var(--verb)">e</text></g><line x1="116.1" y1="53.0" x2="171.9" y2="53.0" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><path d="M296.0 81.0 C292.0 4.0 190.0 4.0 149.0 32.0" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round"/><path d="M160.9 30.8 L149.0 32.0 L154.5 21.3" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="68.0" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="144.0" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="144.0" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="220.0" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M57.3 229.0 Q144.0 249.0 230.7 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg></span></div>
+<p class="lede" data-s="6">The e comes after the vowel, so look ahead.</p>
+<p class="q" data-s="7">See an e at the end? Try the vowel&rsquo;s name.</p>
+<aside class="tnote" aria-label="Teacher&rsquo;s note">Readers have to look past the consonant to see the e before they settle the vowel. Practise the look ahead out loud: find the vowel, check the end, then say the word. Brooks finds the rule holds in 95 to 100 per cent of i.e, o.e and e.e words. It holds in 68 per cent of a.e words (2015, pp. 452&ndash;54).</aside>
+</section>
+<section class="slide " aria-label="Read these" data-max="5">
+<h2 class="head">Read these</h2>
+<div class="fam" style="gap:10px 90px;max-width:900px"><div data-s="1"><svg class="mw" viewBox="0 0 261 248" style="height:88px" role="img" aria-label="tap, marked"><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--ink)">t</text><text x="130.5" y="144.0" fill="var(--verb)">a</text><text x="197.5" y="144.0" fill="var(--ink)">p</text></g><path d="M104.8 46.5 Q130.5 66.5 156.2 46.5" fill="none" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M52.8 229.0 Q130.5 249.0 208.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg></div><div data-s="1"><svg class="mw" viewBox="0 0 330 248" style="height:88px" role="img" aria-label="tape, marked"><circle cx="266.8" cy="118.0" r="37.0" fill="none" stroke="var(--soft)" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="1.2 7.8"/><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--ink)">t</text><text x="130.5" y="144.0" fill="var(--verb)">a</text><text x="197.5" y="144.0" fill="var(--ink)">p</text><text x="266.8" y="144.0" fill="var(--verb)">e</text></g><line x1="102.6" y1="53.0" x2="158.4" y2="53.0" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><path d="M266.8 81.0 C262.8 4.0 176.5 4.0 135.5 32.0" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round"/><path d="M147.4 30.8 L135.5 32.0 L141.0 21.3" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M52.8 229.0 Q130.5 249.0 208.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg></div><div data-s="2"><svg class="mw" viewBox="0 0 261 248" style="height:88px" role="img" aria-label="kit, marked"><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--ink)">k</text><text x="130.5" y="144.0" fill="var(--verb)">i</text><text x="197.5" y="144.0" fill="var(--ink)">t</text></g><path d="M104.8 46.5 Q130.5 66.5 156.2 46.5" fill="none" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M52.8 229.0 Q130.5 249.0 208.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg></div><div data-s="2"><svg class="mw" viewBox="0 0 328 248" style="height:88px" role="img" aria-label="kite, marked"><circle cx="264.5" cy="118.0" r="37.0" fill="none" stroke="var(--soft)" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="1.2 7.8"/><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--ink)">k</text><text x="130.5" y="144.0" fill="var(--verb)">i</text><text x="197.5" y="144.0" fill="var(--ink)">t</text><text x="264.5" y="144.0" fill="var(--verb)">e</text></g><line x1="102.6" y1="53.0" x2="158.4" y2="53.0" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><path d="M264.5 81.0 C260.5 4.0 176.5 4.0 135.5 32.0" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round"/><path d="M147.4 30.8 L135.5 32.0 L141.0 21.3" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M52.8 229.0 Q130.5 249.0 208.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg></div><div data-s="3"><svg class="mw" viewBox="0 0 261 248" style="height:88px" role="img" aria-label="rod, marked"><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--ink)">r</text><text x="130.5" y="144.0" fill="var(--verb)">o</text><text x="197.5" y="144.0" fill="var(--ink)">d</text></g><path d="M104.8 46.5 Q130.5 66.5 156.2 46.5" fill="none" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M52.8 229.0 Q130.5 249.0 208.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg></div><div data-s="3"><svg class="mw" viewBox="0 0 329 248" style="height:88px" role="img" aria-label="rode, marked"><circle cx="265.1" cy="118.0" r="37.0" fill="none" stroke="var(--soft)" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="1.2 7.8"/><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--ink)">r</text><text x="130.5" y="144.0" fill="var(--verb)">o</text><text x="197.5" y="144.0" fill="var(--ink)">d</text><text x="265.1" y="144.0" fill="var(--verb)">e</text></g><line x1="102.6" y1="53.0" x2="158.4" y2="53.0" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><path d="M265.1 81.0 C261.1 4.0 176.5 4.0 135.5 32.0" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round"/><path d="M147.4 30.8 L135.5 32.0 L141.0 21.3" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M52.8 229.0 Q130.5 249.0 208.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg></div><div data-s="4"><svg class="mw" viewBox="0 0 261 248" style="height:88px" role="img" aria-label="tub, marked"><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--ink)">t</text><text x="130.5" y="144.0" fill="var(--verb)">u</text><text x="197.5" y="144.0" fill="var(--ink)">b</text></g><path d="M104.8 46.5 Q130.5 66.5 156.2 46.5" fill="none" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M52.8 229.0 Q130.5 249.0 208.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg></div><div data-s="4"><svg class="mw" viewBox="0 0 330 248" style="height:88px" role="img" aria-label="tube, marked"><circle cx="266.9" cy="118.0" r="37.0" fill="none" stroke="var(--soft)" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="1.2 7.8"/><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--ink)">t</text><text x="130.5" y="144.0" fill="var(--verb)">u</text><text x="197.5" y="144.0" fill="var(--ink)">b</text><text x="266.9" y="144.0" fill="var(--verb)">e</text></g><line x1="102.6" y1="53.0" x2="158.4" y2="53.0" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><path d="M266.9 81.0 C262.9 4.0 176.5 4.0 135.5 32.0" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round"/><path d="M147.4 30.8 L135.5 32.0 L141.0 21.3" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M52.8 229.0 Q130.5 249.0 208.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg></div><div data-s="5"><svg class="mw" viewBox="0 0 261 248" style="height:88px" role="img" aria-label="pin, marked"><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--ink)">p</text><text x="130.5" y="144.0" fill="var(--verb)">i</text><text x="197.5" y="144.0" fill="var(--ink)">n</text></g><path d="M104.8 46.5 Q130.5 66.5 156.2 46.5" fill="none" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M52.8 229.0 Q130.5 249.0 208.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg></div><div data-s="5"><svg class="mw" viewBox="0 0 328 248" style="height:88px" role="img" aria-label="pine, marked"><circle cx="264.5" cy="118.0" r="37.0" fill="none" stroke="var(--soft)" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="1.2 7.8"/><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--ink)">p</text><text x="130.5" y="144.0" fill="var(--verb)">i</text><text x="197.5" y="144.0" fill="var(--ink)">n</text><text x="264.5" y="144.0" fill="var(--verb)">e</text></g><line x1="102.6" y1="53.0" x2="158.4" y2="53.0" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><path d="M264.5 81.0 C260.5 4.0 176.5 4.0 135.5 32.0" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round"/><path d="M147.4 30.8 L135.5 32.0 L141.0 21.3" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M52.8 229.0 Q130.5 249.0 208.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg></div></div>
+<aside class="tnote" aria-label="Teacher&rsquo;s note">Cover the marks if the class is ready: say the pair from the letters, then click to check. Ask which word has the vault, and why.</aside>
+</section>
+<section class="slide " aria-label="It was a sound" data-max="5">
+<h2 class="head">This e was once said</h2>
+<p class="lede" data-s="1">Long ago, people said the e at the end.</p>
+<p class="q" data-s="2"><b>name</b> had two beats: <b>na-muh</b>.</p>
+<p class="lede" data-s="3">Over time, people stopped saying the e.</p>
+<p class="lede" data-s="4">The vowel grew longer, so the word kept its length.</p>
+<p class="q" data-s="5">The e stayed in the spelling.</p>
+<aside class="tnote" aria-label="Teacher&rsquo;s note">In Middle English the final e was a weak vowel, a schwa. It was silent everywhere by about 1400 to 1450 (Minkova 2015). Chaucer still sounds it when his metre needs a syllable. Minkova and Lefkowitz (2020) argue the vowel grew long to make up for the lost syllable. Older accounts put the lengthening first.</aside>
+</section>
+<section class="slide " aria-label="A sign for readers" data-max="3">
+<h2 class="head">A sign for readers</h2>
+<p class="lede" data-s="1">Readers learned that this e meant a long vowel.</p>
+<p class="lede" data-s="2">So writers began to add it on purpose.</p>
+<p class="q" data-s="3">Today it is a sign: read the vowel long.</p>
+<aside class="tnote" aria-label="Teacher&rsquo;s note">In the 1500s printers put a final e on almost any word. The teacher Richard Mulcaster proposed in 1582 that it mark a long vowel. Through the 1600s it was cut back, and spelling was settled by about 1700 (Scragg, pp. 79&ndash;81).</aside>
+</section>
+<section class="slide " aria-label="Not every e" data-max="3">
+<h2 class="head">Not every <b class="r">e</b> makes a vault</h2>
+<div class="pair" style="margin-top:0"><svg class="mw" viewBox="0 0 330 248" style="height:120px" role="img" aria-label="have, marked"><circle cx="266.6" cy="118.0" r="37.0" fill="none" stroke="var(--soft)" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="1.2 7.8"/><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--ink)">h</text><text x="130.5" y="144.0" fill="var(--verb)">a</text><text x="197.5" y="144.0" fill="var(--ink)">v</text><text x="266.6" y="144.0" fill="var(--verb)">e</text></g><path d="M104.8 46.5 Q130.5 66.5 156.2 46.5" fill="none" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M52.8 229.0 Q130.5 249.0 208.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg><svg class="mw" viewBox="0 0 330 248" style="height:120px" role="img" aria-label="give, marked"><circle cx="266.6" cy="118.0" r="37.0" fill="none" stroke="var(--soft)" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="1.2 7.8"/><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--ink)">g</text><text x="130.5" y="144.0" fill="var(--verb)">i</text><text x="197.5" y="144.0" fill="var(--ink)">v</text><text x="266.6" y="144.0" fill="var(--verb)">e</text></g><path d="M104.8 46.5 Q130.5 66.5 156.2 46.5" fill="none" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M52.8 229.0 Q130.5 249.0 208.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg><svg class="mw" viewBox="0 0 330 248" style="height:120px" role="img" aria-label="love, marked"><circle cx="266.6" cy="118.0" r="37.0" fill="none" stroke="var(--soft)" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="1.2 7.8"/><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--ink)">l</text><text x="130.5" y="144.0" fill="var(--verb)">o</text><text x="197.5" y="144.0" fill="var(--ink)">v</text><text x="266.6" y="144.0" fill="var(--verb)">e</text></g><circle cx="63.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M52.8 229.0 Q130.5 249.0 208.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg></div>
+<p class="lede" data-s="1">Say have, give and love. Is the vowel long?</p>
+<p class="lede" data-s="2">English words don&rsquo;t end in v.</p>
+<p class="q" data-s="3">The e is there for the v. The vowel stays short.</p>
+<aside class="tnote" aria-label="Teacher&rsquo;s note">These are the e-for-v words of step 8: a cone of silence on the e, no vault. Until the 1600s u and v were one letter, and the e showed the v was a consonant (Upward and Davidson, p. 165). The o of <i>love</i> spells the sound of u: medieval writers used o beside v, m and n.</aside>
+</section>
+<section class="slide " aria-label="Other jobs" data-max="4">
+<h2 class="head">The e has other jobs</h2>
+<div class="pair" style="margin-top:0"><svg class="mw" viewBox="0 0 328 248" style="height:120px" role="img" aria-label="lace, marked"><circle cx="264.5" cy="118.0" r="37.0" fill="none" stroke="var(--soft)" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="1.2 7.8"/><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--ink)">l</text><text x="130.5" y="144.0" fill="var(--verb)">a</text><text x="197.5" y="144.0" fill="var(--ink)">c</text><text x="264.5" y="144.0" fill="var(--verb)">e</text></g><line x1="102.6" y1="53.0" x2="158.4" y2="53.0" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><path d="M264.5 81.0 C260.5 4.0 176.5 4.0 135.5 32.0" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round"/><path d="M147.4 30.8 L135.5 32.0 L141.0 21.3" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M257.5 164.0 Q231.5 194.0 205.5 164.0" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round"/><path d="M207.8 174.7 L205.5 164.0 L215.8 167.8" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M52.8 229.0 Q130.5 249.0 208.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg><svg class="mw" viewBox="0 0 328 248" style="height:120px" role="img" aria-label="page, marked"><circle cx="264.5" cy="118.0" r="37.0" fill="none" stroke="var(--soft)" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="1.2 7.8"/><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--ink)">p</text><text x="130.5" y="144.0" fill="var(--verb)">a</text><text x="197.5" y="144.0" fill="var(--ink)">g</text><text x="264.5" y="144.0" fill="var(--verb)">e</text></g><line x1="102.6" y1="53.0" x2="158.4" y2="53.0" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><path d="M264.5 81.0 C260.5 4.0 176.5 4.0 135.5 32.0" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round"/><path d="M147.4 30.8 L135.5 32.0 L141.0 21.3" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M257.5 180.0 Q231.5 190.0 205.5 180.0" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round"/><path d="M212.6 188.4 L205.5 180.0 L216.4 178.5" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M52.8 229.0 Q130.5 249.0 208.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg><svg class="mw" viewBox="0 0 328 248" style="height:120px" role="img" aria-label="blue, marked"><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--ink)">b</text><text x="130.5" y="144.0" fill="var(--ink)">l</text><text x="197.5" y="144.0" fill="var(--verb)">u</text><text x="264.5" y="144.0" fill="var(--verb)">e</text></g><line x1="171.8" y1="177.0" x2="290.2" y2="177.0" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="231.0" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="231.0" cy="200.0" r="7.2" fill="var(--verb)"/><path d="M52.8 229.0 Q147.2 249.0 241.7 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg></div>
+<p class="lede" data-s="1">In lace, the e makes the c spell s.</p>
+<p class="lede" data-s="2">In page, the e makes the g spell j.</p>
+<p class="lede" data-s="3">In blue, the e keeps u off the end.</p>
+<p class="q" data-s="4">Ask: what job is this e doing?</p>
+<aside class="tnote" aria-label="Teacher&rsquo;s note">A preview, not a lesson: the nice-nudge comes later on the path. The habit to start now is naming the job. An e can do two jobs at once: in <i>lace</i> it marks the long a and the soft c.</aside>
+</section>
+<section class="slide " aria-label="Add -ing" data-max="4">
+<h2 class="head">Add <b class="r">-ing</b></h2>
+<div class="fam" style="gap:14px 90px;max-width:900px"><div data-s="1"><svg class="mw" viewBox="0 0 261 248" style="height:100px" role="img" aria-label="hop, marked"><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--ink)">h</text><text x="130.5" y="144.0" fill="var(--verb)">o</text><text x="197.5" y="144.0" fill="var(--ink)">p</text></g><path d="M104.8 46.5 Q130.5 66.5 156.2 46.5" fill="none" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M52.8 229.0 Q130.5 249.0 208.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg></div><div data-s="1"><svg class="mw" viewBox="0 0 551 248" style="height:100px" role="img" aria-label="hopping, marked"><rect x="164.7" y="60.0" width="135.1" height="96.0" rx="10.0" fill="none" stroke="var(--modal)" stroke-width="3.6"/><line x1="309.0" y1="49.0" x2="309.0" y2="190.0" stroke="var(--modal)" stroke-width="3.0" stroke-dasharray="5.7 5.7"/><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--ink)">h</text><text x="130.5" y="144.0" fill="var(--verb)">o</text><text x="197.5" y="144.0" fill="var(--ink)">p</text><text x="264.5" y="144.0" fill="var(--ink)">p</text><text x="353.5" y="144.0" fill="var(--verb)">i</text><text x="420.5" y="144.0" fill="var(--ink)">n</text><text x="487.5" y="144.0" fill="var(--ink)">g</text></g><path d="M104.8 46.5 Q130.5 66.5 156.2 46.5" fill="none" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><line x1="171.8" y1="177.0" x2="290.2" y2="177.0" stroke="var(--ink)" stroke-width="5.0" stroke-linecap="round"/><path d="M327.8 46.5 Q353.5 66.5 379.2 46.5" fill="none" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><line x1="394.8" y1="177.0" x2="513.2" y2="177.0" stroke="var(--ink)" stroke-width="5.0" stroke-linecap="round"/><path d="M353.5 34.0 Q302.2 -8.0 238.0 37.0" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round"/><path d="M223.0 29.0 L239.0 45.0 M239.0 29.0 L223.0 45.0" fill="none" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="231.0" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="353.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="353.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="454.0" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M52.8 229.0 Q147.2 249.0 241.7 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/><path d="M342.8 229.0 Q403.8 249.0 464.7 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg></div><div data-s="2"><svg class="mw" viewBox="0 0 330 248" style="height:100px" role="img" aria-label="hope, marked"><circle cx="266.8" cy="118.0" r="37.0" fill="none" stroke="var(--soft)" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="1.2 7.8"/><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--ink)">h</text><text x="130.5" y="144.0" fill="var(--verb)">o</text><text x="197.5" y="144.0" fill="var(--ink)">p</text><text x="266.8" y="144.0" fill="var(--verb)">e</text></g><line x1="102.6" y1="53.0" x2="158.4" y2="53.0" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><path d="M266.8 81.0 C262.8 4.0 176.5 4.0 135.5 32.0" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round"/><path d="M147.4 30.8 L135.5 32.0 L141.0 21.3" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M52.8 229.0 Q130.5 249.0 208.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg></div><div data-s="2"><svg class="mw" viewBox="0 0 484 248" style="height:100px" role="img" aria-label="hoping, marked"><line x1="242.0" y1="49.0" x2="242.0" y2="190.0" stroke="var(--modal)" stroke-width="3.0" stroke-dasharray="5.7 5.7"/><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--ink)">h</text><text x="130.5" y="144.0" fill="var(--verb)">o</text><text x="197.5" y="144.0" fill="var(--ink)">p</text><text x="286.5" y="144.0" fill="var(--verb)">i</text><text x="353.5" y="144.0" fill="var(--ink)">n</text><text x="420.5" y="144.0" fill="var(--ink)">g</text></g><line x1="102.6" y1="53.0" x2="158.4" y2="53.0" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><path d="M260.8 46.5 Q286.5 66.5 312.2 46.5" fill="none" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><line x1="327.8" y1="177.0" x2="446.2" y2="177.0" stroke="var(--ink)" stroke-width="5.0" stroke-linecap="round"/><path d="M286.5 34.0 C282.5 4.0 176.5 4.0 135.5 32.0" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round"/><path d="M147.4 30.8 L135.5 32.0 L141.0 21.3" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="286.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="286.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="387.0" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M52.8 229.0 Q97.0 249.0 141.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/><path d="M186.8 229.0 Q292.2 249.0 397.7 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg></div></div>
+<p class="lede" data-s="3">hope drops its e. The i of -ing does its job.</p>
+<p class="q" data-s="4">hop doubles its p, so the o stays short.</p>
+<aside class="tnote" aria-label="Teacher&rsquo;s note">Word sums: hope + ing &rarr; <i>hoping</i>; hop + ing &rarr; <i>hopping</i>. The e drops before an ending that starts with a vowel, and doubling takes over the job of marking the short vowel (Carney, p. 130). Teach the two together.</aside>
+</section>
+<section class="slide " aria-label="What we found" data-max="4">
+<h2 class="head">What we found</h2>
+<p class="lede" data-s="1">The e at the end is silent.</p>
+<p class="lede" data-s="2">It tells you how to read the vowel.</p>
+<p class="lede" data-s="3">Look to the end before you say the vowel.</p>
+<p class="q" data-s="4">If the vowel stays short, the e has another job.</p>
+<aside class="tnote" aria-label="Teacher&rsquo;s note">This is the point to leave with the class. The rule is reliable for reading. Spelling is harder: the long a of <i>name</i> can also be spelled ai or ay (Carney, p. 156).</aside>
+</section>
+<section class="slide " aria-label="Your turn" data-max="5">
+<h2 class="head">Your turn</h2>
+<ol class="blanks" style="gap:26px;font-size:48px">
+<li>I <span class="gap"><span class="ans" data-s="1">hope</span></span> the bus is on time.</li>
+<li>The frog can <span class="gap"><span class="ans" data-s="2">hop</span></span> to the rock.</li>
+<li>Write your <span class="gap"><span class="ans" data-s="3">name</span></span> at the top.</li>
+<li>Put a <span class="gap"><span class="ans" data-s="4">cube</span></span> of ice in the cup.</li>
+<li>Leave a <span class="gap"><span class="ans" data-s="5">note</span></span> on the desk.</li>
+</ol>
+<aside class="tnote" aria-label="Teacher&rsquo;s note">Say each sentence with the blank first, and let the class say and spell the word before the click shows it. Ask which words have the vault.</aside>
+</section>
+<section class="slide mid" aria-label="For teachers">
+<h2 class="head">For teachers</h2>
+<p class="lede">The step: <a href="../steps/09.html">step 9, the vault</a>. Before it, the e-for-v words of <a href="../steps/08.html">step 8</a>.</p>
+<p class="lede">The full account, with sources: <a href="../silent-e.html">Silent e</a>. It covers the history, the e&rsquo;s jobs, endings, and four books on the subject.</p>
+<p class="lede">Related studies: <a href="fv.html">Knife, knives</a> and <a href="voice.html">Voiced and unvoiced</a>.</p>
+
+</section>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="num" id="num" aria-live="polite"></div>
+</div>
+<div id="controls">
+  <a id="home" href="../studies.html" title="All word studies" aria-label="All word studies on legomorphics.ca" onclick="event.stopPropagation()">&#8962;</a>
+  <button id="notes" aria-pressed="false" title="Teacher&rsquo;s notes (N)">Notes</button>
+  <button id="prev" aria-label="Previous slide">&lsaquo;</button>
+  <button id="next" aria-label="Next slide">&rsaquo;</button>
+  <button data-ptr aria-pressed="false" title="Pointer for the board (P)" aria-label="Pointer for the board">&#9678;</button>
+  <button id="full" aria-label="Full screen">&#10530;</button>
+</div>
+</div>
+<script>
+(function(){
+  var vp = document.getElementById("viewport"), stage = document.getElementById("stage");
+  var slides = [].slice.call(document.querySelectorAll(".slide")), N = slides.length, cur = 0, KEY = "study:" + document.body.dataset.slug;
+  var num = document.getElementById("num"), prog = document.getElementById("progress"), nb = document.getElementById("notes");
+  function fit(){ var s = Math.min(vp.clientWidth / 1600, vp.clientHeight / 900);
+    stage.style.transform = "translate(" + (vp.clientWidth - 1600 * s) / 2 + "px," + (vp.clientHeight - 900 * s) / 2 + "px) scale(" + s + ")"; }
+  window.addEventListener("resize", fit); fit();
+  function max(sl){ return parseInt(sl.getAttribute("data-max") || "0", 10); }
+  function step(sl, k){ sl._k = k; sl.querySelectorAll("[data-s]").forEach(function(el){
+    var on = parseInt(el.getAttribute("data-s"), 10) <= k;
+    if (el.classList.contains("in") !== on) el.classList.toggle("in", on); }); }
+  function show(n, back){
+    n = Math.max(0, Math.min(N - 1, n));
+    slides.forEach(function(sl, i){ var on = i === n; sl.classList.toggle("on", on); sl.setAttribute("aria-hidden", on ? "false" : "true"); });
+    cur = n; step(slides[n], back ? max(slides[n]) : 0);
+    num.textContent = (n + 1) + " / " + N; prog.style.width = ((n + 1) / N * 100) + "%";
+    try { history.replaceState(null, "", "#" + (n + 1)); } catch (e) {}
+    try { localStorage.setItem(KEY, String(n)); } catch (e) {}
+  }
+  function next(){ var sl = slides[cur]; if ((sl._k || 0) < max(sl)) { step(sl, (sl._k || 0) + 1); return; } if (cur < N - 1) show(cur + 1); }
+  function prev(){ var sl = slides[cur]; if ((sl._k || 0) > 0) { step(sl, sl._k - 1); return; } if (cur > 0) show(cur - 1, true); }
+  function full(){ try { if (!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen(); } catch (e) {} }
+  function notes(on){ document.body.classList.toggle("notes", on); nb.setAttribute("aria-pressed", String(on)); try { localStorage.setItem("study:notes", on ? "1" : ""); } catch (e) {} }
+  document.getElementById("prev").addEventListener("click", function(e){ e.stopPropagation(); prev(); });
+  document.getElementById("next").addEventListener("click", function(e){ e.stopPropagation(); next(); });
+  document.getElementById("full").addEventListener("click", function(e){ e.stopPropagation(); full(); });
+  nb.addEventListener("click", function(e){ e.stopPropagation(); notes(!document.body.classList.contains("notes")); });
+  document.addEventListener("keydown", function(e){
+    if (e.target && e.target.closest && e.target.closest("button,a") && (e.key === " " || e.key === "Enter")) return;
+    if (["ArrowRight", "ArrowDown", "PageDown", " "].indexOf(e.key) > -1){ e.preventDefault(); next(); }
+    else if (["ArrowLeft", "ArrowUp", "PageUp"].indexOf(e.key) > -1){ e.preventDefault(); prev(); }
+    else if (e.key === "Home") show(0); else if (e.key === "End") show(N - 1);
+    else if (e.key === "f" || e.key === "F") full();
+    else if (e.key === "n" || e.key === "N") notes(!document.body.classList.contains("notes"));
+  });
+  stage.addEventListener("click", function(e){ if (e.target.closest("a,button,.tnote")) return;
+    var r = stage.getBoundingClientRect(); if (e.clientX - r.left < r.width / 3) prev(); else next(); });
+  var tx = null, ty = null;
+  vp.addEventListener("touchstart", function(e){ tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, {passive: true});
+  vp.addEventListener("touchend", function(e){ if (tx === null) return; var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) { if (dx < 0) next(); else prev(); } tx = null; }, {passive: true});
+  var idle; function wake(){ document.body.classList.add("awake"); clearTimeout(idle); idle = setTimeout(function(){ document.body.classList.remove("awake"); }, 2600); }
+  ["mousemove", "touchstart", "keydown"].forEach(function(ev){ document.addEventListener(ev, wake, {passive: true}); });
+  window.addEventListener("hashchange", function(){ var h = parseInt((location.hash || "").replace("#", ""), 10); if (h >= 1 && h <= N && h - 1 !== cur) show(h - 1); });
+  try { notes(localStorage.getItem("study:notes") === "1"); } catch (e) { notes(false); }
+  var h = parseInt((location.hash || "").replace("#", ""), 10), s0 = 0;
+  if (h >= 1 && h <= N) s0 = h - 1; else { try { var v = parseInt(localStorage.getItem(KEY), 10); if (v >= 0 && v < N) s0 = v; } catch (e) {} }
+  show(s0);
+})();
+</script>
+<style>
+#lm-ptr{position:fixed;left:0;top:0;width:66px;height:66px;margin:-33px 0 0 -33px;border-radius:50%;box-sizing:border-box;
+ border:6px solid #ff4d1a;background:rgba(255,77,26,.16);box-shadow:0 0 0 3px rgba(255,255,255,.95),0 0 22px 4px rgba(255,77,26,.55);
+ pointer-events:none;z-index:2147483647;opacity:0;transition:opacity .3s ease}
+#lm-ptr.on{opacity:1}
+#lm-ptr.press{animation:lm-ptr-press .35s ease-out}
+@keyframes lm-ptr-press{0%{scale:1}40%{scale:1.35}100%{scale:1}}
+@media (prefers-reduced-motion:reduce){#lm-ptr.press{animation:none}}
+html.ptr-on [data-ptr]{background:#ff4d1a!important;color:#fff!important;border-color:#ff4d1a!important}
+@media (hover:none){html.ptr-on body *:not(input):not(textarea):not(select):not([contenteditable]){-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}}
+html.ptr-hold,html.ptr-hold *{-webkit-touch-callout:none!important;-webkit-user-select:none!important;user-select:none!important}
+</style>
+<script>(() => {
+  const root = document.documentElement, KEY = 'lm-pointer', HOLD = 350, SLOP = 10;
+  let on = false; try { on = localStorage.getItem(KEY) === 'on'; } catch (e) {}
+  const ring = document.createElement('div'); ring.id = 'lm-ptr'; ring.setAttribute('aria-hidden', 'true');
+  let fade = null, timer = null, start = null, holding = false, swallow = false;
+  const place = (x, y) => { ring.style.transform = 'translate(' + x + 'px,' + y + 'px)'; };
+  const show = () => { clearTimeout(fade); ring.classList.add('on'); };
+  const pulse = () => { ring.classList.remove('press'); void ring.offsetWidth; ring.classList.add('press'); };
+  const hideSoon = ms => { clearTimeout(fade); fade = setTimeout(() => ring.classList.remove('on'), ms); };
+  function set(v) {
+    on = v; root.classList.toggle('ptr-on', on);
+    document.querySelectorAll('[data-ptr]').forEach(b => { b.hidden = false; b.setAttribute('aria-pressed', on); });
+    if (!on) { ring.classList.remove('on'); endHold(); }
+    try { localStorage.setItem(KEY, on ? 'on' : 'off'); } catch (e) {}
+  }
+  function ready() {
+    document.body.appendChild(ring); set(on);
+    document.addEventListener('click', e => { const b = e.target.closest('[data-ptr]'); if (b) { e.stopPropagation(); set(!on); } }, true);
+  }
+  // a mouse: the ring follows it all the time
+  addEventListener('pointermove', e => { if (on && e.pointerType === 'mouse') { place(e.clientX, e.clientY); show(); } }, { passive: true });
+  addEventListener('pointerdown', e => { if (on && e.pointerType === 'mouse') { place(e.clientX, e.clientY); show(); pulse(); } }, { passive: true });
+  document.addEventListener('mouseleave', () => { if (on) ring.classList.remove('on'); });
+  // a finger or pen: light touches scroll and tap as usual; press and hold to point, and the page holds still
+  function endHold() {
+    clearTimeout(timer); timer = null; start = null;
+    if (holding) { holding = false; root.classList.remove('ptr-hold'); hideSoon(1500); setTimeout(() => { swallow = false; }, 700); }
+  }
+  addEventListener('touchstart', e => {
+    if (!on) return;
+    if (e.touches.length !== 1) { endHold(); return; }
+    const t = e.touches[0]; start = { x: t.clientX, y: t.clientY }; swallow = false;
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      timer = null; holding = true; swallow = true; root.classList.add('ptr-hold');
+      place(start.x, start.y); show(); pulse();
+      try { navigator.vibrate && navigator.vibrate(12); } catch (err) {}
+    }, HOLD);
+  }, { passive: true });
+  addEventListener('touchmove', e => {
+    if (!on) return;
+    const t = e.touches[0]; if (!t) return;
+    if (holding) { e.preventDefault(); e.stopPropagation(); place(t.clientX, t.clientY); return; }
+    if (timer && start && Math.hypot(t.clientX - start.x, t.clientY - start.y) > SLOP) { clearTimeout(timer); timer = null; }
+  }, { capture: true, passive: false });
+  // a hold that ends is not a swipe: a deck doesn't move on
+  addEventListener('touchend', e => { if (!on) return; if (holding) e.stopPropagation(); if (!e.touches.length) endHold(); }, { capture: true, passive: true });
+  addEventListener('touchcancel', () => { if (on) endHold(); }, { passive: true });
+  // a hold points; it never taps what is under it or opens the long-press menu
+  addEventListener('click', e => { if (swallow) { swallow = false; e.preventDefault(); e.stopPropagation(); } }, true);
+  addEventListener('contextmenu', e => { if (on && (holding || swallow)) e.preventDefault(); }, true);
+  addEventListener('keydown', e => {
+    if ((e.key === 'p' || e.key === 'P') && !e.metaKey && !e.ctrlKey && !e.altKey && !e.target.closest('input, textarea, select, [contenteditable]')) set(!on);
+  });
+  // last, so everything above exists before set() runs (28 November 2026: endHold ran before timer was declared, and
+  // the error stopped the whole script, so the Pointer button did nothing)
+  if (document.body) ready(); else document.addEventListener('DOMContentLoaded', ready);
+})();</script>
+</body>
+</html>

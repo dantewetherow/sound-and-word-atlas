@@ -15,6 +15,17 @@ import html, re
 import legomorphic_words as LW
 
 STUDIES = [{
+    "slug": "hope",
+    "title": "Hop, hope",
+    "sub": "the e at the end",
+    "root": "step 9", "root_page": "steps/09.html", "list": "steps/09.html",
+    "words": ["hop", "hope", "hopping", "hoping", "not", "note", "dim", "dime", "cub", "cube", "mad", "made", "make", "like",
+              "time", "home", "name"],
+    "blurb": "An e at the end changes the vowel: <i>hop</i>, <i>hope</i>; <i>not</i>, <i>note</i>. Learners see the e reach "
+             "back to the vowel, and learn to look to the end of a word before they say it. They find out the e was once said. "
+             "Then they meet e&rsquo;s that do other jobs, in <i>have</i>, <i>lace</i> and <i>blue</i>, and add -ing to "
+             "<i>hop</i> and <i>hope</i>.",
+}, {
     "slug": "per",
     "title": "Try it out",
     "sub": "experiment and experience",
@@ -1663,7 +1674,130 @@ def fv_deck_marked():
         for w in lent: LW.W.pop(w, None)
 
 
-DECKS = {"per": per_deck_marked, "education": educ_deck, "leg": leg_deck, "sign": sign_deck, "phonesthemes": phon_deck_marked, "protect": protect_deck_marked, "form": form_deck_marked, "voice": voice_deck_marked, "fv": fv_deck_marked}
+# ------------------------------------------------------------------ step 9: Hop, hope (28 November 2026)
+def hope_deck():
+    """For learners, at step 9 (the vault): an e at the end changes the vowel; the vault reaches back over one consonant;
+    look to the end before you say the vowel; the e was once said; e's that do other jobs (have, lace, blue); -ing on hop
+    and hope; a summary and a fill-in. Built from the Silent e article (silent-e.html) at Dante's request, 28 November 2026."""
+    D = Deck()
+    D.slide("Title", f"""<p class="kicker">A word study &middot; step 9</p>
+<h1 class="display">Hop, hope</h1>
+<p class="subtitle">the e at the end</p>
+<div class="pair">{word("hop", 120)}{word("hope", 120)}</div>""",
+            "A word study for learners. Click, tap, or press the right arrow for each next piece; N shows and hides these notes. "
+            "The point: an e at the end is silent, and it tells the reader how to read the vowel. "
+            "The step is <a href=\"../steps/09.html\">step 9, the vault</a>. The teacher&rsquo;s article is "
+            "<a href=\"../silent-e.html\">Silent e</a>.", "mid")
+
+    prs = [("hop", "hope"), ("not", "note"), ("dim", "dime"), ("cub", "cube"), ("mad", "made")]
+    cells = "".join(f'<div data-s="{k + 1}">{word(a, 80)}</div><div data-s="{k + 1}">{word(b, 80)}</div>' for k, (a, b) in enumerate(prs))
+    D.slide("Add an e", f"""<h2 class="head">Add an <b class="r">e</b></h2>
+<div class="fam" style="gap:10px 90px;max-width:900px">{cells}</div>
+<p class="q" data-s="{len(prs) + 1}">The e is silent. The vowel spells its name.</p>""",
+            "Say each pair before the click shows it. Ask what changed in the sound and what changed in the spelling. "
+            "The e isn&rsquo;t said, yet the vowel changes.", steps=len(prs) + 1)
+
+    D.slide("The vault", f"""<h2 class="head">The <b class="r">vault</b></h2>
+<div class="pair" style="margin-top:0">{word("hope", 190, steps=1)}</div>
+<p class="lede" data-s="7">The e reaches back over the p to the o.</p>
+<p class="q" data-s="8">We draw that reach as an arc: the vault.</p>""",
+            "The marks come in a layer at a time. First the circles, the swoop and the long mark over the o; then the cone "
+            "over the e and the vault. The cone shows the e isn&rsquo;t said. The vault shows what it does.", steps=8)
+
+    looks = ["time", "home", "name", "like", "make"]
+    D.slide("Look to the end", f"""<h2 class="head">Look to the end first</h2>
+<div class="pair" style="margin-top:0;gap:50px">{"".join(f'<span data-s="{k + 1}">{word(w, 96)}</span>' for k, w in enumerate(looks))}</div>
+<p class="lede" data-s="{len(looks) + 1}">The e comes after the vowel, so look ahead.</p>
+<p class="q" data-s="{len(looks) + 2}">See an e at the end? Try the vowel&rsquo;s name.</p>""",
+            "Readers have to look past the consonant to see the e before they settle the vowel. Practise the look ahead out "
+            "loud: find the vowel, check the end, then say the word. Brooks finds the rule holds in 95 to 100 per cent of "
+            "i.e, o.e and e.e words. It holds in 68 per cent of a.e words (2015, pp. 452&ndash;54).", steps=len(looks) + 2)
+
+    rd = [("tap", "tape"), ("kit", "kite"), ("rod", "rode"), ("tub", "tube"), ("pin", "pine")]
+    rows = "".join(f'<div data-s="{k + 1}">{word(a, 88)}</div><div data-s="{k + 1}">{word(b, 88)}</div>' for k, (a, b) in enumerate(rd))
+    D.slide("Read these", f"""<h2 class="head">Read these</h2>
+<div class="fam" style="gap:10px 90px;max-width:900px">{rows}</div>""",
+            "Cover the marks if the class is ready: say the pair from the letters, then click to check. Ask which word has "
+            "the vault, and why.", steps=len(rd))
+
+    D.slide("It was a sound", """<h2 class="head">This e was once said</h2>
+<p class="lede" data-s="1">Long ago, people said the e at the end.</p>
+<p class="q" data-s="2"><b>name</b> had two beats: <b>na-muh</b>.</p>
+<p class="lede" data-s="3">Over time, people stopped saying the e.</p>
+<p class="lede" data-s="4">The vowel grew longer, so the word kept its length.</p>
+<p class="q" data-s="5">The e stayed in the spelling.</p>""",
+            "In Middle English the final e was a weak vowel, a schwa. It was silent everywhere by about 1400 to 1450 "
+            "(Minkova 2015). Chaucer still sounds it when his metre needs a syllable. Minkova and Lefkowitz (2020) argue the "
+            "vowel grew long to make up for the lost syllable. Older accounts put the lengthening first.", steps=5)
+
+    D.slide("A sign for readers", """<h2 class="head">A sign for readers</h2>
+<p class="lede" data-s="1">Readers learned that this e meant a long vowel.</p>
+<p class="lede" data-s="2">So writers began to add it on purpose.</p>
+<p class="q" data-s="3">Today it is a sign: read the vowel long.</p>""",
+            "In the 1500s printers put a final e on almost any word. The teacher Richard Mulcaster proposed in 1582 that it "
+            "mark a long vowel. Through the 1600s it was cut back, and spelling was settled by about 1700 (Scragg, pp. 79&ndash;81).", steps=3)
+
+    D.slide("Not every e", f"""<h2 class="head">Not every <b class="r">e</b> makes a vault</h2>
+<div class="pair" style="margin-top:0">{word("have", 120)}{word("give", 120)}{word("love", 120)}</div>
+<p class="lede" data-s="1">Say have, give and love. Is the vowel long?</p>
+<p class="lede" data-s="2">English words don&rsquo;t end in v.</p>
+<p class="q" data-s="3">The e is there for the v. The vowel stays short.</p>""",
+            "These are the e-for-v words of step 8: a cone of silence on the e, no vault. Until the 1600s u and v were one "
+            "letter, and the e showed the v was a consonant (Upward and Davidson, p. 165). The o of <i>love</i> spells the "
+            "sound of u: medieval writers used o beside v, m and n.", steps=3)
+
+    D.slide("Other jobs", f"""<h2 class="head">The e has other jobs</h2>
+<div class="pair" style="margin-top:0">{word("lace", 120)}{word("page", 120)}{word("blue", 120)}</div>
+<p class="lede" data-s="1">In lace, the e makes the c spell s.</p>
+<p class="lede" data-s="2">In page, the e makes the g spell j.</p>
+<p class="lede" data-s="3">In blue, the e keeps u off the end.</p>
+<p class="q" data-s="4">Ask: what job is this e doing?</p>""",
+            "A preview, not a lesson: the nice-nudge comes later on the path. The habit to start now is naming the job. An e "
+            "can do two jobs at once: in <i>lace</i> it marks the long a and the soft c.", steps=4)
+
+    ing = [("hop", "hopping"), ("hope", "hoping")]
+    cells = "".join(f'<div data-s="{k + 1}">{word(a, 100)}</div><div data-s="{k + 1}">{word(b, 100)}</div>' for k, (a, b) in enumerate(ing))
+    D.slide("Add -ing", f"""<h2 class="head">Add <b class="r">-ing</b></h2>
+<div class="fam" style="gap:14px 90px;max-width:900px">{cells}</div>
+<p class="lede" data-s="3">hope drops its e. The i of -ing does its job.</p>
+<p class="q" data-s="4">hop doubles its p, so the o stays short.</p>""",
+            "Word sums: hope + ing &rarr; <i>hoping</i>; hop + ing &rarr; <i>hopping</i>. The e drops before an ending that "
+            "starts with a vowel, and doubling takes over the job of marking the short vowel (Carney, p. 130). Teach the two "
+            "together.", steps=4)
+
+    D.slide("What we found", """<h2 class="head">What we found</h2>
+<p class="lede" data-s="1">The e at the end is silent.</p>
+<p class="lede" data-s="2">It tells you how to read the vowel.</p>
+<p class="lede" data-s="3">Look to the end before you say the vowel.</p>
+<p class="q" data-s="4">If the vowel stays short, the e has another job.</p>""",
+            "This is the point to leave with the class. The rule is reliable for reading. Spelling is harder: the long a of "
+            "<i>name</i> can also be spelled ai or ay (Carney, p. 156).", steps=4)
+
+    D.slide("Your turn", """<h2 class="head">Your turn</h2>
+<ol class="blanks" style="gap:26px;font-size:48px">
+<li>I <span class="gap"><span class="ans" data-s="1">hope</span></span> the bus is on time.</li>
+<li>The frog can <span class="gap"><span class="ans" data-s="2">hop</span></span> to the rock.</li>
+<li>Write your <span class="gap"><span class="ans" data-s="3">name</span></span> at the top.</li>
+<li>Put a <span class="gap"><span class="ans" data-s="4">cube</span></span> of ice in the cup.</li>
+<li>Leave a <span class="gap"><span class="ans" data-s="5">note</span></span> on the desk.</li>
+</ol>""",
+            "Say each sentence with the blank first, and let the class say and spell the word before the click shows it. "
+            "Ask which words have the vault.", steps=5)
+
+    D.slide("For teachers", """<h2 class="head">For teachers</h2>
+<p class="lede">The step: <a href="../steps/09.html">step 9, the vault</a>. Before it, the e-for-v words of <a href="../steps/08.html">step 8</a>.</p>
+<p class="lede">The full account, with sources: <a href="../silent-e.html">Silent e</a>. It covers the history, the e&rsquo;s jobs, endings, and four books on the subject.</p>
+<p class="lede">Related studies: <a href="fv.html">Knife, knives</a> and <a href="voice.html">Voiced and unvoiced</a>.</p>""", cls="mid")
+    return D
+
+
+def hope_deck_marked():
+    return with_codes(hope_deck, ["hop", "hope", "hopping", "hoping", "not", "note", "dim", "dime", "cub", "cube", "mad", "made",
+                                  "time", "home", "name", "like", "make", "tap", "tape", "kit", "kite", "rod", "rode", "tub",
+                                  "tube", "pin", "pine", "have", "give", "love", "lace", "page", "blue"], strict=False)
+
+
+DECKS = {"hope": hope_deck_marked, "per": per_deck_marked, "education": educ_deck, "leg": leg_deck, "sign": sign_deck, "phonesthemes": phon_deck_marked, "protect": protect_deck_marked, "form": form_deck_marked, "voice": voice_deck_marked, "fv": fv_deck_marked}
 
 
 def write(OUT, door_page):
