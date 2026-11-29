@@ -1280,7 +1280,8 @@ dialog.pwalk::backdrop { background: color-mix(in srgb, var(--ink) 45%, transpar
 
 /* a join in the walk (28 November 2026): what changes is struck through, then the part added fades in beside the word */
 .walk-stage svg .jx, .pwalk .wstage svg .jx { stroke-dasharray: 1; stroke-dashoffset: 1; animation: wjx .45s ease .35s forwards; }
-.walk-stage svg .ja, .pwalk .wstage svg .ja { opacity: 0; animation: wja .45s ease .9s forwards; }
+.walk-stage svg .js, .pwalk .wstage svg .js { opacity: 0; animation: wja .35s ease .85s forwards; }
+.walk-stage svg .ja, .pwalk .wstage svg .ja { opacity: 0; animation: wja .45s ease 1.3s forwards; }
 @keyframes wjx { to { stroke-dashoffset: 0; } }
 @keyframes wja { to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .walk-stage svg .jx, .pwalk .wstage svg .jx { animation: none; stroke-dashoffset: 0; } .walk-stage svg .ja, .pwalk .wstage svg .ja { animation: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .walk-stage svg .jx, .pwalk .wstage svg .jx { animation: none; stroke-dashoffset: 0; } .walk-stage svg .ja, .pwalk .wstage svg .ja, .walk-stage svg .js, .pwalk .wstage svg .js { animation: none; opacity: 1; } }

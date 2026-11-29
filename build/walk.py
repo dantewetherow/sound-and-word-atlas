@@ -88,60 +88,92 @@ def strike_at(part, word_len):
 
 
 def join_svg(LW, a, parts, i, j, i2, j2, F=80.0):
-    """The stretch a, every mark on, with the letter its join changes struck through, and the parts added set beside it."""
-    pre = [disp(parts[k]) for k in range(i2, i)]
-    suf = [disp(parts[k]) for k in range(j, j2)]
-    if j2 > j and "+" in parts[j - 1]: suf = [parts[j - 1].split("+")[1]] + suf     # the doubled letter: hop + p + ing
-    fs = 0.8 * F; cw = 0.62 * fs
-    ptxt = " + ".join(pre) + " +" if pre else ""
-    stxt = "+ " + " + ".join(suf) if suf else ""
-    px = (len(ptxt) * cw + 0.25 * F) if pre else 0.0
+    """The stretch a, every mark on, with the letter its join changes struck through; then a morpheme seam at each new
+    boundary, and the parts added, in plain letters spaced as the word's are (28 November 2026: the seams come in as the
+    parts join, be | cause, not all at the end)."""
+    S, G, B = LW.slot(a) * F, 0.22 * F, 1.44 * F
+    pre = [surface(parts[k], False) for k in range(i2, i)]
+    suf = [surface(parts[k], k == j2 - 1) for k in range(j, j2)]          # as spelled in the word: un | happ | y
+    dbl = parts[j - 1].split("+")[1] if j2 > j and "+" in parts[j - 1] else ""      # the doubled letter: hop + p | ing
+    npre = sum(len(x) for x in pre)
+    px = (npre * S + len(pre) * G) if pre else 0.0
     g, wd, H = LW.svg_word(a, F, px, cls=False)
-    B = 1.44 * F
     xs = [float(x) for x in re.findall(r'<text x="([\d.]+)" y="[\d.]+" fill=', re.search(r'<g font-family.*?</g>', g, re.S).group(0))]
     k = strike_at(parts[j - 1], len(xs)) if j2 > j else None
     out = [g]
     if k is not None and k < len(xs):
         x = xs[k]
         out.append(f'<line class="jx" pathLength="1" x1="{x - 0.30 * F:.1f}" y1="{B + 0.08 * F:.1f}" x2="{x + 0.30 * F:.1f}" y2="{B - 0.70 * F:.1f}" stroke="var(--verb)" stroke-width="{0.07 * F:.1f}" stroke-linecap="round"/>')
-    if pre:
-        out.append(f'<text class="ja" x="{0.15 * F:.1f}" y="{B:.1f}" font-family="Lexend, system-ui, sans-serif" font-size="{fs:.1f}" fill="var(--modal)">{html.escape(ptxt)}</text>')
-    W = px + wd
-    if suf:
-        out.append(f'<text class="ja" x="{W:.1f}" y="{B:.1f}" font-family="Lexend, system-ui, sans-serif" font-size="{fs:.1f}" fill="var(--modal)">{html.escape(stxt)}</text>')
-        W += len(stxt) * cw + 0.3 * F
+    seam = lambda x: (f'<line class="js" x1="{x:.1f}" y1="{B - 0.95 * F:.1f}" x2="{x:.1f}" y2="{B + 0.46 * F:.1f}" stroke="var(--modal)" '
+                      f'stroke-width="{0.03 * F:.1f}" stroke-dasharray="{0.057 * F:.1f} {0.057 * F:.1f}"/>')
+    letters = lambda x0, txt: "".join(f'<text class="ja" x="{x0 + S * n:.1f}" y="{B:.1f}" font-family="Lexend, system-ui, sans-serif" '
+                                      f'font-size="{F:.1f}" text-anchor="middle" fill="var(--ink)">{html.escape(ch)}</text>' for n, ch in enumerate(txt))
+    x = (xs[0] - S) if xs else 0.0
+    for part in reversed(pre):                                # prefixes, right to left from the word: seam, then the part
+        out.append(seam(x + S / 2 + G / 2 - G)); x -= G
+        x -= S * (len(part) - 1); out.append(letters(x, part)); x -= S
+    x = xs[-1] if xs else wd
+    if dbl: x += S; out.append(letters(x, dbl))
+    for part in suf:                                          # suffixes: seam, then the part
+        out.append(seam(x + S / 2 + G / 2)); x += G + S
+        out.append(letters(x, part)); x += S * (len(part) - 1)
+    W = max(wd + px, x + S / 2 + 0.30 * F)
     return "".join(out), round(W, 1), round(H, 1)
 
 
-def build_stages(LW, w, parts, can_draw, drawing):
+def build_stages(LW, w, parts, can_draw, drawing, part_code=None):
     """The stages before w's own walk, or [] where there is nothing to build from. can_draw(x): x is marked here.
-    drawing(x, fn): run fn with x's code in place (a word marked by rule lends its code while it's drawn)."""
+    drawing(x, fn): run fn with x's code in place. part_code(p): a code for a lone affix (be-, un-), or None.
+    The word is built left to right where it can be (be, then cause; pro, then protect, protective, protectively):
+    from the first part, walked, then a join for each stretch up to the next marked word. Where the first part can't be
+    drawn alone, it is built from its base outward, as before."""
     n = len(parts)
+    if n < 2: return []
+    walk_stage = lambda x: drawing(x, lambda: {"kind": "walk", "w": x, **dict(zip(("svg", "W", "H"), (lambda t: (t[0], round(t[1], 1), round(t[2], 1)))(drawn(LW, x)))), **facts(LW, x)})
+    first = chunk(parts, 0, 1)
+    pc = part_code(parts[0]) if part_code else None
+    if can_draw(first) or pc:
+        if can_draw(first): st = [walk_stage(first)]
+        else:
+            st = [drawing((first, pc), lambda: {"kind": "walk", "w": first, **dict(zip(("svg", "W", "H"), (lambda t: (t[0], round(t[1], 1), round(t[2], 1)))(drawn(LW, first)))), **facts(LW, first)})]
+        i, j = 0, 1
+        while j < n:
+            j2 = next((q for q in range(j + 1, n + 1) if q == n or can_draw(chunk(parts, 0, q))), n)
+            a = chunk(parts, 0, j)
+            st.append(join_stage(LW, a, parts, 0, j, 0, j2, drawing, (first, pc) if j == 1 and not can_draw(first) else a))
+            j = j2
+            if j < n:
+                a2 = chunk(parts, 0, j)
+                g, wd, H = drawing(a2, lambda: LW.svg_word(a2, 80.0, 0.0, cls=False))
+                st.append({"kind": "word", "w": a2, "svg": g, "W": round(wd, 1), "H": round(H, 1)})
+        return st
     bases = [k for k, p in enumerate(parts) if not p.startswith("-") and not p.endswith("-")]
-    if n < 2 or len(bases) != 1: return []
+    if len(bases) != 1: return []
     b = bases[0]
     spans = sorted(((i, j) for i in range(0, b + 1) for j in range(b + 1, n + 1) if (i, j) != (0, n)), key=lambda t: (t[1] - t[0], -t[0]))
     start = next(((i, j) for i, j in spans if can_draw(chunk(parts, i, j))), None)
     if not start: return []
     i, j = start
     a = chunk(parts, i, j)
-    st = [drawing(a, lambda: {"kind": "walk", "w": a, **dict(zip(("svg", "W", "H"), drawn(LW, a))), **facts(LW, a)})]
-    st[0]["W"], st[0]["H"] = round(st[0]["W"], 1), round(st[0]["H"], 1)
+    st = [walk_stage(a)]
     while (i, j) != (0, n):
         opts = ([(i, j + 1)] if j < n else []) + ([(i - 1, j)] if i > 0 else [])
-        nxt = next((o for o in opts if o == (0, n) or can_draw(chunk(parts, *o))), (0, n))
-        i2, j2 = nxt
-        added = [parts[k] for k in range(i2, i)] + [parts[k] for k in range(j, j2)]
-        cap = "Add " + " and ".join(f"<i>{html.escape(('-' if p.startswith('-') else '') + disp(p) + ('-' if p.endswith('-') else ''))}</i>" for p in added) + "."
-        notes = join_notes(parts, j, j2) if j2 > j else []
-        js = drawing(a, lambda: join_svg(LW, a, parts, i, j, i2, j2))
-        st.append({"kind": "join", "svg": js[0], "W": js[1], "H": js[2], "cap": " ".join([cap] + notes)})
+        i2, j2 = next((o for o in opts if o == (0, n) or can_draw(chunk(parts, *o))), (0, n))
+        st.append(join_stage(LW, a, parts, i, j, i2, j2, drawing, a))
         i, j = i2, j2
         a = chunk(parts, i, j)
         if (i, j) != (0, n):
             g, wd, H = drawing(a, lambda: LW.svg_word(a, 80.0, 0.0, cls=False))
             st.append({"kind": "word", "w": a, "svg": g, "W": round(wd, 1), "H": round(H, 1)})
     return st
+
+
+def join_stage(LW, a, parts, i, j, i2, j2, drawing, key):
+    added = [parts[k] for k in range(i2, i)] + [parts[k] for k in range(j, j2)]
+    cap = "Add " + " and ".join(f"<i>{html.escape(('-' if p.startswith('-') else '') + disp(p) + ('-' if p.endswith('-') else ''))}</i>" for p in added) + "."
+    notes = join_notes(parts, j, j2) if j2 > j else []
+    js = drawing(key, lambda: join_svg(LW, a, parts, i, j, i2, j2))
+    return {"kind": "join", "svg": js[0], "W": js[1], "H": js[2], "cap": " ".join([cap] + notes)}
 
 
 def facts(LW, word):
@@ -226,7 +258,8 @@ def write(OUT, door_page, X):
     def can_draw(x):
         return (x in LW.W or x in AUTO) and x not in SC.UNMARKED and not SC.VARIANTS.get(x)
     def drawing(x, fn):
-        u = with_code(x, AUTO[x]) if x not in LW.W and x in AUTO else None
+        if isinstance(x, tuple): x, code = x; u = with_code(x, code) if x not in LW.W else None
+        else: u = with_code(x, AUTO[x]) if x not in LW.W and x in AUTO else None
         try: return fn()
         finally:
             if u: u()
@@ -273,7 +306,7 @@ def write(OUT, door_page, X):
                 raw = PT.fix_long(w, PT.from_seams(w, out[0]["parts"], known, known_e)[0], LW, known_e)
             if raw and len(out) == 1:                                       # build the word from its base, where the base is marked
                 try:
-                    bs = build_stages(LW, w, raw, can_draw, drawing)
+                    bs = build_stages(LW, w, raw, can_draw, drawing, lambda p: SC.PART_CODES.get(p) if p.endswith("-") else None)
                 except Exception as e:
                     bs = []; build_fail.append((w, repr(e)))
                 if bs: out[0]["build"], out[0]["sumtxt"] = bs, " + ".join(f"<i>{PT.split_part(x)[1]}</i>" for x in raw)
@@ -395,9 +428,10 @@ WALK_JS = r"""<script>(() => {
       if (b.kind === 'walk') { const p = plan(b).map(s => Object.assign(s, {d: b})); p[0].cap = 'Start with ' + it(b.w) + '. ' + p[0].cap; S.push(...p); }
       else S.push({show: [], d: b, cap: b.kind === 'join' ? b.cap : it(b.w) + '.'});
     });
-    own.shift();
-    own[0].cap = 'Now ' + it(word.w) + '. ' + own[0].cap;
-    const last = own[own.length - 1]; if (f.sumtxt && last.show[0] === 9) last.cap = 'The parts: ' + f.sumtxt + '.';
+    own.shift();                                    // the seams came in with the joins, so they stay on from here
+    own[0].cap = 'Now ' + it(word.w) + '. ' + own[0].cap; own[0].show = own[0].show.concat([9]);
+    if (own.length > 1 && own[own.length - 1].show[0] === 9) own.pop();
+    if (f.sumtxt) own[own.length - 1].cap += ' The parts: ' + f.sumtxt + '.';
     return S.concat(own);
   }
   function setD(d) {

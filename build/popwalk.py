@@ -44,9 +44,10 @@ SCRIPT = """<script>(() => {
       if (b.kind === 'walk') { const p = plan(b).map(s => Object.assign(s, { d: b })); p[0].cap = 'Start with ' + it(b.w) + '. ' + p[0].cap; S.push(...p); }
       else S.push({ show: [], d: b, cap: b.kind === 'join' ? b.cap : it(b.w) + '.' });
     });
-    own.shift();
-    own[0].cap = 'Now ' + it(cur.w) + '. ' + own[0].cap;
-    const last = own[own.length - 1]; if (f.sumtxt && last.show[0] === 9) last.cap = 'The parts: ' + f.sumtxt + '.';
+    own.shift();                                    // the seams came in with the joins, so they stay on from here
+    own[0].cap = 'Now ' + it(cur.w) + '. ' + own[0].cap; own[0].show = own[0].show.concat([9]);
+    if (own.length > 1 && own[own.length - 1].show[0] === 9) own.pop();
+    if (f.sumtxt) own[own.length - 1].cap += ' The parts: ' + f.sumtxt + '.';
     return S.concat(own);
   }
   function setD(d) {
