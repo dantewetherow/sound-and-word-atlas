@@ -121,6 +121,7 @@ def build(base, sums, label=None, up=""):
     data = json.dumps(words, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     return (f'<div class="mtx" data-base="{html.escape(base)}" role="group" aria-label="{html.escape(label or base)}: the word matrix">'
             '<button type="button" class="mfull" aria-pressed="false">Full screen</button>'
+            '<div class="masm" aria-live="polite"><div class="walk-stage masm-stage" role="img" aria-label="The word being built, marked" title="Tap to build it again"></div><p class="masm-cap"></p></div>'
             f'<div class="mgrid">{pre}<div class="mcol mbase"><span>{html.escape(base)}</span></div>{suf}</div>'
             f'<p class="mpath" aria-live="polite">Tap the parts to build a path, left to right. Any box can be skipped.</p>'
             f'<div class="mlist"><span>Words in it:</span> {chips}</div>'
@@ -162,6 +163,15 @@ CSS = """
 .mtx.mfs .mlist { font-size: clamp(0.95rem, 1.6vw, 1.5rem); justify-content: center; max-width: 92vw; }
 .mtx.mfs .mcards { display: none; }
 body.mfs-on { overflow: hidden; }
+/* the assembly (29 November 2026): on the full screen, the word being built is drawn above the matrix, a join at a time */
+.masm { display: none; }
+.mtx.mfs .masm { display: grid; justify-items: center; gap: 0.6vh; width: 100%; }
+.mtx.mfs .masm-stage { margin: 0; padding: 0; border: 0; background: transparent; height: 30vh; width: 100%; }
+.mtx.mfs .masm-stage svg { width: auto; max-width: 92vw; height: 100%; max-height: 30vh; }
+.mtx.mfs .masm-stage .plainp { font-family: Lexend, system-ui, sans-serif; font-size: clamp(2rem, 6vw, 5rem); color: var(--ink); display: flex; align-items: center; gap: 0.35em; }
+.mtx.mfs .masm-stage .plainp i { width: 0; height: 1.3em; border-left: 3px dashed var(--modal); }
+.mtx.mfs .masm-cap { margin: 0; min-height: 1.5em; font-size: clamp(1rem, 1.8vw, 1.6rem); color: var(--soft); text-align: center; }
+.mtx.mfs .masm-cap i { font-family: var(--display, serif); color: var(--ink); }
 .mx-open { font: inherit; font-size: 0.85rem; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; background: var(--card); color: var(--ink); cursor: pointer; margin: 4px 0; }
 """
 
@@ -173,11 +183,39 @@ JS = """<script>(() => {
     const suf = sel.filter(s => s[0] > 0).sort((a, b) => a[0] - b[0]).map(s => s[1]);
     return pre.concat([base], suf);
   }
+  // The assembly, on the full screen (29 November 2026): the word being built, drawn above the matrix. A word of the
+  // family plays its own build from the Word walk's drawings: the first part marked, each join with what it changes,
+  // then the whole word with every mark and its seams. A path that isn't in the family shows its parts with seams.
+  const css = document.querySelector('link[rel="stylesheet"][href*="site.css"]'), up = css ? css.getAttribute('href').replace(/site\\.css.*$/, '') : '', wcache = {};
+  const wid = w => 'w-' + w.toLowerCase().replace(/[\u2019']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const svgOf = d => `<svg viewBox="0 0 ${d.W} ${d.H}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${d.svg}</svg>`;
+  async function assemble(m, path, w) {
+    const st = m.querySelector('.masm-stage'), cap = m.querySelector('.masm-cap'); if (!st) return;
+    const run = (m._run = (m._run || 0) + 1), live = () => m._run === run, wait = ms => new Promise(r => setTimeout(r, ms));
+    const plain = () => { st.innerHTML = '<span class="plainp">' + path.map(p => '<span>' + p.replace(/^-|-$/g, '').replace(/[<&]/g, '') + '</span>').join('<i></i>') + '</span>'; cap.innerHTML = ''; };
+    const whole = (f, ms) => { st.innerHTML = svgOf(f); st.querySelectorAll('line.nz4').forEach(l => { l.setAttribute('pathLength', '1'); l.classList.add('dr'); });
+      st.getBoundingClientRect(); requestAnimationFrame(() => st.querySelectorAll('[class*="nz"]').forEach(el => { if (el.classList.contains('tip')) el.style.transitionDelay = '.8s'; el.classList.add('on'); })); return wait(ms); };
+    st.onclick = () => assemble(m, path, w);
+    if (!w) { plain(); return; }
+    let rec = wcache[w];
+    if (rec === undefined) { try { const r = await fetch(up + 'walk/' + wid(w) + '.json'); rec = wcache[w] = r.ok ? await r.json() : null; } catch (e) { rec = wcache[w] = null; } }
+    if (!live()) return;
+    const f = rec && rec.forms && rec.forms[0]; if (!f) { plain(); return; }
+    for (const b of (f.build || [])) {
+      if (b.kind === 'walk') { cap.innerHTML = 'Start with <i>' + b.w + '</i>.'; await whole(b, 1500); }
+      else { st.innerHTML = svgOf(b); cap.innerHTML = b.kind === 'join' ? b.cap : '<i>' + b.w + '</i>';
+        await wait(b.kind === 'word' ? 1400 : /class="j[mpn]/.test(b.svg) ? 5600 : /jsh/.test(b.svg) ? 4300 : 3200); }
+      if (!live()) return;
+    }
+    cap.innerHTML = '<i>' + rec.w + '</i>' + (f.sumtxt ? ': ' + f.sumtxt : '');
+    whole(f, 0);
+  }
   function say(m) {
     const words = JSON.parse(m.querySelector('.mdata').textContent), path = state(m), out = m.querySelector('.mpath');
     m.querySelectorAll('.mw').forEach(b => b.classList.toggle('on', b.dataset.path === path.join('|')));
-    if (path.length === 1) { out.textContent = 'Tap the parts to build a path, left to right. Any box can be skipped.'; return; }
+    if (path.length === 1) { assemble(m, path, words[path[0]] || null); out.textContent = 'Tap the parts to build a path, left to right. Any box can be skipped.'; return; }
     const w = words[path.join('|')];
+    assemble(m, path, w);
     out.innerHTML = '<b>' + join(path) + '</b> ' + (w ? '&rarr; <span class="yes">' + w + '</span>: a word in this family.'
       : '<span class="test">is not in this family. Is it a word? Say it, use it in a sentence, check a dictionary.</span>');
   }
@@ -197,7 +235,7 @@ JS = """<script>(() => {
   // where it allows one (an iPad does, an iPhone doesn't); Escape or the button again comes back
   const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
   function board(m, on) {
-    m.classList.toggle('mfs', on); document.body.classList.toggle('mfs-on', on);
+    m.classList.toggle('mfs', on); document.body.classList.toggle('mfs-on', on); if (on) say(m);
     const b = m.querySelector('.mfull'); b.textContent = on ? 'Exit full screen' : 'Full screen'; b.setAttribute('aria-pressed', on);
     try {
       if (on && !fsEl()) (m.requestFullscreen || m.webkitRequestFullscreen || (() => {})).call(m);

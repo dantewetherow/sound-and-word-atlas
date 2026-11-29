@@ -1399,3 +1399,16 @@ a svg.wk { cursor: inherit; }
 @keyframes wjab { to { transform: translateX(var(--dx)); opacity: 0; } }
 @keyframes wjsh { to { transform: translateX(var(--dx)); } }
 @media (prefers-reduced-motion: reduce) { .walk-stage svg .ja.jab, .pwalk .wstage svg .ja.jab { animation: none; opacity: 0; } .walk-stage svg .ja.jsh, .pwalk .wstage svg .ja.jsh { animation: none; opacity: 1; transform: translateX(var(--dx)); } }
+
+/* the assembly (29 November 2026): on the full screen, the word being built is drawn above the matrix, a join at a time */
+.masm { display: none; }
+.mtx.mfs .masm { display: grid; justify-items: center; gap: 0.6vh; width: 100%; }
+.mtx.mfs .masm-stage { margin: 0; padding: 0; border: 0; background: transparent; height: 30vh; width: 100%; }
+.mtx.mfs .masm-stage svg { width: auto; max-width: 92vw; height: 28vh; max-height: 28vh; }
+.mtx.mfs .masm-stage .plainp { font-family: Lexend, system-ui, sans-serif; font-size: clamp(2rem, 6vw, 5rem); color: var(--ink); display: flex; align-items: center; gap: 0.35em; }
+.mtx.mfs .masm-stage .plainp i { width: 0; height: 1.3em; border-left: 3px dashed var(--modal); }
+.mtx.mfs .masm-cap { margin: 0; min-height: 1.5em; font-size: clamp(1rem, 1.8vw, 1.6rem); color: var(--soft); text-align: center; }
+.mtx.mfs .masm-cap i { font-family: var(--display, serif); color: var(--ink); }
+.mtx.mfs { align-content: start; }
+.mtx.mfs .masm-stage svg [class*="nz"] { opacity: 0; transition: opacity .45s ease; }
+.mtx.mfs .masm-stage svg .on { opacity: 1; }

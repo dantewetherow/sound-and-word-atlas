@@ -1857,9 +1857,10 @@ def spek_deck():
     cl = ["social", "official", "musician", "delicious", "precious", "ancient"]
     D.slide("More ci", f"""<h2 class="head">Find the <b class="r">ci</b></h2>
 <div class="pair" style="margin-top:0;gap:40px 60px;flex-wrap:wrap">{"".join(f'<span data-s="{k + 1}">{word(w, 96)}</span>' for k, w in enumerate(cl))}</div>
-<p class="q" data-s="{len(cl) + 1}">Before a vowel, ci often spells this one sound.</p>""",
+<p class="lede" data-s="{len(cl) + 1}">Before a vowel, ci often spells this one sound.</p>
+<p class="q" data-s="{len(cl) + 2}">Not in species. There the c and the i spell two sounds.</p>""",
             "Say each word before the click shows it, then find the <i>ci</i> and the vowel after it. The rule is for reading. "
-            "<i>Species</i> and <i>society</i> are exceptions.", steps=len(cl) + 1)
+            "<i>Species</i> and <i>society</i> are exceptions.", steps=len(cl) + 2)
 
     D.slide("The base picks the letter", """<h2 class="head">c or t? Ask the base</h2>
 <div class="ishas"><h3>the base</h3><h3>the longer word</h3>
