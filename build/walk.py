@@ -47,6 +47,7 @@ def drawn(LW, word, F=80.0):
 def surface(p, last):
     """How a part of a sum is spelled: whole where it ends a stretch (cycle), joined where another part follows (cycl)."""
     b = p.strip("-")
+    if lead(p): b = b[3:]                                   # ex + (s)pect: the s isn't written, the x has it (29 November 2026)
     if "+" in b: base, dbl = b.split("+", 1); return base.replace("(e)", "e") if last else base.replace("(e)", "") + dbl
     if "(e)" in b: return b.replace("(e)", "e") if last else b.replace("(e)", "")
     if ">" in b:
@@ -57,9 +58,15 @@ def surface(p, last):
     return b
 
 
+def lead(p):
+    """The first letter of a part where the sum writes it in brackets, (s)pect: a letter the part before takes up."""
+    b = p.strip("-")
+    return b[1] if len(b) > 3 and b[0] == "(" and b[2] == ")" else ""
+
+
 def disp(p):
     """A part as a sum names it, without its dashes or join: -at(e) is ate, carry>i is carry, hop+p is hop."""
-    return p.strip("-").replace("(e)", "e").split(">")[0].split("+")[0]
+    return p.strip("-").replace("(e)", "e").replace("(", "").replace(")", "").split(">")[0].split("+")[0]
 
 
 def chunk(parts, i, j): return "".join(surface(parts[k], k == j - 1) for k in range(i, j))
@@ -350,8 +357,17 @@ def step_stages(LW, parts, can_draw, drawing, part_code, walk_stage, F=80.0):
             tail += LW.slot(segs[-1][0]) * F
         parts_out.append(seam(tail + G / 2, sd))
         nt = surface(parts[k], True)
-        g, xs = seg(nt, key_for(nt, parts[k]), tail + G + LW.slot(nt) * F / 2)
-        parts_out.append(f'<g class="ja"{ad}>{g}</g>')
+        ld = lead(parts[k])
+        if ld:      # ex + (s)pect: the part comes in whole, then its s slides into the x and the rest closes up
+            Sl = LW.slot(nt) * F
+            xl = tail + G + Sl / 2
+            parts_out.append(f'<text class="ja jab" style="--dx:{allx[-1] - xl:.1f}px" x="{xl:.1f}" y="{B:.1f}" font-family="Lexend, system-ui, sans-serif" font-size="{F:.1f}" text-anchor="middle" fill="var(--ink)">{html.escape(ld)}</text>')
+            g, xs = seg(nt, key_for(nt, parts[k]), xl + Sl)
+            parts_out.append(f'<g class="ja jsh" style="--dx:{-Sl:.1f}px">{g}</g>')
+            notes.append(f"The <i>{ld}</i> isn&rsquo;t written again: the <i>{so_far[-1]}</i> already has that sound.")
+        else:
+            g, xs = seg(nt, key_for(nt, parts[k]), tail + G + LW.slot(nt) * F / 2)
+            parts_out.append(f'<g class="ja"{ad}>{g}</g>')
         W = xs[-1] + LW.slot(nt) * F / 2 + 0.30 * F
         cap = f"Add <i>{html.escape(('-' if parts[k].startswith('-') else '') + disp(parts[k]) + ('-' if parts[k].endswith('-') else ''))}</i>."
         st.append({"kind": "join", "svg": "".join(parts_out), "W": round(W, 1), "H": round(2.48 * F, 1), "cap": " ".join([cap] + notes)})

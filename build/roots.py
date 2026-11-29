@@ -1719,8 +1719,8 @@ SPEK_ROADS = [("Latin <i>specere</i>, to look at, and <i>speci&emacr;s</i>, a lo
 SPEK_CLUSTERS = [
     {"key": "spec", "label": "spec", "spells": ["spec"], "head": "a look, a kind",
      "road": "Latin <i>speci&emacr;s</i>, a sight, a look, then a particular kind, from <i>specere</i>, to look at; <i>speci&amacr;lis</i>, belonging to a particular kind",
-     "note": "A species is a kind, told by its look. What is special belongs to one kind. Before a vowel the c and the i spell "
-             "one sound, as in <i>special</i>. Before a consonant they spell two, as in <i>specific</i>.",
+     "note": "A species is a kind, told by its look. What is special belongs to one kind. In <i>special</i> the c and the i spell "
+             "one sound. In <i>specific</i> and <i>species</i> they spell two.",
      "groups": [
          [("special", ["spec", "-ial"], "of one particular kind; not ordinary"), ("specially", ["spec", "-ial", "-ly"], "for one particular purpose"),
           ("specialist", ["spec", "-ial", "-ist"], "someone who knows one kind of work well"),
@@ -1731,10 +1731,10 @@ SPEK_CLUSTERS = [
          [("specific", ["spec", "-ific"], "exact; of one kind and no other"), ("specify", ["spec", "-ify"], "say exactly which"),
           ("specimen", ["spec", "-imen"], "one example to look at, taken to show the kind")],
      ]},
-    {"key": "spect", "label": "spect", "spells": ["spect", "pect"], "head": "look at, watch",
+    {"key": "spect", "label": "spect", "spells": ["spect"], "head": "look at, watch",
      "road": "Latin <i>spect&amacr;re</i>, to watch, built on <i>spectus</i>, the past form of <i>specere</i>",
      "note": "Every prefix joins spect without change, except one. After <i>ex-</i> the s is not written again: the x already "
-             "ends in that sound. So <i>expect</i> has pect.",
+             "ends in that sound. The sum shows it in brackets: ex + (s)pect.",
      "groups": [
          [("spectacle", ["spect", "-acle"], "something to look at: a show"), ("spectacles", ["spect", "-acle", "-s"], "glasses: things to look through"),
           ("spectator", ["spect", "-at(e)", "-or"], "someone who watches")],
@@ -1742,9 +1742,9 @@ SPEK_CLUSTERS = [
           ("inspection", ["in-", "spect", "-ion"], "a close check")],
          [("respect", ["re-", "spect"], "look back at: think well of"), ("respectful", ["re-", "spect", "-ful"], "showing respect"),
           ("disrespect", ["dis-", "re-", "spect"], "a lack of respect")],
-         [("expect", ["ex-", "pect"], "look out for: think something will come"), ("expected", ["ex-", "pect", "-ed"], "looked for"),
-          ("unexpected", ["un-", "ex-", "pect", "-ed"], "not looked for: a surprise"),
-          ("expectation", ["ex-", "pect", "-ation"], "what someone thinks will come")],
+         [("expect", ["ex-", "(s)pect"], "look out for: think something will come"), ("expected", ["ex-", "(s)pect", "-ed"], "looked for"),
+          ("unexpected", ["un-", "ex-", "(s)pect", "-ed"], "not looked for: a surprise"),
+          ("expectation", ["ex-", "(s)pect", "-ation"], "what someone thinks will come")],
          [("suspect", ["su-", "spect"], "look at from under: think someone may have done it"),
           ("prospect", ["pro-", "spect"], "a look forward: what may come"),
           ("retrospect", ["retro-", "spect"], "a look back")],
@@ -1795,7 +1795,6 @@ for _k, _v in {"-ies": "a Latin noun ending: <i>species</i>, <i>series</i>", "-i
 ROOT_PARTS.update({
     "spec": "a look, a kind: Latin <i>speci&emacr;s</i>, from <i>specere</i>, to look at",
     "spect": "look at, watch: Latin <i>spect&amacr;re</i>",
-    "pect": "spect after ex-: the s is not written again",
     "spic": "look: Latin <i>-spicere</i>, the form of <i>specere</i> after a prefix",
     "scope": "look at, aim: Greek <i>skopein</i>",
     "skept": "look into: Greek <i>skeptesthai</i>",
@@ -1832,13 +1831,15 @@ SPEK = {
           "its own species.",
           "<i>Species</i> first meant a sight or an outward look. A kind of thing is told by how it looks, and the word moved "
           "from the look to the kind. Its biological sense dates from about 1600.",
-          "The first e differs. It is long in <i>species</i> and short in <i>special</i>."],
-         [("species", "a long e"), ("special", "a short e")]),
+          "The first e differs. It is long in <i>species</i> and short in <i>special</i>. The <i>ci</i> differs too. Here "
+          "<i>species</i> is marked with a soft c and a long e after it. Some speakers say sh, as in <i>special</i>."],
+         [("species", "a long e; c and ie, two sounds"), ("special", "a short e; ci, one sound")]),
         ("expect", "expect: where the s went",
          ["<i>Expect</i> is ex + spect, and Latin wrote it both ways: <i>exspect&amacr;re</i> and <i>expect&amacr;re</i>. The x "
-          "already ends in the sound of s, so English writes it once. The sum gives the base as pect, the form it takes here.",
+          "already ends in the sound of s, so English writes it once. The sum puts the s in brackets, ex + (s)pect, and the "
+          "word walk shows the x taking it up.",
           "<i>Suspect</i> loses a letter on the other side. Its prefix is sub-, and the b drops before sp."],
-         [("inspect", "in + spect"), ("expect", "ex + pect")]),
+         [("inspect", "in + spect"), ("expect", "ex + (s)pect")]),
         ("e", "especially: a French e",
          ["Old French put an e before Latin words that began with sp, st or sc (Etymonline). English took <i>especial</i> from "
           "that French and <i>special</i> from the Latin, and kept both. <i>Spy</i> and <i>espionage</i> are the same kind of "

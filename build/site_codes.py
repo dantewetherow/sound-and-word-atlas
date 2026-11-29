@@ -151,7 +151,7 @@ SITE_RULED = {
 # The affixes and roots placed on the steps (the manual's "Parts on the steps", 10 November 2026), each marked as it is
 # said on its own and as the step's own words are: un as up, re as he, sub as bed, mode as home, duce as nice.
 PART_CODES = {
-    "scribe": "c.scr l.i c.b e>", "script": "c.scr s.i c.pt",
+    "scribe": "c.scr l.i c.b e>", "script": "c.scr s.i c.pt", "pect": "c.p s.e c.ct",
     "in-": "s.i c.n", "un-": "s.u c.n", "ad-": "s.a c.d", "ab-": "s.a c.b", "ob-": "s.o c.b", "im-": "s.i c.m", "il-": "s.i c.l",
     "en-": "s.e c.n", "ex-": "s.e c.x", "re-": "c.r l.e", "de-": "c.d l.e", "be-": "c.b l.e", "e-": "l.e",
     "sub-": "c.s s.u c.b", "dis-": "c.d s.i c.s", "mis-": "c.m s.i c.s", "con-": "c.c s.o c.n", "com-": "c.c s.o c.m",

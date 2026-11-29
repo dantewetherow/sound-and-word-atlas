@@ -662,7 +662,7 @@ PATH_NAME = {"tools.html": "The path", "guide.html": "The tools", "progressions.
 JUMPS = {"silent-e.html": 9, "studies/hope.html": 9, "fv.html": 13, "fv-grid.html": "fv.html", "studies/fv.html": 13,
          "studies/voice.html": "contrasts.html", "teams.html": 5, "notations.html": "guide.html", "system.html": "tools.html", "progressions.html": "tools.html",
          "walk.html": "guide.html", "lists/index.html": "guide.html", "studies/phonesthemes.html": 6, "studies/protect.html": 13, "studies/education.html": 15,
-         "studies/sign.html": 25, "studies/form.html": 30, "studies/leg.html": 31, "studies/per.html": 31, "ablaut.html": 13, "parts.html": 13, "contractions.html": 27, "surprising.html": "derivations.html",
+         "studies/sign.html": 25, "studies/form.html": 30, "studies/spek.html": 31, "studies/leg.html": 31, "studies/per.html": 31, "ablaut.html": 13, "parts.html": 13, "contractions.html": 27, "surprising.html": "derivations.html",
          "studies.html": "guide.html", "explorations.html": "tools.html", "about.html": "system.html"}
 
 

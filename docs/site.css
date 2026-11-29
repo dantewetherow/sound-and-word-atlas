@@ -1392,3 +1392,10 @@ a svg.wk { cursor: inherit; }
 .gd-dl dd { margin: 0; }
 .gd .group { display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: flex-end; margin: 4px 0 8px; }
 @media (max-width: 640px) { .gd-dl { grid-template-columns: 1fr; } .vb { width: 54px; height: 54px; font-size: 1.7rem; } .lm tbody th[scope="row"] { min-width: 9.5em; } .step-row .sr-all { margin-left: 0; } }
+
+/* ex + (s)pect (29 November 2026): the s comes in with its part, slides into the x and goes; the rest closes up */
+.walk-stage svg .ja.jab, .pwalk .wstage svg .ja.jab { animation: wja .45s ease 1.3s forwards, wjab .7s ease 2.5s forwards; }
+.walk-stage svg .ja.jsh, .pwalk .wstage svg .ja.jsh { animation: wja .45s ease 1.3s forwards, wjsh .6s ease 3.1s forwards; }
+@keyframes wjab { to { transform: translateX(var(--dx)); opacity: 0; } }
+@keyframes wjsh { to { transform: translateX(var(--dx)); } }
+@media (prefers-reduced-motion: reduce) { .walk-stage svg .ja.jab, .pwalk .wstage svg .ja.jab { animation: none; opacity: 0; } .walk-stage svg .ja.jsh, .pwalk .wstage svg .ja.jsh { animation: none; opacity: 1; transform: translateX(var(--dx)); } }

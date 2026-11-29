@@ -26,6 +26,17 @@ STUDIES = [{
              "Then they meet e&rsquo;s that do other jobs, in <i>have</i>, <i>lace</i> and <i>blue</i>, and add -ing to "
              "<i>hop</i> and <i>hope</i>.",
 }, {
+    "slug": "spek",
+    "title": "A special species",
+    "sub": "one old word for a look and a kind",
+    "root": "*spek-", "root_page": "roots/spek.html", "list": "lists/family-spek.html",
+    "words": ["special", "species", "specific", "specimen", "inspect", "respect", "expect", "prospect", "spectacle", "spectator",
+              "telescope", "microscope", "spy", "spice", "social", "official", "musician", "delicious", "precious", "ancient"],
+    "blurb": "<i>Species</i> and <i>special</i> are one old word for a look and a kind. Learners find spec in a set of words, "
+             "then hear the <i>ci</i> of <i>special</i> against the <i>ci</i> of <i>specific</i>. They learn to ask the base "
+             "whether to write c or t. Then come <i>inspect</i> and <i>expect</i>, where the x takes up an s, and "
+             "<i>telescope</i>, <i>spy</i> and <i>spice</i>.",
+}, {
     "slug": "per",
     "title": "Try it out",
     "sub": "experiment and experience",
@@ -1791,13 +1802,147 @@ def hope_deck():
     return D
 
 
+def spek_deck():
+    """For learners, with step 31 and the *spek- family (29 November 2026, at Dante's request): species and special are one
+    word and its describing form; the ci of special against the ci of specific; the base picks c or t; the spect words,
+    with the s of expect taken up by the x; scope, spy and spice. The page for teachers is roots/spek.html."""
+    D = Deck()
+    D.slide("Title", f"""<p class="kicker">A word study &middot; <i>*spek-</i></p>
+<h1 class="display">A special species</h1>
+<p class="subtitle">one old word for a look and a kind</p>
+<div class="pair">{word("species", 120)}{word("special", 120)}</div>""",
+            "A word study for learners. Click, tap, or press the right arrow for each next piece; N shows and hides these notes. "
+            "The point: <i>species</i> and <i>special</i> share a base that means look, and so do <i>inspect</i>, <i>expect</i> "
+            "and <i>telescope</i>. The page for teachers is <a href=\"../roots/spek.html\">*spek-</a>, with its "
+            "<a href=\"../lists/family-spek.html\">spelling list</a>.", "mid")
+
+    sort = ["special", "inspect", "species", "spectacle", "respect", "specific", "spectator", "specimen"]
+    D.slide("What do they share?", f"""<h2 class="head">What do these words share?</h2>
+<div class="cloud">{"".join(f"<span>{w}</span>" for w in sort)}</div>
+<p class="lede" data-s="1">Find the part they all have.</p>
+<p class="q" data-s="2">It is <b class="r">spec</b>. What could it mean?</p>""",
+            "Give the class time before anything is explained. Keep their guesses about the meaning: the next slides test them.", steps=2)
+
+    rows = [("*spek-", "to look"), ("Latin <b>specere</b>", "to look at"), ("Latin <b>species</b>", "a look, then a kind")]
+    cells = "".join(f'<div data-s="{k + 1}"><span class="w">{w}</span><span class="g">{g}</span></div>' for k, (w, g) in enumerate(rows))
+    D.slide("An old word for look", f"""<h2 class="head">An old word for look</h2>
+<div class="felt" style="grid-template-columns:1fr">{cells}</div>
+<p class="q" data-s="4"><b>spec</b> means <b>look</b>.</p>""",
+            "The root is <i>*spek-</i>, to observe (Indo-European Lexicon, after Pokorny). Latin <i>speci&emacr;s</i> first meant "
+            "a sight or an outward look, then a particular kind (Etymonline).", steps=4)
+
+    D.slide("Species", f"""<h2 class="head">Species</h2>
+<div class="pair" style="margin-top:0">{word("species", 170)}</div>
+<p class="lede" data-s="1">A species is one kind of living thing.</p>
+<p class="lede" data-s="2">You can tell a species by its look.</p>
+<p class="q" data-s="3">The word for a look became the word for a kind.</p>""",
+            "Ask for examples: a robin and a crow are two species of bird. How do we tell them apart? By looking. The marks "
+            "here give the c its soft sound and the <i>ie</i> a long e. Some speakers say sh for the <i>ci</i>.", steps=3)
+
+    D.slide("Special", f"""<h2 class="head">Build it</h2>
+{join(["spec", "ial"], ["a kind", "having to do with"], word("special", 150), 1,
+      "Read it from the end: <b>having to do with</b> one <b>kind</b>.")}""",
+            "Word sum: spec + ial &rarr; <i>special</i>. Latin <i>speci&amacr;lis</i>, belonging to a particular kind "
+            "(Etymonline). Something special is of its own kind, not like the rest.", steps=4)
+
+    D.slide("One sound or two", f"""<h2 class="head"><b class="r">ci</b>: one sound or two?</h2>
+<div class="pair" style="margin-top:0">{word("special", 130)}{word("specific", 130)}</div>
+<p class="lede" data-s="1">In special, the c and the i spell one sound.</p>
+<p class="lede" data-s="2">In specific, they spell two.</p>
+<p class="q" data-s="3">The base is spelled the same in both.</p>""",
+            "The green bar under <i>ci</i> shows two letters spelling one sound, the sh of <i>ship</i>. The seam runs through "
+            "it: the c belongs to spec and the i to <i>-ial</i>. In <i>specific</i> the i nudges the c soft and keeps its own "
+            "short sound.", steps=3)
+
+    cl = ["social", "official", "musician", "delicious", "precious", "ancient"]
+    D.slide("More ci", f"""<h2 class="head">Find the <b class="r">ci</b></h2>
+<div class="pair" style="margin-top:0;gap:40px 60px;flex-wrap:wrap">{"".join(f'<span data-s="{k + 1}">{word(w, 96)}</span>' for k, w in enumerate(cl))}</div>
+<p class="q" data-s="{len(cl) + 1}">Before a vowel, ci often spells this one sound.</p>""",
+            "Say each word before the click shows it, then find the <i>ci</i> and the vowel after it. The rule is for reading. "
+            "<i>Species</i> and <i>society</i> are exceptions.", steps=len(cl) + 1)
+
+    D.slide("The base picks the letter", """<h2 class="head">c or t? Ask the base</h2>
+<div class="ishas"><h3>the base</h3><h3>the longer word</h3>
+<p data-s="1">fa<b>c</b>e</p><p data-s="1">fa<b>ci</b>al</p>
+<p data-s="2">musi<b>c</b></p><p data-s="2">musi<b>ci</b>an</p>
+<p data-s="3">par<b>t</b></p><p data-s="3">par<b>ti</b>al</p>
+<p data-s="4">ac<b>t</b></p><p data-s="4">ac<b>ti</b>on</p></div>
+<p class="q" data-s="5">The sound is the same. The base tells you the letter.</p>""",
+            "This is the spelling payoff. <i>ci</i> and <i>ti</i> spell the same sound, and the word a learner already knows "
+            "settles which to write. In <i>music</i> and <i>musician</i> the c changes its sound and keeps its spelling.", steps=5)
+
+    lk = [("in + spect", "look into"), ("re + spect", "look back at"), ("pro + spect", "look forward"), ("ex + (s)pect", "look out for")]
+    cells = "".join(f'<div data-s="{k + 1}"><span class="w">{w}</span><span class="g">{g}</span></div>' for k, (w, g) in enumerate(lk))
+    D.slide("The lookers", f"""<h2 class="head">Four ways to look</h2>
+<div class="felt" style="grid-template-columns:1fr">{cells}</div>
+<p class="q" data-s="5"><b>spect</b> means <b>look at</b>.</p>""",
+            "Latin <i>spect&amacr;re</i>, to watch. Ask what each prefix adds. To respect someone was to look back at them, to "
+            "take a second look. A prospect is what you see when you look ahead.", steps=5)
+
+    D.slide("Where the s went", f"""<h2 class="head">Where did the <b class="r">s</b> go?</h2>
+<div class="pair" style="margin-top:0">{word("inspect", 120)}{word("expect", 120)}</div>
+<p class="lede" data-s="1">inspect is in + spect. Every letter is there.</p>
+<p class="lede" data-s="2">expect is ex + spect, with one s missing.</p>
+<p class="q" data-s="3">The x already ends in that sound.</p>""",
+            "Say <i>ex</i> slowly: it ends in the sound of s. Latin wrote the word both ways, <i>exspect&amacr;re</i> and "
+            "<i>expect&amacr;re</i>. The word sum shows the s in brackets: ex + (s)pect. Open <i>expect</i> in the Word walk to "
+            "watch the x take it up.", steps=3)
+
+    D.slide("Things to look with", f"""<h2 class="head">Things to look at, and look with</h2>
+<div class="pair" style="margin-top:0;gap:40px 60px;flex-wrap:wrap">{word("spectacle", 100)}{word("spectator", 100)}{word("telescope", 100)}{word("microscope", 100)}</div>
+<p class="lede" data-s="1">A spectacle is a thing to look at. A spectator looks.</p>
+<p class="lede" data-s="2">A telescope looks far. A microscope looks at small things.</p>
+<p class="q" data-s="3">Greek swapped two sounds: <b>spec</b> became <b>scope</b>.</p>""",
+            "<i>Scope</i> is the same root by its Greek road: <i>skopein</i>, to look at. Say spec and scope and listen for the "
+            "p and the k changing places. <i>Tele</i> is far and <i>micro</i> is small.", steps=3)
+
+    D.slide("Spy and spice", f"""<h2 class="head">Two short cousins</h2>
+<div class="pair" style="margin-top:0">{word("spy", 130)}{word("spice", 130)}</div>
+<p class="lede" data-s="1">A spy looks without being seen.</p>
+<p class="lede" data-s="2">Spice was once species: kinds of goods to sell.</p>
+<p class="q" data-s="3">Both words came to English through French.</p>""",
+            "<i>Spy</i> is Old French <i>espier</i>, from a Germanic word for watching. <i>Spice</i> is Old French "
+            "<i>espice</i>, from Latin <i>speci&emacr;s</i> (Indo-European Lexicon). Neither keeps the spelling spec, so a "
+            "learner needs to be shown the link.", steps=3)
+
+    D.slide("What we found", """<h2 class="head">What we found</h2>
+<p class="lede" data-s="1">spec and spect mean look.</p>
+<p class="lede" data-s="2">A species is a kind. Special means of one kind.</p>
+<p class="lede" data-s="3">Before a vowel, ci often spells one sound.</p>
+<p class="q" data-s="4">Not sure of c or t? Ask the base.</p>""",
+            "This is the point to leave with the class. The family doesn&rsquo;t link itself in a learner&rsquo;s head: "
+            "the spelling carries it, and teaching makes the connection.", steps=4)
+
+    D.slide("Your turn", """<h2 class="head">Your turn</h2>
+<ol class="blanks" style="gap:26px;font-size:46px">
+<li>A robin is one <span class="gap"><span class="ans" data-s="1">species</span></span> of bird.</li>
+<li>Pack a <span class="gap"><span class="ans" data-s="2">special</span></span> lunch for the trip.</li>
+<li>The coach will <span class="gap"><span class="ans" data-s="3">inspect</span></span> each helmet.</li>
+<li>We <span class="gap"><span class="ans" data-s="4">expect</span></span> snow by Friday.</li>
+<li>The <span class="gap"><span class="ans" data-s="5">telescope</span></span> shows the moons of Jupiter.</li>
+</ol>""",
+            "Say each sentence with the blank first, and let the class say and spell the word before the click shows it. "
+            "Ask where spec, spect or scope is in each answer.", steps=5)
+
+    D.slide("For teachers", """<h2 class="head">For teachers</h2>
+<p class="lede">The family, with a matrix for each spelling: <a href="../roots/spek.html">*spek-</a>. Its <a href="../lists/family-spek.html">spelling list</a>.</p>
+<p class="lede">The step: <a href="../steps/31.html">step 31</a>, where <i>ti</i> and <i>ci</i> spell one sound across a seam.</p>
+<p class="lede">Related studies: <a href="sign.html">Sign</a> and <a href="protect.html">Protect, part by part</a>.</p>""", cls="mid")
+    return D
+
+
+def spek_deck_marked():
+    return with_codes(spek_deck, ["species", "special", "specific", "social", "official", "musician", "delicious", "precious", "ancient",
+                                  "inspect", "expect", "spectacle", "spectator", "telescope", "microscope", "spy", "spice"], strict=False)
+
+
 def hope_deck_marked():
     return with_codes(hope_deck, ["hop", "hope", "hopping", "hoping", "not", "note", "dim", "dime", "cub", "cube", "mad", "made",
                                   "time", "home", "name", "like", "make", "these", "theme", "them", "type", "tap", "tape", "kit", "kite", "rod", "rode", "tub",
                                   "tube", "pin", "pine", "have", "give", "love", "lace", "page", "blue"], strict=False)
 
 
-DECKS = {"hope": hope_deck_marked, "per": per_deck_marked, "education": educ_deck, "leg": leg_deck, "sign": sign_deck, "phonesthemes": phon_deck_marked, "protect": protect_deck_marked, "form": form_deck_marked, "voice": voice_deck_marked, "fv": fv_deck_marked}
+DECKS = {"hope": hope_deck_marked, "spek": spek_deck_marked, "per": per_deck_marked, "education": educ_deck, "leg": leg_deck, "sign": sign_deck, "phonesthemes": phon_deck_marked, "protect": protect_deck_marked, "form": form_deck_marked, "voice": voice_deck_marked, "fv": fv_deck_marked}
 
 
 def write(OUT, door_page):

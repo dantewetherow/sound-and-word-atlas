@@ -519,10 +519,10 @@ L.append(F("spek", "<b>spec</b> and <b>spect</b> mean look. Before a vowel, <i>c
      ("expect", "We expect rain by noon."), ("suspicion", "The open gate raised suspicion."),
      ("telescope", "The telescope showed the rings of Saturn."), ("spice", "Cinnamon is a spice.")],
     ("<i>special</i>: ci spells one sound. <i>specific</i>: c and i spell two.", ["special", "specific"]),
-    ["spec + ial", "spec + ific", "in + spect + ion", "ex + pect", "su + spic + ion", "tele + scope"],
+    ["spec + ial", "spec + ific", "in + spect + ion", "ex + (s)pect", "su + spic + ion", "tele + scope"],
     [("The museum has a", "spec + imen", "of every beetle."), ("The", "in + spect + or", "checked each seat belt."),
-     ("The storm was", "un + ex + pect + ed", "."), ("A", "micro + scope", "shows what the eye can&rsquo;t.")],
-    [("spec + ial + ist", "specialist"), ("re + spect + ful", "respectful"), ("su + spic + ious", "suspicious"), ("ex + pect + ation", "expectation")],
+     ("The storm was", "un + ex + (s)pect + ed", "."), ("A", "micro + scope", "shows what the eye can&rsquo;t.")],
+    [("spec + ial + ist", "specialist"), ("re + spect + ful", "respectful"), ("su + spic + ious", "suspicious"), ("ex + (s)pect + ation", "expectation")],
     ["<i>Expect</i> is ex + spect with one s: the x already ends in that sound.",
      "In <i>special</i> and <i>suspicion</i> the seam falls between the c and the i, as it falls between t and i in <i>action</i>."]))
 
