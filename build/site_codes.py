@@ -115,7 +115,7 @@ SITE_CODES = {
     "same": "c.s l.a c.m e>",                                     # the *sem- page's word, as name
     "duct": "c.d s.u c.ct",                                       # the *deuk- page's word; ct as the nt of went
     # the landing page: the notation's own name, and note to notation (as making and photo; creation as the create family deck)
-    "legomorphic": "c.l s.e c.g + | l.o + | c.m r.or | k.ph + s.i c.c",   # leg + o + morph + ic since 10 November 2026
+    "legomorphic": "c.l s.e c.g + | l.o + | c.m r.or k.ph + | s.i c.c",   # leg + o + morph + ic since 10 November 2026; the swoop ends with morph since 29 November (calls B5)
     "note": "c.n l.o c.t e>",                                    # as the sentence cards mark it
     "notate": "c.n l.o | c.t + l.a c.t e> ; vault 3>1",
     "notation": "c.n l.o | c.t + l.a | g.ti b.o c.n ; vault 3>1 ; vault 4>3 ; seam 4 ; schwa 5",

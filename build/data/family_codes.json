@@ -27,7 +27,7 @@
 "legible": "c.l s.e c.g + | s.i | c.b le ; nudge 3>2",
 "lexicon": "c.l s.e c.x + | b.i | c.c + s.o c.n ; schwa 3",
 "logic": "c.l s.o c.g + | s.i c.c ; nudge 3>2",
-"legomorphics": "c.l s.e c.g + | l.o + | c.m r.or | k.ph + s.i c.c + c.s",
+"legomorphics": "c.l s.e c.g + | l.o + | c.m r.or k.ph + | s.i c.c + c.s",
 "signs": "c.s l.i z.g c.n + c.s",
 "designer": "c.d b.e + | c.s l.i z.g c.n + | r.er ; schwa 1",
 "resign": "c.r b.e + | c.s l.i z.g c.n ; schwa 1",

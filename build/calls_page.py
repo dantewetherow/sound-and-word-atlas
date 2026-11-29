@@ -72,7 +72,7 @@ RULES = [
      "Both are still shown in plain letters, so neither side is the site's marking yet. Rule 17 points to the seam: structured word inquiry writes tele + phone and "
      "photo + graph, and the family pages already seam homo + phone and techno + log.", ("With a seam", "No seam")),
     ("B5", "mor-phics or morph-ics: where the swoop breaks", "Does the syllable swoop of legomorphics break before the ph, or after it with the part?",
-     [("legomorphic", None, "mor | phic: the swoop by sound")], [],
+     [("legomorphic", None, "morph | ic: the swoop ends with the part")], [],
      "Asked by Dante on 29 November 2026, of the word on the welcome page."),
 ]
 # Calls in A and B that Dante has ruled on: (id, date, ruling). They move to "Ruled" at the foot of the page.
@@ -83,15 +83,17 @@ RULED = {
     "A6": ("21 November", "A short mark, in every -ible word: legible, eligible, reducible, intelligible."),
     "A3": ("21 November", "ʊ, the International Phonetic Alphabet's letter for the vowel of book, over the u of put and the oo of book; do keeps oo."),
     "A7": ("21 November", "The final e makes the i long and sends a vault, which lands beside the ee: elite, police, expertise."),
-    "B5": ("29 November", "Keep mor | phics. The swoop follows the sound and the seam follows the parts.",
-           "The break before <i>ph</i> follows the site&rsquo;s rule: before one consonant after a long or r-controlled vowel. "
-           "Phonologists call this maximizing the onset: a consonant between vowels starts the next syllable when it can (Daniel Kahn, "
-           "<i>Syllable-based Generalizations in English Phonology</i>, 1976). "
-           "John Wells argues the other way "
+    "B5": ("29 November", "morph | ics. The swoop ends with the part, since both papers put the ph with the stressed syllable.",
+           "Daniel Kahn&rsquo;s rules start a syllable with as many consonants as the language allows, but only in slow speech. "
+           "In ordinary speech, a consonant after a stressed vowel and before an unstressed one belongs to both syllables, as in "
+           "<i>happy</i> and <i>pony</i> "
+           "(<a href=\"https://dspace.mit.edu/handle/1721.1/16397\"><i>Syllable-based Generalizations in English Phonology</i>, 1976</a>, pp. 47&ndash;51). "
+           "John Wells goes further "
            "(<a href=\"https://www.phon.ucl.ac.uk/home/wells/syllabif\">&ldquo;Syllabification and allophony,&rdquo; 1990</a>). "
            "In his account a consonant goes with the more strongly stressed syllable. In a word of several parts it stays with its own part. "
-           "That gives morph | ics on both counts. Where an English syllable ends is partly convention, and the two accounts "
-           "disagree here. The marks keep both readings: the swoop gives mor | phics, and the seam gives morph + ic + s."),
+           "Neither paper gives mor | phics for ordinary speech, so the marking was changed. "
+           "The site&rsquo;s break rule is unchanged: before one consonant after a long or r-controlled vowel, as in <i>tiger</i> "
+           "and <i>music</i>. This word is an exception to it, made on Wells&rsquo;s second condition: the ph belongs to morph."),
 }
 # Older calls: status by the call's first field. Default "open".
 STATUS = {
