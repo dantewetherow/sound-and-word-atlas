@@ -391,6 +391,18 @@
  "14": {
   "pairs": [
    [
+    "diner",
+    "dinner"
+   ],
+   [
+    "super",
+    "supper"
+   ],
+   [
+    "later",
+    "latter"
+   ],
+   [
     "run",
     "running"
    ],
@@ -478,6 +490,10 @@
  },
  "16": {
   "pairs": [
+   [
+    "tiger",
+    "trigger"
+   ],
    [
     "pilot",
     "pivot"

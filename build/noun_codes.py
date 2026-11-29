@@ -47,7 +47,7 @@ NOUN_CODES = {
     "men": "c.m s.e c.n",                                    # as ten
     "milk": "c.m s.i c.lk",                                  # as help
     "money": "c.m b.o c.n | t.ey ; says 1 u",                           # as many, with ey as in they
-    "morning": "c.m r.or c.n + | s.i k.ng",                  # morn + ing, as heading
+    "morning": "c.m r.or | c.n + s.i k.ng",                  # morn + ing, as heading
     "mother": "c.m b.o g.th | r.er ; says 1 u",                         # as other
     "nest": "c.n s.e c.st",                                  # as best
     "party": "c.p r.ar | c.t b.y ; says 3 ee",                           # as only

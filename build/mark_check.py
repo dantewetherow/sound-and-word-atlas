@@ -63,8 +63,19 @@ Parts
      between them, never a boxed double (col + lect, il + legible, as + sign, ac + com + modate). A doubled letter
      inside one part is a box (happen, lesson). Confirmed 21 November.
 
+Syllables
+ 18. The swoop is the reading syllable: it shows the reader what the vowel is doing. After a long vowel, a long team
+     or an r-controlled vowel, one consonant starts the next syllable (ti | ger, ro | bot, tea | cher, mor | phic).
+     After a short stressed vowel the consonant closes the syllable (rob | in, tig | ger with its box). Two consonants
+     split (ac | tive) unless they are one unit. A seam doesn't move the break (rule 15): mor | ph + ic, for | m + ing.
+     Ruled 29 November 2026, after Dante's question about legomorphics (calls B5). Phoneticians differ on where an
+     English syllable ends: Kahn (1976) puts such a consonant in both syllables in ordinary speech, and Wells (1990)
+     puts it with the stressed one. The rule follows what the swoop is for. Not yet ruled: a long vowel before two
+     consonants that end a base (old + er, kind + er, child + ish), which the rule-made codes break at the seam.
+
 What the check does. Rules 1, 5, 13 and 14 (for c) are tested on every code. Rules 15 and 16 are tested wherever a
-family page gives the word sum. A hand-checked code that breaks one stops the build. Rule-made codes (auto_codes.json)
+family page gives the word sum. Rule 18 is tested, on every code, for a long or r-controlled vowel followed by one
+consonant, a break and a vowel. A hand-checked code that breaks one stops the build. Rule-made codes (auto_codes.json)
 are counted and listed in docs/mark-audit.json, since they are labelled "not yet checked" and are fixed by hand-marking
 them. Rules 7 to 12 need an ear, and are the reviewer's."""
 import json, re, pathlib
@@ -151,6 +162,16 @@ def check(word, code, sum_parts=None, known=None):
         base_e = L == "e" and after == "+"
         if not (seam or glide or y or base_e or kind(snd) in ("r", "le")):
             bad.append(f"rule 13: the vault from {L} to {letters(us[b])} has no sender the spelling gives")
+    # rule 18: a long or r-controlled vowel, one consonant, a break, then a vowel: the break belongs before the consonant
+    for i in range(1, len(main) - 2):
+        t = main[i]
+        if t in ("|", "+") or kind(t) not in ("c", "g", "k") or kind(main[i - 1]) not in ("l", "r"): continue
+        if kind(t) == "c" and len(letters(t)) != 1: continue                      # a cluster (old + er) is not yet ruled
+        if kind(t) == "k" and len(letters(t)) == 2 and letters(t)[0] == letters(t)[1]: continue
+        j = i + 1
+        if main[j] == "+": j += 1
+        if j + 1 < len(main) and main[j] == "|" and kind(main[j + 1]) in VOWEL_KINDS:
+            bad.append(f"rule 18: the break after {letters(t)} belongs before it: {letters(main[i - 1])} | {letters(t)}")
     # rule 14: c before e, i, y
     nudged = {b for k, a, b in A if k == "nudge"}
     for i, t in enumerate(us[:-1]):
