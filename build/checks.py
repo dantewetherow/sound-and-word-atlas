@@ -246,7 +246,7 @@ DATA = {
     "family-med": ("Is the base spelled mod or med in each word, with each prefix bringing its own letters?", "the base and prefixes whole",
         ["accommodate", "module", "medical"],
         [("commodious", "A commodious room.", "com + mod + ious"), ("medicinal", "A medicinal plant.", "the base med"), ("remodel", "Remodel the kitchen.", "re + model"),
-         ("accommodating", "She was very accommodating.", "ac + com + mod + at(e) + ing: two c&rsquo;s, two m&rsquo;s")],
+         ("accommodating", "She was very accommodating.", "ac + com + mod(e) + at(e) + ing: two c&rsquo;s, two m&rsquo;s")],
         [("medal", "A gold medal.", "no med base: medal comes from metal")],
         LATE, []),
     "family-leuk": ("Is the base spelled lustr, lumin, luc, lun or light in each word, with il- before l doubling the l?", "the base and prefix whole",

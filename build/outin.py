@@ -88,7 +88,7 @@ slide("Out twice", f"""<h2 class="head">Out twice: {i("note")}, {i("notate")}, {
 
 # 10 longer stacks
 slide("Longer stacks", f"""<h2 class="head">Longer stacks</h2>
-{sums([(f"pro + duct + iv{x('e')} + ity", "productivity", ""), (f"ac + com + mod + at{x('e')} + ion", "accommodation", ""),
+{sums([(f"pro + duct + iv{x('e')} + ity", "productivity", ""), (f"ac + com + mod{x('e')} + at{x('e')} + ion", "accommodation", ""),
        (f"lect + ur{x('e')} + er", "lecturer", ""), (f"as + simil + at{x('e')} + ion", "assimilation", "")])}
 <p class="body" data-s="4">The prefixes stack at the front by their own conventions. The suffixes stack at the back by this one.</p>""", steps=4)
 

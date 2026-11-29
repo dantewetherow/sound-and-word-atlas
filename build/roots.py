@@ -735,13 +735,13 @@ MED_CLUSTERS = [
          [("modest", None, "keeping due measure: not boastful", "mod"), ("immodest", None, "not modest", "mod")],
          [("modern", None, "of just now: Latin <i>modo</i>, by the measure, just now", "mod"), ("modicum", None, "a small amount", "mod")],
      ]},
-    {"key": "commod", "label": "mod, after com-", "spells": ["mod"], "head": "with due measure: fitting",
+    {"key": "commod", "label": "mod, after com-", "spells": ["mod", "mode"], "head": "with due measure: fitting",
      "road": "Latin <i>commodus</i>, com + modus, with measure: fitting, convenient",
      "note": "Com + mod doubles the m with nothing changed: each part brings its own. Put <i>ad-</i> in front and its d turns to c "
              "before the c of com: ac + com + mod + ate.",
      "groups": [
-         [("accommodate", ["ac-", "com-", "mod", "-ate"], "fit one thing to another; make room for"),
-          ("accommodation", ["ac-", "com-", "mod", "-at(e)", "-ion"], "a fitting in; a place to stay")],
+         [("accommodate", ["ac-", "com-", "mod(e)", "-ate"], "fit one thing to another; make room for", "mod"),
+          ("accommodation", ["ac-", "com-", "mod(e)", "-at(e)", "-ion"], "a fitting in; a place to stay", "mod")],
          [("commodity", ["com-", "mod", "-ity"], "a useful thing; a thing bought and sold"),
           ("commodious", ["com-", "mod", "-ious"], "roomy"), ("commode", ["com-", "mode"], "a fitting piece of furniture", "mod")],
      ]},

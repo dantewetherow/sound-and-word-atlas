@@ -1289,3 +1289,6 @@ dialog.pwalk::backdrop { background: color-mix(in srgb, var(--ink) 45%, transpar
 @keyframes wjx { to { stroke-dashoffset: 0; } }
 @keyframes wja { to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .walk-stage svg .jx, .pwalk .wstage svg .jx { animation: none; stroke-dashoffset: 0; } .walk-stage svg .ja, .pwalk .wstage svg .ja, .walk-stage svg .js, .pwalk .wstage svg .js, .walk-stage svg .jr, .pwalk .wstage svg .jr { animation: none; opacity: 1; } .walk-stage svg .jo, .pwalk .wstage svg .jo { animation: none; opacity: 0; } }
+/* Show ours sits just under its button, above the learner's word, so the eye reads down from ours to theirs (28 November 2026) */
+.walk-main > .try-ours { margin: 0 0 10px; }
+.walk-main > .try-open { margin: 0 0 8px; }

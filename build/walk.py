@@ -142,24 +142,11 @@ def build_stages(LW, w, parts, can_draw, drawing, part_code=None):
     drawn alone, it is built from its base outward, as before."""
     n = len(parts)
     if n < 2: return []
-    walk_stage = lambda x: drawing(x, lambda: {"kind": "walk", "w": x, **dict(zip(("svg", "W", "H"), (lambda t: (t[0], round(t[1], 1), round(t[2], 1)))(drawn(LW, x)))), **facts(LW, x)})
-    first = chunk(parts, 0, 1)
-    pc = part_code(parts[0]) if part_code else None
-    if can_draw(first) or pc:
-        if can_draw(first): st = [walk_stage(first)]
-        else:
-            st = [drawing((first, pc), lambda: {"kind": "walk", "w": first, **dict(zip(("svg", "W", "H"), (lambda t: (t[0], round(t[1], 1), round(t[2], 1)))(drawn(LW, first)))), **facts(LW, first)})]
-        i, j = 0, 1
-        while j < n:
-            j2 = next((q for q in range(j + 1, n + 1) if q == n or can_draw(chunk(parts, 0, q))), n)
-            a = chunk(parts, 0, j)
-            st.append(join_stage(LW, a, parts, 0, j, 0, j2, drawing, (first, pc) if j == 1 and not can_draw(first) else a))
-            j = j2
-            if j < n:
-                a2 = chunk(parts, 0, j)
-                g, wd, H = drawing(a2, lambda: LW.svg_word(a2, 80.0, 0.0, cls=False))
-                st.append({"kind": "word", "w": a2, "svg": g, "W": round(wd, 1), "H": round(H, 1)})
-        return st
+    def walk_stage(key):
+        x = key[0] if isinstance(key, tuple) else key
+        return drawing(key, lambda: {"kind": "walk", "w": x, **dict(zip(("svg", "W", "H"), (lambda t: (t[0], round(t[1], 1), round(t[2], 1)))(drawn(LW, x)))), **facts(LW, x)})
+    st = step_stages(LW, parts, can_draw, drawing, part_code, walk_stage)
+    if st: return st
     bases = [k for k, p in enumerate(parts) if not p.startswith("-") and not p.endswith("-")]
     if len(bases) != 1: return []
     b = bases[0]
@@ -178,6 +165,125 @@ def build_stages(LW, w, parts, can_draw, drawing, part_code=None):
         if (i, j) != (0, n):
             g, wd, H = drawing(a, lambda: LW.svg_word(a, 80.0, 0.0, cls=False))
             st.append({"kind": "word", "w": a, "svg": g, "W": round(wd, 1), "H": round(H, 1)})
+    return st
+
+
+# A prefix that changed to match the part after it, marked as it is said on its own, so ad's marks carry on in ac.
+ASSIM_CODES = {"ac-": "s.a c.c", "as-": "s.a c.s", "at-": "s.a c.t", "col-": "c.c s.o c.l", "cor-": "c.c r.or"}
+
+
+def step_stages(LW, parts, can_draw, drawing, part_code, walk_stage, F=80.0):
+    """Left to right, a part at a time (28 November 2026, after Dante's accommodate: ad, its d struck and replaced by c
+    before com; then mode with its silent e; then ate, the e of mode struck; then ion, the e of ate struck). The first
+    part is walked; a prefix that changed to match the part after it (ac-, col-, e-) starts as its Latin form (ad-,
+    com-, ex-). Each join draws what is there so far: the word, marked, where it is a word the site marks, or else
+    each part marked where it can be, in plain letters where it can't, with a seam between. Then it strikes what the
+    join changes, sets the replacement in its place, brings in a seam, and brings in the new part. A stretch that is
+    itself a marked word (protect, educate) is shown whole before the next part joins. Returns [] where the first part
+    can't be drawn on its own."""
+    import parts as PT
+    n = len(parts)
+    p0 = parts[0]
+    src = PT.ASSIM.get(p0)                                   # ac- was ad-: start from ad, as the word was built
+    first = src.strip("-") if src else surface(p0, n == 1)
+    key0 = first if can_draw(first) else ((first, part_code(src or p0)) if part_code and part_code(src or p0) else None)
+    if not key0: return []
+    try: st = [walk_stage(key0)]
+    except Exception: return []
+
+    def key_for(text, part):
+        """How to draw a stretch: as a marked word, with an affix's own marking, or None for plain letters."""
+        if can_draw(text): return text
+        pc = (part_code(part) if part_code else None) or ASSIM_CODES.get(part)
+        if not pc and not part.startswith("-") and not part.endswith("-"):
+            import site_codes as SC
+            pc = SC.PART_CODES.get(text)
+        if not pc and part.startswith("-"):
+            import site_codes as SC
+            pc = SC.PART_CODES.get(part.replace("(e)", "e").split(">")[0].split("+")[0]) if disp(part) == text else None
+        return (text, pc) if pc else None
+
+    def seg(text, key, x_first):
+        """(markup, letter centres) for one stretch whose first letter is centred at x_first."""
+        S = LW.slot(text) * F
+        if key:
+            try:
+                g, wd, H = drawing(key, lambda: LW.svg_word(text, F, x_first - 0.30 * F - S / 2, cls=False))
+                xs = [float(x) for x in re.findall(r'<text x="([\d.]+)" y="[\d.]+" fill=', re.search(r'<g font-family.*?</g>', g, re.S).group(0))]
+                if len(xs) == len(text): return g, xs
+            except Exception:
+                pass
+        xs = [x_first + S * k for k in range(len(text))]
+        g = ('<g font-family="Lexend, system-ui, sans-serif" font-size="%.1f" font-weight="400" text-anchor="middle">' % F
+             + "".join(f'<text x="{x:.1f}" y="{1.44 * F:.1f}" fill="var(--ink)">{html.escape(ch)}</text>' for x, ch in zip(xs, text)) + "</g>")
+        return g, xs
+
+    B, G = 1.44 * F, 0.22 * F
+    seam = lambda x, extra="": (f'<line{extra} x1="{x:.1f}" y1="{B - 0.95 * F:.1f}" x2="{x:.1f}" y2="{B + 0.46 * F:.1f}" stroke="var(--modal)" '
+                                f'stroke-width="{0.03 * F:.1f}" stroke-dasharray="{0.057 * F:.1f} {0.057 * F:.1f}"/>')
+    for k in range(1, n):
+        # what is there so far: the stretch whole if it is a marked word, else part by part
+        shown = [src.strip("-") if (src and i == 0 and k == 1) else surface(parts[i], i == k - 1) for i in range(k)]
+        so_far = "".join(shown)
+        whole = None if (src and k == 1) else (so_far if can_draw(so_far) else None)
+        out, x = [], 0.30 * F + LW.slot(shown[0]) * F / 2
+        segs = []                                            # (text, letter centres) of each stretch drawn
+        if whole:
+            g, xs = seg(so_far, whole, x); out.append(g); segs.append((so_far, xs))
+        else:
+            for i, t in enumerate(shown):
+                if i: out.append(seam(segs[-1][1][-1] + LW.slot(segs[-1][0]) * F / 2 + G / 2)); x = segs[-1][1][-1] + LW.slot(segs[-1][0]) * F / 2 + G + LW.slot(t) * F / 2
+                g, xs = seg(t, key_for(t, parts[i]) if not (src and i == 0 and k == 1) else key0, x)
+                out.append(g); segs.append((t, xs))
+        allx = [c for _, xs in segs for c in xs]
+        # what this join changes: the prefix matching the part after it, or the e, y or f of the part before
+        strike, rep, notes = [], "", []
+        if src and k == 1:
+            a_, b_ = src.strip("-"), p0.strip("-")
+            c = 0
+            while c < min(len(a_), len(b_)) and a_[c] == b_[c]: c += 1
+            strike = list(range(c, len(a_))); rep = b_[c:]
+            notes.append(f"<i>{a_}-</i> becomes <i>{b_}-</i> before the <i>{disp(parts[1])[0]}</i>." if rep else f"<i>{a_}-</i> drops its <i>{a_[c:]}</i>.")
+        else:
+            sa = strike_at(parts[k - 1], len(allx))
+            if sa is not None: strike = [sa] if not parts[k - 1].strip("-").endswith(">ve") else [sa]
+            last = parts[k - 1].strip("-")
+            rep = "i" if last.endswith(">i") else "v" if last.endswith((">v", ">ve")) else ""
+            notes = join_notes(parts, k, k + 1)
+        g_all = "".join(out)
+        if strike and (rep or (src and k == 1)):             # struck letters that go: they fade out
+            idx = [0]
+            def tag(m):
+                idx[0] += 1
+                return m.group(0).replace("<text ", '<text class="jo" ', 1) if idx[0] - 1 in strike else m.group(0)
+            g_all = re.sub(r'<text x="[\d.]+" y="[\d.]+" fill="[^"]+">', tag, g_all)
+        parts_out = [g_all]
+        for si in strike:
+            xx = allx[si]
+            parts_out.append(f'<line class="jx{" jo" if (rep or (src and k == 1)) else ""}" pathLength="1" x1="{xx - 0.30 * F:.1f}" y1="{B + 0.08 * F:.1f}" x2="{xx + 0.30 * F:.1f}" y2="{B - 0.70 * F:.1f}" stroke="var(--verb)" stroke-width="{0.07 * F:.1f}" stroke-linecap="round"/>')
+        if rep and strike:                                   # the replacement, in place of what was struck
+            for r, si in zip(rep, strike + [strike[-1]] * len(rep)):
+                parts_out.append(f'<text class="jr" x="{allx[si]:.1f}" y="{B:.1f}" font-family="Lexend, system-ui, sans-serif" font-size="{F:.1f}" text-anchor="middle" fill="var(--ink)">{html.escape(r)}</text>')
+        late = rep or (src and k == 1)
+        sd = ' class="js" style="animation-delay:1.65s"' if late else ' class="js"'
+        ad = ' style="animation-delay:2.05s"' if late else ""
+        tail = segs[-1][1][-1] + LW.slot(segs[-1][0]) * F / 2
+        if parts[k - 1].strip("-").count("+"):                # a doubled letter comes in first: hop + p | ing
+            dbl = parts[k - 1].split("+")[1]
+            parts_out.append(f'<text class="ja"{ad} x="{tail + LW.slot(segs[-1][0]) * F / 2:.1f}" y="{B:.1f}" font-family="Lexend, system-ui, sans-serif" font-size="{F:.1f}" text-anchor="middle" fill="var(--ink)">{html.escape(dbl)}</text>')
+            tail += LW.slot(segs[-1][0]) * F
+        parts_out.append(seam(tail + G / 2, sd))
+        nt = surface(parts[k], True)
+        g, xs = seg(nt, key_for(nt, parts[k]), tail + G + LW.slot(nt) * F / 2)
+        parts_out.append(f'<g class="ja"{ad}>{g}</g>')
+        W = xs[-1] + LW.slot(nt) * F / 2 + 0.30 * F
+        cap = f"Add <i>{html.escape(('-' if parts[k].startswith('-') else '') + disp(parts[k]) + ('-' if parts[k].endswith('-') else ''))}</i>."
+        st.append({"kind": "join", "svg": "".join(parts_out), "W": round(W, 1), "H": round(2.48 * F, 1), "cap": " ".join([cap] + notes)})
+        if k < n - 1:                                        # a marked word on the way, shown whole
+            nxt = chunk(parts, 0, k + 1)
+            if can_draw(nxt):
+                g2, wd2, H2 = drawing(nxt, lambda: LW.svg_word(nxt, F, 0.0, cls=False))
+                st.append({"kind": "word", "w": nxt, "svg": g2, "W": round(wd2, 1), "H": round(H2, 1)})
     return st
 
 
@@ -377,13 +483,13 @@ def section(note="", head="", lazy=False, url=True, default="which", default_mod
 <div class="walk-board"><div class="try-tools" role="group" aria-label="What to mark" hidden></div>
 <div class="walk-main"><div class="try-top" hidden><p class="try-say"></p>
 <div class="try-acts"><button type="button" class="try-show" aria-pressed="false">Show ours</button><button type="button" class="try-undo">Undo</button><button type="button" class="try-clear">Clear</button></div></div>
+<div class="try-row try-ours" hidden><span class="try-lab">Ours</span><div class="try-board"></div></div>
+<p class="try-open" hidden>The site&rsquo;s call on this word is still open, so take ours as a draft to talk about, not the answer.</p>
 <div class="walk-stage" tabindex="0" aria-label="The word. Tap, swipe left, or press the right arrow, for the next step."></div><div class="try-text"></div></div>
 <div class="try-tools try-right" role="group" aria-label="Marks over the word, and its parts" hidden></div></div>
 <p class="walk-cap" aria-live="polite"></p>
 <div class="walk-nav"><button type="button" class="walk-back">Back</button><span class="walk-dots" aria-hidden="true"></span><button type="button" class="walk-next">Next</button><button type="button" class="walk-all">Show it all</button></div>
 <div class="walk-try" hidden>
-<div class="try-row try-ours" hidden><span class="try-lab">Ours</span><div class="try-board"></div></div>
-<p class="try-open" hidden>The site&rsquo;s call on this word is still open, so take ours as a draft to talk about, not the answer.</p>
 <p class="try-count" aria-live="polite"></p>
 </div>
 <p class="walk-sum"></p>
@@ -491,7 +597,7 @@ WALK_JS = r"""<script>(() => {
   function draw() {
     if (!word) return;
     const trying = mode === 'try';
-    root.classList.toggle('trying', trying); tryBox.hidden = toolsBox.hidden = rightBox.hidden = tryTop.hidden = !trying; if (!trying) root.classList.remove('texting');
+    root.classList.toggle('trying', trying); tryBox.hidden = toolsBox.hidden = rightBox.hidden = tryTop.hidden = !trying; if (!trying) { root.querySelector('.try-ours').hidden = true; root.querySelector('.try-open').hidden = true; } if (!trying) root.classList.remove('texting');
     root.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
     root.classList.toggle('sum-only', !word.forms.length);
     if (!word.forms.length) {      // taken apart, not marked yet: the word in plain letters
@@ -808,7 +914,7 @@ WALK_JS = r"""<script>(() => {
   stage.addEventListener('pointerup', lift); stage.addEventListener('pointercancel', lift);
   toolBoxes.forEach(box => box.addEventListener('click', e => { const b = e.target.closest('[data-tool]'); if (!b) return; tool = b.dataset.tool;
     root.querySelectorAll('[data-tool]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); tryDraw(); }));
-  showB.addEventListener('click', () => { showing = !showing; tryDraw();       // ours sits under the word: bring it into view
+  showB.addEventListener('click', () => { showing = !showing; tryDraw();       // ours sits just under the button, above the word: bring it into view
     if (showing) (isText() ? textBox : oursRow).scrollIntoView({behavior: 'smooth', block: 'nearest'}); });
   say.addEventListener('click', e => { const b = e.target.closest('[data-sound]'); if (!b) return; sound = b.dataset.sound;
     say.querySelectorAll('[data-sound]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); });

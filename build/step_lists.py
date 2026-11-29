@@ -433,7 +433,7 @@ L.append(F("sem", "<b>*sem-</b> means one, as one, together. Its Latin spellings
 L.append(F("med", "<b>*med-</b> means to measure, to take fitting steps. Its spellings are <b>mod</b> (a measure, a manner: <i>mode</i>, <i>accommodate</i>) and <b>med</b> (to treat: <i>medical</i>).",
     [("mode", "Put the phone in quiet mode."), ("model", "We built a model plane."), ("modern", "A modern house."), ("module", "Finish the first module."),
      ("medical", "She needs medical help."), ("medicine", "Take your medicine."), ("accommodate", "The cabin can accommodate six people."), ("accommodation", "We found accommodation by the lake.")],
-    ("Two c&rsquo;s and two m&rsquo;s: ac + com + mod. Each prefix brings its own.", ["accommodate", "accommodation"]),
+    ("Two c&rsquo;s and two m&rsquo;s: ac + com + mod(e). Each prefix brings its own.", ["accommodate", "accommodation"]),
     ["ac + com + mod + ate", "mod + ule", "med + ic + al", "com + mod + ity", "com + mode", "med + ic + ate"],
     [("Can the van", "ac + com + mod + ate", "us all?"), ("See a doctor for", "med + ic + al", "help."), ("We finished the last", "mod + ule", "."), ("Switch to night", "mode", ".")],
     [("mod(e) + al", "modal"), ("med + ic + at(e) + ion", "medication"), ("mod + ul(e) + ate", "modulate"), ("mod + ul(e) + ar", "modular")],
