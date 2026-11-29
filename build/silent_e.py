@@ -22,7 +22,11 @@ Built from the four books, checked page by page, and from open sources:
   Dewey, few words where e does both jobs, the "unclear" plurals, section 3.7.7, pp. 79-81; dual-functioning e, section
   7.1, p. 245; Clymer's rules, section 11.1, pp. 447-48; his tightened rule and Table 11.3, section 11.4, pp. 452-54.
 - Minkova (2015, VARIENG 16) and Schlueter (2009) for the dating of final schwa loss; Minkova and Lefkowitz (2020) for the
-  dating of open syllable lengthening, c. 1200-1400 and earliest in the north; Venezky (1967) on final u.
+  lengthening (English Language and Linguistics 25.1, supplied by Dante): c. 1200-1400 and timeline fuzzy, first rhymes
+  mid-1200s in the north, few texts 1066 to later 1100s, p. 157; high vowels rarely lengthened, lufu, sunu, gyfan, p. 158;
+  words that lost the second syllable lengthened near-categorically, those that kept it (seven, gannet, planet) mostly
+  didn't, pp. 159-60; lengthening as compensation for the lost schwa, pp. 167-68, 177; hope/hop, mate/mat and other
+  pairs pre-1400, p. 177. Venezky (1967) on final u.
 The two counts are the site's own, run 28 November 2026: one-syllable vowel-consonant-e words among the site's marked
 words (CMU Pronouncing Dictionary vowels), and CMU words that end in a v sound."""
 
@@ -38,7 +42,7 @@ SOURCES = [
     ("Julia Schl&uuml;ter, &ldquo;Weak segments and syllable structure in Middle English,&rdquo; 2009",
      "https://fis.uni-bamberg.de/bitstreams/eee18d6e-7762-4620-8e7f-8fbb92944728/download"),
     ("Donka Minkova and Michael Lefkowitz, &ldquo;Middle English open syllable lengthening (MEOSL) or Middle English compensatory lengthening (MECL)?&rdquo; <i>English Language and Linguistics</i> 25, 2020",
-     "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/768AF7B76C904AC904C216E01891D544/S1360674319000522a.pdf/middle-english-open-syllable-lengthening-meosl-or-middle-english-compensatory-lengthening-mecl.pdf"),
+     "https://doi.org/10.1017/S1360674319000522"),
     ("Richard Venezky, &ldquo;English orthography: its graphical structure and its relation to sound,&rdquo; <i>Reading Research Quarterly</i>, 1967",
      "https://www.wordworkskingston.com/WordWorks/Carol_Chomsky,_1970_files/Venezky%201967.pdf"),
     ("The CMU Pronouncing Dictionary", "http://www.speech.cs.cmu.edu/cgi-bin/cmudict"),
@@ -83,8 +87,13 @@ def write(door_page, X):
 
 <section class="about" id="signal"><div class="wrap prose">
 <h2>From sound to signal</h2>
-<p>Before the e went silent, the vowel in front of it had grown long. In a word of two syllables like <i>na-me</i>, a short vowel at the end of the first syllable was lengthened. Scragg dates this to the eleventh century (p. 80). More recent work puts it between about 1200 and 1400, earliest in the north (Minkova and Lefkowitz 2020).</p>
-<p>When the final schwa stopped being said, <i>name</i> was one syllable with a long vowel, still spelled with an e. Readers came to connect the silent e with the long vowel before it (Scragg, p. 80; Upward and Davidson, p. 178).</p>
+<p>As the final schwa faded, the vowel in front of it grew long. In <i>na-me</i>, the short a of the first syllable became a long one.</p>
+<p>The older account puts the lengthening first, while the schwa was still said. Scragg dates it to the eleventh century (p. 80).</p>
+<p>Minkova and Lefkowitz (2020) argue that the two changes were one. The vowel grew long to make up for the lost syllable (pp. 167&ndash;68, 177).</p>
+<p>Their evidence is which words lengthened. Nearly all words like <i>name</i>, <i>meat</i> and <i>nose</i> lost the second syllable and lengthened (p. 159).</p>
+<p>Words that kept a second syllable, like <i>seven</i>, <i>planet</i> and <i>gannet</i>, mostly kept the short vowel (pp. 159&ndash;60). The first sure signs are rhymes from the north in the mid-1200s (p. 157).</p>
+<p>Either way, <i>name</i> ended up as one syllable with a long vowel, still spelled with an e. Readers came to connect the silent e with the long vowel before it (Scragg, p. 80; Upward and Davidson, p. 178).</p>
+<p>Pairs like <i>hop</i> and <i>hope</i>, or <i>mat</i> and <i>mate</i>, were already different words in speech before 1400 (Minkova and Lefkowitz, p. 177).</p>
 <p>Then the Great Vowel Shift moved the long vowels in the 1400s and 1500s (Upward and Davidson, p. 177). The vowels the e marked are now the ones that say their letter names: <i>name</i>, <i>fine</i>, <i>note</i>.</p>
 <div class="words rrow">{pairs}</div>
 <p>For a while, final e was everywhere. Writers after the 1300s used it haphazardly, and printed books of the 1500s added it to almost any word ending in a single consonant. To show a short vowel, they doubled the consonant first: <i>bedde</i>, <i>cumme</i>, <i>fludde</i> (Scragg, p. 80). Early printers also lengthened or shortened words to fill out a line of type, so one word could run from <i>pity</i> to <i>pyttye</i> (Scragg, pp. 71&ndash;72).</p>
@@ -137,8 +146,10 @@ def write(door_page, X):
 <li><b>An e that is there for v:</b> <i>have</i>, <i>give</i>, <i>glove</i>, <i>dove</i>. The e keeps v off the end, not the vowel long. Below, under Final v.</li>
 <li><b>An o that is really a u:</b> <i>come</i>, <i>some</i>, <i>done</i>, <i>none</i>, <i>love</i>. Medieval scribes often wrote o for u beside m, n, u and v, whose strokes ran together on the page. <i>Son</i> beside <i>sun</i> is the same thing (Upward and Davidson, p. 176; Venezky, p. 84).</li>
 </ul>
+<p>Some of these words have an older reason for the short vowel too. Old English <i>lufu</i> (love), <i>sunu</i> (son) and <i>gyfan</i> (give) had short u and i.</p>
+<p>Those two vowels almost never lengthened, even where a, e and o did (Minkova and Lefkowitz, p. 158). So the e of <i>love</i> was never a sign of length.</p>
 <h3>Reading and spelling are not the same test</h3>
-<p>Brooks measures reading: you see a.e and ask what it says. Carney also measures spelling: you hear the vowel of <i>name</i> and ask how to write it (p. 156).</p>
+<p>Brooks measures reading: you see a.e and ask what sound it spells. Carney also measures spelling: you hear the vowel of <i>name</i> and ask how to write it (p. 156).</p>
 <p>From that side the e is much weaker. Carney counts the vowel-consonant-e spelling as about two in five spellings of the vowels in <i>mate</i> and <i>mite</i>. It is about one in six for <i>note</i> and <i>mute</i>, and only 3 per cent for <i>mete</i>.</p>
 <p>English has few e.e words of one syllable: <i>scene</i>, <i>theme</i>, <i>gene</i>, <i>eve</i>. The vowel of <i>meet</i> is usually ee or ea (Carney, p. 156). So the rule is a good guide for reading and a weak one for spelling.</p>
 <h3>Where it misleads</h3>
@@ -179,14 +190,16 @@ def write(door_page, X):
 <h3>Where they agree</h3>
 <ul>
 <li><b>Final e is almost always silent.</b> The historians say when it fell silent. Carney&rsquo;s 98 per cent, and the 39 or so words Brooks finds that still say it, show how complete the change was.</li>
-<li><b>Its main job is to mark a long vowel.</b> Scragg and Upward and Davidson trace that job to the lengthening before the e was lost. Carney and Brooks show it still does that job reliably.</li>
+<li><b>Its main job is to mark a long vowel.</b> Scragg and Upward and Davidson trace that job to the lengthening of the vowel before it. Carney and Brooks show it still does that job reliably.</li>
 <li><b>English doesn&rsquo;t end words with v.</b> All four say so, and Carney and Brooks list the same few exceptions, mostly slang and clippings.</li>
 </ul>
 
 <h3>Where they differ</h3>
 <p><b>Why v takes an e.</b> Upward and Davidson give a cause: u and v were one letter, so the e showed the consonant (p. 165). Scragg states the rule but gives no cause (p. 80). Carney and Brooks describe what the e does now: it stands in for a doubled v.</p>
 <p>These answers are not rivals. One says how the habit started; the other says what keeps it useful.</p>
-<p><b>When the vowels grew long.</b> Scragg puts the lengthening in the eleventh century (p. 80). Later work puts it between 1200 and 1400, so his date is probably too early. The order of events is the same either way.</p>
+<p><b>When the vowels grew long.</b> Scragg puts the lengthening in the eleventh century, before the e fell silent (p. 80). Minkova and Lefkowitz find the first sure evidence in the mid-1200s.</p>
+<p>They argue the vowel lengthened as the e was lost, not before. Few texts survive from 1066 to the later 1100s, so an earlier start can&rsquo;t be ruled out (p. 157).</p>
+<p>The difference matters less for teaching than it seems. On either account, the e ended up beside a long vowel, and readers learned to link the two.</p>
 <p><b>Whether the rule is worth teaching.</b> Brooks says yes, with figures. Carney&rsquo;s figures show it is a weak guide for spelling. They are measuring opposite directions, reading and spelling, so both are right.</p>
 <p><b>What the e is.</b> Venezky treats it as a &ldquo;marker&rdquo;, a letter with no sound of its own (Carney, p. 43). Carney treats i..e in <i>file</i> as one unit spelling one vowel (p. 42).</p>
 <p>Brooks calls it the second half of a split digraph, and lets one e belong to two units at once, as in <i>gave</i> (p. 245). The site&rsquo;s vault is closest to Brooks: the e and the vowel letter work as a pair.</p>
@@ -201,6 +214,7 @@ def write(door_page, X):
 
 <h3>What is still open</h3>
 <ul>
+<li>Whether the vowel lengthened before the e fell silent or because it did. Minkova and Lefkowitz&rsquo;s case rests on which words lengthened, not on dated spellings, and it is a proposal, not yet the consensus.</li>
 <li>The u/v explanation for -ve rests mainly on one page of Upward and Davidson. Neither history tests it against dated spellings, though Scragg&rsquo;s timeline fits it.</li>
 <li>Brooks&rsquo;s plural question has a historical answer, given above. He doesn&rsquo;t consider it because his book leaves history aside.</li>
 <li>Carney&rsquo;s wish for more regular endings, like <i>changeing</i>, is a question of reform, not of fact.</li>
