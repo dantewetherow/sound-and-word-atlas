@@ -134,8 +134,10 @@ def system_rows():
     """The system's terms (27 November 2026), from system_page.ENTRIES so the two pages can't drift: what each is, then
     who named it, with a link to its ring."""
     import system_page as S
-    order = [k for u, f, _ in S.RINGS for k in (u, f) if k] + [t for t, *_ in S.BRIDGES]
-    ring_of = {f: u for u, f, _ in S.RINGS if f}
+    order = [k for u, f, _ in S.RINGS for k in (u, f) if k]
+    order[order.index("morpheme"):0] = list(S.BESIDE)       # spelling runs beside the rings (29 November 2026)
+    order += [t for t, *_ in S.BRIDGES]
+    ring_of = {f: u for u, f, _ in S.RINGS if f}; ring_of[S.BESIDE[1]] = S.BESIDE[0]
     rows = []
     for k in order:
         term, pos, what, fits, _, hist, _ = S.ENTRIES[k]
