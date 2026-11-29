@@ -1279,16 +1279,16 @@ dialog.pwalk::backdrop { background: color-mix(in srgb, var(--ink) 45%, transpar
 .pwalk .wstage:focus-visible { outline: 2px solid var(--modal); outline-offset: 4px; border-radius: 12px; }
 
 /* a join in the walk (28 November 2026): what changes is struck through, then the part added fades in beside the word */
-.walk-stage svg .jx, .pwalk .wstage svg .jx { stroke-dasharray: 1; stroke-dashoffset: 1; animation: wjx .45s ease .35s forwards; }
+.walk-stage svg .jx, .pwalk .wstage svg .jx { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; animation: wjd .45s ease .35s forwards; }
 .walk-stage svg .jo, .pwalk .wstage svg .jo { animation: wjo .35s ease 1.05s forwards; }
-.walk-stage svg .jx.jo, .pwalk .wstage svg .jx.jo { animation: wjx .45s ease .35s forwards, wjo .35s ease 1.05s forwards; }
+.walk-stage svg .jx.jo, .pwalk .wstage svg .jx.jo { animation: wjd .45s ease .35s forwards, wjo .35s ease 1.05s forwards; }
 .walk-stage svg .jr, .pwalk .wstage svg .jr { opacity: 0; animation: wja .35s ease 1.25s forwards; }
 @keyframes wjo { to { opacity: 0; } }
 .walk-stage svg .js, .pwalk .wstage svg .js { opacity: 0; animation: wja .35s ease .85s forwards; }
 .walk-stage svg .ja, .pwalk .wstage svg .ja { opacity: 0; animation: wja .45s ease 1.3s forwards; }
 @keyframes wjx { to { stroke-dashoffset: 0; } }
 @keyframes wja { to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .walk-stage svg .jx, .pwalk .wstage svg .jx { animation: none; stroke-dashoffset: 0; } .walk-stage svg .ja, .pwalk .wstage svg .ja, .walk-stage svg .js, .pwalk .wstage svg .js, .walk-stage svg .jr, .pwalk .wstage svg .jr { animation: none; opacity: 1; } .walk-stage svg .jo, .pwalk .wstage svg .jo { animation: none; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .walk-stage svg .jx, .pwalk .wstage svg .jx { animation: none; stroke-dashoffset: 0; opacity: 1; } .walk-stage svg .ja, .pwalk .wstage svg .ja, .walk-stage svg .js, .pwalk .wstage svg .js, .walk-stage svg .jr, .pwalk .wstage svg .jr { animation: none; opacity: 1; } .walk-stage svg .jo, .pwalk .wstage svg .jo { animation: none; opacity: 0; } }
 /* Show ours sits just under its button, above the learner's word, so the eye reads down from ours to theirs (28 November 2026) */
 .walk-main > .try-ours { margin: 0 0 10px; }
 .walk-main > .try-open { margin: 0 0 8px; }
@@ -1296,3 +1296,23 @@ dialog.pwalk::backdrop { background: color-mix(in srgb, var(--ink) 45%, transpar
 /* the family pages on the board (28 November 2026): the matrices show, the word sums and the teachers' notes don't */
 html[data-view="student"] .cx:not(.mtxview) .mtx { display: block; }
 html[data-view="student"] .cx .cgroup, html[data-view="student"] .cx .pcard, html[data-view="student"] .cx .cnote, html[data-view="student"] .cx .rh { display: none; }
+
+/* a doubling join (28 November 2026): the ending moves in and throws a vault, the consonant doubles and pushes it along,
+   the box closes and stops the vault. walk.py's double_join sets the moments; --dx is how far a piece moves. */
+.walk-stage svg .jm, .pwalk .wstage svg .jm { opacity: 0; animation: wjm .5s ease forwards; }
+.walk-stage svg .jp, .pwalk .wstage svg .jp { animation: wjp .6s ease forwards; }
+.walk-stage svg .jn, .pwalk .wstage svg .jn { opacity: 0; animation: wjn .6s ease forwards; }
+.walk-stage svg .jv, .pwalk .wstage svg .jv { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; animation: wjd .7s ease forwards, wjo .3s ease forwards; animation-delay: var(--d1), var(--d2); }
+.walk-stage svg .jt, .pwalk .wstage svg .jt { opacity: 0; animation: wja .15s ease forwards, wjo .3s ease forwards; animation-delay: var(--d1), var(--d2); }
+.walk-stage svg .jb, .pwalk .wstage svg .jb { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; animation: wjd .45s ease forwards; }
+@keyframes wjd { from { opacity: 1; stroke-dashoffset: 1; } to { opacity: 1; stroke-dashoffset: 0; } }   /* drawn from nothing: no dot of round cap before it starts */
+.walk-stage svg .jxx, .pwalk .wstage svg .jxx { opacity: 0; animation: wja .25s ease forwards; }
+@keyframes wjm { from { opacity: 0; transform: translateX(var(--dx)); } to { opacity: 1; transform: translateX(0); } }
+@keyframes wjp { from { transform: translateX(0); } to { transform: translateX(var(--dx)); } }
+@keyframes wjn { from { opacity: 0; transform: translateX(var(--dx)); } to { opacity: 1; transform: translateX(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .walk-stage svg .jm, .pwalk .wstage svg .jm, .walk-stage svg .jn, .pwalk .wstage svg .jn { animation: none; opacity: 1; transform: none; }
+  .walk-stage svg .jp, .pwalk .wstage svg .jp { animation: none; transform: translateX(var(--dx)); }
+  .walk-stage svg .jv, .pwalk .wstage svg .jv, .walk-stage svg .jt, .pwalk .wstage svg .jt { animation: none; opacity: 0; }
+  .walk-stage svg .jb, .pwalk .wstage svg .jb { animation: none; stroke-dashoffset: 0; opacity: 1; } .walk-stage svg .jxx, .pwalk .wstage svg .jxx { animation: none; opacity: 1; }
+}

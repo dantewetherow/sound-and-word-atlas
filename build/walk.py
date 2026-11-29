@@ -13,7 +13,7 @@ and the past) carries both. Words the site still shows in plain letters aren't i
 
 Any other word would need an automatic first pass from a pronunciation dictionary, which would get some words wrong, so
 the walk takes only words that are marked and ruled here."""
-import html, json, re, pathlib
+import html, json, math, re, pathlib
 import doors
 
 KIND_JOBS = {"vault": "vowel vault", "blockedvault": "block box", "nudge": "nice-nudge", "cone": "cone of silence", "block": "block box"}
@@ -172,6 +172,74 @@ def build_stages(LW, w, parts, can_draw, drawing, part_code=None):
 ASSIM_CODES = {"ac-": "s.a c.c", "as-": "s.a c.s", "at-": "s.a c.t", "col-": "c.c s.o c.l", "cor-": "c.c r.or"}
 
 
+def double_join(prev, letters, xs, S, parts, k, seg, key_for, seam, LW, F=80.0):
+    """A join where the last consonant doubles, drawn as the box at work (28 November 2026, Dante's scribble): a seam
+    cuts off what the ending replaces (the e of scribe, struck through); the ending moves in, and its vowel throws a
+    vault back to the vowel before the consonant, which would make it long (scrible, hoping); then the consonant doubles,
+    the new letter coming out of the old one and pushing the ending along; the box closes round the pair, and the vault
+    is stopped: a blocked vault, as hopping and scribble are marked. Times in seconds."""
+    B, G = 1.44 * F, 0.22 * F
+    last = parts[k - 1].strip("-")
+    edrop = "(e)" in last
+    dbl = last.split("+")[1]
+    ci = len(letters) - (2 if edrop else 1)                  # the consonant that doubles
+    ti = max(i for i in range(ci) if letters[i] in "aeiouy")  # the vowel it guards
+    xb, xt = xs[ci], xs[ti]
+    nt = surface(parts[k], True)
+    Sp = LW.slot(nt) * F
+    vi = next((i for i, ch in enumerate(nt) if ch in "aeiouy"), 0)
+    t0 = 0.0 if edrop else -0.8                              # without an e to strike, everything comes sooner
+    T = lambda t: f"{max(t + t0, 0):.2f}s"
+    out = []
+    if edrop:                                                # the e of the base: struck, then gone
+        n = [0]
+        def tag(m):
+            n[0] += 1
+            return m.group(0).replace("<text ", f'<text class="jo" style="animation-delay:1.0s" ', 1) if n[0] - 1 == len(letters) - 1 else m.group(0)
+        prev = re.sub(r'<text x="[\d.]+" y="[\d.]+" fill="[^"]+">', tag, prev)
+        # and what the e did: its cone, its vault and arrowhead, and the long mark it gave the vowel, go with it
+        jo = lambda m: m.group(0).replace(m.group(1), m.group(1) + ' class="jo" style="animation-delay:1.0s"', 1)
+        prev = re.sub(r'(<(?:circle|ellipse))[^>]*stroke="var\(--soft\)"[^>]*/>', jo, prev)
+        prev = re.sub(r'(<path) d="M[^"]*[CL][^"]*"[^>]*stroke="var\(--modal\)"[^>]*/>', jo, prev)
+        yb = f"{B - 0.91 * F:.1f}"
+        prev = re.sub(r'(<line) x1="[\d.]+" y1="' + re.escape(yb) + r'" x2="[\d.]+" y2="' + re.escape(yb) + r'" stroke="var\(--verb\)"[^>]*/>', jo, prev)
+    out.append(prev)
+    if edrop:
+        xe = xs[-1]
+        out.append(f'<line class="jx jo" pathLength="1" style="animation-delay:.55s,1.0s" x1="{xe - 0.30 * F:.1f}" y1="{B + 0.08 * F:.1f}" x2="{xe + 0.30 * F:.1f}" y2="{B - 0.70 * F:.1f}" stroke="var(--verb)" stroke-width="{0.07 * F:.1f}" stroke-linecap="round"/>')
+    x_seam = xb + S / 2 + G / 2
+    x0 = xb + S + G                                          # the ending's first letter, where the e was
+    g, pxs = seg(nt, key_for(nt, parts[k]), x0)
+    push = f'style="--dx:{S:.1f}px;animation-delay:{T(2.9)}"'
+    out.append(f'<g class="jp" {push}>' + seam(x_seam, f' class="js" style="animation-delay:{T(0.2) if edrop else "0s"}"')
+               + f'<g class="jm" style="--dx:{0.6 * F:.1f}px;animation-delay:{T(1.15)}">{g}</g></g>')
+    # the vault the ending's vowel throws back, before the doubling: drawn, then gone when the box comes
+    xv, ys = pxs[vi], B - 0.74 * F
+    ex, ey = xt + 0.05 * F, B - 1.12 * F
+    c1, c2 = (xv - 0.04 * F, B - 1.40 * F), (ex + 0.41 * F, B - 1.40 * F)
+    vd = f'style="--d1:{T(1.75)};--d2:{T(2.9)}"'
+    out.append(f'<path class="jv" pathLength="1" {vd} d="M{xv:.1f} {ys:.1f} C{c1[0]:.1f} {c1[1]:.1f} {c2[0]:.1f} {c2[1]:.1f} {ex:.1f} {ey:.1f}" fill="none" stroke="{LW.BLUE}" stroke-width="{0.043 * F:.1f}" stroke-linecap="round"/>')
+    dx, dy = ex - c2[0], ey - c2[1]; d = math.hypot(dx, dy) or 1; dx, dy = dx / d, dy / d; c, sn, sz = math.cos(0.5), math.sin(0.5), 0.12 * F
+    a = (ex + sz * (-dx * c + dy * sn), ey + sz * (-dx * sn - dy * c)); b = (ex + sz * (-dx * c - dy * sn), ey + sz * (dx * sn - dy * c))
+    out.append(f'<path class="jt" style="--d1:{T(2.45)};--d2:{T(2.9)}" d="M{a[0]:.1f} {a[1]:.1f} L{ex:.1f} {ey:.1f} L{b[0]:.1f} {b[1]:.1f}" fill="none" stroke="{LW.BLUE}" stroke-width="{0.043 * F:.1f}" stroke-linecap="round" stroke-linejoin="round"/>')
+    # the doubled letter comes out of the first one
+    fill = re.findall(r'<text[^>]*x="[\d.]+" y="[\d.]+" fill="([^"]+)">', prev)[ci]
+    out.append(f'<text class="jn" style="--dx:{-S:.1f}px;animation-delay:{T(2.9)}" x="{xb + S:.1f}" y="{B:.1f}" font-family="Lexend, system-ui, sans-serif" font-size="{F:.1f}" text-anchor="middle" fill="{fill}">{html.escape(dbl)}</text>')
+    # the box round the pair, and the vault it stops
+    bx1, bx2 = xb - 0.30 * F, xb + S + 0.30 * F
+    out.append(f'<rect class="jb" pathLength="1" style="animation-delay:{T(3.55)}" x="{bx1:.1f}" y="{B - 0.84 * F:.1f}" width="{bx2 - bx1:.1f}" height="{0.96 * F:.1f}" rx="{0.10 * F:.1f}" fill="none" stroke="{LW.BLUE}" stroke-width="{0.036 * F:.1f}"/>')
+    xv2, bx, yx = xv + S, xb + S / 2, B - 1.07 * F
+    out.append(f'<path class="jb" pathLength="1" style="animation-delay:{T(3.95)}" d="M{xv2:.1f} {ys:.1f} Q{(xv2 + bx) / 2 + 0.10 * F:.1f} {B - 1.52 * F:.1f} {bx + 0.07 * F:.1f} {yx:.1f}" fill="none" stroke="{LW.BLUE}" stroke-width="{0.043 * F:.1f}" stroke-linecap="round"/>')
+    dd = 0.08 * F
+    out.append(f'<path class="jxx" style="animation-delay:{T(4.5)}" d="M{bx - dd:.1f} {yx - dd:.1f} L{bx + dd:.1f} {yx + dd:.1f} M{bx + dd:.1f} {yx - dd:.1f} L{bx - dd:.1f} {yx + dd:.1f}" fill="none" stroke="{LW.RED}" stroke-width="{0.05 * F:.1f}" stroke-linecap="round"/>')
+    W = pxs[-1] + S + Sp / 2 + 0.30 * F
+    v = letters[ti]
+    cap = (f"Add <i>-{html.escape(disp(parts[k]))}</i>. " + ("The <i>e</i> drops. " if edrop else "")
+           + f"The <i>{html.escape(nt[vi])}</i> of <i>-{html.escape(disp(parts[k]))}</i> would make the <i>{v}</i> long, so the <i>{html.escape(dbl)}</i> doubles: "
+           + f"the box stops the vault, and the <i>{v}</i> {'is' if edrop else 'stays'} short.")
+    return {"kind": "join", "svg": "".join(out), "W": round(W, 1), "H": round(2.48 * F, 1), "cap": cap}
+
+
 def step_stages(LW, parts, can_draw, drawing, part_code, walk_stage, F=80.0):
     """Left to right, a part at a time (28 November 2026, after Dante's accommodate: ad, its d struck and replaced by c
     before com; then mode with its silent e; then ate, the e of mode struck; then ion, the e of ate struck). The first
@@ -185,7 +253,7 @@ def step_stages(LW, parts, can_draw, drawing, part_code, walk_stage, F=80.0):
     n = len(parts)
     p0 = parts[0]
     src = PT.ASSIM.get(p0)                                   # ac- was ad-: start from ad, as the word was built
-    first = src.strip("-") if src else surface(p0, n == 1)
+    first = src.strip("-") if src else surface(p0, True)     # the first part whole: hop, not hopp; cycle, not cycl
     key0 = first if can_draw(first) else ((first, part_code(src or p0)) if part_code and part_code(src or p0) else None)
     if not key0: return []
     try: st = [walk_stage(key0)]
@@ -236,6 +304,14 @@ def step_stages(LW, parts, can_draw, drawing, part_code, walk_stage, F=80.0):
                 g, xs = seg(t, key_for(t, parts[i]) if not (src and i == 0 and k == 1) else key0, x)
                 out.append(g); segs.append((t, xs))
         allx = [c for _, xs in segs for c in xs]
+        if "+" in parts[k - 1] and not (src and k == 1):    # a doubling join, drawn as the box at work (28 November 2026)
+            st.append(double_join("".join(out), "".join(t for t, _ in segs), allx, LW.slot(segs[-1][0]) * F, parts, k, seg, key_for, seam, LW, F))
+            if k < n - 1:
+                nxt = chunk(parts, 0, k + 1)
+                if can_draw(nxt):
+                    g2, wd2, H2 = drawing(nxt, lambda: LW.svg_word(nxt, F, 0.0, cls=False))
+                    st.append({"kind": "word", "w": nxt, "svg": g2, "W": round(wd2, 1), "H": round(H2, 1)})
+            continue
         # what this join changes: the prefix matching the part after it, or the e, y or f of the part before
         strike, rep, notes = [], "", []
         if src and k == 1:
