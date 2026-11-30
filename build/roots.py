@@ -32,19 +32,97 @@ def etym(word, slug):
     return "../definitions.html#def-legomorphic" if word == "legomorphic" else f"https://www.etymonline.com/search?q={quote(word)}"
 
 
+# Where each part's history is stated (30 November 2026). Watkins 1985 by entry; a part not here makes no claim about
+# its history, or takes its family's entry (R["watkins"]) when it is one of the root's own spellings, unless ROOT_SRC names more.
+WATKINS = "Watkins 1985"
+def W(entries):
+    """'leg-1' or 'ne; en' as a citation: Watkins 1985, *leg-1*; *ne*, *en*."""
+    return WATKINS + ", " + "; ".join(f"<i>{e.strip()}</i>" for e in entries.split(";"))
+PART_SRC = {
+    "col-": "kom",
+    "e-": "eghs",
+    "neg-": "ne",
+    "intel-": "en",
+    "il-": "ne; en",
+    "ec-": "eghs",
+    "ana-": "an1",
+    "apo-": "apo-",
+    "cata-": "kat-1",
+    "pro-": "per1",
+    "epi-": "epi",
+    "mono-": "men-4",
+    "dys-": "dus-",
+    "lat": "telə-",
+    "antho": "andh-",
+    "bio": "gwei-",
+    "eco": "weik-1",
+    "psycho": "bhes-2",
+    "techno": "teks-",
+    "privi": "per1",
+    "morph": "merph-",
+    "in-": "en; ne",
+    "con-": "kom",
+    "tra-": "tera-2",
+    "aque": "akwā-",
+    "as-": "ad-",
+    "en-": "en",
+    "ple": "plek-",
+    "plic": "plek-",
+    "phone": "bha-2",
+    "graph": "gerbh-",
+    "nym": "no-men-",
+    "ac-": "ad-",
+    "pel-": "per1",
+    "cyte": "(s)keu-",
+    "ex-": "eghs",
+    "em-": "en",
+    "over-": "uper",
+    "uni-": "oi-no-",
+    "co-": "kom",
+    "-ship": "skep-",
+    "pre-": "per1",
+    "circum-": "sker-3",
+    "post-": "apo-",
+    "tran-": "tera-2",
+    "super-": "uper",
+    "non-": "ne",
+    "su-": "upo",
+    "retro-": "re-",
+    "peri-": "per1",
+    "ap-": "ad-",
+    "-o": "Wiktionary, <i>&lambda;&eacute;&gamma;&omega;</i> and <i>lego</i>; Etymonline, <i>veto</i>",
+}
+def WSRC(entry, note=""):
+    """Watkins 1985 as an item in a family's sources list."""
+    return (f"Calvert Watkins, ed., <i>The American Heritage Dictionary of Indo-European Roots</i> (Houghton Mifflin, 1985), <i>{entry}</i>{note}", "../credits.html")
+ROOT_SRC = {             # a root spelling whose gloss draws on more than its family's Watkins entry
+    "leg": W("leg-1") + "; Wiktionary, <i>leg&omacr;</i>",
+    "lect": W("leg-1") + "; <i>Oxford Latin Dictionary</i>, <i>leg&omacr;</i>",
+    "lig": W("leg-1") + "; Indo-European Lexicon",
+    "legis": "Merriam-Webster, <i>legislator</i>",
+    "league": "Lewis and Short, <i>coll&emacr;ga</i>",
+    "loy": "Etymonline, <i>loyal</i>",
+}
+def part_src(k, R):
+    if k in ROOT_SRC: return ROOT_SRC[k]
+    if k in PART_SRC: v = PART_SRC[k]; return v if v.startswith(("Wiktionary", "Etymonline", "Watkins")) else W(v)
+    if k in R["root_parts"] and R.get("watkins") and any(k in c["spells"] for c in R["clusters"] + (R.get("debated") or {}).get("clusters", [])): return W(R["watkins"])
+    return ""
+
+
 # ------------------------------------------------------------------ *leg-
 # The roads in: (from, its meaning, [(cluster key, the spellings it gave)])
 ROADS = [
     ("Latin <i>legere</i>", "to gather, to choose, to read", [("leg", "leg"), ("lect", "lect"), ("lig", "lig"), ("french", "les, lite"), ("lego", "lego")]),
-    ("Greek <i>legein</i>, <i>logos</i>, <i>lexis</i>", "to say, to gather; a word", [("log", "log"), ("logue", "logue"), ("lex", "lex"), ("lect", "lect"), ("lego", "lego")]),
+    ("Greek <i>legein</i>, <i>logos</i>", "to gather, to speak; speech, word, reason", [("log", "log"), ("logue", "logue"), ("lex", "lex"), ("lect", "lect"), ("lego", "lego")]),
 ]
 
 # The clusters, one for each spelling. A word is (word, parts or None, meaning), or with a fourth item, the letters to
 # set in bold when it has no parts to show.
 CLUSTERS = [
     {"key": "leg", "label": "leg", "spells": ["leg"], "head": "gather, choose, read",
-     "road": "Latin <i>legere</i>, to gather, to choose, to read, at the start of a word",
-     "note": "<i>Elegant</i> kept the e that <i>eligible</i> turned to i.",
+     "road": "Latin <i>legere</i>, to gather, to choose, to read",
+     "note": "<i>Elegant</i> and <i>eligible</i> both come from Latin <i>&emacr;ligere</i>, to pick out (Etymonline). <i>Elegant</i> has e where <i>eligible</i> has i.",
      "groups": [
          [("legend", ["leg", "-end"], "a story to be read"), ("legendary", ["leg", "-end", "-ary"], "told of in legends")],
          [("legible", ["leg", "-ible"], "clear enough to read"), ("illegible", ["il-", "leg", "-ible"], "too unclear to read")],
@@ -52,8 +130,8 @@ CLUSTERS = [
          [("elegant", ["e-", "leg", "-ant"], "chosen with care, graceful")],
      ]},
     {"key": "lect", "label": "lect", "spells": ["lect"], "head": "gathered, chosen, read",
-     "road": "Latin <i>lectus</i>, the past form of <i>legere</i>; and Greek <i>-lektos</i> in <i>dialect</i> and <i>eclectic</i>",
-     "note": "<i>-ion</i>, <i>-ive</i> and <i>-or</i> join Latin&rsquo;s past form: <i>collection</i>, <i>selective</i>, <i>elector</i>.",
+     "road": "Latin <i>lectus</i>, the past form of <i>legere</i> (<i>Oxford Latin Dictionary</i>). <i>Dialect</i> and <i>eclectic</i> come from Greek <i>legein</i> (Watkins 1985)",
+     "note": "In this family, <i>-ion</i>, <i>-ive</i> and <i>-or</i> follow lect: <i>collection</i>, <i>selective</i>, <i>elector</i>.",
      "groups": [
          [("collect", ["col-", "lect"], "gather together"), ("collection", ["col-", "lect", "-ion"], "things gathered together"),
           ("collective", ["col-", "lect", "-ive"], "shared by a group"), ("collector", ["col-", "lect", "-or"], "someone who collects"),
@@ -68,11 +146,9 @@ CLUSTERS = [
          [("dialect", ["dia-", "lect"], "a way of speaking, through Greek"), ("eclectic", ["ec-", "lect", "-ic"], "picked from many places, through Greek")],
      ]},
     {"key": "lig", "label": "lig", "spells": ["lig"], "head": "choose, gather",
-     "road": "Latin <i>-ligere</i>: after a prefix, <i>legere</i> usually became <i>-ligere</i> (<i>colligere</i>, <i>eligere</i>, "
-             "<i>diligere</i>), while its past form stayed <i>-lectus</i>",
-     "note": "Lig and lect take turns in the same families: <i>eligible</i> and <i>elect</i>, <i>negligent</i> and <i>neglect</i>, "
-             "<i>intelligent</i> and <i>intellect</i>. Lig comes before <i>-ent</i>, <i>-ence</i> and <i>-ible</i>, from Latin&rsquo;s "
-             "present form; lect comes before <i>-ion</i>, <i>-ive</i> and <i>-or</i>, from its past form.",
+     "road": "Latin <i>-ligere</i>, the form of <i>legere</i> after a prefix, as in <i>eligere</i> and <i>diligere</i>. The past form kept the e: <i>-lectus</i> (Indo-European Lexicon)",
+     "note": "Lig and lect appear in the same families: <i>eligible</i> and <i>elect</i>, <i>negligent</i> and <i>neglect</i>, "
+             "<i>intelligent</i> and <i>intellect</i>. Lig comes before <i>-ent</i>, <i>-ence</i> and <i>-ible</i>. Lect comes before <i>-ion</i>, <i>-ive</i> and <i>-or</i>.",
      "groups": [
          [("eligible", ["e-", "lig", "-ible"], "able to be chosen")],
          [("negligent", ["neg-", "lig", "-ent"], "careless, not attending"), ("negligible", ["neg-", "lig", "-ible"], "too small to matter")],
@@ -81,14 +157,14 @@ CLUSTERS = [
          [("diligent", ["di-", "lig", "-ent"], "careful and hard-working"), ("diligence", ["di-", "lig", "-ence"], "careful, steady work")],
      ]},
     {"key": "french", "label": "les, lite", "spells": ["les", "lite"], "head": "worn down in French",
-     "road": "Latin words that came into English through French and lost letters on the way. <i>Lectio</i>, a reading, became <i>le&ccedil;on</i>, and <i>eligere</i>, to pick out, gave <i>eslite</i>, chosen",
+     "road": "Two Latin words that came into English through French. Latin <i>l&emacr;cti&omacr;</i>, a reading, became Old French <i>le&ccedil;on</i> (Wiktionary, <i>lesson</i>). Latin <i>&emacr;ligere</i>, to choose, became Old French <i>eslire</i>, whose past form gave <i>eslite</i> (Merriam-Webster, <i>elite</i>)",
      "groups": [
          [("lesson", None, "something to read or learn", "les")],
          [("elite", None, "the chosen few", "lite")],
      ]},
     {"key": "log", "label": "log", "spells": ["log"], "head": "word, reason, account",
-     "road": "Greek <i>logos</i>, a word, an account, reason, from <i>legein</i>, to say, to gather",
-     "note": "The y of these words is Greek <i>-ia</i>, not the y of <a href=\"hap.html\"><i>happy</i></a>.",
+     "road": "Greek <i>logos</i>, speech, word, reason, from the same root as <i>legein</i>, to gather, to speak (Watkins 1985)",
+     "note": "The -y of these words is not the -y of <a href=\"hap.html\"><i>happy</i></a>. Here it marks a study, an art or a quality.",
      "groups": [
          [("logic", ["log", "-ic"], "reasoning that holds together"), ("logical", ["log", "-ic", "-al"], "following reason"),
           ("illogical", ["il-", "log", "-ic", "-al"], "not following reason")],
@@ -101,21 +177,21 @@ CLUSTERS = [
           ("technology", ["techno", "log", "-y"], "the study and use of tools and skills")],
      ]},
     {"key": "logue", "label": "logue", "spells": ["logue"], "head": "word, talk",
-     "road": "Greek <i>logos</i>, through Latin and French; Canadian and British spelling keep the -ue",
+     "road": "Greek <i>logos</i>, speech, word (Watkins 1985). Canadian spelling keeps the -ue of these words",
      "groups": [
          [("dialogue", ["dia-", "logue"], "talk between people"), ("monologue", ["mono-", "logue"], "talk by one person"),
           ("prologue", ["pro-", "logue"], "words before the story"), ("epilogue", ["epi-", "logue"], "words after the story"),
           ("catalogue", ["cata-", "logue"], "a list of things"), ("analogue", ["ana-", "logue"], "something that is like another")],
      ]},
     {"key": "lex", "label": "lex", "spells": ["lex"], "head": "word, speech",
-     "road": "Greek <i>lexis</i>, a word, speech, from <i>legein</i>",
+     "road": "Greek <i>legein</i>, to speak. Watkins 1985 lists <i>lexicon</i> and <i>dyslexia</i> under it",
      "groups": [
          [("lexicon", ["lex", "-ic", "-on"], "the words of a language"), ("lexical", ["lex", "-ic", "-al"], "to do with words"),
           ("dyslexia", ["dys-", "lex", "-ia"], "a lasting difficulty with reading and spelling words")],
      ]},
     {"key": "lego", "label": "lego", "spells": ["leg"], "head": "I gather",
-     "road": "Greek <i>l&eacute;g&omacr;</i> and Latin <i>leg&omacr;</i>, the verb itself, which both languages inherited from the root. In Greek, I gather, I count, I say; in Latin, I gather, I choose, I read",
-     "note": "The <i>&omacr;</i> is the ending for I in both languages. So <i>lego</i> is leg + o, gather + I, as Latin <i>veto</i> is I forbid and <i>credo</i> I believe.",
+     "road": "Greek <i>l&eacute;g&omacr;</i> and Latin <i>leg&omacr;</i>, the verb itself. In Greek it means I gather, I count, I say; in Latin, I gather, I choose, I read (Wiktionary)",
+     "note": "The <i>&omacr;</i> is the ending for I in both languages. So <i>lego</i> is leg + o, gather + I, as Latin <i>veto</i> is I forbid (Etymonline).",
      "groups": [
          [("legomorphic", ["leg", "-o", "morph", "-ic"], "this notation&rsquo;s name: <i>leg&omacr;</i>, I gather, in Greek "
            "and Latin alike, and <i>morph</i>, form")],
@@ -133,7 +209,7 @@ CLUSTERS = [
 DEBATED_LEAD = ("Some words are often listed with the root, but the sources call the link uncertain. They keep their word sums here, since the parts are the same whatever the history. Only the link to the root is in doubt.")
 LEG_DEBATED = {"lead": DEBATED_LEAD, "clusters": [
     {"key": "law", "label": "leg, legis, loy, lege", "spells": ["leg", "legis", "loy", "lege"], "head": "law",
-     "road": "Latin <i>l&emacr;x</i>, law; <i>l&emacr;gis</i>, of law, as in <i>l&emacr;gis l&amacr;tor</i>, a proposer of law",
+     "road": "Latin <i>l&emacr;x</i>, law; <i>l&emacr;gis</i>, of law, as in <i>l&emacr;gis l&amacr;tor</i>, a proposer of a law (Merriam-Webster, <i>legislator</i>)",
      "why": "Watkins gives this branch as possible only, with a question mark on law as a &lsquo;collection of rules&rsquo;. "
             "He also names a possible but uncertain link to another root, <i>*legh-</i>, to lie, to lay. On that reading, law is what is laid down, the source of English <i>law</i>. Etymonline gives <i>l&emacr;x</i> only as perhaps from "
             "<i>*leg-</i>.",
@@ -147,8 +223,8 @@ LEG_DEBATED = {"lead": DEBATED_LEAD, "clusters": [
          [("privilege", ["privi", "lege"], "a law for one person, a special right")],
      ]},
     {"key": "send", "label": "leg, lege, league", "spells": ["leg", "lege", "league"], "head": "send with a charge",
-     "road": "Latin <i>l&emacr;g&amacr;re</i>, to send with a charge, to appoint; <i>coll&emacr;ga</i>, one chosen along with another",
-     "why": "<i>L&emacr;g&amacr;re</i> is built on <i>l&emacr;x</i>, law, so these words share its doubt.",
+     "road": "Latin <i>l&emacr;g&amacr;re</i>, to depute, to commission, to charge",
+     "why": "Watkins lists <i>l&emacr;g&amacr;re</i> under <i>l&emacr;x</i>, so these words share its doubt. He adds that it may instead come from <i>*legh-</i>. Latin <i>coll&emacr;ga</i>, a colleague, is defined in Lewis and Short as one chosen at the same time as another.",
      "groups": [
          [("delegate", ["de-", "leg", "-ate"], "send someone to act for you"),
           ("delegation", ["de-", "leg", "-at(e)", "-ion"], "a group sent to act for others"),
@@ -158,33 +234,32 @@ LEG_DEBATED = {"lead": DEBATED_LEAD, "clusters": [
      ]},
     {"key": "legume", "label": "leg", "spells": ["leg"], "head": "a bean or a pea",
      "road": "Latin <i>leg&umacr;men</i>, a pulse: beans, peas and lentils",
-     "why": "Latin <i>leg&umacr;men</i> is of unknown origin. That it was named for being picked by hand is one suggestion, "
-            "nothing firmer.",
+     "why": "Etymonline gives Latin <i>leg&umacr;men</i> as of unknown origin.",
      "groups": [[("legume", ["leg", "-ume"], "a bean or a pea")]]},
 ]}
 
 # What each part means. The root's own spellings take ROOT_PARTS.
 PARTS = {
     # before the root
-    "col-": "with, together: Latin <i>com-</i>, written <i>col-</i> before l",
+    "col-": "with, together: Latin <i>com-</i>, spelled <i>col-</i> before l",
     "se-": "apart, aside",
-    "e-": "out: Latin <i>ex-</i>, written <i>e-</i> before l, d and some other consonants",
-    "neg-": "not: Latin <i>neg-</i>, <i>nec</i>",
-    "intel-": "between: Latin <i>inter-</i>, written <i>intel-</i> before l",
-    "di-": "apart: Latin <i>dis-</i>, written <i>di-</i> before l",
+    "e-": "out: Latin <i>ex-</i>, spelled <i>e-</i> in these words",
+    "neg-": "not: Latin <i>neg-</i>",
+    "intel-": "between: Latin <i>inter-</i>, spelled <i>intel-</i> before l",
+    "di-": "apart",
     "re-": "again, back",
     "de-": "down, away",
-    "il-": "not, as in <i>illegal</i>; or in, into, as in <i>illuminate</i>: two Latin prefixes spelled <i>in-</i>, both written <i>il-</i> before l",
+    "il-": "not, as in <i>illegal</i>; or in, into, as in <i>illuminate</i>: two Latin prefixes spelled <i>in-</i>, both spelled <i>il-</i> before l",
     "dis-": "not, the opposite of",
-    "dia-": "through, across, between (Greek)",
-    "ec-": "out (Greek <i>ek</i>)",
-    "ana-": "up, back, according to (Greek)",
-    "apo-": "away, off (Greek)",
-    "cata-": "down, completely (Greek)",
-    "pro-": "before, forward, forth: Greek and Latin <i>pro</i>",
-    "epi-": "upon, after (Greek)",
-    "mono-": "one, alone (Greek)",
-    "dys-": "bad, hard (Greek)",
+    "dia-": "through, across, between",
+    "ec-": "out: Greek <i>ek</i>",
+    "ana-": "on, up, at the rate of: Greek <i>ana</i>",
+    "apo-": "away from, from: Greek <i>apo</i>",
+    "cata-": "down: Greek <i>kata</i>",
+    "pro-": "before, forward: Greek and Latin <i>pro</i>",
+    "epi-": "on, over, at: Greek <i>epi</i>",
+    "mono-": "alone, single: Greek <i>monos</i>",
+    "dys-": "bad: Greek <i>dus-</i>",
     # after the root
     "-ion": "the act or result of",
     "-ive": "describes what something does or tends to do: <i>active</i>, <i>productive</i>",
@@ -194,45 +269,45 @@ PARTS = {
     "-ure": "the act or result of",
     "-ic": "having to do with",
     "-al": "having to do with",
-    "-ent": "describes what something is like or does: Latin&rsquo;s present form of the verb, as in <i>silent</i>, <i>patient</i>",
+    "-ent": "describes what something is like or does, as in <i>silent</i> and <i>patient</i>",
     "-ence": "names it: makes a noun from a describing word in -ent, as patience from patient",
     "-ible": "able to be",
-    "-end": "to be: Latin <i>legendus</i>, to be read",
+    "-end": "to be: a <i>legend</i> is a thing to be read",
     "-ary": "having to do with; or a person, thing or place for it: <i>luminary</i>, <i>library</i>",
     "-ant": "describes what something is like or does, as -ent does: <i>pleasant</i>, <i>important</i>",
-    "-ume": "a Latin noun ending (<i>leg&umacr;men</i>): a thing",
-    "-ate": "makes a doing word: make, do (<i>designate</i>, <i>educate</i>); or a Latin past form, in a describing word (<i>separate</i>)",
+    "-ume": "a noun ending",
+    "-ate": "makes a doing word: make, do (<i>designate</i>, <i>educate</i>); or a describing word (<i>separate</i>)",
     "-acy": "a state, an office",
     "-ty": "the state of being",
-    "-y": "having, full of (<i>happy</i>, <i>lucky</i>: Old English <i>-ig</i>); or, in Greek words, a study, an art, a quality (<i>biology</i>, <i>analogy</i>: Greek <i>-ia</i>)",
+    "-y": "having, full of (<i>happy</i>, <i>lucky</i>); or, in words like <i>biology</i> and <i>analogy</i>, a study, an art, a quality",
     "-ize": "make, do",
-    "-ia": "a condition (Greek)",
-    "-omenon": "a Greek ending: a thing being done. A <i>phenomenon</i> is a thing appearing; a <i>prolegomenon</i>, a thing being said first",
-    "-on": "a Greek ending: <i>lexikon</i>, a word book",
+    "-ia": "a condition (<i>dyslexia</i>); or things of one kind (<i>insignia</i>)",
+    "-omenon": "a thing being done: a <i>phenomenon</i> is a thing appearing, a <i>prolegomenon</i> a thing said first",
+    "-on": "a noun ending, as in <i>lexicon</i>",
     "-o": "I: the ending of the verb&rsquo;s I form in Greek and Latin alike (<i>l&eacute;g&omacr;</i>, <i>leg&omacr;</i>), as in Latin <i>veto</i>, I forbid",
     # other roots
-    "lat": "carried: Latin <i>l&amacr;tus</i>, another root. A <i>l&emacr;gis l&amacr;tor</i> carried a law forward",
-    "antho": "flower (Greek <i>anthos</i>)",
-    "bio": "life (Greek <i>bios</i>)",
-    "geo": "earth (Greek <i>g&emacr;</i>)",
-    "eco": "house, home (Greek <i>oikos</i>)",
-    "psycho": "mind, breath (Greek <i>psykh&emacr;</i>)",
-    "techno": "art, skill, craft (Greek <i>tekhn&emacr;</i>)",
-    "privi": "one person, one&rsquo;s own (Latin <i>pr&imacr;vus</i>)",
-    "morph": "form (Greek <i>morph&emacr;</i>)",
+    "lat": "carried: Latin <i>l&amacr;tus</i>, from another root",
+    "antho": "flower: Greek <i>anthos</i>",
+    "bio": "life: Greek <i>bios</i>",
+    "geo": "earth",
+    "eco": "house: Greek <i>oikos</i>",
+    "psycho": "breath, spirit, soul: Greek <i>psukh&emacr;</i>",
+    "techno": "art, craft, skill: Greek <i>tekhn&emacr;</i>",
+    "privi": "single, alone: Latin <i>pr&imacr;vus</i>",
+    "morph": "form: Greek <i>morph&emacr;</i>, a word of unknown origin",
 }
 ROOT_PARTS = {
-    "leg": "gather, read; send; or law: Latin <i>legere</i>, <i>l&emacr;g&amacr;re</i> or <i>l&emacr;x</i>; in "
+    "leg": "gather, read; depute; or law: Latin <i>legere</i>, <i>l&emacr;g&amacr;re</i> or <i>l&emacr;x</i>; in "
            "<i>legomorphic</i>, Greek and Latin <i>leg&omacr;</i>, I gather",
     "lect": "gathered, chosen, read: Latin <i>lectus</i>, the past form of <i>legere</i>",
-    "lig": "choose, gather: Latin <i>-ligere</i>, <i>legere</i> after a prefix",
+    "lig": "choose, gather: Latin <i>-ligere</i>, the form of <i>legere</i> after a prefix",
     "legis": "of law: Latin <i>l&emacr;gis</i>",
     "lege": "chosen with (<i>college</i>), or law (<i>privilege</i>)",
-    "league": "chosen with: Latin <i>coll&emacr;ga</i>",
-    "loy": "law: Latin <i>l&emacr;g&amacr;lis</i>, legal, worn down in French",
-    "log": "word, reason, account: Greek <i>logos</i>",
+    "league": "chosen with: Latin <i>coll&emacr;ga</i>, one chosen at the same time as another",
+    "loy": "law: Latin <i>l&emacr;g&amacr;lis</i>, legal, through Old French <i>loial</i>",
+    "log": "speech, word, reason: Greek <i>logos</i>",
     "logue": "word, talk: Greek <i>logos</i>",
-    "lex": "word, speech: Greek <i>lexis</i>",
+    "lex": "word, speech: from Greek <i>legein</i>, to speak",
 }
 
 # Legō in Latin and in Greek, a usage definition (20 November 2026). The Latin senses follow the Oxford Latin Dictionary's
@@ -264,16 +339,16 @@ LEGO_USE = LEGO_CSS + '<div class="lusage">' + (
     + _lq("la", "legit flōrēs", "she gathers flowers", "Ovid, <i>Metamorphoses</i> 4.315") + '</li>'
     '<li><b>with the mouth</b>'
     + _lq("la", "ē foliīs nātōs, ē suāvibus herbīs / ōre legunt", "the bees gather their young from the leaves and the sweet grasses with their mouths",
-          "Virgil, <i>Georgics</i> 4.200&ndash;201. Virgil had the bees wrong, but the verb is right") + '</li>'
+          "Virgil, <i>Georgics</i> 4.200&ndash;201, on bees") + '</li>'
     '<li><b>the last breath</b>'
     + _lq("la", "extrēmus sī quis super hālitus errat, / ōre legam", "if any last breath still wanders over you, I will gather it with my mouth",
           "Virgil, <i>Aeneid</i> 4.684&ndash;685: Anna to her sister Dido, dying")
     + _lq("la", "spīritus fugiēns meō legātur ōre", "let your fleeing breath be gathered by my mouth",
           "Seneca, <i>Hercules Oetaeus</i> 1342: Alcmena to her son Hercules")
-    + '<p class="lnote">Commentators call it a last kindness, like closing the eyes of the dying.</p></li>'
+    + '<p class="lnote">The Dickinson College commentary on the <i>Aeneid</i> line reads it as a last kindness to the dying.</p></li>'
     '<li><b>the bones, after the fire</b>'
     + _lq("la", "quae legat in maestōs ossa perusta sinūs", "a mother to gather my burnt bones into her grieving lap",
-          "Tibullus 1.3.6, sick and far from home, with no mother there to do it")
+          "Tibullus 1.3.6, ill and away from home")
     + _lq("la", "extrēmō quī legat ossa diē", "someone to gather my bones on the last day", "Propertius 2.24.50") + '</li>'
     '<li><b>in a line: sails, ropes, thread</b>'
     + _lq("la", "nauita &hellip; ūmida vēla legit", "the sailor gathers in his wet sails", "Virgil, <i>Georgics</i> 1.373")
@@ -304,17 +379,20 @@ LEGO_USE = LEGO_CSS + '<div class="lusage">' + (
     '<li class="lnow"><b>to say</b>In later Greek the everyday word for speaking, and the root of <i>lexicon</i>, <i>logic</i>, <i>dialogue</i> and <i>prologue</i></li>'
     '</ol>'
     '<p class="lnote">One more line in the Odyssey looks the same and isn&rsquo;t: <i lang="grc">ἔπειτα δὲ λέκτο καὶ αὐτός</i>, &ldquo;then he lay down himself&rdquo; '
-    '(4.453). That <i>lekto</i> comes from another verb, to lie down, kin to <i>λέχος</i>, a bed. Two lines apart, one form counts the seals and the other goes to sleep among them.</p>'
+    '(4.453). That <i>lekto</i> comes from another verb, to lie down, related to <i>λέχος</i>, a bed (Dickinson College commentary). The two forms are two lines apart.</p>'
     '</section>') + '</div>'
 
 LEG = {
     "slug": "leg", "root": "*leg-", "gloss": "to gather, to collect", "kind": "a root family",
     "h1_s": "*leg- means &lsquo;gather&rsquo;",
-    "lead": "To gather, to collect. Speakers of Greek and Latin carried this Proto-Indo-European root into words about "
-            "words: gathering words is choosing them, reading them and saying them. English borrowed the family back again "
-            "and again, and the notation&rsquo;s own name is one of them. <a href=\"#lego-h\">How the poets used leg&omacr;</a>, in Latin and in Greek.",
+    "lead": "A Proto-Indo-European root meaning to collect. Its Latin verb, <i>legere</i>, meant to gather, to choose and to read. "
+            "Its Greek verb, <i>legein</i>, meant to gather and to speak (Watkins 1985). English has words from both. "
+            "The name of this notation, <i>legomorphic</i>, is one of them. <a href=\"#lego-h\">How Latin and Greek poets used leg&omacr;</a>.",
+    "watkins": "leg-1",
+    "cite": "Forms and meanings in the headings: Watkins 1985, <i>leg-1</i>, except where another source is named.",
     "drawn": ("legomorphic", "legomorphic, marked: leg + o + morph + ic"),
-    "sources": [("Etymonline, *leg-", "https://www.etymonline.com/word/%2Aleg-"),
+    "sources": [WSRC("leg-1", ": the root, its Latin and Greek verbs, the law branch"),
+                ("Etymonline, *leg-", "https://www.etymonline.com/word/%2Aleg-"),
                 ("Indo-European Lexicon, leg̑- (Linguistics Research Center, University of Texas at Austin), with Latin&rsquo;s "
                  "prefixed forms of <i>legere</i>", "https://lrc.la.utexas.edu/lex/master/1131"),
                 ("Etymonline, <i>eligible</i>: Latin <i>eligere</i>, <i>ex</i> + <i>legere</i>", "https://www.etymonline.com/word/eligible"),
@@ -324,7 +402,12 @@ LEG = {
                 ("Wiktionary, Ancient Greek <i>λέγω</i>: gather, choose, count, say; its I form", "https://en.wiktionary.org/wiki/%CE%BB%CE%AD%CE%B3%CF%89"),
                 ("Wiktionary, Latin <i>leg&omacr;</i>: choose, gather, read; its I form", "https://en.wiktionary.org/wiki/lego#Latin"),
                 ("Etymonline, <i>veto</i>: Latin, I forbid", "https://www.etymonline.com/word/veto"),
-                ("Calvert Watkins, <i>The American Heritage Dictionary of Indo-European Roots</i>, leg-: the law branch given as possible (a copy of the appendix)", "https://www.proto-indo-european.ru/dic-watkins/ier-l.htm"),
+                ("Wiktionary, <i>lesson</i>: Old French <i>le&ccedil;on</i>, from Latin <i>l&emacr;cti&omacr;</i>, a reading", "https://en.wiktionary.com/wiki/lesson"),
+                ("Merriam-Webster, <i>elite</i>: Old French <i>eslite</i>, from <i>eslire</i>, to choose, from Latin <i>&emacr;ligere</i>", "https://www.merriam-webster.com/dictionary/elite"),
+                ("Merriam-Webster, <i>legislator</i>: Latin <i>l&emacr;gis l&amacr;tor</i>, proposer of a law", "https://merriam-webster.com/dictionary/legislator"),
+                ("Etymonline, <i>loyal</i>: Old French <i>loial</i>, from Latin <i>l&emacr;g&amacr;lem</i>", "https://www.etymonline.com/word/loyal"),
+                ("Lewis and Short, <i>A Latin Dictionary</i>, <i>coll&emacr;ga</i>: one chosen at the same time with another", "https://atlas.perseus.tufts.edu/dictionaries/entry/urn:cite2:scaife-viewer:dictionary-entries.atlas_v1:lat.ls.perseus-eng2-n9049"),
+                ("Merriam-Webster, <i>legenda</i>: Medieval Latin, things to be read", "https://www.merriam-webster.com/dictionary/Legenda"),
                 ("Etymonline, <i>legume</i>: Latin <i>leg&umacr;men</i>, of unknown origin", "https://www.etymonline.com/search?q=legume"),
                 ("<i>Oxford Latin Dictionary</i>, ed. P. G. W. Glare (Clarendon Press, 1968&ndash;1982), <i>leg&omacr;</i>&sup2;, p. 1014: the nine senses and the lines for the Latin usage", "../credits.html"),
                 ("Dickinson College Commentaries, Virgil&rsquo;s <i>Aeneid</i> 4.642&ndash;705, on <i>&omacr;re legam</i>: catching the last breath", "https://dcc.dickinson.edu/node/4801"),
@@ -332,20 +415,22 @@ LEG = {
                 ("Perseus Scaife Viewer, Homer&rsquo;s <i>Iliad</i> 24.793", "https://atlas.perseus.tufts.edu/library/passage/urn:cts:greekLit:tlg0012.tlg001.perseus-grc2:24.793/")],
     "extra": [
         ("lego", "Legō in Latin and in Greek",
-         ["Latin and Greek share the form <i>leg&omacr;</i>, I gather, and each gave it a different meaning. In Latin, gathering "
-          "turned to picking out, then to choosing and reading; in Greek, to counting, telling over and saying. So in "
-          "<i>legomorphic</i> the Greek says &lsquo;I gather forms&rsquo;, and an English reader who knows Latin hears &lsquo;I read forms&rsquo; too.",
-          "The Latin column follows the nine senses of <i>leg&omacr;</i> in the <i>Oxford Latin Dictionary</i> (1968), from the hand to the eye. Each has a line where a poet used it. The two languages meet at the funeral pyre: Achilles and "
-          "Tibullus use the same verb for gathering the bones of the dead. The translations are ours.",
-          "The weak point: a dictionary orders senses by meaning, not by date. Reading is already in Plautus, among the oldest Latin we have, and saying is already in Homer. So the change from gathering to reading and to saying happened before our earliest texts. The order here is a reconstruction, not something the texts let us watch happen."],
+         ["Latin and Greek both have the verb <i>leg&omacr;</i>, I gather. In Latin it also means I pick out, I choose and I read. "
+          "In Greek it also means I count, I tell and I say (Wiktionary, <i>leg&omacr;</i> and <i>λέγω</i>). "
+          "So <i>legomorphic</i> can be read as &lsquo;I gather forms&rsquo;, or, with the Latin sense, &lsquo;I read forms&rsquo;. The second reading is ours.",
+          "The Latin list follows the nine senses of <i>leg&omacr;</i> in the <i>Oxford Latin Dictionary</i> (1968), with a line from a Latin author for each. "
+          "The Greek list follows Homer. In both languages the verb is used for gathering the bones of the dead after cremation: by Achilles in the "
+          "<i>Iliad</i> and by Tibullus. The translations are ours.",
+          "A dictionary orders senses by meaning, not by date. So the order shown here is not a history of the verb: the texts do not show one sense turning into another."],
          [], LEGO_USE),
     ],
     "roads": ROADS, "clusters": CLUSTERS, "debated": LEG_DEBATED, "parts": PARTS, "root_parts": ROOT_PARTS,
     "students": ["collect", "select", "elect", "lesson", "legend", "logic", "dialogue"],
     "s_lead": "These words come from one old word that meant <i>gather</i>.",
-    "uc": "the family follows Etymonline, which draws on Calvert Watkins, and the Indo-European Lexicon, which follows "
-          "Pokorny. On 12 November 2026 it was checked against Watkins&rsquo;s entry. The words he and Etymonline mark as uncertain (the law branch, and <i>legume</i>) moved to Marginal or debated. Next: draw each word in the notation once its "
-          "marking is ruled.",
+    "uc": "the headings and notes were checked against Watkins 1985, <i>leg-1</i>, on 30 November 2026. Details that his entry "
+          "does not give are cited to the source named beside them. Each word&rsquo;s own history is in its Etymonline entry. "
+          "The words Watkins and Etymonline mark as uncertain (the law branch, and <i>legume</i>) are under Marginal or debated. "
+          "Next: draw each word in the notation once its marking is ruled.",
     "label": "Root family: *leg-",
     "desc": "The root *leg-, to gather, to collect, and its family of English words, spelling by spelling, with what each part means.",
 }
@@ -517,19 +602,19 @@ DEUK_CLUSTERS = [
      ]},
 ]
 PARTS.update({
-    "in-": "into, in: Latin <i>in</i>; not the <i>in-</i> that means not",
+    "in-": "into, in (<i>inform</i>, <i>induce</i>); or not (<i>informal</i>): two Latin prefixes, both spelled <i>in-</i>",
     "intro-": "to the inside, inward",
     "ad-": "to, toward",
-    "con-": "with, together: Latin <i>com-</i>, written <i>con-</i> before d and most other consonants",
-    "tra-": "across: Latin <i>trans-</i>, shortened before d",
+    "con-": "with, together: Latin <i>com-</i>, spelled <i>con-</i> before d and most other consonants",
+    "tra-": "across: Latin <i>trans</i>, spelled <i>tra-</i> in these words",
     "trans-": "across",
     "ab-": "away, from",
     "sub-": "under",
     "mis-": "wrongly, badly",
     "-ile": "able to be",
     "-ity": "the state of being",
-    "-ess": "a woman who is: an ending that came through French",
-    "aque": "water: Latin <i>aqua</i>, another root",
+    "-ess": "a woman who is",
+    "aque": "water: Latin <i>aqua</i>, from another root",
 })
 ROOT_PARTS.update({
     "duce": "lead: Latin <i>d&umacr;cere</i>, in its present form",
@@ -648,15 +733,15 @@ SEM_CLUSTERS = [
      ]},
 ]
 PARTS.update({
-    "as-": "to, toward: Latin <i>ad-</i>, written <i>as-</i> before s",
-    "en-": "in: French <i>en</i>, from Latin <i>in</i>",
+    "as-": "to, toward: Latin <i>ad-</i>, spelled <i>as-</i> before s",
+    "en-": "in: from Latin <i>in</i>",
     "-ar": "like, having to do with",
     "-ance": "names it: makes a noun, often from a describing word in -ant, as <i>importance</i> from <i>important</i>",
-    "ple": "fold: Latin <i>-plex</i>, another root",
+    "ple": "fold: from Latin <i>plic&amacr;re</i>, to fold, another root",
     "plic": "fold: Latin <i>plic&amacr;re</i>, to fold, another root",
-    "phone": "sound, voice (Greek <i>ph&omacr;n&emacr;</i>)",
-    "graph": "write (Greek <i>graphein</i>)",
-    "nym": "name (Greek <i>onyma</i>)",
+    "phone": "voice, sound: Greek <i>ph&omacr;n&emacr;</i>",
+    "graph": "scratch, draw, write: Greek <i>graphein</i>",
+    "nym": "name: Greek <i>onuma</i>",
 })
 ROOT_PARTS.update({
     "simil": "like: Latin <i>similis</i>",
@@ -765,7 +850,7 @@ MED_CLUSTERS = [
     },
 ]
 PARTS.update({
-    "ac-": "to, toward: Latin <i>ad-</i>, written <i>ac-</i> before c",
+    "ac-": "to, toward: Latin <i>ad-</i>, spelled <i>ac-</i> before c",
     "com-": "with, together",
     "-ule": "small",
     "-ious": "full of, having",
@@ -870,12 +955,12 @@ LEUK_CLUSTERS = [
      ]},
 ]
 PARTS.update({
-    "pel-": "through: Latin <i>per-</i>, written <i>pel-</i> before l",
+    "pel-": "through: Latin <i>per</i>, spelled <i>pel-</i> before l",
     "lack": "be without: an English word",
     "-ous": "full of, having",
-    "-id": "having the quality of: Latin <i>-idus</i>",
-    "-emia": "a condition of the blood (Greek <i>haima</i>, blood)",
-    "cyte": "a cell (Greek <i>kytos</i>, a hollow)",
+    "-id": "having the quality of",
+    "-emia": "a condition of the blood",
+    "cyte": "a cell: Greek <i>kutos</i>, a hollow, a vessel",
     "-en": "make or become (<i>lighten</i>); or a past form (<i>taken</i>)",
 })
 ROOT_PARTS.update({
@@ -993,12 +1078,12 @@ PER_CLUSTERS = [
 ]
 PARTS.update({
     "ex-": "out; or thoroughly: Latin <i>ex</i>",
-    "-ment": "the act, the means or the result of: Latin <i>-mentum</i>",
+    "-ment": "the act, the means or the result of",
     "-ation": "the act or process of",
     "-ial": "having to do with",
-    "-ise": "the state or skill of: French <i>-ise</i>",
+    "-ise": "the state or skill of",
     "-ed": "already happened (<i>jumped</i>); or describing what was done (<i>experienced</i>)",
-    "em-": "in: Greek <i>en</i>, written <i>em-</i> before p",
+    "em-": "in: Greek <i>en</i>, spelled <i>em-</i> before p",
 })
 ROOT_PARTS.update({
     "peri": "try, test: Latin <i>exper&imacr;r&imacr;</i>, to try out",
@@ -1185,10 +1270,10 @@ PARTS.update({
     "-s": "more than one (<i>signs</i>); what he, she or it does (<i>she signs</i>); or belonging to, in <i>its</i>",
     "-ing": "happening now (<i>she is signing</i>); or the doing of it (<i>signing is fun</i>)",
     "-ory": "having to do with; or a person or place that does it",
-    "-et": "small: a French ending",
-    "-ia": "things of a kind: a Latin plural",
-    "-fic": "that makes or causes: Latin <i>-ficus</i>, from <i>facere</i>, to make",
-    "-fy": "make: Latin <i>-fic&amacr;re</i>, through French <i>-fier</i>",
+    "-et": "small",
+    "-ia": "a condition (<i>dyslexia</i>); or things of one kind (<i>insignia</i>)",
+    "-fic": "that makes or causes",
+    "-fy": "make",
     "-i": "a connecting vowel, joining a base to an ending that starts with a consonant",
 })
 ROOT_PARTS.update({
@@ -1296,9 +1381,9 @@ STEG_CLUSTERS = [
      "groups": [[("thatch", None, "a roof of straw or reeds", "thatch"), ("deck", None, "the floor that covers a ship; any flat platform", "deck")]]},
 ]
 PARTS.update({
-    "-ature": "the act, or what comes of it: Latin <i>-&amacr;t&umacr;ra</i>, written whole where English has no -ate verb (<i>signature</i>)",
-    "-atory": "one who does it, or to do with it: Latin <i>-&amacr;t&omacr;rius</i>, written whole where English has no -ate verb (<i>signatory</i>)",
-    "over-": "too much (<i>overprotective</i>); or above, across (<i>overhead</i>): Old English",
+    "-ature": "the act, or what comes of it. It is one part where English has no -ate verb (<i>signature</i>)",
+    "-atory": "one who does it, or to do with it. It is one part where English has no -ate verb (<i>signatory</i>)",
+    "over-": "too much (<i>overprotective</i>); or above, across (<i>overhead</i>): Old English <i>ofer</i>",
 })
 ROOT_PARTS.update({
     "tect": "covered: Latin <i>tectus</i>, the past form of <i>tegere</i>, to cover",
@@ -1634,10 +1719,10 @@ SKRIBH_CLUSTERS = [
          [("shrive", [], "hear someone&rsquo;s confession and set a penance: an old word", "")],
      ]},
 ]
-for _k, _v in {"pre-": "before: Latin <i>prae</i>", "circum-": "around: Latin <i>circum</i>", "post-": "after: Latin <i>post</i>",
-               "tran-": "across: Latin <i>trans-</i>, its s dropped before the s of scribe and script",
+for _k, _v in {"pre-": "before: Latin <i>prae</i>", "circum-": "around: from Latin <i>circus</i>, a ring", "post-": "after, behind: Latin <i>post</i>",
+               "tran-": "across: Latin <i>trans</i>, its s dropped before the s of <i>scribe</i> and <i>script</i>",
                "super-": "above, over: Latin <i>super</i>",
-               "non-": "not: Latin <i>n&omacr;n</i>", "-le": "an ending of verbs: in <i>scribble</i>, from Medieval Latin <i>scr&imacr;bill&amacr;re</i>"}.items():
+               "non-": "not: Latin <i>n&omacr;n</i>", "-le": "a verb ending, as in <i>scribble</i>"}.items():
     PARTS.setdefault(_k, _v)
 ROOT_PARTS.update({
     "scribe": "write: Latin <i>scrībere</i>",
@@ -1786,9 +1871,9 @@ SPEK_CLUSTERS = [
           ("spicy", ["spic(e)", "-y"], "full of spice")],
      ]},
 ]
-for _k, _v in {"-ies": "a Latin noun ending: <i>species</i>, <i>series</i>", "-ific": "making: Latin <i>-ficus</i>, from <i>facere</i>, to make",
-               "-ify": "make: Latin <i>-fic&amacr;re</i>", "-imen": "the result of an action: Latin <i>-men</i>", "-ist": "one who",
-               "-acle": "a thing for, a thing that: Latin <i>-&amacr;culum</i>",
+for _k, _v in {"-ies": "a noun ending, as in <i>species</i> and <i>series</i>", "-ific": "making",
+               "-ify": "make", "-imen": "the result of an action", "-ist": "one who",
+               "-acle": "a thing for, a thing that",
                "su-": "under, up from under: Latin <i>sub-</i>, its b dropped before sp",
                "retro-": "backward: Latin <i>retr&omacr;</i>", "-uous": "full of, given to", "peri-": "around: Greek <i>peri</i>"}.items():
     PARTS.setdefault(_k, _v)
@@ -1928,8 +2013,8 @@ GHEND_CLUSTERS = [
           ("forgot", ["for-", "got"], "lost from memory"), ("forgotten", ["for-", "got+t", "-en"], "lost from memory")],
      ]},
 ]
-for _k, _v in {"ap-": "to, toward: Latin <i>ad-</i>, its d changed to p before p", "sur-": "over: French <i>sur</i>",
-               "enter-": "between: French <i>entre</i>",
+for _k, _v in {"ap-": "to, toward: Latin <i>ad-</i>, its d changed to p before p", "sur-": "over",
+               "enter-": "between",
                "for-": "away; not"}.items():
     PARTS.setdefault(_k, _v)
 ROOT_PARTS.update({
@@ -2094,7 +2179,7 @@ GNO_CLUSTERS = [
          [("diagnostic", ["dia-", "gnost", "-ic"], "used to find the cause"), ("agnostic", ["a-", "gnost", "-ic"], "not claiming to know")],
      ]},
 ]
-for _k, _v in {"-is": "a Greek noun ending: <i>diagnosis</i>", "-n": "the past participle ending after a vowel: <i>known</i>, <i>seen</i>"}.items():
+for _k, _v in {"-is": "a noun ending, as in <i>diagnosis</i>", "-n": "the past participle ending after a vowel: <i>known</i>, <i>seen</i>"}.items():
     PARTS.setdefault(_k, _v)
 for _k, _v in {
     "know": "be aware of: Old English <i>cnawan</i>",
@@ -2198,6 +2283,12 @@ def cluster_words(R):
     return out
 
 
+def old_note(R):
+    """The first three sources, for a family without its own cite line."""
+    return "Forms and meanings: " + ("; ".join(dict.fromkeys(re.split(r" \(|:|, which|, with|, after", re.sub(r"<[^>]+>", "", t))[0].strip()
+                                                        for t, _ in R.get("sources", [])[:3])) or "see Sources below") + "."
+
+
 def clusters_html(R):
     """The roads in, the drill-down by spelling, and the glossary of parts, with the data the script reads."""
     words = cluster_words(R)
@@ -2246,6 +2337,7 @@ def clusters_html(R):
         debated = f"""<section class="about t-only debated" aria-labelledby="deb-h"><div class="wrap">
 <h2 id="deb-h">Marginal or debated</h2>
 <p class="sub">{deb["lead"]}</p>
+{f'<p class="srcnote">{R["cite"]}</p>' if R.get("cite") else ""}
 {blocks}
 </div></section>
 """
@@ -2263,6 +2355,7 @@ def clusters_html(R):
 
     def gloss(keys, title):
         rows = "".join(f'<div class="pg" id="p-{re.sub(r"[^a-z]+", "", k)}"><dt>{html.escape(k)}</dt><dd>{meaning(k)}. '
+                       + (f'<span class="psrc">{part_src(k, R)}.</span> ' if part_src(k, R) else "") +
                        f'<span class="pin">In {", ".join(carriers[k])}.</span></dd></div>' for k in keys)
         return f'<div class="pgcol"><h3>{title}</h3><dl class="pgloss">{rows}</dl></div>'
     ordered = list(carriers)
@@ -2271,18 +2364,19 @@ def clusters_html(R):
     base = [k for k in ordered if not k.endswith("-") and not k.startswith("-") and k in R["parts"]]
     roots = [k for k in ordered if k in R["root_parts"]]
 
-    data = {"parts": {k: {"m": meaning(k), "w": v} for k, v in carriers.items()},
+    data = {"parts": {k: {"m": meaning(k), "s": part_src(k, R), "w": v} for k, v in carriers.items()},
             "ids": {w: doors.word_id(w) for c, w, *_ in words}}
     script_data = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     return f"""<section class="about t-only" aria-labelledby="rd-h"><div class="wrap">
 <h2 id="rd-h">Where the words come from</h2>
 <p class="sub">{("The words came into English by " + doors.NUMBER[len(R["roads"])].lower() + " routes, and each route gave its own spellings.") if len(R["roads"]) > 1 else "The words came into English by one route, with one spelling."} This is the <a href="../definitions.html#def-diachronic">diachronic</a> view: how the words came to be.{" Choose a spelling to see its words." if len(R["clusters"]) > 1 else ""}</p>
 <div class="roads-wrap"><table class="roads"><thead><tr><th>From</th><th>Meaning</th><th>Spellings in English</th></tr></thead><tbody>{roads}</tbody></table></div>
-<p class="srcnote">Forms and meanings: {"; ".join(dict.fromkeys(re.split(r" \(|:|, which|, with|, after", re.sub(r"<[^>]+>", "", t))[0].strip() for t, _ in R.get("sources", [])[:3])) or "see Sources below"}.</p>
+<p class="srcnote">{R.get("cite") or old_note(R)}</p>
 </div></section>
 <section class="about cx" aria-labelledby="fam-h"><div class="wrap">
 <h2 id="fam-h">The words, by spelling of the root</h2>
-<p class="sub t-only">Each word is shown as a <a href="../definitions.html#def-word-sum">word sum</a>. The root&rsquo;s spelling is in red. Tap a part to see its meaning and the other words that have it. Each word links to its entry in Etymonline.</p>
+<p class="sub t-only">Each word is shown as a <a href="../definitions.html#def-word-sum">word sum</a>. The root&rsquo;s spelling is in red. Tap a part to see its meaning and the other words that have it. Each word links to its entry in Etymonline, the source for its history.</p>
+{f'<p class="srcnote t-only">{R["cite"]}</p>' if R.get("cite") else ""}
 <div class="mx-switch t-only" role="radiogroup" aria-label="View"><button type="button" role="radio" aria-checked="true" data-v="sums">Word sums</button><button type="button" role="radio" aria-checked="false" data-v="matrix">Matrix</button></div>
 <p class="sub mx-note t-only">This is a word matrix, as used by Melvyn Ramsden and by Pete Bowers in structured word inquiry. The base is in the middle, and the affixes found with it are on either side. Build a word by choosing one item from each box, left to right. Any box can be skipped. Then check whether the result is a word.</p>
 <nav class="cchips" role="tablist" aria-label="The root&rsquo;s spellings">{chips}</nav>
@@ -2326,7 +2420,7 @@ CX_JS = """
     var others = info.w.map(function (w) {
       return '<a href="#' + data.ids[w] + '" data-w="' + w + '">' + w + '</a>';
     }).join(', ');
-    card.innerHTML = '<p><b>' + key + '</b> ' + info.m + '.</p><p class="pin">In ' + others + '.</p>';
+    card.innerHTML = '<p><b>' + key + '</b> ' + info.m + '.' + (info.s ? ' <span class="psrc">' + info.s + '.</span>' : '') + '</p><p class="pin">In ' + others + '.</p>';
     row.parentNode.insertBefore(card, row.nextSibling);
     card.hidden = false; clearSel();
     [].forEach.call(cx.querySelectorAll('.part'), function (b) { if (b.dataset.p === key) b.classList.add('sel'); });

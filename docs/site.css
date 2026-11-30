@@ -659,6 +659,7 @@ html[data-view="student"] .walk-stage svg { max-height: 52vh; }
 .pcard { margin: 2px 0 6px; padding: 10px 14px; border-left: 3px solid var(--modal); background: var(--paper); border-radius: 8px; font-size: 0.92rem; }
 .pcard p { margin: 0; }
 .pcard .pin, .pgloss .pin { color: var(--soft); }
+.pcard .psrc, .pgloss .psrc { color: var(--soft); font-size: .88em; }
 .pcard a { color: var(--modal); }
 .pgcols { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px 24px; margin-top: 8px; }
 .pgcol h3 { margin: 0 0 6px; }

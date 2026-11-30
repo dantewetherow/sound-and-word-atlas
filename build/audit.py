@@ -21,7 +21,7 @@ from style_check import sentences
 
 HIST = re.compile(r"\b(Old English|Middle English|Old French|Anglo-French|Old Norse|Late Latin|Medieval Latin|Latin|Greek|Proto-[A-Z]\w+|PIE|Sanskrit|"
                   r"Germanic|Etruscan|Norman|1[0-9]{3}s?|[2-9]\d0s|centur(y|ies)|borrowed|reconstructed|the root \*)\b")
-CITE = re.compile(r"(Etymonline|Lexicon|Wiktionary|Kaikki|Scragg|Carney|Brooks|Upward|Venezky|Kearns|Minkova|Lefkowitz|Kahn|Wells|Eddington|"
+CITE = re.compile(r"(Etymonline|Lewis and Short|Dickinson|Perseus|Lexicon|Wiktionary|Kaikki|Scragg|Carney|Brooks|Upward|Venezky|Kearns|Minkova|Lefkowitz|Kahn|Wells|Eddington|"
                   r"Treiman|Merriam|Oxford|OED|Bosworth|Middle English Dictionary|Watkins|Schl|Jespersen|Albrow|Clymer|Chomsky|Halle|"
                   r"Ramsden|Bowers|Ehri|Seidenberg|Scarborough|Rastle|Deacon|Kirby|Marchand|Mulcaster|Camden|Pokorny|Buck|Crystal|"
                   r"\bp\. ?\d|\bpp\. ?\d|our own)", re.I)
@@ -52,9 +52,9 @@ def audit_page(path):
         text = el.get_text(" ", strip=True)
         if not text: continue
         links_out = any((a.get("href") or "").startswith("http") for a in el.find_all("a"))
-        sec = el.find_parent("section")
-        note = sec.select_one(".srcnote") if sec else None                # a section-level source note covers its section
-        cited = links_out or CITE.search(text) or (note is not None and CITE.search(note.get_text(" ", strip=True)))
+        notes = [n for sec in el.find_parents("section") for n in sec.find_all(class_="srcnote", recursive=False)
+                 + [n for w in sec.find_all("div", class_="wrap", recursive=False) for n in w.find_all(class_="srcnote", recursive=False)]]
+        cited = links_out or CITE.search(text) or any(CITE.search(n.get_text(" ", strip=True)) for n in notes)   # a section's source note covers it
         for s in sentences(text):
             if not cited and HIST.search(s): out.append(("S", s, "a claim about history with no source"))
             for pat, note in RHET:
