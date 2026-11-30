@@ -22,19 +22,19 @@ SOURCES = [
 ]
 EDD1, EDD2, KEARNS, TZ, WELLS, KAHN = (u for _, u in SOURCES)
 
-CONTRASTS = [   # (left word, its caption, right word, its caption, what the pair shows)
+CONTRASTS = [   # (left word, its caption, right word, its caption, the note)
     ("teacher", "teach + er", "making", "mak(e) + ing",
-     "The base <i>teach</i> is unchanged, so its swoop ends at the seam. <i>Make</i> lost its e, so the swoop ends one letter before the seam."),
+     "<i>Teach</i> is unchanged, so the swoop ends at the seam. <i>Make</i> lost its e, so the swoop ends one letter before the seam."),
     ("hoping", "hop(e) + ing", "hopping", "hop + p + ing",
-     "<i>Hope</i> lost its e, so the swoop ends before the p. In <i>hopping</i> the p was doubled, and both are boxed with the first syllable."),
+     "<i>Hope</i> lost its e, so the swoop ends before the p. In <i>hopping</i> the p is doubled, and both letters are in the first syllable."),
     ("actor", "act + or", "action", "act + ion",
-     "<i>Act</i> is unchanged in <i>actor</i>. In <i>action</i> the t and the i together spell one sound, so a syllable can&rsquo;t end between them."),
+     "<i>Act</i> is unchanged in <i>actor</i>. In <i>action</i> the t and the i spell one sound, so the syllable ends before the t."),
     ("sign", "one syllable", "signal", "sign + al",
-     "The g is silent in <i>sign</i> and pronounced in <i>signal</i>, so the first syllable of <i>signal</i> ends after the g."),
+     "The g is silent in <i>sign</i> and pronounced in <i>signal</i>. The first syllable of <i>signal</i> ends after the g."),
     ("diner", "one n", "dinner", "two",
-     "These differ by one n. The vault and the box show which vowel is long, so the swoops don&rsquo;t need to."),
+     "The vault in <i>diner</i> and the box in <i>dinner</i> mark the long and the short vowel. The swoops are not needed for this."),
     ("tiger", "ti | ger", "robin", "rob | in",
-     "Neither word has a suffix. We use the usual classroom division: open after a long vowel, closed after a short one."),
+     "These words have no suffix. The division is open after a long vowel and closed after a short vowel."),
 ]
 
 
@@ -56,74 +56,105 @@ def write(door_page, X):
 <p>{note}</p></div>""" for a, ca, b, cb, note in CONTRASTS)
     sources = "".join(f'<li><a href="{u}">{t}</a></li>' for t, u in SOURCES)
     door_page("syllables", "Where a syllable swoop ends · Sounds and Words, Assembled",
-              "How this site decides where a syllable swoop ends when the syllables and the morphemes of a word don't line up, with examples and the research behind the decision.",
+              "The rule this site uses for ending a syllable swoop when a word's syllables and morphemes do not line up, with examples and a summary of the research.",
               f"""<section class="about"><div class="wrap">
 <h1>Where a syllable swoop ends</h1>
-<p class="lead">Each marked word shows its syllables with swoops and its morphemes with seams. Usually the two fall in the same places. This page explains what we do when they don&rsquo;t, and the research behind the decision.</p>
+<p class="lead">A swoop is the curved line under each syllable of a marked word. A seam is the dotted line between two morphemes. This page gives the rule for words where a syllable and a morpheme end in different places. It also summarizes the research behind the rule.</p>
 </div></section>
 
 <section class="about" id="position"><div class="wrap">
 <h2>The rule</h2>
-<p>A swoop is drawn under each syllable, so a learner can say the word one syllable at a time and check that none is missing.</p>
-<p>When a suffix is added and the base is spelled and pronounced as before, the swoop ends at the seam. <i>Teacher</i> is marked teach | er, <i>older</i> is old | er, and <i>legomorphics</i> is morph | ics. Many people would say tea | cher, but dividing it that way cuts through a word the learner already knows.</p>
-<p>When adding the suffix changes the base, the swoop follows the pronunciation. <i>Making</i> is ma | king because the e of <i>make</i> was dropped. <i>Signal</i> is sig | nal because the g of <i>sign</i> is now pronounced. In these words the swoop and the seam are in different places, and that shows the learner where the change is.</p>
-<p>The swoop isn&rsquo;t meant to show whether a vowel is short or long. The cup, bar, vault and box do that.</p>
+<ol class="sy-points">
+<li>Each syllable gets one swoop.</li>
+<li>If a suffix is added and the base keeps its spelling and pronunciation, the swoop ends at the seam. Examples: teach | er, old | er, morph | ics.</li>
+<li>If adding the suffix changes the spelling or pronunciation of the base, the swoop ends where the spoken syllable ends. Examples: ma | king, sig | nal, ac | tion.</li>
+<li>A prefix or a compound is divided at its seam. Examples: pro | duct, week | end.</li>
+<li>In a word with no affix, one consonant after a long vowel starts the next syllable: ti | ger. One consonant after a short stressed vowel ends the syllable: rob | in.</li>
+</ol>
+<p>The swoop does not indicate whether a vowel is short or long. The cup, bar, vault and box indicate that.</p>
+<p>Under rule 2, a swoop and a seam end in different places only when the base has changed.</p>
 <div class="group">{fig("legomorphics", "leg + o + morph + ic + s", 70)}</div>
 </div></section>
 
 <section class="about" id="contrasts"><div class="wrap">
 <h2>Examples</h2>
-<p class="sub">In each pair, one word has its swoop ending at the seam and the other doesn&rsquo;t. Tap a word to see it built a step at a time.</p>
+<p class="sub">Tap a word to see it built one step at a time.</p>
 <div class="sy-grid">{pairs}</div>
 </div></section>
 
 <section class="about" id="why"><div class="wrap">
-<h2>Why the swoop doesn&rsquo;t always follow pronunciation</h2>
-<h3>Phoneticians disagree about where syllables end</h3>
-<p>Daniel Kahn&rsquo;s analysis puts a consonant that follows a stressed vowel, like the p of <i>happy</i>, in both syllables at once ({src(KAHN, "1976")}, pp. 47&ndash;51). John Wells puts it in the stressed syllable, and keeps each consonant in the same syllable as the rest of its morpheme ({src(WELLS, "1990")}).</p>
-<p>Dictionaries disagree as well. A comparison of two of them found different divisions in about a quarter of the entries ({src(EDD1, "Eddington, Treiman and Elzinga 2013")}, citing Marchand).</p>
-<h3>Speakers don&rsquo;t all divide words the same way</h3>
-<p>Eddington, Treiman and Elzinga asked about 22 American speakers to divide each of 4,990 two-syllable words. Each word was shown in ordinary spelling, and the choices were written in a rough phonetic spelling. Among words with one consonant in the middle, only half were divided the same way by 80% of the speakers.</p>
+<h2>Research</h2>
+<h3>Phonetic analyses</h3>
+<p>Phoneticians give different analyses of a single consonant between a stressed vowel and an unstressed vowel, such as the p of <i>happy</i>.</p>
+<ul>
+<li>Kahn ({src(KAHN, "1976")}, pp. 47&ndash;51) assigns it to both syllables in ordinary speech, and to the second syllable in slow speech.</li>
+<li>Wells ({src(WELLS, "1990")}) assigns it to the more strongly stressed syllable. He also keeps a consonant in the same syllable as the rest of its morpheme.</li>
+</ul>
+<p>A comparison of two dictionaries found different syllable divisions in about 25% of entries (Marchand and others 2009, cited in {src(EDD1, "Eddington, Treiman and Elzinga 2013")}).</p>
+<h3>A survey of speakers</h3>
+<p>Eddington, Treiman and Elzinga ({src(EDD1, "part I")}, {src(EDD2, "part II")}) asked about 22 American speakers to divide each of 4,990 two-syllable words. Each word was shown in ordinary spelling. The choices were written in a rough phonetic spelling.</p>
 <table class="sy-table"><thead><tr><th scope="col">Type of word</th><th scope="col">Most common division</th><th scope="col">Share of responses</th></tr></thead><tbody>
-<tr><td>A long vowel, then one consonant: <i>photon</i></td><td>pho | ton</td><td>82%</td></tr>
-<tr><td>A short vowel, then one consonant: <i>lemon</i></td><td>le | mon</td><td>64%</td></tr>
-<tr><td>A suffix after one consonant: <i>washer</i></td><td>wa | sher</td><td>63%</td></tr>
+<tr><td>Long vowel, one consonant: <i>photon</i></td><td>pho | ton</td><td>82%</td></tr>
+<tr><td>Short vowel, one consonant: <i>lemon</i></td><td>le | mon</td><td>64%</td></tr>
+<tr><td>Suffix after one consonant: <i>washer</i></td><td>wa | sher</td><td>63%</td></tr>
 <tr><td>Two consonants: <i>absent</i></td><td>ab | sent</td><td>79%</td></tr>
-<tr><td>A suffix after two consonants: <i>parting</i></td><td>par | ting (part | ing was chosen 16% of the time)</td><td></td></tr>
-<tr><td>A prefix: <i>prewar</i></td><td>pre | war</td><td>95%</td></tr>
-<tr><td>A compound: <i>without</i></td><td>with | out</td><td>74%</td></tr>
+<tr><td>Prefix: <i>prewar</i></td><td>pre | war</td><td>95%</td></tr>
+<tr><td>Compound: <i>without</i></td><td>with | out</td><td>74%</td></tr>
 </tbody></table>
-<p>The answers depended on stress, the type of consonant, spelling, and whether the word had a prefix or suffix ({src(EDD1, "part I")}, {src(EDD2, "part II")}). Treiman and Zukowski had found similar effects of stress and of short vowels ({src(TZ, "1990")}).</p>
-<h3>Syllable division rules are unreliable guides to vowel sounds</h3>
-<p>Devin Kearns checked the two division rules that are taught most often against 14,844 words from school texts ({src(KEARNS, "2020")}). The first rule says that a vowel followed by two consonants is short, as in <i>rabbit</i>. It was right for 79% of two-syllable words and 63% of longer words.</p>
-<p>The second rule says that a vowel followed by one consonant is long, as in <i>mason</i>. It was right for 47% of two-syllable words and 19% of longer ones.</p>
-<p>Kearns suggests teaching three things in place of these rules. Every syllable has a vowel. If the first vowel sound doesn&rsquo;t make a word, try another. Look for bases and affixes.</p>
-<h3>What this means for spelling</h3>
-<p>Kearns studied reading, and we haven&rsquo;t found a study that asks the same question about spelling. What follows is our own reasoning from his figures.</p>
-<p>Counting syllables helps a speller. Each syllable needs a vowel letter, and a learner who counts them is less likely to leave one out.</p>
-<p>Doubling helps too. When Kearns set aside unstressed vowels, a vowel before two consonant letters was short in 94% of words. A vowel before one consonant letter was long in only 53%.</p>
-<p>The exact place where a syllable ends doesn&rsquo;t affect what a speller writes. <i>Dinner</i> is spelled the same way whether the n is counted with the first syllable or the second.</p>
-<p>A suffix can be a better guide than a syllable. In 650 words ending in a consonant and <i>-ic</i>, the vowel before was short in 93%, as in <i>topic</i>, <i>magic</i> and <i>logic</i> (Kearns).</p>
+<p>Other results:</p>
+<ul>
+<li>For a suffix after two consonants, as in <i>parting</i>, 16% of responses kept the base whole (part | ing).</li>
+<li>Of the words with one middle consonant, half were divided the same way by at least 80% of speakers.</li>
+<li>The division depended on stress, the type of consonant, spelling, and the presence of a prefix or suffix.</li>
+</ul>
+<p>Treiman and Zukowski ({src(TZ, "1990")}) reported similar effects of stress and of short vowels.</p>
+<h3>Division rules and vowel sounds</h3>
+<p>Kearns ({src(KEARNS, "2020")}) tested two commonly taught division rules on 14,844 words from school texts.</p>
+<table class="sy-table"><thead><tr><th scope="col">Rule</th><th scope="col">Correct in two-syllable words</th><th scope="col">Correct in longer words</th></tr></thead><tbody>
+<tr><td>A vowel before two consonants is short: <i>rabbit</i></td><td>79%</td><td>63%</td></tr>
+<tr><td>A vowel before one consonant is long: <i>mason</i></td><td>47%</td><td>19%</td></tr>
+</tbody></table>
+<p>Kearns recommends teaching these strategies in place of the rules:</p>
+<ul>
+<li>Every syllable has at least one vowel.</li>
+<li>If one vowel sound does not produce a known word, try another.</li>
+<li>Look for bases and affixes.</li>
+</ul>
+<p>He also reports that in 650 words ending in one consonant and <i>-ic</i>, the vowel before the consonant was short in 93%. Examples are <i>topic</i>, <i>magic</i> and <i>logic</i>.</p>
+<h3>Spelling</h3>
+<p>Kearns studied reading. We did not find a study that tests the same question for spelling. The following points are our inferences from his data.</p>
+<ul>
+<li>Counting syllables is useful for spelling, because each syllable needs a vowel letter.</li>
+<li>The number of consonant letters after a vowel is useful. With unstressed vowels excluded, a vowel before two consonant letters was short in 94% of words. A vowel before one consonant letter was long in 53%.</li>
+<li>The position of the syllable boundary does not change the spelling. <i>Dinner</i> has two n&rsquo;s whether the boundary is before them, between them or after them.</li>
+</ul>
 </div></section>
 
 <section class="about" id="costs"><div class="wrap">
-<h2>Drawbacks</h2>
-<p>Most speakers in the survey divided these words differently from the way we mark them. About a third kept a base like <i>wash</i> whole before a suffix, and only 16% kept a base like <i>part</i> whole. We mark the base whole anyway, because the purpose of the marking is to show how words are built.</p>
-<p>For words without a suffix, we write rob | in, although 64% of responses put the b in the second syllable. A short vowel did make speakers more likely to keep the consonant with it. The survey also gave them no way to put the consonant in both syllables.</p>
-<p>The survey&rsquo;s participants were American, most were from one university, and every word had two syllables. Applying it to longer words is our extension.</p>
-<p>Our conclusion about spelling comes from a study of reading, as noted above.</p>
+<h2>Limitations</h2>
+<ul>
+<li>Rule 2 differs from what most surveyed speakers did. They kept the base whole in 37% of responses for words like <i>washer</i>, and in 16% for words like <i>parting</i>. The rule keeps the base whole because the marking is meant to show how words are built.</li>
+<li>The division rob | in in rule 5 differs from the majority response. For a short vowel and one consonant, 64% of responses put the consonant in the second syllable.</li>
+<li>The survey did not allow a response that put the consonant in both syllables.</li>
+<li>The survey used American speakers, most from one university, and two-syllable words. Rule 2 is applied here to longer words as well.</li>
+<li>The points about spelling are inferences from a study of reading.</li>
+</ul>
 </div></section>
 
 <section class="about" id="teach"><div class="wrap">
-<h2>In a lesson</h2>
-<p>Have learners say the word a syllable at a time, count the syllables, and check that each has a vowel letter. Then have them find the parts.</p>
-<p>If a swoop ends at a seam, the base is a word they already know how to read and spell. If a swoop and a seam are in different places, ask what changed when the suffix was added.</p>
-<p>For short and long vowels, point to the marks, and to whether one consonant or two follows the vowel.</p>
-<p class="sub">This is rule 18 in the marking rules. The build checks every marked word against it, and the decision is recorded as B5 on <a href="calls.html">Marking calls</a>.</p>
+<h2>Classroom use</h2>
+<ol class="sy-points">
+<li>Learners say the word one syllable at a time and count the syllables.</li>
+<li>They check that each syllable has a vowel letter.</li>
+<li>They find the base and the affixes.</li>
+<li>If a swoop ends at a seam, the base is spelled as it is when it stands alone.</li>
+<li>If a swoop and a seam end in different places, they identify what changed: a dropped e, a doubled letter, or a changed sound.</li>
+</ol>
+<p class="sub">This is rule 18 in the marking rules. The build checks every marked word against it. The decision is recorded as B5 on <a href="calls.html">Marking calls</a>.</p>
 </div></section>
 
 <section class="about" id="sources"><div class="wrap">
 <h2>Sources</h2>
-<p class="sub">Read on 29 November 2026. Kahn was read in part, and Treiman and Zukowski from its abstract.</p>
+<p class="sub">Read on 29 November 2026. Kahn was read in part. Treiman and Zukowski was read in abstract only.</p>
 <ul class="src">{sources}</ul>
 </div></section>""")
