@@ -105,6 +105,9 @@ ROOT_SRC = {             # a root spelling whose gloss draws on more than its fa
     "spice": "Wiktionary, <i>spice</i>",
     "pert": W("per-4") + "; Lewis and Short, <i>expertus</i>",
     "duct": W("deuk-") + "; Merriam-Webster, <i>duct</i>",
+    "semble": W("sem-1") + "; Etymonline, <i>assemble</i>",
+    "tect": W("(s)teg-") + "; latindictionary.io, <i>teg&omacr;</i>",
+    "steg": "Etymonline, <i>*(s)teg-</i>",
     "duc": W("deuk-") + "; Merriam-Webster, <i>duke</i>",
     "duke": "Merriam-Webster, <i>duke</i>",
     "duit": "Merriam-Webster, <i>conduit</i>",
@@ -697,17 +700,17 @@ ROOTS = [LEG, HAP, DEUK]
 # fetched that day; simulate and simulation are plain kin of simultaneous and are in Etymonline's list as I recall it,
 # which is still to be checked against the entry itself.
 SEM_ROADS = [
-    ("Latin <i>similis</i>", "like, of the same kind", [("simil", "simil")]),
-    ("Latin <i>simul</i>", "at the same time, together", [("simul", "simul"), ("semble", "semble")]),
-    ("Latin <i>simplex</i>, <i>singulus</i>", "one-fold; one at a time", [("sim", "sim, sin")]),
+    ("Latin <i>similis</i>", "of the same kind, like", [("simil", "simil")]),
+    ("Latin <i>simul</i>", "at the same time", [("simul", "simul"), ("semble", "semble")]),
+    ("Latin <i>simplex</i>, <i>simplus</i>, <i>singulus</i>", "simple, one-fold; alone, single", [("sim", "sim, sin")]),
     ("Greek <i>homos</i>", "same", [("homo", "homo")]),
-    ("Old English and Old Norse", "same, some: words English inherited", [("germanic", "same, some, seem")]),
+    ("Old Norse <i>samr</i>, <i>s&oelig;mr</i>; Old English <i>sum</i>", "same; fitting; a certain one", [("germanic", "same, some, seem")]),
 ]
 SEM_CLUSTERS = [
     {"key": "simil", "label": "simil", "spells": ["simil"], "head": "like",
-     "road": "Latin <i>similis</i>, like, of the same kind",
-     "note": "<i>Assimilate</i> does what it says. It is ad + simil + ate, to make like, and the d of <i>ad-</i> was itself made "
-             "like the s that follows: as + simil + ate. That is why it has two s&rsquo;s.",
+     "road": "Latin <i>similis</i>, of the same kind, like",
+     "note": "<i>Assimilate</i> means to make like: ad + simil + ate. Its prefix was itself made like the next sound: <i>ad-</i> "
+             "is spelled <i>as-</i> before the s of simil. That is why it has two s&rsquo;s.",
      "groups": [
          [("similar", ["simil", "-ar"], "alike"), ("similarity", ["simil", "-ar", "-ity"], "a likeness"),
           ("dissimilar", ["dis-", "simil", "-ar"], "not alike")],
@@ -716,13 +719,13 @@ SEM_CLUSTERS = [
           ("assimilation", ["as-", "simil", "-at(e)", "-ion"], "a making like: in speech, one sound made like its neighbour")],
      ]},
     {"key": "simul", "label": "simul", "spells": ["simul"], "head": "together, at one time; make like",
-     "road": "Latin <i>simul</i>, at the same time, and <i>simul&amacr;re</i>, to make like, to copy",
+     "road": "Latin <i>simul</i>, at the same time",
      "groups": [
          [("simulate", ["simul", "-ate"], "copy, act like"), ("simulation", ["simul", "-at(e)", "-ion"], "a copy that acts like the real thing")],
          [("simultaneous", None, "happening at one time", "simul")],
      ]},
-    {"key": "semble", "label": "semble", "spells": ["semble"], "head": "together; like: worn down in French",
-     "road": "Latin <i>simul</i> and <i>similis</i>, through French, where the vowels changed and a b grew between the m and the l",
+    {"key": "semble", "label": "semble", "spells": ["semble"], "head": "together; like",
+     "road": "Latin <i>simul</i>, at the same time, in <i>assemble</i> and <i>ensemble</i>; and <i>similis</i>, like, in <i>resemble</i>. Both came through Old French (Etymonline, <i>assemble</i>)",
      "note": "<i>Assemble</i> has the same front double as <i>assimilate</i>, for the same reason: ad + semble, written as + semble.",
      "groups": [
          [("assemble", ["as-", "semble"], "bring together"), ("assembly", None, "a gathering; a putting together", "sembl")],
@@ -730,7 +733,7 @@ SEM_CLUSTERS = [
          [("ensemble", ["en-", "semble"], "all the parts together; a group that plays as one")],
      ]},
     {"key": "sim", "label": "sim, sin", "spells": ["sim", "sin"], "head": "one",
-     "road": "Latin <i>simplex</i>, one-fold, and <i>singulus</i>, one at a time",
+     "road": "Latin <i>simplus</i> and <i>simplex</i>, simple, built as &lsquo;one-fold&rsquo;, and <i>singulus</i>, alone, single",
      "groups": [
          [("simple", ["sim", "ple"], "of one fold: not mixed, not hard"), ("simplicity", ["sim", "plic", "-ity"], "the quality of being simple")],
          [("single", None, "one only", "sin"), ("singular", None, "one of a kind; in grammar, naming one", "sin")],
@@ -744,11 +747,11 @@ SEM_CLUSTERS = [
           ("homograph", ["homo", "graph"], "a word written the same as another"),
           ("homonym", ["homo", "nym"], "a word with the same name as another: the same sound, the same spelling, or both")],
      ]},
-    {"key": "germanic", "label": "same, some, seem", "spells": ["same", "some", "seem"], "head": "English&rsquo;s inherited words",
-     "road": "Old English and Old Norse words from the root, which English inherited and never borrowed",
+    {"key": "germanic", "label": "same, some, seem", "spells": ["same", "some", "seem"], "head": "from Old Norse and Old English",
+     "road": "Old Norse <i>samr</i>, same, and <i>s&oelig;mr</i>, fitting; Old English <i>sum</i>, one, a certain one. <i>Some</i> is inherited; <i>same</i> and <i>seem</i> came from Old Norse",
      "groups": [
          [("same", None, "not another", "same"), ("some", None, "a certain one, a certain amount", "some")],
-         [("seem", None, "appear to be: at first, to fit, to be like", "seem")],
+         [("seem", None, "appear to be", "seem")],
      ]},
 ]
 PARTS.update({
@@ -756,7 +759,7 @@ PARTS.update({
     "en-": "in: from Latin <i>in</i>",
     "-ar": "like, having to do with",
     "-ance": "names it: makes a noun, often from a describing word in -ant, as <i>importance</i> from <i>important</i>",
-    "ple": "fold: from Latin <i>plic&amacr;re</i>, to fold, another root",
+    "ple": "-fold: Latin <i>-plus</i>, in <i>simplus</i>, simple",
     "plic": "fold: Latin <i>plic&amacr;re</i>, to fold, another root",
     "phone": "voice, sound: Greek <i>ph&omacr;n&emacr;</i>",
     "graph": "scratch, draw, write: Greek <i>graphein</i>",
@@ -764,18 +767,22 @@ PARTS.update({
 })
 ROOT_PARTS.update({
     "simil": "like: Latin <i>similis</i>",
-    "simul": "at one time, together; make like: Latin <i>simul</i>, <i>simul&amacr;re</i>",
-    "semble": "together; like: Latin <i>simul</i> and <i>similis</i>, worn down in French",
-    "sim": "one: Latin <i>sim-</i>, in <i>simplex</i>, one-fold",
+    "simul": "at one time: Latin <i>simul</i>",
+    "semble": "together; like: Latin <i>simul</i> and <i>similis</i>, through Old French",
+    "sim": "one: Latin <i>sim-</i>, in <i>simplex</i> and <i>simplus</i>",
     "homo": "same: Greek <i>homos</i>",
 })
 SEM = {
     "slug": "sem", "root": "*sem-", "gloss": "one; as one, together", "kind": "a root family",
     "h1_s": "*sem- means &lsquo;one&rsquo; or &lsquo;same&rsquo;",
-    "lead": "One; as one, together. From this Proto-Indo-European root Latin made <i>similis</i>, like, and <i>simul</i>, at the "
-            "same time; Greek made <i>homos</i>, same; and English kept <i>same</i> and <i>some</i>. The family shows a spelling pattern of its own. <i>Assimilate</i> means to make like, and its double s is a prefix made like its neighbour.",
+    "lead": "A Proto-Indo-European root meaning one; as one, together. Latin has <i>similis</i>, like, and <i>simul</i>, at the "
+            "same time. Greek has <i>homos</i>, same. <i>Some</i> comes from Old English, and <i>same</i> and <i>seem</i> from "
+            "Old Norse (Watkins 1985). The family shows a spelling pattern: <i>assimilate</i> means to make like, and its double s is a prefix made like the next sound.",
+    "watkins": "sem-1",
+    "cite": "Forms and meanings in the headings: Watkins 1985, <i>sem-1</i>, except where another source is named.",
     "drawn": ("same", "same, marked"),
-    "sources": [("Indo-European Lexicon, sem- (Linguistics Research Center, University of Texas at Austin), which follows Pokorny: the list this family is drawn from", "https://lrc.la.utexas.edu/lex/master/1686"),
+    "sources": [WSRC("sem-1"), WSRC("pel-3", ": <i>-plo-</i>, -fold, in <i>simplus</i>"),
+                ("Indo-European Lexicon, sem- (Linguistics Research Center, University of Texas at Austin), which follows Pokorny: the list this family is drawn from", "https://lrc.la.utexas.edu/lex/master/1686"),
                 ("Etymonline, *sem- (1)", "https://www.etymonline.com/search?q=*sem-"),
                 ("Etymonline: <i>assimilate</i>, <i>assemble</i>, <i>accommodate</i>, and the prefixes <i>ad-</i>, <i>com-</i>, <i>in-</i>, <i>sub-</i>, <i>ob-</i>, <i>dis-</i> and <i>ex-</i>, each with the forms it takes", "https://www.etymonline.com/search?q=ad-"),
                 ("Edward Carney, <i>A Survey of English Spelling</i> (Routledge, 1994), on doubled consonants: his pages are listed with step 14", "../steps/14.html")],
@@ -784,8 +791,7 @@ SEM = {
         ("front", "A double at the front of a word",
          ["A double near the end of a word usually marks a suffix joining a short vowel: get + t + ing "
           "(<a href=\"../steps/14.html\">step 14</a>). A double near the front usually marks something else: a Latin prefix whose "
-          "last letter changed to match the first letter of the root. Two different consonants in a row take two movements of "
-          "the mouth; one held a little longer takes one. Speakers changed the prefix to match the next sound, which is easier to say, and the spelling shows the change.",
+          "last letter changed to match the first letter of the root. Etymonline gives these forms under each prefix. The spelling shows the change.",
           "<b>ad-</b>, to, toward: <i>ac</i>cept, <i>af</i>fix, <i>al</i>lot, <i>ap</i>pear, <i>as</i>semble, <i>at</i>tract. "
           "<b>com-</b>, with: <i>col</i>lect, <i>cor</i>rect, <i>con</i>duct. "
           "<b>in-</b>, not, or into: <i>il</i>legal, <i>im</i>mature, <i>ir</i>regular. "
@@ -812,8 +818,9 @@ SEM = {
     "s_lead": "These words come from one old word that meant <i>one</i> or <i>same</i>.",
     "uc": "the word list follows the Indo-European Lexicon, which follows Pokorny. It was checked on 10 November 2026 against Etymonline&rsquo;s list for the root, read in a copy of that dictionary. That list has <i>simulate</i>, <i>simulation</i>, "
           "<i>homophone</i> and <i>homonym</i>. <i>Simile</i> and <i>homograph</i> are in neither list and are here as "
-          "plain kin of <i>similar</i> and <i>homophone</i>. Next: check it against Watkins, and decide whether the path needs a "
-          "step for prefixes that change to match.",
+          "plain kin of <i>similar</i> and <i>homophone</i>. On 30 November 2026 the headings and notes were checked against "
+          "Watkins 1985, <i>sem-1</i>. He gives <i>same</i> and <i>seem</i> as Old Norse, so the page no longer calls them inherited. "
+          "Next: decide whether the path needs a step for prefixes that change to match.",
     "label": "Root family: *sem-",
     "desc": "The root *sem-, one or same, and its family: similar, simple, single, assemble, resemble and same, with a lesson on assimilation: why assimilate, collect and accommodate double at the front.",
 }
@@ -1370,14 +1377,14 @@ ROOTS = [LEG, HAP, DEUK, SEM, MED, LEUK, PER, SIGN]
 # word study (studies.py) stays with tect. Sources: the Indo-European Lexicon, (s)teg- (after Pokorny), and Etymonline's entry
 # for the root; Allen and Greenough §15 for g before t becoming c in Latin.
 STEG_ROADS = [
-    ("Latin <i>tegere</i>, <i>tectus</i>", "to cover; covered", [("tect", "tect")]),
-    ("Latin <i>t&#x0113;gula</i>, <i>toga</i>", "a roof tile; a covering, the Roman robe", [("teg", "tile, toga")]),
-    ("Greek <i>stegos</i>", "a roof", [("steg", "steg")]),
+    ("Latin <i>tegere</i>, <i>t&emacr;ctus</i>", "to cover; covered", [("tect", "tect")]),
+    ("Latin <i>t&#x0113;gula</i>, <i>toga</i>", "a tile; a covering, the Roman robe", [("teg", "tile, toga")]),
+    ("Greek <i>stegein</i>, <i>stegos</i>", "to cover; a roof", [("steg", "steg")]),
     ("Old English <i>&thorn;eccan</i>; Middle Dutch <i>dec</i>", "to cover; a roof, a covering", [("thatch", "thatch, deck")]),
 ]
 STEG_CLUSTERS = [
     {"key": "tect", "label": "tect", "spells": ["tect"], "head": "covered",
-     "road": "Latin <i>tectus</i>, covered, the past form of <i>tegere</i>: with <i>pro-</i>, covered in front; with <i>de-</i>, uncovered",
+     "road": "Latin <i>t&emacr;ctus</i>, covered, the past form of <i>tegere</i> (latindictionary.io). With <i>pro-</i>, covered in front; with <i>de-</i>, uncovered",
      "note": "Every word here keeps tect, and the stress stays on it. What changes is the sound around the t. It is said in "
              "<i>protect</i>, spells sh with the i of <i>-ion</i>, and before <i>-ed</i> it ends a syllable: pro-tec-ted.",
      "groups": [
@@ -1397,15 +1404,15 @@ STEG_CLUSTERS = [
           ("undetected", ["un-", "de-", "tect", "-ed"], "not found out")],
      ]},
     {"key": "teg", "label": "tile, toga", "spells": ["til", "tog"], "head": "a covering",
-     "road": "Latin <i>t&#x0113;gula</i>, a roof tile, through Old English <i>tigele</i>; Latin <i>toga</i>, a covering",
+     "road": "Latin <i>t&#x0113;gula</i>, a tile; Latin <i>toga</i>, a covering",
      "note": "A tile covers a roof, and a toga covers a Roman. Neither shows tect, and neither is built with a prefix.",
      "groups": [[("tile", None, "a flat piece of baked clay, first for covering a roof", "til"),
                  ("toga", None, "the robe a Roman citizen wore", "tog")]]},
     {"key": "steg", "label": "steg", "spells": ["steg"], "head": "a roof",
-     "road": "Greek <i>stegos</i>, a roof, the root with its s",
+     "road": "Greek <i>stegein</i>, to cover (Watkins 1985), and <i>stegos</i>, a roof (Etymonline, <i>*(s)teg-</i>): the root with its s",
      "groups": [[("stegosaurus", None, "roofed lizard: a dinosaur named for the plates along its back", "steg")]]},
     {"key": "thatch", "label": "thatch, deck", "spells": ["thatch", "deck"], "head": "a cover, a roof",
-     "road": "Old English <i>&thorn;eccan</i>, to cover, and Middle Dutch <i>dec</i>, a roof: the root by its Germanic road, where g became k",
+     "road": "Old English <i>&thorn;eccan</i>, to cover, and Middle Dutch <i>dec</i>, a roof, a covering. These Germanic words have k where Latin has g (Watkins 1985, table of sound correspondences)",
      "groups": [[("thatch", None, "a roof of straw or reeds", "thatch"), ("deck", None, "the floor that covers a ship; any flat platform", "deck")]]},
 ]
 PARTS.update({
@@ -1414,7 +1421,7 @@ PARTS.update({
     "over-": "too much (<i>overprotective</i>); or above, across (<i>overhead</i>): Old English <i>ofer</i>",
 })
 ROOT_PARTS.update({
-    "tect": "covered: Latin <i>tectus</i>, the past form of <i>tegere</i>, to cover",
+    "tect": "covered: Latin <i>t&emacr;ctus</i>, the past form of <i>tegere</i>, to cover",
     "til": "a roof tile: Latin <i>t&#x0113;gula</i>",
     "tog": "a covering: Latin <i>toga</i>",
     "steg": "a roof: Greek <i>stegos</i>",
@@ -1424,32 +1431,35 @@ ROOT_PARTS.update({
 STEG = {
     "slug": "steg", "root": "*(s)teg-", "gloss": "to cover", "kind": "a root family: a word study",
     "h1_s": "*(s)teg- means &lsquo;to cover&rsquo;",
-    "lead": "To cover, often with a roof. Latin made <i>tegere</i>, to cover, and its past form <i>tectus</i>, covered. English borrowed "
-            "<i>protect</i>, to cover in front, and <i>detect</i>, to take the cover off. It builds on them with almost every common "
-            "affix: <i>protection</i>, <i>protective</i>, <i>protector</i>, <i>unprotected</i>, <i>overprotective</i>, "
-            "<i>detective</i>. The part stays tect throughout; the sounds around it change.",
+    "lead": "A Proto-Indo-European root meaning to cover. Latin has <i>tegere</i>, to cover (Watkins 1985), with the past form "
+            "<i>t&emacr;ctus</i>, covered (latindictionary.io). English has <i>protect</i> and <i>detect</i> from it, and builds on them with "
+            "many common affixes: <i>protection</i>, <i>protective</i>, <i>protector</i>, <i>unprotected</i>, <i>overprotective</i>, "
+            "<i>detective</i>. The part stays tect throughout. The sounds around it change.",
+    "watkins": "(s)teg-",
+    "cite": "Forms and meanings in the headings: Watkins 1985, <i>(s)teg-</i>, except where another source is named.",
     "drawn": ("protection", "protection, marked: pro + tect + ion, with the t and the i of -ion spelling sh"),
-    "sources": [("Indo-European Lexicon, (s)teg- 1, after Pokorny", "https://lrc.la.utexas.edu/lex/master/1879"),
+    "sources": [WSRC("(s)teg-"), ("Watkins 1985, Table of Indo-European Sound Correspondences", "../credits.html"),
+                ("Indo-European Lexicon, (s)teg- 1, after Pokorny", "https://lrc.la.utexas.edu/lex/master/1879"),
                 ("Etymonline, <i>*(s)teg-</i>", "https://www.etymonline.com/word/*(s)teg-"),
                 ("Allen and Greenough&rsquo;s <i>New Latin Grammar</i>, &sect;15.10: g before t became c (Dickinson College Commentaries)", "https://dcc.dickinson.edu/grammar/latin/phonetic-changes"),
                 ("Latin <i>teg&#x014D;, tegere, t&#x0113;x&#x012B;, t&#x0113;ctus</i>: cover, protect (latindictionary.io)", "https://www.latindictionary.io/entry/36930")],
     "roads": STEG_ROADS, "clusters": STEG_CLUSTERS, "parts": PARTS, "root_parts": ROOT_PARTS,
     "extra": [
         ("teg", "teg and tect: g becomes c before t",
-         ["Latin&rsquo;s verb was <i>tegere</i>, to cover, with a g. Its past form was <i>tectus</i>, covered, with a c. Before the "
+         ["Latin&rsquo;s verb was <i>tegere</i>, to cover, with a g (Watkins 1985). Its past form was <i>t&emacr;ctus</i>, covered, with a c (latindictionary.io). Before the "
           "t of the past form, a g became c. The two sounds, g and /k/, are made in the same place; /k/ is g without the voice. "
           "Allen and Greenough give the rule: g before t became c (&sect;15.10).",
-          "The same change is in other families on this site. Latin <i>legere</i>, to gather, has the past form <i>lectus</i>: "
-          "<i>legend</i> beside <i>collect</i>. Latin <i>regere</i>, to rule or guide, has <i>rectus</i>: <i>regal</i> beside "
-          "<i>direct</i>. English borrowed the past forms, so the words built on them spell tect, lect and rect."],
+          "The same change is in other families on this site. Latin <i>legere</i>, to gather, has the past form <i>lectus</i> "
+          "(<i>Oxford Latin Dictionary</i>): <i>legend</i> beside <i>collect</i>. Latin <i>regere</i>, to rule or guide, has <i>rectus</i> "
+          "(Watkins 1985, <i>reg-1</i>): <i>regent</i> beside <i>direct</i>. English borrowed the past forms, so the words built on them spell tect, lect and rect."],
          [("protect", "pro + tect: covered in front"), ("detect", "de + tect: the cover taken off"), ("collect", "col + lect: the same change in *leg-")]),
         ("sound", "One part, and the sounds around it",
          ["The spelling of tect never changes in this family. Three sounds next to it do.",
-          "<b>The t before -ion.</b> In <i>protect</i> the t is said. In <i>protection</i> it joins the i of <i>-ion</i>, and ti "
+          "In <i>protect</i> the t is said. In <i>protection</i> it joins the i of <i>-ion</i>, and ti "
           "spells sh. The spelling keeps the t, so <i>protection</i> still shows <i>protect</i>.",
-          "<b>The -ed after a t.</b> -ed spells /t/ in <i>jumped</i> and /d/ in <i>played</i>. When the word ends in /t/ or /d/, -ed is a syllable of its own: "
+          "The ending -ed spells /t/ in <i>jumped</i> and /d/ in <i>played</i>. When the word ends in /t/ or /d/, -ed is a syllable of its own: "
           "pro-tec-ted, de-tec-ted.",
-          "<b>The e of -ive.</b> English words don&rsquo;t end in v, so -ive has an e that isn&rsquo;t said and doesn&rsquo;t make "
+          "English words don&rsquo;t end in v, so -ive has an e that isn&rsquo;t said and doesn&rsquo;t make "
           "the i long. The e stays before <i>-ly</i> and <i>-ness</i>, which start with a consonant: <i>protectively</i>, "
           "<i>protectiveness</i>."],
          [("protect", "the t said"), ("protection", "ti spells sh"), ("protected", "-ed, a syllable of its own"), ("protective", "the e of -ive, silent")]),
@@ -1463,11 +1473,11 @@ STEG = {
           "The o of <i>pro-</i> is weak in all of them, close to the a of <i>about</i>. To hear it, say a word where "
           "<i>pro-</i> has the stress: <i>prologue</i>, <i>program</i>."], []),
         ("speller", "For the speller",
-         ["<b>-tion, not -shun.</b> The t belongs to tect: tect + ion. The same is true of <i>act</i>, <i>action</i> and "
+         ["<i>Protection</i> is spelled with a t because the t belongs to tect: tect + ion. The same is true of <i>act</i>, <i>action</i> and "
           "<i>collect</i>, <i>collection</i>.",
-          "<b>-or, not -er.</b> <i>Protector</i> and <i>detector</i> take Latin&rsquo;s <i>-or</i>, as <i>actor</i>, "
-          "<i>collector</i> and <i>conductor</i> do. It sounds like -er; the spelling marks a Latin word.",
-          "<b>One word.</b> <i>Overprotective</i> and <i>unprotected</i> are each one word: a prefix joins the base with no "
+          "<i>Protector</i> and <i>detector</i> end in <i>-or</i>, as <i>actor</i>, <i>collector</i> and <i>conductor</i> do. "
+          "It sounds like -er. All four have a base that ends in ct.",
+          "<i>Overprotective</i> and <i>unprotected</i> are each written as one word: a prefix joins the base with no "
           "hyphen and no change to either part."], []),
     ],
     "students": ["protect", "protection", "protective", "protector", "unprotected", "detect"],
@@ -1478,8 +1488,8 @@ STEG = {
                 "In <b>protection</b>, the t and the i spell /sh/. The t stays in the spelling.",
                 "<b>protect</b> ends in /t/, so <b>-ed</b> is a syllable of its own: pro-tec-ted.",
                 "A <b>detective</b> takes the cover off: finds out what was covered up."],
-    "uc": "the family follows the Indo-European Lexicon, (s)teg-, and Etymonline&rsquo;s entry for the root, read on 24 November "
-          "2026. Next: <i>integument</i>, and more words with <i>de-</i>.",
+    "uc": "the headings and notes were checked against Watkins 1985, <i>(s)teg-</i>, on 30 November 2026, with the other sources "
+          "named beside them. Next: <i>integument</i>, and more words with <i>de-</i>.",
     "label": "Root family: *(s)teg-",
     "desc": "A word study of protect: the root *(s)teg-, to cover, and the family built on tect (protection, protective, protector, unprotected, overprotective, detect, detective), with what each affix does to the sound.",
 }

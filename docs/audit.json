@@ -1,1 +1,448 @@
-{}
+{
+ "roots/aug.html": [
+  [
+   "S",
+   "Latin auctor , one who makes something grow, from auctus , the past form of augēre ; through Old French autor .",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "Latin augēre , to increase, and auctiō , an increase.",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "Latin’s g became c before the t of the past form: augēre , auctus .",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "Old English ēacian , to increase, and weaxan , to grow: the root on its Germanic road, never through Latin.",
+   "a claim about history with no source"
+  ],
+  [
+   "R",
+   "Old English ēacian , to increase, and weaxan , to grow: the root on its Germanic road, never through Latin.",
+   "a coined name: use the plain term (way into English, history, link)"
+  ],
+  [
+   "S",
+   "one who makes something grow: Latin auctor .",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "increase: Latin augēre .",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "increased: Latin auctus , the past form of augēre .",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "add to, increase: Old English ēacian .",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "grow: Old English weaxan .",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "the h written from the 1500s, said from the 1600s",
+   "a claim about history with no source"
+  ],
+  [
+   "R",
+   "Nickname is the root on its English road.",
+   "a coined name: use the plain term (way into English, history, link)"
+  ]
+ ],
+ "roots/form.html": [
+  [
+   "Q",
+   "-ation: one part, or three?",
+   "describe what is under the heading"
+  ],
+  [
+   "S",
+   "Latin forma was a shape, a figure, a mould; English took it through French around 1200.",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "Latin also had infōrmāre , to give shape to, and used it for shaping a mind: to train, to tell.",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "Latin forma , a shape, through Old French forme ; the verb inform from Latin infōrmāre , to shape, through Old French enformer .",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "a shape: Latin forma , of unknown origin.",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "English took the verb inform through French, not the Latin past form that gave us educate , so the -ate verb never arrived.",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "Inside -ation is Latin’s a + t + io: the vowel of verbs like infōrmāre and ēducāre , the t of the past form, and the noun ending.",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "And informate exists now: Shoshana Zuboff coined it in 1988, from information on the model of automate , for turning work into information.",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "Latin had both, and English spells both in-.",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "Both come from Latin infōrmātiō .",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "The t of Latin -tio is sh in English (ti spells /sh/) and ts in Ukrainian (ц spells /ts/).",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "Strictly, the two are parallel borrowings of one Latin word rather than cognates inherited side by side.",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "The adjective former , earlier, is Old English forma , first, with -er (Dictionary.com).",
+   "a claim about history with no source"
+  ]
+ ],
+ "roots/ghend.html": [
+  [
+   "S",
+   "Each one has pre before the base, from Latin prae- , so comprehend has two prefixes: com and pre.",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "The Latin word is prehension , worn down in French to prison .",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "Prey came through Old French preie .",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "The Latin spelling pred is in the longer words.",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "The same root came into English through the Germanic languages.",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "Its first sound is g here and h in Latin -hendere .",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "take hold of: Latin -hendere , in prehendere , to grasp.",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "taken hold of: Latin prehensum .",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "a seizing: Old French prison , from Latin prehensionem .",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "an animal hunted for food: Old French preie , from Latin praeda .",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "booty, prey: Latin praeda .",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "obtain: Old Norse geta .",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "not, or into: Latin in- , written im- before m, b and p.",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "by, about, around: Old English be- .",
+   "a claim about history with no source"
+  ]
+ ],
+ "roots/gno.html": [
+  [
+   "S",
+   "Ignoble is Latin ignobilis .",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "The g of gnarus was lost before Latin wrote narrare .",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "be aware of: Old English cnawan .",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "what is known: Middle English knowleche .",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "known: Old English cuþ .",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "known: Latin cognitum .",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "know: Latin cognoscere .",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "known: Old French cointe , from Latin cognitus .",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "a mark, a notion: Latin nota , notio .",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "notice: Latin notitia .",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "a mark: Latin nota .",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "known, famous: Latin nobilis .",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "a rule: Latin norma .",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "tell: Latin narrare .",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "not know: Latin ignorare .",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "knowledge: Greek gnōsis .",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "knowing: Greek gnōstos , known.",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "on, in: Old English an , on.",
+   "a claim about history with no source"
+  ]
+ ],
+ "roots/hap.html": [
+  [
+   "Q",
+   "Does the double p show the seam?",
+   "describe what is under the heading"
+  ],
+  [
+   "S",
+   "Its first meaning, in the late 1300s, was lucky, favoured by fortune, and the sense of glad came in the same century.",
+   "a claim about history with no source"
+  ]
+ ],
+ "roots/med.html": [
+  [
+   "S",
+   "Latin made this Proto-Indo-European root into modus , a measure or a manner.",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "Latin modus , a measure, a limit, a way of doing something.",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "Latin commodus , com + modus, with measure: fitting, convenient.",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "Latin medērī , to heal, to take the right measures for, and meditārī , to think over.",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "Latin modulus , a small measure, worn down in French.",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "Old English metan , to measure, and mōtan , to be allowed, to have room to.",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "a measure, a manner: Latin modus .",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "heal; think over: Latin medērī , meditārī .",
+   "a claim about history with no source"
+  ]
+ ],
+ "roots/sign.html": [
+  [
+   "Q",
+   "Follow or cut?",
+   "describe what is under the heading"
+  ],
+  [
+   "S",
+   "Latin signum was a mark, a sign, a seal, and the standard soldiers followed into battle.",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "English borrowed it again and again.",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "sign with a Latin ending after it: the g closes the syllable, sig, and the i is short.",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "Latin sigillum , a little sign, a seal.",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "Sigil came straight from Latin and kept the g, soft before the i.",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "a mark: Latin signum ; in verbs, signāre , to mark.",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "a little sign: Latin sigillum , worn down in French to seel .",
+   "a claim about history with no source"
+  ],
+  [
+   "R",
+   "That’s why it is a base family here and not a root family.",
+   "a set phrase: state the fact"
+  ],
+  [
+   "S",
+   "Ferdinand de Saussure, Course in General Linguistics (1916): the sign, the signifier and the signified",
+   "a claim about history with no source"
+  ]
+ ],
+ "roots/skribh.html": [
+  [
+   "S",
+   "Latin scrībere , to write, through French and straight from Latin; scribble from Medieval Latin scrībillāre .",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "Latin scrīptus , written, the past form of scrībere , and scrīptūra , a writing.",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "Latin’s b became p before the t of the past form.",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "Old English scrīfan , to decree, to set down a penance: Latin scrībere , taken into English before the Normans came.",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "write: Latin scrībere .",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "written: Latin scrīptus .",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "by hand: Latin manus , a hand.",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "Latin’s verb was scrībere , with a b.",
+   "a claim about history with no source"
+  ],
+  [
+   "S",
+   "English borrowed both forms.",
+   "a claim about history with no source"
+  ]
+ ]
+}
