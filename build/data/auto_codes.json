@@ -2712,7 +2712,7 @@
 "wed": "c.w s.e c.d",
 "wedge": "c.w s.e x.dg e0 ; bv 3>2 ; nudge 3>2",
 "week": "c.w t.ee c.k",
-"weekend": "c.w t.ee | c.k + s.e c.nd",
+"weekend": "c.w t.ee c.k + | s.e c.nd",
 "weep": "c.w t.ee c.p",
 "weigh": "c.w t.eigh",
 "weight": "c.w t.eigh c.t",
