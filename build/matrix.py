@@ -348,6 +348,20 @@ body.mfs-on { overflow: hidden; }
 .mtx.mfs .mflow svg { width: 100%; height: 36vh; }
 .mgloss[hidden] { display: none; }
 .mtx.mfs .mgloss { font-size: clamp(1rem, 2vw, 1.8rem); justify-content: center; }
+/* full screen on one screen (30 November 2026, Dante on an iPad Pro, as on a board): nothing to scroll, so nothing
+   bumps the page out of full screen; the marked word no bigger than the plain parts; the word sum builds below it */
+.mtx.mfs { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; height: 100vh; height: 100dvh; overflow: hidden; padding: 1.5vh 3vw; gap: 1vh; }
+.mtx.mfs > * { flex: 0 0 auto; }
+.mtx.mfs .masm { width: 100%; gap: 0; }
+.mtx.mfs .masm-stage { height: 15vh; }
+.mtx.mfs .masm-stage svg { height: 15vh; max-height: 15vh; }
+.mtx.mfs .masm-stage .plainp { font-size: clamp(1.4rem, 4vw, 3.2rem); }
+.mtx.mfs .masm-cap { display: none; }
+.mtx.mfs .mflow { flex: 1 1 0; min-height: 0; width: 94vw; }
+.mtx.mfs .mflow svg { width: 100%; height: 100%; }
+.mtx.mfs .mgrid { flex: 1 1 0; min-height: 0; overflow: auto; align-content: center; justify-content: center; }
+.mtx.mfs .mpath { margin: 0; }
+.mtx.mfs .mlist { max-height: 15vh; overflow-y: auto; font-size: clamp(0.85rem, 1.2vw, 1.15rem); }
 """
 
 JS = """<script>(() => {
@@ -367,7 +381,9 @@ JS = """<script>(() => {
   async function assemble(m, path, w) {
     const st = m.querySelector('.masm-stage'), cap = m.querySelector('.masm-cap'); if (!st) return;
     const run = (m._run = (m._run || 0) + 1), live = () => m._run === run, wait = ms => new Promise(r => setTimeout(r, ms));
-    const plain = () => { st.innerHTML = '<span class="plainp">' + path.map(p => '<span>' + p.replace(/^-|-$/g, '').replace(/[<&]/g, '') + '</span>').join('<i></i>') + '</span>'; cap.innerHTML = ''; };
+    const out = m.querySelector('.mpath'), done = () => { if (m._fin && live()) { out.innerHTML = m._fin; m._fin = null; } };
+    let nj = 0; const sumTo = n => { if (m._fin && live()) out.innerHTML = '<b>' + join(path.slice(0, Math.min(n, path.length))) + '</b>'; };
+    const plain = () => { done(); st.innerHTML = '<span class="plainp">' + path.map(p => '<span>' + p.replace(/^-|-$/g, '').replace(/[<&]/g, '') + '</span>').join('<i></i>') + '</span>'; cap.innerHTML = ''; };
     const whole = (f, ms) => { st.innerHTML = svgOf(f); st.querySelectorAll('line.nz4').forEach(l => { l.setAttribute('pathLength', '1'); l.classList.add('dr'); });
       st.getBoundingClientRect(); requestAnimationFrame(() => st.querySelectorAll('[class*="nz"]').forEach(el => { if (el.classList.contains('tip')) el.style.transitionDelay = '.8s'; el.classList.add('on'); })); return wait(ms); };
     st.onclick = () => assemble(m, path, w);
@@ -378,12 +394,12 @@ JS = """<script>(() => {
     const f = rec && rec.forms && rec.forms[0]; if (!f) { plain(); return; }
     for (const b of (f.build || [])) {
       if (b.kind === 'walk') { cap.innerHTML = 'Start with <i>' + b.w + '</i>.'; await whole(b, 1500); }
-      else { st.innerHTML = svgOf(b); cap.innerHTML = b.kind === 'join' ? b.cap : '<i>' + b.w + '</i>';
+      else { st.innerHTML = svgOf(b); cap.innerHTML = b.kind === 'join' ? b.cap : '<i>' + b.w + '</i>'; if (b.kind === 'join') sumTo(++nj + 1);
         await wait(b.kind === 'word' ? 1400 : /class="j[mpn]/.test(b.svg) ? 5600 : /jsh|jsl/.test(b.svg) ? 4300 : 3200); }
       if (!live()) return;
     }
     cap.innerHTML = '<i>' + rec.w + '</i>' + (f.sumtxt ? ': ' + f.sumtxt : '');
-    whole(f, 0);
+    done(); whole(f, 0);
   }
   // Word flows (30 November 2026): Dante Wetherow's view of the matrix, after Ramsden and Bowers. Each part is a node;
   // an arrow joins two parts only where they sit side by side in a word of the family. Built from the same data.
@@ -505,10 +521,12 @@ JS = """<script>(() => {
     drawFlow(m); gloss(m, path);
     if (path.length === 1) { assemble(m, path, words[path[0]] || null); out.textContent = 'Tap the parts to build a path. Any place can be skipped.'; return; }
     const w = words[path.join('|')];
-    assemble(m, path, w);
     const defs = JSON.parse((m.querySelector('.mdef') || {}).textContent || '{}');
-    out.innerHTML = '<b>' + join(path) + '</b> ' + (w ? '&rarr; <span class="yes">' + w + '</span>' + (defs[w] ? ': <span class="mdf">' + defs[w] + '</span>' : '')
+    const fin = '<b>' + join(path) + '</b> ' + (w ? '&rarr; <span class="yes">' + w + '</span>' + (defs[w] ? ': <span class="mdf">' + defs[w] + '</span>' : '')
       : '<span class="test">is not a word in this family.' + (m.dataset.mv === 'boxes' ? ' Is it a word somewhere else? Say it, use it in a sentence, check a dictionary.' : '') + '</span>');
+    // on the full screen the sum builds here a part at a time with the marked word above, then gives the definition
+    if (m.classList.contains('mfs') && w) { m._fin = fin; out.innerHTML = '<b>' + join(path.slice(0, 1)) + '</b>'; } else { m._fin = null; out.innerHTML = fin; }
+    assemble(m, path, w);
   }
   document.addEventListener('click', e => {
     const p = e.target.closest('.mtx .mp'), w = e.target.closest('.mtx .mw');

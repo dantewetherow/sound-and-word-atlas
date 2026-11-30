@@ -262,9 +262,10 @@ def step_stages(LW, parts, can_draw, drawing, part_code, walk_stage, F=80.0):
     src = PT.ASSIM.get(p0)                                   # ac- was ad-: start from ad, as the word was built
     first = src.strip("-") if src else surface(p0, True)     # the first part whole: hop, not hopp; cycle, not cycl
     key0 = first if can_draw(first) else ((first, part_code(src or p0)) if part_code and part_code(src or p0) else None)
-    if not key0: return []
-    try: st = [walk_stage(key0)]
-    except Exception: return []
+    st = None
+    if key0:
+        try: st = [walk_stage(key0)]
+        except Exception: st = None
 
     def key_for(text, part):
         """How to draw a stretch: as a marked word, with an affix's own marking, or None for plain letters."""
@@ -293,6 +294,9 @@ def step_stages(LW, parts, can_draw, drawing, part_code, walk_stage, F=80.0):
              + "".join(f'<text x="{x:.1f}" y="{1.44 * F:.1f}" fill="var(--ink)">{html.escape(ch)}</text>' for x, ch in zip(xs, text)) + "</g>")
         return g, xs
 
+    if st is None:      # a first part with no marks of its own (circum-): its plain letters, so the word still builds left to right (30 November 2026, Dante)
+        g0, xs0 = seg(first, None, 0.30 * F + LW.slot(first) * F / 2)
+        st = [{"kind": "word", "w": first, "svg": g0, "W": round(xs0[-1] + LW.slot(first) * F / 2 + 0.30 * F, 1), "H": round(2.48 * F, 1)}]
     B, G = 1.44 * F, 0.22 * F
     seam = lambda x, extra="": (f'<line{extra} x1="{x:.1f}" y1="{B - 0.95 * F:.1f}" x2="{x:.1f}" y2="{B + 0.46 * F:.1f}" stroke="var(--modal)" '
                                 f'stroke-width="{0.03 * F:.1f}" stroke-dasharray="{0.057 * F:.1f} {0.057 * F:.1f}"/>')
