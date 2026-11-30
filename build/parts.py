@@ -26,7 +26,7 @@ VOWELS = set("aeiouy")
 # English affixes the families' glossary (roots.PARTS) doesn't have, in our own words. One gloss per part (20 November
 # 2026): a part the families gloss is glossed there and only there; gloss_check.py stops the build if one turns up here too.
 MEANS = {
-    "un-": "not, or the reverse of an action", "be-": "by, about, around: Old English <i>be-</i>", "a-": "on, in: Old English <i>an</i>, on",
+    "un-": "not, or the reverse of an action", "be-": "by, about, around: Old English <i>be-</i>", "a-": "on, in, as in <i>asleep</i>: Old English <i>an</i>, on; or not, as in <i>agnostic</i>: Greek <i>a-</i>",
     "out-": "out, beyond", "per-": "through", "-es": "<i>-s</i> after a hissing sound, or after <i>o</i> and <i>y</i> turned to <i>i</i>",
     "-ly": "in that way; like", "-est": "most", "-less": "without", "-ness": "the state of being", "-th": "the number in order; or a state",
     "-able": "able to be", "ob-": "against, toward", "im-": "not, or into: Latin <i>in-</i>, written <i>im-</i> before m, b and p",

@@ -91,6 +91,7 @@ PART_SRC = {
     "peri-": "per1",
     "ap-": "ad-",
     "-o": "Wiktionary, <i>&lambda;&eacute;&gamma;&omega;</i> and <i>lego</i>; Etymonline, <i>veto</i>",
+    "be-": "ambhi", "im-": "ne; en", "a-": "an1; ne",
 }
 def WSRC(entry, note=""):
     """Watkins 1985 as an item in a family's sources list."""
@@ -106,6 +107,11 @@ ROOT_SRC = {             # a root spelling whose gloss draws on more than its fa
     "pert": W("per-4") + "; Lewis and Short, <i>expertus</i>",
     "duct": W("deuk-") + "; Merriam-Webster, <i>duct</i>",
     "semble": W("sem-1") + "; Etymonline, <i>assemble</i>",
+    "hens": W("ghend-") + "; Wiktionary, <i>prehendo</i>", "hend": W("ghend-") + "; Wiktionary, <i>prehendo</i>",
+    "prise": "Etymonline, <i>surprise</i>", "prison": W("ghend-") + "; Kaikki, Old French <i>prison</i>",
+    "prey": "Etymonline, <i>prey</i>",
+    "know": W("gno-"), "knowledge": "Etymonline, <i>acknowledge</i>", "quaint": W("gno-") + "; Etymonline, <i>acquaint</i>",
+    "narr": W("gno-") + "; Wiktionary, <i>narro</i>", "noble": W("gno-") + "; Kaikki, <i>n&omacr;bilis</i>",
     "tect": W("(s)teg-") + "; latindictionary.io, <i>teg&omacr;</i>",
     "steg": "Etymonline, <i>*(s)teg-</i>",
     "duc": W("deuk-") + "; Merriam-Webster, <i>duke</i>",
@@ -2076,8 +2082,11 @@ GHEND = {
             "<i>prehendere</i>, to grasp, from it. English has its forms hend and hens in <i>comprehend</i> and "
             "<i>comprehension</i>. Through French it has <i>surprise</i>, <i>prison</i> and <i>prey</i>. <i>Get</i> and "
             "<i>forget</i> came from the same root through Old Norse and Old English.",
+    "watkins": "ghend-",
+    "cite": "Forms and meanings in the headings: Watkins 1985, <i>ghend-</i>, except where another source is named.",
     "drawn": ("comprehension", "comprehension, marked: com + pre + hens + ion, with the s and the i spelling one sound"),
-    "sources": [("Etymonline, <i>*ghend-</i>", "https://www.etymonline.com/word/*ghend-"),
+    "sources": [WSRC("ghend-"),
+                ("Etymonline, <i>*ghend-</i>", "https://www.etymonline.com/word/*ghend-"),
                 ("Indo-European Lexicon, ghend-, after Pokorny", "https://lrc.la.utexas.edu/lex/master/0649"),
                 ("Wiktionary, <i>prehendo</i>", "https://www.wiktionary.com/wiki/prehendo"),
                 ("Wiktionary, <i>comprehend</i>", "https://en.wiktionary.org/wiki/comprehend"),
@@ -2228,19 +2237,19 @@ for _k, _v in {
     "knew": "was aware of: the past form of <i>know</i>",
     "knowledge": "what is known: Middle English <i>knowleche</i>",
     "couth": "known: Old English <i>cuþ</i>",
-    "cogn": "know: Latin <i>cognoscere</i>",
-    "cognit": "known: Latin <i>cognitum</i>",
+    "cogn": "know: Latin <i>cognoscere</i>, to get to know",
+    "cognit": "known: from Latin <i>cognoscere</i>",
     "quaint": "known: Old French <i>cointe</i>, from Latin <i>cognitus</i>",
     "note": "a mark: Latin <i>nota</i>",
-    "not": "a mark, a notion: Latin <i>nota</i>, <i>notio</i>",
-    "notice": "notice: Latin <i>notitia</i>",
-    "noble": "known, famous: Latin <i>nobilis</i>",
+    "not": "know: from Latin <i>(g)n&omacr;scere</i>, to know",
+    "notice": "notice: from Latin <i>(g)n&omacr;scere</i>, to know",
+    "noble": "known, famous: Latin <i>n&omacr;bilis</i>",
     "norm": "a rule: Latin <i>norma</i>",
-    "narr": "tell: Latin <i>narrare</i>",
+    "narr": "tell: Latin <i>narr&amacr;re</i>, from <i>gn&amacr;rus</i>, knowing",
     "ignore": "not know: Latin <i>ignorare</i>",
     "ignor": "not know: Latin <i>ignorare</i>",
-    "gnos": "knowledge: Greek <i>gnōsis</i>",
-    "gnost": "knowing: Greek <i>gnōstos</i>, known",
+    "gnos": "knowledge: Greek <i>gn&omacr;sis</i>",
+    "gnost": "knowing: from Greek <i>gign&omacr;skein</i>, to know",
 }.items():
     ROOT_PARTS.setdefault(_k, _v)
 GNO = {
@@ -2249,8 +2258,10 @@ GNO = {
     "lead": "*gno- is a reconstructed root meaning to know (Watkins 1985). It came into English through Old English as <i>know</i> and "
             "<i>can</i>. Latin gave <i>cognition</i>, <i>notion</i>, <i>noble</i> and <i>narrate</i>. French gave <i>quaint</i>, and "
             "Greek gave <i>diagnosis</i>. <i>Note</i> and <i>norm</i> are often listed with them, but Watkins doubts the link.",
+    "watkins": "gno-",
+    "cite": "Forms and meanings in the headings: Watkins 1985, <i>gno-</i>, except where another source is named.",
     "drawn": ("recognition", "recognition, marked: re + cognit + ion, with the g of the root said"),
-    "sources": [("Calvert Watkins, <i>The American Heritage Dictionary of Indo-European Roots</i>, 1985, <i>gno-</i>", None),
+    "sources": [WSRC("gno-"),
                 ("Indo-European Lexicon, g&#768;en-, g&#768;n&omacr;-, after Pokorny", "https://lrc.la.utexas.edu/lex/master/0567"),
                 ("Etymonline, <i>known</i>", "https://www.etymonline.com/word/known"),
                 ("Etymonline, <i>acknowledge</i>", "https://www.etymonline.com/word/acknowledge"),
