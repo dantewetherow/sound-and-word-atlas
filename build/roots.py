@@ -37,7 +37,7 @@ def etym(word, slug):
 WATKINS = "Watkins 1985"
 def W(entries):
     """'leg-1' or 'ne; en' as a citation: Watkins 1985, *leg-1*; *ne*, *en*."""
-    return WATKINS + ", " + "; ".join(f"<i>{e.strip()}</i>" for e in entries.split(";"))
+    return WATKINS + ", " + "; ".join(re.sub(r"(\d)$", r"</i>\1<i>", f"<i>{e.strip()}") + "</i>" for e in entries.split(";")).replace("<i></i>", "")
 PART_SRC = {
     "col-": "kom",
     "e-": "eghs",
@@ -95,7 +95,7 @@ PART_SRC = {
 }
 def WSRC(entry, note=""):
     """Watkins 1985 as an item in a family's sources list."""
-    return (f"Calvert Watkins, ed., <i>The American Heritage Dictionary of Indo-European Roots</i> (Houghton Mifflin, 1985), <i>{entry}</i>{note}", "../credits.html")
+    return ("Calvert Watkins, ed., <i>The American Heritage Dictionary of Indo-European Roots</i> (Houghton Mifflin, 1985), " + re.sub(r"(\d)$", r"</i>\1", f"<i>{entry}") + ("" if entry[-1].isdigit() else "</i>") + f"{note}", "../credits.html")
 ROOT_SRC = {             # a root spelling whose gloss draws on more than its family's Watkins entry
     "leg": W("leg-1") + "; Wiktionary, <i>leg&omacr;</i>",
     "lect": W("leg-1") + "; <i>Oxford Latin Dictionary</i>, <i>leg&omacr;</i>",
@@ -414,7 +414,7 @@ LEG = {
             "Its Greek verb, <i>legein</i>, meant to gather and to speak (Watkins 1985). English has words from both. "
             "The name of this notation, <i>legomorphic</i>, is one of them. <a href=\"#lego-h\">How Latin and Greek poets used leg&omacr;</a>.",
     "watkins": "leg-1",
-    "cite": "Forms and meanings in the headings: Watkins 1985, <i>leg-1</i>, except where another source is named.",
+    "cite": "Forms and meanings in the headings: Watkins 1985, <i>leg-</i>1, except where another source is named.",
     "drawn": ("legomorphic", "legomorphic, marked: leg + o + morph + ic"),
     "sources": [WSRC("leg-1", ": the root, its Latin and Greek verbs, the law branch"),
                 ("Etymonline, *leg-", "https://www.etymonline.com/word/%2Aleg-"),
@@ -452,7 +452,7 @@ LEG = {
     "roads": ROADS, "clusters": CLUSTERS, "debated": LEG_DEBATED, "parts": PARTS, "root_parts": ROOT_PARTS,
     "students": ["collect", "select", "elect", "lesson", "legend", "logic", "dialogue"],
     "s_lead": "These words come from one old word that meant <i>gather</i>.",
-    "uc": "the headings and notes were checked against Watkins 1985, <i>leg-1</i>, on 30 November 2026. Details that his entry "
+    "uc": "the headings and notes were checked against Watkins 1985, <i>leg-</i>1, on 30 November 2026. Details that his entry "
           "does not give are cited to the source named beside them. Each word&rsquo;s own history is in its Etymonline entry. "
           "The words Watkins and Etymonline mark as uncertain (the law branch, and <i>legume</i>) are under Marginal or debated. "
           "Next: draw each word in the notation once its marking is ruled.",
@@ -790,7 +790,7 @@ SEM = {
             "same time. Greek has <i>homos</i>, same. <i>Some</i> comes from Old English, and <i>same</i> and <i>seem</i> from "
             "Old Norse (Watkins 1985). The family shows a spelling pattern: <i>assimilate</i> means to make like, and its double s is a prefix made like the next sound.",
     "watkins": "sem-1",
-    "cite": "Forms and meanings in the headings: Watkins 1985, <i>sem-1</i>, except where another source is named.",
+    "cite": "Forms and meanings in the headings: Watkins 1985, <i>sem-</i>1, except where another source is named.",
     "drawn": ("same", "same, marked"),
     "sources": [WSRC("sem-1"), WSRC("pel-3", ": <i>-plo-</i>, -fold, in <i>simplus</i>"),
                 ("Indo-European Lexicon, sem- (Linguistics Research Center, University of Texas at Austin), which follows Pokorny: the list this family is drawn from", "https://lrc.la.utexas.edu/lex/master/1686"),
@@ -830,7 +830,7 @@ SEM = {
     "uc": "the word list follows the Indo-European Lexicon, which follows Pokorny. It was checked on 10 November 2026 against Etymonline&rsquo;s list for the root, read in a copy of that dictionary. That list has <i>simulate</i>, <i>simulation</i>, "
           "<i>homophone</i> and <i>homonym</i>. <i>Simile</i> and <i>homograph</i> are in neither list and are here as "
           "plain kin of <i>similar</i> and <i>homophone</i>. On 30 November 2026 the headings and notes were checked against "
-          "Watkins 1985, <i>sem-1</i>. He gives <i>same</i> and <i>seem</i> as Old Norse, so the page no longer calls them inherited. "
+          "Watkins 1985, <i>sem-</i>1. He gives <i>same</i> and <i>seem</i> as Old Norse, so the page no longer calls them inherited. "
           "Next: decide whether the path needs a step for prefixes that change to match.",
     "label": "Root family: *sem-",
     "desc": "The root *sem-, one or same, and its family: similar, simple, single, assemble, resemble and same, with a lesson on assimilation: why assimilate, collect and accommodate double at the front.",
@@ -1186,7 +1186,7 @@ PER = {
             "the source of <i>fear</i> (Watkins 1985). Two words in the family, <i>experiment</i> and <i>experience</i>, have the same "
             "letters up to the i and different sounds for the e. This page explains both.",
     "watkins": "per-4",
-    "cite": "Forms and meanings in the headings: Watkins 1985, <i>per-4</i>, except where another source is named.",
+    "cite": "Forms and meanings in the headings: Watkins 1985, <i>per-</i>4, except where another source is named.",
     "drawn": ("experience", "experience, marked: ex + peri + ence, with the vault that makes the e long"),
     "sources": [WSRC("per-4"),
                 ("Wiktionary, Latin <i>experior</i>: ex- + <i>*perior</i>, try; fourth conjugation", "https://en.wiktionary.com/wiki/experior"),
@@ -1261,7 +1261,7 @@ PER = {
                 "In <b>pe</b>, the syllable is open, so the e spells its name.",
                 "Both words have an <b>i</b> after per. You can read them without knowing why it is there.",
                 "A <b>pirate</b> was someone who tried an attack. <b>Fear</b> is what you feel when danger is near. Same old word."],
-    "uc": "the headings and notes were checked against Watkins 1985, <i>per-4</i>, on 30 November 2026, with the other sources "
+    "uc": "the headings and notes were checked against Watkins 1985, <i>per-</i>4, on 30 November 2026, with the other sources "
           "named beside them. Next: check the vault from the i to the e in <i>experience</i> and <i>experiential</i> against <i>here</i> and <i>serious</i>.",
     "label": "Root family: *per-",
     "desc": "A word study of experiment and experience: the root *per-, to try or risk, and its family (expert, peril, pirate, empirical, fear), with why the e is short in one and long in the other, how the stress moves, and the history of the two words.",
@@ -1337,7 +1337,7 @@ SIGN = {
     "lead": "Latin <i>signum</i> meant an identifying mark, a sign. Watkins 1985 traces it to <i>*sekw-</i>, to follow: a "
             "&lsquo;standard that one follows&rsquo;. The spelling of <i>sign</i> keeps a letter it does not sound: the g, heard in "
             "<i>signal</i> and <i>signature</i>. It is the usual first example of English spelling keeping a part the same when its sound changes.",
-    "cite": "Forms and meanings in the headings: Watkins 1985, <i>sekw-1</i>, except where another source is named.",
+    "cite": "Forms and meanings in the headings: Watkins 1985, <i>sekw-</i>1, except where another source is named.",
     "drawn": ("sign", "sign, marked: the g in its cone"),
     "sources": [WSRC("sekw-1", ": Latin <i>signum</i>, identifying mark"),
                 ("Merriam-Webster, <i>seal</i>: Anglo-French <i>seal</i>, <i>sel</i>, from Latin <i>sigillum</i>, a diminutive of <i>signum</i>", "https://www.merriam-webster.com/dictionary/SEAL"),
@@ -1367,7 +1367,7 @@ SIGN = {
           "Linguistics</i> (2025) argues for follow again, on the sounds of <i>signum</i>&rsquo;s cousins in Oscan.",
           "The family on this page does not depend on the answer: every word in it is built on <i>sign</i>, a mark. For that "
           "reason this page treats sign as a base, not a root. If follow is right, <i>sign</i> shares a root with <i>sequence</i>, "
-          "<i>second</i> and <i>pursue</i> (Watkins 1985, <i>sekw-1</i>)."], []),
+          "<i>second</i> and <i>pursue</i> (Watkins 1985, <i>sekw-</i>1)."], []),
         ("saussure", "Signifier and signified",
          ["Ferdinand de Saussure built modern linguistics on this word. A linguistic sign, he said, has two sides, joined like the two sides of a sheet of paper. One is the <i>signifier</i>, the sound pattern; the other is the <i>signified</i>, the idea. His French "
           "words were <i>signifiant</i> and <i>signifi&eacute;</i>, the present and past forms of <i>signifier</i>, to signify.",
@@ -1382,7 +1382,7 @@ SIGN = {
                 "It stays so the words look like one family: sign, signal, signature, design.",
                 "When the g is silent, the i spells its name: s<b>i</b>gn, like f<b>i</b>nd.",
                 "A <b>seal</b> was a little sign pressed into wax. It lost its g long ago."],
-    "uc": "the headings and notes were checked against Watkins 1985, <i>sekw-1</i>, and Merriam-Webster on 30 November 2026. "
+    "uc": "the headings and notes were checked against Watkins 1985, <i>sekw-</i>1, and Merriam-Webster on 30 November 2026. "
           "The root is debated (see The root under signum). Next: the marks of <i>significant</i> and <i>signatory</i>.",
     "label": "Base family: sign",
     "desc": "The base sign, a mark, and its family: why sign keeps a g that signal and signature say, with design, assign, resign, designate, signify, significant and seal.",
@@ -1470,7 +1470,7 @@ STEG = {
           "Allen and Greenough give the rule: g before t became c (&sect;15.10).",
           "The same change is in other families on this site. Latin <i>legere</i>, to gather, has the past form <i>lectus</i> "
           "(<i>Oxford Latin Dictionary</i>): <i>legend</i> beside <i>collect</i>. Latin <i>regere</i>, to rule or guide, has <i>rectus</i> "
-          "(Watkins 1985, <i>reg-1</i>): <i>regent</i> beside <i>direct</i>. English borrowed the past forms, so the words built on them spell tect, lect and rect."],
+          "(Watkins 1985, <i>reg-</i>1): <i>regent</i> beside <i>direct</i>. English borrowed the past forms, so the words built on them spell tect, lect and rect."],
          [("protect", "pro + tect: covered in front"), ("detect", "de + tect: the cover taken off"), ("collect", "col + lect: the same change in *leg-")]),
         ("sound", "One part, and the sounds around it",
          ["The spelling of tect never changes in this family. Three sounds next to it do.",
@@ -1680,7 +1680,7 @@ AUG = {
             "English later added an h. Old English had <i>&emacr;acan</i>, to increase, and <i>weaxan</i>, to grow, the sources of "
             "<i>eke</i> and <i>wax</i> (Watkins 1985).",
     "watkins": "aug-1",
-    "cite": "Forms and meanings in the headings: Watkins 1985, <i>aug-1</i>, except where another source is named.",
+    "cite": "Forms and meanings in the headings: Watkins 1985, <i>aug-</i>1, except where another source is named.",
     "drawn": ("authority", "authority, marked: author + ity, with the beat on thor and the au weak"),
     "sources": [WSRC("aug-1"),
                 ("Wiktionary, <i>author</i>: Old French <i>autor</i>, from Latin <i>auctor</i>, from <i>auge&omacr;</i>; the h unetymological", "https://en.wiktionary.org/wiki/author"),
@@ -1721,7 +1721,7 @@ AUG = {
                 "Long ago, <b>author</b> had no h. Writers added it later.",
                 "An <b>auction</b> grows: the price goes up with each bid."],
     "uc": "the family follows Etymonline (<i>author</i>), the Indo-European Lexicon (*aug-) and Upward and Davidson, read on 28 "
-          "November 2026. The headings were checked against Watkins 1985, <i>aug-1</i>, on 30 November 2026. Next: <i>augur</i> and <i>inaugurate</i>, whose link to the root is less certain, and <i>auxiliary</i>.",
+          "November 2026. The headings were checked against Watkins 1985, <i>aug-</i>1, on 30 November 2026. Next: <i>augur</i> and <i>inaugurate</i>, whose link to the root is less certain, and <i>auxiliary</i>.",
     "label": "Root family: *aug-",
     "desc": "A family of author: the root *aug-, to increase, and author, authority, authorship, authorize, coauthor, augment and auction, with the h that came into author in the 1500s and the beat that moves in authority.",
 }
@@ -1803,7 +1803,7 @@ SKRIBH = {
     "watkins": "skr&imacr;bh-",
     "cite": "Forms and meanings in the headings: Watkins 1985, <i>skr&imacr;bh-</i>, except where another source is named.",
     "drawn": ("description", "description, marked: de + script + ion, with the t and the i of -ion spelling sh"),
-    "sources": [WSRC("skr&imacr;bh-", ": an extension of <i>sker-1</i>"),
+    "sources": [WSRC("skr&imacr;bh-", ": an extension of <i>sker-</i>1"),
                 ("Etymonline, <i>script</i>", "https://www.etymonline.com/word/script"),
                 ("Indo-European Lexicon, (s)ker- 4, after Pokorny", "https://lrc.la.utexas.edu/lex/master/1742"),
                 ("Merriam-Webster, <i>scribble</i>", "https://www.merriam-webster.com/dictionary/scribble"),
