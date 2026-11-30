@@ -548,9 +548,9 @@ def write(OUT, door_page, X):
 <h1><span class="t-only">Words</span><span class="s-only">Pick a word</span></h1>
 <p class="lead t-only">Type a word, then mark it yourself, read it or spell it.</p>
 </div></section>
-{section(default_mode="try", note=X["uc"]("a word is either marked, so it can be walked, or shown as a word sum only. Since 13 November 2026 about 2,800 common words of early reading are marked by rule and say so: their marks are a first pass for teachers to check, and some will be wrong."))}
+{section(default_mode="try", note=X["uc"]("a word is either marked, so it can be walked, or shown as a word sum only. Since 13 November 2026 about 2,800 common words of early reading are marked by rule, and say so. Their marks are a first pass for teachers to check, and some will be wrong."))}
 <section class="about t-only"><div class="wrap prose"><h2>How the walk works</h2>
-<p><b>Try it</b> puts the marks in the learner&rsquo;s hands. Pick a tool, then tap or swipe it onto the word: red for vowel letters, green for <i>sh</i>, <i>th</i> and <i>ch</i>, and every mark in the notation. The word&rsquo;s parts can be written as a word sum, or put back together.</p>
+<p><b>Try it</b> puts the marks in the learner&rsquo;s hands. Pick a tool, then tap or swipe it onto the word. There is red for vowel letters, green for <i>sh</i>, <i>th</i> and <i>ch</i>, and every mark in the notation. The word&rsquo;s parts can be written as a word sum, or put back together.</p>
 <p><b>Show ours</b> sets the site&rsquo;s marks underneath, only the kinds the learner has used, to talk about. Nothing is scored.</p>
 <p><b>Read it</b> starts from the word in plain letters and decodes. <b>Spell it</b> starts from the syllables, then the sounds, then the letters. Tap or swipe through either. Under the word is its sum: tap a part to see every word that shares it.</p>
 </div></section>

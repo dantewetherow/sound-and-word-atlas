@@ -78,7 +78,7 @@ def write(OUT, door_page, door_head, uc, X):
     F = FRY_COUNTS
     fry = f"""<section class="about" id="fry" aria-labelledby="fry-h"><div class="wrap prose">
 <h2 id="fry-h">Fry&rsquo;s Instant Words</h2>
-<p>Edward Fry&rsquo;s first 100 Instant Words overlap Dolch&rsquo;s heavily: {F["in_dolch"]} of them are among Dolch&rsquo;s 220 sight words, four more are Dolch nouns (<i>{"</i>, <i>".join(F["dolch_nouns"][:-1])}</i> and <i>{F["dolch_nouns"][-1]}</i>), and {F["neither"]} are on neither of his lists. Of the 100, {F["elp"]} are on the ELP lists, among them the three ELP words Dolch doesn&rsquo;t have: <i>{F["elp_only"][0]}</i>, <i>{F["elp_only"][1]}</i> and <i>{F["elp_only"][2]}</i>.</p>
+<p>Edward Fry&rsquo;s first 100 Instant Words overlap Dolch&rsquo;s heavily. {F["in_dolch"]} of them are among Dolch&rsquo;s 220 sight words. Four more are Dolch nouns (<i>{"</i>, <i>".join(F["dolch_nouns"][:-1])}</i> and <i>{F["dolch_nouns"][-1]}</i>), and {F["neither"]} are on neither of his lists. Of the 100, {F["elp"]} are on the ELP lists, among them the three ELP words Dolch doesn&rsquo;t have: <i>{F["elp_only"][0]}</i>, <i>{F["elp_only"][1]}</i> and <i>{F["elp_only"][2]}</i>.</p>
 <p>Fry&rsquo;s lists are still under copyright, so they aren&rsquo;t reproduced here and the site makes no Fry cards. Teacher Created Resources publishes them: <a href="{FRY_PUBLISHER}">Dr. Edward Fry</a>. The counts come from the first 100 as the <a href="{FRY_COUNTED}">Utah Education Network</a> prints them. Versions in circulation differ by a word or two, so some counts are ranges.</p>
 </div></section>"""
     door_page("connections", "Connections · Sounds and Words, Assembled", "How the path lines up with the word lists and programs schools already use.",
@@ -88,7 +88,7 @@ def write(OUT, door_page, door_head, uc, X):
 </div></section>
 {fry}
 <section class="about"><div class="wrap">
-{uc("next, a crosswalk for any program a school runs alongside the path, each built the same way: step by step, by the program&rsquo;s own numbers, in our own words.")}
+{uc("next, a crosswalk for any program a school runs alongside the path. Each is built the same way: step by step, by the program&rsquo;s own numbers, in our own words.")}
 </div></section>""")
 
     # ---- the UFLI crosswalk
@@ -148,13 +148,13 @@ def write(OUT, door_page, door_head, uc, X):
     body = f"""<section class="hero"><div class="wrap">
 <p class="eyebrow t-only">For teachers</p>
 <h1>UFLI Foundations</h1>
-<p class="lead">For schools that run UFLI Foundations: where its lessons meet the path, the mark to draw alongside each part of UFLI, and why the two orders differ.</p>
+<p class="lead">For schools that run UFLI Foundations. This page shows where its lessons meet the path and the mark to draw for each part of UFLI. It also explains why the two orders differ.</p>
 <p class="ufli-nav"><a href="#bands">Lesson by lesson, in sixteen bands</a> &middot; <a href="#why">Why the orders part</a> &middot; <a href="#coverage">Which words, how soon</a> &middot; <a href="#chart">The two orders side by side</a> &middot; <a href="#lessons">Every lesson</a> &middot; <a href="#steps">Every step</a></p>
-<p class="sub">{html.escape(D["made"])} UFLI asks that its materials be linked rather than copied (its <a href="{UFLI_COPYRIGHT}">copyright statement</a> says so), so its lesson names and word lists stay on its own site: its scope and sequence is in the <a href="{D["link"]}">UFLI Foundations Toolbox</a>.</p>
+<p class="sub">{html.escape(D["made"])} UFLI asks that its materials be linked rather than copied (see its <a href="{UFLI_COPYRIGHT}">copyright statement</a>). So its lesson names and word lists stay on its own site. Its scope and sequence is in the <a href="{D["link"]}">UFLI Foundations Toolbox</a>.</p>
 </div></section>
 <section class="about" id="bands" aria-labelledby="bd-h"><div class="wrap">
 <h2 id="bd-h">Lesson by lesson</h2>
-<p class="sub">UFLI&rsquo;s lessons in sixteen bands. Each band gives what UFLI teaches there, the mark to add, an example or two marked, the steps where the path meets it, and where the two part. Any word from UFLI&rsquo;s lessons can be looked up in <a href="walk.html">Words</a>.</p>
+<p class="sub">UFLI&rsquo;s lessons in sixteen bands. Each band gives what UFLI teaches there, the mark to add and an example or two marked. It also gives the steps where the path meets it, and where the two part. Any word from UFLI&rsquo;s lessons can be looked up in <a href="walk.html">Words</a>.</p>
 <div class="ubands">{"".join(cards)}</div>
 </div></section>
 <section class="about" id="why" aria-labelledby="why-h"><div class="wrap prose">
@@ -164,7 +164,7 @@ def write(OUT, door_page, door_head, uc, X):
 {coverage_html}
 <section class="about" id="chart" aria-labelledby="ch-h"><div class="wrap">
 <h2 id="ch-h">The two orders side by side</h2>
-<p class="sub">Each dot is a UFLI lesson (across) at the step of the path where it lands (down), with the sixteen bands shaded behind. Dots on the dashed line come in the same order in both programs; dots above it, the path gets to sooner, and dots below it, UFLI does.</p>
+<p class="sub">Each dot is a UFLI lesson (across) at the step of the path where it lands (down), with the sixteen bands shaded behind. Dots on the dashed line come in the same order in both programs. The path gets to dots above the line sooner, and UFLI gets to dots below it sooner.</p>
 {chart}
 <p class="sub">Some lessons land on more than one step, so they have more than one dot. Lessons with no dot are reviews, or have no step of their own.</p>
 </div></section>

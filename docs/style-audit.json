@@ -1,18 +1,4 @@
 {
- "ablaut.html": [
-  [
-   "L",
-   "page",
-   "When the past is spelled o-consonant-e, the -en form keeps the o and its vault: spoke, spoken ; broke, broken ; stole, stolen ; woke, woken ; wove, woven ; froze, frozen ; chose, chosen .",
-   "29 words (25 or fewer)"
-  ],
-  [
-   "L",
-   "page",
-   "There the -en form goes back to an i, and the i is short, behind a box where the consonant can double and without one where it can’t or doesn’t.",
-   "30 words (25 or fewer)"
-  ]
- ],
  "calls.html": [
   [
    "L",
@@ -171,80 +157,12 @@
    "27 words (25 or fewer)"
   ]
  ],
- "cards.html": [
-  [
-   "L",
-   "page",
-   "Printable cards with the plain word on the front and the coded word on the back: high-frequency words from the Early Literacy Profile (Central Okanagan) lists, all of Dolch’s sight words, and word sums for learners who have finished the ELP lists.",
-   "42 words (25 or fewer)"
-  ],
-  [
-   "L",
-   "page",
-   "Each card’s tag names its level and the ELP list that teaches the word, if one does, so you can set aside the cards a class has already met.",
-   "29 words (25 or fewer)"
-  ],
-  [
-   "L",
-   "page",
-   "The guide doesn't name a source for its lists; it says they were aligned with a phonics scope and sequence, keeping one word for each pattern.",
-   "26 words (25 or fewer)"
-  ]
- ],
- "connections.html": [
-  [
-   "L",
-   "page",
-   "Edward Fry’s first 100 Instant Words overlap Dolch’s heavily: 86 or 87 of them are among Dolch’s 220 sight words, four more are Dolch nouns ( day , time , water and way ), and about ten are on neither of his lists.",
-   "35 words (25 or fewer)"
-  ],
-  [
-   "L",
-   "page",
-   "(Under construction: next, a crosswalk for any program a school runs alongside the path, each built the same way: step by step, by the program’s own numbers, in our own words.)",
-   "31 words (25 or fewer)"
-  ]
- ],
  "constructions.html": [
   [
    "W",
    "page",
    "Open this page on the board : the words big, the notes hidden.",
    "“hidden”: a fact the reader hasn't met: state it"
-  ],
-  [
-   "L",
-   "page",
-   "Operator cards Fold-over tent cards for the nine modals (can, could, will, would, shall, should, may, might and must), marked on one face and blank on the other, plus three blank cards.",
-   "32 words (25 or fewer)"
-  ],
-  [
-   "L",
-   "page",
-   "Verb-system cards Added after the session: 53 tent cards for the words that orbit the verb (every form of be , have and do , the modals, not and the n’t contractions, the semi-modals, the endings and to ).",
-   "35 words (25 or fewer)"
-  ]
- ],
- "definitions.html": [
-  [
-   "L",
-   "page",
-   "A phoneme, a morpheme, or a transformation in spelling or sound: the pieces and changes a word is gathered from, and so the things the notation marks.",
-   "27 words (25 or fewer)"
-  ],
-  [
-   "L",
-   "page",
-   "In the grammar of legomorphics, a prime: one of the first categories a sentence is assembled from, such as the actor, the action and the acted-on.",
-   "26 words (25 or fewer)"
-  ]
- ],
- "derivations.html": [
-  [
-   "L",
-   "page",
-   "The site uses the Indo-European Lexicon of the Linguistics Research Center at the University of Texas at Austin, which lists the English words from each root, and Etymonline for the history of single words.",
-   "34 words (25 or fewer)"
   ]
  ],
  "explorations.html": [
@@ -253,50 +171,6 @@
    "page",
    "Open this page on the board : the words big, the notes hidden.",
    "“hidden”: a fact the reader hasn't met: state it"
-  ],
-  [
-   "L",
-   "page",
-   "(Under construction: next, the first contrast, hop and hope , built in full: their families marked, cards to print, a presentation for teachers and an exercise for learners.",
-   "27 words (25 or fewer)"
-  ]
- ],
- "letters.html": [
-  [
-   "L",
-   "page",
-   "Writing lines adds a top line, a dashed middle line and a baseline on the grid, with room below for the tails of g, j, p, q and y.",
-   "29 words (25 or fewer)"
-  ],
-  [
-   "L",
-   "page",
-   "Under a vowel, the first tap gives the short sound and the cup; the second, the long sound, which is the letter’s name, and the long mark.",
-   "27 words (25 or fewer)"
-  ],
-  [
-   "L",
-   "page",
-   "Typically , not sometimes : about four in five y’s in running English spell a vowel ( my, by, very, day, they ), and most of the rest are you and your .",
-   "28 words (25 or fewer)"
-  ],
-  [
-   "L",
-   "page",
-   "In a study of preschoolers taught letters for several weeks, those taught the names and the sounds together learned the letters’ names better than those taught only sounds, and learned at least as many sounds.",
-   "35 words (25 or fewer)"
-  ],
-  [
-   "L",
-   "page",
-   "The vowel names are their long sounds, so the alphabet song already gives the long vowels, and the sounds give the short ones: the first contrast on the path.",
-   "29 words (25 or fewer)"
-  ],
-  [
-   "L",
-   "page",
-   "Among 461 preschoolers, a child who knew a letter’s uppercase form was more than 16 times as likely to know its lowercase form, and lowercase letters that look like their capitals (c, o, s) were known best (Turnbull et al.",
-   "38 words (25 or fewer)"
   ]
  ],
  "lists/family-leg-check.html": [
@@ -409,36 +283,6 @@
    "page",
    "Open this page on the board : the words big, the notes hidden.",
    "“hidden”: a fact the reader hasn't met: state it"
-  ],
-  [
-   "L",
-   "page",
-   "A bar under letters that work as one unit, most of them spelling one sound: black for consonant units and for doubled letters, boxed or not, green for sh , th , ch and the ti of -tion , red for vowel units.",
-   "40 words (25 or fewer)"
-  ],
-  [
-   "L",
-   "page",
-   "Qu is the consonant unit with two sounds: the bar ties the q to the u it always comes with, and a circle under each letter counts the k and the w",
-   "32 words (25 or fewer)"
-  ],
-  [
-   "L",
-   "page",
-   "A dotted ring around a silent letter: the e of have , and a consonant that is said aloud in another form of its word, the g of sign ( signal ).",
-   "29 words (25 or fewer)"
-  ],
-  [
-   "L",
-   "page",
-   "A vowel spelling another vowel’s sound, with that sound written small over it: oo over the o of do , u over the o of come , ah over the a of want , ee over the y of happy .",
-   "37 words (25 or fewer)"
-  ],
-  [
-   "L",
-   "page",
-   "An arc from the letter that makes a vowel long back to it: a silent e , a y , a vowel in a dropped e ’s place, or an i before a vowel",
-   "32 words (25 or fewer)"
   ]
  ],
  "parts.html": [
@@ -453,18 +297,6 @@
    "page",
    "epi + logue → ‹w› words after the story",
    "“story”: history or etymology: give it"
-  ],
-  [
-   "L",
-   "page",
-   "Taught as -tion , the base loses its last letter and its family goes out of sight: ac isn’t the base, and act is: it is in actor , active and react .",
-   "30 words (25 or fewer)"
-  ],
-  [
-   "L",
-   "page",
-   "T and i together spell the sh sound, so the notation gives them one green bond bar across the seam, the t still black and the i still red.",
-   "29 words (25 or fewer)"
   ],
   [
    "W",
@@ -497,82 +329,12 @@
    "“story”: history or etymology: give it"
   ]
  ],
- "presentations.html": [
-  [
-   "L",
-   "page",
-   "They build a click at a time, the way the marks are taught, so they work for presenting to colleagues and for going through on your own.",
-   "27 words (25 or fewer)"
-  ],
-  [
-   "L",
-   "page",
-   "The first session starts with how many sounds a voice can make and how we write them down, works through sound circles and one letter, one beat, and ends with a learning loop to run with one learner this week.",
-   "40 words (25 or fewer)"
-  ],
-  [
-   "L",
-   "page",
-   "The 44 sounds and marking a word PDF, 2 pages, 319 KB Two sides: the 44 sounds of English, each with a key word marked, and how to mark a word by hand.",
-   "29 words (25 or fewer)"
-  ],
-  [
-   "L",
-   "page",
-   "Operator cards PDF, 3 pages, 40 KB Fold-over tent cards for the nine modals (can, could, will, would, shall, should, may, might and must), marked on one face and blank on the other, plus three blank cards.",
-   "35 words (25 or fewer)"
-  ],
-  [
-   "L",
-   "page",
-   "Verb-system cards PDF, 10 pages, 405 KB Added after the session: 53 tent cards for the words that orbit the verb (every form of be , have and do , the modals, not and the n’t contractions, the semi-modals, the endings and to ).",
-   "38 words (25 or fewer)"
-  ],
-  [
-   "L",
-   "page",
-   "Modal cards, first version PDF, 3 pages, 42 KB The first version of the operator cards, from 8 October: the nine modals as fold-over tent cards, plus three blank cards.",
-   "27 words (25 or fewer)"
-  ],
-  [
-   "L",
-   "page",
-   "Why the y of happy becomes i in happier , and why it stays in played , slyly and carrying : put the y back and read what you’ve written.",
-   "27 words (25 or fewer)"
-  ],
-  [
-   "L",
-   "page",
-   "When a vowel suffix joins a base that ends in a silent e , the old vowel letter goes and the new one takes its place, and its jobs: make , making .",
-   "30 words (25 or fewer)"
-  ],
-  [
-   "L",
-   "page",
-   "A count says otherwise: of the commonest words with a y , about three in a hundred begin with it, and nearly every other y spells a vowel.",
-   "27 words (25 or fewer)"
-  ],
-  [
-   "L",
-   "page",
-   "The deck shows the one place y is a consonant, its four vowel jobs ( my , happy , play , myth ), how y and i trade places, and a sort to try.",
-   "29 words (25 or fewer)"
-  ]
- ],
  "progressions.html": [
   [
    "W",
    "page",
    "Open this page on the board : the words big, the notes hidden.",
    "“hidden”: a fact the reader hasn't met: state it"
-  ]
- ],
- "roots/skribh.html": [
-  [
-   "L",
-   "page",
-   "Etymonline: “the original notion is of carving marks in stone, wood, etc.” The verbs keep scribe, and the nouns take script, from the past form scrīptus .",
-   "26 words (25 or fewer)"
   ]
  ],
  "sitemap.html": [
@@ -607,247 +369,11 @@
    "30 words (25 or fewer)"
   ]
  ],
- "steps/04.html": [
-  [
-   "L",
-   "page",
-   "(Under construction: the black bond bar, under consonant units such as qu , wh and ng , is used from early on the path but isn't named as a new mark until step 25.",
-   "31 words (25 or fewer)"
-  ]
- ],
- "steps/05.html": [
-  [
-   "L",
-   "page",
-   "(Under construction: the black bond bar, under consonant units such as qu , wh and ng , is used from early on the path but isn't named as a new mark until step 25.",
-   "31 words (25 or fewer)"
-  ]
- ],
- "steps/13.html": [
-  [
-   "L",
-   "page",
-   "(Under construction: step 19, a vowel that borrows a sound, may move up to follow this step, since every unit it uses is in place by here.",
-   "26 words (25 or fewer)"
-  ],
-  [
-   "L",
-   "page",
-   "(Under construction: the black bond bar, under consonant units such as qu , wh and ng , is used from early on the path but isn't named as a new mark until step 25.",
-   "31 words (25 or fewer)"
-  ]
- ],
- "steps/16.html": [
-  [
-   "L",
-   "page",
-   "none: a long first vowel has its long mark, and nothing sends it a vault; a short one takes the consonant into its syllable ( sev·en ); a weak one stays bare.",
-   "31 words (25 or fewer)"
-  ],
-  [
-   "L",
-   "page",
-   "Kearns (2020), whose example word for this pattern is tiger : with one consonant between two vowels, the first vowel of a two-syllable word is long 47% of the time, short 25% and weak 21%.",
-   "30 words (25 or fewer)"
-  ]
- ],
- "steps/19.html": [
-  [
-   "L",
-   "page",
-   "Its words turn up in reading from the start, and every unit it uses is in place by step 13, where the seam lets does be built as do + es .",
-   "29 words (25 or fewer)"
-  ]
- ],
- "steps/25.html": [
-  [
-   "L",
-   "page",
-   "A silent letter that is said aloud in another form of its word stands alone in a cone instead, so it keeps its place in both: the g of sign , said in signal",
-   "33 words (25 or fewer)"
-  ]
- ],
- "studies/spek.html": [
-  [
-   "L",
-   "slide 11",
-   "In Greek, the p and the k are the other way round: spec , scope .",
-   "14 words on a learner line (12 or fewer)"
-  ]
- ],
- "tents.html": [
-  [
-   "L",
-   "page",
-   "Keep the prefix and swap the root: each column is one prefix card, each row one root card, and each cell a common word that row makes.",
-   "27 words (25 or fewer)"
-  ],
-  [
-   "L",
-   "page",
-   "Some cells are the same root with an older meaning: remedy (re + med + y) is healing again; indict keeps a silent c and is said like invite .",
-   "27 words (25 or fewer)"
-  ]
- ],
  "ufli.html": [
   [
    "L",
    "page",
-   "For schools that run UFLI Foundations: where its lessons meet the path, the mark to draw alongside each part of UFLI, and why the two orders differ.",
-   "27 words (25 or fewer)"
-  ],
-  [
-   "L",
-   "page",
-   "UFLI asks that its materials be linked rather than copied (its copyright statement says so), so its lesson names and word lists stay on its own site: its scope and sequence is in the UFLI Foundations Toolbox .",
-   "37 words (25 or fewer)"
-  ],
-  [
-   "L",
-   "page",
-   "Each band gives what UFLI teaches there, the mark to add, an example or two marked, the steps where the path meets it, and where the two part.",
-   "28 words (25 or fewer)"
-  ],
-  [
-   "L",
-   "page",
-   "The mark: The vowel vault from the e to the vowel it makes long; the nice-nudge to a soft c or g; the cone without a vault in have .",
-   "29 words (25 or fewer)"
-  ],
-  [
-   "L",
-   "page",
-   "The path teaches one vault for all of them (step 9), and have and give just before it (step 8), so the exception and the rule sit side by side.",
-   "28 words (25 or fewer)"
-  ],
-  [
-   "L",
-   "page",
-   "The mark: tch and dge as the doubled ch and j, in a box after a short vowel; the long mark with no vault ( find ); a red circle under y; one swoop and one circle for le.",
-   "37 words (25 or fewer)"
-  ],
-  [
-   "L",
-   "page",
-   "The mark: The seam at each join; the block box for doubling; out with the old where the e drops; y turns to i at the seam.",
-   "27 words (25 or fewer)"
-  ],
-  [
-   "L",
-   "page",
-   "The prepositions ( it, in, on, up ), the pronouns ( I, me, my, he, she, we ) and the pointing words ( this, that, these, those ) are the grammar of every sentence a learner says and reads.",
-   "33 words (25 or fewer)"
-  ],
-  [
-   "L",
-   "page",
-   "Taught together from the start, they become regular, and the first contrast learners meet is the one the spelling system is built on: I and it , he and hen , no and not .",
-   "32 words (25 or fewer)"
-  ],
-  [
-   "L",
-   "page",
-   "Split at the meaning, it is act + ion , and the t belongs to the base, which is why it keeps turning up in actor and active .",
-   "26 words (25 or fewer)"
-  ],
-  [
-   "L",
-   "page",
-   "The path puts the vault, the box and the dropped e at steps 9, 14 and 15, so hoping and hopping are one system: the box blocks the vault, and the dropped e lets it through.",
-   "33 words (25 or fewer)"
-  ],
-  [
-   "L",
-   "page",
-   "Most heart words are regular once their step comes on the path ( could , both , learn ), or have a reason a learner can use ( said from say ; the o of son , month and love ); only a few are left to learn by heart.",
-   "42 words (25 or fewer)"
-  ],
-  [
-   "L",
-   "page",
-   "Both orders are systematic, and research doesn’t favour one systematic order over another: the National Reading Panel’s 38 phonics studies used about 19 different sequences, and they all worked.",
-   "27 words (25 or fewer)"
-  ],
-  [
-   "L",
-   "page",
-   "What can be counted is which of the words learners meet most each order lets them decode, and when: the 148 high-frequency words of the Early Literacy Profile (Central Okanagan) and Dolch’s 220.",
-   "31 words (25 or fewer)"
-  ],
-  [
-   "L",
-   "page",
-   "On Dolch’s lists the two are even at that point: his first lists have many closed words ( big, can, red, run ) that UFLI’s letter-by-letter order reaches as fast.",
-   "28 words (25 or fewer)"
-  ],
-  [
-   "L",
-   "page",
-   "By the time it finishes the first r-controlled units, UFLI has also taught open syllables in longer words, endings, consonant + le and long vowels before two consonants.",
-   "27 words (25 or fewer)"
-  ],
-  [
-   "L",
-   "page",
-   "The path teaches those after its r-controlled step (steps 13 to 18), so at that point UFLI reads 26 ELP words the path doesn’t yet, among them come , some , small , little , write , over , before , under , both , old .",
-   "34 words (25 or fewer)"
-  ],
-  [
-   "L",
-   "page",
-   "The difference is no longer order: it is the words the path teaches with a reason and UFLI teaches as heart words: the , to , you , said , two , into , who , again , any , could , would , from , walk , does , many , their , your , together , other .",
-   "41 words (25 or fewer)"
-  ],
-  [
-   "L",
-   "page",
-   "A word counts on the path from the step whose list has it, or from the latest step among the things it needs (its letters, units and marks), whichever is earlier.",
-   "31 words (25 or fewer)"
-  ],
-  [
-   "L",
-   "page",
-   "In UFLI it counts from the first lesson whose Roll and Read page uses it (UFLI leaves heart words off those pages), or from the latest lesson among the things it needs, whichever is earlier.",
-   "35 words (25 or fewer)"
-  ],
-  [
-   "L",
-   "page",
-   "On 1,907 words of five letters or fewer from the Roll and Read pages, placing by what a word needs gave the lesson UFLI first uses it in 88% of words, and within three lessons in 91%.",
-   "34 words (25 or fewer)"
-  ],
-  [
-   "L",
-   "page",
-   "Dots on the dashed line come in the same order in both programs; dots above it, the path gets to sooner, and dots below it, UFLI does.",
-   "27 words (25 or fewer)"
-  ]
- ],
- "walk.html": [
-  [
-   "L",
-   "page",
-   "Since 13 November 2026 about 2,800 common words of early reading are marked by rule and say so: their marks are a first pass for teachers to check, and some will be wrong.)",
-   "30 words (25 or fewer)"
-  ],
-  [
-   "L",
-   "page",
-   "Pick a tool, then tap or swipe it onto the word: red for vowel letters, green for sh , th and ch , and every mark in the notation.",
-   "27 words (25 or fewer)"
-  ]
- ],
- "word-lists.html": [
-  [
-   "L",
-   "page",
-   "Apart from and , is and it in kindergarten, the ELP’s only short-vowel words are on its Digraphs list, so it seems to leave the rest to phonics lessons.",
-   "28 words (25 or fewer)"
-  ],
-  [
-   "L",
-   "page",
-   "The silent e list pulls five , gave , made , these , those , use and write into grade 1 from Dolch’s second grade, while the diphthong list holds 10 early words such as how , round and down back to grade 2.",
+   "It is the words the path teaches with a reason and UFLI teaches as heart words: the , to , you , said , two , into , who , again , any , could , would , from , walk , does , many , their , your , together , other .",
    "35 words (25 or fewer)"
   ]
  ]

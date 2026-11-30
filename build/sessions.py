@@ -24,23 +24,23 @@ DECKS = [{
     "previews": [1, 5, 6, 14],
     "about": ("This is not a program. It&rsquo;s an exploration of ways to provide access, and an invitation to experiment "
               "with our methods and synthesize our understandings. The first session starts with how many sounds a voice can "
-              "make and how we write them down, works through sound circles and one letter, one beat, and ends with a "
+              "make and how we write them down. It works through sound circles and one letter, one beat. It ends with a "
               "learning loop to run with one learner this week."),
     # The handouts given out with it, built by build_handouts.py into docs/sessions/handouts/: (file, title, what it is)
     "handouts": [
         ("sounds-and-marks-key", "The 44 sounds and marking a word",
-         "Two sides: the 44 sounds of English, each with a key word marked, and how to mark a word by hand."),
+         "Two sides. One has the 44 sounds of English, each with a key word marked. The other shows how to mark a word by hand."),
         ("operator-cards", "Operator cards",
-         "Fold-over tent cards for the nine modals (can, could, will, would, shall, should, may, might and must), "
-         "marked on one face and blank on the other, plus three blank cards."),
+         "Fold-over tent cards for the nine modals: can, could, will, would, shall, should, may, might and must. "
+         "Each is marked on one face and blank on the other. Three blank cards are included."),
         ("operator-cards-instructions", "Using the operator cards",
          "Making the cards, running a loop, and marking a word by hand."),
         ("sentence-cards", "Sentence cards",
          "A demonstration set of 48 tent cards about reading and writing. Stand up an actor, an operator and an action, "
          "then move the operator to the front to turn the statement into a question."),
         ("verb-system-cards", "Verb-system cards",
-         "Added after the session: 53 tent cards for the words that orbit the verb (every form of <i>be</i>, <i>have</i> and "
-         "<i>do</i>, the modals, <i>not</i> and the <i>n&rsquo;t</i> contractions, the semi-modals, the endings and <i>to</i>). "
+         "Added after the session: 53 tent cards for the words that go with the verb. They are every form of <i>be</i>, <i>have</i> and "
+         "<i>do</i>, the modals, <i>not</i> and the <i>n&rsquo;t</i> contractions, the semi-modals, the endings and <i>to</i>. "
          "The first page says which words can move to the front to make a question and gives flips to try."),
         ("action-cards", "Action cards",
          "70 tent cards for the actions: the verbs in Dolch&rsquo;s 1936 sight vocabulary, less the ones "
@@ -49,7 +49,7 @@ DECKS = [{
          "107 tent cards for actors and the acted-on: twelve personal pronouns and Dolch&rsquo;s 95 nouns. "
          "The first page lists them and gives flips to try."),
         ("modal-cards", "Modal cards, first version",
-         "The first version of the operator cards, from 8 October: the nine modals as fold-over tent cards, plus three blank cards. "
+         "The first version of the operator cards, from 8 October. It has the nine modals as fold-over tent cards, and three blank cards. "
          "It boxes a doubled letter, like the <i>ll</i> of <i>will</i>, where the operator cards put a bar under it."),
         ("modal-cards-instructions", "Using the modal cards", "The instruction sheet that went with them."),
     ],
@@ -58,7 +58,7 @@ DECKS = [{
     "title": "Y to i at the seam",
     "kicker": "For teachers",
     "previews": [1, 5, 8, 10],
-    "about": ("Why the <i>y</i> of <i>happy</i> becomes <i>i</i> in <i>happier</i>, and why it stays in <i>played</i>, <i>slyly</i> "
+    "about": ("Why the <i>y</i> of <i>happy</i> becomes <i>i</i> in <i>happier</i>. Why it stays in <i>played</i>, <i>slyly</i> "
               "and <i>carrying</i>: put the <i>y</i> back and read what you&rsquo;ve written. It builds a click at a time, with the words "
               "marked in the notation, and sits on step 29 of the path."),
 }, {
@@ -66,8 +66,8 @@ DECKS = [{
     "title": "Out with the old, in with the new",
     "kicker": "For teachers",
     "previews": [1, 4, 6, 9],
-    "about": ("When a vowel suffix joins a base that ends in a silent <i>e</i>, the old vowel letter goes and the new one takes "
-              "its place, and its jobs: <i>make</i>, <i>making</i>. The deck shows when the <i>e</i> stays instead "
+    "about": ("When a vowel suffix joins a base that ends in a silent <i>e</i>, the e goes. The suffix&rsquo;s vowel takes "
+              "its place and its jobs: <i>make</i>, <i>making</i>. The deck shows when the <i>e</i> stays instead "
               "(<i>hopeless</i>, <i>noticeable</i>, <i>seeing</i>), then follows the same join through stacked suffixes: "
               "<i>educate</i>, <i>education</i>, <i>educational</i>. It sits on step 15 of the path."),
 }, {
@@ -75,10 +75,10 @@ DECKS = [{
     "title": "A, E, I, O, U and typically Y",
     "kicker": "For teachers",
     "previews": [1, 3, 6, 8],
-    "about": ("The saying is &ldquo;and sometimes y&rdquo;. A count says otherwise: of the commonest words with a <i>y</i>, about "
+    "about": ("The saying is &ldquo;and sometimes y&rdquo;. A count shows otherwise. Of the commonest words with a <i>y</i>, about "
               "three in a hundred begin with it, and nearly every other <i>y</i> spells a vowel. The deck shows the one place "
-              "<i>y</i> is a consonant, its four vowel jobs (<i>my</i>, <i>happy</i>, <i>play</i>, <i>myth</i>), how <i>y</i> and "
-              "<i>i</i> trade places, and a sort to try."),
+              "<i>y</i> is a consonant and its four vowel jobs (<i>my</i>, <i>happy</i>, <i>play</i>, <i>myth</i>). It also shows how <i>y</i> and "
+              "<i>i</i> trade places, and has a sort to try."),
 }]
 
 
@@ -138,7 +138,7 @@ def write(OUT, page, header, footer):
 <section class="hero"><div class="wrap">
 <p class="eyebrow">Presentations</p>
 <h1>Presentations for teachers</h1>
-<p class="lead">Slide decks from a staff series on Legomorphic Notation, and decks on single concepts. They build a click at a time, the way the marks are taught, so they work for presenting to colleagues and for going through on your own.</p>
+<p class="lead">Slide decks from a staff series on Legomorphic Notation, and decks on single concepts. They build a click at a time, the way the marks are taught. They work for presenting to colleagues and for going through on your own.</p>
 <p class="sub">For learners, see the <a href="studies.html">word studies</a>: a family of words built a piece at a time, with teacher&rsquo;s notes along the bottom.</p>
 </div></section>
 <section class="about" aria-label="Decks"><div class="wrap"><div class="decks">

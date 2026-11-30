@@ -165,11 +165,11 @@ def write(OUT, page, header, footer, X):
 {sec("Joins that change something", "proc", [card("proc", p, m, r, "", l) for p, m, r, l in PROCESSES], "Stand one of these at the seam where the join changes a letter. Out with the old, in with the new is the first.")}
 <section class="about noprint" id="swap"><div class="wrap">
 <h2>Which rows make words</h2>
-<p class="sub">Keep the prefix and swap the root: each column is one prefix card, each row one root card, and each cell a common word that row makes. The number beside a root is how many prefixes it takes. An empty cell is a row that makes no common word, or none we found: worth testing with a dictionary.</p>
+<p class="sub">Keep the prefix and swap the root. Each column is one prefix card and each row one root card. Each cell is a common word that the two make. The number beside a root is how many prefixes it takes. An empty cell is a row that makes no common word, or none we found: worth testing with a dictionary.</p>
 {grid(PRE_COLS, PRE_GRID, ROOTS)}
 <p class="sub">Now keep the suffix. A cell may need a prefix too, or more than one join: <i>il + lumin + at(e) + ion</i>.</p>
 {grid(SUF_COLS, SUF_GRID, ROOTS)}
-<p class="sub"><sup>*</sup> A join the process cards don&rsquo;t cover: <i>ex + spect</i> drops its s (<i>expect</i>), and sub- turns to sup- and sus- (<i>support</i>, <i>suspect</i>). A good one to puzzle over. Some cells are the same root with an older meaning: <i>remedy</i> (re + med + y) is healing again; <i>indict</i> keeps a silent c and is said like <i>invite</i>.</p>
+<p class="sub"><sup>*</sup> A join the process cards don&rsquo;t cover: <i>ex + spect</i> drops its s (<i>expect</i>), and sub- turns to sup- and sus- (<i>support</i>, <i>suspect</i>). A good one to puzzle over. Some cells are the same root with an older meaning: <i>remedy</i> (re + med + y) is healing again. <i>Indict</i> keeps a silent c and is said like <i>invite</i>.</p>
 </div></section>
 {sets}
 <section class="about noprint"><div class="wrap prose">

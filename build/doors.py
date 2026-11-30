@@ -352,7 +352,7 @@ def write(OUT, page, header, footer, X):
 </div></section>
 <section class="about" aria-labelledby="next-h"><div class="wrap">
 <h2 id="next-h" class="t-only">Coming next</h2>
-{uc("next, the first contrast, <i>hop</i> and <i>hope</i>, built in full: their families marked, cards to print, a presentation for teachers and an exercise for learners. Then more families and contrasts, and a page for every word.")}
+{uc("next, the first contrast, <i>hop</i> and <i>hope</i>, built in full. That means their families marked, cards to print, a presentation for teachers and an exercise for learners. Then more families and contrasts, and a page for every word.")}
 <p class="t-only">For word sums now, the <a href="cards.html#word-sums">grade 3 word sum cards</a> take high-frequency words apart at their seams.</p>
 <p class="s-only s-soon">More words to take apart are coming soon.</p>
 <p><a href="parts.html">Every word that&rsquo;s taken apart, by its parts</a>.</p>
@@ -422,7 +422,7 @@ def write(OUT, page, header, footer, X):
 {groups}
 <section class="about t-only"><div class="wrap prose">
 <h2>Sources</h2>
-<p>Most of the roots are reconstructed Proto-Indo-European roots, marked with an asterisk. The site uses the <a href="https://lrc.la.utexas.edu/lex">Indo-European Lexicon</a> of the Linguistics Research Center at the University of Texas at Austin, which lists the English words from each root, and <a href="https://www.etymonline.com">Etymonline</a> for the history of single words. Its grouping of roots by meaning, after Carl Darling Buck&rsquo;s 1949 dictionary of synonyms, is at <a href="https://lrc.la.utexas.edu/lex/semantic">Indo-European Lexicon: semantic fields</a>.</p>
+<p>Most of the roots are reconstructed Proto-Indo-European roots, marked with an asterisk. Each family is checked against Calvert Watkins&rsquo;s <i>American Heritage Dictionary of Indo-European Roots</i> (1985; see <a href="credits.html">Credits</a>). The <a href="https://lrc.la.utexas.edu/lex">Indo-European Lexicon</a> (University of Texas at Austin) lists the English words from each root. <a href="https://www.etymonline.com">Etymonline</a> gives the history of single words. Its grouping of roots by meaning, after Carl Darling Buck&rsquo;s 1949 dictionary of synonyms, is at <a href="https://lrc.la.utexas.edu/lex/semantic">Indo-European Lexicon: semantic fields</a>.</p>
 </div></section>""")
 
     # Instructions and Explanations: teachers' doors, leading to the pages that are already here.

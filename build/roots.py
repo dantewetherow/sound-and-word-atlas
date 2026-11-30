@@ -1795,9 +1795,9 @@ SKRIBH = {
     "slug": "skribh", "root": "*skribh-", "gloss": "to cut, to separate, to sift", "kind": "a root family",
     "h1_s": "*skribh- means &lsquo;to cut&rsquo;",
     "lead": "A Proto-Indo-European root meaning to cut, separate, sift. Watkins 1985 gives it as an extension of <i>*sker-</i>, to cut. "
-            "Latin <i>scr&imacr;bere</i> meant to scratch, to incise, to write (Watkins 1985). Etymonline: &ldquo;the original notion is of carving "
-            "marks in stone, wood, etc.&rdquo; The verbs keep scribe, and the nouns take script, from the past form <i>scr&imacr;ptus</i>. "
-            "<i>Scribble</i> came from Medieval Latin <i>scr&imacr;bill&amacr;re</i> (Merriam-Webster).",
+            "Latin <i>scr&imacr;bere</i> meant to scratch, to incise, to write (Watkins 1985). In English the verbs keep scribe, and the nouns take script, from the past form <i>scr&imacr;ptus</i>. "
+            "<i>Scribble</i> came from Medieval Latin <i>scr&imacr;bill&amacr;re</i> (Merriam-Webster). Etymonline: &ldquo;the original notion is of carving "
+            "marks in stone, wood, etc.&rdquo;",
     "watkins": "skr&imacr;bh-",
     "cite": "Forms and meanings in the headings: Watkins 1985, <i>skr&imacr;bh-</i>, except where another source is named.",
     "drawn": ("description", "description, marked: de + script + ion, with the t and the i of -ion spelling sh"),

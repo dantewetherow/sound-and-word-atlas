@@ -211,8 +211,8 @@ def write(OUT, page, header, footer, svg_of, KEY, LW):
 <dl class="defs">
 <div class="def" id="def-legomorph"><dt>legomorph <span class="pos">noun</span> <span class="pron">/ˈlɛɡoʊˌmɔrf/</span></dt>
 <dd><ol class="senses">
-<li>A phoneme, a morpheme, or a transformation in spelling or sound: the pieces and changes a word is gathered from, and so the things the notation marks. <span class="eg">In <i>note</i> the legomorphs are its three phonemes, its one morpheme, and a transformation: the silent <i>e</i> reaching back to make the <i>o</i> long.</span></li>
-<li>In the grammar of legomorphics, a prime: one of the first categories a sentence is assembled from, such as the actor, the action and the acted-on.</li>
+<li>A phoneme, a morpheme, or a transformation in spelling or sound. These are the pieces and changes a word is gathered from, and the things the notation marks. <span class="eg">In <i>note</i> the legomorphs are its three phonemes, its one morpheme, and a transformation: the silent <i>e</i> marks the <i>o</i> long.</span></li>
+<li>In the grammar of legomorphics, a prime. Primes are the first categories a sentence is assembled from, such as the actor, the action and the acted-on.</li>
 </ol>
 <figure class="mascot"><div class="pair">{note_marked}<span class="to" aria-hidden="true">&rarr;</span>{note_lifted}</div>
 <figcaption>Note: <i>note</i> with its letters lifted out and the gap they leave closed, so its legomorphs stand on their own. The three circles are its phonemes, and the vault from the silent <i>e</i> in its cone to the bar over the <i>o</i> is its transformation.</figcaption></figure>

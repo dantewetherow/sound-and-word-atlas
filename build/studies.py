@@ -1893,7 +1893,7 @@ def spek_deck():
 <div class="pair" style="margin-top:0;gap:40px 60px;flex-wrap:wrap">{word("spectacle", 100)}{word("spectator", 100)}{word("telescope", 100)}{word("microscope", 100)}</div>
 <p class="lede" data-s="1">A spectacle is a thing to look at. A spectator looks.</p>
 <p class="lede" data-s="2">A telescope looks far. A microscope looks at small things.</p>
-<p class="q" data-s="3">In Greek, the p and the k are the other way round: <b>spec</b>, <b>scope</b>.</p>""",
+<p class="q" data-s="3">In Greek, the p and k swap places: <b>spec</b>, <b>scope</b>.</p>""",
             "<i>Scope</i> comes from the same root through Greek <i>skopein</i>, to see (Watkins 1985). Say spec and scope and listen for the "
             "p and the k changing places. <i>Tele</i> is far and <i>micro</i> is small.", steps=3)
 

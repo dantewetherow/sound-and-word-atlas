@@ -56,13 +56,13 @@ JOINS = [
 LESSONS = {
     "-ion": ("It&rsquo;s -ion, not -tion", [
         "The t in <i>action</i> belongs to <i>act</i>. The suffix is <b>-ion</b>: act + ion, collect + ion, product + ion. "
-        "Taught as <i>-tion</i>, the base loses its last letter and its family goes out of sight: <i>ac</i> isn&rsquo;t the base, "
-        "and <i>act</i> is: it is in <i>actor</i>, <i>active</i> and <i>react</i>.",
+        "Taught as <i>-tion</i>, the base loses its last letter, and its family can&rsquo;t be seen. <i>Ac</i> isn&rsquo;t the base. "
+        "<i>Act</i> is: it is in <i>actor</i>, <i>active</i> and <i>react</i>.",
         "This is also why the letter before it varies. It is the base&rsquo;s own letter: t in act + ion, s in discuss + ion and "
         "tens(e) + ion. A speller who finds the base can see which letter to write. A speller who memorizes <i>-tion</i> and "
         "<i>-sion</i> as endings has to guess.",
         "What the i does is join the letter before it. T and i together spell the sh sound, so the notation gives them one "
-        "green bond bar across the seam, the t still black and the i still red. In <i>opinion</i> and <i>union</i> the i "
+        "green bond bar across the seam. The t stays black and the i stays red. In <i>opinion</i> and <i>union</i> the i "
         "spells the y sound instead, and nothing before it changes.",
         "Where a verb ends in <i>-ate</i>, the longer ending is two parts with the e dropped: educat(e) + ion, "
         "notat(e) + ion. Where there is no such verb, as in inform + ation, English uses <i>-ation</i> whole.",

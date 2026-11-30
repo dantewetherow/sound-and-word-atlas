@@ -463,11 +463,11 @@
    "title": "Open and closed in longer words",
    "band": "Single vowels",
    "words_md": "one part, long: *tiger, paper, open, robot*; one part, short: *seven, lemon, robin*; two parts: *music, basic, today, around*; contrast *even/seven, robot/robin, tiger/river, silent/silly*",
-   "marks": "none: a long first vowel has its long mark, and nothing sends it a vault; a short one takes the consonant into its syllable (*sev·en*); a weak one stays bare. Where a suffix took a dropped *e*'s place, its vowel sends the vault: *mus(e) + ic*",
+   "marks": "none. A long first vowel has its long mark and no vault. A short one takes the consonant into its syllable (*sev·en*). A weak one stays bare. Where a suffix took a dropped *e*'s place, its vowel sends the vault: *mus(e) + ic*",
    "kernel_md": "none",
    "carney": "In a vowel-consonant-vowel run the first vowel is often short, and hard to predict without stress, p. 275; open syllables, p. 134",
    "move": "Try the first vowel long, then short, then weak. Keep the one that makes a word you know, then mark it.",
-   "research": "Kearns (2020), whose example word for this pattern is *tiger*: with one consonant between two vowels, the first vowel of a two-syllable word is long 47% of the time, short 25% and weak 21%. In longer words it is long only 19% of the time. The vowel matters: *u* is usually long (84%), and *e* is long only 18% of the time and weak 60%.",
+   "research": "Kearns (2020); his example word for this pattern is *tiger*. With one consonant between two vowels, the first vowel of a two-syllable word is long 47% of the time, short 25% and weak 21%. In longer words it is long only 19% of the time. The vowel matters: *u* is usually long (84%), and *e* is long only 18% of the time and weak 60%.",
    "parts": [
     "a-"
    ],
@@ -670,7 +670,7 @@
    "title": "Silent letters join their unit",
    "band": "More units",
    "words_md": "*know, knee, knife, write, wrong, lamb, climb, two*; contrast *knot/not, wrap/rap, sign/signal*",
-   "marks": "black bond bar for a consonant unit. A silent letter that is said aloud in another form of its word stands alone in a cone instead, so it keeps its place in both: the *g* of *sign*, said in *signal*",
+   "marks": "black bond bar for a consonant unit. A silent letter that is said aloud in another form of its word stands alone in a cone instead. So it keeps its place in both: the *g* of *sign*, said in *signal*",
    "kernel_md": "none",
    "carney": "*kn* and *mb* as units, p. 41; inert and empty letters, pp. 41–42; the *w* of *wring*, p. 44",
    "words": [

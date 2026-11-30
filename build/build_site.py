@@ -244,12 +244,12 @@ UC_OPEN = {
       "November 2026); whether *ow* takes a mark to tell its two sounds apart is still open. Next: decide, then redraw "
       "the words that change."},
  "Step 19 could move up": {
-  19: "this step may move up to follow step 13. Its words turn up in reading from the start, and every unit it uses is in "
+  19: "this step may move up to follow step 13. Its words turn up in reading from the start. Every unit it uses is in "
       "place by step 13, where the seam lets *does* be built as *do* + *es*. Next: decide where it sits in the path.",
-  13: "step 19, a vowel that borrows a sound, may move up to follow this step, since every unit it uses is in place by "
+  13: "step 19, a vowel that borrows a sound, may move up to follow this step. Every unit it uses is in place by "
       "here. Next: decide where it sits in the path."},
  "The black bond bar": {
-  **{n: "the black bond bar, under consonant units such as *qu*, *wh* and *ng*, is used from early "
+  **{n: "the black bond bar goes under consonant units such as *qu*, *wh* and *ng*. It is used from early "
         "on the path but isn't named as a new mark until step 25. Next: decide whether to name it at step 5." for n in (4, 5, 13)},
   25: "the black bond bar is named as a new mark here, but *qu*, *wh* and *ng* take it from earlier steps. Next: decide "
       "whether to name it at step 5 instead."},
@@ -414,13 +414,13 @@ KEY = [("Sound circle", "One circle under each sound: red for a vowel sound, bla
        ("Syllable swoop", "One swoop under each syllable", "happy", "swoop"),
        ("Short mark", "A cup over a vowel that keeps its short sound", "get", "short"),
        ("Long mark", "A bar over a vowel that spells its name", "go", "long"),
-       ("Bond bar", "A bar under letters that work as one unit, most of them spelling one sound: black for consonant units and for doubled letters, boxed or not, green for <em>sh</em>, <em>th</em>, <em>ch</em> and the <em>ti</em> of <em>-tion</em>, red for vowel units. The letters keep their own colours. <em>Qu</em> is the consonant unit with two sounds: the bar ties the <em>q</em> to the <em>u</em> it always comes with, and a circle under each letter counts the <em>k</em> and the <em>w</em>", "teaching", "bond"),
+       ("Bond bar", "A bar under letters that work as one unit, most of them spelling one sound. It is black for consonant units and doubled letters, boxed or not. It is green for <em>sh</em>, <em>th</em>, <em>ch</em> and the <em>ti</em> of <em>-tion</em>, and red for vowel units. The letters keep their own colours. <em>Qu</em> is the consonant unit with two sounds. The bar ties the <em>q</em> to the <em>u</em> it always comes with, and a circle under each letter counts the <em>k</em> and the <em>w</em>", "teaching", "bond"),
        ("R-controlled unit", "A red bar under a vowel and its <em>r</em>, with the vowel red, the <em>r</em> black and one circle", "car", "r"),
        ("Block box", "A box around the vowel protector at work: a pair or cluster with a vowel after it, which it stops from reaching back. A pair keeps its bond bar when the box comes; a cluster has none", "hopping", "box"),
-       ("Cone of silence", "A dotted ring around a silent letter: the <em>e</em> of <em>have</em>, and a consonant that is said aloud in another form of its word, the <em>g</em> of <em>sign</em> (<em>signal</em>). Other silent consonants join their unit: the <em>kn</em> of <em>knife</em>. &ldquo;All letters are &lsquo;silent&rsquo;, but some are more silent than others&rdquo; (Carney 1994: 40): the <em>g</em> of <em>sign</em> speaks up in <em>signal</em>", "have", "cone"),
+       ("Cone of silence", "A dotted ring around a silent letter: the <em>e</em> of <em>have</em>. It also rings a consonant said aloud in another form of its word: the <em>g</em> of <em>sign</em> (<em>signal</em>). Other silent consonants join their unit: the <em>kn</em> of <em>knife</em>. &ldquo;All letters are &lsquo;silent&rsquo;, but some are more silent than others&rdquo; (Carney 1994: 40). The <em>g</em> of <em>sign</em> is said in <em>signal</em>", "have", "cone"),
        ("Schwa", "A small ə over a vowel said weakly, one for the whole unit: the <em>a</em> of <em>about</em>, the <em>ou</em> of <em>famous</em>. The symbol is Johann Andreas Schmeller&rsquo;s, from his work on Bavarian speech in the 1820s", "about", "schwa"),
-    ("Borrowed sound", "A vowel spelling another vowel&rsquo;s sound, with that sound written small over it: <em>oo</em> over the <em>o</em> of <em>do</em>, <em>u</em> over the <em>o</em> of <em>come</em>, <em>ah</em> over the <em>a</em> of <em>want</em>, <em>ee</em> over the <em>y</em> of <em>happy</em>. The oo of <em>book</em> and <em>put</em> is written <em>&#650;</em>, the International Phonetic Alphabet&rsquo;s letter for it, so it isn&rsquo;t read as the oo of <em>moon</em>. After Romalda Spalding&rsquo;s marking (1957), which numbers a letter&rsquo;s sounds over it", "do", "says"),
-    ("Vowel vault", "An arc from the letter that makes a vowel long back to it: a silent <em>e</em>, a <em>y</em>, a vowel in a dropped <em>e</em>&rsquo;s place, or an <em>i</em> before a vowel", "make", "vault"),
+    ("Borrowed sound", "A vowel spelling another vowel&rsquo;s sound has that sound written small over it. Examples: <em>oo</em> over the <em>o</em> of <em>do</em>, <em>u</em> over the <em>o</em> of <em>come</em>, <em>ah</em> over the <em>a</em> of <em>want</em>, <em>ee</em> over the <em>y</em> of <em>happy</em>. The oo of <em>book</em> and <em>put</em> is written <em>&#650;</em>, the International Phonetic Alphabet&rsquo;s letter for it, so it isn&rsquo;t read as the oo of <em>moon</em>. After Romalda Spalding&rsquo;s marking (1957), which numbers a letter&rsquo;s sounds over it", "do", "says"),
+    ("Vowel vault", "An arc to a vowel from the letter that makes it long. That letter is a silent <em>e</em>, a <em>y</em>, a vowel in a dropped <em>e</em>&rsquo;s place, or an <em>i</em> before a vowel", "make", "vault"),
        ("Nice-nudge", "A small arc under the letters from <em>e</em>, <em>i</em> or <em>y</em> to the <em>c</em> or <em>g</em> it softens", "nice", "nudge"),
        ("Blocked vault", "A half-arc that ends in a red X where a box stops the vault", "getting", "bv"),
        ("Morpheme seam", "A dotted line between morphemes", "going", "seam")]
@@ -532,7 +532,7 @@ if ELP_FILE.exists() and all((OUT / "cards" / f).exists() for f, *_ in CARD_SETS
         dolch_html = f"""
 <section class="about" id="dolch" aria-labelledby="dolch-h"><div class="wrap">
 <h2 id="dolch-h">Dolch sight words</h2>
-<p class="sub">All {n_d} of E. W. Dolch&rsquo;s sight words (1936), one set for each of his levels, and a sixth set for his {n_n} nouns, 10 to a page. Each card&rsquo;s tag names its level and the ELP list that teaches the word, if one does, so you can set aside the cards a class has already met. <a href="word-lists.html">Where the ELP words come from</a> shows how the two lists line up.</p>
+<p class="sub">All {n_d} of E. W. Dolch&rsquo;s sight words (1936), one set for each of his levels, and a sixth set for his {n_n} nouns, 10 to a page. Each card&rsquo;s tag names its level, and the ELP list that teaches the word if one does. You can set aside the cards a class has already met. <a href="word-lists.html">Where the ELP words come from</a> shows how the two lists line up.</p>
 <div class="cols">{''.join(dtiles)}</div>
 </div></section>"""
     # The gym's word cards (build_gym_word_cards.py): every word the gymnasium uses, a set for each step (17 November 2026).
@@ -554,7 +554,7 @@ if ELP_FILE.exists() and all((OUT / "cards" / f).exists() for f, *_ in CARD_SETS
 <section class="hero"><div class="wrap">
 <p class="eyebrow">Downloads</p>
 <h1>Word cards</h1>
-<p class="lead">Printable cards with the plain word on the front and the coded word on the back: high-frequency words from the Early Literacy Profile (Central Okanagan) lists, all of Dolch&rsquo;s sight words, and word sums for learners who have finished the ELP lists.</p>
+<p class="lead">Printable cards with the plain word on the front and the coded word on the back. They have the high-frequency words from the Early Literacy Profile (Central Okanagan) lists, and all of Dolch&rsquo;s sight words. There are also word sums for learners who have finished the ELP lists.</p>
 </div></section>
 <section class="about" id="elp" aria-labelledby="elp-h"><div class="wrap">
 <h2 id="elp-h">Early Literacy Profile (Central Okanagan) high-frequency words</h2>
@@ -564,7 +564,7 @@ if ELP_FILE.exists() and all((OUT / "cards" / f).exists() for f, *_ in CARD_SETS
 <section class="about" aria-label="Notes"><div class="wrap"><div class="cols">
 <div><h3>Printing</h3><p>Print in colour and double-sided, flipping on the long edge, so each back lands behind its front. Print one sheet first and hold it up to a window to check that the backs line up, then cut on the grey lines. Spaces left over on a sheet are blank cards to write on.</p></div>
 <div><h3>The coding</h3><p>The coded side shows the word in the notation, and <a href="notations.html">The marks</a> page says what each mark means.</p>{uc("a few markings are still being settled, most of the word sums and a few of the Dolch words among them. Next: settle them, then update the cards that change.")}</div>
-<div><h3>Where the words come from</h3><p>The Early Literacy Profile (ELP) Assessment &amp; Instructional Guide, Central Okanagan Public Schools (2025), pp. 16&ndash;17. The guide doesn't name a source for its lists; it says they were aligned with a phonics scope and sequence, keeping one word for each pattern. All but three of its 148 words are E. W. Dolch&rsquo;s (1936), as <a href="word-lists.html">Word lists</a> shows. These cards aren't an SD23 publication. The district's own <a href="https://assessment.sd23.bc.ca/elp">ELP page</a> is the place for the assessment itself.</p></div>
+<div><h3>Where the words come from</h3><p>The Early Literacy Profile (ELP) Assessment &amp; Instructional Guide, Central Okanagan Public Schools (2025), pp. 16&ndash;17. The guide doesn't name a source for its lists. It says they were aligned with a phonics scope and sequence, keeping one word for each pattern. All but three of its 148 words are E. W. Dolch&rsquo;s (1936), as <a href="word-lists.html">Word lists</a> shows. These cards aren't an SD23 publication. The district's own <a href="https://assessment.sd23.bc.ca/elp">ELP page</a> is the place for the assessment itself.</p></div>
 <div><h3>Word sums</h3><p>Word sums and word matrices come from Melvyn Ramsden's Real Spelling, and Peter Bowers brought them into classrooms as structured word inquiry. The base words come from the ELP lists and E. W. Dolch's grade 3 list (Dolch, 1936).</p></div>
 </div></div></section>
 </main>

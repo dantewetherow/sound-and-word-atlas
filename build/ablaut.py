@@ -82,11 +82,11 @@ SETS = [
       [("eat", ""), ("ate", ""), ("eaten", "eat + en")], [("see", ""), ("saw", ""), ("seen", "see + n")]]),
 ]
 
-PATTERN = """<p>A pattern runs through these. When the past is spelled o-consonant-e, the -en form keeps the o and its vault:
-<i>spoke, spoken</i>; <i>broke, broken</i>; <i>stole, stolen</i>; <i>woke, woken</i>; <i>wove, woven</i>; <i>froze, frozen</i>;
+PATTERN = """<p>These sets share a pattern. When the past is spelled o-consonant-e, the -en form keeps the o and its vault.
+Examples: <i>spoke, spoken</i>; <i>broke, broken</i>; <i>stole, stolen</i>; <i>woke, woken</i>; <i>wove, woven</i>; <i>froze, frozen</i>;
 <i>chose, chosen</i>. The i verbs go the other way: <i>drove, driven</i>; <i>rode, ridden</i>; <i>wrote, written</i>;
-<i>rose, risen</i>; <i>strove, striven</i>. There the -en form goes back to an i, and the i is short, behind a box where
-the consonant can double and without one where it can&rsquo;t or doesn&rsquo;t.</p>"""
+<i>rose, risen</i>; <i>strove, striven</i>. There the -en form goes back to an i, and the i is short.
+It is behind a box where the consonant can double, and has no box where it can&rsquo;t or doesn&rsquo;t.</p>"""
 
 
 def write(OUT, door_page, X):
