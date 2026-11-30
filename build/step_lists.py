@@ -546,6 +546,34 @@ L.append(F("gno", "These words come from a root meaning <b>know</b>. After a pre
     ["The k of <i>know</i> is silent and joins the n in one unit.",
      "<i>Could</i> has an l that was never said. It was added to match <i>should</i> and <i>would</i>."]))
 
+L.append(F("skei", "<b>sci</b> means know. In <i>science</i>, s and c spell /s/. In <i>conscious</i>, s, c and i spell /sh/.",
+    [("science", "We did a science test today."), ("scientist", "The scientist looked at the cells."),
+     ("scientific", "She wrote a scientific report."), ("conscience", "His conscience told him to say sorry."),
+     ("conscious", "Is the patient conscious yet?"), ("unconscious", "The fish seemed unconscious, then swam off."),
+     ("omniscient", "The narrator of the book is omniscient."), ("prescient", "Her warning about the storm was prescient."),
+     ("ski", "We ski down the small hill."), ("rescind", "The club may rescind the new rule.")],
+    ("<i>science</i>: s and c spell /s/. <i>conscious</i>: s, c and i spell /sh/.", ["science", "conscious"]),
+    ["sci + ence", "sci + ent + ist", "con + sci + ous", "con + sci + ence", "omni + sci + ent", "re + scind"],
+    [("The", "sci + ent + ist", "checked the water."), ("Be", "con + sci + ous", "of the step."),
+     ("She", "re + scind + ed", "the offer."), ("The", "ski + er", "raced down the slope.")],
+    [("sci + ent + ific", "scientific"), ("con + sci + ous + ness", "consciousness"), ("sub + con + sci + ous", "subconscious"), ("pre + sci + ent", "prescient")],
+    ["<i>Conscience</i> and <i>conscious</i> share con + sci. Only the suffixes differ: -ence and -ous.",
+     "Watkins (1985) traces Latin <i>sc&imacr;re</i>, to know, to an older sense: to separate one thing from another."]))
+
+L.append(F("ar", "<b>art</b> means skill or craft. It comes from a root meaning <b>fit together</b>, as do <b>arm</b> and <b>harmon</b>.",
+    [("art", "We hung our art in the hall."), ("artist", "The artist mixed blue and yellow."),
+     ("artistic", "He has an artistic eye."), ("artful", "The fox made an artful escape."),
+     ("artificial", "The flowers on the table are artificial."), ("arm", "Raise your arm to ask a question."),
+     ("disarm", "A smile can disarm an angry friend."), ("harmony", "The choir sang in harmony."),
+     ("harmonious", "The garden is calm and harmonious."), ("harmonize", "The two singers harmonize well.")],
+    ("<i>harmony</i>: a weak o. <i>harmonious</i>: a long o. Same part, harmon.", ["harmony", "harmonious"]),
+    ["art + ist", "art + ist + ic", "art + less", "dis + arm", "harmon + y", "harmon + ize"],
+    [("The", "art + ist", "signed the painting."), ("The guards were", "un + arm + ed", "."),
+     ("The band played in", "harmon + y", "."), ("That plant is", "art + i + fic + ial", ".")],
+    [("art + ful", "artful"), ("un + arm + ed", "unarmed"), ("dis + harmon + y", "disharmony"), ("harmon + ic", "harmonic")],
+    ["<i>Harmony</i> is harmon + y, not harm + ony. <i>Harm</i> is from another root (Watkins 1985).",
+     "The arm you raise and the arm in <i>army</i> come from one form of the root (Watkins 1985)."]))
+
 L.append(F("ghend", "<b>hend</b> and <b>hens</b> mean take hold of. The verbs have <b>hend</b>. Before <i>-ion</i>, <i>-ive</i> and <i>-ible</i> the base is <b>hens</b>.",
     [("comprehend", "Read it twice to comprehend it."), ("comprehension", "The test checks reading comprehension."),
      ("apprehensive", "He felt apprehensive before the race."), ("comprehensive", "The guide is comprehensive."),

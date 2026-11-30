@@ -92,6 +92,7 @@ PART_SRC = {
     "ap-": "ad-",
     "-o": "Wiktionary, <i>&lambda;&eacute;&gamma;&omega;</i> and <i>lego</i>; Etymonline, <i>veto</i>",
     "be-": "ambhi", "im-": "ne; en", "a-": "an1; ne",
+    "-s": "Wikipedia, <i>Adverbial genitive</i>; Wiktionary, <i>perhaps</i>",
 }
 def WSRC(entry, note=""):
     """Watkins 1985 as an item in a family's sources list."""
@@ -130,7 +131,7 @@ ROOT_SRC = {             # a root spelling whose gloss draws on more than its fa
 }
 def part_src(k, R):
     if k in ROOT_SRC: return ROOT_SRC[k]
-    if k in PART_SRC: v = PART_SRC[k]; return v if v.startswith(("Wiktionary", "Etymonline", "Watkins")) else W(v)
+    if k in PART_SRC: v = PART_SRC[k]; return v if v.startswith(("Wiktionary", "Etymonline", "Watkins", "Wikipedia")) else W(v)
     if k in R["root_parts"] and R.get("watkins") and any(k in c["spells"] for c in R["clusters"] + (R.get("debated") or {}).get("clusters", [])): return W(R["watkins"])
     return ""
 
@@ -504,7 +505,7 @@ HAP = {
         ]),
         ("At the end", "<b>hap</b>: English doesn&rsquo;t end a word in pp.", [
             ("mishap", ["mis", "hap"], "hap", "bad luck, a small accident"),
-            ("perhaps", ["per", "hap", "s"], "hap", "by chances: maybe"),
+            ("perhaps", ["per", "hap", "s"], "hap", "by chance: maybe"),
             ("mayhap", ["may", "hap"], "hap", "it may happen: an old word for perhaps"),
         ]),
     ],
@@ -1315,7 +1316,7 @@ SIGN_CLUSTERS = [
      ]},
 ]
 PARTS.update({
-    "-s": "more than one (<i>signs</i>); what he, she or it does (<i>she signs</i>); or belonging to, in <i>its</i>",
+    "-s": "more than one (<i>signs</i>); what he, she or it does (<i>she signs</i>); belonging to, in <i>its</i>; or an old ending that makes adverbs, in <i>always</i>, <i>towards</i> and <i>perhaps</i>",
     "-ing": "happening now (<i>she is signing</i>); or the doing of it (<i>signing is fun</i>)",
     "-ory": "having to do with; or a person or place that does it",
     "-et": "small",
@@ -2328,6 +2329,289 @@ GNO = {
     "desc": "A family of know: the root *gno-, to know, and know, knowledge, can, could, uncouth, cognition, recognize, quaint, acquaint, note, notion, noble, norm, narrate, ignore and diagnosis, with a matrix for each spelling.",
 }
 ROOTS = [LEG, HAP, DEUK, SEM, MED, LEUK, PER, SIGN, STEG, FORM, AUG, SKRIBH, SPEK, GHEND, GNO]
+
+
+# ------------------------------------------------------------------ *skei-: to cut, split (30 November 2026)
+# Dante asked for a family around science, with a matrix that has science in the middle, and thought science came from
+# a root meaning to cut. Watkins 1985, skei-, confirms it: Latin scire, to know, from "to separate one thing from
+# another", "discern". Other sources, read 30 November 2026: Merriam-Webster (nice), Dictionary.com (scissors, esquire).
+# Marking call for Dante: in conscious and conscience, s, c and i spell /sh/. They are marked here as a silent s (z.s)
+# and the green unit ci, with the seam inside ci, as in special. In science and rescind, sc spelling /s/ is a bonded
+# unit (k.sc), as st is in glisten.
+SKEI_ROADS = [
+    ("Latin <i>sc&imacr;re</i>", "to know, from &lsquo;to separate one thing from another&rsquo;", [("sci", "sci"), ("nice", "nice")]),
+    ("Latin <i>scindere</i>; Greek <i>skhizein</i>", "to split", [("scind", "scind"), ("schis", "schis")]),
+    ("Old English <i>sc&emacr;adan</i>, <i>scinu</i>", "to separate; the shin, a piece cut off", [("shed", "shed, shin")]),
+    ("Old Norse <i>sk&imacr;dh</i>", "a log, a stick, a snowshoe", [("ski", "ski")]),
+    ("Latin <i>sc&umacr;tum</i>", "a shield, from &lsquo;a board&rsquo;", [("squire", "squire")]),
+]
+SKEI_CLUSTERS = [
+    {"key": "sci", "label": "sci", "spells": ["sci"], "head": "know",
+     "road": "Latin <i>sc&imacr;re</i>, to know, from an older sense: &lsquo;to separate one thing from another&rsquo;, &lsquo;discern&rsquo; (Watkins 1985)",
+     "note": "Every word here keeps sci. The sounds change. In <i>science</i> the sc spells /s/ and the i is long. In "
+             "<i>conscious</i> and <i>conscience</i>, s, c and i together spell /sh/.",
+     "groups": [
+         [("science", ["sci", "-ence"], "knowledge of the world, found by watching, measuring and testing"),
+          ("scientist", ["sci", "-ent", "-ist"], "a person who works in science"),
+          ("scientific", ["sci", "-ent", "-ific"], "having to do with science, or done the way science is done")],
+         [("conscience", ["con-", "sci", "-ence"], "the sense of what is right and wrong"),
+          ("conscious", ["con-", "sci", "-ous"], "awake; aware"),
+          ("consciousness", ["con-", "sci", "-ous", "-ness"], "the state of being aware"),
+          ("unconscious", ["un-", "con-", "sci", "-ous"], "not awake; not aware"),
+          ("subconscious", ["sub-", "con-", "sci", "-ous"], "below awareness")],
+         [("omniscient", ["omni-", "sci", "-ent"], "knowing everything"),
+          ("prescient", ["pre-", "sci", "-ent"], "knowing before: seeing what will happen")],
+     ]},
+    {"key": "nice", "label": "nice", "spells": ["nice"], "head": "not knowing",
+     "road": "Latin <i>nescius</i>, not knowing, from <i>nesc&imacr;re</i>, not to know (Merriam-Webster, <i>nice</i>)",
+     "note": "Watkins (1985) lists <i>nice</i> under this root, in brackets: from it, but not directly. In Middle English "
+             "<i>nice</i> meant foolish (Merriam-Webster). Its spelling shows nothing of sci.",
+     "groups": [[("nice", None, "pleasant; kind; at first, foolish", "nice")]]},
+    {"key": "scind", "label": "scind", "spells": ["scind"], "head": "split",
+     "road": "Latin <i>scindere</i>, to split (Watkins 1985)",
+     "note": "As in <i>science</i>, the sc spells /s/.",
+     "groups": [[("rescind", ["re-", "scind"], "cancel a rule, a law or an offer")]]},
+    {"key": "schis", "label": "schis", "spells": ["schis"], "head": "split",
+     "road": "Greek <i>skhizein</i>, to split (Watkins 1985)",
+     "groups": [[("schism", None, "a split in a group over what it believes", "schis"),
+                 ("schist", None, "a rock that splits into thin layers", "schis")]]},
+    {"key": "shed", "label": "shed, shin", "spells": ["shed", "shin"], "head": "separate; a piece cut off",
+     "road": "Old English <i>sc&emacr;adan</i>, to separate, and <i>scinu</i>, the shin, from &lsquo;a piece cut off&rsquo; (Watkins 1985)",
+     "note": "This <i>shed</i> is the verb: a tree sheds its leaves. The <i>shed</i> for tools is another word.",
+     "groups": [[("shed", None, "let something fall off: a dog sheds its fur", "shed"),
+                 ("shin", None, "the front of the leg below the knee", "shin")]]},
+    {"key": "ski", "label": "ski", "spells": ["ski"], "head": "a stick, a snowshoe",
+     "road": "Old Norse <i>sk&imacr;dh</i>, a log, a stick, a snowshoe (Watkins 1985)",
+     "note": "A ski is a split piece of wood. The i of <i>ski</i> spells /ee/.",
+     "groups": [[("ski", ["ski"], "a long narrow runner for sliding on snow; to move on skis"),
+                 ("skier", ["ski", "-er"], "one who skis")]]},
+    {"key": "squire", "label": "squire", "spells": ["squire"], "head": "a shield",
+     "road": "Latin <i>sc&umacr;tum</i>, a shield, from &lsquo;a board&rsquo; (Watkins 1985)",
+     "note": "<i>Esquire</i> is from Latin <i>sc&umacr;t&amacr;rius</i>, a shield bearer (Dictionary.com, <i>esquire</i>). "
+             "<i>Squire</i> is a shortened form (Watkins 1985 gives it in brackets).",
+     "groups": [[("esquire", None, "a title of respect; at first, a knight&rsquo;s shield bearer", "squire"),
+                 ("squire", None, "a young man who served a knight", "squire")]]},
+]
+SKEI_DEBATED = {"lead": DEBATED_LEAD, "clusters": [
+    {"key": "sheath", "label": "sheath", "spells": ["sheath"], "head": "a split stick",
+     "road": "Old English <i>sc&aelig;&thorn;</i>, a sheath",
+     "why": "Watkins 1985 gives <i>sheath</i> as &lsquo;perhaps&rsquo; from the same Old English verb as <i>shed</i>, as a split stick.",
+     "groups": [[("sheath", None, "a close cover for a blade", "sheath")]]},
+]}
+for _k, _v in {"omni-": "all: Latin <i>omnis</i>"}.items():
+    PARTS.setdefault(_k, _v)
+PART_SRC.setdefault("omni-", "op-1")
+for _k, _v in {
+    "sci": "know: Latin <i>sc&imacr;re</i>, to know",
+    "nice": "not knowing: Latin <i>nescius</i>",
+    "scind": "split: Latin <i>scindere</i>",
+    "schis": "split: Greek <i>skhizein</i>",
+    "shed": "separate: Old English <i>sc&emacr;adan</i>",
+    "shin": "a piece cut off: Old English <i>scinu</i>",
+    "ski": "a stick, a snowshoe: Old Norse <i>sk&imacr;dh</i>",
+    "squire": "a shield bearer: from Latin <i>sc&umacr;tum</i>, a shield",
+    "sheath": "a sheath: Old English <i>sc&aelig;&thorn;</i>",
+}.items():
+    ROOT_PARTS.setdefault(_k, _v)
+ROOT_SRC.update({"nice": "Merriam-Webster, <i>nice</i>", "squire": W("skei-") + "; Dictionary.com, <i>esquire</i>"})
+SKEI = {
+    "slug": "skei", "root": "*skei-", "gloss": "to cut, to split", "kind": "a root family",
+    "h1_s": "*skei- means &lsquo;to cut, to split&rsquo;",
+    "lead": "*skei- is a reconstructed root meaning to cut, to split (Watkins 1985). Latin <i>sc&imacr;re</i>, to know, comes from it. "
+            "Watkins traces that verb to an older sense: to separate one thing from another, to discern. English has <i>science</i>, "
+            "<i>conscience</i> and <i>conscious</i> from <i>sc&imacr;re</i>, <i>schism</i> from Greek, <i>shed</i> and <i>shin</i> from "
+            "Old English, and <i>ski</i> from Old Norse.",
+    "watkins": "skei-",
+    "cite": "Forms and meanings in the headings: Watkins 1985, <i>skei-</i>, except where another source is named.",
+    "drawn": ("science", "science, marked: sci + ence, with sc spelling /s/"),
+    "sources": [WSRC("skei-"), WSRC("kae-id-", ": <i>scissors</i>, from Latin <i>caedere</i>"), WSRC("op-1", ": Latin <i>omnis</i>, all"),
+                ("Merriam-Webster, <i>nice</i>: from Latin <i>nescius</i>, ignorant, from <i>nesc&imacr;re</i>, not to know", "https://www.merriam-webster.com/dictionary/nice"),
+                ("Dictionary.com, <i>scissors</i>: the sc spelling by association with Latin <i>scindere</i>", "https://www.dictionary.com/browse/scissors"),
+                ("Dictionary.com, <i>esquire</i>: Latin <i>sc&umacr;t&amacr;rius</i>, shield bearer", "https://dictionary.com/browse/esquire")],
+    "roads": SKEI_ROADS, "clusters": SKEI_CLUSTERS, "debated": SKEI_DEBATED, "parts": PARTS, "root_parts": ROOT_PARTS,
+    "extra": [
+        ("sci", "One part, two sounds",
+         ["In <i>science</i>, <i>scientist</i> and <i>scientific</i>, the sc spells /s/ and the i is long: sci-ence.",
+          "In <i>conscious</i> and <i>conscience</i>, s, c and i together spell /sh/. The spelling keeps sci, so both words still show the part.",
+          "Compare <i>special</i> and <i>suspicion</i> on the <a href=\"spek.html\">*spek- page</a>, where ci spells /sh/ before a vowel. "
+          "Here an s comes before the ci. Marking that s as silent, joined to the /sh/, is our call."],
+         [("science", "sc spells /s/"), ("conscious", "s, c and i spell /sh/")]),
+        ("pair", "conscience and conscious",
+         ["Both are con + sci + a suffix. <i>Conscience</i> ends in <i>-ence</i> and names a thing: the sense of right and wrong. "
+          "<i>Conscious</i> ends in <i>-ous</i> and describes: awake, aware.",
+          "Only the suffixes differ. <i>Science</i> and <i>conscience</i> both end in <i>-ence</i>."],
+         [("conscience", "con + sci + ence"), ("conscious", "con + sci + ous")]),
+        ("know", "Knowing as separating",
+         ["Watkins (1985) traces Latin <i>sc&imacr;re</i>, to know, to the sense &lsquo;to separate one thing from another&rsquo;, "
+          "&lsquo;discern&rsquo;. Our reading: to know a thing, in this sense, is to tell it apart from other things.",
+          "A word sum does something like that to a word. It cuts the word at its seams and names each part. See "
+          "<a href=\"../art-and-science.html\">The art and science of legomorphics</a>."], []),
+        ("scissors", "Looks related, but isn&rsquo;t: scissors",
+         ["<i>Scissors</i> starts with sc and names a tool that cuts. Watkins (1985) puts it under another root, *kae-id-, to strike, "
+          "through Latin <i>caedere</i>, to cut. It came into Middle English as <i>cisoures</i> and <i>sisoures</i>. The sc spelling "
+          "came later, by association with Latin <i>scindere</i>, to split (Dictionary.com, <i>scissors</i>)."], []),
+    ],
+    "students": ["science", "scientist", "conscious", "conscience", "ski", "shed"],
+    "s_lead": "These words are built on <b>sci</b>. It means <i>know</i>.",
+    "s_pair": [("science", "What we know, and how we find it out."), ("conscious", "Awake, and aware of what is around you.")],
+    "s_paras": ["Say them: <b>sci</b>-ence, <b>sci</b>-en-tist, con-<b>scious</b>.",
+                "In <b>science</b>, s and c spell /s/.",
+                "In <b>conscious</b>, s, c and i spell /sh/.",
+                "<b>Conscience</b> ends in <b>-ence</b>, like <b>science</b>.",
+                "<b>Omniscient</b> means knowing everything."],
+    "uc": "the family follows Watkins 1985, <i>skei-</i>, read on 30 November 2026, with the other sources named beside them. "
+          "The marks for sci in <i>conscious</i> and <i>conscience</i> are a first call, to be checked.",
+    "label": "Root family: *skei-",
+    "desc": "A family of science: the root *skei-, to cut, to split, and science, scientist, scientific, conscience, conscious, omniscient, prescient, nice, rescind, schism, shed, shin, ski and squire, with a matrix for sci.",
+}
+
+
+# ------------------------------------------------------------------ *ar-: to fit together (30 November 2026)
+# Dante asked for a family around art; he took it to mean to put together. Watkins 1985, ar-, gives "to fit together".
+# Groups II to IV of that entry (order, reason and read, rite) are marked there as variants or separate roots, so they
+# are in the debated section. Other sources, read 30 November 2026: Merriam-Webster (inert, harmony, alarm).
+AR_ROADS = [
+    ("Latin <i>ars</i>, stem <i>art-</i>", "art, skill, craft", [("art", "art")]),
+    ("Old English <i>earm</i>; Latin <i>arma</i>", "the arm; tools, weapons", [("arm", "arm")]),
+    ("Greek <i>harmos</i>", "a joint, a shoulder", [("harmon", "harmon")]),
+    ("Latin <i>artus</i>; Greek <i>arthron</i>", "a joint", [("joint", "article, arthr")]),
+    ("Greek <i>aristos</i>", "best", [("aristo", "aristo")]),
+]
+AR_CLUSTERS = [
+    {"key": "art", "label": "art", "spells": ["art"], "head": "art, skill, craft",
+     "road": "Latin <i>ars</i>, stem <i>art-</i>, art, skill, craft (Watkins 1985)",
+     "note": "Latin <i>ars</i> meant skill and craft as well as art. The part stays art in every word here, and the stress stays on it "
+             "except in <i>artistic</i> and <i>artificial</i>.",
+     "groups": [
+         [("art", ["art"], "painting, drawing, music and other things made with skill"),
+          ("artist", ["art", "-ist"], "one who makes art"),
+          ("artistic", ["art", "-ist", "-ic"], "having to do with art; good at art")],
+         [("artful", ["art", "-ful"], "clever, skilful; sometimes, sly"),
+          ("artless", ["art", "-less"], "simple and honest; without skill")],
+         [("artificial", ["art", "-i", "-fic", "-ial"], "made by people, not by nature")],
+         [("artisan", None, "a skilled worker who makes things by hand", "art"),
+          ("inert", [], "not moving; not acting: at first, without skill", "")],
+     ]},
+    {"key": "arm", "label": "arm", "spells": ["arm"], "head": "the arm; tools, weapons",
+     "road": "Old English <i>earm</i>, the arm, and Latin <i>arma</i>, tools, arms (Watkins 1985). Both come from one form of the root",
+     "note": "English has two words spelled arm. One is the arm you raise. The other is in <i>arms</i>, <i>army</i> and <i>disarm</i>: weapons.",
+     "groups": [
+         [("arm", ["arm"], "the part of the body from the shoulder to the hand; to give weapons to"),
+          ("armed", ["arm", "-ed"], "carrying weapons"), ("unarmed", ["un-", "arm", "-ed"], "without weapons"),
+          ("disarm", ["dis-", "arm"], "take weapons away; make someone less angry")],
+         [("army", None, "a large group of soldiers", "arm"),
+          ("alarm", None, "a warning sound or signal; from Italian <i>all&rsquo;arme</i>, to arms!", "arm")],
+     ]},
+    {"key": "harmon", "label": "harmon", "spells": ["harmon"], "head": "a joint; agreement",
+     "road": "Greek <i>harmonia</i>, a joint, harmony, from <i>harmos</i>, a joint (Merriam-Webster, <i>harmony</i>; Watkins 1985)",
+     "note": "The o of harmon changes with the stress: a weak vowel in <i>harmony</i>, short in <i>harmonic</i>, long in <i>harmonious</i>.",
+     "groups": [
+         [("harmony", ["harmon", "-y"], "sounds or people that go well together"),
+          ("harmonic", ["harmon", "-ic"], "having to do with harmony"),
+          ("harmonious", ["harmon", "-ious"], "getting along well; pleasant to hear"),
+          ("harmonize", ["harmon", "-ize"], "sing or play in harmony; make things agree"),
+          ("disharmony", ["dis-", "harmon", "-y"], "a lack of agreement")],
+     ]},
+    {"key": "joint", "label": "article, arthr", "spells": ["artic", "arthr"], "head": "a joint",
+     "road": "Latin <i>artus</i>, a joint, and Greek <i>arthron</i>, a joint (Watkins 1985)",
+     "note": "An article is one item, joined to others: an article in a newspaper, the article <i>the</i>.",
+     "groups": [[("article", None, "a piece of writing; one item of a set; the word <i>a</i>, <i>an</i> or <i>the</i>", "artic"),
+                 ("arthritis", None, "a disease that makes the joints sore and stiff", "arthr"),
+                 ("arthropod", None, "an animal with jointed legs, such as an insect, a spider or a crab", "arthr")]]},
+    {"key": "aristo", "label": "aristo", "spells": ["aristo"], "head": "best",
+     "road": "Greek <i>aristos</i>, best (Watkins 1985)",
+     "groups": [[("aristocracy", None, "the families of highest rank in some countries", "aristo")]]},
+]
+AR_DEBATED = {"lead": DEBATED_LEAD + " Watkins (1985) lists each group below under *ar-, marked as a variant form of the root or as a separate root.",
+              "clusters": [
+    {"key": "order", "label": "order, ordin, orn", "spells": ["order", "ordin", "orn"], "head": "a row; to adorn",
+     "road": "Latin <i>ordo</i>, order, at first a row of threads in a loom, and Latin <i>orn&amacr;re</i>, to adorn",
+     "why": "Watkins 1985 gives these under *or-dh-: &lsquo;possibly&rsquo; a variant form of *ar-, or a separate root.",
+     "groups": [[("order", ["order"], "the way things follow one another; a command"), ("disorder", ["dis-", "order"], "a lack of order"),
+                 ("ordinary", ["ordin", "-ary"], "usual; in the normal order of things"),
+                 ("coordinate", ["co-", "ordin", "-ate"], "make parts work together"),
+                 ("subordinate", ["sub-", "ordin", "-ate"], "lower in order or rank")],
+                [("ornament", None, "a decoration", "orn"), ("adorn", ["ad-", "orn"], "decorate")]]},
+    {"key": "reason", "label": "rate, reason, read", "spells": ["rat", "reason", "read"], "head": "to consider; to advise",
+     "road": "Latin <i>r&emacr;r&imacr;</i>, to consider, past form <i>ratus</i>, and Old English <i>r&aelig;dan</i>, to advise",
+     "why": "Watkins 1985 gives these under *r&emacr;-, &lsquo;variant or separate root&rsquo;. If the link holds, <i>read</i> and <i>art</i> are related.",
+     "groups": [[("rate", None, "an amount measured against something else", "rat"), ("ratio", None, "how one amount compares with another", "rat"),
+                 ("reason", None, "a cause; the power to think", "reason")],
+                [("read", None, "look at writing and take in its meaning; Old English <i>r&aelig;dan</i>, to advise", "read"),
+                 ("riddle", None, "a puzzle in words", ""), ("kindred", None, "family; alike", ""), ("hatred", None, "strong dislike", "")]]},
+    {"key": "rite", "label": "rite, arithm", "spells": ["rite", "arithm"], "head": "a custom; number",
+     "road": "Latin <i>r&imacr;tus</i>, a rite, a custom, and Greek <i>arithmos</i>, number",
+     "why": "Watkins 1985 gives these under *ri-, a variant of the root or a separate root.",
+     "groups": [[("rite", None, "a ceremony done the same way each time", "rite"), ("arithmetic", None, "working with numbers", "arithm")]]},
+]}
+for _k, _v in {
+    "art": "art, skill, craft: Latin <i>ars</i>, stem <i>art-</i>",
+    "arm": "the arm; tools, weapons: Old English <i>earm</i>; Latin <i>arma</i>",
+    "harmon": "a joint, agreement: Greek <i>harmonia</i>, from <i>harmos</i>, a joint",
+    "artic": "a joint: Latin <i>artus</i>",
+    "arthr": "a joint: Greek <i>arthron</i>",
+    "aristo": "best: Greek <i>aristos</i>",
+    "order": "a row, order: Latin <i>ordo</i>",
+    "ordin": "order: Latin <i>ordo</i>, stem <i>ordin-</i>",
+    "orn": "adorn: Latin <i>orn&amacr;re</i>",
+    "rat": "considered: Latin <i>ratus</i>",
+    "reason": "reason: from Latin <i>ratio</i>",
+    "read": "advise, read: Old English <i>r&aelig;dan</i>",
+    "rite": "a custom: Latin <i>r&imacr;tus</i>",
+    "arithm": "number: Greek <i>arithmos</i>",
+}.items():
+    ROOT_PARTS.setdefault(_k, _v)
+ROOT_SRC.update({"harmon": "Merriam-Webster, <i>harmony</i>; " + W("ar-")})
+AR = {
+    "slug": "ar", "root": "*ar-", "gloss": "to fit together", "kind": "a root family",
+    "h1_s": "*ar- means &lsquo;to fit together&rsquo;",
+    "lead": "*ar- is a reconstructed root meaning to fit together (Watkins 1985). Latin built <i>ars</i>, art, skill, craft, on it, "
+            "and <i>arma</i>, tools and weapons. Greek built <i>harmos</i>, a joint, and <i>aristos</i>, best. Old English had "
+            "<i>earm</i>, the arm. Watkins also lists <i>order</i>, <i>reason</i>, <i>read</i> and <i>rite</i> under forms of the root, "
+            "each marked as possibly a separate root.",
+    "watkins": "ar-",
+    "cite": "Forms and meanings in the headings: Watkins 1985, <i>ar-</i>, except where another source is named.",
+    "drawn": ("artist", "artist, marked: art + ist"),
+    "sources": [WSRC("ar-"), WSRC("kormo-", ": <i>harm</i>, a separate root meaning pain"), WSRC("dhe-1", ": <i>artifact</i> and <i>artifice</i> in the index"),
+                ("Merriam-Webster, <i>inert</i>: Latin <i>iners</i>, unskilled, idle, from in- + <i>ars</i>, skill", "https://www.merriam-webster.com/dictionary/inert"),
+                ("Merriam-Webster, <i>harmony</i>: Latin <i>harmonia</i>, from Greek, joint, harmony, from <i>harmos</i>, joint", "https://www.merriam-webster.com:443/dictionary/harmony"),
+                ("Merriam-Webster, <i>alarm</i>: from Italian <i>all&rsquo;arme</i>, to arms!", "https://www.merriam-webster.com:443/dictionary/alarm")],
+    "roads": AR_ROADS, "clusters": AR_CLUSTERS, "debated": AR_DEBATED, "parts": PARTS, "root_parts": ROOT_PARTS,
+    "extra": [
+        ("arm", "Two arms, one root",
+         ["The arm you raise is Old English <i>earm</i>. The arm in <i>arms</i>, <i>army</i> and <i>disarm</i> is Latin <i>arma</i>, "
+          "tools, weapons. Watkins (1985) traces both to one form of the root, *ar(&schwa;)-mo-.",
+          "<i>Alarm</i> came from Italian <i>all&rsquo;arme</i>, to arms! (Merriam-Webster, <i>alarm</i>)."],
+         [("arm", "the arm; to give weapons to"), ("disarm", "dis + arm"), ("alarm", "to arms!")]),
+        ("inert", "inert: without art",
+         ["<i>Inert</i> is from Latin <i>iners</i>, unskilled, idle, built from in-, not, and <i>ars</i>, skill (Merriam-Webster, <i>inert</i>). "
+          "In <i>iners</i>, the a of <i>ars</i> is an e.",
+          "<i>Artificial</i> is art + i + fic + ial: made by skill. Watkins (1985) indexes <i>artifact</i> and <i>artifice</i> under *dh&emacr;-, "
+          "to set, put, the root of the fic."],
+         [("artificial", "art + i + fic + ial")]),
+        ("harm", "Looks related, but isn&rsquo;t: harm",
+         ["<i>Harmony</i> starts with the letters of <i>harm</i>, but the two words are not related. Watkins (1985) puts <i>harm</i>, "
+          "Old English <i>hearm</i>, under a separate root, *kormo-, pain.",
+          "<i>Harmony</i> comes through Latin from Greek <i>harmonia</i>, a joint, harmony, from <i>harmos</i>, a joint (Merriam-Webster, <i>harmony</i>). "
+          "So the parts are harmon + y, not harm + ony."],
+         [("harmony", "harmon + y")]),
+        ("fit", "Fitting together",
+         ["Our reading: art, a joint, an arm at the shoulder and harmony all fit parts together. A word sum puts parts back together into a word. "
+          "See <a href=\"../art-and-science.html\">The art and science of legomorphics</a>."], []),
+    ],
+    "students": ["art", "artist", "artistic", "harmony", "arm", "alarm"],
+    "s_lead": "These words come from an old root that means <i>fit together</i>.",
+    "s_pair": [("art", "Things made with skill."), ("harmony", "Sounds or people that fit together well.")],
+    "s_paras": ["<b>art + ist</b>: one who makes art.",
+                "<b>art + ist + ic</b>: having to do with art.",
+                "<b>dis + arm</b>: take the weapons away.",
+                "<b>harmon + y</b>: the parts fit together."],
+    "uc": "the family follows Watkins 1985, <i>ar-</i>, read on 30 November 2026, with the other sources named beside them. "
+          "Next: <i>articulate</i>, with a source for its history.",
+    "label": "Root family: *ar-",
+    "desc": "A family of art: the root *ar-, to fit together, and art, artist, artistic, artificial, inert, arm, army, disarm, alarm, harmony, harmonious, article, arthritis and aristocracy, with order, reason, read and rite as debated members.",
+}
+ROOTS = [LEG, HAP, DEUK, SEM, MED, LEUK, PER, SIGN, STEG, FORM, AUG, SKRIBH, SPEK, GHEND, GNO, SKEI, AR]
 
 
 def bold_root(word, spelling):

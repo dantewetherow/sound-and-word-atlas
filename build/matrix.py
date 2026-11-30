@@ -29,7 +29,8 @@ IRREGULAR = {"know", "be", "do", "go", "see", "give", "get", "take", "make", "wr
              "catch", "teach", "find", "hold", "stand", "speak", "break", "choose", "drive", "fly", "grow", "throw"}
 # Spellings the CMU list has that aren't standard written English, or are slang, archaic or rare as a plural or verb.
 NOT_STANDARD = {"knowed", "beens", "dones", "moded", "informations", "todays", "somewheres", "aways", "prisoned",
-                "duked", "duking", "illegals", "legals", "informals", "actives"}
+                "duked", "duking", "illegals", "legals", "informals", "actives",
+               "scientifics", "artisticals"}
 
 
 def _known(w):

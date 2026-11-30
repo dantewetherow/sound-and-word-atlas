@@ -72,6 +72,9 @@ PAGES = [
     ("roots/ghend.html", "parts", "*ghend-: to seize, to take", "A root family: comprehend and comprehension, surprise and comprise, prison and prey, get and forget."),
     ("roots/spek.html", "parts", "*spek-: to look", "A root family: special, species and specific; spectacle, inspect and expect; telescope, spy and spice, and the ci that spells sh."),
     ("roots/skribh.html", "parts", "*skribh-: to cut", "A root family: scribe, scribble, describe and prescribe; script, description and manuscript, and why the b becomes p."),
+    ("roots/skei.html", "parts", "*skei-: to cut, to split", "A root family: science, scientist and scientific; conscience and conscious, where s, c and i spell sh; omniscient, nice, rescind, shed and ski."),
+    ("roots/ar.html", "parts", "*ar-: to fit together", "A root family: art, artist and artificial; arm, army and alarm; harmony and harmonious; with order, reason and read as debated members."),
+    ("art-and-science.html", "parts", "The art and science of legomorphics", "Art from a root meaning to fit together, science from a root meaning to cut: the two families, and what a word sum does with each."),
     ("roots/hap.html", "parts", "hap: chance, luck", "A base family: happy, happen, mishap and haphazard, and why happy has two p's and mishap one."),
     ("derivations.html", "parts", "Word families", "The root families, grouped by kind of action, with sources."),
     ("teachers.html", "teachers", "For teachers", "To print and present, connections to programs, and the reasons and sources."),
@@ -396,12 +399,14 @@ def write(OUT, page, header, footer, X):
     X["roots"] = roots.write(OUT, page, header, footer, X)
     import surprising                                     # words from one root that no longer look related (23 November 2026)
     X["surprising_words"] = surprising.write(OUT, door_page, X)
+    import art_science                                    # the art and science of legomorphics (30 November 2026)
+    art_science.write(OUT, door_page, X)
     import system_page                                    # the system definitions as rings (27 November 2026)
     system_page.write(door_page, X)
     # Word families, grouped by the kind of action the root names (30 November 2026, Dante). The groups are ours; each
     # root's meaning is from the sources on its own page.
     ACTIONS = [("Seeing and knowing", ["spek", "gno"]), ("Taking and gathering", ["ghend", "leg"]), ("Leading", ["deuk"]),
-               ("Trying", ["per"]), ("Cutting and covering", ["skribh", "steg"]), ("Measuring and increasing", ["med", "aug"]),
+               ("Trying", ["per"]), ("Cutting and covering", ["skribh", "skei", "steg"]), ("Fitting together", ["ar"]), ("Measuring and increasing", ["med", "aug"]),
                ("Not an action: a thing or a quality", ["sem", "leuk", "hap", "sign", "form"])]
     byslug = {r["slug"]: r for r in roots.ROOTS}
     placed = {s for _, ss in ACTIONS for s in ss}
@@ -413,7 +418,7 @@ def write(OUT, page, header, footer, X):
     groups = "".join(f'<section class="about"><div class="wrap"><h2>{name}</h2><div class="door-tiles">{"".join(ftile(byslug[s]) for s in ss)}</div></div></section>'
                      for name, ss in ACTIONS)
     door_page("derivations", "Word families · Sounds and Words, Assembled",
-              "The root families on this site, grouped by the kind of action each root names: seeing and knowing, taking and gathering, leading, trying, cutting and covering, measuring and increasing.",
+              "The root families on this site, grouped by the kind of action each root names: seeing and knowing, taking and gathering, leading, trying, cutting and covering, fitting together, measuring and increasing.",
               f"""<section class="about"><div class="wrap">
 <h1>Word families</h1>
 <p class="lead">Each family is a set of English words that share a root or a base. The families are grouped by what the root means, as a kind of action. The groups are this site&rsquo;s own. The meaning of each root is from the sources on its page.</p>

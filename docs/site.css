@@ -1382,11 +1382,11 @@ a svg.wk { cursor: inherit; }
 .sf h3 { margin: 0 0 4px; font-family: var(--display); font-weight: 500; }
 .sf p { margin: 0; }
 .sf .sf-l { font-family: var(--display); font-size: 1.5rem; }
-.pl { border-collapse: collapse; width: 100%; min-width: 640px; }
-.pl th, .pl td { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: center; }
-.pl th[scope="row"] { text-align: left; font-weight: 400; }
-.pl thead th { font-weight: 500; font-size: 0.76rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--soft); }
-.pl td { font-family: var(--display); font-size: 1.3rem; }
+table.pl { border-collapse: collapse; width: 100%; min-width: 640px; }
+table.pl th, table.pl td { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: center; }
+table.pl th[scope="row"] { text-align: left; font-weight: 400; }
+table.pl thead th { font-weight: 500; font-size: 0.76rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--soft); }
+table.pl td { font-family: var(--display); font-size: 1.3rem; }
 /* the guide */
 .gd-dl { display: grid; grid-template-columns: 10em 1fr; gap: 6px 16px; margin: 10px 0 14px; }
 .gd-dl dt { font-weight: 500; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--soft); padding-top: 3px; }
