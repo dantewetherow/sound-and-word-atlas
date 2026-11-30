@@ -754,7 +754,7 @@ def leg_deck():
             "A word study for learners. Click, tap, or press the right arrow for each next piece; N shows and hides these notes. "
             "The page for teachers is <a href='../roots/leg.html'>*leg-</a>, with its <a href='../lists/family-leg.html'>spelling list</a>.", "mid")
 
-    D.slide("gather", f"""<h2 class="head"><b class="r">leg</b>: the oldest meaning is <b>gather</b></h2>
+    D.slide("gather", f"""<h2 class="head"><b class="r">leg</b>: the root means <b>gather</b></h2>
 {join(["col", "lect"], ["together", "gathered"], word("collect", 150), 1, "To <b>collect</b> is to gather things <b>together</b>.")}""",
             "The root <i>*leg-</i> meant to gather, to collect. Latin made it <i>legere</i>. After a prefix its past form is "
             "<i>-lectus</i>, which gives English lect. In col + lect, col is con, together, changed to match the l after it.", steps=4)
@@ -769,7 +769,7 @@ def leg_deck():
          "Gathering turns into <b>choosing</b>.",
          "se, apart; e, out (ex before l): select is to gather apart, elect to gather out. Latin used <i>legere</i> for choosing "
          "as well as gathering. <i>Election</i> is e + lect + ion: <i>elect</i> is the doing, and -ion names it. "
-         "<i>Lesson</i> belongs on the reading road, not here: Latin <i>lectio</i>, a reading.")
+         "<i>Lesson</i> belongs with reading, not here: Latin <i>l&emacr;cti&omacr;</i>, a reading (Wiktionary, <i>lesson</i>).")
     # Legō itself, at the fork (20 November 2026): the same word went to reading in Latin and to saying in Greek. The
     # gentle senses only; the breath and the bones stay on the teacher's page.
     D.slide("lego: read, say", f"""<h2 class="head">One word, two languages</h2>
@@ -813,7 +813,7 @@ def leg_deck():
     D.slide("legend", f"""<h2 class="head">A <b class="r">legend</b> is something to read</h2>
 {join(["leg", "end"], ["read", "to be"], word("legend", 150), 1,
       "From the end: something <b>to be read</b>. On a map, the legend is the key to the marks.")}""",
-            "Medieval Latin <i>legenda</i>, things to be read, first the lives of saints read aloud. Later a legend was also the "
+            "Medieval Latin <i>legenda</i>, things to be read (Merriam-Webster). A legend is also the "
             "words written on a coin or a map, and so the key to a map&rsquo;s marks. This site was called <i>A Legend for "
             "English Words</i> for a week in November 2026.", steps=4)
 
@@ -844,8 +844,8 @@ def leg_deck():
 <p class="typed" style="font-size:90px">LEGO</p>
 <p class="lede" data-s="1">The name of the bricks is Danish: <b>leg godt</b>, <b>play well</b>. A different word, from a different place.</p>
 <p class="q" data-s="2">But a good picture: pieces that click together to make something new.</p>""",
-            "The toy company took its name from Danish <i>leg godt</i>, play well, in the 1930s. Danish <i>lege</i>, to play, "
-            "is not from <i>*leg-</i>. Look-alikes are worth naming, so learners test a family by meaning as well as by letters.", steps=2)
+            "The toy company&rsquo;s name is an abbreviation of Danish <i>leg godt</i>, play well (the LEGO Group&rsquo;s history page). "
+            "Watkins 1985 puts the Old Norse verb for play, <i>leika</i>, under a different root, <i>*leig-</i>. Look-alikes are worth naming, so learners test a family by meaning as well as by letters.", steps=2)
 
     six = ["collect", "select", "lesson", "legend", "lexicon", "legomorphic"]
     D.slide("The family", f"""<h2 class="head">One old word for <b class="r">gather</b>, a family of words</h2>
@@ -902,12 +902,12 @@ def sign_deck():
 
     D.slide("Build signal", f"""<h2 class="head">Build <b class="r">signal</b></h2>
 {join(["sign", "al"], ["a mark", "to do with"], word("signal", 150), 1, "From the end: something <b>to do with</b> a <b>sign</b>. A signal is a sign that sends a message.")}""",
-            "Word sum: sign + al &rarr; <i>signal</i>. Late Latin <i>sign&amacr;le</i>, through French. Say it in syllables: "
+            "Word sum: sign + al &rarr; <i>signal</i>. Say it in syllables: "
             "sig-nal. The g closes the first syllable, so it is said.", steps=4)
 
     D.slide("Build signature", f"""<h2 class="head">Build <b class="r">signature</b></h2>
 {join(["sign", "ature"], ["a mark", "what comes of doing it"], word("signature", 140), 1, "From the end: <b>what comes of making</b> a <b>mark</b>. Your signature is the mark your name makes.")}""",
-            "Word sum: sign + ature &rarr; <i>signature</i>, from Medieval Latin <i>sign&amacr;t&umacr;ra</i>. English has no signate, so -ature is written whole, as -ation is in <i>information</i>. The e of -ate "
+            "Word sum: sign + ature &rarr; <i>signature</i>. English has no signate, so -ature is written whole, as -ation is in <i>information</i>. The e of -ate "
             "drops before the vowel of -ure, and the t and ure join as they do in <i>picture</i> and <i>nature</i>.", steps=4)
 
     D.slide("The g keeps the family", f"""<h2 class="head">One part, one spelling</h2>
@@ -930,7 +930,7 @@ def sign_deck():
 
     D.slide("Build design", f"""<h2 class="head">Build <b class="r">design</b></h2>
 {join(["de", "sign"], ["out", "mark"], word("design", 150), 1, "From the end: <b>mark</b> it <b>out</b>. A design is a plan, marked out.")}""",
-            "Word sum: de + sign &rarr; <i>design</i>, from Latin <i>d&emacr;sign&amacr;re</i>, to mark out. The g is silent again: "
+            "Word sum: de + sign &rarr; <i>design</i>. The g is silent again: "
             "sign ends the word.", steps=4)
 
     fam("The g stays <b class='r'>silent</b>", [("designer", "someone who designs"), ("assign", "to give someone a job"),
@@ -942,8 +942,8 @@ def sign_deck():
 
     D.slide("Build signify", f"""<h2 class="head">Build <b class="r">signify</b></h2>
 {join(["sign", "i", "fy"], ["a mark", "joins", "make"], word("signify", 140), 1, "From the end: <b>make</b> a <b>sign</b>. To signify is to show, to mean.")}""",
-            "Word sum: sign + i + fy &rarr; <i>signify</i>, from Latin <i>signific&amacr;re</i>, to make a sign. The i is a "
-            "connecting vowel. Saussure&rsquo;s <i>signifier</i> and <i>signified</i> come from this verb: the sound of a word, and "
+            "Word sum: sign + i + fy &rarr; <i>signify</i>. The i is a "
+            "connecting vowel. Saussure used <i>signifier</i> and <i>signified</i> for the sound of a word and "
             "the idea it stands for.", steps=4)
 
     fam("The g is <b class='r'>said</b> in these too", [("significant", "full of meaning: it matters"), ("designation", "a name or a title"),
@@ -973,8 +973,7 @@ def sign_deck():
 </div>
 <p class="q" data-s="4">A <b>seal</b> was a little sign, pressed into wax.</p>""",
             "Latin <i>sigillum</i>, a little sign, came into English through Anglo-French <i>seal</i>, without the g (Merriam-Webster, <i>seal</i>). "
-            "<i>Sigil</i>, a seal or a sign of power, came straight from Latin and kept it. The sea animal is a different word "
-            "altogether, from Old English <i>seolh</i>.", steps=4)
+            "<i>Sigil</i>, a seal or a sign of power, keeps the g. The sea animal <i>seal</i> is a different word.", steps=4)
 
     D.slide("Your turn", f"""<h2 class="head">Your turn</h2>
 <ol class="blanks">
@@ -1173,8 +1172,8 @@ def protect_deck():
     rows2("An old word for cover", [("*(s)teg-", "to cover, often with a roof"), ("Latin <b>tegere</b>", "to cover"),
                                     ("Latin <b>tectus</b>", "covered: the part in <i>protect</i>")],
           "<b>tect</b> means <b>covered</b>.",
-          "The root is <i>*(s)teg-</i>, to cover (Indo-European Lexicon, after Pokorny; Etymonline). English has words from it by "
-          "other roads: <i>thatch</i> and <i>deck</i> (Germanic), <i>tile</i> and <i>toga</i> (Latin), <i>stegosaurus</i> "
+          "The root is <i>*(s)teg-</i>, to cover (Watkins 1985). English has words from it by "
+          "other routes: <i>thatch</i> and <i>deck</i> (Germanic), <i>tile</i> and <i>toga</i> (Latin), <i>stegosaurus</i> "
           "(Greek <i>stegos</i>, a roof). They are on the <a href=\"../roots/steg.html\">*(s)teg- page</a>. This study stays with tect.")
 
     D.slide("g to c", f"""<h2 class="head">tect, not teg: g becomes c before t</h2>
@@ -1232,9 +1231,9 @@ def protect_deck():
 
     ladder("Two more endings", [("protective", "<b>+ ive</b>: that protects"), ("protector", "<b>+ or</b>: one who protects")],
            "<b>-or</b> sounds like -er. It is the ending in actor and collector.",
-           "Word sums: pro + tect + ive &rarr; <i>protective</i>; pro + tect + or &rarr; <i>protector</i>. Latin&rsquo;s agent "
-           "ending is -or, and words built on Latin parts usually keep it: <i>actor</i>, <i>collector</i>, <i>conductor</i>, "
-           "<i>detector</i>. -er is English&rsquo;s own: <i>teacher</i>, <i>painter</i>.")
+           "Word sums: pro + tect + ive &rarr; <i>protective</i>; pro + tect + or &rarr; <i>protector</i>. -or is also the "
+           "ending in <i>actor</i>, <i>collector</i>, <i>conductor</i> and "
+           "<i>detector</i>. -er is the ending in <i>teacher</i> and <i>painter</i>.")
 
     D.slide("The e on -ive", f"""<h2 class="head">The e on <b class="r">-ive</b></h2>
 <div class="pair" style="margin-top:0">{word("protective", 190, steps=1)}</div>
@@ -1282,8 +1281,8 @@ def protect_deck():
     D.slide("Build detect", f"""<h2 class="head">Take the cover off</h2>
 {join(["de", "tect"], ["off, away", "covered"], word("detect", 150), 1,
       "From the end: the cover taken <b>off</b>. To detect is to find out.")}""",
-            "Word sum: de + tect &rarr; <i>detect</i>. Latin <i>d&#x0113;tegere</i>, to uncover. A detective was first a "
-            "detective police officer: one whose job was finding out.", steps=4)
+            "Word sum: de + tect &rarr; <i>detect</i>. Watkins 1985 lists <i>detect</i> under Latin <i>tegere</i>, to cover. "
+            "A detective&rsquo;s job is finding out.", steps=4)
 
     D.slide("The detect words", f"""<h2 class="head">The same endings on <b class="r">detect</b></h2>
 {grow(["detect", "detective", "detection", "detector"],
@@ -1372,10 +1371,9 @@ def form_deck():
 <p class="lede" data-s="3">educate is a word: educat(e) + ion.</p>
 <p class="lede" data-s="4">informate isn&rsquo;t: in + form + ation.</p>
 <p class="q" data-s="5">No -ate verb? Write <b>-ation</b> as one part.</p>""",
-            "Latin had <i>&emacr;duc&amacr;re</i> and <i>inf&omacr;rm&amacr;re</i>, verbs of the same class. English borrowed "
-            "the past form <i>&emacr;duc&amacr;tus</i> as the verb <i>educate</i>, and took <i>inform</i> through French, so "
-            "no <i>informate</i> came with it. English also uses -ation on its own verbs: <i>flirtation</i>, "
-            "<i>starvation</i> (affixes.org). And <i>informate</i> exists now: Shoshana Zuboff coined it in 1988 for turning "
+            "English has the verb <i>inform</i>, which came through Old French (Dictionary.com, <i>inform</i>), and no "
+            "common verb <i>informate</i>. English also uses -ation on its own verbs: <i>flirtation</i>, "
+            "<i>starvation</i> (affixes.org). <i>Informate</i> does exist as a rare word: Kaikki gives it as coined by Shoshana Zuboff in 1988, for turning "
             "work into information. Ask the class what it could mean before you tell them.", steps=5)
 
     syl = lambda parts, hit: ('<span class="dot">&middot;</span>'.join(f'<span class="hit">{p.upper()}</span>' if i == hit else f"<span>{p}</span>"
@@ -1470,7 +1468,7 @@ def voice_deck():
 <h1 class="display">Voiced and unvoiced</h1>
 <p class="subtitle">consonants that come in pairs</p>""",
             "A study for learners. Click, tap, or press the right arrow for each next piece; N shows and hides these notes. "
-            "The point: many consonants come in pairs made the same way in the mouth, and the only difference is the voice. "
+            "Main idea: many consonants come in pairs made the same way in the mouth, and the only difference is the voice. "
             "Plural s and past -ed use this.", "mid")
 
     D.slide("Your voice", """<h2 class="head">Feel your voice</h2>
@@ -1506,7 +1504,7 @@ def voice_deck():
             "or one of these sounds counts as voiced.", steps=3)
 
     rows = "".join(f'<div data-s="{k + 1}">{word(w, 110)}<span class="g">{g}</span></div>' for k, (w, g) in
-                   enumerate([("cats", "after t, unvoiced: s says /s/"), ("dogs", "after g, voiced: s says /z/"),
+                   enumerate([("cats", "after t, unvoiced: s spells /s/"), ("dogs", "after g, voiced: s spells /z/"),
                               ("dishes", "after sh: es adds a syllable")]))
     D.slide("Plural s", f"""<h2 class="head">The s at the end of a plural</h2>
 <div class="fam ladder">{rows}</div>
@@ -1517,19 +1515,19 @@ def voice_deck():
     sorts = [("cups", "bugs"), ("maps", "pens"), ("books", "cars"), ("hats", "trees")]
     rows = "".join(f'<p data-s="{k + 1}">{a}</p><p data-s="{k + 1}">{b}</p>' for k, (a, b) in enumerate(sorts))
     D.slide("Sort the s", f"""<h2 class="head">What the s spells: /s/ or /z/</h2>
-<div class="ishas" style="max-width:900px"><h3>s says /s/</h3><h3>s says /z/</h3>
+<div class="ishas" style="max-width:900px"><h3>s spells /s/</h3><h3>s spells /z/</h3>
 {rows}</div>
 <p class="q" data-s="{len(sorts) + 1}">Check the sound before the s.</p>""",
             "Before each click, say both words and ask which column each goes in. <i>Trees</i> and <i>cars</i> end in a voiced "
-            "sound before the s (a vowel, an r), so their s says /z/.", steps=len(sorts) + 1)
+            "sound before the s (a vowel, an r), so their s spells /z/.", steps=len(sorts) + 1)
 
     rows = "".join(f'<div data-s="{k + 1}">{word(w, 110)}<span class="g">{g}</span></div>' for k, (w, g) in
-                   enumerate([("jumped", "after p, unvoiced: -ed says /t/"), ("rained", "after n, voiced: -ed says /d/"),
+                   enumerate([("jumped", "after p, unvoiced: -ed spells /t/"), ("rained", "after n, voiced: -ed spells /d/"),
                               ("wanted", "after t: -ed adds a syllable")]))
     D.slide("Past -ed", f"""<h2 class="head">The same thing happens with <b class="r">-ed</b></h2>
 <div class="fam ladder">{rows}</div>
 <p class="q" data-s="4">The -ed matches the sound before it too.</p>""",
-            "After an unvoiced sound, -ed says /t/; after a voiced sound, /d/. After t or d it adds a syllable. The "
+            "After an unvoiced sound, -ed spells /t/; after a voiced sound, /d/. After t or d it adds a syllable. The "
             "<i>protect</i> word study shows this with the syllable marks.", steps=4)
 
     D.slide("f and v in a few words", f"""<h2 class="head">One more place: f and v</h2>
@@ -1570,7 +1568,7 @@ def fv_deck():
 <p class="subtitle">why some f words change to v</p>
 <div class="pair">{word("knife", 120)}{word("knives", 120)}</div>""",
             "A word study for learners. Click, tap, or press the right arrow for each next piece; N shows and hides these notes. "
-            "The point: a few old English words change f to v in the plural or as a verb. The reason is how Old English "
+            "Main idea: a few old English words change f to v in the plural or as a verb. The reason is how Old English "
             "was said. The teacher&rsquo;s page is <a href=\"../fv.html\">From f to v</a>.", "mid")
 
     pats = [("knife", "knives"), ("leaf", "leaves"), ("wolf", "wolves")]
@@ -1642,7 +1640,7 @@ def fv_deck():
     cells = "".join(f'<div data-s="{k + 1}">{word(a, 100)}</div><div data-s="{k + 1}">{word(b, 100)}</div>' for k, (a, b) in enumerate(tq))
     D.slide("th and s", f"""<h2 class="head"><b class="r">th</b> and <b class="r">s</b> change too</h2>
 <div class="fam" style="gap:14px 90px;max-width:900px">{cells}</div>
-<p class="lede" data-s="3">The th in bathe is voiced. The s in houses says /z/.</p>
+<p class="lede" data-s="3">The th in bathe is voiced. The s in houses spells /z/.</p>
 <p class="q" data-s="4">The spelling stays the same, because th and s spell both sounds.</p>""",
             "The same Old English rule, in th and s. English has a letter for f and a letter for v, so only f and v show the "
             "change in spelling. <i>Breath, breathe</i> and <i>cloth, clothe</i> work like <i>bath, bathe</i>.", steps=4)
@@ -1696,7 +1694,7 @@ def hope_deck():
 <p class="subtitle">the e at the end</p>
 <div class="pair">{word("hop", 120)}{word("hope", 120)}</div>""",
             "A word study for learners. Click, tap, or press the right arrow for each next piece; N shows and hides these notes. "
-            "The point: an e at the end is silent, and it tells the reader how to read the vowel. "
+            "Main idea: an e at the end is silent, and it marks how to read the vowel. "
             "The step is <a href=\"../steps/09.html\">step 9, the vault</a>. The teacher&rsquo;s article is "
             "<a href=\"../silent-e.html\">Silent e</a>.", "mid")
 
@@ -1781,7 +1779,7 @@ def hope_deck():
 <p class="lede" data-s="2">It tells you how to read the vowel.</p>
 <p class="lede" data-s="3">Look to the end before you say the vowel.</p>
 <p class="q" data-s="4">If the vowel stays short, the e has another job.</p>""",
-            "This is the point to leave with the class. The rule is reliable for reading. Spelling is harder: the long a of "
+            "Leave the class with this. The rule is reliable for reading. Spelling is harder: the long a of "
             "<i>name</i> can also be spelled ai or ay (Carney, p. 156).", steps=4)
 
     D.slide("Your turn", """<h2 class="head">Your turn</h2>
@@ -1812,7 +1810,7 @@ def spek_deck():
 <p class="subtitle">one old word for a look and a kind</p>
 <div class="pair">{word("species", 120)}{word("special", 120)}</div>""",
             "A word study for learners. Click, tap, or press the right arrow for each next piece; N shows and hides these notes. "
-            "The point: <i>species</i> and <i>special</i> share a base that means look, and so do <i>inspect</i>, <i>expect</i> "
+            "Main idea: <i>species</i> and <i>special</i> share a base that means look, and so do <i>inspect</i>, <i>expect</i> "
             "and <i>telescope</i>. The page for teachers is <a href=\"../roots/spek.html\">*spek-</a>, with its "
             "<a href=\"../lists/family-spek.html\">spelling list</a>.", "mid")
 
@@ -1828,8 +1826,8 @@ def spek_deck():
     D.slide("An old word for look", f"""<h2 class="head">An old word for look</h2>
 <div class="felt" style="grid-template-columns:1fr">{cells}</div>
 <p class="q" data-s="4"><b>spec</b> means <b>look</b>.</p>""",
-            "The root is <i>*spek-</i>, to observe (Indo-European Lexicon, after Pokorny). Latin <i>speci&emacr;s</i> first meant "
-            "a sight or an outward look, then a particular kind (Etymonline).", steps=4)
+            "The root is <i>*spek-</i>, to observe (Watkins 1985). Watkins gives Latin <i>speci&emacr;s</i> as a seeing, a sight, "
+            "a form. Etymonline gives it also as a particular kind.", steps=4)
 
     D.slide("Species", f"""<h2 class="head">Species</h2>
 <div class="pair" style="margin-top:0">{word("species", 170)}</div>
@@ -1869,7 +1867,7 @@ def spek_deck():
 <p data-s="3">par<b>t</b></p><p data-s="3">par<b>ti</b>al</p>
 <p data-s="4">ac<b>t</b></p><p data-s="4">ac<b>ti</b>on</p></div>
 <p class="q" data-s="5">The sound is the same. The letter comes from the base.</p>""",
-            "This is the spelling payoff. <i>ci</i> and <i>ti</i> spell the same sound, and the word a learner already knows "
+            "This is where the parts help spelling. <i>ci</i> and <i>ti</i> spell the same sound, and the word a learner already knows "
             "settles which to write. In <i>music</i> and <i>musician</i> the c changes its sound and keeps its spelling.", steps=5)
 
     lk = [("in + spect", "look into"), ("re + spect", "look back at"), ("pro + spect", "look forward"), ("ex + (s)pect", "look out for")]
@@ -1877,15 +1875,15 @@ def spek_deck():
     D.slide("The lookers", f"""<h2 class="head">Four ways to look</h2>
 <div class="felt" style="grid-template-columns:1fr">{cells}</div>
 <p class="q" data-s="5"><b>spect</b> means <b>look at</b>.</p>""",
-            "Latin <i>spect&amacr;re</i>, to watch. Ask what each prefix adds. To respect someone was to look back at them, to "
-            "take a second look. A prospect is what you see when you look ahead.", steps=5)
+            "Latin <i>spect&amacr;re</i>, to look at (Wiktionary, <i>exspect&omacr;</i>). Ask what each prefix adds: re-, back; "
+            "pro-, forward; in-, into; ex-, out. A prospect is what you see when you look ahead.", steps=5)
 
     D.slide("Where the s went", f"""<h2 class="head">Where the <b class="r">s</b> went</h2>
 <div class="pair" style="margin-top:0">{word("inspect", 120)}{word("expect", 120)}</div>
 <p class="lede" data-s="1">inspect is in + spect. Every letter is there.</p>
 <p class="lede" data-s="2">expect is ex + spect, with one s missing.</p>
 <p class="q" data-s="3">The x already ends in that sound.</p>""",
-            "Say <i>ex</i> slowly: it ends in the sound of s. Latin wrote the word both ways, <i>exspect&amacr;re</i> and "
+            "Say <i>ex</i> slowly: it ends in the sound of s. Latin had both spellings (Wiktionary), <i>exspect&amacr;re</i> and "
             "<i>expect&amacr;re</i>. The word sum shows the s in brackets: ex + (s)pect. Open <i>expect</i> in the Word walk to "
             "watch the x take it up.", steps=3)
 
@@ -1902,7 +1900,7 @@ def spek_deck():
 <p class="lede" data-s="1">A spy looks without being seen.</p>
 <p class="lede" data-s="2">Spice comes from species: a kind.</p>
 <p class="q" data-s="3">Both words came to English through French.</p>""",
-            "<i>Spy</i> is Old French <i>espier</i>, from a Germanic word for watching. <i>Spice</i> is Old French "
+            "<i>Spy</i> is Old French <i>espier</i>, from a Germanic word (Watkins 1985). <i>Spice</i> is Old French "
             "<i>espice</i>, from Late Latin <i>speci&emacr;s</i> (Wiktionary, <i>spice</i>). Neither keeps the spelling spec, so a "
             "learner needs to be shown the link.", steps=3)
 
@@ -1911,8 +1909,8 @@ def spek_deck():
 <p class="lede" data-s="2">A species is a kind. Special means of one kind.</p>
 <p class="lede" data-s="3">Before a vowel, ci often spells one sound.</p>
 <p class="q" data-s="4">Not sure of c or t? Ask the base.</p>""",
-            "This is the point to leave with the class. The family doesn&rsquo;t link itself in a learner&rsquo;s head: "
-            "the spelling carries it, and teaching makes the connection.", steps=4)
+            "Leave the class with this. Learners don&rsquo;t link the family on their own. "
+            "The spelling shows the link, and teaching makes the connection.", steps=4)
 
     D.slide("Your turn", """<h2 class="head">Your turn</h2>
 <ol class="blanks" style="gap:26px;font-size:46px">
