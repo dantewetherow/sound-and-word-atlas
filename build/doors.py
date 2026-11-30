@@ -84,6 +84,7 @@ PAGES = [
     ("ufli.html", "teachers", "UFLI Foundations", "For schools that run UFLI: where its lessons meet the path, the mark to draw alongside each part of UFLI, and why the two orders differ."),
     ("explanations.html", "teachers", "Reasons and sources", "Definitions, the notation and its name, and credits."),
     ("definitions.html", "teachers", "Definitions", "What the notation's words mean, and where they come from."),
+    ("syllables.html", "teachers", "Syllables and seams", "A position: where a syllable swoop ends and why, with contrasts and the studies behind the choice."),
     ("silent-e.html", "teachers", "Silent e", "An article: silent e as a sound until about 1400, then a signal; its jobs now, where the classroom rule misleads, and final v."),
     ("system.html", "teachers", "How it fits together", "System definitions as rings, from phone to meaning: each term, how it fits the others, and who named it."),
     ("about.html", "teachers", "About the notation", "The notation, its name, and how it came about."),
@@ -96,7 +97,7 @@ PAGES[-1:-1] = _lists.PAGES                 # the spelling lists, on the teacher
 # The page each shelf page sits behind, for its breadcrumb: the four teachers' doors (13 November 2026).
 SHELF_PARENT = {"gym.html": "constructions.html", "ufli.html": "connections.html", "word-lists.html": "connections.html",
                 "presentations.html": "instructions.html", "cards.html": "instructions.html", "tents.html": "instructions.html",
-                "definitions.html": "explanations.html", "system.html": "explanations.html", "silent-e.html": "explanations.html", "about.html": "explanations.html", "credits.html": "explanations.html",
+                "definitions.html": "explanations.html", "system.html": "explanations.html", "silent-e.html": "explanations.html", "syllables.html": "explanations.html", "about.html": "explanations.html", "credits.html": "explanations.html",
                 "calls.html": "explanations.html"}
 # Pages built and kept at their address, but linked from nowhere: no site map, search, door or step-page link (18 November 2026:
 # the gym, while it needs work). Take a page out of this set to list it again.
@@ -360,7 +361,8 @@ def write(OUT, page, header, footer, X):
     X["ablaut_words"] = ablaut.write(OUT, door_page, X) + contractions.write(OUT, door_page, X) + fv.write(OUT, door_page, X)
     import fv_grid; fv_grid.write(door_page)              # the f and v grid (28 November 2026)
     import path as _path; _path.write(door_page, X)        # the ABC pages and the guide to the tools (29 November 2026)
-    import silent_e; silent_e.write(door_page, X)         # the silent e article (28 November 2026)
+    import silent_e; silent_e.write(door_page, X)
+    import syllables; syllables.write(door_page, X)      # the position on swoops and seams (29 November 2026)         # the silent e article (28 November 2026)
 
     # Constructions: the Dialogue Team and the sentence cards.
     import characters, sessions
@@ -415,7 +417,7 @@ def write(OUT, page, header, footer, X):
 </div></section>""")
     door_page("explanations", "Reasons and sources · Sounds and Words, Assembled", "Definitions, the notation and its name, and credits.", f"""{door_head("explanations")}
 <section class="about"><div class="wrap">
-{tiles([x for x in pick("teachers") if x[0] in ("system.html", "silent-e.html", "definitions.html", "about.html", "credits.html", "calls.html")])}
+{tiles([x for x in pick("teachers") if x[0] in ("system.html", "silent-e.html", "syllables.html", "definitions.html", "about.html", "credits.html", "calls.html")])}
 {uc("next, pages of ideas: why English spells the way it does, and what the name claims.")}
 </div></section>""")
 
@@ -505,6 +507,7 @@ HOME_BANDS = [   # (band, what it holds, [(href, name for teachers, name in Boar
     ("4 Jobs across letters", "steps 9 to 12", [
         ("steps/09.html", "Steps 9 to 12", None, "The vault, the nice-nudge, vowel teams, r-controlled units.", False),
         ("silent-e.html", "Silent e", None, "From step 9: the history of the e, its jobs, and how far the rule holds.", True),
+        ("syllables.html", "Syllables and seams", None, "A position: where a swoop ends, and why a base stays whole.", True),
         ("studies/hope.html", "Hop, hope", None, "From step 9: a word study on the e at the end.", False)]),
     ("5 Morphemes", "steps 13 to 15", [
         ("steps/13.html", "Steps 13 to 15", None, "The seam, the box, and the e that drops.", False),
@@ -659,7 +662,7 @@ PATH = (["tools.html", "guide.html", "letters.html", "vowels.html", "contrasts.h
 PATH_NAME = {"tools.html": "The path", "guide.html": "The tools", "progressions.html": "The steps", "derivations.html": "Word families",
              "letters.html": "A: the alphabet", "vowels.html": "B: the vowels", "contrasts.html": "C: consonant contrasts"}
 # a jump-off: the step it comes from (a number), or the page it sits behind
-JUMPS = {"silent-e.html": 9, "studies/hope.html": 9, "fv.html": 13, "fv-grid.html": "fv.html", "studies/fv.html": 13,
+JUMPS = {"silent-e.html": 9, "syllables.html": 16, "studies/hope.html": 9, "fv.html": 13, "fv-grid.html": "fv.html", "studies/fv.html": 13,
          "studies/voice.html": "contrasts.html", "teams.html": 5, "notations.html": "guide.html", "system.html": "tools.html", "progressions.html": "tools.html",
          "walk.html": "guide.html", "lists/index.html": "guide.html", "studies/phonesthemes.html": 6, "studies/protect.html": 13, "studies/education.html": 15,
          "studies/sign.html": 25, "studies/form.html": 30, "studies/spek.html": 31, "studies/leg.html": 31, "studies/per.html": 31, "ablaut.html": 13, "parts.html": 13, "contractions.html": 27, "surprising.html": "derivations.html",

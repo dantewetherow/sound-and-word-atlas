@@ -23,7 +23,7 @@ SITE_CODES = {
     "centre": "c.c s.e c.n | c.t r.re ; nudge 1>0",
     "ceiling": "c.c t.ei | c.l + s.i k.ng ; nudge 1>0",
     # the legend: one word with a red, a green and a black bond bar (as speak for ea, much for ch, seeing for -ing)
-    "teaching": "c.t t.ea | g.ch + s.i k.ng",   # tea | ch + ing by rule 18, as ceiling above (29 November 2026)
+    "teaching": "c.t t.ea g.ch + | s.i k.ng",   # teach | ing: the base is whole (rule 18a, 29 November 2026)
     # step 2: short vowels closed by one consonant (as am, it, in)
     "at": "s.a c.t", "an": "s.a c.n", "on": "s.o c.n", "up": "s.u c.p",
     # step 3: an open word spells its name (as no, go)
@@ -115,7 +115,7 @@ SITE_CODES = {
     "same": "c.s l.a c.m e>",                                     # the *sem- page's word, as name
     "duct": "c.d s.u c.ct",                                       # the *deuk- page's word; ct as the nt of went
     # the landing page: the notation's own name, and note to notation (as making and photo; creation as the create family deck)
-    "legomorphic": "c.l s.e c.g + | l.o + | c.m r.or | k.ph + s.i c.c",   # leg + o + morph + ic since 10 November 2026; mor | ph + ic by rule 18 (calls B5)
+    "legomorphic": "c.l s.e c.g + | l.o + | c.m r.or k.ph + | s.i c.c",   # leg + o + morph + ic since 10 November 2026; morph | ic by rule 18a: the base is whole (calls B5)
     "note": "c.n l.o c.t e>",                                    # as the sentence cards mark it
     "notate": "c.n l.o | c.t + l.a c.t e> ; vault 3>1",
     "notation": "c.n l.o | c.t + l.a | g.ti b.o c.n ; vault 3>1 ; vault 4>3 ; seam 4 ; schwa 5",

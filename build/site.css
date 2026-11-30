@@ -1415,3 +1415,16 @@ a svg.wk { cursor: inherit; }
 
 .cl-case { margin: 8px 0 0; font-size: 0.92rem; color: var(--soft); max-width: 62ch; }
 .cl-case a { color: var(--modal); }
+
+/* Syllables and seams (29 November 2026) */
+.sy-points { padding-left: 1.3em; max-width: 68ch; }
+.sy-points li { margin: 0 0 10px; }
+.sy-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 16px; margin-top: 12px; }
+.sy-pair { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 18px 12px; }
+.sy-pair h3 { margin: 0 0 6px; font-family: var(--display); font-weight: 500; font-size: 1.1rem; }
+.sy-pair .group { display: flex; flex-wrap: wrap; gap: 8px 30px; align-items: flex-end; }
+.sy-pair figcaption { font-size: 0.82rem; text-align: center; }
+.sy-pair p { margin: 8px 0 0; font-size: 0.95rem; }
+.sy-table { border-collapse: collapse; margin: 10px 0 14px; }
+.sy-table th { text-align: left; font-weight: 500; font-size: 0.76rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--soft); padding: 6px 22px 6px 0; }
+.sy-table td { padding: 7px 22px 7px 0; border-top: 1px solid var(--line); vertical-align: top; }

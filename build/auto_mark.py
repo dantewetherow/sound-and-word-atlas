@@ -212,8 +212,9 @@ def code(word, heads=(), lexicon=frozenset()):
         if sm:
             s = sm[0]
             # mak(e) + ing: a long vowel then one consonant before the seam: break before the consonant
-            # 29 November 2026: a team or an r-controlled vowel does the same (tea|ch + er, for|m + ing), as it does with no seam
-            if toks[a][0] in ("l", "t", "r") and len([i for i in mid if i <= s and toks[i][0] in ("c", "k", "g", "q")]) == 1 and \
+            # (29 November 2026: teams and r-controlled vowels were tried here for an hour, then rule 18a kept an unchanged base
+            # whole: teach | er. A long single vowel before one consonant at a seam is a dropped e, a changed base.)
+            if toks[a][0] == "l" and len([i for i in mid if i <= s and toks[i][0] in ("c", "k", "g", "q")]) == 1 and \
                     sum(len(toks[i][1]) for i in mid if i <= s and toks[i][0] == "c") <= 1 and not any(toks[i][0].startswith("e") for i in mid if i <= s):
                 breaks.add(a)
             else:

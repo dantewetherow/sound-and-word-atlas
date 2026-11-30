@@ -35,7 +35,7 @@ EXPLORE = {5: [("teams.html", "Letter teams")],
            20: [("lists/say-pay-lay.html", "say, pay, lay")],
            27: [("contractions.html", "Contractions")],
            31: [("surprising.html", "Surprising connections")]}
-NOTES = {9: [("silent-e.html", "Silent e")]}
+NOTES = {9: [("silent-e.html", "Silent e")], 16: [("syllables.html", "Syllables and seams")]}
 SPELL = {1: "open-or-closed", 15: "the-e-drops", 28: "this-that-then"}       # a step whose list has a name of its own
 COLS = [("Contrast or cluster", False), ("Word study", False), ("Spelling", False), ("Family and matrix", False),
         ("Exploration", False), ("Teaching notes", True)]

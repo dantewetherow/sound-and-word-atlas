@@ -72,7 +72,7 @@ RULES = [
      "Both are still shown in plain letters, so neither side is the site's marking yet. Rule 17 points to the seam: structured word inquiry writes tele + phone and "
      "photo + graph, and the family pages already seam homo + phone and techno + log.", ("With a seam", "No seam")),
     ("B5", "mor-phics or morph-ics: where the swoop breaks", "Does the syllable swoop of legomorphics break before the ph, or after it with the part?",
-     [("legomorphic", None, "mor | phic: the swoop by the vowel")], [],
+     [("legomorphic", None, "morph | ic: the base is whole")], [],
      "Asked by Dante on 29 November 2026, of the word on the welcome page."),
 ]
 # Calls in A and B that Dante has ruled on: (id, date, ruling). They move to "Ruled" at the foot of the page.
@@ -83,22 +83,11 @@ RULED = {
     "A6": ("21 November", "A short mark, in every -ible word: legible, eligible, reducible, intelligible."),
     "A3": ("21 November", "ʊ, the International Phonetic Alphabet's letter for the vowel of book, over the u of put and the oo of book; do keeps oo."),
     "A7": ("21 November", "The final e makes the i long and sends a vault, which lands beside the ee: elite, police, expertise."),
-    "B5": ("29 November", "mor | phics. The swoop is the reading syllable: it shows what the vowel is doing. Now rule 18.",
-           "After a long or r-controlled vowel, one consonant starts the next syllable: ti | ger, ro | bot, mor | phics. After a "
-           "short stressed vowel the consonant closes it: rob | in, and the doubled g of <i>trigger</i>. The seam is a separate "
-           "mark, so the word still shows morph + ic + s. "
-           "Phoneticians place the break differently. Daniel Kahn starts a syllable with as many consonants as the language allows, "
-           "but only in slow speech. In ordinary speech he puts a consonant after a stressed vowel in both syllables "
-           "(<a href=\"https://dspace.mit.edu/handle/1721.1/16397\"><i>Syllable-based Generalizations in English Phonology</i>, 1976</a>, pp. 47&ndash;51). "
-           "John Wells puts it with the more strongly stressed syllable, and with its own part "
-           "(<a href=\"https://www.phon.ucl.ac.uk/home/wells/syllabif\">&ldquo;Syllabification and allophony,&rdquo; 1990</a>). "
-           "Both describe how words are said. The swoop has another job: it tells a reader how to read the vowel. "
-           "Speakers mostly agree with the rule. In a survey of 4,990 two-syllable words, 82% of responses put one consonant after a "
-           "long vowel in the second syllable, and about 90% split <i>r</i> plus a consonant, as in mor | phic "
-           "(Eddington, Treiman and Elzinga, <a href=\"https://scholarsarchive.byu.edu/facpub/6563\">part I</a> and "
-           "<a href=\"https://scholarsarchive.byu.edu/facpub/6562\">part II</a>, 2013). "
-           "They agree less after a short vowel: 64% wrote the equivalent of ro | bin, where the site writes rob | in. "
-           "The marking was changed to morph | ics for an hour on 29 November and put back."),
+    "B5": ("29 November", "morph | ics. A base stays whole when the join changed nothing. Now rule 18.",
+           "The swoop counts beats. Its edge follows the part when the join changed nothing, as in teach | er, and follows the sound "
+           "only where something changed, as in ma | k + ing. So a gap between a swoop and a seam marks a change. "
+           "The marking moved three times on 29 November before this was settled. "
+           "<a href=\"syllables.html\">Syllables and seams</a> gives the position, its contrasts and the studies behind it."),
 }
 # Older calls: status by the call's first field. Default "open".
 STATUS = {

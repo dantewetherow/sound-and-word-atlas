@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="The site&#x27;s position on where a syllable swoop ends: it counts beats, it keeps a base whole when a join changes nothing, and it parts from the seam only where something changed. With contrasts and the studies behind the choice.">
+<title>Syllables and seams · Sounds and Words, Assembled</title>
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<script>(() => { const r = document.documentElement; let v = null; try { v = new URLSearchParams(location.search).get('view'); if (v === 'board') v = 'student'; if (v === 'details') v = 'teacher'; } catch (e) {} try { if (v === 'student' || v === 'teacher') localStorage.setItem('view', v); else v = localStorage.getItem('view'); } catch (e) {} if (v === 'student') r.dataset.view = 'student'; try { if (localStorage.getItem('bv') === 'off') r.dataset.bv = 'off'; if (localStorage.getItem('ov') === 'on') r.dataset.ov = 'on'; } catch (e) {} })();</script>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="site.css?v=497acd70f0">
+</head>
+<body>
+<div class="head-hold"><header class="site"><div class="wrap"><div class="masthead"><a class="brand" href="index.html"><span class="logo"><svg class="lifted" viewBox="33.0 59.6 104.8 100.5" width="56" height="54" aria-hidden="true"><g transform="translate(0 -7.0)"><line x1="40.1" y1="102.7" x2="72.4" y2="102.7" stroke="var(--ink)" stroke-width="4.93" stroke-linecap="round"/></g><g transform="translate(0 36.0)"><line x1="98.4" y1="30.7" x2="130.7" y2="30.7" stroke="var(--verb)" stroke-width="4.93" stroke-linecap="round"/></g><circle cx="56.3" cy="116.0" r="7.14" fill="var(--ink)"/><circle cx="114.6" cy="116.0" r="7.14" fill="var(--ink)"/><circle cx="114.6" cy="116.0" r="7.14" fill="var(--verb)"/><g transform="translate(0 14.5)"><path d="M50.1 132.8 Q85.4 144.4 120.8 132.8" fill="none" stroke="var(--modal)" stroke-width="4.59" stroke-linecap="round"/></g></svg></span><span class="name"><small>Legomorphic Notation</small><span class="nm">Sounds and Words, Assembled</span></span></a><div class="tools"><div class="search" data-up="" role="search" hidden><label class="sr" for="q">Search the site</label><input id="q" type="search" placeholder="Search words, steps, marks" autocomplete="off" spellcheck="false" aria-describedby="q-count"><span class="sr" id="q-count" aria-live="polite"></span><div class="results" hidden></div></div><a class="smap" href="sitemap.html">Site map</a><div class="view" role="group" aria-label="View" hidden><button type="button" data-v="teacher">Details</button><button type="button" data-v="student">Board</button></div><div class="theme" role="group" aria-label="Page colours" hidden><button type="button" data-pick="light">Bright</button><button type="button" data-pick="dark">Night</button></div><button type="button" class="ptr-btn" data-ptr aria-pressed="false" title="Pointer for the board (P)" hidden>Pointer</button><button class="menu" type="button" aria-expanded="false" aria-controls="doors" hidden>Menu</button></div></div><nav class="doors" id="doors" aria-label="Doors"><a class="door" href="progressions.html" data-door="progressions"><span class="dn">Steps</span><span class=sn>Steps</span></a><a class="door" href="walk.html" data-door="walk"><span class="dn">Words</span><span class=sn>Words</span></a><a class="door" href="parts.html" data-door="parts"><span class="dn">Parts</span><span class=sn>Parts</span></a><a class="door t-only" href="teachers.html" data-door="teachers" aria-current="true"><span class="dn">For teachers</span></a><details class="allpages"><summary>All pages</summary><div class="ap-panel"><a class="t-only" href="system.html"><b>How it fits together</b><span class="ap-line t-only">Sound, letter, part, word and sentence as one system.</span></a><a class="" href="progressions.html"><b>The steps</b><span class="ap-line t-only">All 32 steps in teaching order, on one page.</span></a><a class="" href="guide.html"><b>The tools along the path</b><span class="ap-line t-only">The word walk, spelling, matrices, the dictionary, the marks and word studies: what each is and where it lives.</span></a><a class="" href="walk.html"><b>Word walk</b><span class="ap-line t-only">Look up any word and step through its marks one at a time, then its parts.</span></a><a class="t-only" href="lists/index.html"><b>Spelling lists</b><span class="ap-line t-only">A list for each step and word family, each with a check.</span></a><a class="" href="letters.html"><b>A: the alphabet</b><span class="ap-line t-only">Letters, names and sounds, with a sound circle under each letter.</span></a><a class="" href="vowels.html"><b>B: the vowels</b><span class="ap-line t-only">a, e, i, o, u and y: short against long, and every vowel sound.</span></a><a class="" href="contrasts.html"><b>C: consonant contrasts</b><span class="ap-line t-only">Voice on or off, stop or flow, and where in the mouth.</span></a><a class="" href="teams.html"><b>Letter teams</b><span class="ap-line t-only">Digraphs and trigraphs in their colours, each with a key word, and a drill.</span></a><a class="" href="notations.html"><b>The marks</b><span class="ap-line t-only">Each mark in the notation, shown on one word.</span></a><a class="" href="steps/01.html"><b>Steps 1 to 4</b><span class="ap-line t-only">Open and closed syllables, and the first prefixes.</span></a><a class="" href="steps/05.html"><b>Steps 5 to 8</b><span class="ap-line t-only">Two letters, one sound; the kernel words; the e after v.</span></a><a class="" href="steps/09.html"><b>Steps 9 to 12</b><span class="ap-line t-only">The vault, the nice-nudge, vowel teams, r-controlled units.</span></a><a class="t-only" href="silent-e.html"><b>Silent e</b><span class="ap-line t-only">From step 9: the history of the e, its jobs, and how far the rule holds.</span></a><a class="t-only" href="syllables.html"><b>Syllables and seams</b><span class="ap-line t-only">A position: where a swoop ends, and why a base stays whole.</span></a><a class="" href="studies/hope.html"><b>Hop, hope</b><span class="ap-line t-only">From step 9: a word study on the e at the end.</span></a><a class="" href="steps/13.html"><b>Steps 13 to 15</b><span class="ap-line t-only">The seam, the box, and the e that drops.</span></a><a class="" href="parts.html"><b><span class="t-only">The dictionary</span><span class="s-only">Parts</span></b><span class="ap-line t-only">Every part: prefixes, suffixes, roots and joins, with the words that use each.</span></a><a class="" href="ablaut.html"><b>What&rsquo;s that ablaut?</b><span class="ap-line t-only">Showing time by a vowel change: write, wrote, written.</span></a><a class="" href="fv.html"><b>From f to v</b><span class="ap-line t-only">From step 13: knife, knives; leaf, leaves.</span></a><a class="" href="steps/16.html"><b>Steps 16 to 26</b><span class="ap-line t-only">Longer words, -le, the vowel teams and their second sounds, silent letters.</span></a><a class="" href="studies.html"><b>Word studies</b><span class="ap-line t-only">Presentations for learners: one word family per deck.</span></a><a class="" href="steps/27.html"><b>Steps 27 to 32</b><span class="ap-line t-only">Contractions, the th and wh words, and the Latin families.</span></a><a class="" href="derivations.html"><b>Word families</b><span class="ap-line t-only">Twelve root families, with word sums and a matrix for each.</span></a><a class="" href="contractions.html"><b>Contractions</b><span class="ap-line t-only">From step 27: the vowel squeezed out, the apostrophe in its place.</span></a><a class="" href="surprising.html"><b>Surprising connections</b><span class="ap-line t-only">Words from one root that no longer look related.</span></a><a class="t-only" href="presentations.html"><b>Teacher presentations</b><span class="ap-line t-only">The staff series and single-concept decks, with handouts.</span></a><a class="t-only" href="instructions.html"><b>Print resources</b><span class="ap-line t-only">Word cards and morpheme cards.</span></a><a class="t-only" href="connections.html"><b>Programs</b><span class="ap-line t-only">How the steps line up with UFLI, Dolch and the Early Literacy Profile.</span></a><a class="t-only" href="explanations.html"><b>Reasons and sources</b><span class="ap-line t-only">Definitions, the notation&rsquo;s name, credits, and open marking decisions.</span></a></div></details></nav><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="teachers.html">For teachers</a></li><li><a href="explanations.html">Reasons and sources</a></li><li aria-current="page">Syllables and seams</li></ol></nav></div></header></div><div class="for-teachers s-only"><div class="wrap"><p>This page is all details, so the board has nothing to show. To read it, pick Details at the top of the page, or go <a href="index.html">back to the start</a>.</p></div></div><nav class="chap jump" aria-label="Where this page sits"><div class="wrap"><a class="cb" href="steps/16.html">&larr; Back to step 16</a><a class="cc" href="tools.html#ch-6">A jump-off from chapter 6 &middot; Longer words</a><span class="cn"></span></div></nav>
+<main class="door-page">
+<section class="about"><div class="wrap">
+<p class="eyebrow">A position</p>
+<h1>Syllables and seams</h1>
+<p class="lead">A marked word carries two kinds of boundary. The swoop shows a beat of speech, and the seam shows where two parts join. This page says where the site ends a swoop, and why.</p>
+</div></section>
+
+<section class="about" id="position"><div class="wrap">
+<h2>The position</h2>
+<ol class="sy-points">
+<li><b>The swoop counts beats.</b> There is one for each vowel sound, so a word can be said in beats and none is dropped.</li>
+<li><b>Its edge follows the part when the join changed nothing.</b> <i>Teach + er</i> is teach | er. The base stays whole, and the swoop and the seam agree.</li>
+<li><b>Its edge follows the sound only where the join changed something.</b> A dropped e, a doubled letter or a shifted sound moves the swoop off the seam. So a gap between the two marks a change to learn.</li>
+<li><b>Short and long live in the marks.</b> The cup, the bar, the vault and the box carry them. The swoop makes no claim about the vowel.</li>
+</ol>
+<div class="group"><figure class="word"><svg class="nz wk" data-walk="w-legomorphics" data-w="legomorphics" tabindex="0" viewBox="0 0 742 174" role="img" aria-label="legomorphics, marked" style="width:742px;max-width:100%;height:auto"><g data-word="legomorphics"><line x1="188.3" y1="34.3" x2="188.3" y2="133.0" stroke="var(--modal)" stroke-width="2.1" stroke-dasharray="4.0 4.0"/><line x1="256.9" y1="34.3" x2="256.9" y2="133.0" stroke="var(--modal)" stroke-width="2.1" stroke-dasharray="4.0 4.0"/><line x1="538.3" y1="34.3" x2="538.3" y2="133.0" stroke="var(--modal)" stroke-width="2.1" stroke-dasharray="4.0 4.0"/><line x1="660.1" y1="34.3" x2="660.1" y2="133.0" stroke="var(--modal)" stroke-width="2.1" stroke-dasharray="4.0 4.0"/><g font-family="Lexend, system-ui, sans-serif" font-size="70.0" font-weight="400" text-anchor="middle"><text x="47.6" y="100.8" fill="var(--ink)">l</text><text x="100.8" y="100.8" fill="var(--verb)">e</text><text x="154.0" y="100.8" fill="var(--ink)">g</text><text x="222.6" y="100.8" fill="var(--verb)">o</text><text x="291.2" y="100.8" fill="var(--ink)">m</text><text x="344.4" y="100.8" fill="var(--verb)">o</text><text x="397.6" y="100.8" fill="var(--ink)">r</text><text x="450.8" y="100.8" fill="var(--ink)">p</text><text x="504.0" y="100.8" fill="var(--ink)">h</text><text x="572.6" y="100.8" fill="var(--verb)">i</text><text x="625.8" y="100.8" fill="var(--ink)">c</text><text x="694.4" y="100.8" fill="var(--ink)">s</text></g><path d="M82.8 32.5 Q100.8 46.5 118.8 32.5" fill="none" stroke="var(--verb)" stroke-width="3.5" stroke-linecap="round"/><line x1="203.1" y1="37.1" x2="242.1" y2="37.1" stroke="var(--verb)" stroke-width="3.5" stroke-linecap="round"/><line x1="326.4" y1="123.9" x2="415.6" y2="123.9" stroke="var(--verb)" stroke-width="3.5" stroke-linecap="round"/><line x1="432.8" y1="123.9" x2="522.0" y2="123.9" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round"/><path d="M554.6 32.5 Q572.6 46.5 590.6 32.5" fill="none" stroke="var(--verb)" stroke-width="3.5" stroke-linecap="round"/><circle cx="47.6" cy="140.0" r="5.0" fill="var(--ink)"/><circle cx="100.8" cy="140.0" r="5.0" fill="var(--ink)"/><circle cx="100.8" cy="140.0" r="5.0" fill="var(--verb)"/><circle cx="154.0" cy="140.0" r="5.0" fill="var(--ink)"/><circle cx="222.6" cy="140.0" r="5.0" fill="var(--ink)"/><circle cx="222.6" cy="140.0" r="5.0" fill="var(--verb)"/><circle cx="291.2" cy="140.0" r="5.0" fill="var(--ink)"/><circle cx="371.0" cy="140.0" r="5.0" fill="var(--ink)"/><circle cx="371.0" cy="140.0" r="5.0" fill="var(--verb)"/><circle cx="477.4" cy="140.0" r="5.0" fill="var(--ink)"/><circle cx="572.6" cy="140.0" r="5.0" fill="var(--ink)"/><circle cx="572.6" cy="140.0" r="5.0" fill="var(--verb)"/><circle cx="625.8" cy="140.0" r="5.0" fill="var(--ink)"/><circle cx="694.4" cy="140.0" r="5.0" fill="var(--ink)"/><path d="M40.1 160.3 Q100.8 174.3 161.5 160.3" fill="none" stroke="var(--modal)" stroke-width="3.2" stroke-linecap="round"/><path d="M208.1 160.3 Q222.6 174.3 237.1 160.3" fill="none" stroke="var(--modal)" stroke-width="3.2" stroke-linecap="round"/><path d="M283.7 160.3 Q384.3 174.3 484.9 160.3" fill="none" stroke="var(--modal)" stroke-width="3.2" stroke-linecap="round"/><path d="M565.1 160.3 Q633.5 174.3 701.9 160.3" fill="none" stroke="var(--modal)" stroke-width="3.2" stroke-linecap="round"/></g></svg><figcaption>leg + o + morph + ic + s</figcaption></figure></div>
+<p class="sub">The site&rsquo;s own name was the test. Said quickly it is mor | phics, and built it is morph + ics. By the second point the base stays whole: morph | ics.</p>
+</div></section>
+
+<section class="about" id="contrasts"><div class="wrap">
+<h2>Contrasts</h2>
+<p class="sub">Each pair sets a join that changes nothing beside one that changes something. Tap a word to walk it.</p>
+<div class="sy-grid"><div class="sy-pair"><h3>Nothing changed, or an e dropped</h3>
+<div class="group"><figure class="word"><svg class="nz wk" data-walk="w-teacher" data-w="teacher" tabindex="0" viewBox="0 0 342 154" role="img" aria-label="teacher, marked" style="width:342px;max-width:100%;height:auto"><g data-word="teacher"><line x1="233.1" y1="30.4" x2="233.1" y2="117.8" stroke="var(--modal)" stroke-width="1.9" stroke-dasharray="3.5 3.5"/><g font-family="Lexend, system-ui, sans-serif" font-size="62.0" font-weight="400" text-anchor="middle"><text x="39.4" y="89.3" fill="var(--ink)">t</text><text x="80.9" y="89.3" fill="var(--verb)">e</text><text x="122.4" y="89.3" fill="var(--verb)">a</text><text x="164.0" y="89.3" fill="var(--subject)">c</text><text x="205.5" y="89.3" fill="var(--subject)">h</text><text x="260.7" y="89.3" fill="var(--verb)">e</text><text x="302.2" y="89.3" fill="var(--ink)">r</text></g><line x1="65.0" y1="109.7" x2="138.4" y2="109.7" stroke="var(--verb)" stroke-width="3.1" stroke-linecap="round"/><line x1="148.1" y1="109.7" x2="221.5" y2="109.7" stroke="var(--subject)" stroke-width="3.1" stroke-linecap="round"/><line x1="244.8" y1="109.7" x2="318.2" y2="109.7" stroke="var(--verb)" stroke-width="3.1" stroke-linecap="round"/><circle cx="39.4" cy="124.0" r="4.5" fill="var(--ink)"/><circle cx="101.7" cy="124.0" r="4.5" fill="var(--ink)"/><circle cx="101.7" cy="124.0" r="4.5" fill="var(--verb)"/><circle cx="184.8" cy="124.0" r="4.5" fill="var(--ink)"/><circle cx="184.8" cy="124.0" r="4.5" fill="var(--subject)"/><circle cx="281.5" cy="124.0" r="4.5" fill="var(--ink)"/><circle cx="281.5" cy="124.0" r="4.5" fill="var(--verb)"/><path d="M32.7 142.0 Q112.1 154.4 191.4 142.0" fill="none" stroke="var(--modal)" stroke-width="2.9" stroke-linecap="round"/><path d="M268.6 142.0 Q281.5 154.4 294.3 142.0" fill="none" stroke="var(--modal)" stroke-width="2.9" stroke-linecap="round"/></g></svg><figcaption>teach + er: the base is whole</figcaption></figure><figure class="word"><svg class="nz wk" data-walk="w-making" data-w="making" tabindex="0" viewBox="0 0 334 154" role="img" aria-label="making, marked" style="width:334px;max-width:100%;height:auto"><g data-word="making"><line x1="166.8" y1="30.4" x2="166.8" y2="117.8" stroke="var(--modal)" stroke-width="1.9" stroke-dasharray="3.5 3.5"/><g font-family="Lexend, system-ui, sans-serif" font-size="62.0" font-weight="400" text-anchor="middle"><text x="42.2" y="89.3" fill="var(--ink)">m</text><text x="89.3" y="89.3" fill="var(--verb)">a</text><text x="136.4" y="89.3" fill="var(--ink)">k</text><text x="197.2" y="89.3" fill="var(--verb)">i</text><text x="244.3" y="89.3" fill="var(--ink)">n</text><text x="291.4" y="89.3" fill="var(--ink)">g</text></g><line x1="72.0" y1="32.9" x2="106.6" y2="32.9" stroke="var(--verb)" stroke-width="3.1" stroke-linecap="round"/><path d="M181.2 28.8 Q197.2 41.2 213.1 28.8" fill="none" stroke="var(--verb)" stroke-width="3.1" stroke-linecap="round"/><line x1="228.3" y1="109.7" x2="307.3" y2="109.7" stroke="var(--ink)" stroke-width="3.1" stroke-linecap="round"/><path d="M197.2 21.1 C194.7 2.5 117.8 2.5 92.4 19.8" fill="none" stroke="var(--modal)" stroke-width="2.7" stroke-linecap="round"/><path d="M99.8 19.1 L92.4 19.8 L95.8 13.2" fill="none" stroke="var(--modal)" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="42.2" cy="124.0" r="4.5" fill="var(--ink)"/><circle cx="89.3" cy="124.0" r="4.5" fill="var(--ink)"/><circle cx="89.3" cy="124.0" r="4.5" fill="var(--verb)"/><circle cx="136.4" cy="124.0" r="4.5" fill="var(--ink)"/><circle cx="197.2" cy="124.0" r="4.5" fill="var(--ink)"/><circle cx="197.2" cy="124.0" r="4.5" fill="var(--verb)"/><circle cx="267.8" cy="124.0" r="4.5" fill="var(--ink)"/><path d="M35.5 142.0 Q65.7 154.4 95.9 142.0" fill="none" stroke="var(--modal)" stroke-width="2.9" stroke-linecap="round"/><path d="M129.8 142.0 Q202.1 154.4 274.5 142.0" fill="none" stroke="var(--modal)" stroke-width="2.9" stroke-linecap="round"/></g></svg><figcaption>mak(e) + ing: the e dropped</figcaption></figure></div>
+<p>In <i>teacher</i> the swoop ends at the seam. In <i>making</i> it ends a letter sooner, and the gap marks the missing e.</p></div><div class="sy-pair"><h3>Dropped, or doubled</h3>
+<div class="group"><figure class="word"><svg class="nz wk" data-walk="w-hoping" data-w="hoping" tabindex="0" viewBox="0 0 300 154" role="img" aria-label="hoping, marked" style="width:300px;max-width:100%;height:auto"><g data-word="hoping"><line x1="150.0" y1="30.4" x2="150.0" y2="117.8" stroke="var(--modal)" stroke-width="1.9" stroke-dasharray="3.5 3.5"/><g font-family="Lexend, system-ui, sans-serif" font-size="62.0" font-weight="400" text-anchor="middle"><text x="39.4" y="89.3" fill="var(--ink)">h</text><text x="80.9" y="89.3" fill="var(--verb)">o</text><text x="122.4" y="89.3" fill="var(--ink)">p</text><text x="177.6" y="89.3" fill="var(--verb)">i</text><text x="219.2" y="89.3" fill="var(--ink)">n</text><text x="260.7" y="89.3" fill="var(--ink)">g</text></g><line x1="63.6" y1="32.9" x2="98.2" y2="32.9" stroke="var(--verb)" stroke-width="3.1" stroke-linecap="round"/><path d="M161.7 28.8 Q177.6 41.2 193.6 28.8" fill="none" stroke="var(--verb)" stroke-width="3.1" stroke-linecap="round"/><line x1="203.2" y1="109.7" x2="276.6" y2="109.7" stroke="var(--ink)" stroke-width="3.1" stroke-linecap="round"/><path d="M177.6 21.1 C175.2 2.5 109.4 2.5 84.0 19.8" fill="none" stroke="var(--modal)" stroke-width="2.7" stroke-linecap="round"/><path d="M91.4 19.1 L84.0 19.8 L87.4 13.2" fill="none" stroke="var(--modal)" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="39.4" cy="124.0" r="4.5" fill="var(--ink)"/><circle cx="80.9" cy="124.0" r="4.5" fill="var(--ink)"/><circle cx="80.9" cy="124.0" r="4.5" fill="var(--verb)"/><circle cx="122.4" cy="124.0" r="4.5" fill="var(--ink)"/><circle cx="177.6" cy="124.0" r="4.5" fill="var(--ink)"/><circle cx="177.6" cy="124.0" r="4.5" fill="var(--verb)"/><circle cx="239.9" cy="124.0" r="4.5" fill="var(--ink)"/><path d="M32.7 142.0 Q60.1 154.4 87.5 142.0" fill="none" stroke="var(--modal)" stroke-width="2.9" stroke-linecap="round"/><path d="M115.8 142.0 Q181.2 154.4 246.6 142.0" fill="none" stroke="var(--modal)" stroke-width="2.9" stroke-linecap="round"/></g></svg><figcaption>hop(e) + ing</figcaption></figure><figure class="word"><svg class="nz wk" data-walk="w-hopping" data-w="hopping" tabindex="0" viewBox="0 0 342 154" role="img" aria-label="hopping, marked" style="width:342px;max-width:100%;height:auto"><g data-word="hopping"><rect x="102.1" y="37.2" width="83.8" height="59.5" rx="6.2" fill="none" stroke="var(--modal)" stroke-width="2.2"/><line x1="191.6" y1="30.4" x2="191.6" y2="117.8" stroke="var(--modal)" stroke-width="1.9" stroke-dasharray="3.5 3.5"/><g font-family="Lexend, system-ui, sans-serif" font-size="62.0" font-weight="400" text-anchor="middle"><text x="39.4" y="89.3" fill="var(--ink)">h</text><text x="80.9" y="89.3" fill="var(--verb)">o</text><text x="122.4" y="89.3" fill="var(--ink)">p</text><text x="164.0" y="89.3" fill="var(--ink)">p</text><text x="219.2" y="89.3" fill="var(--verb)">i</text><text x="260.7" y="89.3" fill="var(--ink)">n</text><text x="302.2" y="89.3" fill="var(--ink)">g</text></g><path d="M65.0 28.8 Q80.9 41.2 96.8 28.8" fill="none" stroke="var(--verb)" stroke-width="3.1" stroke-linecap="round"/><line x1="106.5" y1="109.7" x2="179.9" y2="109.7" stroke="var(--ink)" stroke-width="3.1" stroke-linecap="round"/><path d="M203.2 28.8 Q219.2 41.2 235.1 28.8" fill="none" stroke="var(--verb)" stroke-width="3.1" stroke-linecap="round"/><line x1="244.8" y1="109.7" x2="318.2" y2="109.7" stroke="var(--ink)" stroke-width="3.1" stroke-linecap="round"/><path d="M219.2 21.1 Q187.4 -5.0 147.6 22.9" fill="none" stroke="var(--modal)" stroke-width="2.7" stroke-linecap="round"/><path d="M138.3 18.0 L148.2 27.9 M148.2 18.0 L138.3 27.9" fill="none" stroke="var(--verb)" stroke-width="3.1" stroke-linecap="round"/><circle cx="39.4" cy="124.0" r="4.5" fill="var(--ink)"/><circle cx="80.9" cy="124.0" r="4.5" fill="var(--ink)"/><circle cx="80.9" cy="124.0" r="4.5" fill="var(--verb)"/><circle cx="143.2" cy="124.0" r="4.5" fill="var(--ink)"/><circle cx="219.2" cy="124.0" r="4.5" fill="var(--ink)"/><circle cx="219.2" cy="124.0" r="4.5" fill="var(--verb)"/><circle cx="281.5" cy="124.0" r="4.5" fill="var(--ink)"/><path d="M32.7 142.0 Q91.3 154.4 149.9 142.0" fill="none" stroke="var(--modal)" stroke-width="2.9" stroke-linecap="round"/><path d="M212.5 142.0 Q250.3 154.4 288.1 142.0" fill="none" stroke="var(--modal)" stroke-width="2.9" stroke-linecap="round"/></g></svg><figcaption>hop + p + ing</figcaption></figure></div>
+<p>In <i>hoping</i> the e dropped, and the swoop ends before the p. In <i>hopping</i> the p doubled, and the box holds both.</p></div><div class="sy-pair"><h3>One sound across the seam</h3>
+<div class="group"><figure class="word"><svg class="nz wk" data-walk="w-actor" data-w="actor" tabindex="0" viewBox="0 0 259 154" role="img" aria-label="actor, marked" style="width:259px;max-width:100%;height:auto"><g data-word="actor"><line x1="150.0" y1="30.4" x2="150.0" y2="117.8" stroke="var(--modal)" stroke-width="1.9" stroke-dasharray="3.5 3.5"/><g font-family="Lexend, system-ui, sans-serif" font-size="62.0" font-weight="400" text-anchor="middle"><text x="39.4" y="89.3" fill="var(--verb)">a</text><text x="80.9" y="89.3" fill="var(--ink)">c</text><text x="122.4" y="89.3" fill="var(--ink)">t</text><text x="177.6" y="89.3" fill="var(--verb)">o</text><text x="219.2" y="89.3" fill="var(--ink)">r</text></g><path d="M23.4 28.8 Q39.4 41.2 55.3 28.8" fill="none" stroke="var(--verb)" stroke-width="3.1" stroke-linecap="round"/><line x1="161.7" y1="109.7" x2="235.1" y2="109.7" stroke="var(--verb)" stroke-width="3.1" stroke-linecap="round"/><circle cx="39.4" cy="124.0" r="4.5" fill="var(--ink)"/><circle cx="39.4" cy="124.0" r="4.5" fill="var(--verb)"/><circle cx="80.9" cy="124.0" r="4.5" fill="var(--ink)"/><circle cx="122.4" cy="124.0" r="4.5" fill="var(--ink)"/><circle cx="198.4" cy="124.0" r="4.5" fill="var(--ink)"/><circle cx="198.4" cy="124.0" r="4.5" fill="var(--verb)"/><path d="M32.7 142.0 Q80.9 154.4 129.1 142.0" fill="none" stroke="var(--modal)" stroke-width="2.9" stroke-linecap="round"/><path d="M185.6 142.0 Q198.4 154.4 211.2 142.0" fill="none" stroke="var(--modal)" stroke-width="2.9" stroke-linecap="round"/></g></svg><figcaption>act + or: the base is whole</figcaption></figure><figure class="word"><svg class="nz wk" data-walk="w-action" data-w="action" tabindex="0" viewBox="0 0 300 154" role="img" aria-label="action, marked" style="width:300px;max-width:100%;height:auto"><g data-word="action"><line x1="150.0" y1="30.4" x2="150.0" y2="112.8" stroke="var(--modal)" stroke-width="1.9" stroke-dasharray="3.5 3.5"/><g font-family="Lexend, system-ui, sans-serif" font-size="62.0" font-weight="400" text-anchor="middle"><text x="39.4" y="89.3" fill="var(--verb)">a</text><text x="80.9" y="89.3" fill="var(--ink)">c</text><text x="122.4" y="89.3" fill="var(--ink)">t</text><text x="177.6" y="89.3" fill="var(--verb)">i</text><text x="219.2" y="89.3" fill="var(--verb)">o</text><text x="260.7" y="89.3" fill="var(--ink)">n</text></g><path d="M23.4 28.8 Q39.4 41.2 55.3 28.8" fill="none" stroke="var(--verb)" stroke-width="3.1" stroke-linecap="round"/><line x1="106.5" y1="109.7" x2="193.6" y2="109.7" stroke="var(--subject)" stroke-width="3.1" stroke-linecap="round"/><circle cx="39.4" cy="124.0" r="4.5" fill="var(--ink)"/><circle cx="39.4" cy="124.0" r="4.5" fill="var(--verb)"/><circle cx="80.9" cy="124.0" r="4.5" fill="var(--ink)"/><circle cx="150.0" cy="124.0" r="4.5" fill="var(--ink)"/><circle cx="150.0" cy="124.0" r="4.5" fill="var(--subject)"/><circle cx="219.2" cy="124.0" r="4.5" fill="var(--ink)"/><circle cx="219.2" cy="124.0" r="4.5" fill="var(--verb)"/><circle cx="260.7" cy="124.0" r="4.5" fill="var(--ink)"/><path d="M32.7 142.0 Q60.1 154.4 87.5 142.0" fill="none" stroke="var(--modal)" stroke-width="2.9" stroke-linecap="round"/><path d="M143.4 142.0 Q205.4 154.4 267.3 142.0" fill="none" stroke="var(--modal)" stroke-width="2.9" stroke-linecap="round"/></g></svg><figcaption>act + ion: t and i spell one sound</figcaption></figure></div>
+<p>The seam of <i>action</i> runs through the green bar. No beat can end there, so the swoop ends before it.</p></div><div class="sy-pair"><h3>A letter that starts to sound</h3>
+<div class="group"><figure class="word"><svg class="nz wk" data-walk="w-sign" data-w="sign" tabindex="0" viewBox="0 0 203 154" role="img" aria-label="sign, marked" style="width:203px;max-width:100%;height:auto"><g data-word="sign"><ellipse cx="122.4" cy="80.6" rx="22.9" ry="31.0" fill="none" stroke="var(--soft)" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.7 4.8"/><g font-family="Lexend, system-ui, sans-serif" font-size="62.0" font-weight="400" text-anchor="middle"><text x="39.4" y="89.3" fill="var(--ink)">s</text><text x="80.9" y="89.3" fill="var(--verb)">i</text><text x="122.4" y="89.3" fill="var(--ink)">g</text><text x="164.0" y="89.3" fill="var(--ink)">n</text></g><line x1="63.6" y1="32.9" x2="98.2" y2="32.9" stroke="var(--verb)" stroke-width="3.1" stroke-linecap="round"/><circle cx="39.4" cy="124.0" r="4.5" fill="var(--ink)"/><circle cx="80.9" cy="124.0" r="4.5" fill="var(--ink)"/><circle cx="80.9" cy="124.0" r="4.5" fill="var(--verb)"/><circle cx="164.0" cy="124.0" r="4.5" fill="var(--ink)"/><path d="M32.7 142.0 Q101.7 154.4 170.6 142.0" fill="none" stroke="var(--modal)" stroke-width="2.9" stroke-linecap="round"/></g></svg><figcaption>one beat, a silent g</figcaption></figure><figure class="word"><svg class="nz wk" data-walk="w-signal" data-w="signal" tabindex="0" viewBox="0 0 300 154" role="img" aria-label="signal, marked" style="width:300px;max-width:100%;height:auto"><g data-word="signal"><line x1="191.6" y1="30.4" x2="191.6" y2="117.8" stroke="var(--modal)" stroke-width="1.9" stroke-dasharray="3.5 3.5"/><g font-family="Lexend, system-ui, sans-serif" font-size="62.0" font-weight="400" text-anchor="middle"><text x="39.4" y="89.3" fill="var(--ink)">s</text><text x="80.9" y="89.3" fill="var(--verb)">i</text><text x="122.4" y="89.3" fill="var(--ink)">g</text><text x="164.0" y="89.3" fill="var(--ink)">n</text><text x="219.2" y="89.3" fill="var(--verb)">a</text><text x="260.7" y="89.3" fill="var(--ink)">l</text></g><path d="M65.0 28.8 Q80.9 41.2 96.8 28.8" fill="none" stroke="var(--verb)" stroke-width="3.1" stroke-linecap="round"/><circle cx="39.4" cy="124.0" r="4.5" fill="var(--ink)"/><circle cx="80.9" cy="124.0" r="4.5" fill="var(--ink)"/><circle cx="80.9" cy="124.0" r="4.5" fill="var(--verb)"/><circle cx="122.4" cy="124.0" r="4.5" fill="var(--ink)"/><circle cx="164.0" cy="124.0" r="4.5" fill="var(--ink)"/><circle cx="219.2" cy="124.0" r="4.5" fill="var(--ink)"/><circle cx="219.2" cy="124.0" r="4.5" fill="var(--verb)"/><circle cx="260.7" cy="124.0" r="4.5" fill="var(--ink)"/><path d="M32.7 142.0 Q80.9 154.4 129.1 142.0" fill="none" stroke="var(--modal)" stroke-width="2.9" stroke-linecap="round"/><path d="M157.4 142.0 Q212.3 154.4 267.3 142.0" fill="none" stroke="var(--modal)" stroke-width="2.9" stroke-linecap="round"/></g></svg><figcaption>sign + al: the g is said</figcaption></figure></div>
+<p>The g moves into speech, and the swoop of <i>signal</i> ends after it. The seam still shows <i>sign</i>.</p></div><div class="sy-pair"><h3>Where short and long are written</h3>
+<div class="group"><figure class="word"><svg class="nz wk" data-walk="w-diner" data-w="diner" tabindex="0" viewBox="0 0 259 154" role="img" aria-label="diner, marked" style="width:259px;max-width:100%;height:auto"><g data-word="diner"><line x1="150.0" y1="30.4" x2="150.0" y2="117.8" stroke="var(--modal)" stroke-width="1.9" stroke-dasharray="3.5 3.5"/><g font-family="Lexend, system-ui, sans-serif" font-size="62.0" font-weight="400" text-anchor="middle"><text x="39.4" y="89.3" fill="var(--ink)">d</text><text x="80.9" y="89.3" fill="var(--verb)">i</text><text x="122.4" y="89.3" fill="var(--ink)">n</text><text x="177.6" y="89.3" fill="var(--verb)">e</text><text x="219.2" y="89.3" fill="var(--ink)">r</text></g><line x1="63.6" y1="32.9" x2="98.2" y2="32.9" stroke="var(--verb)" stroke-width="3.1" stroke-linecap="round"/><line x1="161.7" y1="109.7" x2="235.1" y2="109.7" stroke="var(--verb)" stroke-width="3.1" stroke-linecap="round"/><path d="M177.6 43.4 C175.2 2.5 109.4 2.5 84.0 19.8" fill="none" stroke="var(--modal)" stroke-width="2.7" stroke-linecap="round"/><path d="M91.4 19.1 L84.0 19.8 L87.4 13.2" fill="none" stroke="var(--modal)" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="39.4" cy="124.0" r="4.5" fill="var(--ink)"/><circle cx="80.9" cy="124.0" r="4.5" fill="var(--ink)"/><circle cx="80.9" cy="124.0" r="4.5" fill="var(--verb)"/><circle cx="122.4" cy="124.0" r="4.5" fill="var(--ink)"/><circle cx="198.4" cy="124.0" r="4.5" fill="var(--ink)"/><circle cx="198.4" cy="124.0" r="4.5" fill="var(--verb)"/><path d="M32.7 142.0 Q60.1 154.4 87.5 142.0" fill="none" stroke="var(--modal)" stroke-width="2.9" stroke-linecap="round"/><path d="M115.8 142.0 Q160.4 154.4 205.0 142.0" fill="none" stroke="var(--modal)" stroke-width="2.9" stroke-linecap="round"/></g></svg><figcaption>one n, a vault</figcaption></figure><figure class="word"><svg class="nz wk" data-walk="w-dinner" data-w="dinner" tabindex="0" viewBox="0 0 286 154" role="img" aria-label="dinner, marked" style="width:286px;max-width:100%;height:auto"><g data-word="dinner"><rect x="103.2" y="37.2" width="79.9" height="59.5" rx="6.2" fill="none" stroke="var(--modal)" stroke-width="2.2"/><g font-family="Lexend, system-ui, sans-serif" font-size="62.0" font-weight="400" text-anchor="middle"><text x="39.4" y="89.3" fill="var(--ink)">d</text><text x="80.9" y="89.3" fill="var(--verb)">i</text><text x="122.4" y="89.3" fill="var(--ink)">n</text><text x="164.0" y="89.3" fill="var(--ink)">n</text><text x="205.5" y="89.3" fill="var(--verb)">e</text><text x="247.1" y="89.3" fill="var(--ink)">r</text></g><path d="M65.0 28.8 Q80.9 41.2 96.8 28.8" fill="none" stroke="var(--verb)" stroke-width="3.1" stroke-linecap="round"/><line x1="106.5" y1="109.7" x2="179.9" y2="109.7" stroke="var(--ink)" stroke-width="3.1" stroke-linecap="round"/><line x1="189.6" y1="109.7" x2="263.0" y2="109.7" stroke="var(--verb)" stroke-width="3.1" stroke-linecap="round"/><path d="M205.5 43.4 Q180.6 -5.0 147.6 22.9" fill="none" stroke="var(--modal)" stroke-width="2.7" stroke-linecap="round"/><path d="M138.3 18.0 L148.2 27.9 M148.2 18.0 L138.3 27.9" fill="none" stroke="var(--verb)" stroke-width="3.1" stroke-linecap="round"/><circle cx="39.4" cy="124.0" r="4.5" fill="var(--ink)"/><circle cx="80.9" cy="124.0" r="4.5" fill="var(--ink)"/><circle cx="80.9" cy="124.0" r="4.5" fill="var(--verb)"/><circle cx="143.2" cy="124.0" r="4.5" fill="var(--ink)"/><circle cx="226.3" cy="124.0" r="4.5" fill="var(--ink)"/><circle cx="226.3" cy="124.0" r="4.5" fill="var(--verb)"/><path d="M32.7 142.0 Q91.3 154.4 149.9 142.0" fill="none" stroke="var(--modal)" stroke-width="2.9" stroke-linecap="round"/><path d="M213.5 142.0 Q226.3 154.4 239.1 142.0" fill="none" stroke="var(--modal)" stroke-width="2.9" stroke-linecap="round"/></g></svg><figcaption>two, in a box</figcaption></figure></div>
+<p>The letters and their marks carry the vowel. Neither word needs its swoop to say which is which.</p></div><div class="sy-pair"><h3>Inside one part</h3>
+<div class="group"><figure class="word"><svg class="nz wk" data-walk="w-tiger" data-w="tiger" tabindex="0" viewBox="0 0 245 154" role="img" aria-label="tiger, marked" style="width:245px;max-width:100%;height:auto"><g data-word="tiger"><g font-family="Lexend, system-ui, sans-serif" font-size="62.0" font-weight="400" text-anchor="middle"><text x="39.4" y="89.3" fill="var(--ink)">t</text><text x="80.9" y="89.3" fill="var(--verb)">i</text><text x="122.4" y="89.3" fill="var(--ink)">g</text><text x="164.0" y="89.3" fill="var(--verb)">e</text><text x="205.5" y="89.3" fill="var(--ink)">r</text></g><line x1="63.6" y1="32.9" x2="98.2" y2="32.9" stroke="var(--verb)" stroke-width="3.1" stroke-linecap="round"/><line x1="148.1" y1="109.7" x2="221.5" y2="109.7" stroke="var(--verb)" stroke-width="3.1" stroke-linecap="round"/><circle cx="39.4" cy="124.0" r="4.5" fill="var(--ink)"/><circle cx="80.9" cy="124.0" r="4.5" fill="var(--ink)"/><circle cx="80.9" cy="124.0" r="4.5" fill="var(--verb)"/><circle cx="122.4" cy="124.0" r="4.5" fill="var(--ink)"/><circle cx="184.8" cy="124.0" r="4.5" fill="var(--ink)"/><circle cx="184.8" cy="124.0" r="4.5" fill="var(--verb)"/><path d="M32.7 142.0 Q60.1 154.4 87.5 142.0" fill="none" stroke="var(--modal)" stroke-width="2.9" stroke-linecap="round"/><path d="M115.8 142.0 Q153.6 154.4 191.4 142.0" fill="none" stroke="var(--modal)" stroke-width="2.9" stroke-linecap="round"/></g></svg><figcaption>ti | ger</figcaption></figure><figure class="word"><svg class="nz wk" data-walk="w-robin" data-w="robin" tabindex="0" viewBox="0 0 245 154" role="img" aria-label="robin, marked" style="width:245px;max-width:100%;height:auto"><g data-word="robin"><g font-family="Lexend, system-ui, sans-serif" font-size="62.0" font-weight="400" text-anchor="middle"><text x="39.4" y="89.3" fill="var(--ink)">r</text><text x="80.9" y="89.3" fill="var(--verb)">o</text><text x="122.4" y="89.3" fill="var(--ink)">b</text><text x="164.0" y="89.3" fill="var(--verb)">i</text><text x="205.5" y="89.3" fill="var(--ink)">n</text></g><path d="M65.0 28.8 Q80.9 41.2 96.8 28.8" fill="none" stroke="var(--verb)" stroke-width="3.1" stroke-linecap="round"/><path d="M148.1 28.8 Q164.0 41.2 179.9 28.8" fill="none" stroke="var(--verb)" stroke-width="3.1" stroke-linecap="round"/><circle cx="39.4" cy="124.0" r="4.5" fill="var(--ink)"/><circle cx="80.9" cy="124.0" r="4.5" fill="var(--ink)"/><circle cx="80.9" cy="124.0" r="4.5" fill="var(--verb)"/><circle cx="122.4" cy="124.0" r="4.5" fill="var(--ink)"/><circle cx="164.0" cy="124.0" r="4.5" fill="var(--ink)"/><circle cx="164.0" cy="124.0" r="4.5" fill="var(--verb)"/><circle cx="205.5" cy="124.0" r="4.5" fill="var(--ink)"/><path d="M32.7 142.0 Q80.9 154.4 129.1 142.0" fill="none" stroke="var(--modal)" stroke-width="2.9" stroke-linecap="round"/><path d="M157.4 142.0 Q184.8 154.4 212.2 142.0" fill="none" stroke="var(--modal)" stroke-width="2.9" stroke-linecap="round"/></g></svg><figcaption>rob | in</figcaption></figure></div>
+<p>With no seam, the swoop follows the old classroom pattern. It is a convention here, for the reasons given below.</p></div></div>
+</div></section>
+
+<section class="about" id="why"><div class="wrap">
+<h2>Why the swoop doesn&rsquo;t follow sound everywhere</h2>
+<h3>Nobody agrees where an English syllable ends</h3>
+<p>Take the t of <i>photon</i>. One account starts a syllable with as many consonants as the language allows, but only in slow speech. In ordinary speech it puts a consonant after a stressed vowel in both syllables (<a href="https://dspace.mit.edu/handle/1721.1/16397">Kahn 1976</a>, pp. 47&ndash;51).</p>
+<p>Another puts the consonant with the more strongly stressed syllable, and keeps it with its own part (<a href="https://www.phon.ucl.ac.uk/home/wells/syllabif">Wells 1990</a>). Two pronouncing dictionaries were found to divide about a quarter of their words differently (<a href="https://scholarsarchive.byu.edu/facpub/6563">Eddington, Treiman and Elzinga 2013</a>, citing Marchand).</p>
+<h3>Speakers divide words in more than one way</h3>
+<p>Eddington, Treiman and Elzinga asked about 22 American speakers to divide each of 4,990 two-syllable words. The words were shown in writing, with the choices in a rough sound spelling. For words with one consonant in the middle, only half were divided the same way by 80% of the speakers.</p>
+<table class="sy-table"><thead><tr><th scope="col">The word</th><th scope="col">What most speakers did</th><th scope="col">Share</th></tr></thead><tbody>
+<tr><td>A long vowel, one consonant: <i>photon</i></td><td>pho | ton</td><td>82%</td></tr>
+<tr><td>A short vowel, one consonant: <i>lemon</i></td><td>le | mon</td><td>64%</td></tr>
+<tr><td>A suffix after one consonant: <i>washer</i></td><td>wa | sher</td><td>63%</td></tr>
+<tr><td>Two consonants: <i>absent</i></td><td>ab | sent</td><td>79%</td></tr>
+<tr><td>A suffix after two consonants: <i>parting</i></td><td>par | ting; part | ing drew 16%</td><td></td></tr>
+<tr><td>A prefix: <i>prewar</i></td><td>pre | war</td><td>95%</td></tr>
+<tr><td>A compound: <i>without</i></td><td>with | out</td><td>74%</td></tr>
+</tbody></table>
+<p>Stress, the kind of consonant, the spelling and the parts of the word all pulled on the answers. The authors conclude that speakers make syllables as word-like as they can (<a href="https://scholarsarchive.byu.edu/facpub/6563">part I</a>, <a href="https://scholarsarchive.byu.edu/facpub/6562">part II</a>). An earlier study found the same pulls from stress and from short vowels (<a href="https://profiles.wustl.edu/en/publications/toward-an-understanding-of-english-syllabification/">Treiman and Zukowski 1990</a>).</p>
+<h3>Division patterns predict the vowel poorly</h3>
+<p>Kearns tested the two patterns most often taught, on 14,844 words from school texts. Two consonants after a vowel are meant to signal a short vowel, as in <i>rabbit</i>. That held for 79% of two-syllable words and 63% of longer ones.</p>
+<p>One consonant is meant to signal a long vowel, as in <i>mason</i>. That held for 47% of two-syllable words and 19% of longer ones (<a href="https://doi.org/10.1002/rrq.342">Kearns 2020</a>). He recommends three things in place of the patterns: every syllable has a vowel, try the vowel&rsquo;s other sound, and look for bases and affixes.</p>
+<h3>What a speller needs from a syllable</h3>
+<p>Kearns studied reading. This part is the site&rsquo;s own reading of his figures, and no study here tests it.</p>
+<ul>
+<li><b>The count.</b> Every beat needs a vowel letter. Saying a word in beats is how a speller catches a dropped syllable.</li>
+<li><b>The doubling.</b> Set long against short and leave the weak vowels out. Two consonant letters then mean a short vowel in 94% of Kearns&rsquo;s words. One consonant letter means a long vowel in 53%.</li>
+<li><b>Not the edge.</b> Whether the n of <i>dinner</i> sits in the first syllable, the second or both changes nothing a speller writes.</li>
+</ul>
+<p>Parts do more. Among 650 words that end in one consonant and <i>-ic</i>, the vowel before is short in 93%: <i>topic</i>, <i>magic</i>, <i>logic</i> (Kearns). A division pattern can&rsquo;t predict that, and knowing the suffix can.</p>
+</div></section>
+
+<section class="about" id="costs"><div class="wrap">
+<h2>What the choice costs</h2>
+<ul>
+<li><b>It isn&rsquo;t what most speakers report.</b> About a third kept a base like <i>wash</i> whole before a suffix, and 16% kept one like <i>part</i>. The site chooses the base because the page is for learning how words are built.</li>
+<li><b>Inside one part it keeps a convention.</b> The site writes rob | in, and 64% of responses put that consonant in the second syllable. The short vowel does pull it back, from 82%. The survey had no way to answer &ldquo;both&rdquo;.</li>
+<li><b>The survey is narrow.</b> Its speakers were American, most of them at one university, and every word had two syllables. Longer words here are an extension of it.</li>
+<li><b>The claim about spelling is an inference.</b> It rests on a study of reading.</li>
+</ul>
+</div></section>
+
+<section class="about" id="teach"><div class="wrap">
+<h2>In teaching</h2>
+<ul>
+<li>Say the word in beats and count them. Check that each beat has a vowel letter.</li>
+<li>Then find the parts. Where a swoop ends at a seam, the base is whole: read it and spell it as the word you know.</li>
+<li>Where a swoop and a seam part, ask what changed. An e dropped, a letter doubled, or a sound shifted.</li>
+<li>Read short and long from the marks, and from one consonant letter or two.</li>
+</ul>
+<p class="sub">The rule is number 18 in the site&rsquo;s marking rules, and the build tests it on every marked word. The ruling is recorded on <a href="calls.html">Marking calls</a> as B5.</p>
+</div></section>
+
+<section class="about" id="sources"><div class="wrap">
+<h2>Sources</h2>
+<p class="sub">Read on 29 November 2026. Kahn was read in part, and Treiman and Zukowski from its abstract.</p>
+<ul class="src"><li><a href="https://scholarsarchive.byu.edu/facpub/6563">David Eddington, Rebecca Treiman and Dirk Elzinga, &ldquo;Syllabification of American English: evidence from a large-scale experiment,&rdquo; part I, <i>Journal of Quantitative Linguistics</i> 20, 2013</a></li><li><a href="https://scholarsarchive.byu.edu/facpub/6562">Eddington, Treiman and Elzinga, the same study, part II, 2013</a></li><li><a href="https://doi.org/10.1002/rrq.342">Devin Kearns, &ldquo;Does English have useful syllable division patterns?&rdquo; <i>Reading Research Quarterly</i> 55 (S1), 2020</a></li><li><a href="https://profiles.wustl.edu/en/publications/toward-an-understanding-of-english-syllabification/">Rebecca Treiman and Andrea Zukowski, &ldquo;Toward an understanding of English syllabification,&rdquo; <i>Journal of Memory and Language</i> 29, 1990</a></li><li><a href="https://www.phon.ucl.ac.uk/home/wells/syllabif">John Wells, &ldquo;Syllabification and allophony,&rdquo; 1990</a></li><li><a href="https://dspace.mit.edu/handle/1721.1/16397">Daniel Kahn, <i>Syllable-based Generalizations in English Phonology</i>, 1976</a></li></ul>
+</div></section>
+</main>
+<footer class="site"><div class="wrap"><p>Page references are to Edward Carney, <i>A Survey of English Spelling</i> (Routledge, 1994). Updated 12 November 2026.</p><p>&copy; 2026 Dante Wetherow, B.Ed., M.Ed. Shared under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. <a href="credits.html">Credits and contact</a> &middot; <a href="sitemap.html">Site map</a></p></div></footer>
+<script>(() => {
+  const root = document.documentElement, dark = matchMedia('(prefers-color-scheme: dark)'), sw = document.querySelector('.theme');
+  if (!sw) return;
+  const now = () => root.dataset.theme || (dark.matches ? 'dark' : 'light');
+  const show = () => sw.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pick === now())));
+  sw.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const pick = b.dataset.pick, device = dark.matches ? 'dark' : 'light';
+    try { if (pick === device) { delete root.dataset.theme; localStorage.removeItem('theme'); }
+          else { root.dataset.theme = pick; localStorage.setItem('theme', pick); } }
+    catch (err) { root.dataset.theme = pick; }
+    show();
+  });
+  if (dark.addEventListener) dark.addEventListener('change', show);
+  sw.hidden = false; show();
+})();</script>
+<script>(() => {
+  const root = document.documentElement, sw = document.querySelector('.view');
+  const ap = document.querySelector('details.allpages');              // All pages closes on Escape or a click outside
+  if (ap) {
+    document.addEventListener('click', e => { if (ap.open && !ap.contains(e.target)) ap.open = false; });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && ap.open) { ap.open = false; ap.querySelector('summary').focus(); } });
+  }
+  document.querySelectorAll('.ov-switch input').forEach(i => {        // weak and borrowed sounds: hidden unless switched on
+    i.checked = root.dataset.ov === 'on';
+    i.addEventListener('change', () => {
+      if (i.checked) root.dataset.ov = 'on'; else delete root.dataset.ov;
+      try { localStorage.setItem('ov', i.checked ? 'on' : 'off'); } catch (err) {}
+    });
+  });
+  document.querySelectorAll('.bv-switch:not(.ov-switch) input').forEach(i => {        // blocked vaults on every word, or not
+    i.checked = root.dataset.bv !== 'off';
+    i.addEventListener('change', () => {
+      if (i.checked) delete root.dataset.bv; else root.dataset.bv = 'off';
+      try { localStorage.setItem('bv', i.checked ? 'on' : 'off'); } catch (err) {}
+    });
+  });
+  if (!sw) return;
+  const now = () => root.dataset.view === 'student' ? 'student' : 'teacher';
+  const show = () => sw.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === now())));
+  sw.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.v === 'student') root.dataset.view = 'student'; else delete root.dataset.view;
+    try { localStorage.setItem('view', b.dataset.v); } catch (err) {}
+    show();
+  });
+  sw.hidden = false; show();
+})();</script>
+<style>
+#lm-ptr{position:fixed;left:0;top:0;width:66px;height:66px;margin:-33px 0 0 -33px;border-radius:50%;box-sizing:border-box;
+ border:6px solid #ff4d1a;background:rgba(255,77,26,.16);box-shadow:0 0 0 3px rgba(255,255,255,.95),0 0 22px 4px rgba(255,77,26,.55);
+ pointer-events:none;z-index:2147483647;opacity:0;transition:opacity .3s ease}
+#lm-ptr.on{opacity:1}
+#lm-ptr.press{animation:lm-ptr-press .35s ease-out}
+@keyframes lm-ptr-press{0%{scale:1}40%{scale:1.35}100%{scale:1}}
+@media (prefers-reduced-motion:reduce){#lm-ptr.press{animation:none}}
+html.ptr-on [data-ptr]{background:#ff4d1a!important;color:#fff!important;border-color:#ff4d1a!important}
+@media (hover:none){html.ptr-on body *:not(input):not(textarea):not(select):not([contenteditable]){-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}}
+html.ptr-hold,html.ptr-hold *{-webkit-touch-callout:none!important;-webkit-user-select:none!important;user-select:none!important}
+</style>
+<script>(() => {
+  const root = document.documentElement, KEY = 'lm-pointer', HOLD = 350, SLOP = 10;
+  let on = false; try { on = localStorage.getItem(KEY) === 'on'; } catch (e) {}
+  const ring = document.createElement('div'); ring.id = 'lm-ptr'; ring.setAttribute('aria-hidden', 'true');
+  let fade = null, timer = null, start = null, holding = false, swallow = false;
+  const place = (x, y) => { ring.style.transform = 'translate(' + x + 'px,' + y + 'px)'; };
+  const show = () => { clearTimeout(fade); ring.classList.add('on'); };
+  const pulse = () => { ring.classList.remove('press'); void ring.offsetWidth; ring.classList.add('press'); };
+  const hideSoon = ms => { clearTimeout(fade); fade = setTimeout(() => ring.classList.remove('on'), ms); };
+  function set(v) {
+    on = v; root.classList.toggle('ptr-on', on);
+    document.querySelectorAll('[data-ptr]').forEach(b => { b.hidden = false; b.setAttribute('aria-pressed', on); });
+    if (!on) { ring.classList.remove('on'); endHold(); }
+    try { localStorage.setItem(KEY, on ? 'on' : 'off'); } catch (e) {}
+  }
+  function ready() {
+    document.body.appendChild(ring); set(on);
+    document.addEventListener('click', e => { const b = e.target.closest('[data-ptr]'); if (b) { e.stopPropagation(); set(!on); } }, true);
+  }
+  // a mouse: the ring follows it all the time
+  addEventListener('pointermove', e => { if (on && e.pointerType === 'mouse') { place(e.clientX, e.clientY); show(); } }, { passive: true });
+  addEventListener('pointerdown', e => { if (on && e.pointerType === 'mouse') { place(e.clientX, e.clientY); show(); pulse(); } }, { passive: true });
+  document.addEventListener('mouseleave', () => { if (on) ring.classList.remove('on'); });
+  // a finger or pen: light touches scroll and tap as usual; press and hold to point, and the page holds still
+  function endHold() {
+    clearTimeout(timer); timer = null; start = null;
+    if (holding) { holding = false; root.classList.remove('ptr-hold'); hideSoon(1500); setTimeout(() => { swallow = false; }, 700); }
+  }
+  addEventListener('touchstart', e => {
+    if (!on) return;
+    if (e.touches.length !== 1) { endHold(); return; }
+    const t = e.touches[0]; start = { x: t.clientX, y: t.clientY }; swallow = false;
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      timer = null; holding = true; swallow = true; root.classList.add('ptr-hold');
+      place(start.x, start.y); show(); pulse();
+      try { navigator.vibrate && navigator.vibrate(12); } catch (err) {}
+    }, HOLD);
+  }, { passive: true });
+  addEventListener('touchmove', e => {
+    if (!on) return;
+    const t = e.touches[0]; if (!t) return;
+    if (holding) { e.preventDefault(); e.stopPropagation(); place(t.clientX, t.clientY); return; }
+    if (timer && start && Math.hypot(t.clientX - start.x, t.clientY - start.y) > SLOP) { clearTimeout(timer); timer = null; }
+  }, { capture: true, passive: false });
+  // a hold that ends is not a swipe: a deck doesn't move on
+  addEventListener('touchend', e => { if (!on) return; if (holding) e.stopPropagation(); if (!e.touches.length) endHold(); }, { capture: true, passive: true });
+  addEventListener('touchcancel', () => { if (on) endHold(); }, { passive: true });
+  // a hold points; it never taps what is under it or opens the long-press menu
+  addEventListener('click', e => { if (swallow) { swallow = false; e.preventDefault(); e.stopPropagation(); } }, true);
+  addEventListener('contextmenu', e => { if (on && (holding || swallow)) e.preventDefault(); }, true);
+  addEventListener('keydown', e => {
+    if ((e.key === 'p' || e.key === 'P') && !e.metaKey && !e.ctrlKey && !e.altKey && !e.target.closest('input, textarea, select, [contenteditable]')) set(!on);
+  });
+  // last, so everything above exists before set() runs (28 November 2026: endHold ran before timer was declared, and
+  // the error stopped the whole script, so the Pointer button did nothing)
+  if (document.body) ready(); else document.addEventListener('DOMContentLoaded', ready);
+})();</script>
+<script>(() => {
+  const head = document.querySelector('header.site'), b = head && head.querySelector('.menu');
+  if (!b) return;
+  document.documentElement.classList.add('js-menu'); b.hidden = false;
+  b.addEventListener('click', () => { const open = head.classList.toggle('open'); b.setAttribute('aria-expanded', String(open)); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && head.classList.contains('open')) { head.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); b.focus(); } });
+})();</script>
+<script>(() => {
+  const head = document.querySelector('header.site'), hold = head && head.parentElement, root = document.documentElement;
+  if (!head || !hold.classList.contains('head-hold')) return;
+  let pinned = false, H = 0;
+  const set = on => {
+    if (on === pinned) return; pinned = on;
+    if (on) { H = head.offsetHeight; hold.style.height = H + 'px'; head.classList.add('pinned'); }
+    else { head.classList.remove('pinned', 'open'); hold.style.height = '';
+      const m = head.querySelector('.menu'); if (m) m.setAttribute('aria-expanded', 'false'); }
+  };
+  // pin once the header has gone; unpin only once there's room for it again, so it can't flicker at the line
+  const check = () => set(pinned ? scrollY > H - head.offsetHeight : scrollY > head.offsetHeight);
+  let ticking = false;
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; check(); }); } }, {passive: true});
+  // a phone's address bar showing and hiding is a resize too: only a change of width means the header needs measuring
+  let W = innerWidth;
+  addEventListener('resize', () => { if (innerWidth === W) return; W = innerWidth; set(false); check(); });
+  new MutationObserver(() => { set(false); check(); }).observe(root, {attributes: true, attributeFilter: ['data-view']});   // the board's header is a different height
+  check();
+})();</script>
+<script>(() => {
+  const box = document.querySelector('.search');
+  if (!box || !window.fetch) return;
+  const up = box.dataset.up || '', q = box.querySelector('input'), out = box.querySelector('.results'), count = box.querySelector('#q-count');
+  box.hidden = false; document.documentElement.classList.add('js-search');
+  let data = null, loading = null;
+  const load = () => loading || (loading = fetch(up + 'search.json').then(r => r.json()).then(j => { data = j; render(); }).catch(() => { data = []; }));
+  const KINDS = [['word', 'Words'], ['part', 'Parts'], ['step', 'Steps'], ['mark', 'Marks'], ['term', 'Terms'], ['page', 'Pages']], CAP = 6;
+  const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, '');
+  const esc = s => s.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  const student = () => document.documentElement.dataset.view === 'student';
+  function render() {
+    const said = q.value.trim(), t = norm(said);
+    if (!t) { out.hidden = true; out.innerHTML = ''; count.textContent = ''; return; }
+    if (!data) { load(); return; }
+    // several words are also looked up one at a time, in the order typed: she could go
+    const terms = [...new Set(t.split(/[^a-z0-9-]+/).filter(Boolean))], many = terms.length > 1;
+    const hits = {}, found = new Set();
+    for (const r of data) {
+      if (r.x && student()) continue;
+      const l = norm(r.l), k = r.k ? norm(r.k) : '';
+      let s = l === t ? 0 : l.startsWith(t) ? 1 : l.includes(t) ? 2 : (' ' + k).includes(' ' + t) ? 3 : k.includes(t) ? 4 : -1;
+      if (many && r.t === 'word' && terms.includes(l)) { s = 0.5 + terms.indexOf(l) / 1000; found.add(l); }
+      else if (s < 0 && many && terms.every(w => (l + ' ' + k).includes(w))) s = 5;   // every word typed, in any order: short vowel
+      if (s >= 0) (hits[r.t] = hits[r.t] || []).push([s, r]);
+    }
+    let h = '', n = 0;
+    for (const [kind, label] of KINDS) {
+      const list = (hits[kind] || []).sort((a, b) => a[0] - b[0] || a[1].l.length - b[1].l.length || a[1].l.localeCompare(b[1].l));
+      if (!list.length) continue;
+      const more = list.length > CAP;
+      h += '<p class="rk">' + label + (more ? ' (' + list.length + ')' : '') + '</p><ul>'
+         + list.map(([, r], i) => '<li' + (i >= CAP ? ' hidden' : '') + '><a href="' + esc(up + r.u) + '">' + esc(r.l) + (r.s ? '<span>' + esc(r.s) + '</span>' : '') + '</a></li>').join('')
+         + '</ul>' + (more ? '<button type="button" class="more">Show all ' + list.length + '</button>' : '');
+      n += list.length;
+    }
+    const missing = many && found.size ? terms.filter(w => !found.has(w) && (w.length > 1 || w === 'a' || w === 'i')) : [];
+    if (n && missing.length) h += '<p class="rk none">Not on the site yet: ' + missing.map(esc).join(', ') + '</p>';
+    out.innerHTML = n ? h : '<p class="rk none">Nothing found for \u201c' + esc(said) + '\u201d. The <a href="' + up + 'sitemap.html">site map</a> lists every page.</p>';
+    out.hidden = false;
+    count.textContent = n ? n + (n === 1 ? ' result' : ' results') : 'No results';
+  }
+  const links = () => [...out.querySelectorAll('a, button.more')].filter(e => !e.hidden && !e.closest('[hidden]'));
+  const close = () => { out.hidden = true; };
+  out.addEventListener('click', e => {             // Show all: the rest of that group, and focus on the first of them
+    const b = e.target.closest('button.more'); if (!b) return;
+    const ul = b.previousElementSibling, first = ul.querySelector('li[hidden] a');
+    ul.querySelectorAll('li[hidden]').forEach(li => { li.hidden = false; });
+    b.hidden = true; if (first) first.focus();
+  });
+  q.addEventListener('focus', load);
+  q.addEventListener('input', render);
+  q.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown') { const a = links()[0]; if (a) { e.preventDefault(); a.focus(); } }
+    else if (e.key === 'Escape') { q.value = ''; render(); }
+    else if (e.key === 'Enter') { const a = out.querySelector('a'); if (a && !out.hidden) { e.preventDefault(); location.href = a.href; } }
+  });
+  out.addEventListener('keydown', e => {
+    const ls = links(), i = ls.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown' && i < ls.length - 1) { e.preventDefault(); ls[i + 1].focus(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); (i > 0 ? ls[i - 1] : q).focus(); }
+    else if (e.key === 'Escape') { close(); q.focus(); }
+  });
+  document.addEventListener('click', e => { if (!box.contains(e.target)) close(); });
+  q.addEventListener('focus', () => { if (q.value.trim()) render(); });
+})();</script>
+<dialog class="pwalk" aria-label="Word walk">
+<div class="top"><h2>Walk the word</h2><button type="button" class="x">Close</button></div>
+<div class="wstage" role="img" tabindex="0"></div>
+<p class="gcap" aria-live="polite"></p>
+<div class="nav"><button type="button" class="back">Back</button><span class="dots"></span><button type="button" class="next">Next</button></div>
+<p class="pw-links pw-parts"></p>
+<p class="pw-links pw-where"></p>
+<p class="more"><a class="open">Try it on the Word walk page</a></p>
+</dialog>
+<script>(() => {
+  const dlg = document.querySelector('dialog.pwalk'); if (!dlg || !dlg.showModal) return;
+  const up = document.body.dataset.up || '../';
+  const wstage = dlg.querySelector('.wstage'), wcap = dlg.querySelector('.gcap'), wdots = dlg.querySelector('.dots');
+  let wsteps = [], wstep = 0;
+  const it = x => '<i>' + x.replace(/[<&]/g, '') + '</i>';
+  const and = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+  function plan(f) {
+    const S = [], beats = n => n + (n === 1 ? ' beat' : ' beats');
+    const vowels = [f.short.length ? 'a cup for short ' + and(f.short.map(it)) : '', f.long.length ? 'a bar for long ' + and(f.long.map(it)) : ''].filter(Boolean).join('; ');
+    S.push({ show: [5], plain: true, cap: 'The word as it\u2019s written.' });
+    S.push({ show: [5, 4], cap: f.bars.length ? 'The letters. A bar joins letters that work together: ' + and(f.bars.map(it)) + '.' : 'The letters, each on its own.' });
+    S.push({ show: [1, 2], cap: 'A circle for each sound: ' + f.sounds + '. Red is a vowel sound.' });
+    if (vowels) S.push({ show: [6], cap: 'The vowels: ' + vowels + '.' });
+    if (f.jobs.length) S.push({ show: [7, 8], cap: 'Letters doing jobs: ' + and(f.jobs) + '.' });
+    S.push({ show: [3], cap: 'Put the sounds together: ' + beats(f.sylls.length) + ', ' + f.sylls.map(it).join(' \u00b7 ') + '.' });
+    if (f.parts.length > 1) S.push({ show: [9], cap: 'The parts: ' + f.parts.map(it).join(' + ') + '.' });
+    return S;
+  }
+  // A word with parts is built first (28 November 2026): its base walked, each join with what changes struck through
+  // and the part added beside it, then the word's own walk. Each step carries its drawing (d).
+  let curD = null, cur = null;
+  function buildPlan(f) {
+    const own = plan(f).map(s => Object.assign(s, { d: f }));
+    if (!f.build) return own;
+    const S = [];
+    f.build.forEach(b => {
+      if (b.kind === 'walk') { const p = plan(b).map(s => Object.assign(s, { d: b })); p[0].cap = 'Start with ' + it(b.w) + '. ' + p[0].cap; S.push(...p); }
+      else S.push({ show: [], d: b, cap: b.kind === 'join' ? b.cap : it(b.w) + '.' });
+    });
+    own.shift();                                    // the seams came in with the joins, so they stay on from here
+    own[0].cap = 'Now ' + it(cur.w) + '. ' + own[0].cap; own[0].show = own[0].show.concat([9]);
+    if (own.length > 1 && own[own.length - 1].show[0] === 9) own.pop();
+    if (f.sumtxt) own[own.length - 1].cap += ' The parts: ' + f.sumtxt + '.';
+    return S.concat(own);
+  }
+  function setD(d) {
+    wstage.innerHTML = `<svg viewBox="0 0 ${d.W} ${d.H}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${d.svg}</svg>`;
+    wstage.querySelectorAll('line.nz4').forEach(l => { l.setAttribute('pathLength', '1'); l.classList.add('dr'); });
+    curD = d; wstage.getBoundingClientRect();
+  }
+  function wapply() {
+    if (wsteps[wstep].d !== curD) setD(wsteps[wstep].d);
+    let s0 = wstep; while (s0 > 0 && wsteps[s0 - 1].d === wsteps[wstep].d) s0--;      // the marks shown so far on this drawing
+    const shown = new Set(); wsteps.slice(s0, wstep + 1).forEach(x => x.show.forEach(n => shown.add(n)));
+    const layer = el => +((el.getAttribute('class') || '').match(/nz(\d)/) || [])[1];
+    const els = [...wstage.querySelectorAll('[class*="nz"]')], fresh = els.filter(el => shown.has(layer(el)) && !el.classList.contains('on'));
+    const mid = el => { const b = el.getBBox(); return b.x + b.width / 2; };
+    const pts = fresh.flatMap(el => el.tagName === 'g' ? [...el.querySelectorAll('text')].map(t => +t.getAttribute('x')) : [mid(el)]);
+    const lo = Math.min(...pts), span = Math.max(...pts) - lo || 1, at = x => (0.8 * (x - lo) / span).toFixed(2) + 's';
+    els.forEach(el => {
+      const on = shown.has(layer(el));
+      if (on && fresh.includes(el)) {
+        if (el.tagName === 'g') { const ts = [...el.querySelectorAll('text')]; ts.forEach(t => { t.style.transition = 'none'; t.style.opacity = '0'; }); el.getBBox();
+          requestAnimationFrame(() => ts.forEach(t => { t.style.transition = 'opacity .4s ease ' + at(+t.getAttribute('x')); t.style.opacity = '1'; })); }
+        else if (el.classList.contains('tip') && el.previousElementSibling) el.style.transitionDelay = (parseFloat(el.previousElementSibling.style.transitionDelay || '0') + 0.8).toFixed(2) + 's';   // an arrowhead waits for its arc
+        else el.style.transitionDelay = layer(el) === 4 ? (parseFloat(at(mid(el))) + 0.25).toFixed(2) + 's' : at(mid(el));
+      }
+      el.classList.toggle('on', on);
+    });
+    wstage.classList.toggle('plain', !!wsteps[wstep].plain);
+    wcap.innerHTML = wsteps[wstep].cap;
+    wdots.innerHTML = wsteps.map((_, i) => '<i class="' + (i === wstep ? 'now' : i < wstep ? 'done' : '') + '"></i>').join('');
+    dlg.querySelector('.back').disabled = wstep === 0; dlg.querySelector('.next').disabled = wstep >= wsteps.length - 1;
+  }
+  const cache = {};
+  async function walk(fig) {
+    const id = fig.dataset.walk, k = +(fig.dataset.form || 0), word = fig.dataset.w || '';
+    let rec = cache[id];
+    if (!rec) { try { rec = cache[id] = await (await fetch(up + 'walk/' + id + '.json')).json(); } catch (e) { return; } }
+    const f = (rec.forms || [])[k] || (rec.forms || [])[0]; if (!f) return;
+    cur = rec; wstage.setAttribute('aria-label', 'The word ' + rec.w);
+    dlg.querySelector('.top h2').textContent = 'Walk the word' + (f.gloss ? ' (' + f.gloss + ')' : '');
+    dlg.querySelector('.open').href = up + 'walk.html?w=' + encodeURIComponent(rec.w);
+    // the dictionary and the word's pages, one click away (29 November 2026)
+    const esc = x => String(x).replace(/[<&"]/g, ''), dot = ' · ';
+    dlg.querySelector('.pw-parts').innerHTML = (rec.sum || []).length ? 'In the dictionary: ' + rec.sum.map(s => s.u ? `<a href="${up}${s.u}">${esc(s.k)}</a>` : esc(s.k)).join(dot) : '';
+    dlg.querySelector('.pw-where').innerHTML = (rec.where || []).length ? 'Where it lives: ' + rec.where.map(l => `<a href="${up}${l.u}">${esc(l.t)}</a>`).join(dot) : '';
+    wsteps = buildPlan(f); wstep = 0; curD = null; if (!dlg.open) dlg.showModal(); setD(wsteps[0].d); wstage.focus({ preventScroll: true }); requestAnimationFrame(wapply);
+  }
+  const wnext = d => { const n = Math.max(0, Math.min(wsteps.length - 1, wstep + d)); if (n !== wstep) { wstep = n; wapply(); } };
+  // Swipe left for the next step, right to go back, as in the gym. Sideways locks the page; up or down scrolls as usual.
+  let sx = null, sy = null, lx = null, swiped = false, axis = null;
+  dlg.addEventListener('touchstart', e => { if (e.touches.length > 1 || e.target.closest('button, a')) { sx = null; return; } const t = e.touches[0]; sx = lx = t.clientX; sy = t.clientY; swiped = false; axis = null; }, { passive: true });
+  dlg.addEventListener('touchmove', e => { if (sx === null) return; if (e.touches.length > 1) { sx = null; axis = null; return; }
+    const t = e.touches[0], dx = t.clientX - sx, dy = t.clientY - sy; lx = t.clientX;
+    if (!axis && Math.max(Math.abs(dx), Math.abs(dy)) > 8) axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+    if (axis === 'x' && e.cancelable) e.preventDefault(); }, { passive: false });
+  dlg.addEventListener('touchend', e => { if (sx === null) return; const t = e.changedTouches[0], dx = (t ? t.clientX : lx) - sx; sx = null;
+    if (axis === 'x' && Math.abs(dx) > 40) { swiped = true; wnext(dx < 0 ? 1 : -1); } axis = null; });
+  dlg.addEventListener('touchcancel', () => { sx = null; axis = null; });
+  wstage.addEventListener('click', () => { if (swiped) { swiped = false; return; } wnext(1); });
+  dlg.addEventListener('keydown', e => { if (e.target.closest('button, a')) return;
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') { e.preventDefault(); wnext(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); wnext(-1); } });
+  dlg.querySelector('.next').onclick = () => wnext(1);
+  dlg.querySelector('.back').onclick = () => wnext(-1);
+  dlg.querySelector('.x').onclick = () => dlg.close();
+  dlg.addEventListener('click', e => { if (e.target !== dlg) return; const r = dlg.getBoundingClientRect();     // a tap on the dimmed page behind closes it
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close(); });
+  document.addEventListener('click', e => { const f = e.target.closest('[data-walk]'); if (f && !e.target.closest('a')) walk(f); });
+  document.addEventListener('keydown', e => { const f = e.target.closest && e.target.closest('[data-walk]'); if (f && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); walk(f); } });
+})();</script>
+</body>
+</html>

@@ -57,37 +57,34 @@ Nudges
      it is said soft (legend, logic), and none where it stays hard (elegant, give).
 
 Parts
- 15. A seam goes where the word sum puts it. Where a syllable break falls one letter earlier, the break comes first
-     and the seam after the letter (lec | t + ure, collec | t + ive).
+ 15. A seam goes where the word sum puts it. Where the join changed the base (rule 18b) and the syllable break falls
+     one letter earlier, the break comes first and the seam after the letter (lec | t + ure, ma | k + ing).
  16. A prefix that changes its last letter to match the base keeps that letter: the double is two units with the seam
      between them, never a boxed double (col + lect, il + legible, as + sign, ac + com + modate). A doubled letter
      inside one part is a box (happen, lesson). Confirmed 21 November.
 
 Syllables
- 18. The swoop is the reading syllable: it shows the reader what the vowel is doing.
-     a. After a long vowel, a long team or an r-controlled vowel, one consonant starts the next syllable (ti | ger,
-        ro | bot, tea | cher, mor | phic).
-     b. After a short stressed vowel the consonant closes the syllable (rob | in, tig | ger with its box).
-     c. Two consonants split (ac | tive, ol | der) unless they are one unit.
-     d. A suffix seam never moves the break (rule 15): tea | ch + er, for | m + ing, mor | ph + ic, ol | d + er.
-     e. A prefix seam is a break, even after a short vowel: pro | duct, re | collect.
-     f. A compound seam is a break: week | end, with | out.
-     Ruled 29 November 2026, after Dante's question about legomorphics (calls B5), and checked against Eddington,
-     Treiman and Elzinga's survey, in which about 22 American speakers divided each of 4,990 two-syllable words, shown
-     in writing (Journal of Quantitative Linguistics 20, 2013, parts I and II). Share of their responses that agree:
-     a, 82%; d with one consonant, 63%; c, 79%, and about 90% when the first consonant is r, l or a nasal; a base
-     kept whole before a suffix (old | er), only 16%; e, 90 to 95%; f, 74 to 94%. Rule b is the one most speakers
-     don't follow: after a short vowel 64% still put the consonant in the second syllable. The short vowel does pull
-     it back (from 82%), the survey had no way to answer "both", and no English word ends in a short stressed vowel.
-     The site keeps b because it is what the swoop tells a reader: a closed syllable, a short vowel.
-     Phoneticians also differ: Kahn (1976) puts such a consonant in both syllables in ordinary speech, and Wells
-     (1990) puts it with the stressed one.
-     Not yet ruled: two consonants in a box before a suffix (jump + ing, help + ing, act + ing), which break at the
-     seam so the box stays one unit; by c and d they would split (jum | ping).
+ 18. The swoop counts the beats: one for each vowel sound, so a word can be said in beats and none is dropped.
+     a. Its edge follows the part when the join changed nothing: teach | er, form | ing, old | er, act | ive,
+        morph | ic. The base is whole, and the swoop and the seam agree.
+     b. Its edge follows the sound only where the join changed the base's spelling or sound: ma | k + ing (the e
+        dropped), hop | p + ing (the p doubled), ac | t + ion (t and i spell one sound), sig | n + al (the g is now
+        said), lec | t + ure, produc | t + ive (the stress moved). So a gap between a swoop and a seam marks a change.
+     c. A prefix or compound seam is a break: pro | duct, re | collect, week | end.
+     d. Inside one part: after a long vowel, a long team or an r-controlled vowel, one consonant starts the next
+        syllable (ti | ger, ro | bot); after a short stressed vowel it closes the syllable (rob | in, the box of
+        trigger); two consonants split (nap | kin).
+     e. Short and long are carried by the cup, the bar, the vault and the box. The swoop makes no claim about the vowel.
+     Ruled 29 November 2026 by Dante, replacing the same day's "reading syllable" rule and rule 15's lec | t + ive
+     for joins that change nothing. The reasons, with the studies read that day, are on the page Syllables and
+     seams (syllables.html): where an English syllable ends is disputed (Kahn 1976; Wells 1990), speakers divide
+     words in more than one way (Eddington, Treiman and Elzinga 2013), and division patterns predict a vowel poorly
+     (Kearns 2020). breaks.py holds the rule as code: a base counts as unchanged when it is a word whose vowels are
+     marked the same alone.
 
 What the check does. Rules 1, 5, 13 and 14 (for c) are tested on every code. Rules 15 and 16 are tested wherever a
-family page gives the word sum. Rule 18 is tested, on every code, for a long or r-controlled vowel followed by one
-consonant, a break and a vowel. A hand-checked code that breaks one stops the build. Rule-made codes (auto_codes.json)
+family page gives the word sum. Rule 18a is tested on every code: a break one consonant, or one split pair, before
+the seam of an unchanged base. A hand-checked code that breaks one stops the build. Rule-made codes (auto_codes.json)
 are counted and listed in docs/mark-audit.json, since they are labelled "not yet checked" and are fixed by hand-marking
 them. Rules 7 to 12 need an ear, and are the reviewer's."""
 import json, re, pathlib
@@ -145,7 +142,7 @@ def _upto(us, a):
     return "".join(letters(t) for t in us[:a + 1]).lower()
 
 
-def check(word, code, sum_parts=None, known=None):
+def check(word, code, sum_parts=None, known=None, pools=None):
     bad = []
     us, main = units(code)
     spelt = "".join(letters(t) for t in us)
@@ -174,16 +171,11 @@ def check(word, code, sum_parts=None, known=None):
         base_e = L == "e" and after == "+"
         if not (seam or glide or y or base_e or kind(snd) in ("r", "le")):
             bad.append(f"rule 13: the vault from {L} to {letters(us[b])} has no sender the spelling gives")
-    # rule 18: a long or r-controlled vowel, one consonant, a break, then a vowel: the break belongs before the consonant
-    for i in range(1, len(main) - 2):
-        t = main[i]
-        if t in ("|", "+") or kind(t) not in ("c", "g", "k") or kind(main[i - 1]) not in ("l", "r"): continue
-        if kind(t) == "c" and len(letters(t)) != 1: continue                      # a cluster (old + er) is not yet ruled
-        if kind(t) == "k" and len(letters(t)) == 2 and letters(t)[0] == letters(t)[1]: continue
-        j = i + 1
-        if main[j] == "+": j += 1
-        if j + 1 < len(main) and main[j] == "|" and kind(main[j + 1]) in VOWEL_KINDS:
-            bad.append(f"rule 18: the break after {letters(t)} belongs before it: {letters(main[i - 1])} | {letters(t)}")
+    # rule 18a: an unchanged base stays whole, so its swoop ends at the seam
+    if pools is not None:
+        import breaks
+        fixed = breaks.snap(word, code, pools[0], pools[1])
+        if fixed != code: bad.append(f"rule 18: the base is unchanged, so the break belongs at its seam: {fixed.split(';')[0].strip()}")
     # rule 14: c before e, i, y
     nudged = {b for k, a, b in A if k == "nudge"}
     for i, t in enumerate(us[:-1]):
@@ -213,6 +205,8 @@ def run(OUT):
             for g in c["groups"]:
                 for e in g:
                     if e[1]: sums[e[0]] = e[1]
+    import breaks
+    POOLS = breaks.pools()
     hand_bad, auto_bad = {}, {}
     known = {w.lower() for w in codes}
     try:
@@ -220,7 +214,7 @@ def run(OUT):
     except ImportError: pass
     for w, c in sorted(codes.items()):
         if not re.fullmatch(r"[A-Za-z’']+", w): continue
-        b = check(w, c, sums.get(w), known)
+        b = check(w, c, sums.get(w), known, POOLS)
         if b: (auto_bad if auto.get(w) == c else hand_bad)[w] = b
     n_auto = sum(1 for w, c in codes.items() if auto.get(w) == c)
     (OUT / "mark-audit.json").write_text(json.dumps({"hand": hand_bad, "rule_made": auto_bad}, ensure_ascii=False, indent=1), encoding="utf-8")

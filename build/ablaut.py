@@ -37,7 +37,7 @@ CODES = {
     "fly": "c.fl l.y", "flew": "c.fl t.ew", "flown": "c.fl t.ow + c.n",
     "took": "c.t t.oo c.k ; says 1 ʊ", "taken": "c.t l.a | c.k + b.e c.n ; vault 3>1 ; schwa 3",
     "shake": "g.sh l.a c.k e>", "shook": "g.sh t.oo c.k ; says 1 ʊ", "shaken": "g.sh l.a | c.k + b.e c.n ; vault 3>1 ; schwa 3",
-    "eaten": "t.ea | c.t + b.e c.n ; schwa 2", "seen": "c.s t.ee + c.n",
+    "eaten": "t.ea c.t + | b.e c.n ; schwa 2", "seen": "c.s t.ee + c.n",
     "got": "c.g s.o c.t", "gotten": "c.g s.o x.tt + | b.e c.n ; bv 3>2 ; schwa 3",
     "forget": "c.f r.or + | c.g s.e c.t", "forgot": "c.f r.or + | c.g s.o c.t", "forgotten": "c.f r.or + | c.g s.o x.tt + | b.e c.n ; bv 5>4 ; schwa 5",
 }
