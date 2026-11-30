@@ -96,7 +96,7 @@ SITE_CODES = {
     "cost": "c.c s.o c.st", "mint": "c.m s.i c.nt",              # as must and went: short before two consonants
     "mind": "c.m l.i c.nd",                                       # as find and kind
     "bone": "c.b l.o c.n e>",                                     # as home
-    "gone": "c.g s.o c.n e0",                                     # a short o, as got, and an e in a cone: ruled 21 November
+    "gone": "c.g s.o + c.n e0",                                   # a short o, as got, and an e in a cone: ruled 21 November; go + n since 30 November
     "due": "c.d t.ue", "dew": "c.d t.ew",                         # as blue and new
     "snow": "c.sn t.ow",                                          # as the noun cards draw it
     "knot": "k.kn s.o c.t", "wrap": "k.wr s.a c.p", "rap": "c.r s.a c.p",   # as know and write; rap as not

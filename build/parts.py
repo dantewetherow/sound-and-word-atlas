@@ -46,6 +46,9 @@ JOINS = [
      "unless the ending starts with <i>i</i>.", "steps/29.html", "Step 29"),
     ("assim", "A prefix changes to match", "A Latin prefix takes the first letter of the root, or loses its own last letter, so "
      "the two are easier to say together. The doubled letter near the front of a word often marks this join.", None, None),
+    ("e-added", "A silent e is added", "<i>Done</i> is do + n and <i>gone</i> is go + n. The <i>n</i> is the past participle ending, "
+     "as in <i>seen</i> and <i>known</i>. The spelling adds a silent <i>e</i>, left from the 1500s, when printers added final e "
+     "to most words (Scragg, p. 80).", "ablaut.html", "Showing time"),
     ("f-to-v", "f turns to v", "A few words that end in <i>f</i> or <i>fe</i> write <i>v</i> before <i>-es</i>, as they are said.", None, None),
 ]
 
@@ -122,13 +125,13 @@ def reconcile(word, parts):
     return out
 
 
-def key_of(p): return p.replace("(", "").replace(")", "")
+def key_of(p): return p.replace("[e]", "").replace("(", "").replace(")", "")
 def kind_of(p): return "pre" if p.endswith("-") else "suf" if p.startswith("-") else "base"
 def pid(key):
     k = key.strip("-")
     return "p-" + ("pre-" if key.endswith("-") else "suf-" if key.startswith("-") else "") + re.sub(r"[^a-z0-9]+", "-", k.lower()).strip("-")
 def bare(p): return p.strip("-")
-def shown(p): return html.escape(bare(p))
+def shown(p): return html.escape(bare(p).replace("[e]", ""))
 
 
 def from_seams(word, pieces, known, known_e=None):
@@ -142,6 +145,7 @@ def from_seams(word, pieces, known, known_e=None):
         last = i == len(pieces) - 1
         if i == 0 and len(pieces) > 1 and p in PREFIXES and nxt not in SUFFIXES: parts.append(p + "-"); continue
         if i > 0 and p in SUFFIXES: parts.append("-" + p); continue
+        if last and i > 0 and p == "ne": parts.append("n[e]"); joins.add("e-added"); continue   # do + n, spelled done (30 November 2026)
         if i > 0 and p == "i" and not last: parts.append("-y>i"); joins.add("y-to-i"); continue      # happ + i + ly
         if not last and nxt[:1] in VOWELS:
             if len(p) > 2 and p[-1] == p[-2] and p[-1] not in VOWELS and (p[:-1] in known or p not in known):

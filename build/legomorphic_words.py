@@ -123,7 +123,7 @@ W = {
  "show": "g.sh t.ow", "know": "k.kn t.ow",
  # ---- list 12
  "around": "b.a | c.r t.ou c.nd ; schwa 0", "very": "c.v s.e c.r | b.y ; says 3 ee", "wash": "c.w b.a g.sh ; says 1 ah", "work": "c.w r.or c.k", "your": "c.y r.our",
- "done": "c.d b.o c.n e0 ; says 1 u", "eight": "t.eigh c.t", "find": "c.f l.i c.nd", "kind": "c.k l.i c.nd", "laugh": "c.l t.au k.gh",
+ "done": "c.d b.o + c.n e0 ; says 1 u", "eight": "t.eigh c.t", "find": "c.f l.i c.nd", "kind": "c.k l.i c.nd", "laugh": "c.l t.au k.gh",
  "only": "l.o c.n | c.l b.y ; says 3 ee", "pretty": "c.pr b.e x.tt | b.y ; bv 3>2 ; says 1 i ; says 3 ee", "together": "c.t b.o | c.g s.e x.th | r.er ; bv 5>4 ; schwa 1", "warm": "c.w r.ar c.m",
  # ---- list 13, multisyllabic
  "every": "s.e c.v | r.er | b.y ; says 3 ee", "going": "c.g l.o + | s.i k.ng", "open": "l.o | c.p b.e c.n ; schwa 2", "always": "b.a c.l | c.w t.ay c.s ; says 0 ah",

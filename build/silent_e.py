@@ -211,9 +211,10 @@ def write(door_page, X):
 <ul>
 <li>Words ending in -re, where r changes the vowel: <i>bare</i>, <i>more</i>, <i>there</i>. This is the largest group.</li>
 <li>Words where the e follows v and does not mark the vowel: <i>have</i>, <i>give</i>, <i>glove</i>, <i>dove</i>. See Final v, below.</li>
-<li>Words where o spells the vowel of <i>cup</i>: <i>come</i>, <i>some</i>, <i>done</i>, <i>none</i>, <i>love</i>.</li>
+<li>Words where o spells the vowel of <i>cup</i>: <i>come</i>, <i>some</i>, <i>love</i>, <i>done</i>.</li>
 </ul>
-<p>The third group has a known cause. Medieval scribes often wrote o for u next to m, n, u and v, because the strokes of these letters were hard to tell apart. <i>Son</i>, compared with <i>sun</i>, has the same origin ({UD}, p. 176; Venezky, p. 84).</p>
+<p>The third group has two causes. In <i>come</i>, <i>some</i> and <i>love</i> the vowel was a short u. Medieval scribes often wrote o for u next to m, n, u and v, because the strokes of these letters were hard to tell apart. <i>Son</i>, compared with <i>sun</i>, has the same origin ({UD}, p. 176; Venezky, p. 84).</p>
+<p><i>Done</i> is different. It had a long o in Middle English, which became the vowel of <i>food</i>. In the 1400s it shortened and changed to the vowel of <i>cup</i>, as in <i>blood</i> and <i>flood</i> ({UD}, p. 187). Its e is not a vowel marker. <i>Done</i> is do + n, the past participle, like <i>seen</i> and <i>known</i>, and the e was added in spelling (Scragg, p. 80). See <a href="ablaut.html">the showing-time sets</a>.</p>
 <p>Some of these words also had a vowel that did not lengthen. Old English <i>lufu</i> (love), <i>sunu</i> (son) and <i>gyfan</i> (give) had short u and i. These two vowels rarely lengthened where a, e and o did (Minkova and Lefkowitz, p. 158). The e of <i>love</i> therefore never marked a long vowel.</p>
 <h3>Reading compared with spelling</h3>
 <p>Brooks measures reading: given the spelling a, consonant, e, how is the vowel pronounced? Carney also measures spelling: given the vowel of <i>name</i>, how is it spelled (p. 156)?</p>
@@ -285,7 +286,8 @@ def write(door_page, X):
 <li>Ask learners to identify the function of the e in a word. The common ones are a long vowel, a soft c or g, a final v or u, and -le.</li>
 <li>Teach the long-vowel pattern as two letters working together, the vowel letter and the e. This site marks the pair with the vault.</li>
 <li>Teach <i>have</i>, <i>give</i> and <i>love</i> as words where e follows v, not as exceptions to the long-vowel rule. This site does so at <a href="steps/08.html">step 8</a>, before the vault at <a href="steps/09.html">step 9</a>.</li>
-<li>Teach <i>come</i>, <i>some</i> and <i>done</i> with the history of the o: scribes wrote o for u next to m and n.</li>
+<li>Teach <i>come</i>, <i>some</i> and <i>love</i> with the history of the o: scribes wrote o for u next to m, n and v.</li>
+<li>Teach <i>done</i> and <i>gone</i> as do + n and go + n, with <i>seen</i> and <i>known</i>.</li>
 <li>Expect more errors in spelling than in reading. A learner who reads <i>theme</i> correctly may write <i>theem</i>.</li>
 <li>When adding suffixes, explain a kept e by its function. In <i>noticeable</i> it keeps the c soft. In <i>seeing</i> it is part of ee.</li>
 <li>The history can be taught to learners. The e was once pronounced, and Chaucer&rsquo;s verse still counts it.</li>

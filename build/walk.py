@@ -46,7 +46,7 @@ def drawn(LW, word, F=80.0):
 
 def surface(p, last):
     """How a part of a sum is spelled: whole where it ends a stretch (cycle), joined where another part follows (cycl)."""
-    b = p.strip("-")
+    b = p.strip("-").replace("[e]", "e")                    # n[e]: the participle n, written with a silent e (done, gone)
     if lead(p): b = b[3:]                                   # ex + (s)pect: the s isn't written, the x has it (29 November 2026)
     if "+" in b: base, dbl = b.split("+", 1); return base.replace("(e)", "e") if last else base.replace("(e)", "") + dbl
     if "(e)" in b: return b.replace("(e)", "e") if last else b.replace("(e)", "")
@@ -66,7 +66,7 @@ def lead(p):
 
 def disp(p):
     """A part as a sum names it, without its dashes or join: -at(e) is ate, carry>i is carry, hop+p is hop."""
-    return p.strip("-").replace("(e)", "e").replace("(", "").replace(")", "").split(">")[0].split("+")[0]
+    return p.strip("-").replace("[e]", "").replace("(e)", "e").replace("(", "").replace(")", "").split(">")[0].split("+")[0]
 
 
 def chunk(parts, i, j): return "".join(surface(parts[k], k == j - 1) for k in range(i, j))
@@ -365,6 +365,10 @@ def step_stages(LW, parts, can_draw, drawing, part_code, walk_stage, F=80.0):
             g, xs = seg(nt, key_for(nt, parts[k]), xl + Sl)
             parts_out.append(f'<g class="ja jsh" style="--dx:{-Sl:.1f}px">{g}</g>')
             notes.append(f"The <i>{ld}</i> isn&rsquo;t written again: the <i>{so_far[-1]}</i> already has that sound.")
+        elif "[e]" in parts[k]:
+            g, xs = seg(nt, key_for(nt, parts[k]), tail + G + LW.slot(nt) * F / 2)
+            parts_out.append(f'<g class="ja"{ad}>{g}</g>')
+            notes.append(f"The <i>n</i> marks a finished action, as in <i>seen</i> and <i>known</i>. The vowel changes as well, and the spelling adds a silent <i>e</i>.")
         else:
             g, xs = seg(nt, key_for(nt, parts[k]), tail + G + LW.slot(nt) * F / 2)
             parts_out.append(f'<g class="ja"{ad}>{g}</g>')
