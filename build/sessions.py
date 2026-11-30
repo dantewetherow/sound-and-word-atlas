@@ -25,7 +25,7 @@ DECKS = [{
     "about": ("This is not a program. It&rsquo;s an exploration of ways to provide access, and an invitation to experiment "
               "with our methods and synthesize our understandings. The first session starts with how many sounds a voice can "
               "make and how we write them down, works through sound circles and one letter, one beat, and ends with a "
-              "learning loop to run with one student this week."),
+              "learning loop to run with one learner this week."),
     # The handouts given out with it, built by build_handouts.py into docs/sessions/handouts/: (file, title, what it is)
     "handouts": [
         ("sounds-and-marks-key", "The 44 sounds and marking a word",

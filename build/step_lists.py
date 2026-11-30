@@ -82,7 +82,7 @@ L.append(S(5, "Some sounds are spelled with two letters: <b>th</b>, <b>sh</b>, <
     [("Can I come", "with or which", "you?"), ("Thank you very", "much or such", "!"), ("", "She or The", "is my sister."), ("", "Which or With", "way is home?")],
     [("sh + i + p", "ship"), ("ch + i + n", "chin"), ("th + i + n", "thin"), ("mis + hap", "mishap")],
     ["The h in th, sh and ch is a helper: it changes the letter before it instead of spelling its own sound (Carney, p. 39).",
-     "The th of <i>the</i>, <i>this</i> and <i>that</i> buzzes; the th of <i>thin</i> doesn&rsquo;t. Same spelling, two sounds.",
+     "The th of <i>the</i>, <i>this</i> and <i>that</i> buzzes; the th of <i>thin</i> doesn&rsquo;t. The same spelling spells two sounds.",
      "The check ends with <i>mishap</i>, where s and h meet across a seam and don&rsquo;t spell sh."],
     more_links=[("The hap family", "roots/hap.html", "why <i>mishap</i> has no sh")]))
 
@@ -287,14 +287,14 @@ L.append(S(24, "The sound of <b>ouch</b> is spelled <b>ou</b> or <b>ow</b>; the 
     ["<i>Down</i> and <i>town</i> have ow inside a word; the inside-and-end tendency is a help, not a rule (Carney, pp. 169, 202).",
      "The check ends with <i>grow</i>, where ow spells the long o."]))
 
-L.append(S(25, "Some letters are silent and join their unit: <b>kn</b> in <b>knee</b>, <b>wr</b> in <b>write</b>, <b>mb</b> in <b>lamb</b>. A silent letter that another form of the word says stands in a cone: the g of <b>sign</b>.",
+L.append(S(25, "Some letters are silent and join their unit: <b>kn</b> in <b>knee</b>, <b>wr</b> in <b>write</b>, <b>mb</b> in <b>lamb</b>. A silent letter that is said in another form of the word stands in a cone: the g of <b>sign</b>.",
     [("know", "", "I know the way."), ("knee", "", "I hurt my knee."), ("knife", "", "Use a knife and fork."), ("write", "", "Write your name."),
      ("wrong", "", "That&rsquo;s the wrong way."), ("lamb", "", "A baby lamb."), ("climb", "", "Climb the hill."), ("two", "", "I have two pets.")],
     ("The g of <i>sign</i> is said in <i>signal</i>, so it gets a cone, not a bond.", [("knot", "knot", ""), ("not", "not", ""), ("sign", "sign", ""), ("signal", "sign + al", "")]),
     ["kn + ee", "wr + i + te", "l + a + mb", "cl + i + mb", "kn + o + t", "wr + a + p"],
     [("Please", "write or right", "your name."), ("I", "know or no", "the answer."), ("Tie a", "knot or not", "."), ("I have", "two or too", "sisters.")],
     [("kn + ee + l", "kneel"), ("wr + i + st", "wrist"), ("th + u + mb", "thumb"), ("si + gn", "sign")],
-    ["Silent letters are inert or empty: inert if another form of the word says them (<i>sign</i>, <i>signal</i>), "
+    ["Silent letters are inert or empty: inert if they are said in another form of the word (<i>sign</i>, <i>signal</i>), "
      "empty if none does (<i>knife</i>) (Carney, pp. 41&ndash;42). The notation bonds the empty ones and cones the inert.",
      "The check ends with <i>sign</i>: ask the learner which word says its g."]))
 
@@ -352,7 +352,7 @@ L.append(S(31, "A base from Latin keeps its spelling through its family (Watkins
     ["act + ion", "act + or", "act + ive", "re + act", "create + ion", "create + or"],
     [("The", "act + or", "took a bow."), ("Watch the", "act + ion", "!"), ("Let&rsquo;s", "create", "a story."), ("He", "re + act + ed", "fast.")],
     [("direct + ion", "direction"), ("invent + or", "inventor"), ("educate + ion", "education"), ("act + ual", "actual")],
-    ["If <i>-tion</i> is spelled as one suffix, the base is hidden. With <i>-ion</i>, <i>action</i> is <i>act</i> + <i>ion</i> and "
+    ["If <i>-tion</i> is spelled as one suffix, the base cannot be seen. With <i>-ion</i>, <i>action</i> is <i>act</i> + <i>ion</i> and "
      "the t was there all along.",
      "The check ends with <i>actual</i>, where the t of act spells /ch/: the base keeps its spelling, not its sound."],
     more_links=[("Parts", "parts.html#lessons", "it&rsquo;s -ion, not -tion"), ("The *deuk- family", "roots/deuk.html", "produce, production")]))
@@ -461,11 +461,11 @@ L.append(F("per", "<b>*per-</b> means to try, to risk. Its Latin spellings are <
     ["<i>Experiential</i> has a t where <i>experience</i> has a c: <i>-ence</i> and <i>-ential</i>, as in <i>essence</i> and <i>essential</i>.",
      "The check ends with <i>fearful</i>: the same root, from Old English (Watkins 1985)."]))
 
-L.append(F("sign", "<b>sign</b> means a mark. Its g is quiet in <i>sign</i>, <i>design</i> and <i>assign</i>, and said in <i>signal</i>, <i>signature</i> and <i>signify</i>. The spelling keeps it everywhere, so the family stays in view.",
+L.append(F("sign", "<b>sign</b> means a mark. Its g is silent in <i>sign</i>, <i>design</i> and <i>assign</i>, and said in <i>signal</i>, <i>signature</i> and <i>signify</i>. The spelling keeps it everywhere, so the family stays in view.",
     [("sign", "The sign says stop."), ("signal", "Wait for the signal."), ("signature", "Write your signature here."), ("design", "Design a flag."),
      ("designer", "She is a designer."), ("assign", "I will assign the jobs."), ("assignment", "Hand in your assignment."),
      ("resign", "He will resign from the team."), ("signify", "What does a red light signify?"), ("significant", "It was a significant day.")],
-    ("The g is quiet in <i>sign</i> and said in <i>signal</i>: the i is long in one and short in the other.", ["sign", "signal"]),
+    ("The g is silent in <i>sign</i> and said in <i>signal</i>: the i is long in one and short in the other.", ["sign", "signal"]),
     ["sign + al", "sign + ature", "de + sign", "de + sign + er", "as + sign + ment", "sign + i + fy"],
     [("Stop at the", "sign", "."), ("The ship sent a", "sign + al", "."), ("Please", "de + sign", "a poster."), ("Your", "sign + ature", "goes at the bottom.")],
     [("de + sign + ate", "designate"), ("re + sign + ation", "resignation"), ("sign + i + fic + ance", "significance"), ("con + sign", "consign")],

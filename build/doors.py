@@ -48,7 +48,7 @@ PAGES = [
     ("guide.html", None, "The tools along the path", "An introduction to each tool that runs through the site: the word walk, spelling, matrices, the dictionary, the marks and word studies."),
     ("vowels.html", "progressions", "The vowels", "B of ABC: a, e, i, o, u and y, short against long, and every vowel sound with the step where its spelling arrives."),
     ("contrasts.html", "progressions", "Consonant contrasts", "C of ABC: voiced against unvoiced, stop against flow, and where each consonant is made in the mouth."),
-    ("letters.html", "progressions", "Letters, names and sounds", "Before step 1: the alphabet in the song's units, as tiles to reveal, with a sound circle under each letter."),
+    ("letters.html", "progressions", "Letters, names and sounds", "Before step 1: the alphabet in the song's units, as tiles to turn over, with a sound circle under each letter."),
     ("teams.html", "progressions", "Letter teams", "The common digraphs and trigraphs in their colours, each with a key word, and a drill."),
     ("notations.html", "progressions", "The marks", "The marks of Legomorphic Notation, each drawn alone on one word."),
     ("walk.html", "walk", "Words", "Look up a word and walk through it, a move at a time, with its parts."),
@@ -352,7 +352,7 @@ def write(OUT, page, header, footer, X):
 </div></section>
 <section class="about" aria-labelledby="next-h"><div class="wrap">
 <h2 id="next-h" class="t-only">Coming next</h2>
-{uc("next, the first contrast, <i>hop</i> and <i>hope</i>, built in full: their families marked, cards to print, a presentation for teachers and an exercise for students. Then more families and contrasts, and a page for every word.")}
+{uc("next, the first contrast, <i>hop</i> and <i>hope</i>, built in full: their families marked, cards to print, a presentation for teachers and an exercise for learners. Then more families and contrasts, and a page for every word.")}
 <p class="t-only">For word sums now, the <a href="cards.html#word-sums">grade 3 word sum cards</a> take high-frequency words apart at their seams.</p>
 <p class="s-only s-soon">More words to take apart are coming soon.</p>
 <p><a href="parts.html">Every word that&rsquo;s taken apart, by its parts</a>.</p>
@@ -388,7 +388,7 @@ def write(OUT, page, header, footer, X):
 <h2 id="sc-h">Cards for building sentences</h2>
 <p class="sub">From the first session of the staff series, on <a href="presentations.html">Presentations</a>. Print them in colour on card stock.</p>
 {hands}
-{uc("next, each sentence pattern as a concept of its own, with cards, a presentation for teachers and an exercise for students.")}
+{uc("next, each sentence pattern as a concept of its own, with cards, a presentation for teachers and an exercise for learners.")}
 </div></section>""")
 
     # Derivations: the plan for the roots, and what's here now.

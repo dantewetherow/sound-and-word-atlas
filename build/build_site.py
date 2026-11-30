@@ -417,7 +417,7 @@ KEY = [("Sound circle", "One circle under each sound: red for a vowel sound, bla
        ("Bond bar", "A bar under letters that work as one unit, most of them spelling one sound: black for consonant units and for doubled letters, boxed or not, green for <em>sh</em>, <em>th</em>, <em>ch</em> and the <em>ti</em> of <em>-tion</em>, red for vowel units. The letters keep their own colours. <em>Qu</em> is the consonant unit with two sounds: the bar ties the <em>q</em> to the <em>u</em> it always comes with, and a circle under each letter counts the <em>k</em> and the <em>w</em>", "teaching", "bond"),
        ("R-controlled unit", "A red bar under a vowel and its <em>r</em>, with the vowel red, the <em>r</em> black and one circle", "car", "r"),
        ("Block box", "A box around the vowel protector at work: a pair or cluster with a vowel after it, which it stops from reaching back. A pair keeps its bond bar when the box comes; a cluster has none", "hopping", "box"),
-       ("Cone of silence", "A dotted ring around a silent letter: the <em>e</em> of <em>have</em>, and a consonant that another form of its word says aloud, the <em>g</em> of <em>sign</em> (<em>signal</em>). Other silent consonants join their unit: the <em>kn</em> of <em>knife</em>. &ldquo;All letters are &lsquo;silent&rsquo;, but some are more silent than others&rdquo; (Carney 1994: 40): the <em>g</em> of <em>sign</em> speaks up in <em>signal</em>", "have", "cone"),
+       ("Cone of silence", "A dotted ring around a silent letter: the <em>e</em> of <em>have</em>, and a consonant that is said aloud in another form of its word, the <em>g</em> of <em>sign</em> (<em>signal</em>). Other silent consonants join their unit: the <em>kn</em> of <em>knife</em>. &ldquo;All letters are &lsquo;silent&rsquo;, but some are more silent than others&rdquo; (Carney 1994: 40): the <em>g</em> of <em>sign</em> speaks up in <em>signal</em>", "have", "cone"),
        ("Schwa", "A small ə over a vowel said weakly, one for the whole unit: the <em>a</em> of <em>about</em>, the <em>ou</em> of <em>famous</em>. The symbol is Johann Andreas Schmeller&rsquo;s, from his work on Bavarian speech in the 1820s", "about", "schwa"),
     ("Borrowed sound", "A vowel spelling another vowel&rsquo;s sound, with that sound written small over it: <em>oo</em> over the <em>o</em> of <em>do</em>, <em>u</em> over the <em>o</em> of <em>come</em>, <em>ah</em> over the <em>a</em> of <em>want</em>, <em>ee</em> over the <em>y</em> of <em>happy</em>. The oo of <em>book</em> and <em>put</em> is written <em>&#650;</em>, the International Phonetic Alphabet&rsquo;s letter for it, so it isn&rsquo;t read as the oo of <em>moon</em>. After Romalda Spalding&rsquo;s marking (1957), which numbers a letter&rsquo;s sounds over it", "do", "says"),
     ("Vowel vault", "An arc from the letter that makes a vowel long back to it: a silent <em>e</em>, a <em>y</em>, a vowel in a dropped <em>e</em>&rsquo;s place, or an <em>i</em> before a vowel", "make", "vault"),
@@ -430,7 +430,7 @@ KEY = [("Sound circle", "One circle under each sound: red for a vowel sound, bla
 # The choice is kept in the browser; the drawing above the switch always shows it.
 BV_SWITCH = ('<label class="bv-switch"><input type="checkbox" checked> Show blocked vaults on every word</label>')
 # The weak and borrowed sounds are hidden for now (23 November 2026): this switch shows them on every word.
-OV_SWITCH = ('<p class="ov-note">Hidden on the site for now while the markings are checked.</p>'
+OV_SWITCH = ('<p class="ov-note">Not listed on the site for now, while the markings are checked.</p>'
              '<label class="bv-switch ov-switch"><input type="checkbox"> Show weak and borrowed sounds on every word</label>')
 def one_mark(word, mark, name):
     return LW.svg_one_mark(word, mark, F=34.0, label=f"{word}, with only its {name.lower()} drawn")
@@ -510,7 +510,7 @@ if ELP_FILE.exists() and all((OUT / "cards" / f).exists() for f, *_ in CARD_SETS
         ws_html = f"""
 <section class="about" id="word-sums" aria-labelledby="ws-h"><div class="wrap">
 <h2 id="ws-h">Grade 3 word sums</h2>
-<p class="sub">An extension for students who have finished the ELP lists: {n_cards} cards built on the list words. The front has the whole word. The back has its word sum, such as make + ing &rarr; making, and the word coded with a seam at each join. Each group starts on a new sheet, so you can print just the rule you're teaching.</p>
+<p class="sub">An extension for learners who have finished the ELP lists: {n_cards} cards built on the list words. The front has the whole word. The back has its word sum, such as make + ing &rarr; making, and the word coded with a seam at each join. Each group starts on a new sheet, so you can print just the rule you're teaching.</p>
 <p><a href="cards/{WS_FILE}" download>Download the PDF</a> ({kb} KB, {sheet - 1} sheets, 10 to a page)</p>
 <ul class="sub">{''.join(ranges)}</ul>
 {ws_sample}
@@ -554,7 +554,7 @@ if ELP_FILE.exists() and all((OUT / "cards" / f).exists() for f, *_ in CARD_SETS
 <section class="hero"><div class="wrap">
 <p class="eyebrow">Downloads</p>
 <h1>Word cards</h1>
-<p class="lead">Printable cards with the plain word on the front and the coded word on the back: high-frequency words from the Early Literacy Profile (Central Okanagan) lists, all of Dolch&rsquo;s sight words, and word sums for students who have finished the ELP lists.</p>
+<p class="lead">Printable cards with the plain word on the front and the coded word on the back: high-frequency words from the Early Literacy Profile (Central Okanagan) lists, all of Dolch&rsquo;s sight words, and word sums for learners who have finished the ELP lists.</p>
 </div></section>
 <section class="about" id="elp" aria-labelledby="elp-h"><div class="wrap">
 <h2 id="elp-h">Early Literacy Profile (Central Okanagan) high-frequency words</h2>

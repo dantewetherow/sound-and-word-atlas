@@ -59,7 +59,7 @@ BANDS = [
      [("saw", None), ("head", None), ("coin", None)],
      "Close agreement. The bar stays the same when a team spells its second sound (<i>head</i>): the spelling is the unit, not the sound."),
     (98, 98, "kn, wr and mb",
-     "The silent letter joins its unit under one bar. A cone only where another form of the word says the letter.",
+     "The silent letter joins its unit under one bar. A cone only where the letter is said in another form of the word.",
      [("knife", None), ("sign", None)],
      "The notation splits UFLI&rsquo;s silent letters in two: empty ones bonded (<i>knife</i>), inert ones coned (<i>sign</i>, because of <i>signal</i>)."),
     (99, 118, "Prefixes and suffixes, doubling, the dropped e, y to i; more vowel spellings",

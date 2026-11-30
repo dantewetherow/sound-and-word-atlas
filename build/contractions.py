@@ -29,7 +29,7 @@ GROUPS = [
         ("hasn’t", "has + not", "She hasn&rsquo;t come."), ("couldn’t", "could + not", "I couldn&rsquo;t reach."),
         ("wouldn’t", "would + not", "He wouldn&rsquo;t stop."), ("shouldn’t", "should + not", "You shouldn&rsquo;t run.")]),
     ("The operator loses its vowel", "After a pronoun, <i>am</i>, <i>is</i>, <i>are</i> and <i>us</i> lose their vowels. What&rsquo;s "
-     "left is a consonant, and sometimes a silent e, leaning on the word before it.", [
+     "left is a consonant, and sometimes a silent e, joined to the word before it.", [
         ("I’m", "I + am", "I&rsquo;m here."), ("it’s", "it + is", "It&rsquo;s late."), ("he’s", "he + is", "He&rsquo;s tall."),
         ("she’s", "she + is", "She&rsquo;s ready."), ("you’re", "you + are", "You&rsquo;re next."), ("we’re", "we + are", "We&rsquo;re ready."),
         ("they’re", "they + are", "They&rsquo;re here."), ("let’s", "let + us", "Let&rsquo;s go.")]),

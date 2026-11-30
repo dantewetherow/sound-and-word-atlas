@@ -143,7 +143,7 @@ def write(door_page, door_head):
 }})();</script>"""
     inner += PAD_JS
     door_page("letters", "Letters, names and sounds · Sounds and Words, Assembled",
-              "The alphabet in the song's units, as tiles to reveal, with a sound circle under each letter; elemeno taken apart; the vowels up a scale.", inner)
+              "The alphabet in the song's units, as tiles to turn over, with a sound circle under each letter; elemeno taken apart; the vowels up a scale.", inner)
 
 
 # The graph paper (19 November 2026): a grid redrawn to fit the sheet in the page's own colours, and strokes kept as points so a

@@ -175,26 +175,14 @@
   [
    "L",
    "page",
-   "Printable cards with the plain word on the front and the coded word on the back: high-frequency words from the Early Literacy Profile (Central Okanagan) lists, all of Dolch’s sight words, and word sums for students who have finished the ELP lists.",
+   "Printable cards with the plain word on the front and the coded word on the back: high-frequency words from the Early Literacy Profile (Central Okanagan) lists, all of Dolch’s sight words, and word sums for learners who have finished the ELP lists.",
    "42 words (25 or fewer)"
-  ],
-  [
-   "C",
-   "page",
-   "Printable cards with the plain word on the front and the coded word on the back: high-frequency words from the Early Literacy Profile (Central Okanagan) lists, all of Dolch’s sight words, and word sums for students who have finished the ELP lists.",
-   "'students': we write 'learners'"
   ],
   [
    "L",
    "page",
    "Each card’s tag names its level and the ELP list that teaches the word, if one does, so you can set aside the cards a class has already met.",
    "29 words (25 or fewer)"
-  ],
-  [
-   "C",
-   "page",
-   "An extension for students who have finished the ELP lists: 118 cards built on the list words.",
-   "'students': we write 'learners'"
   ],
   [
    "L",
@@ -235,20 +223,6 @@
    "page",
    "Verb-system cards Added after the session: 53 tent cards for the words that orbit the verb (every form of be , have and do , the modals, not and the n’t contractions, the semi-modals, the endings and to ).",
    "35 words (25 or fewer)"
-  ],
-  [
-   "C",
-   "page",
-   "(Under construction: next, each sentence pattern as a concept of its own, with cards, a presentation for teachers and an exercise for students.)",
-   "'students': we write 'learners'"
-  ]
- ],
- "contractions.html": [
-  [
-   "W",
-   "page",
-   "What’s left is a consonant, and sometimes a silent e, leaning on the word before it.",
-   "“leaning”: a pattern with exceptions: give the count"
   ]
  ],
  "credits.html": [
@@ -405,14 +379,8 @@
   [
    "L",
    "page",
-   "(Under construction: next, the first contrast, hop and hope , built in full: their families marked, cards to print, a presentation for teachers and an exercise for students.",
+   "(Under construction: next, the first contrast, hop and hope , built in full: their families marked, cards to print, a presentation for teachers and an exercise for learners.",
    "27 words (25 or fewer)"
-  ],
-  [
-   "C",
-   "page",
-   "(Under construction: next, the first contrast, hop and hope , built in full: their families marked, cards to print, a presentation for teachers and an exercise for students.",
-   "'students': we write 'learners'"
   ]
  ],
  "letters.html": [
@@ -573,22 +541,10 @@
  ],
  "lists/family-sign.html": [
   [
-   "W",
-   "page",
-   "Its g is quiet in ‹w› , ‹w› and ‹w› , and said in ‹w› , ‹w› and ‹w› .",
-   "“quiet”: usually nothing: cut, or name the fact"
-  ],
-  [
    "C",
    "page",
    "The sign says stop.",
    "a letter 'says': letters spell sounds"
-  ],
-  [
-   "W",
-   "page",
-   "The g is quiet in ‹w› and said in ‹w› : the i is long in one and short in the other.",
-   "“quiet”: usually nothing: cut, or name the fact"
   ],
   [
    "L",
@@ -737,14 +693,6 @@
    "page",
    "A stronger design needs only one class: teach three lessons in turn, give all three checks each time, and see whether each set of transfer words rises only after its own lesson.",
    "32 words (25 or fewer)"
-  ]
- ],
- "lists/step-05.html": [
-  [
-   "F",
-   "page",
-   "Same spelling, two sounds.",
-   "a 'Same X, two Y.' fragment: replace with a full sentence that states the result"
   ]
  ],
  "lists/step-06-check.html": [
@@ -935,16 +883,10 @@
  ],
  "lists/step-25.html": [
   [
-   "C",
+   "L",
    "page",
-   "A silent letter that another form of the word says stands in a cone: the g of sign .",
-   "a letter 'says': letters spell sounds"
-  ],
-  [
-   "C",
-   "page",
-   "Silent letters are inert or empty: inert if another form of the word says them ( sign , signal ), empty if none does ( knife ) (Carney, pp.",
-   "a letter 'says': letters spell sounds"
+   "Silent letters are inert or empty: inert if they are said in another form of the word ( sign , signal ), empty if none does ( knife ) (Carney, pp.",
+   "26 words (25 or fewer)"
   ]
  ],
  "lists/step-26-check.html": [
@@ -1027,12 +969,6 @@
    "page",
    "Let’s (create) a story.",
    "“story”: history or etymology: give it"
-  ],
-  [
-   "W",
-   "page",
-   "If ‹w› is spelled as one suffix, the base is hidden.",
-   "“hidden”: a fact the reader hasn't met: state it"
   ]
  ],
  "lists/step-32-check.html": [
@@ -1067,14 +1003,6 @@
    "32 words (25 or fewer)"
   ]
  ],
- "lists/ufli-011.html": [
-  [
-   "F",
-   "page",
-   "The nasal sound is said, not spelled.",
-   "an X-not-Y fragment: replace with a full sentence that states the result"
-  ]
- ],
  "lists/ufli-050.html": [
   [
    "L",
@@ -1107,14 +1035,6 @@
    "27 words (25 or fewer)"
   ]
  ],
- "lists/ufli-098.html": [
-  [
-   "C",
-   "page",
-   "A cone only where another form of the word says the letter: the g of sign , said in signal .",
-   "a letter 'says': letters spell sounds"
-  ]
- ],
  "lists/ufli-109.html": [
   [
    "L",
@@ -1145,20 +1065,8 @@
   [
    "L",
    "page",
-   "A dotted ring around a silent letter: the e of have , and a consonant that another form of its word says aloud, the g of sign ( signal ).",
-   "27 words (25 or fewer)"
-  ],
-  [
-   "C",
-   "page",
-   "A dotted ring around a silent letter: the e of have , and a consonant that another form of its word says aloud, the g of sign ( signal ).",
-   "a letter 'says': letters spell sounds"
-  ],
-  [
-   "W",
-   "page",
-   "Hidden on the site for now while the markings are checked.",
-   "“Hidden”: a fact the reader hasn't met: state it"
+   "A dotted ring around a silent letter: the e of have , and a consonant that is said aloud in another form of its word, the g of sign ( signal ).",
+   "29 words (25 or fewer)"
   ],
   [
    "L",
@@ -1239,14 +1147,8 @@
   [
    "L",
    "page",
-   "The first session starts with how many sounds a voice can make and how we write them down, works through sound circles and one letter, one beat, and ends with a learning loop to run with one student this week.",
+   "The first session starts with how many sounds a voice can make and how we write them down, works through sound circles and one letter, one beat, and ends with a learning loop to run with one learner this week.",
    "40 words (25 or fewer)"
-  ],
-  [
-   "C",
-   "page",
-   "The first session starts with how many sounds a voice can make and how we write them down, works through sound circles and one letter, one beat, and ends with a learning loop to run with one student this week.",
-   "'students': we write 'learners'"
   ],
   [
    "L",
@@ -1314,12 +1216,6 @@
   ]
  ],
  "sitemap.html": [
-  [
-   "W",
-   "page",
-   "Letters, names and sounds Before step 1: the alphabet in the song's units, as tiles to reveal, with a sound circle under each letter.",
-   "“reveal”: shows, marks, explains"
-  ],
   [
    "L",
    "page",
@@ -1407,14 +1303,8 @@
   [
    "L",
    "page",
-   "A silent letter that another form of its word says aloud stands alone in a cone instead, so it keeps its place in both: the g of sign , said in signal",
-   "31 words (25 or fewer)"
-  ],
-  [
-   "C",
-   "page",
-   "A silent letter that another form of its word says aloud stands alone in a cone instead, so it keeps its place in both: the g of sign , said in signal",
-   "a letter 'says': letters spell sounds"
+   "A silent letter that is said aloud in another form of its word stands alone in a cone instead, so it keeps its place in both: the g of sign , said in signal",
+   "33 words (25 or fewer)"
   ]
  ],
  "studies/spek.html": [
@@ -1426,12 +1316,6 @@
   ]
  ],
  "tents.html": [
-  [
-   "C",
-   "page",
-   "The card says when.",
-   "a letter 'says': letters spell sounds"
-  ],
   [
    "L",
    "page",
@@ -1481,12 +1365,6 @@
    "page",
    "The mark: tch and dge as the doubled ch and j, in a box after a short vowel; the long mark with no vault ( find ); a red circle under y; one swoop and one circle for le.",
    "37 words (25 or fewer)"
-  ],
-  [
-   "C",
-   "page",
-   "A cone only where another form of the word says the letter.",
-   "a letter 'says': letters spell sounds"
   ],
   [
    "L",
@@ -1585,22 +1463,10 @@
    "27 words (25 or fewer)"
   ],
   [
-   "F",
-   "page",
-   "The nasal sound is said, not spelled.",
-   "an X-not-Y fragment: replace with a full sentence that states the result"
-  ],
-  [
    "L",
    "page",
    "The vowel vault: an arc from the silent e, in its cone, back over one consonant to the a, and the long mark over the a.",
    "26 words (25 or fewer)"
-  ],
-  [
-   "C",
-   "page",
-   "A cone only where another form of the word says the letter: the g of sign , said in signal .",
-   "a letter 'says': letters spell sounds"
   ]
  ],
  "walk.html": [
