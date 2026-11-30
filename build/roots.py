@@ -2004,7 +2004,8 @@ ROOTS = [LEG, HAP, DEUK, SEM, MED, LEUK, PER, SIGN, STEG, FORM, AUG, SKRIBH, SPE
 # Kaikki's copy of Wiktionary (nobilis). Each claim about a word's history names one of them.
 GNO_ROADS = [("Old English <i>cnawan</i>, <i>cunnan</i>, <i>cuþ</i>", "know; be able; known", [("know", "know"), ("couth", "couth")]),
              ("Latin <i>cognoscere</i>, to get to know, and <i>cognitum</i>, known", "know", [("cogn", "cogn, cognit"), ("quaint", "quaint")]),
-             ("Latin <i>nota</i>, <i>notio</i>, <i>nobilis</i>, <i>norma</i>", "a mark; a notion; known; a rule", [("not", "note, not"), ("noble", "noble"), ("norm", "norm")]),
+             ("Latin <i>noscere</i>, to know, with <i>notio</i>, <i>notitia</i> and <i>nobilis</i>, knowable, famous", "know; known", [("not", "not, notice"), ("noble", "noble")]),
+             ("Latin <i>nota</i>, a mark, and <i>norma</i>, a carpenter&rsquo;s square: probably not from this root", "a mark; a rule", [("note", "note"), ("norm", "norm")]),
              ("Latin <i>gnarus</i>, knowing, with <i>narrare</i> and <i>ignorare</i>", "knowing; tell; not know", [("narr", "narr"), ("ignore", "ignore")]),
              ("Greek <i>gignōskein</i>, to come to know, and <i>gnōsis</i>", "know; knowledge", [("gnos", "gnos, gnost")])]
 GNO_CLUSTERS = [
@@ -2041,38 +2042,45 @@ GNO_CLUSTERS = [
          [("quaint", ["quaint"], "charming and old-fashioned"), ("acquaint", ["ac-", "quaint"], "make familiar with"),
           ("acquaintance", ["ac-", "quaint", "-ance"], "a person one knows a little")],
      ]},
-    {"key": "not", "label": "note, not", "spells": ["note", "not", "notice"], "head": "a mark; a notion",
-     "road": "Latin <i>nota</i>, a mark, <i>notare</i>, to mark, <i>notio</i> and <i>notitia</i> (Indo-European Lexicon)",
-     "note": "The Indo-European Lexicon lists <i>note</i>, <i>notice</i> and <i>notion</i> under the root.",
+    {"key": "not", "label": "not, notice", "spells": ["not", "notice"], "head": "know",
+     "road": "Latin <i>(g)noscere</i>, to get to know, with <i>notio</i> and <i>notitia</i> (Watkins 1985, <i>gno-</i>)",
+     "note": "Watkins lists <i>notice</i>, <i>notify</i>, <i>notion</i> and <i>notorious</i> under the root, from the Latin verb.",
+     "groups": [
+         [("notion", ["not", "-ion"], "an idea"), ("notice", ["notice"], "see; pay attention to"),
+          ("noticeable", ["notice", "-able"], "easy to see")],
+     ]},
+    {"key": "note", "label": "note", "spells": ["note", "not"], "head": "a mark",
+     "road": "Latin <i>nota</i>, a mark, note, sign. Watkins (1985, <i>gno-</i>) says it is &ldquo;traditionally but improbably&rdquo; "
+             "referred to the root. The Indo-European Lexicon lists it there.",
+     "note": "These words are on this page because they are often given as members of the family. The evidence for that is weak.",
      "groups": [
          [("note", ["note"], "a short written message"), ("notes", ["note", "-s"], "short written messages"),
           ("notable", ["not(e)", "-able"], "worth noticing"), ("notation", ["not(e)", "-at(e)", "-ion"], "a system of marks"),
           ("connote", ["con-", "note"], "suggest beyond the plain meaning")],
-         [("notion", ["not", "-ion"], "an idea"), ("notice", ["notice"], "see; pay attention to"),
-          ("noticeable", ["notice", "-able"], "easy to see")],
      ]},
     {"key": "noble", "label": "noble", "spells": ["noble"], "head": "known, famous",
-     "road": "Latin <i>nobilis</i>, from <i>noscere</i>, to know, and <i>-bilis</i>, able to be: able to be known, famous (Wiktionary, <i>nobilis</i>, via Kaikki)",
+     "road": "Latin <i>nobilis</i>, knowable, known, famous (Watkins 1985, <i>gno-</i>; Wiktionary, <i>nobilis</i>, via Kaikki)",
      "note": "<i>Ignoble</i> is Latin <i>ignobilis</i>. After the prefix, the g of the root is written and said.",
      "groups": [
          [("noble", ["noble"], "of high rank; good and honourable"), ("ignoble", [], "not honourable", "")],
      ]},
     {"key": "norm", "label": "norm", "spells": ["norm"], "head": "a rule",
-     "road": "Latin <i>norma</i>, listed under the root by the Indo-European Lexicon",
-     "note": "<i>Enormous</i> is e + norm + ous: out of the norm.",
+     "road": "Latin <i>norma</i>, a carpenter&rsquo;s square, a rule. Watkins (1985, <i>gno-</i>) says it is &ldquo;traditionally but "
+             "improbably&rdquo; referred to the root. The Indo-European Lexicon lists it there.",
+     "note": "<i>Enormous</i> is e + norm + ous: out of the norm. Like <i>note</i>, these words are probably not from *gno-.",
      "groups": [
          [("norm", ["norm"], "what is usual"), ("normal", ["norm", "-al"], "usual; ordinary"),
           ("abnormal", ["ab-", "norm", "-al"], "not normal"), ("enormous", ["e-", "norm", "-ous"], "very large")],
      ]},
     {"key": "narr", "label": "narr", "spells": ["narr"], "head": "tell",
-     "road": "Latin <i>narrare</i>, to tell, from <i>gnarus</i>, knowing (Wiktionary, <i>narro</i> and <i>gnarus</i>)",
+     "road": "Latin <i>narrare</i>, to tell, from <i>gnarus</i>, knowing, expert (Watkins 1985, <i>gno-</i>; Wiktionary, <i>narro</i>)",
      "note": "To narrate is to make known. The g of <i>gnarus</i> was lost before Latin wrote <i>narrare</i>.",
      "groups": [
          [("narrate", ["narr", "-ate"], "tell a story"), ("narrator", ["narr", "-at(e)", "-or"], "the person who tells a story"),
           ("narrative", ["narr", "-at(e)", "-ive"], "told as a story"), ("narration", ["narr", "-at(e)", "-ion"], "the telling of a story")],
      ]},
     {"key": "ignore", "label": "ignore", "spells": ["ignore", "ignor"], "head": "not know",
-     "road": "Latin <i>ignorare</i>, related to <i>ignarus</i>, unknowing (Wiktionary, <i>ignoro</i>)",
+     "road": "Latin <i>ignorare</i>, not to know, to disregard: <i>i-</i> for <i>in-</i>, not (Watkins 1985, <i>gno-</i>)",
      "note": "<i>Ignore</i> now means pay no attention to. <i>Ignorant</i> keeps the older sense: not knowing.",
      "groups": [
          [("ignore", ["ignore"], "pay no attention to"), ("ignorant", ["ignor(e)", "-ant"], "not knowing"),
@@ -2111,11 +2119,12 @@ for _k, _v in {
 GNO = {
     "slug": "gno", "root": "*gno-", "gloss": "to know", "kind": "a root family",
     "h1_s": "*gno- means &lsquo;to know&rsquo;",
-    "lead": "*gno- is a reconstructed root meaning to know (Indo-European Lexicon; Etymonline, <i>known</i>). It came into English "
-            "through Old English as <i>know</i> and <i>can</i>. Latin gave <i>cognition</i>, <i>note</i>, <i>noble</i> and "
-            "<i>narrate</i>. French gave <i>quaint</i>, and Greek gave <i>diagnosis</i>.",
+    "lead": "*gno- is a reconstructed root meaning to know (Watkins 1985). It came into English through Old English as <i>know</i> and "
+            "<i>can</i>. Latin gave <i>cognition</i>, <i>notion</i>, <i>noble</i> and <i>narrate</i>. French gave <i>quaint</i>, and "
+            "Greek gave <i>diagnosis</i>. <i>Note</i> and <i>norm</i> are often listed with them, but Watkins doubts the link.",
     "drawn": ("recognition", "recognition, marked: re + cognit + ion, with the g of the root said"),
-    "sources": [("Indo-European Lexicon, g&#768;en-, g&#768;n&omacr;-, after Pokorny", "https://lrc.la.utexas.edu/lex/master/0567"),
+    "sources": [("Calvert Watkins, <i>The American Heritage Dictionary of Indo-European Roots</i>, 1985, <i>gno-</i>", None),
+                ("Indo-European Lexicon, g&#768;en-, g&#768;n&omacr;-, after Pokorny", "https://lrc.la.utexas.edu/lex/master/0567"),
                 ("Etymonline, <i>known</i>", "https://www.etymonline.com/word/known"),
                 ("Etymonline, <i>acknowledge</i>", "https://www.etymonline.com/word/acknowledge"),
                 ("Etymonline, <i>acquaint</i>", "https://www.etymonline.com/word/acquaint"),
@@ -2127,7 +2136,7 @@ GNO = {
     "roads": GNO_ROADS, "clusters": GNO_CLUSTERS, "parts": PARTS, "root_parts": ROOT_PARTS,
     "extra": [
         ("g", "Where the g is said",
-         ["Latin wrote the root with or without its g: <i>gnoscere</i> or <i>noscere</i> (Indo-European Lexicon).",
+         ["Latin wrote the verb with or without its g: <i>(g)noscere</i> (Watkins 1985, <i>gno-</i>).",
           "In English the g is written and said after a prefix: <i>cognition</i>, <i>ignore</i>, <i>diagnosis</i>, <i>agnostic</i>. "
           "The g ends one syllable and the n starts the next.",
           "Without a prefix the g is not written: <i>noble</i>, <i>notice</i>, <i>narrate</i>. This pattern is our own reading of the forms."],
@@ -2409,7 +2418,7 @@ def write(OUT, page, header, footer, X):
         if R.get("s_pair"):
             pair = "".join(f'<figure class="word">{X["svg_of"](w, 72, label=f"{w}, marked")}<figcaption>{c}</figcaption></figure>' for w, c in R["s_pair"])
             s_more = f'<div class="words rrow s-pair">{pair}</div>' + "".join(f'<p class="s-line">{x}</p>' for x in R.get("s_paras", []))
-        srcs = "".join(f'<li><a href="{u}">{t}</a></li>' for t, u in R["sources"])
+        srcs = "".join(f'<li><a href="{u}">{t}</a></li>' if u else f"<li>{t}</li>" for t, u in R["sources"])
         import studies                                    # a word study for this family links from here (20 November 2026)
         study_line = "".join(f'<p class="rstudy"><a class="btn" href="../{studies.link(s)}">Word study: {s["title"]}</a> <span class="t-only">a presentation for learners, built a piece at a time</span></p>\n'
                              for s in studies.for_page(f'roots/{R["slug"]}.html'))
