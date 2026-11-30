@@ -191,9 +191,9 @@ CHECKS = {
         "desc": "A check for the list 'the e drops': fourteen words to dictate and two invented ones, before and after the lesson, with a scoring key.",
     },
 }
-GROUPS = [("taught", "Taught", "On the list. Was the list learned?"),
-          ("transfer", "Transfer", "Not on the list, same convention. Did it generalize?"),
-          ("limit", "Limit", "Not on the list, where the convention stops. Was it over-learned?"),
+GROUPS = [("taught", "Taught", "On the list. These show whether the list was learned."),
+          ("transfer", "Transfer", "Not on the list, same convention. These show whether the learning carries over to new words."),
+          ("limit", "Limit", "Not on the list, where the convention stops. These show whether it was over-learned."),
           ("invented", "Invented", "Made-up words nobody has seen. Only the convention can get these right."),
           ("control", "Control", "Nothing to do with the lesson. These shouldn&rsquo;t change much.")]
 import checks                     # a check for every other list (12 November 2026)
@@ -302,7 +302,7 @@ def write(OUT, page, header, footer, X):
 <div><h2>Check: not on the list</h2><ol class="lblanks">{check}</ol></div>
 </div></section>
 {f"""<section class="about t-only noprint lcheck"><div class="wrap">
-<h2>Did it generalize?</h2>
+<h2>A check for new words</h2>
 <p class="sub">This list has a check: {len(CHECKS[L["slug"]]["items"]) + len(CHECKS[L["slug"]]["invented"])} words to give before the lesson, after it, and a few weeks later. Most of them aren&rsquo;t on the list, so it shows whether the convention was learned or only the words.</p>
 <p><a class="btn" href="{L["slug"]}-check.html">Open the check</a></p>
 </div></section>""" if L["slug"] in CHECKS else ""}

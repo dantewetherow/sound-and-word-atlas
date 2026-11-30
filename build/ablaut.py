@@ -1,4 +1,4 @@
-"""What's that ablaut? (13 November 2026): ablaut.html, behind Words, beside the note family in Explorations.
+"""Ablaut (13 November 2026; renamed from a question title 30 November 2026): ablaut.html, behind Words, beside the note family in Explorations.
 
 Ablaut is a change of the vowel inside a base to mark time: write, wrote, written. The consonants hold still and the
 vowel moves. It is the oldest way English marks the past, older than -ed. The page sets the core set beside the
@@ -42,28 +42,28 @@ CODES = {
     "forget": "c.f r.or + | c.g s.e c.t", "forgot": "c.f r.or + | c.g s.o c.t", "forgotten": "c.f r.or + | c.g s.o x.tt + | b.e c.n ; bv 5>4 ; schwa 5",
 }
 
-CORE = [("write", "<i>write</i>", "The silent e sends a vault back over the t, so the i spells its name."),
-        ("wrote", "<i>wrote</i>", "The vowel changes; the w, r and t hold still. The same silent e, the same vault, now to the o."),
+CORE = [("write", "<i>write</i>", "A vault runs from the silent e over the t to the i, so the i spells its name."),
+        ("wrote", "<i>wrote</i>", "The vowel changes. The w, r and t stay the same. The same silent e and vault mark the o long."),
         ("written", "<i>writ(e) + t + en</i> &rarr; <i>written</i>",
-         "The e of -en is said, and on its own it would reach back and make the i long: <i>writen</i> would read &ldquo;wright-en.&rdquo; "
-         "The doubled t is a block box: the vault stops there, and the i stays short.")]
+         "The e of -en is said. With one t, a vault from it would mark the i long: <i>writen</i> would read &ldquo;wright-en.&rdquo; "
+         "The doubled t is a block box. It stops the vault, and the i is short.")]
 
 SETS = [
-    ("The box does it again", "Long in the first two, short behind a box in the third.",
+    ("Short i behind a box: ride, rode, ridden", "Long in the first two, short behind a box in the third.",
      [[("ride", ""), ("rode", ""), ("ridden", "rid(e) + d + en")], [("bite", ""), ("bit", ""), ("bitten", "bit(e) + t + en")],
       [("hide", ""), ("hid", ""), ("hidden", "hid(e) + d + en")]]),
-    ("Take the box away: the long o", "One consonant, nothing to stop the vault: the e of -en reaches back, and the o spells its "
-     "name. This is the contrast that shows the box in <i>written</i> is doing the work.",
+    ("Long o with no box: speak, spoke, spoken", "One consonant and no box, so a vault runs from the e of -en to the o, and the o "
+     "spells its name. This contrast shows what the box in <i>written</i> does.",
      [[("speak", ""), ("spoke", ""), ("spoken", "spok(e) + en")], [("break", ""), ("broke", ""), ("broken", "brok(e) + en")],
       [("steal", ""), ("stole", ""), ("stolen", "stol(e) + en")], [("wake", ""), ("woke", ""), ("woken", "wok(e) + en")],
       [("weave", ""), ("wove", ""), ("woven", "wov(e) + en")], [("freeze", ""), ("froze", ""), ("frozen", "froz(e) + en")],
       [("choose", ""), ("chose", ""), ("chosen", "chos(e) + en")]]),
-    ("Where the rule stops", "Short i with one consonant and no box. In <i>driven</i>, <i>striven</i> and <i>given</i>, v "
+    ("Short i with no box: drive, drove, driven", "Short i with one consonant and no box. In <i>driven</i>, <i>striven</i> and <i>given</i>, v "
      "can&rsquo;t double (step 8), so there is no box to build. In <i>risen</i>, s could double and doesn&rsquo;t. Each reads as "
-     "a long i (&ldquo;dryven&rdquo;, &ldquo;ryzen&rdquo;) until a learner knows the word: the spelling shows the family, not the sound.",
+     "a long i (&ldquo;dryven&rdquo;, &ldquo;ryzen&rdquo;) until a learner knows the word. Here the spelling shows the family, not the sound.",
      [[("drive", ""), ("drove", ""), ("driven", "driv(e) + en")], [("strive", ""), ("strove", ""), ("striven", "striv(e) + en")],
       [("rise", ""), ("rose", ""), ("risen", "ris(e) + en")], [("give", ""), ("gave", ""), ("given", "giv(e) + en")]]),
-    ("The box with a short o", "The same box after a short o: the tt keeps the -en from reaching back.",
+    ("The box with a short o", "The same box after a short o: the tt stops the vault from the e of -en.",
      [[("get", ""), ("got", ""), ("gotten", "got + t + en")], [("forget", ""), ("forgot", ""), ("forgotten", "for + got + t + en")]]),
     ("i, a, u", "The vowel steps through three short sounds and nothing else changes. The noun takes a fourth: <i>song</i>.",
      [[("sing", ""), ("sang", ""), ("sung", ""), ("song", "")], [("ring", ""), ("rang", ""), ("rung", "")],
@@ -102,12 +102,12 @@ def write(OUT, door_page, X):
         secs.append(f'<section class="about"><div class="wrap"><h2>{h}</h2><p class="sub t-only">{sub}</p><div class="ab-rows">{r}</div></div></section>')
     body = f"""<section class="hero"><div class="wrap">
 <p class="eyebrow t-only">Explorations</p>
-<h1>What&rsquo;s that ablaut?</h1>
-<p class="lead">Ablaut is a change of the vowel inside a word to mark time: <i>write</i>, <i>wrote</i>, <i>written</i>. The consonants hold still and the vowel moves. It&rsquo;s the oldest way English marks the past, older than <i>-ed</i>.</p>
+<h1>Ablaut: the vowel marks the time</h1>
+<p class="lead">Ablaut is a change of the vowel inside a word to mark time: <i>write</i>, <i>wrote</i>, <i>written</i>. The consonants stay the same and the vowel changes. Verbs that work this way are called strong verbs. Their system goes back to Proto-Indo-European. The <i>-ed</i> ending developed later (<a href="https://en.wikipedia.org/wiki/Germanic_strong_verb">Wikipedia, Germanic strong verb</a>).</p>
 </div></section>
 <section class="about" id="write"><div class="wrap">
 <h2><i>write</i>, <i>wrote</i>, <i>written</i></h2>
-<p class="sub t-only">Two things at once: the vowel changing, and the spelling around it doing its usual jobs.</p>
+<p class="sub t-only">The vowel changes, and the spelling around it follows its usual patterns.</p>
 <div class="words fam">{core}</div>
 <p class="sub t-only">Say them in a frame: <i>Today I write. Yesterday I wrote. I have written.</i></p>
 </div></section>
@@ -115,10 +115,10 @@ def write(OUT, door_page, X):
 <section class="about t-only"><div class="wrap prose">
 <h2>The long o and the short i</h2>
 {PATTERN}
-<h2>Ablaut explains the vowel; the box explains the reading</h2>
-<p>The doubled t didn&rsquo;t make the i of <i>written</i> short. The short vowel was there first, in the spoken word, and the spelling doubled the t to show it. So the box tells a reader how to say the word; ablaut tells why the vowel changed.</p>
+<h2>What ablaut explains and what the box explains</h2>
+<p>The doubled t in <i>written</i> shows a reader that the i is short. It does not explain why the vowel is different from the i of <i>write</i>. Ablaut explains the change of vowel. The box explains how to read the word.</p>
 <p>The <i>-en</i> takes a seam, as it does in <i>been</i> (<i>be + en</i>), <i>driven</i> and <i>awaken</i>. Some of these pairs are also on <a href="lists/apart.html#new-knew">Spelled apart</a>: <i>knew</i> and <i>new</i>, <i>blew</i> and <i>blue</i>. Every word here can be looked up in <a href="walk.html">Words</a>.</p>
-{X["uc"]("the first page for the presentation &ldquo;What&rsquo;s that ablaut?&rdquo;, since 13 November 2026. Next: a spelling list on the pattern, and the animated deck once the page reads right.")}
+{X["uc"]("the first page for a presentation on ablaut, since 13 November 2026. Next: a spelling list on the pattern, and the animated deck once the page reads right.")}
 </div></section>"""
-    door_page("ablaut", "What's that ablaut? · Sounds and Words, Assembled", "write, wrote, written: the vowel changes to mark time, and the spelling around it does its usual jobs.", body)
+    door_page("ablaut", "Ablaut · Sounds and Words, Assembled", "write, wrote, written: the vowel changes to mark time, and the spelling around it does its usual jobs.", body)
     return sorted({w for w, *_ in CORE} | {w for _, _, rows in SETS for row in rows for w, _ in row})

@@ -1,41 +1,4 @@
 {
- "ablaut.html": [
-  [
-   "Q",
-   "What’s that ablaut?",
-   "describe what is under the heading"
-  ],
-  [
-   "Q",
-   "The box does it again",
-   "describe what is under the heading"
-  ],
-  [
-   "Q",
-   "Take the box away: the long o",
-   "describe what is under the heading"
-  ],
-  [
-   "Q",
-   "Where the rule stops",
-   "describe what is under the heading"
-  ],
-  [
-   "R",
-   "Two things at once: the vowel changing, and the spelling around it doing its usual jobs.",
-   "a set phrase: state the fact"
-  ],
-  [
-   "R",
-   "This is the contrast that shows the box in written is doing the work.",
-   "a set phrase: state the fact"
-  ],
-  [
-   "R",
-   "So the box tells a reader how to say the word; ablaut tells why the vowel changed.",
-   "a mark or letter given a human verb: say what it marks or spells"
-  ]
- ],
  "calls.html": [
   [
    "S",
@@ -175,13 +138,6 @@
    "a coined name: use the plain term (way into English, history, link)"
   ]
  ],
- "lists/family-deuk.html": [
-  [
-   "Q",
-   "Did it generalize?",
-   "describe what is under the heading"
-  ]
- ],
  "lists/family-gno.html": [
   [
    "R",
@@ -190,11 +146,6 @@
   ]
  ],
  "lists/family-leg.html": [
-  [
-   "Q",
-   "Did it generalize?",
-   "describe what is under the heading"
-  ],
   [
    "S",
    "The check ends with logic : the same root by its Greek road, spelled log.",
@@ -208,21 +159,9 @@
  ],
  "lists/family-leuk.html": [
   [
-   "Q",
-   "Did it generalize?",
-   "describe what is under the heading"
-  ],
-  [
    "S",
    "Latin made it lustr ( illustrate ), lumin ( illuminate ), luc ( lucid ) and lun ( lunar ); English kept light .",
    "a claim about history with no source"
-  ]
- ],
- "lists/family-med.html": [
-  [
-   "Q",
-   "Did it generalize?",
-   "describe what is under the heading"
   ]
  ],
  "lists/family-per.html": [
@@ -238,11 +177,6 @@
   ]
  ],
  "lists/family-sem.html": [
-  [
-   "Q",
-   "Did it generalize?",
-   "describe what is under the heading"
-  ],
   [
    "S",
    "Its Latin spellings are simil (like), semble (together) and sim ( simple ); its Greek one is homo (the same).",
@@ -280,25 +214,11 @@
    "a claim about history with no source"
   ]
  ],
- "lists/hap.html": [
-  [
-   "Q",
-   "Did it generalize?",
-   "describe what is under the heading"
-  ]
- ],
  "lists/hearts.html": [
   [
    "S",
    "Answer is and + swear in Old English.",
    "a claim about history with no source"
-  ]
- ],
- "lists/open-or-closed.html": [
-  [
-   "Q",
-   "Did it generalize?",
-   "describe what is under the heading"
   ]
  ],
  "lists/phonesthemes.html": [
@@ -308,142 +228,11 @@
    "a claim about history with no source"
   ]
  ],
- "lists/say-pay-lay.html": [
-  [
-   "Q",
-   "Did it generalize?",
-   "describe what is under the heading"
-  ]
- ],
- "lists/step-02.html": [
-  [
-   "Q",
-   "Did it generalize?",
-   "describe what is under the heading"
-  ]
- ],
- "lists/step-03.html": [
-  [
-   "Q",
-   "Did it generalize?",
-   "describe what is under the heading"
-  ]
- ],
- "lists/step-04.html": [
-  [
-   "Q",
-   "Did it generalize?",
-   "describe what is under the heading"
-  ]
- ],
- "lists/step-05.html": [
-  [
-   "Q",
-   "Did it generalize?",
-   "describe what is under the heading"
-  ]
- ],
- "lists/step-06.html": [
-  [
-   "Q",
-   "Did it generalize?",
-   "describe what is under the heading"
-  ]
- ],
- "lists/step-07.html": [
-  [
-   "Q",
-   "Did it generalize?",
-   "describe what is under the heading"
-  ]
- ],
- "lists/step-08.html": [
-  [
-   "Q",
-   "Did it generalize?",
-   "describe what is under the heading"
-  ]
- ],
  "lists/step-09.html": [
-  [
-   "Q",
-   "Did it generalize?",
-   "describe what is under the heading"
-  ],
   [
    "R",
    "The vault reaches over one consonant only.",
    "a mark or letter given a human verb: say what it marks or spells"
-  ]
- ],
- "lists/step-10.html": [
-  [
-   "Q",
-   "Did it generalize?",
-   "describe what is under the heading"
-  ]
- ],
- "lists/step-11.html": [
-  [
-   "Q",
-   "Did it generalize?",
-   "describe what is under the heading"
-  ]
- ],
- "lists/step-12.html": [
-  [
-   "Q",
-   "Did it generalize?",
-   "describe what is under the heading"
-  ]
- ],
- "lists/step-13.html": [
-  [
-   "Q",
-   "Did it generalize?",
-   "describe what is under the heading"
-  ]
- ],
- "lists/step-14.html": [
-  [
-   "Q",
-   "Did it generalize?",
-   "describe what is under the heading"
-  ]
- ],
- "lists/step-16.html": [
-  [
-   "Q",
-   "Did it generalize?",
-   "describe what is under the heading"
-  ]
- ],
- "lists/step-17.html": [
-  [
-   "Q",
-   "Did it generalize?",
-   "describe what is under the heading"
-  ]
- ],
- "lists/step-18.html": [
-  [
-   "Q",
-   "Did it generalize?",
-   "describe what is under the heading"
-  ]
- ],
- "lists/step-19.html": [
-  [
-   "Q",
-   "Did it generalize?",
-   "describe what is under the heading"
-  ]
- ],
- "lists/step-20.html": [
-  [
-   "Q",
-   "Did it generalize?",
-   "describe what is under the heading"
   ]
  ],
  "lists/step-21-check.html": [
@@ -453,34 +242,6 @@
    "a set phrase: state the fact"
   ]
  ],
- "lists/step-21.html": [
-  [
-   "Q",
-   "Did it generalize?",
-   "describe what is under the heading"
-  ]
- ],
- "lists/step-22.html": [
-  [
-   "Q",
-   "Did it generalize?",
-   "describe what is under the heading"
-  ]
- ],
- "lists/step-23.html": [
-  [
-   "Q",
-   "Did it generalize?",
-   "describe what is under the heading"
-  ]
- ],
- "lists/step-24.html": [
-  [
-   "Q",
-   "Did it generalize?",
-   "describe what is under the heading"
-  ]
- ],
  "lists/step-25-check.html": [
   [
    "R",
@@ -488,40 +249,7 @@
    "a coined name: use the plain term (way into English, history, link)"
   ]
  ],
- "lists/step-25.html": [
-  [
-   "Q",
-   "Did it generalize?",
-   "describe what is under the heading"
-  ]
- ],
- "lists/step-26.html": [
-  [
-   "Q",
-   "Did it generalize?",
-   "describe what is under the heading"
-  ]
- ],
- "lists/step-27.html": [
-  [
-   "Q",
-   "Did it generalize?",
-   "describe what is under the heading"
-  ]
- ],
- "lists/step-29.html": [
-  [
-   "Q",
-   "Did it generalize?",
-   "describe what is under the heading"
-  ]
- ],
  "lists/step-30.html": [
-  [
-   "Q",
-   "Did it generalize?",
-   "describe what is under the heading"
-  ],
   [
    "R",
    "Unlock the door.",
@@ -541,11 +269,6 @@
   ]
  ],
  "lists/step-31.html": [
-  [
-   "Q",
-   "Did it generalize?",
-   "describe what is under the heading"
-  ],
   [
    "S",
    "A Latin base keeps its spelling through its family: act , act + ion , act + or .",
@@ -581,11 +304,6 @@
  ],
  "lists/step-32.html": [
   [
-   "Q",
-   "Did it generalize?",
-   "describe what is under the heading"
-  ],
-  [
    "S",
    "Words from Greek spell /f/ with ph , and are built from Greek parts: photo (light), phone (sound), graph (writing).",
    "a claim about history with no source"
@@ -610,21 +328,9 @@
  ],
  "lists/the-e-drops.html": [
   [
-   "Q",
-   "Did it generalize?",
-   "describe what is under the heading"
-  ],
-  [
    "R",
    "The road is icy.",
    "a coined name: use the plain term (way into English, history, link)"
-  ]
- ],
- "lists/this-that-then.html": [
-  [
-   "Q",
-   "Did it generalize?",
-   "describe what is under the heading"
   ]
  ],
  "lists/ufli-050.html": [
@@ -775,18 +481,6 @@
    "a claim about history with no source"
   ]
  ],
- "studies/form.html": [
-  [
-   "Q",
-   "What do these words share?",
-   "describe what is under the heading"
-  ],
-  [
-   "Q",
-   "Where is informate ?",
-   "describe what is under the heading"
-  ]
- ],
  "studies/fv.html": [
   [
    "S",
@@ -830,21 +524,6 @@
  ],
  "studies/per.html": [
   [
-   "Q",
-   "Two long words. What’s the same?",
-   "describe what is under the heading"
-  ],
-  [
-   "Q",
-   "Is -ment just -ent with an m?",
-   "describe what is under the heading"
-  ],
-  [
-   "Q",
-   "And the i?",
-   "describe what is under the heading"
-  ],
-  [
    "S",
    "It’s left over from the old Latin word.",
    "a claim about history with no source"
@@ -852,37 +531,12 @@
  ],
  "studies/phonesthemes.html": [
   [
-   "Q",
-   "Take the gl away",
-   "describe what is under the heading"
-  ],
-  [
    "S",
    "the Old English word changed its first sound",
    "a claim about history with no source"
   ]
  ],
  "studies/protect.html": [
-  [
-   "Q",
-   "What do these words share?",
-   "describe what is under the heading"
-  ],
-  [
-   "Q",
-   "Why tect , and not teg ?",
-   "describe what is under the heading"
-  ],
-  [
-   "Q",
-   "Why is there an e on -ive ?",
-   "describe what is under the heading"
-  ],
-  [
-   "Q",
-   "Say them. Where is the beat?",
-   "describe what is under the heading"
-  ],
   [
    "S",
    "Latin’s word for cover was tegere , with a g.",
@@ -901,11 +555,6 @@
  ],
  "studies/sign.html": [
   [
-   "Q",
-   "The g is said again",
-   "describe what is under the heading"
-  ],
-  [
    "S",
    "A Latin ending after sign, and you hear the g.",
    "a claim about history with no source"
@@ -918,21 +567,6 @@
  ],
  "studies/spek.html": [
   [
-   "Q",
-   "What do these words share?",
-   "describe what is under the heading"
-  ],
-  [
-   "Q",
-   "ci : one sound or two?",
-   "describe what is under the heading"
-  ],
-  [
-   "Q",
-   "Where did the s go?",
-   "describe what is under the heading"
-  ],
-  [
    "R",
    "The base tells you the letter.",
    "a mark or letter given a human verb: say what it marks or spells"
@@ -941,18 +575,6 @@
    "S",
    "Greek swapped two sounds: spec became scope .",
    "a claim about history with no source"
-  ]
- ],
- "studies/voice.html": [
-  [
-   "Q",
-   "Does the s say /s/ or /z/?",
-   "describe what is under the heading"
-  ],
-  [
-   "Q",
-   "Voiced or unvoiced?",
-   "describe what is under the heading"
   ]
  ],
  "tents.html": [

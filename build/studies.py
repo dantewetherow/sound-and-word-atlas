@@ -463,7 +463,7 @@ def per_deck():
             "A word study for learners. Click, tap, or press the right arrow for each next piece; N shows and hides these notes. "
             "The page for teachers is <a href=\"../roots/per.html\">*per-</a>, with its <a href=\"../lists/family-per.html\">spelling list</a>.", "mid")
 
-    D.slide("What's the same", f"""<h2 class="head">Two long words. What&rsquo;s the same?</h2>
+    D.slide("What's the same", f"""<h2 class="head">Two long words, the same start</h2>
 <div class="stack">
 <p class="typed"><span class="same" data-s="1">experi</span><span class="diff" data-s="2">ment</span></p>
 <p class="typed"><span class="same" data-s="1">experi</span><span class="diff" data-s="2">ence</span></p>
@@ -498,7 +498,7 @@ def per_deck():
             "a rule: we sat in silence, we noticed his absence. Check by ear: The room was ___ (silent). We sat in ___ (silence).", steps=5)
 
     # -ment and -ent (23 November 2026): two suffixes, not one with an m added. Tested on the slide, not told.
-    D.slide("m or no m", f"""<h2 class="head">Is <b>-ment</b> just <b>-ent</b> with an m?</h2>
+    D.slide("m or no m", f"""<h2 class="head"><b>-ment</b> and <b>-ent</b></h2>
 <p class="lede" data-s="1" style="margin:0 0 22px">An idea to test: the m keeps two vowels apart.</p>
 <div class="ishas"><h3>a vowel before it</h3><h3>a consonant before it</h3>
 <p data-s="2">agree<b>ment</b></p><p data-s="3">govern<b>ment</b></p>
@@ -537,7 +537,7 @@ def per_deck():
             "(<i>peril</i>, <i>merit</i>). The vault in <i>experience</i> draws it. Merriam-Webster gives ik-SPER-i-ment, also "
             "ik-SPIR-i-ment: mark what the learner says. More on the <a href=\"../roots/per.html#break-h\">teacher&rsquo;s page</a>.", steps=4)
 
-    D.slide("And the i", f"""<h2 class="head">And the i?</h2>
+    D.slide("And the i", f"""<h2 class="head">The i after per</h2>
 <div class="stack"><p class="typed">exper<span class="diff">i</span>ment</p><p class="typed">exper<span class="diff">i</span>ence</p></div>
 <p class="lede" data-s="1">Both words have an i after <b class="r">per</b>. It&rsquo;s left over from the old Latin word.</p>
 <p class="q" data-s="2">You can read both words without knowing why the i is there.</p>""",
@@ -946,7 +946,7 @@ def sign_deck():
             "connecting vowel. Saussure&rsquo;s <i>signifier</i> and <i>signified</i> come from this verb: the sound of a word, and "
             "the idea it stands for.", steps=4)
 
-    fam("The g is <b class='r'>said</b> again", [("significant", "full of meaning: it matters"), ("designation", "a name or a title"),
+    fam("The g is <b class='r'>said</b> in these too", [("significant", "full of meaning: it matters"), ("designation", "a name or a title"),
                                                ("resignation", "the giving up of a job"), ("signatory", "someone who signs an agreement")],
         "A <b>Latin</b> ending after sign, and you hear the g.",
         "sign + i + fic + ant; de + sign + at(e) + ion; re + sign + ation; sign + atory. In <i>designation</i> "
@@ -1035,7 +1035,7 @@ def phon_deck():
             "seeing. In one count of written English, about 4 in 10 different gl- words had to do with light or seeing, and "
             "6 in 10 of their uses (Bergen 2004).", steps=8)
 
-    D.slide("Take gl away", f"""<h2 class="head">Take the <b class="r">gl</b> away</h2>
+    D.slide("Take gl away", f"""<h2 class="head">The words without <b class="r">gl</b></h2>
 <div class="chain">
 <p data-s="1">gl + ow<small>ow?</small></p>
 <p data-s="2">gl + eam<small>eam?</small></p>
@@ -1151,7 +1151,7 @@ def protect_deck():
             "<a href=\"../lists/family-steg.html\">spelling list</a>.", "mid")
 
     sort = ["protection", "unprotected", "protects", "protective", "overprotective", "protector", "protecting", "protectively", "protected"]
-    D.slide("What do they share?", f"""<h2 class="head">What do these words share?</h2>
+    D.slide("What do they share?", f"""<h2 class="head">What these words share</h2>
 <div class="cloud">{"".join(f"<span>{w}</span>" for w in sort)}</div>
 <p class="lede" data-s="1">Find the part they all have.</p>
 <p class="q" data-s="2">Then: what changes from word to word?</p>""",
@@ -1177,7 +1177,7 @@ def protect_deck():
           "other roads: <i>thatch</i> and <i>deck</i> (Germanic), <i>tile</i> and <i>toga</i> (Latin), <i>stegosaurus</i> "
           "(Greek <i>stegos</i>, a roof). They are on the <a href=\"../roots/steg.html\">*(s)teg- page</a>. This study stays with tect.")
 
-    D.slide("g to c", f"""<h2 class="head">Why <b class="r">tect</b>, and not <b>teg</b>?</h2>
+    D.slide("g to c", f"""<h2 class="head">tect, not teg: g becomes c before t</h2>
 <p class="lede" data-s="1" style="margin:0 0 22px">Latin&rsquo;s word for cover was <b>tegere</b>, with a g.</p>
 <div class="ishas"><h3>with a g</h3><h3>a c before t</h3>
 <p data-s="2">te<b>g</b>ere: to cover</p><p data-s="2">pro<b>tect</b>: covered in front</p>
@@ -1236,7 +1236,7 @@ def protect_deck():
            "ending is -or, and words built on Latin parts usually keep it: <i>actor</i>, <i>collector</i>, <i>conductor</i>, "
            "<i>detector</i>. -er is English&rsquo;s own: <i>teacher</i>, <i>painter</i>.")
 
-    D.slide("The e on -ive", f"""<h2 class="head">Why is there an e on <b class="r">-ive</b>?</h2>
+    D.slide("The e on -ive", f"""<h2 class="head">The e on <b class="r">-ive</b></h2>
 <div class="pair" style="margin-top:0">{word("protective", 190, steps=1)}</div>
 <p class="lede" data-s="7">The e is silent. The i stays short.</p>
 <p class="lede" data-s="8">English words don&rsquo;t end in v: have, give, live, active.</p>
@@ -1270,7 +1270,7 @@ def protect_deck():
     beats = [(["pro", "tect"], 1), (["pro", "tec", "tion"], 1), (["un", "pro", "tec", "ted"], 2), (["o", "ver", "pro", "tec", "tive"], 3)]
     lines = "".join(f'<p class="syl" style="font-size:66px;margin:0 0 6px"{"" if k == 0 else f" data-s={chr(34)}{k}{chr(34)}"}>{syl(p, h)}</p>'
                     for k, (p, h) in enumerate(beats))
-    D.slide("The beat", f"""<h2 class="head">Say them. Where is the beat?</h2>
+    D.slide("The beat", f"""<h2 class="head">Where the beat falls</h2>
 {lines}
 <p class="lede" data-s="4">The beat stays on <b class="r">tect</b> every time.</p>
 <p class="lede" data-s="5">The o of pro is weak, like the a in about.</p>""",
@@ -1347,7 +1347,7 @@ def form_deck():
             "<a href=\"../lists/family-form.html\">spelling list</a>, its matrix and its morpheme cards.", "mid")
 
     sort = ["uniform", "information", "informal", "transform", "formation", "platform", "reform", "formal", "informative"]
-    D.slide("What do they share?", f"""<h2 class="head">What do these words share?</h2>
+    D.slide("What do they share?", f"""<h2 class="head">What these words share</h2>
 <div class="cloud">{"".join(f"<span>{w}</span>" for w in sort)}</div>
 <p class="lede" data-s="1">Find the part they all have.</p>
 <p class="q" data-s="2">What could it mean in all of them?</p>""",
@@ -1365,7 +1365,7 @@ def form_deck():
       "From the end: <b>the act of</b> informing. Information is what informs you.")}""",
             "Word sum: in + form + ation &rarr; <i>information</i>. The next slide asks why -ation is one part here.", steps=4)
 
-    D.slide("Where is informate?", f"""<h2 class="head">Where is <b class="r">informate</b>?</h2>
+    D.slide("Where is informate?", f"""<h2 class="head">No <b class="r">informate</b> inside</h2>
 <div class="ishas"><h3>an -ate verb inside</h3><h3>no -ate verb inside</h3>
 <p data-s="1">educate &rarr; educat<b>ion</b></p><p data-s="2">inform &rarr; inform<b>ation</b></p>
 <p data-s="1">create &rarr; creat<b>ion</b></p><p data-s="2">form &rarr; form<b>ation</b></p></div>
@@ -1516,7 +1516,7 @@ def voice_deck():
 
     sorts = [("cups", "bugs"), ("maps", "pens"), ("books", "cars"), ("hats", "trees")]
     rows = "".join(f'<p data-s="{k + 1}">{a}</p><p data-s="{k + 1}">{b}</p>' for k, (a, b) in enumerate(sorts))
-    D.slide("Sort the s", f"""<h2 class="head">Does the s say /s/ or /z/?</h2>
+    D.slide("Sort the s", f"""<h2 class="head">What the s spells: /s/ or /z/</h2>
 <div class="ishas" style="max-width:900px"><h3>s says /s/</h3><h3>s says /z/</h3>
 {rows}</div>
 <p class="q" data-s="{len(sorts) + 1}">Check the sound before the s.</p>""",
@@ -1542,7 +1542,7 @@ def voice_deck():
     qs = [("z in <i>zoo</i>", "voiced"), ("s in <i>sun</i>", "unvoiced"), ("b in <i>bus</i>", "voiced"), ("p in <i>pig</i>", "unvoiced"),
           ("g in <i>goat</i>", "voiced"), ("k in <i>kite</i>", "unvoiced")]
     items = "".join(f'<li>{q} <span class="gap"><span class="ans" data-s="{k + 1}">{a}</span></span></li>' for k, (q, a) in enumerate(qs))
-    D.slide("Your turn", f"""<h2 class="head">Voiced or unvoiced?</h2>
+    D.slide("Your turn", f"""<h2 class="head">Sort them: voiced or unvoiced</h2>
 <ol class="blanks" style="gap:22px;font-size:48px">{items}</ol>""",
             "Hand on the throat for each one, before the click. Then ask for the partner of each sound: z and s, b and p, g and k.",
             steps=len(qs))
@@ -1817,7 +1817,7 @@ def spek_deck():
             "<a href=\"../lists/family-spek.html\">spelling list</a>.", "mid")
 
     sort = ["special", "inspect", "species", "spectacle", "respect", "specific", "spectator", "specimen"]
-    D.slide("What do they share?", f"""<h2 class="head">What do these words share?</h2>
+    D.slide("What do they share?", f"""<h2 class="head">What these words share</h2>
 <div class="cloud">{"".join(f"<span>{w}</span>" for w in sort)}</div>
 <p class="lede" data-s="1">Find the part they all have.</p>
 <p class="q" data-s="2">It is <b class="r">spec</b>. What could it mean?</p>""",
@@ -1845,7 +1845,7 @@ def spek_deck():
             "Word sum: spec + ial &rarr; <i>special</i>. Latin <i>speci&amacr;lis</i>, belonging to a particular kind "
             "(Etymonline). Something special is of its own kind, not like the rest.", steps=4)
 
-    D.slide("One sound or two", f"""<h2 class="head"><b class="r">ci</b>: one sound or two?</h2>
+    D.slide("One sound or two", f"""<h2 class="head"><b class="r">ci</b>: one sound in special, two in specific</h2>
 <div class="pair" style="margin-top:0">{word("special", 130)}{word("specific", 130)}</div>
 <p class="lede" data-s="1">In special, the c and the i spell one sound.</p>
 <p class="lede" data-s="2">In specific, they spell two.</p>
@@ -1880,7 +1880,7 @@ def spek_deck():
             "Latin <i>spect&amacr;re</i>, to watch. Ask what each prefix adds. To respect someone was to look back at them, to "
             "take a second look. A prospect is what you see when you look ahead.", steps=5)
 
-    D.slide("Where the s went", f"""<h2 class="head">Where did the <b class="r">s</b> go?</h2>
+    D.slide("Where the s went", f"""<h2 class="head">Where the <b class="r">s</b> went</h2>
 <div class="pair" style="margin-top:0">{word("inspect", 120)}{word("expect", 120)}</div>
 <p class="lede" data-s="1">inspect is in + spect. Every letter is there.</p>
 <p class="lede" data-s="2">expect is ex + spect, with one s missing.</p>
