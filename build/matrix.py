@@ -58,7 +58,7 @@ SHORT = {
     "-ty": "the state of", "-ule": "small", "-ume": "", "-uous": "full of", "-ure": "the act of", "-y": "having",
     "a-": "not, or on", "ab-": "away", "ac-": "to", "ad-": "to", "ana-": "up", "ap-": "to", "apo-": "away from", "as-": "to",
     "be-": "about", "cata-": "down", "circum-": "around", "co-": "together", "col-": "together", "com-": "together",
-    "con-": "together", "de-": "away", "di-": "apart", "dia-": "through", "dis-": "not, apart", "dys-": "bad", "e-": "out",
+    "con-": "together", "de-": "down, away", "di-": "apart", "dia-": "through", "dis-": "not, apart", "dys-": "bad", "e-": "out",
     "ec-": "out", "em-": "in", "en-": "in", "enter-": "between", "epi-": "on", "ex-": "out", "for-": "away", "il-": "not, or in",
     "im-": "not, or in", "in-": "in, or not", "intel-": "between", "intro-": "inward", "mis-": "wrongly", "mono-": "one", "neg-": "not",
     "non-": "not", "omni-": "all", "over-": "too much", "pel-": "through", "peri-": "around", "post-": "after",
@@ -68,6 +68,47 @@ SHORT = {
     "arm": "arm, weapons", "art": "art, skill", "lect": "gathered, chosen", "leg": "gather, read", "lege": "chosen",
     "duc": "lead", "mod": "a measure", "mode": "a measure", "scope": "look", "semble": "together", "spec": "look",
 }
+
+
+# The sense that fits the word (30 November 2026, Dante): where a part has two meanings, the gloss takes the one that
+# fits this word. Each sense is one already in the part's full meaning on the site; these lists only choose between them.
+WORD_SENSE = {
+    "in-": {"not": {"informal", "incomprehensible", "indescribable"},
+            "in, into": {"induce", "induct", "induction", "inductive", "inform", "informant", "information", "informative",
+                         "informer", "inscribe", "inscribed", "inscription", "insignia", "inspect", "inspection", "inspector",
+                         "misinform", "misinformation", "uninformed", "disinformation"}},
+    "il-": {"not": {"illegal", "illegible", "illogical"},
+            "in": {"illuminate", "illumination", "illustrate", "illustration", "illustrative", "illustrious"}},
+    "im-": {"in": {"imprison"}},
+    "re-": {"back": {"respect", "respectful", "disrespect", "reduce", "reducible", "reduction", "resign", "resignation", "rescind"},
+            "again": {"recognize", "recognition", "recollect", "reform", "reformation", "reformer", "reproduce", "reproduction"}},
+    "-en": {"done": {"gotten", "forgotten"}, "make": {"lighten"}},
+    "-er": {"a thing that": {"transformer", "transducer"}},
+}
+BASE_SENSE = {("de-", "scribe"): "down", ("de-", "script"): "down", ("de-", "tect"): "off"}
+# After -able and -ible a verb base reads as done to: able to be written, able to be read.
+PARTICIPLE = {"scribe": "written", "script": "written", "form": "formed", "duce": "led", "duct": "led", "leg": "read",
+              "lig": "chosen", "lect": "chosen", "spect": "looked at", "spic": "looked at", "hend": "taken hold of",
+              "hens": "taken hold of", "know": "known", "sign": "marked", "cogn": "known", "note": "noted"}
+
+
+def glosses(base, words):
+    """The flow's gloss data for one matrix: each part's short gloss, the sense each word takes where a part has two,
+    and the base read as done to, after -able or -ible."""
+    keys = {k for path in words for k in path.split("|")}
+    out = {"p": {k: short(k) for k in sorted(keys) if short(k) is not None}, "w": {}, "pp": {}}
+    for path, w in words.items():
+        ps = path.split("|")
+        head = ps[:-1] if ps[-1] in INFL and len(ps) > 1 else ps
+        root_w = words.get("|".join(head), w)                 # informed takes the sense of inform
+        o = {}
+        for k in ps:
+            for g, ws in WORD_SENSE.get(k, {}).items():
+                if root_w in ws or w in ws: o[k] = g
+            if (k, base) in BASE_SENSE: o[k] = BASE_SENSE[(k, base)]
+        if o: out["w"][w] = o
+    if base in PARTICIPLE: out["pp"][base] = PARTICIPLE[base]
+    return out
 
 
 def short(k):
@@ -181,8 +222,7 @@ def build(base, sums, label=None, up=""):
     chips = "".join(f'<button type="button" class="mw" data-path="{html.escape(k)}">{html.escape(w)}</button>'
                     for k, w in sorted(words.items(), key=lambda kv: (kv[0].count("|"), kv[1])))
     data = json.dumps(words, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    keys = {k for path in words for k in path.split("|")}
-    gl = json.dumps({k: short(k) for k in sorted(keys) if short(k) is not None}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    gl = json.dumps(glosses(base, words), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     return (f'<div class="mtx" data-base="{html.escape(base)}" data-mv="flow" data-dir="ltr" role="group" aria-label="{html.escape(label or base)}: the word matrix">'
             '<div class="mbar"><button type="button" class="mfull" aria-pressed="false">Full screen</button>'
             '<span class="mvsw" role="group" aria-label="View"><button type="button" data-mv="flow" aria-pressed="true">Word flow</button><button type="button" data-mv="boxes" aria-pressed="false">Matrix</button></span>'
@@ -410,8 +450,10 @@ JS = """<script>(() => {
   function gloss(m, path) {
     const el = m.querySelector('.mgloss'); if (!el) return;
     if (m.dataset.dir !== 'rtl' || m.dataset.mv === 'boxes' || path.length < 2) { el.hidden = true; return; }
-    const gl = JSON.parse((m.querySelector('.mgl') || {}).textContent || '{}');
-    const bits = path.slice().reverse().filter(p => gl[p] !== '').map(p => '<span><b>' + bare(p) + '</b> ' + (gl[p] || '?') + '</span>');
+    const G = JSON.parse((m.querySelector('.mgl') || {}).textContent || '{}'), P = G.p || {}, PP = G.pp || {};
+    const w = JSON.parse(m.querySelector('.mdata').textContent)[path.join('|')], O = (G.w || {})[w] || {}, base = m.dataset.base;
+    const g = (p, n) => { if (p === base && PP[p] && ['-able', '-ible'].includes(path[n + 1])) return PP[p]; return O[p] || P[p]; };
+    const bits = path.map((p, n) => [p, g(p, n)]).reverse().filter(([p, t]) => t !== '').map(([p, t]) => '<span><b>' + bare(p) + '</b> ' + (t || '?') + '</span>');
     el.innerHTML = 'Read from the right: ' + bits.join('<i aria-hidden="true">&larr;</i>') + '<small>A literal gloss, part by part. Check it against the meaning.</small>';
     el.hidden = false;
   }
@@ -421,7 +463,8 @@ JS = """<script>(() => {
   }
   document.addEventListener('click', e => {
     const v = e.target.closest('.mtx .mvsw button'), d = e.target.closest('.mtx .mdirb');
-    if (v) { const mv = v.dataset.mv; document.querySelectorAll('.mtx').forEach(m => view(m, mv)); try { localStorage.setItem('mview', mv); } catch (x) {} }
+    if (v) view(v.closest('.mtx'), v.dataset.mv);
+    if (e.target.closest('.cchip')) document.querySelectorAll('.mtx').forEach(reset);   // a new spelling opens as a flow, left to right
     if (d) { const m = d.closest('.mtx'), r = m.dataset.dir !== 'rtl'; m.dataset.dir = r ? 'rtl' : 'ltr'; d.setAttribute('aria-pressed', r);
       drawFlow(m); gloss(m, state(m)); }
   });
@@ -462,9 +505,9 @@ JS = """<script>(() => {
   document.addEventListener('keydown', e => { const m = document.querySelector('.mtx.mfs'); if (m && e.key === 'Escape') board(m, false); });
   const left = () => { const m = document.querySelector('.mtx.mfs'); if (m && !fsEl()) board(m, false); };
   document.addEventListener('fullscreenchange', left); document.addEventListener('webkitfullscreenchange', left);
-  // the word flow first, or the matrix if this browser chose it (30 November 2026)
-  let mv0 = 'flow'; try { mv0 = localStorage.getItem('mview') || 'flow'; } catch (x) {}
-  document.querySelectorAll('.mtx').forEach(m => view(m, mv0));
+  // every matrix opens as a word flow, left to right; Matrix and Right to left last only while it stays open (30 November 2026, Dante)
+  function reset(m) { m.dataset.dir = 'ltr'; const d = m.querySelector('.mdirb'); if (d) d.setAttribute('aria-pressed', 'false'); view(m, 'flow'); }
+  document.querySelectorAll('.mtx').forEach(reset);
   // the family pages' switch: word sums or matrices, remembered in this browser
   document.querySelectorAll('.mx-switch').forEach(sw => {
     const cx = sw.closest('.cx'), bs = [...sw.querySelectorAll('button')];
