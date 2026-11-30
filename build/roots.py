@@ -2735,8 +2735,8 @@ def clusters_html(R):
 <h2 id="fam-h">The words, by spelling of the root</h2>
 <p class="sub t-only">Each word is shown as a <a href="../definitions.html#def-word-sum">word sum</a>. The root&rsquo;s spelling is in red. Tap a part to see its meaning and the other words that have it. Each word links to its entry in Etymonline, the source for its history.</p>
 {f'<p class="srcnote t-only">{R["cite"]}</p>' if R.get("cite") else ""}
-<div class="mx-switch t-only" role="radiogroup" aria-label="View"><button type="button" role="radio" aria-checked="true" data-v="sums">Word sums</button><button type="button" role="radio" aria-checked="false" data-v="matrix">Matrix</button></div>
-<p class="sub mx-note t-only">This is a word matrix, as used by Melvyn Ramsden and by Pete Bowers in structured word inquiry. The base is in the middle, and the affixes found with it are on either side. Build a word by choosing one item from each box, left to right. Any box can be skipped. Then check whether the result is a word.</p>
+<div class="mx-switch t-only" role="radiogroup" aria-label="View"><button type="button" role="radio" aria-checked="true" data-v="sums">Word sums</button><button type="button" role="radio" aria-checked="false" data-v="matrix">Flow and matrix</button></div>
+<p class="sub mx-note t-only">The word flow is Dante Wetherow&rsquo;s, after the word matrix of Melvyn Ramsden and Pete Bowers. The base is in the middle; an arrow joins two parts only where they sit side by side in a word of the family. The Matrix button shows the same words in Ramsden&rsquo;s boxes, where any part can be tried with any other. Right to left gives a literal gloss, read from the last part back. <a href="../art-and-science.html">How sums, flows and matrices work</a>.</p>
 <nav class="cchips" role="tablist" aria-label="The root&rsquo;s spellings">{chips}</nav>
 <div class="cpanels">{"".join(panels)}</div>
 <div class="pcard" hidden aria-live="polite"></div>

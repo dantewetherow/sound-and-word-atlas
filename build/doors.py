@@ -74,7 +74,7 @@ PAGES = [
     ("roots/skribh.html", "parts", "*skribh-: to cut", "A root family: scribe, scribble, describe and prescribe; script, description and manuscript, and why the b becomes p."),
     ("roots/skei.html", "parts", "*skei-: to cut, to split", "A root family: science, scientist and scientific; conscience and conscious, where s, c and i spell sh; omniscient, nice, rescind, shed and ski."),
     ("roots/ar.html", "parts", "*ar-: to fit together", "A root family: art, artist and artificial; arm, army and alarm; harmony and harmonious; with order, reason and read as debated members."),
-    ("art-and-science.html", "parts", "The art and science of legomorphics", "Art from a root meaning to fit together, science from a root meaning to cut: the two families, and what a word sum does with each."),
+    ("art-and-science.html", "parts", "The art and science of legomorphics", "How parts, word sums, families, word flows and matrices work: start here before a family page."),
     ("roots/hap.html", "parts", "hap: chance, luck", "A base family: happy, happen, mishap and haphazard, and why happy has two p's and mishap one."),
     ("derivations.html", "parts", "Word families", "The root families, grouped by kind of action, with sources."),
     ("teachers.html", "teachers", "For teachers", "To print and present, connections to programs, and the reasons and sources."),

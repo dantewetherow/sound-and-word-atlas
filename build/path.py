@@ -100,7 +100,7 @@ def start_band():
     """Start here, on the path page: a button for each tool that runs through the site, each opening its introduction."""
     tiles = [("guide.html#walk", "Word walk", "Tap any marked word and step through its marks, then its parts."),
              ("guide.html#spelling", "Spelling", "A list and a check for each step and each family."),
-             ("guide.html#matrices", "Matrices", "A family on one grid: build its words from their parts."),
+             ("art-and-science.html", "Sums, flows and matrices", "How parts, word sums, families and word flows work."),
              ("guide.html#dictionary", "The dictionary", "Every prefix, suffix and root, with the words that use it."),
              ("guide.html#marks", "The marks", "Each mark in the notation, shown on one word."),
              ("guide.html#studies", "Word studies", "Presentations for learners, one for a step or a family.")]
@@ -255,10 +255,10 @@ def write(door_page, X):
                     "Read the principle, then the words. Build the word shown. Dictate the check, which uses new words with the same pattern.",
                     "In the Spelling column of the lesson matrix, at the top of each step, and on each family page.",
                     "lists/index.html", "Open the spelling lists")
-              + sec("matrices", "Matrices", "A matrix puts one family on a grid: prefixes on the left, the base in the middle, suffixes on the right.",
-                    "Pick a prefix, a base and a suffix to build a word. The page writes the word sum and says whether the word is in the family.",
+              + sec("matrices", "Word flows and matrices", "A word flow puts one family around its base: prefixes on the left, suffixes on the right, and an arrow wherever two parts sit side by side in a word. The Matrix button shows the same words in boxes.",
+                    "Tap parts along the arrows to build a word. The page writes the word sum and says whether the word is in the family. Right to left reads the word back from its last part.",
                     "On each family page, under Family and matrix in the lesson matrix. A word&rsquo;s walk links to its family.",
-                    "derivations.html", "Open the word families")
+                    "art-and-science.html", "How sums, flows and matrices work")
               + sec("dictionary", "The dictionary", "The dictionary holds every part: prefixes, suffixes, roots and joins. Each part gathers all the words that use it.",
                     "Type a part or a word to find it. The parts are sorted by kind: prefixes, suffixes, roots, bases and joins. Open a part for its meaning and its words.",
                     "From the parts under any word walk, from Affixes and roots on a step, and from every word sum in a family.",

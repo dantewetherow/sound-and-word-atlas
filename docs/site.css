@@ -1234,6 +1234,43 @@ body.tm-on { overflow: hidden; }
 .mtx.mfs .mcards { display: none; }
 body.mfs-on { overflow: hidden; }
 .mx-open { font: inherit; font-size: 0.85rem; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; background: var(--card); color: var(--ink); cursor: pointer; margin: 4px 0; }
+/* word flows (30 November 2026): Dante Wetherow's view of the matrix, after Ramsden and Bowers; the default, with the box matrix a tap away */
+.mbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 10px; }
+.mbar .mfull { margin: 0; }
+.mvsw { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--line); border-radius: 999px; }
+.mvsw button, .mdirb { font: inherit; font-size: 0.85rem; border: 0; border-radius: 999px; padding: 4px 12px; background: transparent; color: var(--soft); cursor: pointer; }
+.mvsw button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.mdirb { border: 1px solid var(--line); }
+.mdirb[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.mtx[data-mv="flow"] .mgrid { display: none; }
+.mtx[data-mv="boxes"] .mflow, .mtx[data-mv="boxes"] .mdirb, .mtx[data-mv="boxes"] .mgloss { display: none; }
+.mtx, .cpanels, .cpanel { min-width: 0; max-width: 100%; }
+.mflow { overflow-x: auto; max-width: 100%; }
+.mflow svg { display: block; }
+.fn rect { fill: var(--card); stroke: var(--ink); stroke-width: 1.4; }
+.fn text { font-family: var(--body); font-size: 15px; fill: var(--ink); dominant-baseline: central; text-anchor: middle; }
+.fn { cursor: pointer; }
+.fn:hover rect { fill: var(--line); }
+.fn:focus-visible { outline: none; }
+.fn:focus-visible rect { stroke: var(--modal); stroke-width: 3; }
+.fn.on rect { fill: var(--ink); stroke: var(--ink); }
+.fn.on text { fill: var(--paper); }
+.fn.fb { cursor: default; }
+.fn.fb rect { stroke-width: 2.6; fill: var(--card); }
+.fn.fb text { font-family: var(--display, serif); font-size: 24px; fill: var(--verb); }
+.fe { fill: none; stroke: var(--soft); stroke-opacity: 0.45; stroke-width: 1.4; }
+.fe.on { stroke: var(--verb); stroke-opacity: 1; stroke-width: 2.6; }
+.fdim .fe:not(.on) { stroke-opacity: 0.18; }
+.ftd { fill: var(--soft); fill-opacity: 0.6; } .fto { fill: var(--verb); }
+.mgloss { margin: 2px 0 6px; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
+.mgloss span b { font-weight: 600; color: var(--verb); }
+.mgloss i { font-style: normal; color: var(--soft); }
+.mgloss small { flex-basis: 100%; color: var(--soft); font-size: 0.82rem; }
+.mtx.mfs .mbar { justify-content: center; }
+.mtx.mfs .mflow { width: 92vw; overflow: visible; }
+.mtx.mfs .mflow svg { width: 100%; height: 40vh; }
+.mgloss[hidden] { display: none; }
+.mtx.mfs .mgloss { font-size: clamp(1rem, 2vw, 1.8rem); justify-content: center; }
 
 /* a cognate, part by part (25 November 2026) */
 .cog { display: grid; gap: 10px; margin: 16px 0; overflow-x: auto; }

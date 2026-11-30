@@ -10,7 +10,14 @@ A matrix offers paths that aren't words (over + de + tect). That is how Ramsden 
 checks it. So the builder says which paths are words in this family, and asks the learner to test the rest. It never
 shows a joined spelling it hasn't been given, since the joins (e drop, y to i, doubling) are the lesson to work out.
 
-Used on each family page (a Word sums / Matrix switch) and on the Parts page (a Matrix button on a root or base)."""
+Used on each family page (a Word sums / Matrix switch) and on the Parts page (a Matrix button on a root or base).
+
+Word flows (30 November 2026): Dante Wetherow's way of drawing the same matrix, after Ramsden and Bowers. Each part is a
+node and an arrow joins two parts only where they sit side by side in a real word of the family, so a path along the
+arrows is always one the family has; a learner doesn't stop to test paths no word takes. The flow is the default view,
+with the box matrix one tap away; it can be laid out right to left, and then gives a literal gloss of the word, part by
+part from the last one back (education: the act of, make, lead, out). Same data as the boxes (analyse), drawn in the
+browser."""
 import html, json
 
 
@@ -31,6 +38,49 @@ IRREGULAR = {"know", "be", "do", "go", "see", "give", "get", "take", "make", "wr
 NOT_STANDARD = {"knowed", "beens", "dones", "moded", "informations", "todays", "somewheres", "aways", "prisoned",
                 "duked", "duking", "illegals", "legals", "informals", "actives",
                "scientifics", "artisticals"}
+
+
+# Short glosses for the word flow's right-to-left reading (30 November 2026). Dante: read right to left, a word like
+# education gives a literal gloss, part by part: ion, the act of; ate, making; duc, lead; e, out. Each is cut down from
+# the part's full meaning on its family page or in parts.MEANS; a part with no short gloss here takes its family
+# gloss up to the first colon or semicolon.
+SHORT = {
+    "-able": "able to be", "-acle": "a thing for", "-acy": "the state of", "-al": "to do with", "-ance": "the state of",
+    "-ant": "doing", "-ar": "to do with", "-ary": "to do with", "-ate": "make", "-ation": "the act of", "-ative": "tending to",
+    "-atory": "to do with", "-ature": "the act of", "-ed": "done", "-emia": "a blood condition", "-en": "make",
+    "-ence": "the state of", "-end": "to be", "-ent": "being, doing", "-er": "one who", "-es": "more than one, or does", "-ess": "a woman who",
+    "-et": "small", "-fic": "making", "-ful": "full of", "-fy": "make", "-i": "", "-ia": "a condition of", "-ial": "to do with",
+    "-ible": "able to be", "-ic": "to do with", "-id": "having", "-ies": "", "-ific": "making", "-ify": "make", "-ile": "able to be",
+    "-imen": "a result of", "-ing": "doing", "-ion": "the act of", "-ious": "full of", "-is": "", "-ise": "the skill of",
+    "-ist": "one who", "-ity": "the state of", "-ive": "tending to", "-ize": "make", "-le": "", "-less": "without",
+    "-ly": "in a way", "-ment": "the result of", "-n": "done", "-ness": "the state of being", "-o": "I", "-omenon": "a thing",
+    "-on": "", "-or": "one who", "-ory": "to do with", "-ous": "full of", "-s": "more than one, or does", "-ship": "the state of",
+    "-ty": "the state of", "-ule": "small", "-ume": "", "-uous": "full of", "-ure": "the act of", "-y": "having",
+    "a-": "not, or on", "ab-": "away", "ac-": "to", "ad-": "to", "ana-": "up", "ap-": "to", "apo-": "away from", "as-": "to",
+    "be-": "about", "cata-": "down", "circum-": "around", "co-": "together", "col-": "together", "com-": "together",
+    "con-": "together", "de-": "away", "di-": "apart", "dia-": "through", "dis-": "not, apart", "dys-": "bad", "e-": "out",
+    "ec-": "out", "em-": "in", "en-": "in", "enter-": "between", "epi-": "on", "ex-": "out", "for-": "away", "il-": "not, or in",
+    "im-": "not, or in", "in-": "in, or not", "intel-": "between", "intro-": "inward", "mis-": "wrongly", "mono-": "one", "neg-": "not",
+    "non-": "not", "omni-": "all", "over-": "too much", "pel-": "through", "peri-": "around", "post-": "after",
+    "pre-": "before", "pro-": "forward", "re-": "again, back", "retro-": "backward", "se-": "apart", "su-": "under",
+    "sub-": "under", "super-": "above", "sur-": "over", "tra-": "across", "tran-": "across", "trans-": "across",
+    "un-": "not", "uni-": "one",
+    "arm": "arm, weapons", "art": "art, skill", "lect": "gathered, chosen", "leg": "gather, read", "lege": "chosen",
+    "duc": "lead", "mod": "a measure", "mode": "a measure", "scope": "look", "semble": "together", "spec": "look",
+}
+
+
+def short(k):
+    """A part's short gloss for the flow's right-to-left reading, or None."""
+    import re
+    if k in SHORT: return SHORT[k]
+    try:
+        import roots, parts as PT
+        g = roots.ROOT_PARTS.get(k) or roots.PARTS.get(k) or PT.MEANS.get(k)
+    except Exception:
+        g = None
+    if not g: return None
+    return re.split(r"[:;]", re.sub(r"<[^>]+>", "", g))[0].strip() or None
 
 
 def _known(w):
@@ -131,14 +181,19 @@ def build(base, sums, label=None, up=""):
     chips = "".join(f'<button type="button" class="mw" data-path="{html.escape(k)}">{html.escape(w)}</button>'
                     for k, w in sorted(words.items(), key=lambda kv: (kv[0].count("|"), kv[1])))
     data = json.dumps(words, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    return (f'<div class="mtx" data-base="{html.escape(base)}" role="group" aria-label="{html.escape(label or base)}: the word matrix">'
-            '<button type="button" class="mfull" aria-pressed="false">Full screen</button>'
+    keys = {k for path in words for k in path.split("|")}
+    gl = json.dumps({k: short(k) for k in sorted(keys) if short(k) is not None}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return (f'<div class="mtx" data-base="{html.escape(base)}" data-mv="flow" data-dir="ltr" role="group" aria-label="{html.escape(label or base)}: the word matrix">'
+            '<div class="mbar"><button type="button" class="mfull" aria-pressed="false">Full screen</button>'
+            '<span class="mvsw" role="group" aria-label="View"><button type="button" data-mv="flow" aria-pressed="true">Word flow</button><button type="button" data-mv="boxes" aria-pressed="false">Matrix</button></span>'
+            '<button type="button" class="mdirb" aria-pressed="false">Right to left</button></div>'
             '<div class="masm" aria-live="polite"><div class="walk-stage masm-stage" role="img" aria-label="The word being built, marked" title="Tap to build it again"></div><p class="masm-cap"></p></div>'
+            '<div class="mflow"></div>'
             f'<div class="mgrid">{pre}<div class="mcol mbase"><span>{html.escape(base)}</span></div>{suf}</div>'
-            f'<p class="mpath" aria-live="polite">Tap the parts to build a path, left to right. Any box can be skipped.</p>'
+            f'<p class="mpath" aria-live="polite">Tap the parts to build a path. Any place can be skipped.</p><p class="mgloss" hidden></p>'
             f'<div class="mlist"><span>Words in it:</span> {chips}</div>'
             + (f'<p class="mcards"><a href="{cards_href(base, up)}">Morpheme cards for this matrix</a>, to print and stand up.</p>' if cards_href(base) else "")
-            + f'<script type="application/json" class="mdata">{data}</script></div>')
+            + f'<script type="application/json" class="mdata">{data}</script><script type="application/json" class="mgl">{gl}</script></div>')
 
 
 CSS = """
@@ -185,6 +240,43 @@ body.mfs-on { overflow: hidden; }
 .mtx.mfs .masm-cap { margin: 0; min-height: 1.5em; font-size: clamp(1rem, 1.8vw, 1.6rem); color: var(--soft); text-align: center; }
 .mtx.mfs .masm-cap i { font-family: var(--display, serif); color: var(--ink); }
 .mx-open { font: inherit; font-size: 0.85rem; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; background: var(--card); color: var(--ink); cursor: pointer; margin: 4px 0; }
+/* word flows (30 November 2026): Dante Wetherow's view of the matrix, after Ramsden and Bowers; the default, with the box matrix a tap away */
+.mbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 10px; }
+.mbar .mfull { margin: 0; }
+.mvsw { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--line); border-radius: 999px; }
+.mvsw button, .mdirb { font: inherit; font-size: 0.85rem; border: 0; border-radius: 999px; padding: 4px 12px; background: transparent; color: var(--soft); cursor: pointer; }
+.mvsw button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.mdirb { border: 1px solid var(--line); }
+.mdirb[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.mtx[data-mv="flow"] .mgrid { display: none; }
+.mtx[data-mv="boxes"] .mflow, .mtx[data-mv="boxes"] .mdirb, .mtx[data-mv="boxes"] .mgloss { display: none; }
+.mtx, .cpanels, .cpanel { min-width: 0; max-width: 100%; }
+.mflow { overflow-x: auto; max-width: 100%; }
+.mflow svg { display: block; }
+.fn rect { fill: var(--card); stroke: var(--ink); stroke-width: 1.4; }
+.fn text { font-family: var(--body); font-size: 15px; fill: var(--ink); dominant-baseline: central; text-anchor: middle; }
+.fn { cursor: pointer; }
+.fn:hover rect { fill: var(--line); }
+.fn:focus-visible { outline: none; }
+.fn:focus-visible rect { stroke: var(--modal); stroke-width: 3; }
+.fn.on rect { fill: var(--ink); stroke: var(--ink); }
+.fn.on text { fill: var(--paper); }
+.fn.fb { cursor: default; }
+.fn.fb rect { stroke-width: 2.6; fill: var(--card); }
+.fn.fb text { font-family: var(--display, serif); font-size: 24px; fill: var(--verb); }
+.fe { fill: none; stroke: var(--soft); stroke-opacity: 0.45; stroke-width: 1.4; }
+.fe.on { stroke: var(--verb); stroke-opacity: 1; stroke-width: 2.6; }
+.fdim .fe:not(.on) { stroke-opacity: 0.18; }
+.ftd { fill: var(--soft); fill-opacity: 0.6; } .fto { fill: var(--verb); }
+.mgloss { margin: 2px 0 6px; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
+.mgloss span b { font-weight: 600; color: var(--verb); }
+.mgloss i { font-style: normal; color: var(--soft); }
+.mgloss small { flex-basis: 100%; color: var(--soft); font-size: 0.82rem; }
+.mtx.mfs .mbar { justify-content: center; }
+.mtx.mfs .mflow { width: 92vw; overflow: visible; }
+.mtx.mfs .mflow svg { width: 100%; height: 40vh; }
+.mgloss[hidden] { display: none; }
+.mtx.mfs .mgloss { font-size: clamp(1rem, 2vw, 1.8rem); justify-content: center; }
 """
 
 JS = """<script>(() => {
@@ -222,10 +314,122 @@ JS = """<script>(() => {
     cap.innerHTML = '<i>' + rec.w + '</i>' + (f.sumtxt ? ': ' + f.sumtxt : '');
     whole(f, 0);
   }
+  // Word flows (30 November 2026): Dante Wetherow's view of the matrix, after Ramsden and Bowers. Each part is a node;
+  // an arrow joins two parts only where they sit side by side in a word of the family. Built from the same data.
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const sv = (n, a) => { const e = document.createElementNS(SVGNS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
+  const bare = p => p.replace(/^-|-$/g, '');
+  let fuid = 0;
+  function flowModel(m) {
+    if (m._fm) return m._fm;
+    const words = JSON.parse(m.querySelector('.mdata').textContent), base = m.dataset.base, nodes = {}, edges = {};
+    const id = (pos, p) => pos + ':' + p;
+    nodes[id(0, base)] = { pos: 0, p: base, nb: [] };
+    for (const path of Object.keys(words)) {
+      const ps = path.split('|'), i = ps.indexOf(base); if (i < 0) continue;
+      const ids = ps.map((p, n) => id(n - i, p));
+      ids.forEach((k, n) => { if (!nodes[k]) nodes[k] = { pos: n - i, p: ps[n], nb: [] }; });
+      for (let n = 0; n < ids.length - 1; n++) { const a = ids[n], b = ids[n + 1];
+        if (!edges[a + '>' + b]) { edges[a + '>' + b] = { a, b }; nodes[a].nb.push(b); nodes[b].nb.push(a); } }
+    }
+    const cols = {}; for (const k in nodes) (cols[nodes[k].pos] = cols[nodes[k].pos] || []).push(k);
+    const ps = Object.keys(cols).map(Number).sort((a, b) => a - b), y = {}; y[id(0, base)] = 0;
+    const RH = 44;
+    [-1, 1].forEach(side => ps.filter(p => side < 0 ? p < 0 : p > 0).sort((a, b) => Math.abs(a) - Math.abs(b)).forEach(p => {
+      const inner = p - Math.sign(p);
+      const bary = k => { const ns = nodes[k].nb.filter(n => nodes[n].pos === inner && n in y); return ns.length ? ns.reduce((s, n) => s + y[n], 0) / ns.length : 0; };
+      cols[p].sort((a, b) => bary(a) - bary(b) || nodes[b].nb.length - nodes[a].nb.length || (a < b ? -1 : 1));
+      cols[p].forEach((k, n) => { y[k] = (n - (cols[p].length - 1) / 2) * RH; });
+    }));
+    const wOf = k => nodes[k].pos === 0 ? Math.max(60, 16 * base.length + 30) : Math.max(38, 9 * bare(nodes[k].p).length + 22);
+    const colW = {}; ps.forEach(p => { colW[p] = Math.max(...cols[p].map(wOf)); });
+    const gap = 54, x = {}; let cx = 6; ps.forEach(p => { x[p] = cx; cx += colW[p] + gap; });
+    const vals = Object.values(y), top = Math.min(...vals), bot = Math.max(...vals);
+    return (m._fm = { words, base, nodes, edges, x, y, colW, wOf, W: cx - gap + 6, H: bot - top + 64, mid: 32 - top, id, uid: ++fuid });
+  }
+  const linked = (F, a, b) => !!(F.edges[a + '>' + b] || F.edges[b + '>' + a]);
+  function selOf(m) { const s = {}; m.querySelectorAll('.mp.on').forEach(b => { s[+b.dataset.pos] = b.dataset.p; }); return s; }
+  function setSel(m, s) {
+    m.querySelectorAll('.mp').forEach(b => b.classList.toggle('on', s[+b.dataset.pos] === b.dataset.p));
+    say(m);
+  }
+  // A tap in the flow keeps the path on the arrows: the parts between the tapped one and the base are filled in or
+  // swapped for ones an arrow joins, and parts further out that no longer join are dropped.
+  function flowPick(m, pos, p) {
+    const F = flowModel(m), s = selOf(m), sg = Math.sign(pos), at = q => q === 0 ? F.id(0, F.base) : F.id(q, s[q]);
+    if (s[pos] === p) { Object.keys(s).map(Number).filter(q => Math.sign(q) === sg && Math.abs(q) >= Math.abs(pos)).forEach(q => delete s[q]); return setSel(m, s); }
+    s[pos] = p;
+    for (let q = pos - sg; q !== 0; q -= sg) {
+      const outer = at(q + sg);
+      if (s[q] !== undefined && linked(F, at(q), outer)) continue;
+      const c = Object.keys(F.nodes).find(k => F.nodes[k].pos === q && linked(F, k, outer));
+      if (c) s[q] = F.nodes[c].p; else delete s[q];
+    }
+    for (let q = pos + sg; s[q] !== undefined; q += sg) {
+      if (!linked(F, at(q), at(q - sg))) { Object.keys(s).map(Number).filter(r => Math.sign(r) === sg && Math.abs(r) >= Math.abs(q)).forEach(r => delete s[r]); break; }
+    }
+    setSel(m, s);
+  }
+  function drawFlow(m) {
+    const box = m.querySelector('.mflow'); if (!box) return;
+    const F = flowModel(m), rtl = m.dataset.dir === 'rtl', path = state(m), i = path.indexOf(F.base);
+    const ids = path.map((p, n) => F.id(n - i, p)), onN = new Set(ids), onE = new Set();
+    for (let n = 0; n < ids.length - 1; n++) onE.add(ids[n] + '>' + ids[n + 1]);
+    const svg = sv('svg', { viewBox: '0 0 ' + F.W + ' ' + F.H, width: F.W, height: F.H, class: 'fsvg' });
+    const defs = sv('defs', {});
+    ['d', 'o'].forEach(t => { const mk = sv('marker', { id: 'ft' + t + F.uid, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 9, markerHeight: 9, markerUnits: 'userSpaceOnUse', orient: 'auto' });
+      mk.appendChild(sv('path', { d: 'M0,0 L10,5 L0,10 z', class: 'ft' + t })); defs.appendChild(mk); });
+    svg.appendChild(defs);
+    const geo = k => { const n = F.nodes[k], w = F.wOf(k); let x0 = F.x[n.pos] + (F.colW[n.pos] - w) / 2; if (rtl) x0 = F.W - x0 - w;
+      return { x0, w, yc: F.mid + F.y[k], h: n.pos === 0 ? 46 : 32 }; };
+    const g = sv('g', { class: ids.length > 1 ? 'fdim' : '' });
+    for (const key in F.edges) {
+      const { a, b } = F.edges[key], A = geo(a), B = geo(b), on = onE.has(key);
+      const sx = rtl ? A.x0 : A.x0 + A.w, ex = rtl ? B.x0 + B.w + 1 : B.x0 - 1, dx = (ex - sx) / 2;
+      g.appendChild(sv('path', { class: 'fe' + (on ? ' on' : ''), d: 'M' + sx + ',' + A.yc + ' C' + (sx + dx) + ',' + A.yc + ' ' + (ex - dx) + ',' + B.yc + ' ' + ex + ',' + B.yc,
+        'marker-end': 'url(#ft' + (on ? 'o' : 'd') + F.uid + ')' }));
+    }
+    svg.appendChild(g);
+    for (const k in F.nodes) {
+      const n = F.nodes[k], G = geo(k), isB = n.pos === 0, on = onN.has(k);
+      const nd = sv('g', { class: 'fn' + (isB ? ' fb' : '') + (on && !isB ? ' on' : '') });
+      if (!isB) { nd.setAttribute('tabindex', '0'); nd.setAttribute('role', 'button'); nd.setAttribute('aria-pressed', on ? 'true' : 'false');
+        nd.setAttribute('aria-label', bare(n.p) + (n.pos < 0 ? ', prefix' : ', suffix'));
+        const go = () => flowPick(m, n.pos, n.p);
+        nd.addEventListener('click', go); nd.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }); }
+      nd.appendChild(sv('rect', { x: G.x0, y: G.yc - G.h / 2, width: G.w, height: G.h, rx: isB ? 6 : 4 }));
+      const t = sv('text', { x: G.x0 + G.w / 2, y: G.yc }); t.textContent = bare(n.p); nd.appendChild(t);
+      svg.appendChild(nd);
+    }
+    const had = box.contains(document.activeElement) ? document.activeElement.getAttribute('aria-label') : null;
+    box.replaceChildren(svg);
+    if (had) { const f = [...svg.querySelectorAll('.fn')].find(e => e.getAttribute('aria-label') === had); if (f) f.focus(); }
+  }
+  // Read right to left, the flow gives a literal gloss: the last part first, back to the first (education: the act
+  // of, make, lead, out). A starting point for the meaning, not a definition.
+  function gloss(m, path) {
+    const el = m.querySelector('.mgloss'); if (!el) return;
+    if (m.dataset.dir !== 'rtl' || m.dataset.mv === 'boxes' || path.length < 2) { el.hidden = true; return; }
+    const gl = JSON.parse((m.querySelector('.mgl') || {}).textContent || '{}');
+    const bits = path.slice().reverse().filter(p => gl[p] !== '').map(p => '<span><b>' + bare(p) + '</b> ' + (gl[p] || '?') + '</span>');
+    el.innerHTML = 'Read from the right: ' + bits.join('<i aria-hidden="true">&larr;</i>') + '<small>A literal gloss, part by part. Check it against the meaning.</small>';
+    el.hidden = false;
+  }
+  function view(m, v) {
+    m.dataset.mv = v; m.querySelectorAll('.mvsw button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mv === v));
+    if (v === 'flow') drawFlow(m); gloss(m, state(m));
+  }
+  document.addEventListener('click', e => {
+    const v = e.target.closest('.mtx .mvsw button'), d = e.target.closest('.mtx .mdirb');
+    if (v) { const mv = v.dataset.mv; document.querySelectorAll('.mtx').forEach(m => view(m, mv)); try { localStorage.setItem('mview', mv); } catch (x) {} }
+    if (d) { const m = d.closest('.mtx'), r = m.dataset.dir !== 'rtl'; m.dataset.dir = r ? 'rtl' : 'ltr'; d.setAttribute('aria-pressed', r);
+      drawFlow(m); gloss(m, state(m)); }
+  });
   function say(m) {
     const words = JSON.parse(m.querySelector('.mdata').textContent), path = state(m), out = m.querySelector('.mpath');
     m.querySelectorAll('.mw').forEach(b => b.classList.toggle('on', b.dataset.path === path.join('|')));
-    if (path.length === 1) { assemble(m, path, words[path[0]] || null); out.textContent = 'Tap the parts to build a path, left to right. Any box can be skipped.'; return; }
+    drawFlow(m); gloss(m, path);
+    if (path.length === 1) { assemble(m, path, words[path[0]] || null); out.textContent = 'Tap the parts to build a path. Any place can be skipped.'; return; }
     const w = words[path.join('|')];
     assemble(m, path, w);
     out.innerHTML = '<b>' + join(path) + '</b> ' + (w ? '&rarr; <span class="yes">' + w + '</span>: a word in this family.'
@@ -258,6 +462,9 @@ JS = """<script>(() => {
   document.addEventListener('keydown', e => { const m = document.querySelector('.mtx.mfs'); if (m && e.key === 'Escape') board(m, false); });
   const left = () => { const m = document.querySelector('.mtx.mfs'); if (m && !fsEl()) board(m, false); };
   document.addEventListener('fullscreenchange', left); document.addEventListener('webkitfullscreenchange', left);
+  // the word flow first, or the matrix if this browser chose it (30 November 2026)
+  let mv0 = 'flow'; try { mv0 = localStorage.getItem('mview') || 'flow'; } catch (x) {}
+  document.querySelectorAll('.mtx').forEach(m => view(m, mv0));
   // the family pages' switch: word sums or matrices, remembered in this browser
   document.querySelectorAll('.mx-switch').forEach(sw => {
     const cx = sw.closest('.cx'), bs = [...sw.querySelectorAll('button')];
