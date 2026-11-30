@@ -526,6 +526,20 @@ L.append(F("spek", "<b>spec</b> and <b>spect</b> mean look. Before a vowel, <i>c
     ["<i>Expect</i> is ex + spect with one s: the x already ends in that sound.",
      "In <i>special</i> and <i>suspicion</i> the seam falls between the c and the i, as it falls between t and i in <i>action</i>."]))
 
+L.append(F("gno", "These words come from a root meaning <b>know</b>. After a prefix its g is written and said: <i>cognition</i>, <i>diagnosis</i>. Without one it is not written: <i>noble</i>.",
+    [("know", "I know the way home."), ("knowledge", "Reading adds to your knowledge."),
+     ("acknowledge", "Please acknowledge the email."), ("recognize", "I didn&rsquo;t recognize the song."),
+     ("notice", "Did you notice the new sign?"), ("notion", "She had a notion to bake bread."),
+     ("noble", "The knight did a noble deed."), ("normal", "Today was a normal day."),
+     ("narrate", "Who will narrate the play?"), ("ignore", "Ignore the noise and keep reading.")],
+    ("<i>noble</i>: no g. <i>ignoble</i>: the g comes back after the prefix.", ["noble", "ignoble"]),
+    ["know + n", "re + cogn + ize", "not(e) + able", "narr + at(e) + or", "ab + norm + al", "dia + gnos + is"],
+    [("The book was", "un + know + n", "to me."), ("Our", "ac + quaint + ance", "lives next door."),
+     ("The doctor made a", "dia + gnos + is", "."), ("The whale was", "e + norm + ous", ".")],
+    [("re + cognit + ion", "recognition"), ("narr + at(e) + ive", "narrative"), ("ignor(e) + ance", "ignorance"), ("know + ledge + able", "knowledgeable")],
+    ["The k of <i>know</i> is silent and joins the n in one unit.",
+     "<i>Could</i> has an l that was never said. It was added to match <i>should</i> and <i>would</i>."]))
+
 L.append(F("ghend", "<b>hend</b> and <b>hens</b> mean take hold of. The verbs have <b>hend</b>. Before <i>-ion</i>, <i>-ive</i> and <i>-ible</i> the base is <b>hens</b>.",
     [("comprehend", "Read it twice to comprehend it."), ("comprehension", "The test checks reading comprehension."),
      ("apprehensive", "He felt apprehensive before the race."), ("comprehensive", "The guide is comprehensive."),

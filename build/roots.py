@@ -1998,6 +1998,170 @@ GHEND = {
 ROOTS = [LEG, HAP, DEUK, SEM, MED, LEUK, PER, SIGN, STEG, FORM, AUG, SKRIBH, SPEK, GHEND]
 
 
+# ------------------------------------------------------------------ *gno-: to know (30 November 2026)
+# Dante asked for a comprehensive family around *gno-. Sources read 30 November 2026: the Indo-European Lexicon (its
+# English list for the root), Etymonline (known, acknowledge, acquaint), Wiktionary (could; narro; gnarus; ignoro) and
+# Kaikki's copy of Wiktionary (nobilis). Each claim about a word's history names one of them.
+GNO_ROADS = [("Old English <i>cnawan</i>, <i>cunnan</i>, <i>cuþ</i>", "know; be able; known", [("know", "know"), ("couth", "couth")]),
+             ("Latin <i>cognoscere</i>, to get to know, and <i>cognitum</i>, known", "know", [("cogn", "cogn, cognit"), ("quaint", "quaint")]),
+             ("Latin <i>nota</i>, <i>notio</i>, <i>nobilis</i>, <i>norma</i>", "a mark; a notion; known; a rule", [("not", "note, not"), ("noble", "noble"), ("norm", "norm")]),
+             ("Latin <i>gnarus</i>, knowing, with <i>narrare</i> and <i>ignorare</i>", "knowing; tell; not know", [("narr", "narr"), ("ignore", "ignore")]),
+             ("Greek <i>gignōskein</i>, to come to know, and <i>gnōsis</i>", "know; knowledge", [("gnos", "gnos, gnost")])]
+GNO_CLUSTERS = [
+    {"key": "know", "label": "know", "spells": ["know", "knowledge"], "head": "know",
+     "road": "Old English <i>cnawan</i>, from Proto-Germanic <i>*knew-</i> and the root *gno- (Etymonline, <i>known</i>)",
+     "note": "The k of <i>know</i> is silent and joins the n in one unit. <i>Known</i> is know + n, the past participle ending, as in "
+             "<i>seen</i> and <i>done</i>.",
+     "groups": [
+         [("know", ["know"], "be aware of; have learned"), ("knows", ["know", "-s"], "is aware of"), ("knew", ["knew"], "was aware of"),
+          ("known", ["know", "-n"], "familiar to people"), ("knowing", ["know", "-ing"], "aware"), ("unknown", ["un-", "know", "-n"], "not known")],
+         [("knowledge", ["knowledge"], "what someone knows"), ("knowledgeable", ["knowledge", "-able"], "knowing a lot"),
+          ("acknowledge", [], "admit; say that something is true", "")],
+     ]},
+    {"key": "couth", "label": "couth", "spells": ["couth"], "head": "known",
+     "road": "Old English <i>cuþ</i>, known, beside <i>cunnan</i>, to know how, be able (Indo-European Lexicon)",
+     "note": "<i>Can</i> first meant to know how. <i>Uncouth</i> first meant unknown or strange.",
+     "groups": [
+         [("can", [], "be able to", ""), ("could", [], "was able to", ""), ("ken", [], "range of knowledge", "")],
+         [("uncouth", ["un-", "couth"], "rude; first, unknown")],
+     ]},
+    {"key": "cogn", "label": "cogn, cognit", "spells": ["cogn", "cognit"], "head": "know",
+     "road": "Latin <i>cognoscere</i>, to get to know, and <i>cognitum</i>, known; Latin wrote the root <i>gnoscere</i> or <i>noscere</i> (Indo-European Lexicon)",
+     "note": "Here the g of the root is said: it ends one syllable and the n starts the next.",
+     "groups": [
+         [("cognition", ["cognit", "-ion"], "the act of knowing and thinking"), ("cognitive", ["cognit", "-ive"], "to do with knowing and thinking")],
+         [("recognize", ["re-", "cogn", "-ize"], "know again: see who or what something is"),
+          ("recognition", ["re-", "cognit", "-ion"], "the act of recognizing")],
+         [("incognito", [], "with one&rsquo;s name hidden: from Italian", "")],
+     ]},
+    {"key": "quaint", "label": "quaint", "spells": ["quaint"], "head": "known",
+     "road": "Old French <i>cointe</i> and <i>acointier</i>; Latin <i>accognitus</i>, acquainted with, from <i>cognitus</i> (Etymonline, <i>acquaint</i>; Indo-European Lexicon)",
+     "note": "French wore <i>cognitus</i> down to <i>cointe</i>. English spells it with qu.",
+     "groups": [
+         [("quaint", ["quaint"], "charming and old-fashioned"), ("acquaint", ["ac-", "quaint"], "make familiar with"),
+          ("acquaintance", ["ac-", "quaint", "-ance"], "a person one knows a little")],
+     ]},
+    {"key": "not", "label": "note, not", "spells": ["note", "not", "notice"], "head": "a mark; a notion",
+     "road": "Latin <i>nota</i>, a mark, <i>notare</i>, to mark, <i>notio</i> and <i>notitia</i> (Indo-European Lexicon)",
+     "note": "The Indo-European Lexicon lists <i>note</i>, <i>notice</i> and <i>notion</i> under the root.",
+     "groups": [
+         [("note", ["note"], "a short written message"), ("notes", ["note", "-s"], "short written messages"),
+          ("notable", ["not(e)", "-able"], "worth noticing"), ("notation", ["not(e)", "-at(e)", "-ion"], "a system of marks"),
+          ("connote", ["con-", "note"], "suggest beyond the plain meaning")],
+         [("notion", ["not", "-ion"], "an idea"), ("notice", ["notice"], "see; pay attention to"),
+          ("noticeable", ["notice", "-able"], "easy to see")],
+     ]},
+    {"key": "noble", "label": "noble", "spells": ["noble"], "head": "known, famous",
+     "road": "Latin <i>nobilis</i>, from <i>noscere</i>, to know, and <i>-bilis</i>, able to be: able to be known, famous (Wiktionary, <i>nobilis</i>, via Kaikki)",
+     "note": "<i>Ignoble</i> is Latin <i>ignobilis</i>. After the prefix, the g of the root is written and said.",
+     "groups": [
+         [("noble", ["noble"], "of high rank; good and honourable"), ("ignoble", [], "not honourable", "")],
+     ]},
+    {"key": "norm", "label": "norm", "spells": ["norm"], "head": "a rule",
+     "road": "Latin <i>norma</i>, listed under the root by the Indo-European Lexicon",
+     "note": "<i>Enormous</i> is e + norm + ous: out of the norm.",
+     "groups": [
+         [("norm", ["norm"], "what is usual"), ("normal", ["norm", "-al"], "usual; ordinary"),
+          ("abnormal", ["ab-", "norm", "-al"], "not normal"), ("enormous", ["e-", "norm", "-ous"], "very large")],
+     ]},
+    {"key": "narr", "label": "narr", "spells": ["narr"], "head": "tell",
+     "road": "Latin <i>narrare</i>, to tell, from <i>gnarus</i>, knowing (Wiktionary, <i>narro</i> and <i>gnarus</i>)",
+     "note": "To narrate is to make known. The g of <i>gnarus</i> was lost before Latin wrote <i>narrare</i>.",
+     "groups": [
+         [("narrate", ["narr", "-ate"], "tell a story"), ("narrator", ["narr", "-at(e)", "-or"], "the person who tells a story"),
+          ("narrative", ["narr", "-at(e)", "-ive"], "told as a story"), ("narration", ["narr", "-at(e)", "-ion"], "the telling of a story")],
+     ]},
+    {"key": "ignore", "label": "ignore", "spells": ["ignore", "ignor"], "head": "not know",
+     "road": "Latin <i>ignorare</i>, related to <i>ignarus</i>, unknowing (Wiktionary, <i>ignoro</i>)",
+     "note": "<i>Ignore</i> now means pay no attention to. <i>Ignorant</i> keeps the older sense: not knowing.",
+     "groups": [
+         [("ignore", ["ignore"], "pay no attention to"), ("ignorant", ["ignor(e)", "-ant"], "not knowing"),
+          ("ignorance", ["ignor(e)", "-ance"], "a lack of knowledge")],
+     ]},
+    {"key": "gnos", "label": "gnos, gnost", "spells": ["gnos", "gnost"], "head": "know",
+     "road": "Greek <i>gignōskein</i>, to come to know, <i>gnōsis</i>, knowledge, <i>diagnōsis</i> and <i>prognōsis</i> (Indo-European Lexicon)",
+     "note": "After a prefix the g is said: di | ag | no | sis.",
+     "groups": [
+         [("diagnosis", ["dia-", "gnos", "-is"], "naming an illness from its signs"), ("prognosis", ["pro-", "gnos", "-is"], "a forecast of how an illness will go")],
+         [("diagnostic", ["dia-", "gnost", "-ic"], "used to find the cause"), ("agnostic", ["a-", "gnost", "-ic"], "not claiming to know")],
+     ]},
+]
+for _k, _v in {"-is": "a Greek noun ending: <i>diagnosis</i>", "-n": "the past participle ending after a vowel: <i>known</i>, <i>seen</i>"}.items():
+    PARTS.setdefault(_k, _v)
+for _k, _v in {
+    "know": "be aware of: Old English <i>cnawan</i>",
+    "knew": "was aware of: the past form of <i>know</i>",
+    "knowledge": "what is known: Middle English <i>knowleche</i>",
+    "couth": "known: Old English <i>cuþ</i>",
+    "cogn": "know: Latin <i>cognoscere</i>",
+    "cognit": "known: Latin <i>cognitum</i>",
+    "quaint": "known: Old French <i>cointe</i>, from Latin <i>cognitus</i>",
+    "note": "a mark: Latin <i>nota</i>",
+    "not": "a mark, a notion: Latin <i>nota</i>, <i>notio</i>",
+    "notice": "notice: Latin <i>notitia</i>",
+    "noble": "known, famous: Latin <i>nobilis</i>",
+    "norm": "a rule: Latin <i>norma</i>",
+    "narr": "tell: Latin <i>narrare</i>",
+    "ignore": "not know: Latin <i>ignorare</i>",
+    "ignor": "not know: Latin <i>ignorare</i>",
+    "gnos": "knowledge: Greek <i>gnōsis</i>",
+    "gnost": "knowing: Greek <i>gnōstos</i>, known",
+}.items():
+    ROOT_PARTS.setdefault(_k, _v)
+GNO = {
+    "slug": "gno", "root": "*gno-", "gloss": "to know", "kind": "a root family",
+    "h1_s": "*gno- means &lsquo;to know&rsquo;",
+    "lead": "*gno- is a reconstructed root meaning to know (Indo-European Lexicon; Etymonline, <i>known</i>). It came into English "
+            "through Old English as <i>know</i> and <i>can</i>. Latin gave <i>cognition</i>, <i>note</i>, <i>noble</i> and "
+            "<i>narrate</i>. French gave <i>quaint</i>, and Greek gave <i>diagnosis</i>.",
+    "drawn": ("recognition", "recognition, marked: re + cognit + ion, with the g of the root said"),
+    "sources": [("Indo-European Lexicon, g&#768;en-, g&#768;n&omacr;-, after Pokorny", "https://lrc.la.utexas.edu/lex/master/0567"),
+                ("Etymonline, <i>known</i>", "https://www.etymonline.com/word/known"),
+                ("Etymonline, <i>acknowledge</i>", "https://www.etymonline.com/word/acknowledge"),
+                ("Etymonline, <i>acquaint</i>", "https://www.etymonline.com/word/acquaint"),
+                ("Wiktionary, <i>could</i>", "https://en.wiktionary.com/wiki/could"),
+                ("Wiktionary, <i>narro</i>", "https://www.wiktionary.com/wiki/narro"),
+                ("Wiktionary, <i>gnarus</i>", "https://en.wiktionary.com/wiki/gnarus"),
+                ("Wiktionary, <i>ignoro</i>", "https://www.wiktionary.com/wiki/ignoro"),
+                ("Kaikki (from Wiktionary), <i>nobilis</i>", "https://kaikki.org/dictionary/All%20languages%20combined/meaning/n/no/nobilis.html")],
+    "roads": GNO_ROADS, "clusters": GNO_CLUSTERS, "parts": PARTS, "root_parts": ROOT_PARTS,
+    "extra": [
+        ("g", "Where the g is said",
+         ["Latin wrote the root with or without its g: <i>gnoscere</i> or <i>noscere</i> (Indo-European Lexicon).",
+          "In English the g is written and said after a prefix: <i>cognition</i>, <i>ignore</i>, <i>diagnosis</i>, <i>agnostic</i>. "
+          "The g ends one syllable and the n starts the next.",
+          "Without a prefix the g is not written: <i>noble</i>, <i>notice</i>, <i>narrate</i>. This pattern is our own reading of the forms."],
+         [("noble", "no g"), ("ignoble", "g after i-"), ("diagnosis", "g after dia-")]),
+        ("kn", "know and cognition",
+         ["<i>Know</i> comes from Old English <i>cnawan</i>, and through it from the root (Etymonline, <i>known</i>). <i>Cognition</i> "
+          "comes from Latin <i>cognoscere</i>. The k of <i>know</i> stands where the g of <i>cognition</i> stands, before the n.",
+          "In <i>know</i> the k is silent and joins the n in one unit (<a href=\"../steps/25.html\">step 25</a>). Etymonline calls "
+          "the c of <i>acknowledge</i> unetymological. It suggests the c was kept to show the old sound of kn."],
+         [("know", ""), ("acknowledge", "")]),
+        ("could", "could: an l that was never said",
+         ["<i>Could</i> comes from Old English <i>c&umacr;þe</i>, the past of <i>cunnan</i>, the verb that became <i>can</i>. The "
+          "l was added in the early 1500s to match <i>should</i> and <i>would</i> (Wiktionary, <i>could</i>)."],
+         [("can", ""), ("could", "")]),
+        ("acquaint", "acquaint and quaint",
+         ["<i>Acquaint</i> came from Old French <i>acointer</i>, to make known. That came from Latin <i>accognitus</i>, acquainted with, "
+          "built on <i>cognitus</i>, known (Etymonline, <i>acquaint</i>). The Indo-European Lexicon lists Old French "
+          "<i>cointe</i> and English <i>quaint</i> under the root."],
+         [("acquaint", "ac + quaint"), ("quaint", "")]),
+    ],
+    "students": ["know", "knowledge", "recognize", "notice", "noble", "narrate"],
+    "s_lead": "These words come from an old root that means <i>know</i>.",
+    "s_pair": [("know", "Have learned something."), ("knowledge", "What you know.")],
+    "s_paras": ["<b>re + cogn + ize</b>: know again.",
+                "<b>narr + ate</b>: make something known by telling it.",
+                "A <b>diagnosis</b> names an illness."],
+    "uc": "the family follows the Indo-European Lexicon, Etymonline and Wiktionary, read on 30 November 2026. The meanings in the "
+          "word lists are ordinary dictionary senses.",
+    "label": "Root family: *gno-",
+    "desc": "A family of know: the root *gno-, to know, and know, knowledge, can, could, uncouth, cognition, recognize, quaint, acquaint, note, notion, noble, norm, narrate, ignore and diagnosis, with a matrix for each spelling.",
+}
+ROOTS = [LEG, HAP, DEUK, SEM, MED, LEUK, PER, SIGN, STEG, FORM, AUG, SKRIBH, SPEK, GHEND, GNO]
+
+
 def bold_root(word, spelling):
     i = word.find(spelling)
     return html.escape(word) if i < 0 else html.escape(word[:i]) + "<b>" + html.escape(spelling) + "</b>" + html.escape(word[i + len(spelling):])
