@@ -136,7 +136,7 @@ def write(door_page, X):
     body = f"""<section class="hero"><div class="wrap">
 <p class="eyebrow t-only"><a href="explanations.html">For teachers</a> &middot; an article</p>
 <h1>Silent e</h1>
-<p class="lead">The final e in <i>name</i>, <i>have</i> and <i>blue</i> was a pronounced vowel in Middle English. It became silent between about 1350 and 1450.</p>
+<p class="lead">The final e in <i>name</i>, <i>have</i> and <i>blue</i> was a pronounced vowel in Middle English. It became silent between about 1350 and 1450 (Minkova 2015; Schl&uuml;ter 2009).</p>
 <p class="sub">This article covers its history, its functions in present-day spelling, the reliability of the long-vowel rule, and the spelling of final v. The main sources are two histories of English spelling and two descriptions of the present system.</p>
 <nav class="ph-toc" aria-label="Sections"><a href="#sound">History</a><a href="#signal">Vowel lengthening</a><a href="#jobs">Functions</a><a href="#endings">Before a suffix</a><a href="#rule">The long-vowel rule</a><a href="#v">Final v</a><a href="#books">The four sources</a><a href="#teach">Classroom use</a></nav>
 </div></section>
@@ -171,7 +171,7 @@ def write(door_page, X):
 <p>Pairs such as <i>hop</i> and <i>hope</i>, or <i>mat</i> and <i>mate</i>, were distinct words in speech before 1400 (Minkova and Lefkowitz, p. 177).</p>
 <p>The Great Vowel Shift changed the pronunciation of the long vowels in the 1400s and 1500s ({UD}, p. 177). The vowels marked by final e are now pronounced like the names of their letters: <i>name</i>, <i>fine</i>, <i>note</i>.</p>
 <div class="words rrow">{pairs}</div>
-<p>The use of final e was inconsistent until the 1600s.</p>
+<p>The use of final e was inconsistent until the 1600s (Scragg, p. 80).</p>
 <ul>
 <li>Writers after the 1300s added it irregularly (Scragg, p. 80).</li>
 <li>Printed books of the 1500s added it to almost any word ending in a single consonant. A short vowel was shown by doubling the consonant before the e: <i>bedde</i>, <i>cumme</i>, <i>fludde</i> (Scragg, p. 80).</li>

@@ -64,7 +64,7 @@ RULES = [
      [("ducal", "c.d l.u | c.c + b.a c.l ; vault 3>1 ; schwa 3", "duke/+al, with a vault")],
      "Under rule 17 (structured word inquiry), <i>lunar</i> has its vault from <i>lune</i>. <i>Duke</i> is in the family "
      "of <i>ducal</i> but changes its k to c, so the base is <i>duc</i> and there's no e to replace."),
-    ("B4", "a seam between Greek parts", "Do telephone and photograph take a seam between their Greek parts?",
+    ("B4", "a seam between Greek parts", "Do telephone and photograph take a seam between their Greek parts (Watkins 1985: tele- from kwel-2, phone from bha-2, photo from bha-1)?",
      [("telephone", "c.t s.e c.l | b.e + | k.ph l.o c.n e> ; schwa 3", "tele + phone"),
       ("photograph", "k.ph l.o | c.t b.o + | c.gr s.a k.ph ; schwa 3", "photo + graph")],
      [("telephone", "c.t s.e c.l | b.e | k.ph l.o c.n e> ; schwa 3", ""),
@@ -106,7 +106,7 @@ STATUS = {
     "music, basic": ("settled", "21 November, rule 17: muse/+ic and base/+ic."),
     "climb": ("settled", "20 November, rule 13: a long mark and no vault; no letter makes the i long."),
     "tiger, paper, open, even, robot, silent": ("settled", "20 November, rule 13: no letter makes these long, so no vault. Silent's e now takes ə."),
-    "legomorphic": ("open", "The long o with no vault follows rule 13. The seam between the Greek parts waits on B4."),
+    "legomorphic": ("open", "The long o with no vault follows rule 13. The seam between o and morph waits on B4."),
     "robin": ("ruled", "12 November."), "river": ("ruled", "12 November."), "robot": ("ruled", "12 November."),
 }
 

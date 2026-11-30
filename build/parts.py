@@ -44,8 +44,8 @@ JOINS = [
      "jobs pass to the ending&rsquo;s vowel.", "steps/15.html", "Step 15"),
     ("y-to-i", "y turns to i", "The base ends in a consonant and <i>y</i>. Before an ending the <i>y</i> is written <i>i</i>, "
      "unless the ending starts with <i>i</i>.", "steps/29.html", "Step 29"),
-    ("assim", "A prefix changes to match", "A Latin prefix takes the first letter of the root, or loses its own last letter, so "
-     "the two are easier to say together. The doubled letter near the front of a word often marks this join.", None, None),
+    ("assim", "A prefix changes to match", "A Latin prefix takes the first letter of the root, or loses its own last letter. "
+     "Etymonline gives these forms under each prefix. The doubled letter near the front of a word often marks this join.", None, None),
     ("e-added", "A silent e is added", "<i>Done</i> is do + n and <i>gone</i> is go + n. The <i>n</i> is the past participle ending, "
      "as in <i>seen</i> and <i>known</i>. The spelling adds a silent <i>e</i>, left from the 1500s, when printers added final e "
      "to most words (Scragg, p. 80).", "ablaut.html", "Showing time"),
@@ -59,7 +59,7 @@ LESSONS = {
         "Taught as <i>-tion</i>, the base loses its last letter and its family goes out of sight: <i>ac</i> isn&rsquo;t the base, "
         "and <i>act</i> is: it is in <i>actor</i>, <i>active</i> and <i>react</i>.",
         "This is also why the letter before it varies. It is the base&rsquo;s own letter: t in act + ion, s in discuss + ion and "
-        "tens(e) + ion. A speller who finds the base knows which letter to write, and one who memorizes <i>-tion</i> and "
+        "tens(e) + ion. A speller who finds the base can see which letter to write. A speller who memorizes <i>-tion</i> and "
         "<i>-sion</i> as endings has to guess.",
         "What the i does is join the letter before it. T and i together spell the sh sound, so the notation gives them one "
         "green bond bar across the seam, the t still black and the i still red. In <i>opinion</i> and <i>union</i> the i "

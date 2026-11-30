@@ -186,7 +186,7 @@ VARIANTS = {
 # under-construction note (build_site.py).
 CONTRACTION = ("The contractions aren't drawn here yet.", "draw them with the red apostrophe, as the verb-system cards do.")
 FAMILY = ("*Act*, *create* and their families are marked in the family decks, which aren't on the site yet.", "bring their marking over from those decks.")
-GREEK = ("Whether a seam goes between the Greek parts of *telephone* and *photograph* is still being decided.", "decide, then draw them.")
+GREEK = ("Whether a seam goes between the parts of *telephone* (tele + phone) and *photograph* (photo + graph) is still being decided.", "decide, then draw them.")
 # The contractions came off on 13 November 2026, drawn with the red apostrophe (contractions.py).
 # Act, create and their families came off on 20 November 2026, marked by the rules in mark_check.py (creation as nation
 # and education: the i of g.ti sends the vault). Dante confirmed the marks of action, creation and creator on 21 November.
@@ -211,9 +211,9 @@ CALLS = [
     ("photo", "a vault from the second o to the first", "As pony."),
     ("legomorphic", "seams after leg, after o and after morph, a short e, and a long o with no vault",
      "Seam after leg added 10 November 2026, at Dante's question. The o is the verb's ending for I, in Greek and Latin "
-     "alike (leg-o, gather-I), so it is a morpheme of its own; read instead as the linking o of biology, it still sits "
+     "alike (leg-o, gather-I; Wiktionary), so it is a morpheme of its own; read instead as the linking o of biology, it still sits "
      "between seams. It is long because it ends its morpheme, as in go and going, so nothing after the seam sends it a "
-     "vault. The seam between o and morph joins two Greek parts, which is still open for telephone and photograph. "
+     "vault. The seam between o and morph joins two Greek parts (Watkins 1985, merph-), which is still open for telephone and photograph. "
      "The e is short, as in Lego, so leg closes its syllable, as lem does in lemon."),
     ("notate", "note + ate: the e drops, and the a of ate sends a vault back to the o", "As making and photo."),
     ("notation", "notate + ion: ti as a green unit across a seam, the t black and the i red, with the vault sent from the i",

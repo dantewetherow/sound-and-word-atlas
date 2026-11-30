@@ -32,12 +32,12 @@ GROUPS = [
         ("to-two", [("to", "Go to school."), ("two", "I have two cats.")], 21, "<i>Two</i> keeps the w that <i>twin</i>, <i>twelve</i> and <i>twenty</i> say."),
         ("right-write", [("right", "Turn right."), ("write", "Write your name.")], 25, "<i>Write</i> keeps the w that <i>wrote</i> and <i>written</i> keep. It was once said."),
     ]),
-    ("History keeps them apart", "These were said differently once. The sounds came together and the spellings didn&rsquo;t, so now the spelling tells a reader which word it is. That helps, but nobody planned it.", [
+    ("History keeps them apart", "These were said differently once. The sounds came together and the spellings didn&rsquo;t, so now the spelling shows a reader which word it is. That helps, but nobody planned it.", [
         ("sea-see", [("sea", "We swam in the sea."), ("see", "I see a bird.")], 20, "ea and ee once spelled two different vowels."),
         ("meat-meet", [("meat", "We ate the meat."), ("meet", "Let&rsquo;s meet at the park.")], 20, "The same two vowels."),
         ("night-knight", [("night", "Good night."), ("knight", "The knight rode a horse.")], 25, "The k of <i>knight</i> was once said."),
         ("sun-son", [("sun", "The sun is hot."), ("son", "Her son is seven.")], 19, "<i>Son</i> has the o that scribes wrote for u beside m, n and v."),
-        ("our-hour", [("our", "This is our house."), ("hour", "Wait an hour.")], 25, "The h of <i>hour</i> came from Latin <i>hora</i> and was already silent in the French that brought it. It sits on the vowel&rsquo;s bar."),
+        ("our-hour", [("our", "This is our house."), ("hour", "Wait an hour.")], 25, "<i>Hour</i> came through Old French <i>houre</i>, <i>(h)ore</i>, from Latin <i>h&omacr;ra</i> (Wiktionary, <i>hour</i>). Its h is silent and sits on the vowel&rsquo;s bar."),
     ]),
     ("The apostrophe catastrophe", "One of the pair is two words with a vowel squeezed out. Say it as the two words: if that makes sense, the apostrophe goes in, where the vowel was. "
      "See <a href=\"../contractions.html\">Squeezed into oblivion</a>.", [

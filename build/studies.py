@@ -88,7 +88,7 @@ STUDIES = [{
     "words": ["protect", "protects", "protected", "protecting", "protection", "protective", "protectively", "protectiveness",
               "protector", "unprotected", "overprotective", "detect", "detective", "detection", "detector", "undetected"],
     "blurb": "<i>Protect</i> is pro + tect: covered in front. Learners sort the family, build it a part at a time, and watch each "
-             "word turn into the next. On the way they meet Latin&rsquo;s g turning to c, the three sounds of <i>-ed</i>, and the "
+             "word turn into the next. On the way they meet g becoming c before t (<i>tegere</i>, <i>tectus</i>), the three sounds of <i>-ed</i>, and the "
              "t that spells sh in <i>protection</i>. Then the e on <i>-ive</i>, a beat that stays on tect, <i>detect</i>, and "
              "the tect matrix.",
 }, {
@@ -121,7 +121,7 @@ STUDIES = [{
               "thieves", "safe", "save", "belief", "believe", "proof", "prove", "bath", "bathe"],
     "blurb": "A few old words change f to v in the plural or as a verb: <i>knife, knives</i>; <i>half, halve</i>. Learners "
              "sort which words do it and find out why v has an e after it. They learn where the change came from: Old "
-             "English said f as v between vowels. Then <i>safe</i> and <i>save</i> from French, and th and s doing the same thing.",
+             "English said f as v between voiced sounds (Scragg, pp. 13&ndash;14). Then <i>safe</i> and <i>save</i> from French, and th and s doing the same thing.",
 }, {
     "slug": "phonesthemes",
     "title": "Glow, gleam, glitter",
@@ -539,10 +539,10 @@ def per_deck():
 
     D.slide("And the i", f"""<h2 class="head">The i after per</h2>
 <div class="stack"><p class="typed">exper<span class="diff">i</span>ment</p><p class="typed">exper<span class="diff">i</span>ence</p></div>
-<p class="lede" data-s="1">Both words have an i after <b class="r">per</b>. It&rsquo;s left over from the old Latin word.</p>
+<p class="lede" data-s="1">Both words have an i after <b class="r">per</b>. It comes from the Latin verb.</p>
 <p class="q" data-s="2">You can read both words without knowing why the i is there.</p>""",
-            "The i is Latin&rsquo;s theme vowel: <i>exper&imacr;r&imacr;</i> is a verb of the class whose stems end in &imacr; "
-            "(<i>aud&imacr;re</i>: <i>audience</i>, <i>auditor</i>). It marks the verb&rsquo;s class and carries no meaning. "
+            "The i is Latin&rsquo;s theme vowel: <i>exper&imacr;r&imacr;</i> is a fourth-conjugation verb, whose stem ends in &imacr; "
+            "(Wiktionary, <i>experior</i>). It marks the verb&rsquo;s class and carries no meaning. "
             "<i>Expert</i>, from <i>expertus</i>, has none: the root is per. In <i>experience</i> it also does a job in sound, "
             "making the e long. None of this is needed to teach the morphology, phonology, spelling or history here.", steps=2)
 
@@ -783,20 +783,20 @@ def leg_deck():
 <p data-s="4">I <b class="r">say</b><small>words, laid out in order</small></p></div>
 </div>
 <p class="q" data-s="5">The same word: <b>read</b> in Latin, <b>say</b> in Greek.</p>""",
-            "Greek and Latin both have <i>leg&omacr;</i>; the &omacr; is the ending for I, as in Latin <i>veto</i>, I forbid. "
+            "Greek and Latin both have <i>leg&omacr;</i>; the &omacr; is the ending for I, as in Latin <i>veto</i>, I forbid (Wiktionary; Etymonline, <i>veto</i>). "
             "Virgil uses it for a man picking up his own footprints (<i>Aeneid</i> 9.392&ndash;393); Homer, for the sea god "
             "Proteus counting his seals (<i>Odyssey</i> 4.451). The next two slides follow each road into English. More lines are "
             "in <a href='../roots/leg.html#lego-h'>Leg&omacr; in Latin and in Greek</a>, with the poets&rsquo; uses for the dying, for teachers.", steps=5)
     felt("Gather words with your eyes, and you <b class='r'>read</b>", [("lecture", "a reading, a talk"), ("lesson", "something to read and learn"),
                                                                        ("legend", "a story to be read"), ("legible", "clear enough to read")],
-         "In Latin, <b>legere</b> came to mean <b>read</b>.",
+         "In Latin, <b>legere</b> also means <b>read</b>.",
          "Latin <i>legere</i>: gather, choose, read. To read is to gather the letters with your eyes. <i>Lecture</i> is lect + ure; "
-         "<i>legend</i> is leg + end, Latin <i>legenda</i>, things to be read; <i>legible</i> is leg + ible. The g spells j before e and i.")
+         "<i>legend</i> is leg + end, Medieval Latin <i>legenda</i>, things to be read (Merriam-Webster); <i>legible</i> is leg + ible. The g spells j before e and i.")
     felt("Gather words in your mouth, and you <b class='r'>say</b>", [("lexicon", "the words of a language"), ("logic", "reasons that hold together"),
                                                                       ("dialogue", "talk between people"), ("prologue", "words before the story")],
-         "In Greek, <b>legein</b> came to mean <b>say</b>.",
-         "Greek <i>leg&omacr;</i>: I gather, I count, I say: to lay words in order. Greek gave <i>lexis</i>, a word, and "
-         "<i>logos</i>, a word, an account, reason: lex, log, logue. <i>Dialogue</i> and <i>prologue</i> are set in type: the "
+         "In Greek, <b>legein</b> also means <b>say</b>.",
+         "Greek <i>leg&omacr;</i>: I gather, I count, I say (Wiktionary). Greek gave "
+         "<i>logos</i>, speech, word, reason (Watkins 1985): lex, log, logue. <i>Dialogue</i> and <i>prologue</i> are set in type: the "
          "site has no checked marks for -logue yet.")
 
     roads = [("gather, choose", "the root", ["col<b>lect</b>", "se<b>lect</b>", "e<b>lect</b>"]),
@@ -824,7 +824,7 @@ def leg_deck():
 <p data-s="3">{word("lesson", 110)}</p>
 </div>
 <p class="q" data-s="4">A <b>lesson</b> was first a reading.</p>""",
-            "Latin <i>lectio</i>, a reading (lect + ion), became Old French <i>le&ccedil;on</i>, and English <i>lesson</i>. "
+            "Latin <i>l&emacr;cti&omacr;</i>, a reading (lect + ion), became Old French <i>le&ccedil;on</i>, and English <i>lesson</i> (Wiktionary, <i>lesson</i>). "
             "The spelling no longer shows lect. The meaning still links it to <i>lecture</i> and <i>lectern</i>, a stand to read from.", steps=4)
 
     D.slide("Build legomorphic", f"""<h2 class="head">Build the notation&rsquo;s name</h2>
@@ -948,7 +948,7 @@ def sign_deck():
 
     fam("The g is <b class='r'>said</b> in these too", [("significant", "full of meaning: it matters"), ("designation", "a name or a title"),
                                                ("resignation", "the giving up of a job"), ("signatory", "someone who signs an agreement")],
-        "A <b>Latin</b> ending after sign, and you hear the g.",
+        "Add <b>-ify</b> or <b>-ation</b> to sign, and you hear the g.",
         "sign + i + fic + ant; de + sign + at(e) + ion; re + sign + ation; sign + atory. In <i>designation</i> "
         "and <i>resignation</i> the s spells z and the e is short: des-ig-na-tion.", h=88)
 
@@ -972,7 +972,7 @@ def sign_deck():
 <p data-s="3">{word("seal", 110)}</p>
 </div>
 <p class="q" data-s="4">A <b>seal</b> was a little sign, pressed into wax.</p>""",
-            "Latin <i>sigillum</i>, a little sign, wore down in Old French to <i>seel</i>, and English took it without the g. "
+            "Latin <i>sigillum</i>, a little sign, came into English through Anglo-French <i>seal</i>, without the g (Merriam-Webster, <i>seal</i>). "
             "<i>Sigil</i>, a seal or a sign of power, came straight from Latin and kept it. The sea animal is a different word "
             "altogether, from Old English <i>seolh</i>.", steps=4)
 
@@ -1184,7 +1184,7 @@ def protect_deck():
 <p data-s="3">le<b>g</b>end</p><p data-s="3">col<b>lect</b></p>
 <p data-s="4">re<b>g</b>al</p><p data-s="4">di<b>rect</b></p></div>
 <p class="lede" data-s="5">Say /g/, then /k/. Your tongue is in the same place.</p>
-<p class="q" data-s="6">Before a t, Latin&rsquo;s g turned into c.</p>""",
+<p class="q" data-s="6">Before a t, Latin&rsquo;s g became c.</p>""",
             "Latin <i>tegere</i>, <i>tectus</i>; <i>legere</i>, <i>lectus</i>; <i>regere</i>, <i>rectus</i>. Allen and Greenough "
             "give the rule: g before t became c (&sect;15.10). /k/ is /g/ without the voice, and the t that followed has no voice "
             "either. English borrowed the past forms, so the parts are tect, lect and rect.", steps=6)
@@ -1231,7 +1231,7 @@ def protect_deck():
 <p class="q" data-s="{len(rows) + 1}">{q}</p>""", note, steps=len(rows) + 1)
 
     ladder("Two more endings", [("protective", "<b>+ ive</b>: that protects"), ("protector", "<b>+ or</b>: one who protects")],
-           "<b>-or</b> sounds like -er. It marks a Latin ending: actor, collector.",
+           "<b>-or</b> sounds like -er. It is the ending in actor and collector.",
            "Word sums: pro + tect + ive &rarr; <i>protective</i>; pro + tect + or &rarr; <i>protector</i>. Latin&rsquo;s agent "
            "ending is -or, and words built on Latin parts usually keep it: <i>actor</i>, <i>collector</i>, <i>conductor</i>, "
            "<i>detector</i>. -er is English&rsquo;s own: <i>teacher</i>, <i>painter</i>.")
@@ -1561,7 +1561,7 @@ def voice_deck_marked():
 # ------------------------------------------------------------------ f and v: Knife, knives (28 November 2026)
 def fv_deck():
     """For learners: the f-to-v pattern, stated first (some f words change f to v in the plural or as a verb); which
-    words have it; why v takes an e; where it came from (Old English said f as v between vowels); the same change in
+    words have it; why v takes an e; where it came from (Old English said f as v between voiced sounds: Scragg, pp. 13&ndash;14); the same change in
     verbs, in words from French, and in th and s; and a summary. Rewritten plainly on 28 November 2026 at Dante's
     request, with voicing moved to its own study (voice) and touched on here in one slide."""
     D = Deck()
@@ -1652,7 +1652,7 @@ def fv_deck():
 <p class="lede" data-s="2">The change comes from how Old English was said.</p>
 <p class="lede" data-s="3">Only a few words kept it. New words just add s.</p>
 <p class="q" data-s="4">English words rarely end in v, so an e follows it.</p>""",
-            "This is the so-what to leave with the class. Nothing here is a rule to apply to new words, except the e after v. "
+            "The f and v sounds were one sound in Old English (Wikipedia, Old English phonology; Scragg, pp. 13&ndash;14). Nothing here is a rule to apply to new words, except the e after v. "
             "It is a pattern to notice, with a history behind it.", steps=4)
 
     D.slide("Your turn", """<h2 class="head">Your turn</h2>
@@ -1710,7 +1710,7 @@ def hope_deck():
 
     D.slide("The vault", f"""<h2 class="head">The <b class="r">vault</b></h2>
 <div class="pair" style="margin-top:0">{word("hope", 190, steps=1)}</div>
-<p class="lede" data-s="7">The e reaches back over the p to the o.</p>
+<p class="lede" data-s="7">The vault goes from the e, over the p, to the o.</p>
 <p class="q" data-s="8">We draw that reach as an arc: the vault.</p>""",
             "The marks come in a layer at a time. First the circles, the swoop and the long mark over the o; then the cone "
             "over the e and the vault. The cone shows the e isn&rsquo;t said. The vault shows what it does.", steps=8)
@@ -1868,7 +1868,7 @@ def spek_deck():
 <p data-s="2">musi<b>c</b></p><p data-s="2">musi<b>ci</b>an</p>
 <p data-s="3">par<b>t</b></p><p data-s="3">par<b>ti</b>al</p>
 <p data-s="4">ac<b>t</b></p><p data-s="4">ac<b>ti</b>on</p></div>
-<p class="q" data-s="5">The sound is the same. The base tells you the letter.</p>""",
+<p class="q" data-s="5">The sound is the same. The letter comes from the base.</p>""",
             "This is the spelling payoff. <i>ci</i> and <i>ti</i> spell the same sound, and the word a learner already knows "
             "settles which to write. In <i>music</i> and <i>musician</i> the c changes its sound and keeps its spelling.", steps=5)
 
@@ -1893,8 +1893,8 @@ def spek_deck():
 <div class="pair" style="margin-top:0;gap:40px 60px;flex-wrap:wrap">{word("spectacle", 100)}{word("spectator", 100)}{word("telescope", 100)}{word("microscope", 100)}</div>
 <p class="lede" data-s="1">A spectacle is a thing to look at. A spectator looks.</p>
 <p class="lede" data-s="2">A telescope looks far. A microscope looks at small things.</p>
-<p class="q" data-s="3">Greek swapped two sounds: <b>spec</b> became <b>scope</b>.</p>""",
-            "<i>Scope</i> is the same root by its Greek road: <i>skopein</i>, to look at. Say spec and scope and listen for the "
+<p class="q" data-s="3">In Greek, the p and the k are the other way round: <b>spec</b>, <b>scope</b>.</p>""",
+            "<i>Scope</i> comes from the same root through Greek <i>skopein</i>, to see (Watkins 1985). Say spec and scope and listen for the "
             "p and the k changing places. <i>Tele</i> is far and <i>micro</i> is small.", steps=3)
 
     D.slide("Spy and spice", f"""<h2 class="head">Two short cousins</h2>

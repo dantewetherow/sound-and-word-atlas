@@ -344,7 +344,7 @@ for i, s in enumerate(STEPS):
     if n == 9:                                               # where silent e came from (13 November 2026)
         notes.append('<div class="note"><h2>Where silent e came from</h2><p>In Middle English, <i>make</i> was said in two syllables, <i>ma-ke</i>, and <i>note</i> as <i>no-te</i>. '
                      'The final e was silent by about 1400 to 1450, and the vowel before it had grown long. Minkova and Lefkowitz (2020) argue the vowel lengthened to make up for the lost syllable.</p>'
-                     '<p>Writers then read that e as a sign of a long vowel and added it to words that never had a second syllable. <i>Wife</i> was <i>wif</i> in Old English, already said with a long vowel; the e came later, to show the length.</p>'
+                     '<p>Writers then read that e as a sign of a long vowel and added it to words that never had a second syllable. <i>Wife</i> was <i>w&imacr;f</i>, with a long vowel and no e; later spellings add the e (Middle English Dictionary, <i>w&imacr;f</i>).</p>'
                      '<p>The full account, with sources, is the article <a href="../silent-e.html">Silent e</a>. For learners, the word study <a href="../studies/hope.html">Hop, hope</a>.</p></div>')
     if str(n) in GYM_STEPS and "gym.html" not in doors.UNLISTED:   # the step's gym (17 November 2026; unlisted from 18 November)
         notes.append(f'<div class="note"><h2>Gymnasium</h2><p><a href="../gym.html?step={n}">Practise this step in the gym</a>: build sentences from its words on a balance, a round at a time, tipping claims into questions.</p></div>')

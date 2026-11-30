@@ -73,12 +73,12 @@ SETS = [
      [[("hoof", ""), ("hooves", ""), ("hoofs", "")], [("scarf", ""), ("scarves", ""), ("scarfs", "")],
       [("wharf", ""), ("wharves", ""), ("wharfs", "")], [("turf", ""), ("turves", ""), ("turfs", "")], [("dwarf", ""), ("dwarfs", ""), ("dwarves", "")]]),
     ("Just add s", "These keep the f and add s.",
-     "<i>Chief</i> came from French after the change, so it never had it. <i>Roof</i> is Old English: <i>rooves</i> is recorded in the 1400s, and <i>roofs</i> is often said with v, but it is spelled with f. The Toronto Maple Leafs keep the f because it&rsquo;s a team&rsquo;s name.",
+     "<i>Chief</i> came from French after the change, so it never had it (linguisticsgirl.com). <i>Roofs</i> is often said with v, but it is spelled with f. The Toronto Maple Leafs keep the f because it&rsquo;s a team&rsquo;s name.",
      [[("roof", ""), ("roofs", "")], [("chief", ""), ("chiefs", "")], [("belief", ""), ("beliefs", "")], [("proof", ""), ("proofs", "")],
       [("safe", ""), ("safes", "")], [("cliff", ""), ("cliffs", "")], [("reef", ""), ("reefs", "")]]),
 ]
 PAIRS = ("Noun f, verb v", "The thing has an f. The action has a v.",
-         "The same change makes verbs from nouns. <i>Strife</i> and <i>strive</i> came into English from French as a pair, f and v already in place (Old French <i>estrif</i> and <i>estriver</i>). <i>Strives</i> is the verb with s, not a plural: the plural of <i>strife</i> is <i>strifes</i>.",
+         "The same change makes verbs from nouns. <i>Strife</i> and <i>strive</i> came into English from French as a pair, f and v already in place (Old French <i>estrif</i> and <i>estriver</i>; Middle English Dictionary). <i>Strives</i> is the verb with s, not a plural: the plural of <i>strife</i> is <i>strifes</i>.",
          [[("half", ""), ("halve", "")], [("calf", ""), ("calve", "")], [("shelf", ""), ("shelve", "")], [("thief", ""), ("thieve", "")],
           [("grief", ""), ("grieve", "")], [("belief", ""), ("believe", "")], [("relief", ""), ("relieve", "")],
           [("proof", ""), ("prove", "")], [("strife", ""), ("strive", "")]])
@@ -119,7 +119,7 @@ def write(OUT, door_page, X):
     core = fig("knife", "", 58) + fig("knives", "kni(f&rarr;v)e + s", 58, "The f changes to v, in sound and in spelling.")
     lives = (fig("lives", "nine lives", 46, "The plural: long i, from <i>life</i>.") +
              fig("lives", "the frog lives here", 46, "The verb: short i, from <i>live</i>, like <i>give</i>.", code=LIVE_VERB["lives"]))
-    of = fig("of", "", 46, "Said with a v, spelled with an f, the Old English way.") + fig("off", "", 46, "Said with an f: the ff shows it.")
+    of = fig("of", "", 46, "Said with a v, spelled with an f.") + fig("off", "", 46, "Said with an f: the ff shows it.")
     toc = "".join(f'<a href="#{i}">{h}</a>' for i, (h, *_) in zip(ids, SETS)) + '<a href="#verbs">Noun f, verb v</a><a href="#th-s">th and s</a><a href="#of">of and off</a>'
     src = "".join(f'<li><a href="{u}">{t}</a></li>' if u else f'<li>{t}</li>' for t, u in SOURCES)
     body = f"""<section class="hero"><div class="wrap">
@@ -145,14 +145,14 @@ def write(OUT, door_page, X):
 {sec("th-s", *QUIET)}
 <section class="about" id="of"><div class="wrap">
 <h2><i>of</i> and <i>off</i></h2>
-<p class="sub">The f in <i>of</i> says v.</p>
-<p class="sub t-only">They were one word, spelled <i>of</i>, until the 1600s. Said weakly it had a v sound; said with stress it had an f, and that one came to be spelled <i>off</i>.</p>
+<p class="sub">The f in <i>of</i> spells v.</p>
+<p class="sub t-only"><i>Off</i> began, by about 1200, as the stressed form of <i>of</i>. The two were not firmly fixed apart until the 1600s (<a href="https://www.etymonline.com/word/off">Etymonline, <i>off</i></a>).</p>
 <div class="words fam">{of}</div>
 </div></section>
 <section class="about t-only" id="why"><div class="wrap prose">
 <h2>Why: one sound with two forms</h2>
-<p>Old English most likely had one f sound with two forms. It was said f at the start and end of a word, and v between voiced sounds after a stressed syllable. Both were written f, and th and s worked the same way. So <i>&#267;ealf</i>, calf, ended in f, and its plural <i>&#267;ealfru</i> was said with a v.</p>
-<p>Endings with a vowel put the f between voiced sounds, and it was said v. By Middle English, f and v were separate sounds, and the spellings came to show the v. Words that came in later, like <i>chief</i> from French, never had the change. The pattern is still alive enough to spread: <i>dwarves</i>.</p>
+<p>Old English most likely had one f sound with two forms (<a href="https://en.wikipedia.org/wiki/Old_English_phonology">Wikipedia, Old English phonology</a>). It was said f at the start and end of a word, and v between voiced sounds after a stressed syllable. Both were written f, and th and s worked the same way. So <i>&#267;ealf</i>, calf, ended in f, and its plural <i>&#267;ealfru</i> was said with a v.</p>
+<p>Endings with a vowel put the f between voiced sounds, and it was said v. By Middle English, f and v were separate sounds, and the spellings came to show the v. Words that came in later, like <i>chief</i> from French, never had the change (linguisticsgirl.com). The pattern is still alive enough to spread: <i>dwarves</i>.</p>
 <h3>Why v takes an e</h3>
 <p>In old English words, a final v sound appeared only after a final vowel was lost. <i>Five</i> and <i>twelve</i> come from the inflected <i>f&iacute;fe</i> and <i>twelfe</i>, not from <i>f&iacute;f</i> and <i>twelf</i> (Upward and Davidson, p. 42). <i>Of</i> never had a vowel after its f, and it is still spelled with f.</p>
 <p>Until the 1600s, u and v were one letter. So writers put an e after a final v, in <i>have</i> and <i>love</i> as much as in French words (Upward and Davidson, p. 165). Scragg (p. 80) puts v with z and the th of <i>seethe</i>: letters that never end a word in standard spelling.</p>

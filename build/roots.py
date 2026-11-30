@@ -168,7 +168,7 @@ CLUSTERS = [
          [("neglect", ["neg-", "lect"], "leave untended"), ("neglectful", ["neg-", "lect", "-ful"], "given to neglect")],
          [("intellect", ["intel-", "lect"], "the power to understand")],
          [("lecture", ["lect", "-ure"], "a reading, a talk"), ("lecturer", ["lect", "-ur(e)", "-er"], "someone who gives lectures")],
-         [("dialect", ["dia-", "lect"], "a way of speaking, through Greek"), ("eclectic", ["ec-", "lect", "-ic"], "picked from many places, through Greek")],
+         [("dialect", ["dia-", "lect"], "a way of speaking"), ("eclectic", ["ec-", "lect", "-ic"], "picked from many places")],
      ]},
     {"key": "lig", "label": "lig", "spells": ["lig"], "head": "choose, gather",
      "road": "Latin <i>-ligere</i>, the form of <i>legere</i> after a prefix, as in <i>eligere</i> and <i>diligere</i>. The past form kept the e: <i>-lectus</i> (Indo-European Lexicon)",
@@ -218,11 +218,9 @@ CLUSTERS = [
      "road": "Greek <i>l&eacute;g&omacr;</i> and Latin <i>leg&omacr;</i>, the verb itself. In Greek it means I gather, I count, I say; in Latin, I gather, I choose, I read (Wiktionary)",
      "note": "The <i>&omacr;</i> is the ending for I in both languages. So <i>lego</i> is leg + o, gather + I, as Latin <i>veto</i> is I forbid (Etymonline).",
      "groups": [
-         [("legomorphic", ["leg", "-o", "morph", "-ic"], "this notation&rsquo;s name: <i>leg&omacr;</i>, I gather, in Greek "
-           "and Latin alike, and <i>morph</i>, form")],
-         [("prolegomenon", ["pro-", "leg", "-omenon"], "what is said beforehand: a formal introduction to a study. Greek "
-           "<i>prolegein</i>, to say before; more than one are <i>prolegomena</i>. <i>Prologue</i> "
-           "is its plainer twin: pro + logue")],
+         [("legomorphic", ["leg", "-o", "morph", "-ic"], "this notation&rsquo;s name: I gather forms")],
+         [("prolegomenon", ["pro-", "leg", "-omenon"], "what is said beforehand: a formal introduction to a study. More than one are "
+           "<i>prolegomena</i>. <i>Prologue</i> has the same first and second parts: pro + logue")],
      ]},
 ]
 
@@ -243,7 +241,7 @@ LEG_DEBATED = {"lead": DEBATED_LEAD, "clusters": [
           ("legitimate", None, "allowed by law", "leg")],
          [("legislator", ["legis", "lat", "-or"], "someone who brings in laws"), ("legislation", ["legis", "lat", "-ion"], "laws, and the making of them"),
           ("legislature", ["legis", "lat", "-ure"], "the body that makes laws")],
-         [("loyal", ["loy", "-al"], "faithful: Latin <i>l&emacr;g&amacr;lis</i>, legal, worn down in French to <i>loial</i>"),
+         [("loyal", ["loy", "-al"], "faithful"),
           ("loyalty", ["loy", "-al", "-ty"], "the quality of being faithful"), ("disloyal", ["dis-", "loy", "-al"], "not faithful")],
          [("privilege", ["privi", "lege"], "a law for one person, a special right")],
      ]},

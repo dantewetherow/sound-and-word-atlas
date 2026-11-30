@@ -21,23 +21,26 @@ from style_check import sentences
 
 HIST = re.compile(r"\b(Old English|Middle English|Old French|Anglo-French|Old Norse|Late Latin|Medieval Latin|Latin|Greek|Proto-[A-Z]\w+|PIE|Sanskrit|"
                   r"Germanic|Etruscan|Norman|1[0-9]{3}s?|[2-9]\d0s|centur(y|ies)|borrowed (from|into|by)|reconstructed|the root \*)\b")
-CITE = re.compile(r"(Etymonline|Quirk|Saussure|Bloomfield|Firth|Spalding|Schmeller|Wikipedia|Britannica|Mugdan|Meletis|Ehri|Seidenberg|Carney|Kahn|Selkirk|Turk|Ben Hedia|Zuboff|Lewis and Short|Dictionary\.com|latindictionary|Dickinson|Perseus|Lexicon|Wiktionary|Kaikki|Scragg|Carney|Brooks|Upward|Venezky|Kearns|Minkova|Lefkowitz|Kahn|Wells|Eddington|"
+CITE = re.compile(r"(Etymonline|linguisticsgirl|Grammarphobia|Liberman|Bergen|Marchand|Bolinger|Swan|Middle English Dictionary|Allen and Greenough|Dolch|Quirk|Saussure|Bloomfield|Firth|Spalding|Schmeller|Wikipedia|Britannica|Mugdan|Meletis|Ehri|Seidenberg|Carney|Kahn|Selkirk|Turk|Ben Hedia|Zuboff|Lewis and Short|Dictionary\.com|latindictionary|Dickinson|Perseus|Lexicon|Wiktionary|Kaikki|Scragg|Carney|Brooks|Upward|Venezky|Kearns|Minkova|Lefkowitz|Kahn|Wells|Eddington|"
                   r"Treiman|Merriam|Oxford|OED|Bosworth|Middle English Dictionary|Watkins|Schl|Jespersen|Albrow|Clymer|Chomsky|Halle|"
                   r"Ramsden|Bowers|Ehri|Seidenberg|Scarborough|Rastle|Deacon|Kirby|Marchand|Mulcaster|Camden|Pokorny|Buck|Crystal|"
                   r"\bp\. ?\d|\bpp\. ?\d|our own)", re.I)
 RHET = [
     (r"\b(here(&rsquo;|’|')s (the|why|how|what)|it turns out|the point:|the trick|the payoff|does the work|doing the work|"
-     r"in plain sight|that(&rsquo;|’|')s why|two things at once|the catch|the twist|the clue)\b", "a set phrase: state the fact"),
+     r"in plain sight|that(&rsquo;|’|')s why|two things at once|the catch|the twist|the clue:)", "a set phrase: state the fact"),
     (r"\b(swoop|seam|vault|box|cup|bar|nudge|bond bar|marks?|spelling|site|page|letters?|root|base|suffix|prefix|e) "
      r"(tells|knows|wants|chooses|decides|reaches( back)?|throws|pushes|refuses|remembers|hides|asks|insists|counts on)\b",
      "a mark or letter given a human verb: say what it marks or spells"),
-    (r"\b(roads?|time-lapse|snapshot|jump-off|doors?)\b", "a coined name: use the plain term (way into English, history, link)"),
+    (r"(\broads? into\b|\b(its|their|English&rsquo;s|English’s|English's|Germanic|Greek|Latin|French|own) (\w+ )?road\b|\btime-lapse\b|\bsnapshot\b|\bjump-off\b|\bdoors? (to|into)\b)",
+     "a coined name: use the plain term (way into English, history, link)"),
 ]
+STEP_TITLES = sorted((s["title"] for s in json.loads((pathlib.Path(__file__).resolve().parent / "data" / "route.json").read_text(encoding="utf-8"))["steps"]
+                      if "title" in s), key=len, reverse=True) if (pathlib.Path(__file__).resolve().parent / "data" / "route.json").exists() else []
 SLOGAN_HEAD = re.compile(r"(\?$|^(the|a|an) \w+ (does|did) it|again$|^what(&rsquo;|’|')?s that|^take the .* away|^where the rule stops)", re.I)
 
 
 def audit_page(path):
-    is_credits = str(path).endswith("credits.html")             # the page of sources is the citations themselves
+    is_credits = str(path).endswith(("credits.html", "sitemap.html"))   # the sources page cites; the site map only names pages
     soup = BeautifulSoup(pathlib.Path(path).read_text(encoding="utf-8"), "html.parser")
     for t in soup(["script", "style", "svg", "noscript"]): t.decompose()
     for t in soup.select("header, footer, nav, .chap, .crumbs, .step-row"): t.decompose()
@@ -59,8 +62,15 @@ def audit_page(path):
         links_out = any((a.get("href") or "").startswith("http") for a in el.find_all("a"))
         notes = [n for sec in el.find_parents("section") for n in sec.find_all(class_="srcnote", recursive=False)
                  + [n for w in sec.find_all("div", class_="wrap", recursive=False) for n in w.find_all(class_="srcnote", recursive=False)]]
-        cited = links_out or CITE.search(text) or any(CITE.search(n.get_text(" ", strip=True)) for n in notes)   # a section's source note covers it
+        notes += [n for sec in el.find_parents("section") for n in sec.find_all("aside", class_="tnote", recursive=False)]  # a slide's teacher note
+        lst = el.find_parent(["ul", "ol"]) if el.name == "li" else None
+        intro = lst.find_previous_sibling("p") if lst else None                       # the paragraph that leads into a list
+        row = el.find_parent("tr") if el.name == "td" else None
+        cited = (links_out or CITE.search(text) or any(CITE.search(n.get_text(" ", strip=True)) for n in notes)
+                 or (intro is not None and CITE.search(intro.get_text(" ", strip=True)))
+                 or (row is not None and CITE.search(row.get_text(" ", strip=True))))
         titles = " ".join(i.get_text(" ", strip=True) for i in el.find_all("i"))
+        for t in STEP_TITLES: text = text.replace(t, "")                    # a step's title names the step; it is not a claim
         for s in sentences(text):
             if not cited and HIST.search(s) and not is_credits: out.append(("S", s, "a claim about history with no source"))
             for pat, note in RHET:

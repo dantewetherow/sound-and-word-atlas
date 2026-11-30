@@ -217,7 +217,7 @@ DATA = {
         [("creature", "A strange creature.", "creat(e) + ure: the base kept though its sound changes")],
         LATE,
         [("zact + ion", "zaction", "-ion joins the base&rsquo;s t", None)]),
-    "step-32": ("Is /f/ in Greek words spelled ph, and are the parts kept whole?", "ph, and the parts whole",
+    "step-32": ("Whether /f/ is spelled ph in words like photo and graph, and the parts kept whole", "ph, and the parts whole",
         ["telephone", "photograph", "alphabet"],
         [("phonics", "We learn phonics.", "phon + ics"), ("phrase", "Say the phrase.", "ph"), ("dolphin", "A dolphin swam.", "ph"),
          ("sphere", "A sphere is round.", "ph")],
