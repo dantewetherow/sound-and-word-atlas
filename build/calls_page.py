@@ -93,6 +93,11 @@ RULED = {
            "John Wells puts it with the more strongly stressed syllable, and with its own part "
            "(<a href=\"https://www.phon.ucl.ac.uk/home/wells/syllabif\">&ldquo;Syllabification and allophony,&rdquo; 1990</a>). "
            "Both describe how words are said. The swoop has another job: it tells a reader how to read the vowel. "
+           "Speakers mostly agree with the rule. In a survey of 4,990 two-syllable words, 82% of responses put one consonant after a "
+           "long vowel in the second syllable, and about 90% split <i>r</i> plus a consonant, as in mor | phic "
+           "(Eddington, Treiman and Elzinga, <a href=\"https://scholarsarchive.byu.edu/facpub/6563\">part I</a> and "
+           "<a href=\"https://scholarsarchive.byu.edu/facpub/6562\">part II</a>, 2013). "
+           "They agree less after a short vowel: 64% wrote the equivalent of ro | bin, where the site writes rob | in. "
            "The marking was changed to morph | ics for an hour on 29 November and put back."),
 }
 # Older calls: status by the call's first field. Default "open".

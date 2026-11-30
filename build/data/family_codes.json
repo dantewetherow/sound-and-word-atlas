@@ -1,7 +1,7 @@
 {
 "experiment": "b.e c.x + | c.p s.e c.r | b.i + | c.m b.e c.nt ; schwa 0 ; schwa 5 ; schwa 7",
 "experience": "b.e c.x + | c.p l.e | c.r b.i + | b.e c.nc e0 ; vault 5>3 ; nudge 8>7 ; schwa 0 ; says 5 ee ; schwa 6",
-"experimental": "b.e c.x + | c.p s.e c.r | b.i + | c.m s.e c.nt + | b.a c.l ; schwa 0 ; schwa 5 ; schwa 9",
+"experimental": "b.e c.x + | c.p s.e c.r | b.i + | c.m s.e c.n | c.t + b.a c.l ; schwa 0 ; schwa 5 ; schwa 10",
 "experiential": "b.e c.x + | c.p l.e | c.r b.i + | s.e c.n | g.ti b.a c.l ; vault 5>3 ; seam 8 ; schwa 0 ; says 5 ee ; schwa 9",
 "expert": "s.e c.x + | c.p r.er c.t",
 "peril": "c.p s.e c.r | b.i c.l ; schwa 3",

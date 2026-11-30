@@ -64,14 +64,26 @@ Parts
      inside one part is a box (happen, lesson). Confirmed 21 November.
 
 Syllables
- 18. The swoop is the reading syllable: it shows the reader what the vowel is doing. After a long vowel, a long team
-     or an r-controlled vowel, one consonant starts the next syllable (ti | ger, ro | bot, tea | cher, mor | phic).
-     After a short stressed vowel the consonant closes the syllable (rob | in, tig | ger with its box). Two consonants
-     split (ac | tive) unless they are one unit. A seam doesn't move the break (rule 15): mor | ph + ic, for | m + ing.
-     Ruled 29 November 2026, after Dante's question about legomorphics (calls B5). Phoneticians differ on where an
-     English syllable ends: Kahn (1976) puts such a consonant in both syllables in ordinary speech, and Wells (1990)
-     puts it with the stressed one. The rule follows what the swoop is for. Not yet ruled: a long vowel before two
-     consonants that end a base (old + er, kind + er, child + ish), which the rule-made codes break at the seam.
+ 18. The swoop is the reading syllable: it shows the reader what the vowel is doing.
+     a. After a long vowel, a long team or an r-controlled vowel, one consonant starts the next syllable (ti | ger,
+        ro | bot, tea | cher, mor | phic).
+     b. After a short stressed vowel the consonant closes the syllable (rob | in, tig | ger with its box).
+     c. Two consonants split (ac | tive, ol | der) unless they are one unit.
+     d. A suffix seam never moves the break (rule 15): tea | ch + er, for | m + ing, mor | ph + ic, ol | d + er.
+     e. A prefix seam is a break, even after a short vowel: pro | duct, re | collect.
+     f. A compound seam is a break: week | end, with | out.
+     Ruled 29 November 2026, after Dante's question about legomorphics (calls B5), and checked against Eddington,
+     Treiman and Elzinga's survey, in which about 22 American speakers divided each of 4,990 two-syllable words, shown
+     in writing (Journal of Quantitative Linguistics 20, 2013, parts I and II). Share of their responses that agree:
+     a, 82%; d with one consonant, 63%; c, 79%, and about 90% when the first consonant is r, l or a nasal; a base
+     kept whole before a suffix (old | er), only 16%; e, 90 to 95%; f, 74 to 94%. Rule b is the one most speakers
+     don't follow: after a short vowel 64% still put the consonant in the second syllable. The short vowel does pull
+     it back (from 82%), the survey had no way to answer "both", and no English word ends in a short stressed vowel.
+     The site keeps b because it is what the swoop tells a reader: a closed syllable, a short vowel.
+     Phoneticians also differ: Kahn (1976) puts such a consonant in both syllables in ordinary speech, and Wells
+     (1990) puts it with the stressed one.
+     Not yet ruled: two consonants in a box before a suffix (jump + ing, help + ing, act + ing), which break at the
+     seam so the box stays one unit; by c and d they would split (jum | ping).
 
 What the check does. Rules 1, 5, 13 and 14 (for c) are tested on every code. Rules 15 and 16 are tested wherever a
 family page gives the word sum. Rule 18 is tested, on every code, for a long or r-controlled vowel followed by one
