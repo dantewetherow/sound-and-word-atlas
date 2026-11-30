@@ -21,7 +21,7 @@ from style_check import sentences
 
 HIST = re.compile(r"\b(Old English|Middle English|Old French|Anglo-French|Old Norse|Late Latin|Medieval Latin|Latin|Greek|Proto-[A-Z]\w+|PIE|Sanskrit|"
                   r"Germanic|Etruscan|Norman|1[0-9]{3}s?|[2-9]\d0s|centur(y|ies)|borrowed|reconstructed|the root \*)\b")
-CITE = re.compile(r"(Etymonline|Lewis and Short|Dictionary\.com|latindictionary|Dickinson|Perseus|Lexicon|Wiktionary|Kaikki|Scragg|Carney|Brooks|Upward|Venezky|Kearns|Minkova|Lefkowitz|Kahn|Wells|Eddington|"
+CITE = re.compile(r"(Etymonline|Quirk|Saussure|Bloomfield|Firth|Spalding|Schmeller|Wikipedia|Britannica|Mugdan|Meletis|Ehri|Seidenberg|Carney|Kahn|Selkirk|Turk|Ben Hedia|Zuboff|Lewis and Short|Dictionary\.com|latindictionary|Dickinson|Perseus|Lexicon|Wiktionary|Kaikki|Scragg|Carney|Brooks|Upward|Venezky|Kearns|Minkova|Lefkowitz|Kahn|Wells|Eddington|"
                   r"Treiman|Merriam|Oxford|OED|Bosworth|Middle English Dictionary|Watkins|Schl|Jespersen|Albrow|Clymer|Chomsky|Halle|"
                   r"Ramsden|Bowers|Ehri|Seidenberg|Scarborough|Rastle|Deacon|Kirby|Marchand|Mulcaster|Camden|Pokorny|Buck|Crystal|"
                   r"\bp\. ?\d|\bpp\. ?\d|our own)", re.I)

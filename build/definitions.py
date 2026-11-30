@@ -83,21 +83,19 @@ STUDY = [   # words for studying language, each with an everyday word to stand i
     ("synchronic", "adjective",
      "Looking at a language as it is at one time, the way it's used now, without its history. A synchronic reading of "
      "<i class=\"nw\">-ion</i> asks what the ending does in the words in use today: <i>action</i>, <i>notation</i>, "
-     "<i>explanation</i>. In everyday words, a <b>snapshot</b>.",
-     "Adopted from Ferdinand de Saussure, whose <i>Course in General Linguistics</i> (1916) set it against diachronic. From "
-     "Greek <i>syn</i>, &ldquo;together,&rdquo; and <i>khronos</i>, &ldquo;time&rdquo;: belonging to the same time."),
+     "<i>explanation</i>. In everyday words: a view of one moment.",
+     "Adopted from Ferdinand de Saussure, whose <i>Course in General Linguistics</i> (1916) set it against diachronic. "
+     "Merriam-Webster gives this sense as borrowed from French <i>synchronique</i>."),
     ("diachronic", "adjective",
      "Looking at a language through time, at how its words, sounds and spellings have changed. A diachronic reading of "
-     "<i>before</i> finds Old English <i>beforan</i>, where <i>be</i>, &ldquo;by,&rdquo; was joined to <i>foran</i>, "
-     "&ldquo;from the front,&rdquo; and finds <i>for</i> and <i>fore</i> growing from one root. In everyday words, a "
-     "<b>time-lapse</b>.",
-     "Adopted from Ferdinand de Saussure, as synchronic is. From Greek <i>dia</i>, &ldquo;through,&rdquo; and "
-     "<i>khronos</i>, &ldquo;time.&rdquo;"),
+     "<i>before</i> finds Old English <i>beforan</i>, &ldquo;in the front&rdquo;: <i>be</i>, &ldquo;at, by&rdquo;, with a form of "
+     "<i>fore</i> (Watkins 1985, <i>per</i>1). In everyday words: a view through time.",
+     "Adopted from Ferdinand de Saussure, as synchronic is."),
     ("free", "adjective",
      "Said of a morpheme that can be a word on its own: <i>fun</i> in <i>funny</i>, <i>sun</i> in <i>sunny</i>. A seam "
      "after a free base is easy to see. In everyday words, it <b>stands alone</b>.",
-     "Adopted from Leonard Bloomfield, whose <i>Language</i> (1933) set free forms, which can be said alone, against "
-     "bound forms, which can&rsquo;t."),
+     "Adopted from Leonard Bloomfield, &ldquo;A Set of Postulates for the Science of Language&rdquo; (<i>Language</i> 2, 1926), "
+     "definition 10: free forms can be said alone, and bound forms can&rsquo;t."),
     ("bound", "adjective",
      "Said of a morpheme that is never a word on its own: endings like <i class=\"nw\">-y</i> and <i class=\"nw\">-ness</i>, "
      "and bases that have stopped being said alone, like <i>hap</i> in <i>happy</i> and <i>mishap</i>. A family of words "
@@ -114,7 +112,8 @@ STUDY = [   # words for studying language, each with an everyday word to stand i
      "sn- in <i>sniff</i>, <i>snout</i> and <i>sneeze</i> (the nose). It isn&rsquo;t a morpheme, since the rest of the "
      "word means nothing on its own, and it isn&rsquo;t a rule: <i>glove</i> and <i>snow</i> have the letters and not the "
      "meaning. See <a href=\"lists/phonesthemes.html\">Sound and meaning</a> and the <a href=\"studies/phonesthemes.html\">word study</a>.",
-     "Coined by J. R. Firth (<i>Speech</i>, 1930), from Greek <i>ph&omacr;n&emacr;</i>, sound, and <i>aisth&emacr;ma</i>, what is felt."),
+     "Coined by J. R. Firth (<i>Speech</i>, 1930), from Greek <i>ph&omacr;n&emacr;</i>, sound, and <i>aisth&emacr;ma</i>, perception "
+     "(<a href=\"https://en.wikipedia.org/wiki/Phonestheme\">Wikipedia, Phonestheme</a>)."),
 ]
 
 EXTRA_MARKS = [   # marks the legend doesn't list on its own
@@ -140,8 +139,10 @@ def system_rows():
     ring_of = {f: u for u, f, _ in S.RINGS if f}; ring_of[S.BESIDE[1]] = S.BESIDE[0]
     rows = []
     for k in order:
-        term, pos, what, fits, _, hist, _ = S.ENTRIES[k]
+        term, pos, what, fits, _, hist, srcs = S.ENTRIES[k]
         at = S.slug(ring_of.get(k, k))
+        if hist and srcs:                                    # the sources travel with the history (30 November 2026)
+            hist += " Sources: " + "; ".join(f'<a href="{u}">{t}</a>' for t, u in srcs) + "."
         rows.append((term, pos, f'{what} <a href="system.html#{at}">On the rings</a>.', hist))
     return rows
 
@@ -202,16 +203,16 @@ def write(OUT, page, header, footer, svg_of, KEY, LW):
 <li>Having to do with legomorphs: the sounds, meaningful parts, and changes in spelling or sound that words are gathered from. <span class="eg">A legomorphic reading of <i>notation</i> finds the <i>e</i> of <i>note</i> dropped at the seam and its job passed to the <i>a</i> of <i class="nw">-ate</i>.</span></li>
 <li>Having to do with legomorphics, the joining of a language's systems through speaking, reading and writing. <span class="eg">Legomorphic Notation; legomorphic teaching.</span></li>
 </ol>
-<p class="ety"><b>Origin.</b> From <i>legō</i>, a verb Greek and Latin both inherited from the root <a href="roots/leg.html">*leg-</a>, to gather. Greek λέγω (<i>légō</i>) is &ldquo;I gather, I pick out,&rdquo; and so &ldquo;I count, I tell, I say&rdquo;: the speaker&rsquo;s sense. Latin <i>legō</i> is &ldquo;I gather, I choose, I read&rdquo;: the reader&rsquo;s sense. In both, the <i class="nw">-ō</i> is the ending for &ldquo;I,&rdquo; so <i>lego</i> is <i>leg-ō</i>, &ldquo;gather-I,&rdquo; as Latin <i>veto</i> is &ldquo;I forbid.&rdquo; Then Greek μορφή (<i>morphḗ</i>), &ldquo;form, shape,&rdquo; and <i class="nw">-ic</i>, &ldquo;having to do with,&rdquo; from Greek <i class="nw">-ikós</i> through Latin <i class="nw">-icus</i>. Coined by Dante Wetherow for the notation and the study it names.</p>
-<p class="usage"><b>Not from the toy.</b> The word isn&rsquo;t named for the LEGO brick, though the building fits. The LEGO Group&rsquo;s name is short for the Danish <i>leg godt</i>, &ldquo;play well&rdquo; (<a href="{LEGO_PAGE}">the LEGO Group&rsquo;s history</a>).</p>
-<p class="rel"><b>Related.</b> <a href="#def-legomorph">legomorph</a>, <a href="#def-legomorphics">legomorphics</a>, <a href="#def-legomorphic-notation">Legomorphic Notation</a>. From the same roots: <i>dialogue</i>, <i>lexicon</i>, <i>legible</i>, <i>morpheme</i>. See <a href="about.html#word-h">The word</a> on the About page, and the poets&rsquo; uses of both verbs in <a href="roots/leg.html#lego-h">Leg&omacr; in Latin and in Greek</a>.</p>
+<p class="ety">The word was coined by Dante Wetherow for the notation and the study it names. Its first part is <i>legō</i>, a verb in both Greek and Latin from the root <a href="roots/leg.html">*leg-</a>, to collect (Watkins 1985). Greek λέγω (<i>légō</i>) is &ldquo;I gather, I count, I say&rdquo;. Latin <i>legō</i> is &ldquo;I gather, I choose, I read&rdquo; (Wiktionary). In both, the <i class="nw">-ō</i> is the ending for &ldquo;I&rdquo;, so <i>lego</i> is <i>leg-ō</i>, &ldquo;gather-I&rdquo;, as Latin <i>veto</i> is &ldquo;I forbid&rdquo; (Etymonline, <i>veto</i>). Its second part is Greek μορφή (<i>morphḗ</i>), form (Watkins 1985, <i>merph-</i>), and its ending is <i class="nw">-ic</i>, having to do with.</p>
+<p class="usage">The word isn&rsquo;t named for the LEGO brick, though the building fits. The LEGO Group&rsquo;s name is short for the Danish <i>leg godt</i>, &ldquo;play well&rdquo; (<a href="{LEGO_PAGE}">the LEGO Group&rsquo;s history</a>).</p>
+<p class="rel">Related words: <a href="#def-legomorph">legomorph</a>, <a href="#def-legomorphics">legomorphics</a>, <a href="#def-legomorphic-notation">Legomorphic Notation</a>. From the same roots: <i>dialogue</i>, <i>lexicon</i>, <i>legible</i>, <i>morpheme</i>. See <a href="about.html#word-h">The word</a> on the About page, and the poets&rsquo; uses of both verbs in <a href="roots/leg.html#lego-h">Leg&omacr; in Latin and in Greek</a>.</p>
 </article>
 
 <dl class="defs">
 <div class="def" id="def-legomorph"><dt>legomorph <span class="pos">noun</span> <span class="pron">/ˈlɛɡoʊˌmɔrf/</span></dt>
 <dd><ol class="senses">
 <li>A phoneme, a morpheme, or a transformation in spelling or sound: the pieces and changes a word is gathered from, and so the things the notation marks. <span class="eg">In <i>note</i> the legomorphs are its three phonemes, its one morpheme, and a transformation: the silent <i>e</i> reaching back to make the <i>o</i> long.</span></li>
-<li>In the grammar of legomorphics, a prime: one of the first categories a sentence is assembled from, such as the actor, the action and the acted-on (Latin <i>primus</i>, first).</li>
+<li>In the grammar of legomorphics, a prime: one of the first categories a sentence is assembled from, such as the actor, the action and the acted-on.</li>
 </ol>
 <figure class="mascot"><div class="pair">{note_marked}<span class="to" aria-hidden="true">&rarr;</span>{note_lifted}</div>
 <figcaption>Note: <i>note</i> with its letters lifted out and the gap they leave closed, so its legomorphs stand on their own. The three circles are its phonemes, and the vault from the silent <i>e</i> in its cone to the bar over the <i>o</i> is its transformation.</figcaption></figure>

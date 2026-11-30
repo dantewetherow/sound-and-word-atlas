@@ -43,8 +43,10 @@ ENTRIES = {
     "phonetics": ("phonetics", "noun",
                   "The study of phones: how the mouth makes them, how they travel through the air, and how the ear takes them in.",
                   None, None,
-                  "From Greek <i>ph&omacr;n&emacr;tikos</i>, of speaking. The International Phonetic Alphabet, first "
-                  "published in 1888, gives each phone one symbol.", []),
+                  "From Greek <i>ph&omacr;n&emacr;tik&oacute;s</i>, of speech. The International Phonetic Alphabet, first "
+                  "published in 1888, gives each phone one symbol.",
+                  [("Merriam-Webster, <i>phonetic</i>", "https://www.merriam-webster.com/dictionary/phonetic"),
+                   ("Wikipedia, History of the International Phonetic Alphabet", "https://en.wikipedia.org/wiki/History_of_the_International_Phonetic_Alphabet")]),
     "phoneme": ("phoneme", "noun",
                 "A speech sound that tells words apart in one language. Change it and the word changes: <i>kit</i> and "
                 "<i>kid</i>. Phonemes are written between slashes: /t/, /d/.",
@@ -102,8 +104,10 @@ ENTRIES = {
              "A unit that can stand alone in speech and in writing. In print it sits between spaces.",
              "A word is one morpheme or several, joined. In a sentence it takes a job.",
              (None, None, "<i>sign</i>, <i>signal</i>, <i>signature</i>: one base, three words."),
-             "Leonard Bloomfield called the word a minimum free form: the smallest form that can be said on its own "
-             "(<i>Language</i>, 1933).", []),
+             "Leonard Bloomfield defined the word as a minimum free form: the smallest form that can be said on its own. "
+             "It is definition 11 of his &ldquo;A Set of Postulates for the Science of Language&rdquo; (1926).",
+             [("Leonard Bloomfield, &ldquo;A Set of Postulates for the Science of Language,&rdquo; <i>Language</i> 2 (1926), pp. 153&ndash;164",
+               "https://pure.mpg.de/pubman/item/item_2282987_2/component/file_2282986/Bloomfield_1926_Set_Postulates.pdf")]),
     "sentence": ("sentence", "noun",
                  "Words put in order to make a claim or ask a question.",
                  "Words take jobs in a sentence: actor, operator, action, acted-on. The order carries meaning the words "
@@ -344,8 +348,9 @@ def write(door_page, X):
             words, mark, cap = ex
             pics = "".join(draw(w, mark) for w in words.split("|")) if words else ""
             out.append(f'<figure>{pics}<figcaption>{cap}</figcaption></figure>')
-        if hist: out.append(f'<p class="hist"><span class="lab">Who named it</span>{hist}</p>')
-        if srcs: out.append('<p class="src">Sources: ' + "; ".join(f'<a href="{u}">{t}</a>' for t, u in srcs) + ".</p>")
+        if hist:                                    # the sources sit inside the paragraph they support (30 November 2026)
+            src = (' <span class="src">Sources: ' + "; ".join(f'<a href="{u}">{t}</a>' for t, u in srcs) + ".</span>") if srcs else ""
+            out.append(f'<p class="hist"><span class="lab">Who named it</span>{hist}{src}</p>')
         return "".join(out)
 
     # ---- three systems, tied (29 November 2026): sign and signal in the middle, each tie lighting the marks that serve it
