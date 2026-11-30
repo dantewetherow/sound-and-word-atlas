@@ -107,6 +107,7 @@ ROOT_SRC = {             # a root spelling whose gloss draws on more than its fa
     "pert": W("per-4") + "; Lewis and Short, <i>expertus</i>",
     "duct": W("deuk-") + "; Merriam-Webster, <i>duct</i>",
     "semble": W("sem-1") + "; Etymonline, <i>assemble</i>",
+    "sign": W("sekw-1"), "seal": W("sekw-1") + "; Merriam-Webster, <i>seal</i>", "sig": "Merriam-Webster, <i>seal</i>",
     "hens": W("ghend-") + "; Wiktionary, <i>prehendo</i>", "hend": W("ghend-") + "; Wiktionary, <i>prehendo</i>",
     "prise": "Etymonline, <i>surprise</i>", "prison": W("ghend-") + "; Kaikki, Old French <i>prison</i>",
     "prey": "Etymonline, <i>prey</i>",
@@ -1266,11 +1267,10 @@ ROOTS = [LEG, HAP, DEUK, SEM, MED, LEUK, PER]
 # follow the 12 November ruling (site_codes.py): the g in a cone where it is silent, said and closing the syllable where
 # a Latin ending follows.
 SIGN_ROADS = [
-    ("Latin <i>signum</i>", "a mark, a token; a soldiers&rsquo; standard; a seal", [("silent", "sign")]),
-    ("Latin <i>sign&amacr;re</i>, with a prefix", "to mark: <i>d&emacr;sign&amacr;re</i>, mark out; <i>assign&amacr;re</i>, mark to someone; "
-     "<i>resign&amacr;re</i>, unseal", [("silent", "design, assign, resign"), ("said", "designate")]),
-    ("Latin <i>sign&amacr;lis</i>, <i>sign&amacr;t&umacr;ra</i>, <i>signific&amacr;re</i>", "of a sign; a signing; to make a sign", [("said", "signal, signature, signify")]),
-    ("Latin <i>sigillum</i>, through French <i>seel</i>", "a little sign: a seal", [("seal", "seal")]),
+    ("Latin <i>signum</i>", "an identifying mark, a sign", [("silent", "sign")]),
+    ("Latin <i>signum</i>, with a prefix", "a mark, a sign", [("silent", "design, assign, resign"), ("said", "designate")]),
+    ("Latin <i>signum</i>, with an ending", "a mark, a sign", [("said", "signal, signature, signify")]),
+    ("Latin <i>sigillum</i>, through Anglo-French", "a little sign: a seal", [("seal", "seal")]),
 ]
 SIGN_CLUSTERS = [
     {"key": "silent", "label": "sign, g silent", "spells": ["sign"], "head": "the g kept but not said",
@@ -1286,7 +1286,7 @@ SIGN_CLUSTERS = [
          [("resign", ["re-", "sign"], "unseal, sign back: give up a job"), ("consign", ["con-", "sign"], "seal with: hand over to be kept or sent")],
      ]},
     {"key": "said", "label": "sign, g said", "spells": ["sign"], "head": "the g said",
-     "road": "<i>sign</i> with a Latin ending after it: the g closes the syllable, sig, and the i is short",
+     "road": "<i>sign</i> before <i>-al</i>, <i>-ature</i>, <i>-ify</i> and <i>-ate</i>: the g closes the syllable, sig, and the i is short",
      "note": "Here the g is heard: sig-nal, sig-na-ture, sig-ni-fy. These are the words that keep the g in <i>sign</i>. Take it out of "
              "<i>sign</i> and the family no longer looks like one.",
      "groups": [
@@ -1299,9 +1299,9 @@ SIGN_CLUSTERS = [
          [("signet", ["sign", "-et"], "a small seal, often on a ring"), ("insignia", ["in-", "sign", "-ia"], "badges and marks of rank")],
      ]},
     {"key": "seal", "label": "seal, sig", "spells": ["seal", "sig"], "head": "a little sign",
-     "road": "Latin <i>sigillum</i>, a little sign, a seal",
-     "note": "<i>Seal</i> lost the g in French, where <i>sigillum</i> became <i>seel</i>; English took the word "
-             "without it. <i>Sigil</i> came straight from Latin and kept the g, soft before the i.",
+     "road": "Latin <i>sigillum</i>, a seal, a diminutive of <i>signum</i> (Merriam-Webster, <i>seal</i>)",
+     "note": "<i>Seal</i> has no g: it came through Anglo-French <i>seal</i>, <i>sel</i> (Merriam-Webster). "
+             "<i>Sigil</i> keeps the g, soft before the i.",
      "groups": [
          [("seal", ["seal"], "a little sign pressed into wax; to close tight")],
          [("sigil", None, "a seal or a sign said to have power, in old books and stories", "sig")],
@@ -1318,16 +1318,21 @@ PARTS.update({
     "-i": "a connecting vowel, joining a base to an ending that starts with a consonant",
 })
 ROOT_PARTS.update({
-    "sign": "a mark: Latin <i>signum</i>; in verbs, <i>sign&amacr;re</i>, to mark",
-    "seal": "a little sign: Latin <i>sigillum</i>, worn down in French to <i>seel</i>",
+    "sign": "a mark: Latin <i>signum</i>, an identifying mark",
+    "seal": "a little sign: Latin <i>sigillum</i>, through Anglo-French <i>seal</i>",
     "sig": "a little sign: Latin <i>sigillum</i>",
 })
 SIGN = {
     "slug": "sign", "root": "sign", "gloss": "a mark", "kind": "a base family",
     "h1_s": "sign means &lsquo;a mark&rsquo;",
-    "lead": "A mark, a token. Latin <i>signum</i> was a mark, a sign, a seal, and the standard soldiers followed into battle. English borrowed it again and again. Its spelling keeps a letter that <i>sign</i> doesn&rsquo;t sound: the g, heard in <i>signal</i> and <i>signature</i>. It&rsquo;s the classic example of English spelling keeping a part the same when its sound changes.",
+    "lead": "Latin <i>signum</i> meant an identifying mark, a sign. Watkins 1985 traces it to <i>*sekw-</i>, to follow: a "
+            "&lsquo;standard that one follows&rsquo;. The spelling of <i>sign</i> keeps a letter it does not sound: the g, heard in "
+            "<i>signal</i> and <i>signature</i>. It is the usual first example of English spelling keeping a part the same when its sound changes.",
+    "cite": "Forms and meanings in the headings: Watkins 1985, <i>sekw-1</i>, except where another source is named.",
     "drawn": ("sign", "sign, marked: the g in its cone"),
-    "sources": [("Indo-European Lexicon, seku̯- (Linguistics Research Center, University of Texas at Austin), which follows Pokorny: Latin <i>signum</i> under to follow", "https://lrc.la.utexas.edu/lex/master/1673"),
+    "sources": [WSRC("sekw-1", ": Latin <i>signum</i>, identifying mark"),
+                ("Merriam-Webster, <i>seal</i>: Anglo-French <i>seal</i>, <i>sel</i>, from Latin <i>sigillum</i>, a diminutive of <i>signum</i>", "https://www.merriam-webster.com/dictionary/SEAL"),
+                ("Indo-European Lexicon, seku̯- (Linguistics Research Center, University of Texas at Austin), which follows Pokorny: Latin <i>signum</i> under to follow", "https://lrc.la.utexas.edu/lex/master/1673"),
                 ("Wiktionary, Proto-Italic *seknom, after Michiel de Vaan, <i>Etymological Dictionary of Latin and the other Italic Languages</i> (Brill, 2008), p. 563: from *sek-, to cut", "https://en.wiktionary.com/wiki/Reconstruction:Proto-Italic/seknom"),
                 ("&ldquo;On the etymology of Latin <i>signum</i> and its Sabellic counterparts,&rdquo; <i>Journal of Latin Linguistics</i> (2025): for to follow, against to cut", "https://www.degruyterbrill.com/document/doi/10.1515/joll-2025-2004/html"),
                 ("Etymonline: <i>sign</i>, <i>signal</i>, <i>signature</i>, <i>design</i>, <i>seal</i> and the rest", "https://www.etymonline.com/search?q=sign"),
@@ -1346,14 +1351,14 @@ SIGN = {
           "Chomsky and Halle used <i>sign</i> and <i>signify</i>, <i>malign</i> and <i>malignant</i>, and <i>paradigm</i> and <i>paradigmatic</i>. Their point: English spelling writes the part, not the sound. Melvyn Ramsden and Pete Bowers made "
           "<i>sign</i> the first word a class takes apart in structured word inquiry. This page follows that tradition."],
          [("sign", "the g in its cone, and a long i"), ("signal", "the g said: sig | nal"), ("design", "de + sign"), ("designate", "des | ig | nate: the g said")]),
-        ("root", "Follow or cut?",
-         ["Under Latin <i>signum</i> sits a root that scholars still argue about. Pokorny, and the Indo-European Lexicon after him, "
-          "put it with <i>*sekw-</i>, to follow: a sign as the standard soldiers followed. Michiel de Vaan&rsquo;s Latin dictionary "
+        ("root", "The root under signum: follow or cut",
+         ["Scholars disagree about the root under Latin <i>signum</i>. Pokorny, the Indo-European Lexicon and Watkins 1985 "
+          "put it with <i>*sekw-</i>, to follow: a sign as a standard one follows. Michiel de Vaan&rsquo;s Latin dictionary "
           "(2008) puts it with <i>*sek-</i>, to cut: a sign as a mark cut into something. A study in the <i>Journal of Latin "
           "Linguistics</i> (2025) argues for follow again, on the sounds of <i>signum</i>&rsquo;s cousins in Oscan.",
-          "The family on this page doesn&rsquo;t depend on the answer: every word in it is built on <i>sign</i>, a mark. That&rsquo;s "
-          "why it is a base family here and not a root family. If follow is right, <i>sign</i> is a cousin of <i>sequence</i>, "
-          "<i>second</i> and <i>pursue</i>."], []),
+          "The family on this page does not depend on the answer: every word in it is built on <i>sign</i>, a mark. For that "
+          "reason this page treats sign as a base, not a root. If follow is right, <i>sign</i> shares a root with <i>sequence</i>, "
+          "<i>second</i> and <i>pursue</i> (Watkins 1985, <i>sekw-1</i>)."], []),
         ("saussure", "Signifier and signified",
          ["Ferdinand de Saussure built modern linguistics on this word. A linguistic sign, he said, has two sides, joined like the two sides of a sheet of paper. One is the <i>signifier</i>, the sound pattern; the other is the <i>signified</i>, the idea. His French "
           "words were <i>signifiant</i> and <i>signifi&eacute;</i>, the present and past forms of <i>signifier</i>, to signify.",
@@ -1368,9 +1373,8 @@ SIGN = {
                 "It stays so the words look like one family: sign, signal, signature, design.",
                 "When the g is silent, the i spells its name: s<b>i</b>gn, like f<b>i</b>nd.",
                 "A <b>seal</b> was a little sign pressed into wax. It lost its g long ago."],
-    "uc": "the family follows the Indo-European Lexicon and Etymonline&rsquo;s entries; Etymonline&rsquo;s own pages weren&rsquo;t "
-          "reachable on 20 November 2026, so its link here is a search. The root is debated (see Follow or cut?). Next: check each "
-          "word against Etymonline, and the marks of <i>significant</i> and <i>signatory</i>.",
+    "uc": "the headings and notes were checked against Watkins 1985, <i>sekw-1</i>, and Merriam-Webster on 30 November 2026. "
+          "The root is debated (see The root under signum). Next: the marks of <i>significant</i> and <i>signatory</i>.",
     "label": "Base family: sign",
     "desc": "The base sign, a mark, and its family: why sign keeps a g that signal and signature say, with design, assign, resign, designate, signify, significant and seal.",
 }

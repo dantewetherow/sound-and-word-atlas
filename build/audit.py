@@ -42,6 +42,10 @@ def audit_page(path):
     for t in soup.select("header, footer, nav, .chap, .crumbs, .step-row"): t.decompose()
     out = []
     main = soup.find("main") or soup
+    for h in main.find_all("h2"):                          # a Sources section is the citations themselves
+        if h.get_text(strip=True) in ("Sources", "Sources and further reading"):
+            sec = h.find_parent("section")
+            if sec: sec.decompose()
     for h in main.find_all(["h1", "h2", "h3"]):
         t = h.get_text(" ", strip=True)
         if SLOGAN_HEAD.search(t): out.append(("Q", t, "describe what is under the heading"))
