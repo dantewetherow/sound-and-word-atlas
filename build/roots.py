@@ -465,10 +465,11 @@ LEG = {
 HAP = {
     "slug": "hap", "root": "hap", "gloss": "chance, luck", "kind": "a base family",
     "h1_s": "hap means &lsquo;luck&rsquo;",
-    "lead": "Chance, luck. English took <i>hap</i> from Old Norse <i>happ</i> around 1200. It&rsquo;s rarely said on its own now, but it is still in <i>happy</i>, <i>happen</i> and <i>mishap</i>. The Indo-European Lexicon traces it back to a root <i>*kob-</i>, to fit, to fare well. Its spelling shows how it joins: <b>happ</b> "
+    "lead": "Chance, luck. English took <i>hap</i> from Old Norse <i>happ</i> around 1200. It&rsquo;s rarely said on its own now, but it is still in <i>happy</i>, <i>happen</i> and <i>mishap</i>. The Indo-European Lexicon and Watkins 1985 trace it to a root <i>*kob-</i>; Watkins glosses it to suit, to fit, to succeed. Its spelling shows how it joins: <b>happ</b> "
             "before a vowel, <b>hap</b> everywhere else.",
     "drawn": ("happy", "happy, marked: happ + y"),
-    "sources": [("Etymonline: <i>hap</i>, <i>happy</i>, <i>happen</i>, <i>mishap</i>, <i>haphazard</i>, <i>perhaps</i> and the rest", "https://www.etymonline.com/search?q=hap"),
+    "sources": [WSRC("kob-", ": Old Norse <i>happ</i>, chance, good luck"),
+                ("Etymonline: <i>hap</i>, <i>happy</i>, <i>happen</i>, <i>mishap</i>, <i>haphazard</i>, <i>perhaps</i> and the rest", "https://www.etymonline.com/search?q=hap"),
                 ("Indo-European Lexicon, kob- (Linguistics Research Center, University of Texas at Austin)", "https://lrc.la.utexas.edu/lex/master/0991"),
                 ("Edward Carney, <i>A Survey of English Spelling</i> (Routledge, 1994): <i>chubby</i>, <i>shabby</i> and "
                  "<i>happy</i>, pp. 1&ndash;3, and the spellings of /p/, p. 16",
@@ -519,12 +520,12 @@ HAP = {
          [("mishap", "s + h, not sh"), ("haphazard", "p + h, not ph")]),
         ("meant", "What happy meant",
          ["<i>Happy</i> is hap + y: having hap. Its first meaning, in the late 1300s, was lucky, favoured by fortune, and the "
-          "sense of glad came in the same century. <i>Lucky</i>, luck + y, is built the same way, and means now what "
+          "sense of glad came in the same century (Etymonline, <i>happy</i>). <i>Lucky</i>, luck + y, is built the same way, and means now what "
           "<i>happy</i> meant then. The y is the ending of <i>sunny</i> and <i>funny</i>: having, or full of, what the base "
           "names. Read without hap, <i>happy</i> means being in a happy state, which goes in a circle. With hap, it means "
           "having luck."], []),
-        ("double", "Does the double p show the seam?",
-         ["Not on its own. A double keeps a short vowel short whether or not there&rsquo;s a join: <i>rabbit</i> and "
+        ("double", "What the double p shows",
+         ["The double p alone does not show the seam. A double keeps a short vowel short whether or not there&rsquo;s a join: <i>rabbit</i> and "
           "<a href=\"leg.html#w-lesson\"><i>lesson</i></a> double with nothing to join. Carney counts <i>happy</i> among the ordinary doubles, with <i>hobby</i>, <i>silly</i> and <i>merry</i>. He notes that <i>chubby</i> and <i>shabby</i> have a seam inside, but you needn&rsquo;t know it to explain their doubles. What shows the seam is the family: the same hap, with "
           "the same meaning, in <i>hapless</i> and <i>mishap</i>, where nothing doubles. <i>Fun</i> is "
           "<a href=\"../definitions.html#def-free\">free</a>, a word on its own, so the seam in <i>funny</i> is easy to see. <i>Hap</i> is <a href=\"../definitions.html#def-bound\">bound</a> now, so its relatives show the seam: <i>hapless</i> and <i>mishap</i>.",
@@ -533,8 +534,8 @@ HAP = {
     ],
     "students": ["happy", "happen", "mishap", "perhaps"],
     "s_lead": "These words come from <b>hap</b>. It is an old word for luck.",
-    "uc": "the family follows Etymonline and the Indo-European Lexicon, which cites Watkins. Next: check it against "
-          "Watkins&rsquo;s entry for <i>*kob-</i>, as for <i>*leg-</i>.",
+    "uc": "the family follows Etymonline and the Indo-European Lexicon. On 30 November 2026 it was checked against Watkins 1985, "
+          "<i>kob-</i>, which lists <i>hap</i>, <i>happen</i>, <i>happy</i>, <i>hapless</i> and <i>mishap</i> under Old Norse <i>happ</i>.",
     "label": "Base family: hap",
     "desc": "The base hap, chance or luck, and its family: happy, happen, mishap and haphazard, and why happy has two p's and mishap one.",
 }

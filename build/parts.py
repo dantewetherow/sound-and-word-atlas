@@ -79,7 +79,7 @@ FAMILY_LESSONS = [
     ("The c inside lux", "roots/leuk.html#lux-h", "*leuk-: lux, lucid"),
     ("Two lights", "roots/leuk.html#two-h", "*leuk-: light, light"),
     ("Accommodate: two doubles, two joins", "roots/med.html#accommodate-h", "*med-"),
-    ("Does the double p show the seam?", "roots/hap.html#double-h", "hap: happy"),
+    ("What the double p shows", "roots/hap.html#double-h", "hap: happy"),
     ("Letter pairs the seam splits", "roots/hap.html#pairs-h", "hap: mishap, haphazard"),
     ("Lig or lect?", "roots/leg.html#c-lig", "*leg-: eligible, elect"),
 ]
