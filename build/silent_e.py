@@ -17,6 +17,7 @@ Built from the four books, checked page by page, and from open sources:
   after Jespersen, Milton's mee, pp. 131-33; Table 21, e-marked spellings as a share of each vowel's spellings, p. 156;
   final v, Albrow's -ve as the doubled v, "not a particularly effective spelling", fave, Dave, serve, valve, pp. 230-31;
   rule E.2, final e an empty letter, 98 per cent in words and 89 in names, pp. 307-8.
+  Brooks p. 33: <ne> in done, none, gone redundant for sound; without it done, none would read as don, non- (30 November 2026).
 - Greg Brooks, Dictionary of the British English Spelling System (Open Book Publishers, 2015, CC BY): defers history to
   Upward and Davidson and Crystal, p. 3; split digraphs, section 1.8, pp. 6-7; the tacit rule, the 1,000 and 700 counts,
   Dewey, few words where e does both jobs, the "unclear" plurals, section 3.7.7, pp. 79-81; dual-functioning e, section
@@ -91,7 +92,8 @@ def write(door_page, X):
         ("Marks final stress in some French loanwords", "<i>giraffe</i>, <i>gazelle</i>, <i>cassette</i>, <i>brunette</i>", "Carney, pp. 43, 130."),
         ("Gives a one-syllable content word a third letter", "<i>bye</i> (compare <i>by</i>), <i>bee</i> (compare <i>be</i>), <i>toe</i>, <i>rue</i>",
          "Content words usually have at least three letters. Function words can have fewer (Carney, pp. 131&ndash;33, after Jespersen 1909)."),
-        ("No function", "<i>done</i>, <i>gone</i>, <i>doctrine</i>", "These remain from the period of inconsistent use (Scragg, p. 80)."),
+        ("No effect on pronunciation; keeps some words distinct in writing", "<i>done</i>, <i>none</i>, <i>gone</i>, <i>doctrine</i>",
+         "Scragg lists these as left over from the 1500s, when final e was added to most words (p. 80). Brooks notes that without the e, <i>done</i> and <i>none</i> would be spelled like <i>don</i> and the prefix <i>non-</i> (p. 33)."),
     ])
     endings = table(["Rule", "Examples"], [
         ("Drop the e before a suffix that begins with a vowel.", "<i>mate</i>, <i>mated</i>, <i>mating</i>. A short vowel is shown by a doubled consonant: <i>mat</i>, <i>matted</i>, <i>matting</i>."),
