@@ -104,6 +104,11 @@ ROOT_SRC = {             # a root spelling whose gloss draws on more than its fa
     "spic": W("spek-") + "; Wiktionary, <i>pr&omacr;spici&omacr;</i>",
     "spice": "Wiktionary, <i>spice</i>",
     "pert": W("per-4") + "; Lewis and Short, <i>expertus</i>",
+    "duct": W("deuk-") + "; Merriam-Webster, <i>duct</i>",
+    "duc": W("deuk-") + "; Merriam-Webster, <i>duke</i>",
+    "duke": "Merriam-Webster, <i>duke</i>",
+    "duit": "Merriam-Webster, <i>conduit</i>",
+    "due": "Etymonline, <i>subdue</i>",
     "leuk": "Etymonline, <i>*leuk-</i>", "leuko": "Etymonline, <i>*leuk-</i>",
     "au": W("awi-"), "tele": W("kwel-2"), "micro": W("sme-"),
     "legis": "Merriam-Webster, <i>legislator</i>",
@@ -529,14 +534,14 @@ ROOTS = [LEG, HAP]
 # carries two lessons: duce and duct take turns, as lig and lect do; and stress tells the verb from the noun
 # (proDUCE, PROduce), which the marks show only through the weak vowel, since the notation has no stress mark.
 DEUK_ROADS = [
-    ("Latin <i>d&umacr;cere</i>", "to lead, to draw along", [("duce", "duce"), ("duct", "duct")]),
-    ("Latin <i>&emacr;duc&amacr;re</i>", "to bring up, to rear: a verb beside <i>&emacr;d&umacr;cere</i>, to lead out", [("duc", "duc")]),
-    ("Latin <i>dux</i>, <i>ducis</i>, and French", "a leader; and Latin words worn down in French", [("french", "duke, duch, duit, due")]),
-    ("Old English <i>togian</i>, <i>t&emacr;on</i>", "to pull, to draw", [("germanic", "tow, tug, tie, team")]),
+    ("Latin <i>d&umacr;cere</i>", "to lead", [("duce", "duce"), ("duct", "duct")]),
+    ("Latin <i>&emacr;duc&amacr;re</i>", "to lead out, to bring up", [("duc", "duc")]),
+    ("Latin <i>d&umacr;cere</i> and <i>dux</i>, through French", "to lead; a leader", [("french", "duke, duch, duit, due")]),
+    ("Old English <i>t&emacr;on</i>, <i>togian</i>, <i>t&imacr;gan</i>, <i>t&emacr;am</i>", "to pull, to drag, to bind; a family", [("germanic", "tow, tug, tie, team")]),
 ]
 DEUK_CLUSTERS = [
     {"key": "duce", "label": "duce", "spells": ["duce"], "head": "lead",
-     "road": "Latin <i>d&umacr;cere</i>, to lead, in its present form, after a prefix that says which way",
+     "road": "Latin <i>d&umacr;cere</i>, to lead, after a prefix",
      "note": "The final e does two jobs at once: it sends the vault that makes the u long (<a href=\"../steps/09.html\">step 9</a>) and it "
              "nudges the c soft (<a href=\"../steps/10.html\">step 10</a>). Before a vowel suffix the e drops and the suffix&rsquo;s vowel "
              "takes over both jobs: <i>producer</i>, <i>reducible</i>, <i>conducive</i>.",
@@ -556,9 +561,9 @@ DEUK_CLUSTERS = [
           ("transducer", ["trans-", "duc(e)", "-er"], "a device that carries energy across from one form to another", "duc")],
      ]},
     {"key": "duct", "label": "duct", "spells": ["duct"], "head": "led",
-     "road": "Latin <i>ductus</i>, led, the past form of <i>d&umacr;cere</i>",
-     "note": "Duce and duct take turns, as <a href=\"leg.html#c-lig\">lig and lect</a> do. The verb ends in duce; <i>-ion</i>, <i>-ive</i> and "
-             "<i>-or</i> join Latin&rsquo;s past form, duct: <i>produce</i> and <i>production</i>, <i>reduce</i> and <i>reduction</i>, "
+     "road": "Latin <i>ductus</i>, a leading, from <i>d&umacr;cere</i> (Merriam-Webster, <i>duct</i>)",
+     "note": "Duce and duct appear in the same families, as <a href=\"leg.html#c-lig\">lig and lect</a> do. The verb ends in duce. <i>-ion</i>, <i>-ive</i> and "
+             "<i>-or</i> follow duct: <i>produce</i> and <i>production</i>, <i>reduce</i> and <i>reduction</i>, "
              "<i>induce</i> and <i>induction</i>. A speller who hears <i>duk-shun</i> can write duct + ion: the c is hard because a t "
              "follows it, and <i>ti</i> spells the sh.",
      "groups": [
@@ -581,31 +586,31 @@ DEUK_CLUSTERS = [
          [("seduction", ["se-", "duct", "-ion"], "a leading astray"), ("seductive", ["se-", "duct", "-ive"], "tempting")],
      ]},
     {"key": "duc", "label": "duc", "spells": ["duc"], "head": "bring up",
-     "road": "Latin <i>&emacr;duc&amacr;re</i>, to bring up, to rear, a verb that stands beside <i>&emacr;d&umacr;cere</i>, to lead out",
-     "note": "<i>Educate</i> and <i>educe</i> are closely related: e + duc + ate and e + duce. To educate was first to rear a child. Reading it as leading out what is in the learner came later, and it fits the parts.",
+     "road": "Latin <i>&emacr;duc&amacr;re</i>, to lead out, to bring up",
+     "note": "<i>Educate</i> and <i>educe</i> share their parts: e + duc + ate and e + duce. Watkins 1985 lists both under the root.",
      "groups": [
          [("educate", ["e-", "duc", "-ate"], "bring up, teach"), ("education", ["e-", "duc", "-at(e)", "-ion"], "the bringing up and teaching of the young"),
           ("educator", ["e-", "duc", "-at(e)", "-or"], "one who teaches"),
           ("educational", ["e-", "duc", "-at(e)", "-ion", "-al"], "having to do with teaching")],
      ]},
-    {"key": "french", "label": "duke, duch, duit, due", "spells": ["duke", "duch", "duc", "duit", "due"], "head": "a leader; and words worn down in French",
-     "road": "Latin <i>dux</i>, a leader, became French <i>duc</i>; and Latin <i>conductus</i> and <i>subd&umacr;cere</i> lost letters on "
-             "their way through French",
+    {"key": "french", "label": "duke, duch, duit, due", "spells": ["duke", "duch", "duc", "duit", "due"], "head": "a leader; and words that came through French",
+     "road": "Latin <i>dux</i>, a leader, from <i>d&umacr;cere</i>, became Anglo-French <i>duc</i> (Merriam-Webster, <i>duke</i>). "
+             "<i>Conduit</i> came through Anglo-French from Latin <i>cond&umacr;cere</i> (Merriam-Webster, <i>conduit</i>)",
      "groups": [
          [("duke", ["duke"], "a leader; a noble next below a prince"), ("duchess", ["duch", "-ess"], "a woman of a duke&rsquo;s rank"),
           ("duchy", None, "the land a duke rules", "duch"), ("ducal", ["duc", "-al"], "having to do with a duke")],
-         [("conduit", ["con-", "duit"], "a channel that leads water or wires: <i>conduct</i>, through French")],
-         [("subdue", ["sub-", "due"], "bring under control; its sense was shaped by another Latin verb, <i>subdere</i>, to put under")],
+         [("conduit", ["con-", "duit"], "a channel that leads water or wires")],
+         [("subdue", ["sub-", "due"], "bring under control; Etymonline says its sense was shaped by Latin <i>subdere</i>, to put under")],
      ]},
     {"key": "germanic", "label": "tow, tug, tie, team", "spells": ["tow", "tug", "tie", "team"], "head": "pull: English&rsquo;s own words",
-     "road": "Old English <i>togian</i>, to pull, and its kin, which English inherited and never borrowed. In the Germanic languages "
-             "the root&rsquo;s d became t, so these words start with t where Latin&rsquo;s start with d",
-     "note": "<i>Tug</i> and <i>duct</i> are cousins: one came down through Old English, the other was borrowed from Latin. The "
-             "same change of d to t sets <i>two</i> beside <i>dual</i> and <i>ten</i> beside <i>decimal</i>.",
+     "road": "Old English <i>t&emacr;on</i>, to pull (<i>tug</i>), and <i>togian</i>, to drag (<i>tow</i>). Also <i>t&imacr;gan</i>, "
+             "to bind (<i>tie</i>), and <i>t&emacr;am</i>, a family, a brood (<i>team</i>). English inherited these words; it did not borrow them",
+     "note": "Where a Latin word starts with d, the Old English word from the same root starts with t (Watkins 1985, table of sound "
+             "correspondences). So <i>tug</i> and <i>duct</i> share a root. <i>Two</i> and <i>dual</i> do too, and so do <i>ten</i> and <i>decimal</i>.",
      "groups": [
          [("tow", None, "pull along behind", "tow"), ("tug", None, "pull hard", "tug")],
          [("tie", None, "a cord that draws tight; to fasten with one", "tie")],
-         [("team", None, "animals pulling together in harness; now any group that works together", "team")],
+         [("team", None, "a group that works together; first, animals pulling together in harness", "team")],
      ]},
 ]
 PARTS.update({
@@ -625,22 +630,29 @@ PARTS.update({
 })
 ROOT_PARTS.update({
     "duce": "lead: Latin <i>d&umacr;cere</i>, in its present form",
-    "duct": "led: Latin <i>ductus</i>, the past form of <i>d&umacr;cere</i>",
-    "duc": "lead, bring up: Latin <i>duc-</i>, in <i>&emacr;duc&amacr;re</i>, to bring up, and <i>dux</i>, <i>ducis</i>, a leader",
-    "duke": "a leader: Latin <i>dux</i>, through French <i>duc</i>",
-    "duch": "a leader: French <i>duc</i>, with its c softened before the ending",
-    "duit": "led: Latin <i>ductus</i>, worn down in French",
-    "due": "lead: Latin <i>-d&umacr;cere</i>, worn down in French",
+    "duct": "a leading: Latin <i>ductus</i>, from <i>d&umacr;cere</i>",
+    "duc": "lead, bring up: Latin <i>&emacr;duc&amacr;re</i>, to bring up; and <i>dux</i>, a leader",
+    "duke": "a leader: Anglo-French <i>duc</i>, from Latin <i>dux</i>",
+    "duch": "a leader: <i>duke</i>, spelled duch before <i>-ess</i> and <i>-y</i>",
+    "duit": "lead: from Latin <i>cond&umacr;cere</i>, through Anglo-French",
+    "due": "lead: in <i>subdue</i>, from Latin <i>subd&umacr;cere</i>",
 })
 DEUK = {
     "slug": "deuk", "root": "*deuk-", "gloss": "to lead, to pull", "kind": "a root family",
     "h1_s": "*deuk- means &lsquo;lead&rsquo;",
-    "lead": "To lead, to pull along. Latin made this Proto-Indo-European root into <i>d&umacr;cere</i>, to lead, and with a prefix "
-            "in front it says which way: forth, back, in, out, aside, together. English borrowed the verbs with duce and their "
-            "nouns with duct, and kept its own words from the same root, <i>tow</i> and <i>tug</i>. The family teaches two things: "
-            "why <i>reduce</i> makes <i>reduction</i>, and how stress tells <i>proDUCE</i> from <i>PROduce</i>.",
+    "lead": "A Proto-Indo-European root meaning to lead. Latin has <i>d&umacr;cere</i>, to lead, and English has many words "
+            "built on it with a prefix: <i>produce</i>, <i>reduce</i>, <i>introduce</i>, <i>conduct</i>. Old English had words "
+            "from the same root, the sources of <i>tug</i> and <i>tow</i> (Watkins 1985). The family shows why <i>reduce</i> "
+            "makes <i>reduction</i>, and how stress tells <i>proDUCE</i> from <i>PROduce</i>.",
+    "watkins": "deuk-",
+    "cite": "Forms and meanings in the headings: Watkins 1985, <i>deuk-</i>, except where another source is named.",
     "drawn": ("duct", "duct, marked"),
-    "sources": [("Indo-European Lexicon, deuk- (Linguistics Research Center, University of Texas at Austin), which follows Pokorny: the list this family is drawn from", "https://lrc.la.utexas.edu/lex/master/0355"),
+    "sources": [WSRC("deuk-"),
+                ("Watkins 1985, Table of Indo-European Sound Correspondences: Latin initial d beside Old English initial t", "../credits.html"),
+                ("Merriam-Webster, <i>duct</i>: Latin <i>ductus</i>, act of leading, from <i>d&umacr;cere</i>", "https://www.merriam-webster.com/dictionary/duct"),
+                ("Merriam-Webster, <i>duke</i>: Anglo-French <i>duc</i>, from Latin <i>dux</i>, from <i>d&umacr;cere</i>", "https://www.merriam-webster.com/dictionary/duke"),
+                ("Merriam-Webster, <i>conduit</i>: through Anglo-French, from Latin <i>cond&umacr;cere</i>", "https://merriam-webster.com/dictionary/Conduit"),
+                ("Indo-European Lexicon, deuk- (Linguistics Research Center, University of Texas at Austin), which follows Pokorny: the list this family is drawn from", "https://lrc.la.utexas.edu/lex/master/0355"),
                 ("Etymonline, *deuk-", "https://www.etymonline.com/word/%2Adeuk-"),
                 ("Etymonline: <i>produce</i>, verb and noun", "https://www.etymonline.com/search?q=produce"),
                 ("Etymonline: <i>educate</i>, from Latin <i>educare</i>", "https://www.etymonline.com/search?q=educate"),
@@ -651,7 +663,7 @@ DEUK = {
         ("stress", "Stress tells the verb from the noun",
          ["<i>Produce</i> is two words with one spelling. The verb is pro<b>DUCE</b>: farms produce food. The noun is "
           "<b>PRO</b>duce: the food itself. <i>Conduct</i> works the same way: to con<b>DUCT</b> a band, but good <b>CON</b>duct. "
-          "The verb keeps the stress where Latin had it, on the root. The noun pulls it to the front.",
+          "The verb has the stress on the root. The noun has it on the prefix.",
           "The marks show this only through the first vowel. In the verb the first syllable is said weakly, so its o stays bare. "
           "In the noun it is said in full, so the o takes a long mark. Nothing sends that o a vault: stress makes it long, and "
           "stress isn&rsquo;t a letter. The notation has no mark for stress itself, so the captions use capitals for it. Among the marks, only the &#601; of a weak vowel shows it.",
@@ -665,14 +677,14 @@ DEUK = {
          ["Some suffixes decide where the stress falls. Before <i>-ion</i> it lands on the syllable just ahead of the suffix: "
           "<b>ED</b>ucate becomes edu<b>CA</b>tion, and pro<b>DUCE</b> becomes pro<b>DUC</b>tion. <i>-ity</i> does the same: "
           "pro<b>DUC</b>tive becomes produc<b>TIV</b>ity. The vowels don&rsquo;t always change with it. The a is long in <b>ED</b>ucate, edu<b>CA</b>tion and <b>ED</b>ucator alike; only the beat moves. The spelling stays the same throughout.",
-          "This is where spelling by parts earns its keep. The sounds shift from word to word, and the parts don&rsquo;t: "
+          "Here the parts help the speller. The sounds change from word to word, and the parts do not: "
           "e + duc + ate, e + duc + at(e) + ion, e + duc + at(e) + or."], []),
     ],
     "students": ["produce", "product", "reduce", "conduct", "educate", "duct", "tug"],
     "s_lead": "These words come from one old word that meant <i>lead</i> or <i>pull</i>.",
-    "uc": "the word list follows the Indo-European Lexicon, which follows Pokorny. It was checked on 10 November 2026 against Etymonline&rsquo;s list for the root, read in a copy of that dictionary. Etymonline doesn&rsquo;t list <i>subdue</i> "
-          "or <i>educe</i>; the Lexicon does. <i>Product</i>, <i>induct</i> and <i>reproduce</i> are in neither list and are here "
-          "as plain kin of <i>produce</i> and <i>induction</i>. The weak vowel took its mark, &#601;, on 21 November 2026. Next: check the list against Watkins, and decide whether stress needs a mark.",
+    "uc": "the headings and notes were checked against Watkins 1985, <i>deuk-</i>, on 30 November 2026, with the other sources named beside them. "
+          "Watkins lists every word here, or the word it is made from, except <i>conduit</i>, which Merriam-Webster traces to <i>cond&umacr;cere</i>. "
+          "The weak vowel took its mark, &#601;, on 21 November 2026. Next: decide whether stress needs a mark.",
     "label": "Root family: *deuk-",
     "desc": "The root *deuk-, to lead, and its family: produce, reduce, conduct, educate, duke and tug, with why reduce makes reduction and how stress tells proDUCE from PROduce.",
 }
