@@ -1428,3 +1428,5 @@ a svg.wk { cursor: inherit; }
 .sy-table { border-collapse: collapse; margin: 10px 0 14px; }
 .sy-table th { text-align: left; font-weight: 500; font-size: 0.76rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--soft); padding: 6px 22px 6px 0; }
 .sy-table td { padding: 7px 22px 7px 0; border-top: 1px solid var(--line); vertical-align: top; }
+
+.srcnote { font-size: 0.85rem; color: var(--soft); margin: 8px 0 0; }

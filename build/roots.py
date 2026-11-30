@@ -2266,23 +2266,24 @@ def clusters_html(R):
             "ids": {w: doors.word_id(w) for c, w, *_ in words}}
     script_data = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     return f"""<section class="about t-only" aria-labelledby="rd-h"><div class="wrap">
-<h2 id="rd-h">How the words came into English</h2>
-<p class="sub">{("The root came into English " + doors.NUMBER[len(R["roads"])].lower() + " ways, each with its own spellings.") if len(R["roads"]) > 1 else "The base came into English one way, with one spelling."} This is the time-lapse, or <a href="../definitions.html#def-diachronic">diachronic</a>, view.{" Pick a spelling to see its words." if len(R["clusters"]) > 1 else ""}</p>
+<h2 id="rd-h">Where the words come from</h2>
+<p class="sub">{("The words came into English by " + doors.NUMBER[len(R["roads"])].lower() + " routes, and each route gave its own spellings.") if len(R["roads"]) > 1 else "The words came into English by one route, with one spelling."} This is the <a href="../definitions.html#def-diachronic">diachronic</a> view: how the words came to be.{" Choose a spelling to see its words." if len(R["clusters"]) > 1 else ""}</p>
 <div class="roads-wrap"><table class="roads"><thead><tr><th>From</th><th>Meaning</th><th>Spellings in English</th></tr></thead><tbody>{roads}</tbody></table></div>
+<p class="srcnote">Forms and meanings: {"; ".join(dict.fromkeys(re.split(r" \(|:|, which|, with|, after", re.sub(r"<[^>]+>", "", t))[0].strip() for t, _ in R.get("sources", [])[:3])) or "see Sources below"}.</p>
 </div></section>
 <section class="about cx" aria-labelledby="fam-h"><div class="wrap">
-<h2 id="fam-h">The family, spelling by spelling</h2>
-<p class="sub t-only">Each word is written as a <a href="../definitions.html#def-word-sum">word sum</a>: the root&rsquo;s spelling in red, the parts that join it on either side. Tap any part to see what it means and which other words carry it. Each word links to its history in Etymonline.</p>
+<h2 id="fam-h">The words, by spelling of the root</h2>
+<p class="sub t-only">Each word is shown as a <a href="../definitions.html#def-word-sum">word sum</a>. The root&rsquo;s spelling is in red. Tap a part to see its meaning and the other words that have it. Each word links to its entry in Etymonline.</p>
 <div class="mx-switch t-only" role="radiogroup" aria-label="View"><button type="button" role="radio" aria-checked="true" data-v="sums">Word sums</button><button type="button" role="radio" aria-checked="false" data-v="matrix">Matrix</button></div>
-<p class="sub mx-note t-only">The matrix is Melvyn Ramsden&rsquo;s, as Pete Bowers uses it in structured word inquiry. One base sits in the middle, with the parts found beside it on either side. Build a path left to right, skipping any box, then check whether it makes a word.</p>
+<p class="sub mx-note t-only">This is a word matrix, as used by Melvyn Ramsden and by Pete Bowers in structured word inquiry. The base is in the middle, and the affixes found with it are on either side. Build a word by choosing one item from each box, left to right. Any box can be skipped. Then check whether the result is a word.</p>
 <nav class="cchips" role="tablist" aria-label="The root&rsquo;s spellings">{chips}</nav>
 <div class="cpanels">{"".join(panels)}</div>
 <div class="pcard" hidden aria-live="polite"></div>
 <script type="application/json" id="cx-data">{script_data}</script>
 </div></section>
 {debated}<section class="about t-only" aria-labelledby="pt-h"><div class="wrap">
-<h2 id="pt-h">The parts, and what they mean</h2>
-<p class="sub">Every part in the word sums above, with the words that carry it.</p>
+<h2 id="pt-h">The parts and their meanings</h2>
+<p class="sub">Each part in the word sums above, with the words that have it.</p>
 <div class="pgcols">{gloss(roots, "The root&rsquo;s spellings")}{gloss(pre, "Before the root")}{gloss(suf, "After the root")}{gloss(base, "Other roots") if base else ""}</div>
 </div></section>
 <script>{CX_JS}</script>

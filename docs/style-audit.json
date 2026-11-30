@@ -395,22 +395,10 @@
  ],
  "derivations.html": [
   [
-   "W",
-   "page",
-   "Open this page on the board : the words big, the notes hidden.",
-   "“hidden”: a fact the reader hasn't met: state it"
-  ],
-  [
    "L",
    "page",
-   "The roots will follow Calvert Watkins’s American Heritage Dictionary of Indo-European Roots (3rd ed., 2011), which is built root first and lists the English words from each root, with links to the Indo-European Lexicon of the Linguistics Research Center at the University of Texas at Austin.",
-   "45 words (25 or fewer)"
-  ],
-  [
-   "L",
-   "page",
-   "(Under construction: next, a root page for every root behind the path's words, each citing its source, and a plain meaning for every part of a word.)",
-   "27 words (25 or fewer)"
+   "The site uses the Indo-European Lexicon of the Linguistics Research Center at the University of Texas at Austin, which lists the English words from each root, and Etymonline for the history of single words.",
+   "34 words (25 or fewer)"
   ]
  ],
  "explorations.html": [

@@ -33,7 +33,7 @@ HEADS = {
     "notations": ("The marks", "The marks, and what each one shows.", "Marks"),
     "explorations": ("Explorations", "Words to take apart and build: a family, contractions, ablaut, and f to v.", "Words"),
     "constructions": ("Sentences", "How sentences are built: actors, operators and actions, and the flip from claim to question.", "Sentences"),
-    "derivations": ("Roots and their sources", "Where words come from, and the sources the roots cite.", "Roots"),
+    "derivations": ("Word families", "The root families, grouped by kind of action.", "Roots"),
     "instructions": ("To print and present", "Presentations, word cards and morpheme cards.", None),
     "connections": ("Programs and word lists", "How the path lines up with UFLI Foundations and with the word lists schools already use.", None),
     "explanations": ("Reasons and sources", "Definitions, the notation and its name, and credits.", None),
@@ -73,7 +73,7 @@ PAGES = [
     ("roots/spek.html", "parts", "*spek-: to look", "A root family: special, species and specific; spectacle, inspect and expect; telescope, spy and spice, and the ci that spells sh."),
     ("roots/skribh.html", "parts", "*skribh-: to cut", "A root family: scribe, scribble, describe and prescribe; script, description and manuscript, and why the b becomes p."),
     ("roots/hap.html", "parts", "hap: chance, luck", "A base family: happy, happen, mishap and haphazard, and why happy has two p's and mishap one."),
-    ("derivations.html", "parts", "Roots and their sources", "Where words come from, and the sources the roots cite."),
+    ("derivations.html", "parts", "Word families", "The root families, grouped by kind of action, with sources."),
     ("teachers.html", "teachers", "For teachers", "To print and present, connections to programs, and the reasons and sources."),
     ("constructions.html", "walk", "Sentences", "How sentences are built, and the flip from claim to question."),
     ("gym.html", "walk", "The gymnasium", "A gym for each step: build sentences from the step's words on a balance, a round at a time."),
@@ -398,13 +398,31 @@ def write(OUT, page, header, footer, X):
     X["surprising_words"] = surprising.write(OUT, door_page, X)
     import system_page                                    # the system definitions as rings (27 November 2026)
     system_page.write(door_page, X)
-    door_page("derivations", "Derivations · Sounds and Words, Assembled", "Where words come from, and the sources the roots will cite.", f"""{door_head("derivations")}
-<section class="about"><div class="wrap"><div class="door-tiles"><a class="dtile" href="roots/leg.html"><b>*leg-<span class="t-only">: to gather</span></b><span class="t-only">The first root family: <i>logic</i>, <i>collect</i>, <i>legend</i>, <i>lesson</i>, <i>loyal</i>, and the notation&rsquo;s own name.</span><span class="s-only">gather</span></a><a class="dtile" href="roots/hap.html"><b>hap<span class="t-only">: chance, luck</span></b><span class="t-only">A base family: <i>happy</i>, <i>happen</i>, <i>mishap</i>, <i>hapless</i>, <i>haphazard</i>, <i>perhaps</i>, and why <i>happy</i> has two p&rsquo;s.</span><span class="s-only">luck</span></a><a class="dtile" href="surprising.html"><b>Surprising connections</b><span class="t-only">Words from one root that no longer look related: <i>experiment</i>, <i>pirate</i> and <i>fear</i>; <i>gold</i> and <i>yellow</i>; <i>educate</i> and <i>tug</i>.</span><span class="s-only">related?</span></a></div></div></section>
-<section class="about t-only" aria-labelledby="dv-h"><div class="wrap prose">
-<h2 id="dv-h">Roots, and the meanings of parts</h2>
-<p>A word can be read as it is used now, or traced back through time: <a href="definitions.html#study">synchronic and diachronic</a>, a snapshot and a time-lapse. This page is for the time-lapse. <i>Before</i> is an example: Old English <i>beforan</i>, from <i>be-</i> &lsquo;by&rsquo; and <i>foran</i> &lsquo;in front&rsquo;, and <i>for</i> and <i>fore</i> grow from the same root.</p>
-<p>The roots will follow Calvert Watkins&rsquo;s <i>American Heritage Dictionary of Indo-European Roots</i> (3rd ed., 2011), which is built root first and lists the English words from each root, with links to the <a href="https://lrc.la.utexas.edu/lex">Indo-European Lexicon</a> of the Linguistics Research Center at the University of Texas at Austin. Not every word has a known root. <i>Hop</i> and <i>hope</i> go back through Old English to early Germanic, and no further that anyone can show, and their pages will say so.</p>
-{uc("next, a root page for every root behind the path's words, each citing its source, and a plain meaning for every part of a word.")}
+    # Word families, grouped by the kind of action the root names (30 November 2026, Dante). The groups are ours; each
+    # root's meaning is from the sources on its own page.
+    ACTIONS = [("Seeing and knowing", ["spek", "gno"]), ("Taking and gathering", ["ghend", "leg"]), ("Leading", ["deuk"]),
+               ("Trying", ["per"]), ("Cutting and covering", ["skribh", "steg"]), ("Measuring and increasing", ["med", "aug"]),
+               ("Not an action: a thing or a quality", ["sem", "leuk", "hap", "sign", "form"])]
+    byslug = {r["slug"]: r for r in roots.ROOTS}
+    placed = {s for _, ss in ACTIONS for s in ss}
+    assert placed == set(byslug), ("families not grouped", set(byslug) - placed)
+    def ftile(r):
+        ws = ", ".join(f"<i>{w}</i>" for w in r.get("students", [])[:5])
+        return (f'<a class="dtile" href="roots/{r["slug"]}.html"><b>{r["root"]}: {html.escape(r["gloss"])}</b>'
+                f'<span>{ws}</span></a>')
+    groups = "".join(f'<section class="about"><div class="wrap"><h2>{name}</h2><div class="door-tiles">{"".join(ftile(byslug[s]) for s in ss)}</div></div></section>'
+                     for name, ss in ACTIONS)
+    door_page("derivations", "Word families · Sounds and Words, Assembled",
+              "The root families on this site, grouped by the kind of action each root names: seeing and knowing, taking and gathering, leading, trying, cutting and covering, measuring and increasing.",
+              f"""<section class="about"><div class="wrap">
+<h1>Word families</h1>
+<p class="lead">Each family is a set of English words that share a root or a base. The families are grouped by what the root means, as a kind of action. The groups are this site&rsquo;s own. The meaning of each root is from the sources on its page.</p>
+<p class="sub t-only">Five roots do not name an action. *sem- means one, *leuk- light, hap chance, sign a mark and form a shape. They are in the last group.</p>
+</div></section>
+{groups}
+<section class="about t-only"><div class="wrap prose">
+<h2>Sources</h2>
+<p>Most of the roots are reconstructed Proto-Indo-European roots, marked with an asterisk. The site uses the <a href="https://lrc.la.utexas.edu/lex">Indo-European Lexicon</a> of the Linguistics Research Center at the University of Texas at Austin, which lists the English words from each root, and <a href="https://www.etymonline.com">Etymonline</a> for the history of single words. Its grouping of roots by meaning, after Carl Darling Buck&rsquo;s 1949 dictionary of synonyms, is at <a href="https://lrc.la.utexas.edu/lex/semantic">Indo-European Lexicon: semantic fields</a>.</p>
 </div></section>""")
 
     # Instructions and Explanations: teachers' doors, leading to the pages that are already here.
@@ -521,7 +539,7 @@ HOME_BANDS = [   # (band, what it holds, [(href, name for teachers, name in Boar
         ("studies.html", "Word studies", None, "Presentations for learners: one word family per deck.", False)]),
     ("7 Families", "steps 27 to 32", [
         ("steps/27.html", "Steps 27 to 32", None, "Contractions, the th and wh words, and the Latin families.", False),
-        ("derivations.html", "Word families", None, "Twelve root families, with word sums and a matrix for each.", False),
+        ("derivations.html", "Word families", None, "The root families, grouped by kind of action, with word sums and a matrix for each.", False),
         ("contractions.html", "Contractions", None, "From step 27: the vowel squeezed out, the apostrophe in its place.", False),
         ("surprising.html", "Surprising connections", None, "Words from one root that no longer look related.", False)]),
     ("Sentences", "words working together", [
