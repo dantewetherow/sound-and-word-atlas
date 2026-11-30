@@ -463,6 +463,11 @@ def write(OUT, page, header, footer, X):
     import parts
     X["parts"] = parts.write(OUT, door_page, X)
     import walk
+    import os, pathlib as _pl
+    if os.environ.get("DUMP_SUMS"):                       # for marking by rule: every analysed word and whether it is marked
+        import json as _j
+        _pl.Path(os.environ["DUMP_SUMS"]).write_text(_j.dumps({"sums": {w: d["parts"] for w, d in parts.collect(X)[0].items()},
+            "marked": sorted(X["LW"].W), "auto": sorted(X.get("auto_codes", {})), "codes": {**X.get("auto_codes", {}), **dict(X["LW"].W)}}), encoding="utf-8")
     X["walk"] = walk.write(OUT, door_page, X)
     import gym                                            # the gymnasium, after the walk it borrows from (17 November 2026)
     X["gym_steps"] = gym.write(OUT, door_page, X["LW"])

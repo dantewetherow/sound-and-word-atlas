@@ -415,6 +415,20 @@ def write(OUT, door_page, X):
             k, s = split_part(p)
             row.append({"s": s, "k": k, "r": int(index[k]["kind"] == "root"), "u": f"parts.html#{pid(k)}", "m": re.sub(r"<[^>]+>", "", html.unescape(root_means.get(k) or means.get(k, "")))})
         sums[w] = {"parts": row, "mean": re.sub(r"<[^>]+>", "", html.unescape(d["mean"])), "home": d["home"], "raw": d["parts"]}
+    # the -s, -ed and -ing forms a matrix offers (30 November 2026): each walks and builds from its parts like the word it
+    # is a form of, without a line of its own in the dictionary
+    import matrix
+    for w, d in list(words.items()):
+        try: fs = matrix.forms(w, list(d["parts"]))
+        except Exception: continue
+        for f, ps in fs:
+            if f in sums or f in words: continue
+            row = []
+            for p in ps:
+                k, s_ = split_part(p)
+                row.append({"s": s_, "k": k, "r": int(k in index and index[k]["kind"] == "root"), "u": f"parts.html#{pid(k)}", "m": re.sub(r"<[^>]+>", "", html.unescape(root_means.get(k) or means.get(k, "")))})
+            mean = re.sub(r"<[^>]+>", "", html.unescape(d["mean"]))
+            sums[f] = {"parts": row, "mean": f"a form of {w}" + (f": {mean}" if mean else ""), "home": d["home"], "raw": ps}
     # for the popup on a word's sum (Words): each part's meaning and the words that share it
     pop = {k: {"m": root_means.get(k) or means.get(k, "") or (f"Latin <i>{ASSIM[k]}</i>, written another way" if k in ASSIM else ""),
                "u": f"parts.html#{pid(k)}", "w": sorted(w for w, _ in e["words"])} for k, e in index.items()}

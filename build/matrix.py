@@ -92,6 +92,35 @@ PARTICIPLE = {"scribe": "written", "script": "written", "form": "formed", "duce"
               "hens": "taken hold of", "know": "known", "sign": "marked", "cogn": "known", "note": "noted"}
 
 
+# A plain definition for each word a path can build (30 November 2026, Dante): the family pages' meanings, and for an
+# inflected form the meaning of the word it is a form of, so the teacher has one ready as the learner's word list grows.
+MEANS = {}
+_MEANS_READ = [False]
+
+
+def means():
+    if not _MEANS_READ[0]:
+        import roots
+        for R in roots.ROOTS:
+            if R.get("clusters"):
+                for c, w, p, m, b in roots.cluster_words(R):
+                    if m: MEANS.setdefault(w, m)
+        _MEANS_READ[0] = True
+    return MEANS
+
+
+def definitions(words):
+    M, out = means(), {}
+    for path, w in words.items():
+        m = M.get(w)
+        if not m:
+            ps = path.split("|")
+            hw = words.get("|".join(ps[:-1])) if ps[-1] in INFL and len(ps) > 1 else None
+            if hw and M.get(hw): m = f"a form of <i>{hw}</i>: {M[hw]}"
+        if m: out[w] = m
+    return out
+
+
 def glosses(base, words):
     """The flow's gloss data for one matrix: each part's short gloss, the sense each word takes where a part has two,
     and the base read as done to, after -able or -ible."""
@@ -223,6 +252,7 @@ def build(base, sums, label=None, up=""):
                     for k, w in sorted(words.items(), key=lambda kv: (kv[0].count("|"), kv[1])))
     data = json.dumps(words, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     gl = json.dumps(glosses(base, words), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    df = json.dumps(definitions(words), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     return (f'<div class="mtx" data-base="{html.escape(base)}" data-mv="flow" data-dir="ltr" role="group" aria-label="{html.escape(label or base)}: the word matrix">'
             '<div class="mbar"><button type="button" class="mfull" aria-pressed="false">Full screen</button>'
             '<span class="mvsw" role="group" aria-label="View"><button type="button" data-mv="flow" aria-pressed="true">Word flow</button><button type="button" data-mv="boxes" aria-pressed="false">Matrix</button></span>'
@@ -233,7 +263,7 @@ def build(base, sums, label=None, up=""):
             f'<p class="mpath" aria-live="polite">Tap the parts to build a path. Any place can be skipped.</p><p class="mgloss" hidden></p>'
             f'<div class="mlist"><span>Words in it:</span> {chips}</div>'
             + (f'<p class="mcards"><a href="{cards_href(base, up)}">Morpheme cards for this matrix</a>, to print and stand up.</p>' if cards_href(base) else "")
-            + f'<script type="application/json" class="mdata">{data}</script><script type="application/json" class="mgl">{gl}</script></div>')
+            + f'<script type="application/json" class="mdata">{data}</script><script type="application/json" class="mgl">{gl}</script><script type="application/json" class="mdef">{df}</script></div>')
 
 
 CSS = """
@@ -249,6 +279,7 @@ CSS = """
 .mpath { margin: 10px 0 4px; min-height: 1.5em; color: var(--soft); }
 .mpath b { color: var(--ink); font-weight: 600; }
 .mpath .yes { color: var(--subject); font-weight: 600; }
+.mpath .mdf { color: var(--ink); }
 .mpath .test { color: var(--verb); }
 .mlist { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: baseline; font-size: 0.9rem; color: var(--soft); margin: 0; }
 .mlist .mw { font: inherit; font-style: italic; border: 1px solid var(--line); border-radius: 999px; padding: 1px 10px; background: transparent; color: var(--ink); cursor: pointer; }
@@ -261,7 +292,7 @@ CSS = """
 .ppart .mtx[hidden] { display: none; }
 .mcards { margin: 8px 0 0; font-size: 0.9rem; }
 .mfull { font: inherit; font-size: 0.85rem; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; background: var(--card); color: var(--ink); cursor: pointer; margin: 0 0 10px; }
-.mtx.mfs { position: fixed; inset: 0; z-index: 200; margin: 0; background: var(--paper); overflow: auto; padding: 3vh 4vw; display: grid; align-content: center; justify-items: center; gap: 2vh; }
+.mtx.mfs { position: fixed; inset: 0; z-index: 200; margin: 0; background: var(--paper); overflow: auto; padding: 3vh 4vw; display: grid; align-content: safe center; justify-items: center; gap: 2vh; }
 .mtx.mfs .mfull { position: fixed; top: 14px; right: 16px; font-size: 1rem; padding: 8px 16px; }
 .mtx.mfs .mcol { padding: 1.2vh 1.4vw; border-width: 3px; margin-left: -3px; }
 .mtx.mfs .mp { font-size: clamp(1.3rem, 2.8vw, 2.8rem); padding: 0.2vh 0.8vw; }
@@ -314,7 +345,7 @@ body.mfs-on { overflow: hidden; }
 .mgloss small { flex-basis: 100%; color: var(--soft); font-size: 0.82rem; }
 .mtx.mfs .mbar { justify-content: center; }
 .mtx.mfs .mflow { width: 92vw; overflow: visible; }
-.mtx.mfs .mflow svg { width: 100%; height: 40vh; }
+.mtx.mfs .mflow svg { width: 100%; height: 36vh; }
 .mgloss[hidden] { display: none; }
 .mtx.mfs .mgloss { font-size: clamp(1rem, 2vw, 1.8rem); justify-content: center; }
 """
@@ -348,7 +379,7 @@ JS = """<script>(() => {
     for (const b of (f.build || [])) {
       if (b.kind === 'walk') { cap.innerHTML = 'Start with <i>' + b.w + '</i>.'; await whole(b, 1500); }
       else { st.innerHTML = svgOf(b); cap.innerHTML = b.kind === 'join' ? b.cap : '<i>' + b.w + '</i>';
-        await wait(b.kind === 'word' ? 1400 : /class="j[mpn]/.test(b.svg) ? 5600 : /jsh/.test(b.svg) ? 4300 : 3200); }
+        await wait(b.kind === 'word' ? 1400 : /class="j[mpn]/.test(b.svg) ? 5600 : /jsh|jsl/.test(b.svg) ? 4300 : 3200); }
       if (!live()) return;
     }
     cap.innerHTML = '<i>' + rec.w + '</i>' + (f.sumtxt ? ': ' + f.sumtxt : '');
@@ -475,8 +506,9 @@ JS = """<script>(() => {
     if (path.length === 1) { assemble(m, path, words[path[0]] || null); out.textContent = 'Tap the parts to build a path. Any place can be skipped.'; return; }
     const w = words[path.join('|')];
     assemble(m, path, w);
-    out.innerHTML = '<b>' + join(path) + '</b> ' + (w ? '&rarr; <span class="yes">' + w + '</span>: a word in this family.'
-      : '<span class="test">is not in this family. Is it a word? Say it, use it in a sentence, check a dictionary.</span>');
+    const defs = JSON.parse((m.querySelector('.mdef') || {}).textContent || '{}');
+    out.innerHTML = '<b>' + join(path) + '</b> ' + (w ? '&rarr; <span class="yes">' + w + '</span>' + (defs[w] ? ': <span class="mdf">' + defs[w] + '</span>' : '')
+      : '<span class="test">is not a word in this family.' + (m.dataset.mv === 'boxes' ? ' Is it a word somewhere else? Say it, use it in a sentence, check a dictionary.' : '') + '</span>');
   }
   document.addEventListener('click', e => {
     const p = e.target.closest('.mtx .mp'), w = e.target.closest('.mtx .mw');

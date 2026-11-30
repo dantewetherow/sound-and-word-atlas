@@ -334,6 +334,21 @@ def step_stages(LW, parts, can_draw, drawing, part_code, walk_stage, F=80.0):
             rep = "i" if last.endswith(">i") else "v" if last.endswith((">v", ">ve")) else ""
             notes = join_notes(parts, k, k + 1)
         g_all = "".join(out)
+        # the e that drops (30 November 2026, Dante's subscriber): the ending comes in after it, then the e, struck,
+        # fades with what it marked, and the seam and the ending slide back over its place
+        slide = bool(strike) and not rep and not (src and k == 1) and "(e)" in parts[k - 1] and not lead(parts[k]) and "[e]" not in parts[k]
+        if slide:
+            idx = [0]
+            def tag_e(m):
+                idx[0] += 1
+                return m.group(0).replace("<text ", '<text class="jo" style="animation-delay:2.2s" ', 1) if idx[0] - 1 in strike else m.group(0)
+            g_all = re.sub(r'<text x="[\d.]+" y="[\d.]+" fill="[^"]+">', tag_e, g_all)
+            # what the e did (its cone, its vault, the long mark it gave): it goes with it, where the stretch has one of each
+            jo = lambda m: m.group(0).replace(m.group(1), m.group(1) + ' class="jo" style="animation-delay:2.2s"', 1)
+            pats = [r'(<(?:circle|ellipse))[^>]*stroke="var\(--soft\)"[^>]*/>', r'(<path) d="M[^"]*[CL][^"]*"[^>]*stroke="var\(--modal\)"[^>]*/>',
+                    r'(<line) x1="[\d.]+" y1="' + re.escape(f"{B - 0.91 * F:.1f}") + r'" x2="[\d.]+" y2="' + re.escape(f"{B - 0.91 * F:.1f}") + r'" stroke="var\(--verb\)"[^>]*/>']
+            if all(len(re.findall(pt, g_all)) == 1 for pt in pats):
+                for pt in pats: g_all = re.sub(pt, jo, g_all)
         if strike and (rep or (src and k == 1)):             # struck letters that go: they fade out
             idx = [0]
             def tag(m):
@@ -343,7 +358,7 @@ def step_stages(LW, parts, can_draw, drawing, part_code, walk_stage, F=80.0):
         parts_out = [g_all]
         for si in strike:
             xx = allx[si]
-            parts_out.append(f'<line class="jx{" jo" if (rep or (src and k == 1)) else ""}" pathLength="1" x1="{xx - 0.30 * F:.1f}" y1="{B + 0.08 * F:.1f}" x2="{xx + 0.30 * F:.1f}" y2="{B - 0.70 * F:.1f}" stroke="var(--verb)" stroke-width="{0.07 * F:.1f}" stroke-linecap="round"/>')
+            parts_out.append(f'<line class="jx{" jo" if (rep or (src and k == 1) or slide) else ""}"{' style="animation-delay:.35s,2.2s"' if slide else ""} pathLength="1" x1="{xx - 0.30 * F:.1f}" y1="{B + 0.08 * F:.1f}" x2="{xx + 0.30 * F:.1f}" y2="{B - 0.70 * F:.1f}" stroke="var(--verb)" stroke-width="{0.07 * F:.1f}" stroke-linecap="round"/>')
         if rep and strike:                                   # the replacement, in place of what was struck
             for r, si in zip(rep, strike + [strike[-1]] * len(rep)):
                 parts_out.append(f'<text class="jr" x="{allx[si]:.1f}" y="{B:.1f}" font-family="Lexend, system-ui, sans-serif" font-size="{F:.1f}" text-anchor="middle" fill="var(--ink)">{html.escape(r)}</text>')
@@ -355,6 +370,7 @@ def step_stages(LW, parts, can_draw, drawing, part_code, walk_stage, F=80.0):
             dbl = parts[k - 1].split("+")[1]
             parts_out.append(f'<text class="ja"{ad} x="{tail + LW.slot(segs[-1][0]) * F / 2:.1f}" y="{B:.1f}" font-family="Lexend, system-ui, sans-serif" font-size="{F:.1f}" text-anchor="middle" fill="var(--ink)">{html.escape(dbl)}</text>')
             tail += LW.slot(segs[-1][0]) * F
+        if slide: parts_out.append(f'<g class="jsl" style="--dx:{-LW.slot(segs[-1][0]) * F:.1f}px">')
         parts_out.append(seam(tail + G / 2, sd))
         nt = surface(parts[k], True)
         ld = lead(parts[k])
@@ -372,6 +388,10 @@ def step_stages(LW, parts, can_draw, drawing, part_code, walk_stage, F=80.0):
         else:
             g, xs = seg(nt, key_for(nt, parts[k]), tail + G + LW.slot(nt) * F / 2)
             parts_out.append(f'<g class="ja"{ad}>{g}</g>')
+        if slide:
+            parts_out.append("</g>")
+            notes.append("The <i>e</i> drops, and the ending takes its place.")
+            notes = list(dict.fromkeys(n for n in notes if n != "The <i>e</i> drops."))
         W = xs[-1] + LW.slot(nt) * F / 2 + 0.30 * F
         cap = f"Add <i>{html.escape(('-' if parts[k].startswith('-') else '') + disp(parts[k]) + ('-' if parts[k].endswith('-') else ''))}</i>."
         st.append({"kind": "join", "svg": "".join(parts_out), "W": round(W, 1), "H": round(2.48 * F, 1), "cap": " ".join([cap] + notes)})
