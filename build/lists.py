@@ -27,10 +27,10 @@ LISTS = [{
     "use": [("Come", "in or it", "and sit down."), ("Ask", "if or is", "you can play."), ("That is", "him or his", "bike."), ("Say", "hi or him", "to Mom.")],
     "check": [("s + i + t", "sit"), ("w + i + n", "win"), ("k + i + d", "kid"), ("f + i + nd", "find")],
     "notes": [
-        "Step 1 has one vowel and one idea. At the end of a syllable the vowel is open and spells its name; a consonant after "
-        "it closes it and it spells its short sound. <i>I</i> is open; <i>it</i>, <i>in</i>, <i>is</i> and <i>if</i> are closed.",
+        "Step 1 has one vowel and one idea. At the end of a syllable the vowel is open and spells its name. A consonant after "
+        "it closes it, and then it spells its short sound. <i>I</i> is open; <i>it</i>, <i>in</i>, <i>is</i> and <i>if</i> are closed.",
         "<i>Hi</i> is the same open i with a consonant in front. Closing it gives <i>hit</i>, <i>him</i> and <i>his</i>: the "
-        "same move as <i>I</i> to <i>it</i>, so the Close it column is the step&rsquo;s whole lesson in six words.",
+        "same move as <i>I</i> to <i>it</i>. The Close it column holds the step&rsquo;s whole lesson in six words.",
         "<i>I</i> is the one word that is always a capital, wherever it falls in a sentence.",
         "The check uses words that aren&rsquo;t on the list. <i>Sit</i>, <i>win</i> and <i>kid</i> are closed the same way. "
         "<i>Find</i> is where the idea stops: before <i>nd</i> the i stays long though the syllable is closed. That waits for "
@@ -113,8 +113,8 @@ LISTS = [{
         "it. In <i>racing</i> and <i>icy</i> the new vowel also keeps the c soft.",
         "<i>Giving</i> and <i>having</i> drop an e that had a different job: keeping v off the end of the word. Once a suffix "
         "follows, the v isn&rsquo;t at the end.",
-        "The check ends with two words where the e stays, <i>hopeful</i> and <i>likely</i>: the suffix starts with a consonant, "
-        "so nothing new arrives to do the e&rsquo;s job.",
+        "The check ends with two words where the e stays, <i>hopeful</i> and <i>likely</i>. The suffix starts with a consonant, "
+        "so the e is still needed to mark the vowel long.",
     ],
     "links": [("Step 15", "steps/15.html", "the e drops, its jobs move"), ("Out with the old, in with the new", "sessions/out-with-the-old.html", "the presentation"),
               ("-ing in Parts", "parts.html#p-suf-ing", "every word with it")],
@@ -253,7 +253,7 @@ def write_check(OUT, page, header, footer, X, slug, C):
 <h2>Reading the result</h2>
 <p>Give the check before the lesson, after it, and again a few weeks later. The lesson worked if the transfer and invented words rise and the control words don&rsquo;t rise as much. If everything rises together, something other than the lesson did it. If the limit words fall, the convention was over-learned: it is being used where it doesn&rsquo;t belong.</p>
 <p>Use words the learners already say. If most can spell a word beforehand, it can&rsquo;t show anything; swap it for another of the same kind.</p>
-<p>With two classes, compare the gain on transfer words against the gain on control words in each. That is suggestive, not proof: the classes differ in more than the lesson. A stronger design needs only one class: teach three lessons in turn, give all three checks each time, and see whether each set of transfer words rises only after its own lesson.</p>
+<p>With two classes, compare the gain on transfer words against the gain on control words in each. That is suggestive, not proof: the classes differ in more than the lesson. A stronger design needs only one class. Teach three lessons in turn and give all three checks each time. Then see whether each set of transfer words rises only after its own lesson.</p>
 <p>Keep learners&rsquo; results in the school&rsquo;s own records. Nothing here collects them.</p>
 {X["uc"]("the check for &lsquo;the e drops&rsquo; was made first, as a model; since 12 November 2026 every list has one, made the same way. None has been tried in a class yet. The control words come from three small sets by level and haven&rsquo;t been matched to the others for how common they are.")}
 </div></section>
@@ -345,7 +345,7 @@ def write_index(OUT, page, header, footer, X):
 <main class="lists-index">
 <section class="hero"><div class="wrap">
 <h1>Legomorphic spelling</h1>
-<p class="lead">Spelling lists that follow the path: one for every step and every word family. Each has six to eight words with sentences, a contrast, words to build, sentences to finish, and a check of words that aren&rsquo;t on the list. Print one and the teacher&rsquo;s notes are left off. Each list also has a generalization check, to give before the lesson, after it and a few weeks later: its list&rsquo;s page leads to it.</p>
+<p class="lead">Spelling lists that follow the path: one for every step and every word family. Each has six to eight words with sentences, a contrast, words to build and sentences to finish. Each ends with a check of words that aren&rsquo;t on the list. Print one and the teacher&rsquo;s notes are left off. Each list also has a generalization check, to give before the lesson, after it and a few weeks later: its list&rsquo;s page leads to it.</p>
 </div></section>
 <section class="about"><div class="wrap">
 <h2>Steps</h2>
@@ -354,12 +354,12 @@ def write_index(OUT, page, header, footer, X):
 </div></section>
 <section class="about" id="ufli"><div class="wrap">
 <h2>Lined up with UFLI Foundations</h2>
-<p class="sub">For schools that run UFLI: where its lessons meet the path, the mark to draw alongside each part of UFLI, and short word lists by lesson number. They live with everything else for UFLI.</p>
+<p class="sub">For schools that run UFLI: where its lessons meet the path, and the mark to draw for each part of UFLI. Also short word lists by lesson number. They live with everything else for UFLI.</p>
 <div class="door-tiles"><a class="dtile" href="../ufli.html"><b>UFLI Foundations</b><span>UFLI&rsquo;s lessons in sixteen bands, each with the mark to add and an example or two marked, and why the two orders differ.</span></a></div>
 </div></section>
 <section class="about" id="hearts"><div class="wrap">
 <h2>Words with a heart, words spelled apart, and sound and meaning</h2>
-<p class="sub">The words programs teach as heart words, sorted by how much of the heart a learner can lose; and words that sound the same and are spelled differently, sorted by why.</p>
+<p class="sub">The words programs teach as heart words, sorted by how much of the heart a learner can lose. Also words that sound the same and are spelled differently, sorted by why.</p>
 <div class="door-tiles"><a class="dtile" href="hearts.html"><b>Words with a heart</b><span>Regular on the path, a reason to use, or by heart: each word marked so the reason shows.</span></a>
 <a class="dtile" href="apart.html"><b>Spelled apart</b><span>Words that sound the same and are spelled differently, side by side: a short word and a long one, a letter kept from the family, or history.</span></a>
 <a class="dtile" href="phonesthemes.html"><b>Sound and meaning</b><span>Phonesthemes in ten spelling clusters: gl- for light, sn- for the nose, -ash for a hard hit, each with the words that have the letters and not the meaning.</span></a></div>

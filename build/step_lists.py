@@ -34,6 +34,12 @@ def S(n, principle, words, contrast, build, use, check, notes, build_h="Build it
     }
 
 
+
+def short_src(t):
+    """A family source as a short name: Watkins 1985, aug-1; Wiktionary, author (the detail stays on the family page)."""
+    t = t.replace("Calvert Watkins, ed., <i>The American Heritage Dictionary of Indo-European Roots</i> (Houghton Mifflin, 1985)", "Watkins 1985")
+    return t.split(":")[0].split(" (Linguistics")[0]
+
 L = []
 
 L.append(S(2, "A short vowel needs a consonant after it. In a two-letter word that one consonant closes it: <b>at</b>, <b>on</b>, <b>up</b>.",
@@ -93,7 +99,7 @@ L.append(S(6, "Most short words are closed: a short vowel with a consonant after
     ["w + i + ll", "sp + e + ll", "m + u + st", "w + e + nt", "c + a + n", "d + i + d"],
     [("We", "had or has", "lunch at noon."), ("You", "must or much", "wash your hands."), ("She", "went or want", "to the park."), ("I", "will or well", "be there.")],
     [("b + e + ll", "bell"), ("m + e + ss", "mess"), ("o + ff", "off"), ("b + u + s", "bus")],
-    ["At the end of a word, doubling is mostly limited to ff, ss, ll and the doubled spellings ck, tch and dge (Carney&rsquo;s rule #D5, p. 123).",
+    ["At the end of a word, doubled letters are mostly ff, ss and ll. Ck, tch and dge are doubled spellings too (Carney&rsquo;s rule #D5, p. 123).",
      "The check ends with <i>bus</i>, a short vowel with one s. A few words keep one: <i>bus</i>, <i>gas</i>, <i>yes</i>."],
     more_links=[("Step 14", "steps/14.html", "the box blocks the vault")]))
 
@@ -234,7 +240,7 @@ L.append(S(19, "Some vowels borrow another vowel&rsquo;s sound: the o of <b>come
      "<i>money</i> (Carney, p. 69).",
      "The check ends with <i>home</i>, which keeps o&rsquo;s own sound: the borrowing isn&rsquo;t a rule to apply to every o."]))
 
-L.append(S(20, "Each long vowel has its teams: <b>ai</b> and <b>ay</b> for a, <b>ea</b> and <b>ee</b> for e, <b>oa</b> and <b>ow</b> for o, <b>ie</b> and <b>igh</b> for i.",
+L.append(S(20, "Long vowels have teams: <b>ai</b>, <b>ay</b>; <b>ea</b>, <b>ee</b>; <b>oa</b>, <b>ow</b>; <b>ie</b>, <b>igh</b>.",
     [("rain", "", "The rain stopped."), ("paid", "", "I paid for lunch."), ("eat", "", "Let&rsquo;s eat."), ("read", "", "I like to read."),
      ("boat", "", "We rode in a boat."), ("show", "", "Show me."), ("pie", "", "Have some pie."), ("they", "", "They are here.")],
     ("<i>ai</i> and <i>oa</i> inside a word; <i>ay</i> and <i>ow</i> at the end.", [("paid", "paid", ""), ("play", "play", ""), ("boat", "boat", ""), ("show", "show", "")]),
@@ -294,9 +300,9 @@ L.append(S(25, "Some letters are silent and join their unit: <b>kn</b> in <b>kne
     ["kn + ee", "wr + i + te", "l + a + mb", "cl + i + mb", "kn + o + t", "wr + a + p"],
     [("Please", "write or right", "your name."), ("I", "know or no", "the answer."), ("Tie a", "knot or not", "."), ("I have", "two or too", "sisters.")],
     [("kn + ee + l", "kneel"), ("wr + i + st", "wrist"), ("th + u + mb", "thumb"), ("si + gn", "sign")],
-    ["Silent letters are inert or empty: inert if they are said in another form of the word (<i>sign</i>, <i>signal</i>), "
-     "empty if none does (<i>knife</i>) (Carney, pp. 41&ndash;42). The notation bonds the empty ones and cones the inert.",
-     "The check ends with <i>sign</i>: ask the learner which word says its g."]))
+    ["Carney calls silent letters inert or empty (pp. 41&ndash;42). A letter is inert if it is said in another form of the word "
+     "(<i>sign</i>, <i>signal</i>), and empty if it never is (<i>knife</i>). The notation bonds the empty ones and cones the inert.",
+     "The check ends with <i>sign</i>: ask the learner in which word the g is said."]))
 
 L.append(S(26, "More vowels change before <b>r</b>: <b>air</b>, <b>ear</b>, <b>ore</b>, <b>are</b>, <b>ere</b>. The vowel letters and the r work as one unit.",
     [("hair", "", "Brush your hair."), ("hear", "", "I can hear you."), ("more", "", "Can I have more?"), ("before", "", "Wash before lunch."),
@@ -327,7 +333,7 @@ L.append(S(29, "A <b>y</b> at the end of a base turns to <b>i</b> before most su
     ["try + ed", "cry + es", "happy + ly", "baby + es", "slow + ly", "carry + ed"],
     [("She", "try", "again yesterday."), ("He", "carry", "the box every day."), ("Walk", "slow", "."), ("We are", "happy", "than before.")],
     [("fly + es", "flies"), ("funny + er", "funnier"), ("stay + ed", "stayed"), ("dry + ing", "drying")],
-    ["The y turns to i because English doesn&rsquo;t like y in the middle of a word; it stays before <i>-ing</i> so that "
+    ["The y turns to i because English rarely spells y in the middle of a word. It stays before <i>-ing</i> so that "
      "two i&rsquo;s don&rsquo;t meet (Carney, pp. 70, 135&ndash;136).",
      "The check ends with <i>drying</i>, where the y stays."],
     more_links=[("The hap family", "roots/hap.html", "happy, happier, happily")]))
@@ -340,8 +346,8 @@ L.append(S(30, "<b>un-</b> and <b>re-</b> join at the front, and neither the pre
     ["un + do", "re + do", "un + lock", "re + fill", "un + tie", "re + read"],
     [("Please", "un + tie", "your shoes."), ("Let&rsquo;s", "re + play", "the game."), ("Can you", "re + fill", "the jug?"), ("I am", "un + happy", "about it.")],
     [("un + kind", "unkind"), ("re + build", "rebuild"), ("un + pack", "unpack"), ("re + enter", "re-enter")],
-    ["Nothing drops or doubles at the front of a word in these: the prefix and the base each keep their letters, which "
-     "is why <i>unnatural</i> has two n&rsquo;s.",
+    ["Nothing drops or doubles at the front of a word in these. The prefix and the base each keep their letters. "
+     "That is why <i>unnatural</i> has two n&rsquo;s.",
      "The check ends with <i>re-enter</i>, where the hyphen keeps two e&rsquo;s apart (Carney, p. 48)."]))
 
 L.append(S(31, "A base from Latin keeps its spelling through its family (Watkins 1985 lists <i>act</i> under <i>ag-</i>): <b>act</b>, <b>act + ion</b>, <b>act + or</b>. It&rsquo;s <b>-ion</b>, not <i>-tion</i>: the t belongs to <i>act</i>.",
@@ -395,7 +401,7 @@ def F(slug, principle, words, contrast, build, use, check, notes):
         "principle": principle, "words": rows, "contrast": (contrast[0], cw), "listen": None, "build_h": "Build it",
         "build": build, "use": use, "check": check, "notes": notes,
         "links": [(f"The {R['root']} family", f"roots/{slug}.html", "every word, how they came into English, and the lessons")],
-        "source": "; ".join((f'<a href="{u.replace("../", "../", 1)}">{t}</a>' if u else t) for t, u in R["sources"][:2]) + ".",
+        "source": "; ".join((f'<a href="{u}">{short_src(t)}</a>' if u else short_src(t)) for t, u in R["sources"][:2]) + ".",
         "desc": f"A spelling list for the {R['root']} family: " + ", ".join(w for w, _ in words) + ".",
     }
 

@@ -104,6 +104,9 @@ def check_page(path):
         main = soup.find("main") or soup
         for el in main.find_all(["p", "li", "td", "figcaption"]):
             if el.find(attrs={"lang": re.compile(r"^(la|grc|el)")}): continue   # a quoted line of Latin or Greek, with its translation and source
+            txt = el.get_text(" ", strip=True)
+            if re.match(r"(Sources?|Read on|Forms and meanings)\b", txt) or set(el.get("class") or []) & {"src", "srcnote", "psrc", "lhome"} \
+               or str(path).endswith("credits.html"): continue   # a citation or a list of step links is not prose
             check_text(el.get_text(" ", strip=True), "page", False, out, masked(el))
     seen, uniq = set(), []
     for r in out:

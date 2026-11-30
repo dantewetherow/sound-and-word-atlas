@@ -52,14 +52,14 @@ GROUPS = [
          "<i>Two</i> keeps the w that <i>twin</i>, <i>twelve</i> and <i>twenty</i> say."),
         ("gu keeps g hard", ["guess", "guest", "guide", "guy"],
          "Without the u, <i>gide</i> would read as <i>jide</i>: g before e, i or y is often soft (step 10). The bond bar shows the u working with the g. Before a, o or u the g is hard anyway, so <i>guard</i> doesn&rsquo;t need its u; it came with the word from French."),
-        ("A team spelling another of its sounds (step 22)", ["friend", "young", "touch"], "The bar stays: the spelling is the unit. Where the unit spells the short sound of one of its letters, that letter carries the cup: the e of <i>friend</i>, the u of <i>young</i> and <i>touch</i>."),
+        ("A team spelling another of its sounds (step 22)", ["friend", "young", "touch"], "The bar stays: the spelling is the unit. Where the unit spells the short sound of one of its letters, that letter has the cup. Examples are the e of <i>friend</i> and the u of <i>young</i> and <i>touch</i>."),
     ]),
     ("By heart", "The heart is honest here. A story helps the word stick, but it won&rsquo;t help a learner read the next one.", [
         ("A letter spelling another letter&rsquo;s sound", ["of", "busy", "build", "pretty", "any", "many", "women", "woman", "minute", "sure"],
          "<i>Of</i> and <i>off</i> were once one word; the f stayed. <i>Busy</i> is spelled with u and said with short i; in <i>build</i>, as in <i>buy</i>, the u is silent beside the b. <i>Woman</i> was Old English <i>wifman</i>, wife-man, then <i>wimman</i>; the o didn&rsquo;t come in until the 13th century (Upward and Davidson 2011: 186). <i>Women</i> is still said with the old i, and spelled with the o of <i>woman</i>."),
         ("One and once", ["one", "once"], "<i>Alone</i> and <i>only</i> keep the old sound of <i>one</i>: <i>all one</i>, <i>one-ly</i>."),
         ("A silent letter", ["hour", "honest", "honour", "answer", "Wednesday"],
-         "The h of <i>hour</i> and <i>honest</i> was silent in the French they came from. It joins the vowel after it under one bar: h is only a breath shaped like the vowel that follows it, and here not even that. <i>Answer</i> is Old English <i>andswaru</i>: <i>and-</i>, against, with the root of <i>swear</i> (Watkins 1985, <i>swer-</i>1). <i>Wednesday</i> is Woden&rsquo;s day."),
+         "The h of <i>hour</i> and <i>honest</i> is silent. It joins the vowel after it under one bar. An h is a breath shaped like the vowel that follows it, and here it is not said at all. <i>Answer</i> is Old English <i>andswaru</i>: <i>and-</i>, against, with the root of <i>swear</i> (Watkins 1985, <i>swer-</i>1). <i>Wednesday</i> is Woden&rsquo;s day (Watkins 1985, <i>wet-</i>1)."),
         ("ough and augh", ["laugh", "enough", "tough", "rough", "through"], "Learned by family: <i>tough</i>, <i>rough</i>, <i>enough</i> rhyme."),
         ("Others", ["eye", "people", "again", "against", "because", "about", "always"], "<i>Again</i>, <i>about</i> and <i>always</i> start with a weak a; past it, they are regular. <i>People</i> keeps an o that <i>popular</i> says."),
     ]),
@@ -83,12 +83,12 @@ def write(OUT, page, header, footer, X):
 <section class="hero"><div class="wrap">
 <p class="eyebrow t-only"><a href="index.html">Legomorphic spelling</a> &middot; Words with a heart</p>
 <h1>Words with a heart</h1>
-<p class="lead">A heart word has a part a learner can&rsquo;t decode yet, or can&rsquo;t decode by the usual sounds at all. A heart over that part says <i>learn this by heart</i>. The notation can usually say why instead. Most heart words are regular once their step comes, or have a reason a learner can use; only a few have to be learned by heart.</p>
-<p class="sub t-only">Map every heart word sound by sound, as with any word: a circle for each sound, then find the part that doesn&rsquo;t spell what the letters usually spell. Then ask which group it&rsquo;s in. Every word here can be looked up in <a href="../walk.html">Words</a>.</p>
+<p class="lead">A heart word has a part a learner can&rsquo;t decode yet, or can&rsquo;t decode by the usual sounds at all. A heart over that part says <i>learn this by heart</i>. The notation can usually say why instead. Most heart words are regular once their step comes, or have a reason a learner can use. Only a few have to be learned by heart.</p>
+<p class="sub t-only">Map every heart word sound by sound, as with any word: a circle for each sound. Then find the part that doesn&rsquo;t spell what the letters usually spell. Then ask which group it&rsquo;s in. Every word here can be looked up in <a href="../walk.html">Words</a>.</p>
 </div></section>
 {"".join(secs)}
 <section class="about t-only"><div class="wrap prose">
-<p class="sub">Most of these words are on the Early Literacy Profile (Central Okanagan) and Dolch lists. Programs such as UFLI Foundations teach them as heart words, with a heart over the part to learn by heart; the notation shows the reason where there is one. Carney, <i>A Survey of English Spelling</i> (1994): o for u beside m, n and v, p. 69; the vowel of <i>book</i> in <i>could</i>, p. 146.</p>
+<p class="sub">Most of these words are on the Early Literacy Profile (Central Okanagan) and Dolch lists. Programs such as UFLI Foundations teach them as heart words, with a heart over the part to learn by heart. The notation shows the reason where there is one. Carney, <i>A Survey of English Spelling</i> (1994): o for u beside m, n and v, p. 69; the vowel of <i>book</i> in <i>could</i>, p. 146.</p>
 {X["uc"]("ruled 13 November 2026: gu bonded, as bu is in buy; a silent h joins the vowel after it, as in hour and honest.")}
 </div></section>
 </main>

@@ -165,7 +165,7 @@ def write(OUT, page, header, footer, X):
 <h1>UFLI lesson {e["n"]}</h1>
 <p class="lprinciple">{e["what"]}.</p>
 {f'<p class="lhome noprint">This lesson meets the path at {steps}.</p>' if steps else ""}
-{f'<p class="ladds t-only noprint"><b>What the notation adds:</b> {ufli_lessons.L[e["n"]][1]} <a href="../ufli.html#lessons">Every lesson</a>.</p>' if ufli_lessons.L.get(e["n"]) else ""}
+{f'<p class="ladds t-only noprint"><b>The notation adds</b> {ufli_lessons.L[e["n"]][1]} <a href="../ufli.html#lessons">Every lesson</a>.</p>' if ufli_lessons.L.get(e["n"]) else ""}
 <p class="board t-only noprint"><a href="#" onclick="window.print(); return false;">Print this list</a>: the teacher&rsquo;s notes are left off.</p>
 </div></section>
 <section class="about"><div class="wrap">
