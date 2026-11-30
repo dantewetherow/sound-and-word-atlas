@@ -87,7 +87,7 @@ RULED = {
            "The swoop counts beats. Its edge follows the part when the join changed nothing, as in teach | er, and follows the sound "
            "only where something changed, as in ma | k + ing. So a gap between a swoop and a seam marks a change. "
            "The marking moved three times on 29 November before this was settled. "
-           "<a href=\"syllables.html\">Syllables and seams</a> gives the position, its contrasts and the studies behind it."),
+           "<a href=\"syllables.html\">Where a syllable swoop ends</a> explains the rule, with examples and the research."),
 }
 # Older calls: status by the call's first field. Default "open".
 STATUS = {

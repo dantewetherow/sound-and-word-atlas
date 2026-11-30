@@ -84,7 +84,7 @@ PAGES = [
     ("ufli.html", "teachers", "UFLI Foundations", "For schools that run UFLI: where its lessons meet the path, the mark to draw alongside each part of UFLI, and why the two orders differ."),
     ("explanations.html", "teachers", "Reasons and sources", "Definitions, the notation and its name, and credits."),
     ("definitions.html", "teachers", "Definitions", "What the notation's words mean, and where they come from."),
-    ("syllables.html", "teachers", "Syllables and seams", "A position: where a syllable swoop ends and why, with contrasts and the studies behind the choice."),
+    ("syllables.html", "teachers", "Where a syllable swoop ends", "What we do when a word's syllables and morphemes don't line up, with examples and the research behind it."),
     ("silent-e.html", "teachers", "Silent e", "An article: silent e as a sound until about 1400, then a signal; its jobs now, where the classroom rule misleads, and final v."),
     ("system.html", "teachers", "How it fits together", "System definitions as rings, from phone to meaning: each term, how it fits the others, and who named it."),
     ("about.html", "teachers", "About the notation", "The notation, its name, and how it came about."),
@@ -507,7 +507,7 @@ HOME_BANDS = [   # (band, what it holds, [(href, name for teachers, name in Boar
     ("4 Jobs across letters", "steps 9 to 12", [
         ("steps/09.html", "Steps 9 to 12", None, "The vault, the nice-nudge, vowel teams, r-controlled units.", False),
         ("silent-e.html", "Silent e", None, "From step 9: the history of the e, its jobs, and how far the rule holds.", True),
-        ("syllables.html", "Syllables and seams", None, "A position: where a swoop ends, and why a base stays whole.", True),
+        ("syllables.html", "Where a syllable swoop ends", None, "What we do when syllables and morphemes don't line up, and why.", True),
         ("studies/hope.html", "Hop, hope", None, "From step 9: a word study on the e at the end.", False)]),
     ("5 Morphemes", "steps 13 to 15", [
         ("steps/13.html", "Steps 13 to 15", None, "The seam, the box, and the e that drops.", False),
