@@ -27,7 +27,7 @@ STUDY = {"C": [("studies/voice.html", "Voiced and unvoiced")],
          31: [("studies/spek.html", "A special species"), ("studies/leg.html", "Legend"), ("studies/per.html", "Experiment")]}
 FAMILY = {9: [("skribh", "scribe, script")], 13: [("steg", "tect")], 15: [("deuk", "duce, duct"), ("med", "mod, med")],
           21: [("leuk", "lumin, luc")], 23: [("aug", "author")], 25: [("sign", "sign")], 29: [("hap", "hap")],
-          30: [("form", "form")], 31: [("spek", "spec, spect"), ("leg", "leg, lect"), ("per", "peri, pert"), ("sem", "simil, semble")]}
+          30: [("form", "form")], 31: [("spek", "spec, spect"), ("ghend", "hend, hens"), ("leg", "leg, lect"), ("per", "peri, pert"), ("sem", "simil, semble")]}
 EXPLORE = {5: [("teams.html", "Letter teams")],
            6: [("lists/phonesthemes.html", "Phonesthemes")],
            11: [("teams.html", "Letter teams")],

@@ -176,7 +176,7 @@ def build_stages(LW, w, parts, can_draw, drawing, part_code=None):
 
 
 # A prefix that changed to match the part after it, marked as it is said on its own, so ad's marks carry on in ac.
-ASSIM_CODES = {"ac-": "s.a c.c", "as-": "s.a c.s", "at-": "s.a c.t", "col-": "c.c s.o c.l", "cor-": "c.c r.or"}
+ASSIM_CODES = {"ac-": "s.a c.c", "ap-": "s.a c.p", "as-": "s.a c.s", "at-": "s.a c.t", "col-": "c.c s.o c.l", "cor-": "c.c r.or"}
 
 
 def double_join(prev, letters, xs, S, parts, k, seg, key_for, seam, LW, F=80.0):

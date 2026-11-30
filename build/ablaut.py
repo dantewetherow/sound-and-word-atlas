@@ -74,7 +74,8 @@ SETS = [
       [("fly", ""), ("flew", ""), ("flown", "")]]),
     ("-n with a silent e", "<i>Done</i> is do + n and <i>gone</i> is go + n. The n is the past participle ending, as in <i>seen</i> "
      "and <i>known</i>. The vowel changes, and the spelling adds a silent e. <i>Went</i> was first the past tense of "
-     "<i>wend</i>, and took the place of the old past tense of <i>go</i>.",
+     "<i>wend</i>. It replaced <i>eode</i>, the Old English past tense of <i>go</i>, in the 1400s "
+     "(<a href=\"https://www.etymonline.com/word/went\">Etymonline, <i>went</i></a>).",
      [[("do", ""), ("did", ""), ("done", "do + n")], [("go", ""), ("went", ""), ("gone", "go + n")]]),
     ("Back to the first vowel", "The past changes the vowel, and the -en form goes back to the vowel of the present.",
      [[("take", ""), ("took", ""), ("taken", "tak(e) + en")], [("shake", ""), ("shook", ""), ("shaken", "shak(e) + en")],

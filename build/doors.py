@@ -68,6 +68,7 @@ PAGES = [
     ("roots/per.html", "parts", "*per-: to try, to risk", "A word study: experiment and experience, two words that were one, with expert, peril, pirate, empirical and fear."),
     ("roots/sign.html", "parts", "sign: a mark", "A base family: why sign keeps a g that signal says, with design, assign, signature, signify and seal."),
     ("roots/aug.html", "parts", "*aug-: to increase", "A root family: author, authority, authorship, authorize, augment and auction, with eke, wax and nickname, and the h that came into author."),
+    ("roots/ghend.html", "parts", "*ghend-: to seize, to take", "A root family: comprehend and comprehension, surprise and comprise, prison and prey, get and forget."),
     ("roots/spek.html", "parts", "*spek-: to look", "A root family: special, species and specific; spectacle, inspect and expect; telescope, spy and spice, and the ci that spells sh."),
     ("roots/skribh.html", "parts", "*skribh-: to cut", "A root family: scribe, scribble, describe and prescribe; script, description and manuscript, and why the b becomes p."),
     ("roots/hap.html", "parts", "hap: chance, luck", "A base family: happy, happen, mishap and haphazard, and why happy has two p's and mishap one."),

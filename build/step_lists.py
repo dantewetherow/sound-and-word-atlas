@@ -526,6 +526,21 @@ L.append(F("spek", "<b>spec</b> and <b>spect</b> mean look. Before a vowel, <i>c
     ["<i>Expect</i> is ex + spect with one s: the x already ends in that sound.",
      "In <i>special</i> and <i>suspicion</i> the seam falls between the c and the i, as it falls between t and i in <i>action</i>."]))
 
+L.append(F("ghend", "<b>hend</b> and <b>hens</b> mean take hold of. The verbs have <b>hend</b>. Before <i>-ion</i>, <i>-ive</i> and <i>-ible</i> the base is <b>hens</b>.",
+    [("comprehend", "Read it twice to comprehend it."), ("comprehension", "The test checks reading comprehension."),
+     ("apprehensive", "He felt apprehensive before the race."), ("comprehensive", "The guide is comprehensive."),
+     ("surprise", "The party was a surprise."), ("comprise", "Ten chapters comprise the book."),
+     ("prison", "The old prison is now a museum."), ("prey", "The hawk watched its prey."),
+     ("predator", "The fox is a predator."), ("forget", "Don&rsquo;t forget your lunch.")],
+    ("<i>comprehend</i>: hend in the verb. <i>comprehension</i>: hens before -ion.", ["comprehend", "comprehension"]),
+    ["com + pre + hend", "com + pre + hens + ion", "sur + prise", "pred + at(e) + or", "for + get + t + ing", "prison + er"],
+    [("The class was", "ap + pre + hens + ive", "about the test."), ("The owl is a", "pred + at(e) + or", "."),
+     ("I", "for + got", "my hat."), ("The map is", "com + pre + hens + ive", ".")],
+    [("re + pre + hens + ible", "reprehensible"), ("in + com + pre + hens + ible", "incomprehensible"),
+     ("un + for + get + t + able", "unforgettable"), ("im + prison", "imprison")],
+    ["<i>Comprehend</i> has two prefixes before its base: com and pre.",
+     "The verb has d and the longer word has s: comprehend, comprehension; extend, extension."]))
+
 L.append(F("skribh", "<b>scribe</b> and <b>script</b> mean write. The verbs keep scribe and the nouns take script: Latin&rsquo;s b became p before t.",
     [("scribe", "Long ago, books were copied by a scribe."), ("scribble", "Please don&rsquo;t scribble on the desk."),
      ("describe", "Describe the weather today."), ("description", "Write a description of your room."),

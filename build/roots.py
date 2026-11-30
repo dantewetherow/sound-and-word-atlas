@@ -1862,6 +1862,142 @@ SPEK = {
 ROOTS = [LEG, HAP, DEUK, SEM, MED, LEUK, PER, SIGN, STEG, FORM, AUG, SKRIBH, SPEK]
 
 
+# ------------------------------------------------------------------ *ghend-: to seize, take (30 November 2026)
+# Dante asked for a family around *ghend- and the hend/hens pair. Sources read 30 November 2026: Etymonline (*ghend-, prey,
+# surprise, get with beget and forget, apprentice with apprehend), the Indo-European Lexicon (ghend-), and Wiktionary
+# (prehendo, comprehend; Old French prison via Kaikki). Every claim about a word's history below names one of them.
+GHEND_ROADS = [("Latin <i>prehendere</i>, to grasp, and <i>prehensum</i>, grasped", "take hold of", [("hend", "hend"), ("hens", "hens")]),
+               ("Old French <i>prendre</i>, to take, and <i>prise</i>, taken", "take, taken", [("prise", "prise"), ("prison", "prison")]),
+               ("Latin <i>praeda</i>, booty", "booty, prey", [("pred", "pred")]),
+               ("Old Norse <i>geta</i>, to obtain", "obtain, take", [("get", "get")])]
+GHEND_CLUSTERS = [
+    {"key": "hend", "label": "hend", "spells": ["hend"], "head": "take hold of",
+     "road": "Latin <i>prehendere</i>, to grasp or seize: <i>prae-</i>, before, and <i>-hendere</i>, a form not found without a prefix (Wiktionary, <i>prehendo</i>)",
+     "note": "The verbs end in hend. Each one has pre before the base, from Latin <i>prae-</i>, so <i>comprehend</i> has two prefixes: com and pre.",
+     "groups": [
+         [("comprehend", ["com-", "pre-", "hend"], "understand fully"), ("comprehends", ["com-", "pre-", "hend", "-s"], "understands fully")],
+         [("apprehend", ["ap-", "pre-", "hend"], "arrest; also, understand"), ("reprehend", ["re-", "pre-", "hend"], "find fault with")],
+     ]},
+    {"key": "hens", "label": "hens", "spells": ["hens"], "head": "taken hold of",
+     "road": "Latin <i>prehensum</i>, a form of <i>prehendere</i> (Wiktionary, <i>prehendo</i>)",
+     "note": "Before <i>-ion</i>, <i>-ive</i>, <i>-ible</i> and <i>-ile</i> the base is hens. In <i>comprehension</i> the s and the i "
+             "of <i>-ion</i> spell one sound.",
+     "groups": [
+         [("comprehension", ["com-", "pre-", "hens", "-ion"], "the act of understanding"), ("comprehensive", ["com-", "pre-", "hens", "-ive"], "including everything"),
+          ("comprehensible", ["com-", "pre-", "hens", "-ible"], "able to be understood"),
+          ("incomprehensible", ["in-", "com-", "pre-", "hens", "-ible"], "not able to be understood")],
+         [("apprehension", ["ap-", "pre-", "hens", "-ion"], "worry about what may happen; an arrest"),
+          ("apprehensive", ["ap-", "pre-", "hens", "-ive"], "worried about what may happen")],
+         [("reprehensible", ["re-", "pre-", "hens", "-ible"], "deserving blame"), ("prehensile", ["pre-", "hens", "-ile"], "able to grip, as a monkey&rsquo;s tail can")],
+     ]},
+    {"key": "prise", "label": "prise", "spells": ["prise"], "head": "taken",
+     "road": "Old French <i>prendre</i>, to take, from Latin <i>prehendere</i>; its form <i>prise</i>, taken (Indo-European Lexicon; Etymonline, <i>surprise</i>)",
+     "note": "French shortened <i>prehendere</i> to <i>prendre</i>. Its form <i>prise</i> came into English in these words.",
+     "groups": [
+         [("surprise", ["sur-", "prise"], "something unexpected; first, an unexpected attack"), ("surprised", ["sur-", "pris(e)", "-ed"], "caught by something unexpected"),
+          ("surprising", ["sur-", "pris(e)", "-ing"], "unexpected")],
+         [("comprise", ["com-", "prise"], "be made up of"), ("enterprise", ["enter-", "prise"], "a project taken on; a business"),
+          ("reprisal", ["re-", "pris(e)", "-al"], "an act of revenge")],
+         [("prize", [], "something taken by force, such as a ship captured in war", ""),
+          ("apprentice", [], "someone learning a trade: Old French <i>aprentis</i>, from <i>aprendre</i>, to learn", "")],
+     ]},
+    {"key": "prison", "label": "prison", "spells": ["prison"], "head": "a seizing",
+     "road": "Old French <i>prison</i>, from Latin <i>prehensionem</i>, a seizing (Wiktionary, via Kaikki)",
+     "note": "The Latin word is <i>prehension</i>, worn down in French to <i>prison</i>.",
+     "groups": [
+         [("prison", ["prison"], "a building where people are held"), ("prisoner", ["prison", "-er"], "someone held in a prison"),
+          ("imprison", ["im-", "prison"], "put in a prison")],
+     ]},
+    {"key": "pred", "label": "pred", "spells": ["pred"], "head": "booty, prey",
+     "road": "Latin <i>praeda</i>, booty or game hunted, probably from earlier <i>praeheda</i>, something seized before (Etymonline, <i>prey</i>)",
+     "note": "<i>Prey</i> came through Old French <i>preie</i>. The Latin spelling pred is in the longer words.",
+     "groups": [
+         [("prey", ["prey"], "an animal hunted for food"), ("preyed", ["prey", "-ed"], "hunted for food")],
+         [("predator", ["pred", "-at(e)", "-or"], "an animal that hunts others for food"),
+          ("predatory", ["pred", "-at(e)", "-ory"], "hunting others for food"), ("depredation", ["de-", "pred", "-ation"], "damage done by raiding")],
+     ]},
+    {"key": "get", "label": "get", "spells": ["get", "got"], "head": "obtain, take",
+     "road": "Old Norse <i>geta</i>, to obtain, from Proto-Germanic <i>*getan</i> (Etymonline, <i>get</i>)",
+     "note": "The same root came into English through the Germanic languages. Its first sound is g here and h in Latin <i>-hendere</i>.",
+     "groups": [
+         [("get", ["get"], "obtain; receive"), ("gets", ["get", "-s"], "obtains; receives"), ("getting", ["get+t", "-ing"], "obtaining; receiving")],
+         [("forget", ["for-", "get"], "lose from memory"), ("forgetting", ["for-", "get+t", "-ing"], "losing from memory"),
+          ("forgetful", ["for-", "get", "-ful"], "likely to forget"), ("unforgettable", ["un-", "for-", "get+t", "-able"], "impossible to forget")],
+         [("beget", ["be-", "get"], "be the father of; cause")],
+         [("got", ["got"], "obtained; received"), ("gotten", ["got+t", "-en"], "obtained; received"),
+          ("forgot", ["for-", "got"], "lost from memory"), ("forgotten", ["for-", "got+t", "-en"], "lost from memory")],
+     ]},
+]
+for _k, _v in {"ap-": "to, toward: Latin <i>ad-</i>, its d changed to p before p", "sur-": "over: French <i>sur</i>",
+               "enter-": "between: French <i>entre</i>",
+               "for-": "away; not"}.items():
+    PARTS.setdefault(_k, _v)
+ROOT_PARTS.update({
+    "hend": "take hold of: Latin <i>-hendere</i>, in <i>prehendere</i>, to grasp",
+    "hens": "taken hold of: Latin <i>prehensum</i>",
+    "prise": "taken: French <i>prise</i>, from <i>prendre</i>, to take",
+    "prison": "a seizing: Old French <i>prison</i>, from Latin <i>prehensionem</i>",
+    "pred": "booty, prey: Latin <i>praeda</i>",
+    "prey": "an animal hunted for food: Old French <i>preie</i>, from Latin <i>praeda</i>",
+    "get": "obtain: Old Norse <i>geta</i>",
+    "got": "obtained: the past form of <i>get</i>",
+})
+GHEND = {
+    "slug": "ghend", "root": "*ghend-", "gloss": "to seize, to take", "kind": "a root family",
+    "h1_s": "*ghend- means &lsquo;to seize, to take&rsquo;",
+    "lead": "*ghend- is a reconstructed root meaning to seize or take (Etymonline; Indo-European Lexicon). Latin built "
+            "<i>prehendere</i>, to grasp, from it. English has its forms hend and hens in <i>comprehend</i> and "
+            "<i>comprehension</i>. Through French it has <i>surprise</i>, <i>prison</i> and <i>prey</i>. <i>Get</i> and "
+            "<i>forget</i> came from the same root through Old Norse and Old English.",
+    "drawn": ("comprehension", "comprehension, marked: com + pre + hens + ion, with the s and the i spelling one sound"),
+    "sources": [("Etymonline, <i>*ghend-</i>", "https://www.etymonline.com/word/*ghend-"),
+                ("Indo-European Lexicon, ghend-, after Pokorny", "https://lrc.la.utexas.edu/lex/master/0649"),
+                ("Wiktionary, <i>prehendo</i>", "https://www.wiktionary.com/wiki/prehendo"),
+                ("Wiktionary, <i>comprehend</i>", "https://en.wiktionary.org/wiki/comprehend"),
+                ("Etymonline, <i>prey</i>", "https://www.etymonline.com/word/prey"),
+                ("Etymonline, <i>surprise</i>", "https://www.etymonline.com/tw/word/surprise"),
+                ("Etymonline, <i>get</i>, with <i>beget</i> and <i>forget</i>", "https://www.etymonline.com/tw/word/get"),
+                ("Etymonline, <i>apprentice</i>, with <i>apprehend</i>", "https://www.etymonline.net/tw/word/apprentice"),
+                ("Kaikki (from Wiktionary), Old French <i>prison</i>", "https://kaikki.org/dictionary/Old%20French/meaning/p/pr/prison.html")],
+    "roads": GHEND_ROADS, "clusters": GHEND_CLUSTERS, "parts": PARTS, "root_parts": ROOT_PARTS,
+    "extra": [
+        ("hendhens", "hend and hens",
+         ["The verbs end in hend: <i>comprehend</i>, <i>apprehend</i>, <i>reprehend</i>. The longer words end in hens: "
+          "<i>comprehension</i>, <i>comprehensive</i>, <i>apprehensive</i>.",
+          "Hens comes from <i>prehensum</i>, a form of the Latin verb (Wiktionary, <i>prehendo</i>).",
+          "Other families have the same pair of d and s: <i>extend</i> and <i>extension</i>, <i>suspend</i> and "
+          "<i>suspension</i>. In each pair the verb has d and the longer word has s."],
+         [("comprehend", "com + pre + hend"), ("comprehension", "com + pre + hens + ion"), ("extend", "ex + tend"), ("extension", "ex + tens + ion")]),
+        ("getpair", "get and hend",
+         ["<i>Get</i> was borrowed about 1200 from Old Norse <i>geta</i>. Old English had a related verb, which survives in "
+          "<i>forget</i> and <i>beget</i> (Etymonline, <i>get</i>). Etymonline gives the same root for <i>get</i> and for "
+          "Latin <i>prehendere</i>.",
+          "Etymonline explains <i>forget</i> as for + get: losing one&rsquo;s grip on something, and so losing it from memory."],
+         [("get", "get"), ("forget", "for + get")]),
+        ("surprise", "surprise: first an attack",
+         ["<i>Surprise</i> is sur, over, and prise, taken. In the late 1300s it meant an unexpected attack or capture. The "
+          "sense of something unexpected dates from the 1590s (Etymonline, <i>surprise</i>)."],
+         [("surprise", "sur + prise")]),
+        ("prize", "Two words spelled prize",
+         ["The <i>prize</i> in this family means something taken by force, such as a captured ship. Etymonline lists it "
+          "under *ghend-, separately from the <i>prize</i> given as a reward."],
+         [("prize", "taken by force")]),
+    ],
+    "students": ["comprehend", "comprehension", "surprise", "prison", "prey", "forget"],
+    "s_lead": "These words are built on <b>hend</b> and <b>hens</b>. They mean <i>take hold of</i>.",
+    "s_pair": [("comprehend", "Understand something fully."), ("comprehension", "Understanding.")],
+    "s_paras": ["To comprehend an idea is to take hold of it.",
+                "<b>sur + prise</b>: taken over by something unexpected.",
+                "<b>for + get</b>: lose hold of something in memory."],
+    "uc": "the family follows Etymonline, the Indo-European Lexicon and Wiktionary, read on 30 November 2026. The senses of "
+          "<i>comprise</i>, <i>enterprise</i> and <i>reprisal</i> are ordinary dictionary senses. Their French forms are from "
+          "the Indo-European Lexicon.",
+    "label": "Root family: *ghend-",
+    "desc": "A family of hend and hens: the root *ghend-, to seize, and comprehend, comprehension, apprehensive, prehensile, surprise, comprise, prison, prey, predator, get and forget, with a matrix for each spelling.",
+}
+ROOTS = [LEG, HAP, DEUK, SEM, MED, LEUK, PER, SIGN, STEG, FORM, AUG, SKRIBH, SPEK, GHEND]
+
+
 def bold_root(word, spelling):
     i = word.find(spelling)
     return html.escape(word) if i < 0 else html.escape(word[:i]) + "<b>" + html.escape(spelling) + "</b>" + html.escape(word[i + len(spelling):])
