@@ -107,6 +107,7 @@ ROOT_SRC = {             # a root spelling whose gloss draws on more than its fa
     "pert": W("per-4") + "; Lewis and Short, <i>expertus</i>",
     "duct": W("deuk-") + "; Merriam-Webster, <i>duct</i>",
     "semble": W("sem-1") + "; Etymonline, <i>assemble</i>",
+    "manu": W("man-2"),
     "form": W("merph-"),
     "author": "Wiktionary, <i>author</i>", "aug": W("aug-1"), "auct": W("aug-1") + "; latindictionary.io, <i>auge&omacr;</i>",
     "sign": W("sekw-1"), "seal": W("sekw-1") + "; Merriam-Webster, <i>seal</i>", "sig": "Merriam-Webster, <i>seal</i>",
@@ -840,13 +841,13 @@ ROOTS = [LEG, HAP, DEUK, SEM]
 # Made 10 November 2026, as the home of accommodate. The word list follows the Indo-European Lexicon's entry
 # (Pokorny's med-, to mete, to allot; to heal, to give advice), fetched that day; accommodation is a plain derivative.
 MED_ROADS = [
-    ("Latin <i>modus</i>", "a measure; a limit; a manner", [("mod", "mod, mode"), ("commod", "mod, after com-"), ("french", "mould")]),
-    ("Latin <i>med&emacr;r&imacr;</i>, <i>medit&amacr;r&imacr;</i>", "to heal; to think over", [("med", "med")]),
-    ("Old English <i>metan</i>, <i>m&omacr;tan</i>", "to measure; to be allowed", [("germanic", "mete, must")]),
+    ("Latin <i>modus</i>", "measure, size, limit, manner", [("mod", "mod, mode"), ("commod", "mod, after com-"), ("french", "mould")]),
+    ("Latin <i>med&emacr;r&imacr;</i>, <i>medit&amacr;r&imacr;</i>", "to look after, to heal; to think about", [("med", "med")]),
+    ("Old English <i>metan</i>, <i>m&omacr;tan</i>", "to measure; to be permitted", [("germanic", "mete, must")]),
 ]
 MED_CLUSTERS = [
     {"key": "mod", "label": "mod, mode", "spells": ["mod", "mode"], "head": "a measure, a manner",
-     "road": "Latin <i>modus</i>, a measure, a limit, a way of doing something",
+     "road": "Latin <i>modus</i>, measure, size, limit, manner",
      "groups": [
          [("mode", ["mode"], "a way of doing something"), ("modal", ["mod(e)", "-al"], "having to do with manner; in grammar, a verb such as <i>can</i> or <i>must</i>", "mod")],
          [("model", None, "a small measure: a pattern to copy", "mod"), ("module", ["mod", "-ule"], "a small measure: a unit that fits with others"),
@@ -856,7 +857,7 @@ MED_CLUSTERS = [
          [("modern", None, "of just now: Latin <i>modo</i>, by the measure, just now", "mod"), ("modicum", None, "a small amount", "mod")],
      ]},
     {"key": "commod", "label": "mod, after com-", "spells": ["mod", "mode"], "head": "with due measure: fitting",
-     "road": "Latin <i>commodus</i>, com + modus, with measure: fitting, convenient",
+     "road": "Latin <i>commod&amacr;re</i>, built on com- and <i>modus</i> (Etymonline, <i>accommodate</i>)",
      "note": "Com + mod doubles the m with nothing changed: each part brings its own. Put <i>ad-</i> in front and its d turns to c "
              "before the c of com: ac + com + mod + ate.",
      "groups": [
@@ -866,7 +867,7 @@ MED_CLUSTERS = [
           ("commodious", ["com-", "mod", "-ious"], "roomy"), ("commode", ["com-", "mode"], "a fitting piece of furniture", "mod")],
      ]},
     {"key": "med", "label": "med", "spells": ["med"], "head": "heal; think over",
-     "road": "Latin <i>med&emacr;r&imacr;</i>, to heal, to take the right measures for, and <i>medit&amacr;r&imacr;</i>, to think over",
+     "road": "Latin <i>med&emacr;r&imacr;</i>, to look after, to heal, and <i>medit&amacr;r&imacr;</i>, to think about, to consider",
      "groups": [
          [("medical", ["med", "-ic", "-al"], "having to do with healing"), ("medicate", ["med", "-ic", "-ate"], "treat with medicine"),
           ("medicine", None, "the art of healing; what heals", "med")],
@@ -874,14 +875,14 @@ MED_CLUSTERS = [
          [("meditate", None, "think over", "med")],
      ]},
     {"key": "french", "label": "mould", "spells": ["mould"], "head": "a shape to measure by",
-     "road": "Latin <i>modulus</i>, a small measure, worn down in French",
+     "road": "From Latin <i>modus</i>: Watkins 1985 lists <i>mold</i> under it",
      "groups": [[("mould", None, "a hollow shape that gives its form to what is poured in; <i>mold</i> in American spelling", "mould")]],
     },
-    {"key": "germanic", "label": "mete, must", "spells": ["mete", "must"], "head": "measure; be allowed: English&rsquo;s own words",
-     "road": "Old English <i>metan</i>, to measure, and <i>m&omacr;tan</i>, to be allowed, to have room to",
-     "note": "<i>Must</i> is on the path as an <a href=\"../constructions.html\">operator</a>. It began as the past form of a verb for "
-             "being allowed, for having the measure of time or room to do a thing.",
-     "groups": [[("mete", None, "measure out, as in <i>mete out</i>", "mete"), ("must", None, "have to: at first, was allowed to", "must")]],
+    {"key": "germanic", "label": "mete, must", "spells": ["mete", "must"], "head": "measure; be permitted: from Old English",
+     "road": "Old English <i>metan</i>, to measure, and, possibly, <i>m&omacr;tan</i>, to have occasion, to be permitted or obliged",
+     "note": "<i>Must</i> is on the path as an <a href=\"../constructions.html\">operator</a>. Watkins 1985 links it to this root "
+             "only as possible, through Old English <i>m&omacr;tan</i>.",
+     "groups": [[("mete", None, "measure out, as in <i>mete out</i>", "mete"), ("must", None, "have to", "must")]],
     },
 ]
 PARTS.update({
@@ -898,10 +899,14 @@ ROOT_PARTS.update({
 MED = {
     "slug": "med", "root": "*med-", "gloss": "to take the right measure", "kind": "a root family",
     "h1_s": "*med- means &lsquo;measure&rsquo;",
-    "lead": "To take the right measure. Latin made this Proto-Indo-European root into <i>modus</i>, a measure or a manner. It also made verbs for healing and for thinking something over: measures of another kind. English kept <i>mete</i> and "
-            "<i>must</i> from the same root. <i>Accommodate</i>, a word people find hard to spell, is in this family. Its parts explain its spelling.",
+    "lead": "A Proto-Indo-European root meaning to take appropriate measures. Latin has <i>modus</i>, measure, manner; "
+            "<i>med&emacr;r&imacr;</i>, to heal; and <i>medit&amacr;r&imacr;</i>, to think about. Old English has <i>metan</i>, to measure, "
+            "the source of <i>mete</i> (Watkins 1985). <i>Accommodate</i>, a word many people find hard to spell, is in this family. Its parts explain its spelling.",
+    "watkins": "med-",
+    "cite": "Forms and meanings in the headings: Watkins 1985, <i>med-</i>, except where another source is named.",
     "drawn": ("mode", "mode, marked"),
-    "sources": [("Indo-European Lexicon, med- (Linguistics Research Center, University of Texas at Austin), which follows Pokorny: the list this family is drawn from", "https://lrc.la.utexas.edu/lex/master/1238"),
+    "sources": [WSRC("med-"),
+                ("Indo-European Lexicon, med- (Linguistics Research Center, University of Texas at Austin), which follows Pokorny: the list this family is drawn from", "https://lrc.la.utexas.edu/lex/master/1238"),
                 ("Etymonline, *med-, read on its page for <i>modus</i>", "https://www.etymonline.com/word/modus"),
                 ("Etymonline: <i>accommodate</i>, from Latin <i>ad</i> + <i>commodare</i>", "https://www.etymonline.com/search?q=accommodate"),
                 ("Etymonline: <i>must</i>", "https://www.etymonline.com/search?q=must")],
@@ -918,7 +923,8 @@ MED = {
     ],
     "students": ["mode", "model", "modern", "medicine", "remedy", "must", "accommodate"],
     "s_lead": "These words come from one old word that meant <i>measure</i>.",
-    "uc": "the word list follows the Indo-European Lexicon, which follows Pokorny. It was checked on 10 November 2026 against Etymonline&rsquo;s list for the root, which has every word here. Next: check it against Watkins.",
+    "uc": "the word list follows the Indo-European Lexicon, which follows Pokorny. It was checked on 10 November 2026 against Etymonline&rsquo;s list for the root. "
+          "On 30 November 2026 the headings were checked against Watkins 1985, <i>med-</i>, who gives <i>must</i> only as possibly from the root.",
     "label": "Root family: *med-",
     "desc": "The root *med-, to take the right measure, and its family: mode, model, modern, medicine, must and accommodate, with why accommodate has two c's and two m's.",
 }
@@ -1727,12 +1733,12 @@ AUG = {
 # Merriam-Webster (scribble: Middle English scriblen, Medieval Latin scribillare, from scribere; 15th century), and
 # Allen and Greenough, section 15.6: scriptus for scribtus, b unvoiced to p before t. scribble's sum is scrib(e)+b + le:
 # the e of scribe drops and the b doubles before -le, so the matrix for scribe holds it.
-SKRIBH_ROADS = [("Latin <i>scrībere</i>, to write: first, to scratch marks", "write", [("scribe", "scribe")]),
-                ("its past form <i>scrīptus</i>", "written", [("script", "script")]),
-                ("Old English <i>scrīfan</i>, taken from Latin early", "to set down a penance", [("shrive", "shrive")])]
+SKRIBH_ROADS = [("Latin <i>scr&imacr;bere</i>", "to scratch, to incise, to write", [("scribe", "scribe")]),
+                ("its past form <i>scr&imacr;ptus</i>", "written", [("script", "script")]),
+                ("Old English <i>scr&imacr;fan</i>, from Latin <i>scr&imacr;bere</i>", "to set down a penance", [("shrive", "shrive")])]
 SKRIBH_CLUSTERS = [
     {"key": "scribe", "label": "scribe", "spells": ["scribe"], "head": "write",
-     "road": "Latin <i>scrībere</i>, to write, through French and straight from Latin; <i>scribble</i> from Medieval Latin <i>scrībillāre</i>",
+     "road": "Latin <i>scr&imacr;bere</i>, to scratch, to incise, to write. <i>Scribble</i> is from Medieval Latin <i>scr&imacr;bill&amacr;re</i> (Merriam-Webster, <i>scribble</i>)",
      "note": "The verbs keep scribe, with a long i and a silent e. Read against scribe, <i>scribble</i> shows two changes: the e is gone "
              "and the b is doubled, which keeps the i short. The matrix shows the parts; the joins are the lesson to work out.",
      "groups": [
@@ -1752,8 +1758,8 @@ SKRIBH_CLUSTERS = [
           ("circumscribe", ["circum-", "scribe"], "draw a line around: set limits to")],
      ]},
     {"key": "script", "label": "script", "spells": ["script"], "head": "written",
-     "road": "Latin <i>scrīptus</i>, written, the past form of <i>scrībere</i>, and <i>scrīptūra</i>, a writing",
-     "note": "Latin&rsquo;s b became p before the t of the past form. So the verbs have scribe and the nouns script: "
+     "road": "Latin <i>scr&imacr;ptus</i>, written, the past form of <i>scr&imacr;bere</i> (Allen and Greenough, &sect;15.6)",
+     "note": "The verb has b and the past form has p (Allen and Greenough, &sect;15.6). So the verbs have scribe and the nouns script: "
              "<i>describe</i>, <i>description</i>. In script the i is short: two consonants close it.",
      "groups": [
          [("script", ["script"], "writing; the words of a play"), ("scripts", ["script", "-s"], "more than one script"),
@@ -1770,8 +1776,8 @@ SKRIBH_CLUSTERS = [
           ("nondescript", ["non-", "de-", "script"], "hard to describe: plain")],
      ]},
     {"key": "shrive", "label": "shrive", "spells": ["shrive"], "head": "set down a penance",
-     "road": "Old English <i>scrīfan</i>, to decree, to set down a penance: Latin <i>scrībere</i>, taken into English before the Normans came",
-     "note": "An old borrowing, said the English way: sc became sh, as in <i>ship</i> and <i>shall</i>. It is rare now.",
+     "road": "Old English <i>scr&imacr;fan</i>, to set down a penance, from Latin <i>scr&imacr;bere</i> (Etymonline, <i>script</i>)",
+     "note": "Watkins 1985 lists <i>shrive</i> under <i>scr&imacr;bere</i>. The word is rare now.",
      "groups": [
          [("shrive", [], "hear someone&rsquo;s confession and set a penance: an old word", "")],
      ]},
@@ -1787,24 +1793,27 @@ ROOT_PARTS.update({
     "manu": "by hand: Latin <i>manus</i>, a hand",
 })
 SKRIBH = {
-    "slug": "skribh", "root": "*skribh-", "gloss": "to cut, to separate", "kind": "a root family",
+    "slug": "skribh", "root": "*skribh-", "gloss": "to cut, to separate, to sift", "kind": "a root family",
     "h1_s": "*skribh- means &lsquo;to cut&rsquo;",
-    "lead": "To cut. Latin made <i>scrībere</i>, to write, and the first writing was cut: &ldquo;the original notion is of carving "
-            "marks in stone, wood, etc.&rdquo; (Etymonline). A <i>scribe</i> writes; to <i>describe</i> is to write down; a "
-            "<i>script</i> is written. The verbs keep scribe and the nouns take script, from the past form <i>scrīptus</i>. "
-            "<i>Scribble</i> came in the 1400s from Medieval Latin <i>scrībillāre</i>.",
+    "lead": "A Proto-Indo-European root meaning to cut, separate, sift. Watkins 1985 gives it as an extension of <i>*sker-</i>, to cut. "
+            "Latin <i>scr&imacr;bere</i> meant to scratch, to incise, to write (Watkins 1985). Etymonline: &ldquo;the original notion is of carving "
+            "marks in stone, wood, etc.&rdquo; The verbs keep scribe, and the nouns take script, from the past form <i>scr&imacr;ptus</i>. "
+            "<i>Scribble</i> came from Medieval Latin <i>scr&imacr;bill&amacr;re</i> (Merriam-Webster).",
+    "watkins": "skr&imacr;bh-",
+    "cite": "Forms and meanings in the headings: Watkins 1985, <i>skr&imacr;bh-</i>, except where another source is named.",
     "drawn": ("description", "description, marked: de + script + ion, with the t and the i of -ion spelling sh"),
-    "sources": [("Etymonline, <i>script</i>", "https://www.etymonline.com/word/script"),
+    "sources": [WSRC("skr&imacr;bh-", ": an extension of <i>sker-1</i>"),
+                ("Etymonline, <i>script</i>", "https://www.etymonline.com/word/script"),
                 ("Indo-European Lexicon, (s)ker- 4, after Pokorny", "https://lrc.la.utexas.edu/lex/master/1742"),
                 ("Merriam-Webster, <i>scribble</i>", "https://www.merriam-webster.com/dictionary/scribble"),
                 ("Allen and Greenough&rsquo;s <i>New Latin Grammar</i>, &sect;15.6: scrīptus for scrībtus (Dickinson College Commentaries)", "https://dcc.dickinson.edu/node/26546")],
     "roads": SKRIBH_ROADS, "clusters": SKRIBH_CLUSTERS, "parts": PARTS, "root_parts": ROOT_PARTS,
     "extra": [
         ("bp", "scribe and script: b becomes p before t",
-         ["Latin&rsquo;s verb was <i>scrībere</i>, with a b. Its past form was <i>scrīptus</i>, with a p. Before the t, the b "
+         ["Latin&rsquo;s verb was <i>scr&imacr;bere</i>, with a b (Watkins 1985). Its past form was <i>scrīptus</i>, with a p. Before the t, the b "
           "lost its voice: Allen and Greenough give <i>scrīptus</i> for <i>scrībtus</i> (&sect;15.6). b and p are made with the "
           "lips in the same way; p is b without the voice.",
-          "English borrowed both forms. The verbs have scribe and the nouns script: <i>describe</i> and <i>description</i>, "
+          "English has both forms (Watkins 1985). The verbs have scribe and the nouns script: <i>describe</i> and <i>description</i>, "
           "<i>prescribe</i> and <i>prescription</i>, <i>subscribe</i> and <i>subscription</i>. The <a href=\"steg.html\">*(s)teg-</a> "
           "family has the same change with g and c: <i>tegere</i>, <i>tectus</i>."],
          [("describe", "de + scribe: the b"), ("description", "de + script + ion: the p")]),
@@ -1841,7 +1850,7 @@ SKRIBH = {
                 "<b>de + scribe</b>: write down what something is like.",
                 "<b>describe</b> has a b. <b>description</b> has a p.",
                 "<b>manu + script</b>: written by hand."],
-    "uc": "the family follows Etymonline (<i>script</i>), the Indo-European Lexicon and Merriam-Webster, read on 28 November 2026. "
+    "uc": "the family follows Etymonline (<i>script</i>), the Indo-European Lexicon and Merriam-Webster, read on 28 November 2026, and Watkins 1985, <i>skr&imacr;bh-</i>, checked on 30 November 2026. "
           "Its words are placed on the steps where their patterns are taught (steps 6, 9, 13, 15, 17, 18, 30 and 31). Next: "
           "<i>ascribe</i>, where ad- loses its d, and <i>scrivener</i>.",
     "label": "Root family: *skribh-",
