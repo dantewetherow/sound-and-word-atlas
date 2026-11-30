@@ -103,6 +103,7 @@ ROOT_SRC = {             # a root spelling whose gloss draws on more than its fa
     "spect": W("spek-") + "; Wiktionary, <i>exspect&omacr;</i>",
     "spic": W("spek-") + "; Wiktionary, <i>pr&omacr;spici&omacr;</i>",
     "spice": "Wiktionary, <i>spice</i>",
+    "pert": W("per-4") + "; Lewis and Short, <i>expertus</i>",
     "au": W("awi-"), "tele": W("kwel-2"), "micro": W("sme-"),
     "legis": "Merriam-Webster, <i>legislator</i>",
     "league": "Lewis and Short, <i>coll&emacr;ga</i>",
@@ -1036,14 +1037,14 @@ ROOTS = [LEG, HAP, DEUK, SEM, MED, LEUK]
 # entry for experiment was. The marks (data/family_codes.json) follow very (per, closed: a short e) and here (pe, open: a
 # long e with the vault), and the pair's two syllable breaks are the page's lesson.
 PER_ROADS = [
-    ("Latin <i>exper&imacr;r&imacr;</i>", "to try out, to put to the test", [("peri", "peri"), ("pert", "pert")]),
+    ("Latin <i>exper&imacr;r&imacr;</i>", "to try, to learn by trying", [("peri", "peri"), ("pert", "pert")]),
     ("Latin <i>per&imacr;culum</i>", "a trial; a danger", [("peril", "peril, parl")]),
-    ("Greek <i>peira</i>, <i>peir&amacr;n</i>", "a trial; to try, to attack", [("pir", "pir")]),
-    ("Old English <i>f&aelig;r</i>", "a danger, a sudden attack: a word English inherited", [("fear", "fear")]),
+    ("Greek <i>peira</i>, <i>peir&amacr;n</i>", "a trial, an attempt; to attempt", [("pir", "pir")]),
+    ("Old English <i>f&aelig;r</i>, from Germanic", "danger, a sudden calamity", [("fear", "fear")]),
 ]
 PER_CLUSTERS = [
     {"key": "peri", "label": "peri", "spells": ["peri"], "head": "try, test",
-     "road": "Latin <i>exper&imacr;r&imacr;</i>, to try out: ex- and the verb&rsquo;s stem, <i>per&imacr;-</i>",
+     "road": "Latin <i>exper&imacr;r&imacr;</i>, to try, to learn by trying: ex- and the verb&rsquo;s stem, <i>per&imacr;-</i>",
      "note": "The i is the stem&rsquo;s own vowel, and it stays in every word. It also decides how the e before it sounds: see "
              "<a href=\"#break-h\">Short e, long e</a>.",
      "groups": [
@@ -1055,28 +1056,28 @@ PER_CLUSTERS = [
           ("experiential", ["ex-", "peri", "-ent", "-ial"], "learned by doing: the c of -ence is a t again")],
      ]},
     {"key": "pert", "label": "pert", "spells": ["pert"], "head": "tried, tested",
-     "road": "Latin <i>expertus</i>, tried, tested: the past form of <i>exper&imacr;r&imacr;</i>",
-     "note": "An expert is someone who has been tried: the word is the Latin past form, as <i>collect</i> is from <i>lectus</i>.",
+     "road": "Latin <i>expertus</i>, tried, proved: the past form of <i>exper&imacr;r&imacr;</i> (Lewis and Short)",
+     "note": "<i>Expert</i> is the Latin past form, as <i>collect</i> is from <i>lectus</i>.",
      "groups": [
          [("expert", ["ex-", "pert"], "someone tried and found skilled"), ("expertise", ["ex-", "pert", "-ise"], "the skill of an expert")],
      ]},
     {"key": "peril", "label": "peril, parl", "spells": ["peril", "parl"], "head": "a trial; a danger",
-     "road": "Latin <i>per&imacr;culum</i>, a trial, a danger, worn down in French",
-     "note": "<i>Parlous</i> is <i>perilous</i> worn down in speech: an old word for risky, still heard in a parlous state of affairs.",
+     "road": "Latin <i>per&imacr;culum</i>, a trial, a danger",
+     "note": "Watkins 1985 lists <i>parlous</i> with <i>peril</i> under <i>per&imacr;culum</i>. It means risky, as in a parlous state of affairs.",
      "groups": [
          [("peril", None, "danger", "peril"), ("perilous", ["peril", "-ous"], "full of danger"),
-          ("parlous", None, "risky, dangerous: <i>perilous</i>, worn down", "parl")],
+          ("parlous", None, "risky, dangerous", "parl")],
      ]},
     {"key": "pir", "label": "pir", "spells": ["pir"], "head": "a trial; to try",
-     "road": "Greek <i>peira</i>, a trial, and <i>peir&amacr;n</i>, to try, to attack, through Latin, which wrote Greek&rsquo;s ei as i",
-     "note": "<i>Pirate</i> and <i>empirical</i> keep the same i, and the path&rsquo;s first idea sorts its sound: <i>pi</i> is "
-             "open and long, <i>pir</i> is closed and short.",
+     "road": "Greek <i>peira</i>, a trial, an attempt, and <i>peir&amacr;n</i>, to attempt",
+     "note": "<i>Pirate</i> and <i>empirical</i> have the same i. It is long in <i>pi</i>, an open syllable, and short in "
+             "<i>pir</i>, a closed one.",
      "groups": [
          [("empirical", ["em-", "pir", "-ic", "-al"], "known by trying and looking, not from theory")],
-         [("pirate", None, "one who attacks ships: in Greek, one who tries an attack", "pir")],
+         [("pirate", None, "one who attacks ships at sea", "pir")],
      ]},
     {"key": "fear", "label": "fear", "spells": ["fear"], "head": "danger, and the feeling it brings",
-     "road": "Old English <i>f&aelig;r</i>, a danger, a sudden attack. English inherited it and never borrowed it",
+     "road": "Old English <i>f&aelig;r</i>, danger, a sudden calamity, from Germanic. English inherited it; it was not borrowed",
      "groups": [
          [("fear", None, "the feeling that danger is near", "fear"), ("fearful", ["fear", "-ful"], "full of fear")],
      ]},
@@ -1091,11 +1092,11 @@ PARTS.update({
     "em-": "in: Greek <i>en</i>, spelled <i>em-</i> before p",
 })
 ROOT_PARTS.update({
-    "peri": "try, test: Latin <i>exper&imacr;r&imacr;</i>, to try out",
-    "pert": "tried, tested: Latin <i>expertus</i>",
-    "peril": "a trial, a danger: Latin <i>per&imacr;culum</i>, worn down in French",
-    "pir": "a trial; to try: Greek <i>peira</i>",
-    "fear": "a danger; the feeling it brings: Old English <i>f&aelig;r</i>",
+    "peri": "try: Latin <i>exper&imacr;r&imacr;</i>, to try, to learn by trying",
+    "pert": "tried: Latin <i>expertus</i>, the past form of <i>exper&imacr;r&imacr;</i>",
+    "peril": "a trial, a danger: Latin <i>per&imacr;culum</i>",
+    "pir": "a trial, an attempt: Greek <i>peira</i>",
+    "fear": "danger; the feeling it brings: Old English <i>f&aelig;r</i>, danger",
 })
 SWALK = [   # the stress walk: (word, [(syllable, 1 main stress | 2 a lighter stress | 0 weak)], what changed)
     ("experiment", [("ex", 0), ("per", 1), ("i", 0), ("ment", 0)], "the noun: <i>per</i> takes the stress, and its e is short"),
@@ -1133,21 +1134,31 @@ def _swalk():
     return (SWALK_CSS + '<div class="swalk">' + "".join(rows) + '</div><p class="pwkey">Large and red: the main stress. '
             'Middle: a lighter stress. Small and grey: weak, where the vowel is said quickly, often as the sound in the a of <i>about</i>.</p>')
 PER_TIME = ('<ol class="ptime">'
-    '<li><b>Proto-Indo-European <i>*per-</i></b>to try, to risk</li>'
-    '<li><b>Latin <i>exper&imacr;r&imacr;</i>, to try out</b>One verb, three words from it. <i>Exper&imacr;mentum</i>, a trial or a proof; '
-    '<i>experientia</i>, a trying, and the knowing that comes of it; <i>expertus</i>, tried</li>'
-    '<li><b>French, then English, in the 1300s</b><i>Experiment</i> and <i>experience</i> arrive meaning nearly the same thing: a trial, '
-    'a proof, what trying shows. The Middle English Dictionary&rsquo;s <i>experiment</i> is a test, a proof, even a tried remedy for an illness</li>'
-    '<li><b>English since</b>The two drift apart. An <i>experiment</i> becomes the test you set up; <i>experience</i>, what you have lived through</li>'
-    '<li class="now"><b>French today</b>Still one word. <i>Exp&eacute;rience</i> means both, and a French science class does <i>une exp&eacute;rience</i></li>'
+    '<li><b>Proto-Indo-European <i>*per-</i></b>to try, to risk (Watkins 1985)</li>'
+    '<li><b>Latin <i>exper&imacr;r&imacr;</i>, to try</b>Three words from one verb. <i>Exper&imacr;mentum</i>, an attempt, an experiment; '
+    '<i>experientia</i>, a trial, a proof, experience; <i>expertus</i>, tried (Wiktionary; Lewis and Short)</li>'
+    '<li><b>Middle English</b><i>Experiment</i> and <i>experience</i> both come through Old French (Wiktionary). '
+    'The Middle English Dictionary gives <i>experiment</i> as a test, a proof, even a tried remedy for an illness</li>'
+    '<li><b>English now</b>An <i>experiment</i> is a test you set up. <i>Experience</i> is what you have lived through</li>'
+    '<li class="now"><b>French now</b>One word. <i>Exp&eacute;rience</i> means both an experiment and an experience (Wiktionary)</li>'
     '</ol>')
 PER = {
     "slug": "per", "root": "*per-", "gloss": "to try, to risk", "kind": "a root family: a word study",
     "h1_s": "*per- means &lsquo;try&rsquo; or &lsquo;risk&rsquo;",
-    "lead": "To try, to risk. From this Proto-Indo-European root Latin made <i>exper&imacr;r&imacr;</i>, to try out, with <i>expertus</i>, tried, and <i>per&imacr;culum</i>, a trial or a danger. Greek made <i>peira</i>, a trial, and English kept <i>fear</i>. "
-            "At the centre of the family are two words that began as one, <i>experiment</i> and <i>experience</i>. They have the same spelling up to the i and two different sounds for the e; the history explains both.",
+    "lead": "A Proto-Indo-European root meaning to try, to risk. Latin has <i>exper&imacr;r&imacr;</i>, to try, to learn by trying, "
+            "and <i>per&imacr;culum</i>, a trial, a danger. Greek has <i>peira</i>, a trial. Old English has <i>f&aelig;r</i>, danger, "
+            "the source of <i>fear</i> (Watkins 1985). Two words in the family, <i>experiment</i> and <i>experience</i>, have the same "
+            "letters up to the i and different sounds for the e. This page explains both.",
+    "watkins": "per-4",
+    "cite": "Forms and meanings in the headings: Watkins 1985, <i>per-4</i>, except where another source is named.",
     "drawn": ("experience", "experience, marked: ex + peri + ence, with the vault that makes the e long"),
-    "sources": [("Indo-European Lexicon, per- 2e (Linguistics Research Center, University of Texas at Austin), which follows Pokorny: the list this family is drawn from", "https://lrc.la.utexas.edu/lex/master/1493"),
+    "sources": [WSRC("per-4"),
+                ("Wiktionary, Latin <i>experior</i>: ex- + <i>*perior</i>, try; fourth conjugation", "https://en.wiktionary.com/wiki/experior"),
+                ("Lewis and Short, <i>expertus</i>: from <i>experior</i>; tried, proved", "https://atlas.perseus.tufts.edu/dictionaries/entry/urn:cite2:scaife-viewer:dictionary-entries.atlas_v1:lat.ls.perseus-eng2-n17030"),
+                ("Wiktionary, <i>experience</i>: Old French, from Latin <i>experientia</i>, from <i>experi&emacr;ns</i>, present participle of <i>exper&imacr;r&imacr;</i>", "https://en.wiktionary.com/wiki/experience"),
+                ("Wiktionary, <i>experiment</i>: Old French <i>esperiment</i>, from Latin <i>exper&imacr;mentum</i>, from <i>experior</i>", "https://www.wikiwand.com/en/dictionary/experiment"),
+                ("Wiktionary, French <i>exp&eacute;rience</i>: experiment, trial, test; experience", "https://en.wiktionary.com/wiki/exp%C3%A9rience"),
+                ("Indo-European Lexicon, per- 2e (Linguistics Research Center, University of Texas at Austin), which follows Pokorny: the list this family is drawn from", "https://lrc.la.utexas.edu/lex/master/1493"),
                 ("Middle English Dictionary, <i>experiment</i> (n.): a test, a proof, a remedy, a feat", "https://quod.lib.umich.edu/m/middle-english-dictionary/dictionary/MED14948"),
                 ("Etymonline: <i>experiment</i>, <i>experience</i>, <i>expert</i>, <i>peril</i>, <i>empirical</i>, <i>pirate</i> and <i>fear</i>, each with its history", "https://www.etymonline.com/search?q=experiment"),
                 ("Noam Chomsky and Morris Halle, <i>The Sound Pattern of English</i> (Harper &amp; Row, 1968). On vowels shortening three syllables from the end, and lengthening before i and a vowel", "../credits.html"),
@@ -1155,15 +1166,15 @@ PER = {
     "roads": PER_ROADS, "clusters": PER_CLUSTERS, "parts": PARTS, "root_parts": ROOT_PARTS,
     "extra": [
         ("one", "Two words that were one",
-         ["Latin had one verb, <i>exper&imacr;r&imacr;</i>, to try out, and made nouns from it that English took twice. Here is the "
-          "time-lapse, the <a href=\"../definitions.html#def-diachronic\">diachronic</a> view:"],
+         ["English took two nouns from one Latin verb, <i>exper&imacr;r&imacr;</i>, to try (Wiktionary). The history below is the "
+          "<a href=\"../definitions.html#def-diachronic\">diachronic</a> view:"],
          [("experiment", "the test you set up"), ("experience", "what trying leaves you with")], PER_TIME),
         ("break", "Short e, long e: the letter after the i",
          ["Say them slowly: ex-<b>per</b>-i-ment, ex-<b>pe</b>-ri-ence. The letters match up to the i, but the e is short in one and "
           "spells its name in the other. The letter that decides it is the one after the i. In <i>experience</i> the i stands before a vowel, the e of <i>-ence</i>, and makes the e long across the r. The notation draws that vault. In "
           "<i>experiment</i> the i stands before the m of <i>-ment</i>, and nothing reaches back. Where the syllables break, "
-          "ex-per-i-ment and ex-pe-ri-ence, follows from the sound, so it describes the difference rather than causing it. That is "
-          "the snapshot, the synchronic view: what English does now.",
+          "ex-per-i-ment and ex-pe-ri-ence, follows from the sound. It describes the difference; it does not cause it. This is "
+          "the synchronic view: what English does now.",
           "Underneath are two patterns that Chomsky and Halle set out in <i>The Sound Pattern of English</i>. A stressed vowel with "
           "two syllables after it tends to be short: <i>divine</i> but <i>divinity</i>, <i>serene</i> but <i>serenity</i>, "
           "<i>nation</i> but <i>national</i>. That is <i>experiment</i>. But a vowel before one consonant, then an i, then another vowel is usually long, even with two syllables after it. <i>Canada</i> but <i>Canadian</i>, <i>comedy</i> but "
@@ -1175,14 +1186,13 @@ PER = {
           "ik-SPIR-i-ment. A learner who says the second has the same parts and the same spelling; mark what the learner says."],
          [("experiment", "the i before the m of -ment: a short e"), ("experience", "the i before a vowel makes the e long")]),
         ("i", "A note on the i, for the curious",
-         ["Both words have an i after <i>per</i>, and it is the same i. It is the stem vowel of Latin&rsquo;s verb, <i>exper&imacr;r&imacr;</i>, "
-          "whose stem ends in &imacr; as <i>aud&imacr;re</i>&rsquo;s does. Latin built both nouns on that stem: exper&imacr; + mentum, "
-          "exper&imacr; + ent + ia. <i>Expert</i> shows the root without it. It comes from the past form <i>expertus</i>, built on "
-          "exper- alone. So the root is <i>per</i>, and the i belongs to the verb&rsquo;s stem.",
-          "It has no meaning of its own. It marks which class of verb Latin&rsquo;s word belonged to, as the a of <i>&emacr;duc&amacr;re</i> and the e of <i>doc&emacr;re</i> do. A linguist calls it a theme vowel. It isn&rsquo;t a connecting vowel either, like "
-          "the i of <i>carnivore</i> or the o of <i>photograph</i>, which join two parts and belong to neither. In English its only "
-          "job is in the sound. Before the e of <i>-ence</i> it makes the e of <i>pe</i> long; before the m of <i>-ment</i> it "
-          "doesn&rsquo;t.",
+         ["Both words have an i after <i>per</i>, and it is the same i. Latin <i>exper&imacr;r&imacr;</i> is a fourth-conjugation verb (Wiktionary), "
+          "and its stem ends in &imacr;. <i>Exper&imacr;mentum</i> is built on that verb. <i>Experientia</i> is built on its present "
+          "participle, <i>experi&emacr;ns</i> (Wiktionary). <i>Expert</i> shows the root without the i: it comes from the past form <i>expertus</i> (Lewis and Short). "
+          "So the root is <i>per</i>, and the i belongs to the verb&rsquo;s stem.",
+          "The i has no meaning of its own. It marks the class of the verb. Linguists call a vowel like this a theme vowel. It is not "
+          "a connecting vowel, like the o of <i>photograph</i>, which joins two parts. In English its only job is in the sound. "
+          "Before the e of <i>-ence</i> it makes the e of <i>pe</i> long. Before the m of <i>-ment</i> it does not.",
           "None of this is needed to teach the family. The word sums on this page write the stem as one part, <i>peri</i>, because "
           "every word in that cluster keeps the i. A learner who knows ex + peri + ment and ex + peri + ence can read, spell and "
           "connect them. The i is a deeper point, here for anyone who wants it."], []),
@@ -1190,22 +1200,22 @@ PER = {
          ["Add a suffix and the stress moves. Every vowel it leaves goes weak, and a weak vowel it lands on comes back full. The "
           "letters hold still while the sounds change, and that is why the spelling is a better guide to the family than the sound.",
           "<i>Experiential</i> has a t where <i>experience</i> has a c: <i>-ence</i> and <i>-ential</i>, as in <i>essence</i> and "
-          "<i>essential</i>, <i>confidence</i> and <i>confidential</i>. Latin wrote both with a t, <i>experientia</i>. French and English wrote the noun with a c and kept the t in <i>-ential</i>. There the t spells sh before <i>-ial</i>, as it does in <i>notation</i>."],
+          "<i>essential</i>, <i>confidence</i> and <i>confidential</i>. Latin <i>experientia</i> has a t (Wiktionary). English <i>experience</i> has a c, and <i>experiential</i> keeps the t. There the t spells sh before <i>-ial</i>, as it does in <i>notation</i>."],
          [], _swalk()),
         ("sounds", "One spelling, three sounds",
-         ["In the Latin words the root keeps one spelling, <i>per</i>, and its e spells three sounds. <i>Per</i> is closed and "
+         ["In the words from Latin the root is always spelled <i>per</i> (Watkins 1985), and its e spells three sounds. <i>Per</i> is closed and "
           "short in <i>experiment</i> and <i>peril</i>, open and long in <i>experience</i>, and an r unit in <i>expert</i>, as in "
-          "<i>her</i>. The Greek words do the same with their i: open and long in <i>pirate</i>, closed and short in "
-          "<i>empirical</i>."],
+          "<i>her</i>. The words from Greek do the same with their i (Watkins 1985): open and long in <i>pirate</i>, closed and short in "
+          "<i>empirical</i>. Which syllable is stressed decides which sound the letter spells."],
          [("experiment", "per: short"), ("experience", "pe: long"), ("expert", "per: an r unit"), ("peril", "per: short"),
           ("pirate", "pi: long"), ("empirical", "pir: short")]),
         ("speller", "For the speller",
-         ["<b>Per, not pir or pur.</b> The vowel is weak in <i>experiment</i> and hard to hear. <i>Expert</i> and <i>peril</i> say "
-          "the e plainly, and they&rsquo;re the same root.",
-          "<b>-iment, not -ament.</b> The i is the stem&rsquo;s own vowel, and the same i is in <i>experience</i>: "
+         ["The root is spelled per. The vowel is weak in <i>experiment</i> and hard to hear. <i>Expert</i> and "
+          "<i>peril</i> have the same root, and the e is clear in both.",
+          "The ending of <i>experiment</i> is spelled with an i. The i is the stem&rsquo;s vowel, and the same i is in <i>experience</i>: "
           "ex + peri + ment, ex + peri + ence.",
-          "<b>-ience, not -iance.</b> The noun comes from Latin&rsquo;s present form, <i>experient-</i>, with an e, as "
-          "<i>patience</i> goes with <i>patient</i>. And where the stress lands on it, the t comes back: <i>experiential</i>."], []),
+          "The ending of <i>experience</i> is spelled -ience, with an e. The noun comes from Latin&rsquo;s present participle, <i>experi&emacr;ns</i>, with an e "
+          "(Wiktionary), as <i>patience</i> goes with <i>patient</i>. Where the stress falls on it, the t returns: <i>experiential</i>."], []),
     ],
     "students": ["experiment", "experience", "expert", "peril", "pirate", "fear"],
     "s_lead": "These words come from one old word that meant <i>try</i>, or <i>take a risk</i>.",
@@ -1213,12 +1223,12 @@ PER = {
     "s_paras": ["Say them slowly: ex-<b>per</b>-i-ment, ex-<b>pe</b>-ri-ence.",
                 "In <b>per</b>, the r closes the syllable, so the e is short.",
                 "In <b>pe</b>, the syllable is open, so the e spells its name.",
-                "Both words have an <b>i</b> after per. It came with the old Latin word, and it&rsquo;s in both. You don&rsquo;t need to know why it&rsquo;s there to read them.",
+                "Both words have an <b>i</b> after per. You can read them without knowing why it is there.",
                 "A <b>pirate</b> was someone who tried an attack. <b>Fear</b> is what you feel when danger is near. Same old word."],
-    "uc": "the word list follows the Indo-European Lexicon, which follows Pokorny, fetched on 19 November 2026. Etymonline&rsquo;s "
-          "own pages weren&rsquo;t reachable that day, so its links here are searches. Next: check the family against Etymonline and Watkins. Then check the vault from the i to the e in <i>experience</i> and <i>experiential</i> against <i>here</i> and <i>serious</i>.",
+    "uc": "the headings and notes were checked against Watkins 1985, <i>per-4</i>, on 30 November 2026, with the other sources "
+          "named beside them. Next: check the vault from the i to the e in <i>experience</i> and <i>experiential</i> against <i>here</i> and <i>serious</i>.",
     "label": "Root family: *per-",
-    "desc": "A word study of experiment and experience: the root *per-, to try or risk, and its family (expert, peril, pirate, empirical, fear), with why the e is short in one and long in the other, how the stress walks, and how two words that were one came apart.",
+    "desc": "A word study of experiment and experience: the root *per-, to try or risk, and its family (expert, peril, pirate, empirical, fear), with why the e is short in one and long in the other, how the stress moves, and the history of the two words.",
 }
 ROOTS = [LEG, HAP, DEUK, SEM, MED, LEUK, PER]
 
