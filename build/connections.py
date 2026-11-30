@@ -141,8 +141,8 @@ def write(OUT, door_page, door_head, uc, X):
         rng = f"Lesson {a}" if a == b else f"Lessons {a}&ndash;{b}"
         cards.append(f'<article class="uband" id="band-{a}"><header><p class="ub-l">{rng}</p><h3>{what}</h3></header>'
                      f'<div class="ub-words">{words}</div>'
-                     f'<p><b>The mark.</b> {mark}</p><p><b>On the path:</b> step{"s" if len(steps) > 1 else ""} {sl}</p>'
-                     f'<p class="ub-part"><b>Where they part.</b> {part}</p></article>')
+                     f'<p><b>The mark:</b> {mark}</p><p><b>On the path:</b> step{"s" if len(steps) > 1 else ""} {sl}</p>'
+                     f'<p class="ub-part"><b>Where they part:</b> {part}</p></article>')
     import coverage                                      # which ELP and Dolch words each order lets a learner decode, and when (13 November 2026)
     coverage_html = coverage.section(coverage.table(X["LW"], {"steps": X["STEPS"]}))
     body = f"""<section class="hero"><div class="wrap">

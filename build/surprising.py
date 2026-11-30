@@ -12,23 +12,23 @@ GROUPS = [
     ("per", "*per-: to try, to risk", [
         ("experiment", "Latin <i>exper&imacr;r&imacr;</i>, to try out"),
         ("peril", "Latin <i>per&imacr;culum</i>, a trial, a danger"),
-        ("pirate", "Greek <i>peirat&emacr;s</i>, an attacker, from <i>peira</i>, a trial, an attempt"),
-        ("fear", "Old English <i>f&aelig;r</i>, a sudden danger, an attack")],
-     "Three roads into English. <i>Experiment</i> and <i>peril</i> came from Latin, through French. <i>Pirate</i> came from Greek "
-     "through Latin, which spelled Greek ei with an i. <i>Fear</i> never left: English has had it since Old English. Its f is the "
-     "p of the root, changed in the early Germanic languages (see the end of this page).",
-     [("Indo-European Lexicon, per- 2e: <i>experiment</i>, <i>peril</i>, <i>pirate</i>, <i>fear</i>", IEL + "1493"),
-      ("Etymonline, <i>fear</i>: Old English <i>f&aelig;r</i>, calamity, sudden danger, from the root *per-, to try, to risk",
+        ("pirate", "Greek <i>peira</i>, a trial, an attempt"),
+        ("fear", "Old English <i>f&aelig;r</i>, danger, a sudden calamity")],
+     "<i>Experiment</i> and <i>peril</i> come from Latin, <i>pirate</i> from Greek, and <i>fear</i> from Old English. "
+     "English has had <i>fear</i> since Old English. Its f is the p of the root, changed in the early Germanic languages "
+     "(see the end of this page).",
+     [("Watkins 1985, <i>per-</i>4", "credits.html"), ("Indo-European Lexicon, per- 2e: <i>experiment</i>, <i>peril</i>, <i>pirate</i>, <i>fear</i>", IEL + "1493"),
+      ("Etymonline, <i>fear</i>: Old English <i>f&aelig;r</i>, from the root *per-",
        "https://www.etymonline.com/word/Fear")],
      ("roots/per.html", "the *per- page", "studies/per.html", "the word study of experiment and experience")),
     ("ghel", "*ghel-: to shine", [
         ("gold", "Old English <i>gold</i>"),
-        ("yellow", "Old English <i>geolu</i>"),
+        ("yellow", "Old English <i>gealu</i>"),
         ("glow", "Old English <i>glowan</i>"),
         ("glass", "Old English <i>gl&aelig;s</i>")],
-     "All four are English from the start. In <i>geolu</i>, the g before e spelled the sound of y, and later spelling wrote "
-     "it with a y. Many gl- words for light come from this root, which is part of why gl- and light go together.",
-     [("Indo-European Lexicon, ghel- (to shine, glow; gold, yellow): <i>gold</i>, <i>yellow</i>, <i>glow</i>, <i>gleam</i>, <i>glass</i>", IEL + "0637")],
+     "All four have been in English since Old English. Watkins 1985 lists many gl- words for light under this root: "
+     "<i>gleam</i>, <i>glint</i>, <i>glimmer</i>, <i>glitter</i>, <i>glisten</i>. That is part of why gl- and light go together.",
+     [("Watkins 1985, <i>ghel-</i>2", "credits.html"), ("Indo-European Lexicon, ghel- (to shine, glow; gold, yellow): <i>gold</i>, <i>yellow</i>, <i>glow</i>, <i>gleam</i>, <i>glass</i>", IEL + "0637")],
      ("lists/phonesthemes.html", "Sound and meaning: phonesthemes", None, None)),
     ("dwo", "*dwo-: two", [
         ("two", "Old English <i>tw&amacr;</i>"),
@@ -44,19 +44,20 @@ GROUPS = [
         ("educate", "Latin <i>&emacr;duc&amacr;re</i>, to bring up"),
         ("duke", "Latin <i>dux</i>, a leader"),
         ("tug", "Old English <i>teohan</i>, to pull"),
-        ("team", "Old English <i>t&emacr;am</i>, animals pulling together")],
-     "Latin kept the d of the root; early Germanic, and so English, changed it to t. So <i>educate</i> and <i>duke</i> lead, and <i>tug</i>, "
+        ("team", "Old English <i>t&emacr;am</i>, a family, a brood")],
+     "Latin kept the d of the root. In the early Germanic languages, and so in English, it became t (Watkins 1985, table of sound correspondences). So <i>educate</i> and <i>duke</i> lead, and <i>tug</i>, "
      "<i>tow</i> and <i>team</i> pull.",
-     [("Indo-European Lexicon, deuk- (to pull): <i>educate</i>, <i>duke</i>, <i>tug</i>, <i>tow</i>, <i>team</i>", IEL + "0355"),
-      ("Etymonline, <i>tug</i>: Old English <i>teohan</i>, to pull, from the root *deuk-, to lead", "https://www.etymonline.com/word/tug")],
+     [("Watkins 1985, <i>deuk-</i>", "credits.html"), ("Indo-European Lexicon, deuk- (to pull): <i>educate</i>, <i>duke</i>, <i>tug</i>, <i>tow</i>, <i>team</i>", IEL + "0355"),
+      ("Etymonline, <i>tug</i>: Old English <i>teohan</i>, to pull", "https://www.etymonline.com/word/tug")],
      ("roots/deuk.html", "the *deuk- page", "studies/education.html", "the word study From duct to education")),
     ("sign", "sign and seal", [
         ("sign", "Latin <i>signum</i>, a mark"),
-        ("signal", "Latin <i>signum</i>, through French"),
+        ("signal", "Latin <i>signum</i>, with an ending"),
         ("seal", "Latin <i>sigillum</i>, a little sign")],
-     "A seal is a little sign pressed into wax. French wore <i>sigillum</i> down to <i>seel</i>, and English took it without "
-     "the g. <i>Sign</i> and <i>signal</i> kept theirs.",
-     [("Indo-European Lexicon, seku&#x32F;-: Latin <i>signum</i>", IEL + "1673"),
+     "A seal is a little sign pressed into wax. <i>Seal</i> came through Anglo-French <i>seal</i>, <i>sel</i>, from Latin "
+     "<i>sigillum</i>, without the g (Merriam-Webster). <i>Sign</i> and <i>signal</i> kept theirs.",
+     [("Watkins 1985, <i>sekw-</i>1", "credits.html"), ("Merriam-Webster, <i>seal</i>", "https://www.merriam-webster.com/dictionary/SEAL"),
+      ("Indo-European Lexicon, seku&#x32F;-: Latin <i>signum</i>", IEL + "1673"),
       ("Etymonline: <i>sign</i>, <i>signal</i> and <i>seal</i>", "https://www.etymonline.com/search?q=sign")],
      ("roots/sign.html", "the sign page", "studies/sign.html", "the word study The g in sign")),
 ]
@@ -86,12 +87,12 @@ def write(OUT, door_page, X):
 <h2>{head}</h2>
 <div class="words rrow">{"".join(fig(w, c) for w, c in words)}</div>
 <p class="sub">{note}</p>
-<p class="sub t-only sc-src">Sources: {src}. {more}</p>
+<p class="sub t-only sc-src srcnote">Sources: {src}. {more}</p>
 </div></section>""")
     body = f"""<section class="hero"><div class="wrap">
 <p class="eyebrow t-only"><a href="derivations.html">Roots and their sources</a> &middot; Surprising connections</p>
 <h1>Surprising connections</h1>
-<p class="lead">Each group of words here comes from one old root, but the words no longer look related. Sounds changed, and words came into English by different roads: from Latin, from Greek, or from English&rsquo;s own past.</p>
+<p class="lead">Each group of words here comes from one old root, but the words no longer look related. Sounds changed, and words came into English by different routes: from Latin, from Greek, or from Old English (Watkins 1985, and the sources under each group).</p>
 <p class="sub t-only">The word studies keep to words whose parts learners can see and build: <i>experiment</i>, <i>experimental</i>, <i>experimentation</i>. These groups are history: no word sum joins <i>experiment</i> to <i>fear</i>. They make good questions after a family is built: how could these be related?</p>
 <nav class="ph-toc" aria-label="Groups">{"".join(toc)}<a href="#grimm">p and f, d and t</a></nav>
 </div></section>
@@ -99,8 +100,8 @@ def write(OUT, door_page, X):
 <section class="about sc-group" id="grimm"><div class="wrap">
 <h2>p and f, d and t</h2>
 <div class="words rrow">{"".join(fig(w, c) for w, c in GRIMM)}</div>
-<p class="sub">Two changes in the early Germanic languages were regular: p became f, and d became t. Latin kept the old sounds, and English borrowed Latin words later. So English has <i>father</i> beside <i>paternal</i> and <i>tooth</i> beside <i>dentist</i>, and the same change gave <i>fear</i> its f and <i>tug</i> its t.</p>
-<p class="sub t-only sc-src">Source: Grimm&rsquo;s law, set out by Jacob Grimm in the second edition of his <i>Deutsche Grammatik</i> (1822). Each pair is in the Indo-European Lexicon under its root.</p>
+<p class="sub">Two changes in the early Germanic languages were regular: p became f, and d became t (Watkins 1985, table of sound correspondences). Latin kept the old sounds, and English borrowed Latin words later. So English has <i>father</i> beside <i>paternal</i> and <i>tooth</i> beside <i>dentist</i>, and the same change gave <i>fear</i> its f and <i>tug</i> its t.</p>
+<p class="sub t-only sc-src srcnote">Source: Watkins 1985, Table of Indo-European Sound Correspondences. Grimm&rsquo;s law, set out by Jacob Grimm in the second edition of his <i>Deutsche Grammatik</i> (1822). Each pair is in the Indo-European Lexicon under its root.</p>
 </div></section>"""
     door_page("surprising", "Surprising connections · Sounds and Words, Assembled",
               "Words from one root that no longer look related: experiment, pirate and fear; gold and yellow; two and twig; educate, tug and team; sign and seal.",

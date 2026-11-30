@@ -20,7 +20,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from style_check import sentences
 
 HIST = re.compile(r"\b(Old English|Middle English|Old French|Anglo-French|Old Norse|Late Latin|Medieval Latin|Latin|Greek|Proto-[A-Z]\w+|PIE|Sanskrit|"
-                  r"Germanic|Etruscan|Norman|1[0-9]{3}s?|[2-9]\d0s|centur(y|ies)|borrowed|reconstructed|the root \*)\b")
+                  r"Germanic|Etruscan|Norman|1[0-9]{3}s?|[2-9]\d0s|centur(y|ies)|borrowed (from|into|by)|reconstructed|the root \*)\b")
 CITE = re.compile(r"(Etymonline|Quirk|Saussure|Bloomfield|Firth|Spalding|Schmeller|Wikipedia|Britannica|Mugdan|Meletis|Ehri|Seidenberg|Carney|Kahn|Selkirk|Turk|Ben Hedia|Zuboff|Lewis and Short|Dictionary\.com|latindictionary|Dickinson|Perseus|Lexicon|Wiktionary|Kaikki|Scragg|Carney|Brooks|Upward|Venezky|Kearns|Minkova|Lefkowitz|Kahn|Wells|Eddington|"
                   r"Treiman|Merriam|Oxford|OED|Bosworth|Middle English Dictionary|Watkins|Schl|Jespersen|Albrow|Clymer|Chomsky|Halle|"
                   r"Ramsden|Bowers|Ehri|Seidenberg|Scarborough|Rastle|Deacon|Kirby|Marchand|Mulcaster|Camden|Pokorny|Buck|Crystal|"
@@ -37,6 +37,7 @@ SLOGAN_HEAD = re.compile(r"(\?$|^(the|a|an) \w+ (does|did) it|again$|^what(&rsqu
 
 
 def audit_page(path):
+    is_credits = str(path).endswith("credits.html")             # the page of sources is the citations themselves
     soup = BeautifulSoup(pathlib.Path(path).read_text(encoding="utf-8"), "html.parser")
     for t in soup(["script", "style", "svg", "noscript"]): t.decompose()
     for t in soup.select("header, footer, nav, .chap, .crumbs, .step-row"): t.decompose()
@@ -59,10 +60,12 @@ def audit_page(path):
         notes = [n for sec in el.find_parents("section") for n in sec.find_all(class_="srcnote", recursive=False)
                  + [n for w in sec.find_all("div", class_="wrap", recursive=False) for n in w.find_all(class_="srcnote", recursive=False)]]
         cited = links_out or CITE.search(text) or any(CITE.search(n.get_text(" ", strip=True)) for n in notes)   # a section's source note covers it
+        titles = " ".join(i.get_text(" ", strip=True) for i in el.find_all("i"))
         for s in sentences(text):
-            if not cited and HIST.search(s): out.append(("S", s, "a claim about history with no source"))
+            if not cited and HIST.search(s) and not is_credits: out.append(("S", s, "a claim about history with no source"))
             for pat, note in RHET:
-                if re.search(pat, s, re.I): out.append(("R", s, note))
+                hit = re.search(pat, s, re.I)
+                if hit and hit.group(0) not in titles: out.append(("R", s, note))   # a word inside a title is the title's
         first = next((c for c in el.children if getattr(c, "name", None) or str(c).strip()), None)
         if getattr(first, "name", None) in ("b", "strong") and first.get_text(strip=True).endswith("."):
             out.append(("B", first.get_text(" ", strip=True), "a bold slogan as a lead-in: write it as a plain sentence"))
