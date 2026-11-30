@@ -107,6 +107,8 @@ ROOT_SRC = {             # a root spelling whose gloss draws on more than its fa
     "pert": W("per-4") + "; Lewis and Short, <i>expertus</i>",
     "duct": W("deuk-") + "; Merriam-Webster, <i>duct</i>",
     "semble": W("sem-1") + "; Etymonline, <i>assemble</i>",
+    "form": W("merph-"),
+    "author": "Wiktionary, <i>author</i>", "aug": W("aug-1"), "auct": W("aug-1") + "; latindictionary.io, <i>auge&omacr;</i>",
     "sign": W("sekw-1"), "seal": W("sekw-1") + "; Merriam-Webster, <i>seal</i>", "sig": "Merriam-Webster, <i>seal</i>",
     "hens": W("ghend-") + "; Wiktionary, <i>prehendo</i>", "hend": W("ghend-") + "; Wiktionary, <i>prehendo</i>",
     "prise": "Etymonline, <i>surprise</i>", "prison": W("ghend-") + "; Kaikki, Old French <i>prison</i>",
@@ -1512,10 +1514,10 @@ ROOTS = [LEG, HAP, DEUK, SEM, MED, LEUK, PER, SIGN, STEG]
 # Sources: Etymonline (form, perform), Dictionary.com (inform, former), Wiktionary via kaikki.org (informate),
 # affixes.org (-ation), Wiktionary (інформація).
 import cognate
-FORM_ROADS = [("Latin <i>forma</i>, through French <i>forme</i>", "a shape, a figure, an appearance", [("form", "form")])]
+FORM_ROADS = [("Latin <i>forma</i>, through Old French <i>forme</i>", "form, shape, appearance", [("form", "form")])]
 FORM_CLUSTERS = [
     {"key": "form", "label": "form", "spells": ["form"], "head": "a shape",
-     "road": "Latin <i>forma</i>, a shape, through Old French <i>forme</i>; the verb <i>inform</i> from Latin <i>inf&omacr;rm&amacr;re</i>, to shape, through Old French <i>enformer</i>",
+     "road": "Latin <i>forma</i>, form, shape, through Old French <i>forme</i> (Etymonline, <i>form</i>). The verb <i>inform</i> is from Latin <i>inf&omacr;rm&amacr;re</i>, to shape, through Old French <i>enformer</i> (Dictionary.com, <i>inform</i>)",
      "note": "The part is form every time. Before -al, -ation and -ity, the beat moves off it (FOR-mal, for-MA-tion, for-MAL-i-ty), "
              "and its or goes weak, but the spelling holds.",
      "groups": [
@@ -1545,17 +1547,20 @@ PARTS.update({
     "-ative": "that does it, that tends to: written whole where English has no -ate verb (<i>informative</i>)",
 })
 ROOT_PARTS.update({
-    "form": "a shape: Latin <i>forma</i>, of unknown origin",
-    "plat": "flat: French <i>plat</i>",
+    "form": "form, shape: Latin <i>forma</i>, possibly from Greek <i>morph&emacr;</i> through Etruscan",
+    "plat": "flat",
 })
 FORM = {
     "slug": "form", "root": "form", "gloss": "a shape", "kind": "a base family: a word study",
     "h1_s": "form means &lsquo;a shape&rsquo;",
-    "lead": "A shape. Latin <i>forma</i> was a shape, a figure, a mould; English took it through French around 1200. Latin also "
-            "had <i>inf&omacr;rm&amacr;re</i>, to give shape to, and used it for shaping a mind: to train, to tell. So "
+    "lead": "Latin <i>forma</i> meant form, shape, appearance. Watkins 1985 gives it as possibly borrowed from Greek "
+            "<i>morph&emacr;</i> through Etruscan. English took it through Old French (Etymonline). Latin also had "
+            "<i>inf&omacr;rm&amacr;re</i>, to give shape to, used for shaping a mind: to train, to tell (Dictionary.com). So "
             "<i>inform</i> and <i>information</i> are form words, as <i>uniform</i> and <i>transform</i> are.",
+    "cite": "Forms and meanings in the headings: Watkins 1985, <i>merph-</i>, except where another source is named.",
     "drawn": ("information", "information, marked: in + form + ation, with the i of -ion making the a long"),
-    "sources": [("Etymonline, <i>form</i>", "https://www.etymonline.com/word/form"),
+    "sources": [WSRC("merph-", ": Latin <i>forma</i>, possibly from Greek <i>morph&emacr;</i> via Etruscan"),
+                ("Etymonline, <i>form</i>", "https://www.etymonline.com/word/form"),
                 ("Dictionary.com, <i>inform</i>", "https://www.dictionary.com/browse/inform"),
                 ("Etymonline, <i>perform</i>", "https://www.etymonline.com/word/perform"),
                 ("Dictionary.com, <i>former</i>", "https://www.dictionary.com/browse/former"),
@@ -1564,32 +1569,31 @@ FORM = {
                 ("Wiktionary, <i>&#1110;&#1085;&#1092;&#1086;&#1088;&#1084;&#1072;&#1094;&#1110;&#1103;</i>", "https://kaweah.freedombox.rocks/kiwix/wiktionary_en_all_maxi_2023-04/%D1%96%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D1%96%D1%8F")],
     "roads": FORM_ROADS, "clusters": FORM_CLUSTERS, "parts": PARTS, "root_parts": ROOT_PARTS,
     "extra": [
-        ("ation", "-ation: one part, or three?",
+        ("ation", "-ation as one part",
          ["<i>Education</i> is <i>educate</i> + <i>-ion</i>: English has the verb <i>educate</i>, so the sum shows it, with the e "
-          "of -ate dropped. <i>Information</i> has no <i>informate</i> inside it. English took the verb <i>inform</i> through "
-          "French, not the Latin past form that gave us <i>educate</i>, so the -ate verb never arrived.",
+          "of -ate dropped. <i>Information</i> has no <i>informate</i> inside it. English has the verb <i>inform</i>, which came "
+          "through Old French (Dictionary.com), and no verb <i>informate</i> in common use.",
           "So the site writes -ation whole where English has no -ate verb: in + form + ation, form + ation, trans + form + ation. "
           "English treats it as one suffix too: it builds <i>flirtation</i> and <i>starvation</i> on verbs that have no -ate "
           "form at all (affixes.org).",
-          "Inside -ation is Latin&rsquo;s a + t + io: the vowel of verbs like <i>inf&omacr;rm&amacr;re</i> and "
-          "<i>&emacr;duc&amacr;re</i>, the t of the past form, and the noun ending. And <i>informate</i> exists now: Shoshana "
-          "Zuboff coined it in 1988, from <i>information</i> on the model of <i>automate</i>, for turning work into "
-          "information. A form the system allows can be made as soon as someone needs it."],
+          "We read -ation as three Latin pieces: the a of verbs like <i>inf&omacr;rm&amacr;re</i>, a t, and the noun ending. "
+          "This reading is ours. <i>Informate</i> does exist as a rare word: Kaikki gives it as coined by Shoshana Zuboff in 1988, "
+          "from <i>information</i> on the model of <i>automate</i>."],
          [("education", "educat(e) + ion: educate is a verb"), ("information", "in + form + ation: no informate"), ("formation", "form + ation")]),
         ("in", "Two prefixes spelled in-",
          ["<i>Inform</i> and <i>informal</i> start with the same letters and different prefixes. In <i>inform</i>, in- means "
-          "in, into: to put a shape into a mind. In <i>informal</i>, in- means not: not formal. Latin had both, and English "
-          "spells both in-. The word&rsquo;s meaning tells you which one you have."],
+          "in, into: to put a shape into a mind. In <i>informal</i>, in- means not: not formal. Latin had both (Watkins 1985, "
+          "<i>en</i> and <i>ne</i>), and English spells both in-. The word&rsquo;s meaning tells you which one you have."],
          [("inform", "in + form: in, into"), ("informal", "in + form + al: not")]),
         ("cognate", "A cognate: information in Ukrainian",
          ["Ukrainian has the same word: <i lang=\"uk\">&#1110;&#1085;&#1092;&#1086;&#1088;&#1084;&#1072;&#1094;&#1110;&#1103;</i> "
-          "(informatsiia). Both come from Latin <i>inf&omacr;rm&amacr;ti&omacr;</i>. Laid side by side, the parts line up in "
+          "(informatsiia). Both come from Latin <i>inf&omacr;rm&amacr;ti&omacr;</i> (Wiktionary). Laid side by side, the parts line up in "
           "the same order: in and &#1110;&#1085;, form and &#1092;&#1086;&#1088;&#1084;, ation and &#1072;&#1094;&#1110;.",
-          "Two things differ. The t of Latin -tio is sh in English (ti spells /sh/) and ts in Ukrainian (&#1094; spells /ts/). "
+          "Two things differ. The t of -tion spells /sh/ in English, and the matching Ukrainian letter, &#1094;, spells /ts/. "
           "And Ukrainian ends with &#1103;, an ending that changes with the word&rsquo;s job in a sentence; English has none. "
           "Both languages stress the same syllable: in-for-MA-tion, &#1110;&#1085;-&#1092;&#1086;&#1088;-&#1052;&#1040;-&#1094;&#1110;-&#1103;.",
-          "Strictly, the two are parallel borrowings of one Latin word rather than cognates inherited side by side. The site "
-          "uses cognate in the plain sense: words in two languages with one origin."], [], cognate.block()),
+          "The two words are separate borrowings of one word, not words inherited side by side. This page uses cognate in "
+          "the plain sense: words in two languages with one origin."], [], cognate.block()),
         ("lookalikes", "Look-alikes that aren&rsquo;t form",
          ["<i>Perform</i> looks like per + form and isn&rsquo;t. It is Old French <i>parfornir</i>, to carry out (par + fornir, the "
           "source of <i>furnish</i>), reshaped in Anglo-French under the influence of <i>forme</i> (Etymonline).",
@@ -1604,7 +1608,7 @@ FORM = {
                 "<b>information</b> is in + form + ation. There is no <i>informate</i> inside it.",
                 "Say them: FORM, FOR-mal, for-MA-tion. The beat moves; the part stays <b>form</b>.",
                 "Ukrainian has the same word: &#1110;&#1085;&#1092;&#1086;&#1088;&#1084;&#1072;&#1094;&#1110;&#1103;."],
-    "uc": "the family follows Etymonline and Dictionary.com, read on 25 November 2026. Next: <i>formula</i> and "
+    "uc": "the family follows Etymonline and Dictionary.com, read on 25 November 2026, and Watkins 1985, <i>merph-</i>, checked on 30 November 2026. Next: <i>formula</i> and "
           "<i>format</i>, and <i>-form</i> as a suffix (<i>cuneiform</i>).",
     "label": "Base family: form",
     "desc": "A word study of form, a shape: inform, information, formal, informal, transform, uniform and the rest, with -ation written whole where English has no -ate verb, and information beside Ukrainian.",
@@ -1619,11 +1623,11 @@ ROOTS = [LEG, HAP, DEUK, SEM, MED, LEUK, PER, SIGN, STEG, FORM]
 # author, authority, authorize, auction, augment, eke, wax, waist, nickname), and Upward and Davidson (2011): the h
 # first appears in the 1500s (aucthor), and not until 1617 is it recorded as said (p. 160); a spelling pronunciation,
 # as in anthem, theatre and throne (p. 192).
-AUG_ROADS = [("Latin <i>augēre</i>, to increase, and its past form <i>auctus</i>", "to make grow", [("author", "author"), ("aug", "aug, auct")]),
-             ("Old English <i>ēacian</i> and <i>weaxan</i>", "to increase, to grow", [("eke", "eke, wax")])]
+AUG_ROADS = [("Latin <i>aug&emacr;re</i>", "to increase", [("author", "author"), ("aug", "aug, auct")]),
+             ("Old English <i>&emacr;acan</i>, <i>&emacr;aca</i> and <i>weaxan</i>", "to increase; an addition; to grow", [("eke", "eke, wax")])]
 AUG_CLUSTERS = [
     {"key": "author", "label": "author", "spells": ["author"], "head": "one who makes something grow: a maker, a writer",
-     "road": "Latin <i>auctor</i>, one who makes something grow, from <i>auctus</i>, the past form of <i>augēre</i>; through Old French <i>autor</i>. The h came in later",
+     "road": "Latin <i>auctor</i>, from <i>auge&omacr;</i>, to increase, to originate, through Old French <i>autor</i> (Wiktionary, <i>author</i>). The h is not in the Latin",
      "note": "The part is author every time. Before -ity the beat moves onto its second syllable (au-THOR-i-ty), and the au goes weak, but the spelling holds.",
      "groups": [
          [("author", ["author"], "someone who makes something; a writer"), ("authors", ["author", "-s"], "more than one author"),
@@ -1636,40 +1640,45 @@ AUG_CLUSTERS = [
           ("authorization", ["author", "-iz(e)", "-ation"], "official permission")],
      ]},
     {"key": "aug", "label": "aug, auct", "spells": ["aug", "auct"], "head": "increase",
-     "road": "Latin <i>augēre</i>, to increase, and <i>auctiō</i>, an increase",
-     "note": "Latin&rsquo;s g became c before the t of the past form: <i>augēre</i>, <i>auctus</i>. The same change is in <a href=\"steg.html\">*(s)teg-</a>.",
+     "road": "Latin <i>aug&emacr;re</i>, to increase, and its past form <i>auctus</i> (latindictionary.io)",
+     "note": "The verb has g and the past form has c: <i>aug&emacr;re</i>, <i>auctus</i>. The same change is in <a href=\"steg.html\">*(s)teg-</a>.",
      "groups": [
          [("augment", ["aug", "-ment"], "make bigger; add to"), ("augmentation", ["aug", "-ment", "-ation"], "an increase")],
          [("auction", ["auct", "-ion"], "a sale where the price grows with each bid")],
      ]},
     {"key": "eke", "label": "eke, wax", "spells": ["eke", "wax"], "head": "grow, add to",
-     "road": "Old English <i>ēacian</i>, to increase, and <i>weaxan</i>, to grow: the root on its Germanic road, never through Latin",
+     "road": "Old English <i>&emacr;acan</i>, to increase, and <i>weaxan</i>, to grow. These came through Germanic, not through Latin",
      "note": "This <i>wax</i> is the one the moon does when it grows. The wax of a candle is a different word.",
      "groups": [
          [("eke", ["eke"], "add to, a little at a time: eke out"), ("wax", ["wax"], "grow, as the moon waxes")],
-         [("waist", [], "the middle of the body; Old English, from the root&rsquo;s sense of growing"),
-          ("nickname", [], "an added name: an <i>ekename</i>, heard as <i>a nekename</i>")],
+         [("waist", [], "the middle of the body"),
+          ("nickname", [], "an added name: from Old English <i>&emacr;aca</i>, an addition (Watkins 1985)")],
      ]},
 ]
 for _k, _v in {"co-": "together, with: Latin <i>co-</i>, a form of <i>com-</i>",
                "-ship": "the state or role of being: Old English <i>-scipe</i>"}.items():
     PARTS.setdefault(_k, _v)
 ROOT_PARTS.update({
-    "author": "one who makes something grow: Latin <i>auctor</i>",
-    "aug": "increase: Latin <i>augēre</i>",
-    "auct": "increased: Latin <i>auctus</i>, the past form of <i>augēre</i>",
-    "eke": "add to, increase: Old English <i>ēacian</i>",
+    "author": "one who originates: Latin <i>auctor</i>, from <i>auge&omacr;</i>",
+    "aug": "increase: Latin <i>aug&emacr;re</i>",
+    "auct": "increased: Latin <i>auctus</i>, the past form of <i>aug&emacr;re</i>",
+    "eke": "add to, increase: Old English <i>&emacr;acan</i>",
     "wax": "grow: Old English <i>weaxan</i>",
 })
 AUG = {
     "slug": "aug", "root": "*aug-", "gloss": "to increase", "kind": "a root family",
     "h1_s": "*aug- means &lsquo;to increase&rsquo;",
-    "lead": "To increase, to make grow. Latin made <i>augēre</i>, to increase, and from its past form <i>auctus</i>, <i>auctor</i>: "
-            "one who makes something grow, a founder, a maker (Etymonline). English took it through French as <i>autour</i>, and "
-            "later put an h in it. An <i>author</i> makes a book; an <i>authority</i> has the right that comes from being the "
-            "source. The same root came into English a second way, through Old English: <i>eke</i> and <i>wax</i>.",
+    "lead": "A Proto-Indo-European root meaning to increase. Latin has <i>aug&emacr;re</i>, to increase (Watkins 1985). Latin "
+            "<i>auctor</i>, from that verb, came into English through Old French <i>autor</i> (Wiktionary, <i>author</i>), and "
+            "English later added an h. Old English had <i>&emacr;acan</i>, to increase, and <i>weaxan</i>, to grow, the sources of "
+            "<i>eke</i> and <i>wax</i> (Watkins 1985).",
+    "watkins": "aug-1",
+    "cite": "Forms and meanings in the headings: Watkins 1985, <i>aug-1</i>, except where another source is named.",
     "drawn": ("authority", "authority, marked: author + ity, with the beat on thor and the au weak"),
-    "sources": [("Etymonline, <i>author</i>", "https://www.etymonline.com/word/author"),
+    "sources": [WSRC("aug-1"),
+                ("Wiktionary, <i>author</i>: Old French <i>autor</i>, from Latin <i>auctor</i>, from <i>auge&omacr;</i>; the h unetymological", "https://en.wiktionary.org/wiki/author"),
+                ("latindictionary.io, <i>auge&omacr;, aug&emacr;re, aux&imacr;, auctus</i>", "https://www.latindictionary.io/entry/5578"),
+                ("Etymonline, <i>author</i>", "https://www.etymonline.com/word/author"),
                 ("Indo-European Lexicon, *aug-, after Pokorny", "https://lrc.la.utexas.edu/lex/master/0139"),
                 ("Christopher Upward and George Davidson, <i>The History of English Spelling</i> (2011), pp. 160 and 192", "https://onlinelibrary.wiley.com/doi/book/10.1002/9781444342994")],
     "roads": AUG_ROADS, "clusters": AUG_CLUSTERS, "parts": PARTS, "root_parts": ROOT_PARTS,
@@ -1679,9 +1688,9 @@ AUG = {
           "first appears in the 1500s, in forms such as <i>aucthor</i> (Upward and Davidson, p. 160). Writers copied a Medieval "
           "Latin spelling that wrongly took the word for Greek, mixing it up with <i>authentic</i> (Etymonline).",
           "For a while the h was only written. The first sign that anyone said it as th comes in 1617 (Upward and Davidson, "
-          "p. 160). Today everyone does: the spelling changed the sound. <i>Anthem</i>, <i>theatre</i> and <i>throne</i> did "
+          "p. 160). Today the h is said: the spelling changed the sound. <i>Anthem</i>, <i>theatre</i> and <i>throne</i> did "
           "the same (p. 192)."],
-         [("author", "the h written from the 1500s, said from the 1600s"), ("authority", "the same h")]),
+         [("author", "an h added later"), ("authority", "the same h")]),
         ("beat", "The beat moves in authority",
          ["Say them: AU-thor, AU-thor-ship, au-THOR-i-ty, AU-thor-ize. Most endings leave the beat on au. <i>-ity</i> puts it "
           "on the syllable just before it, so in <i>authority</i> it moves to thor, and the au goes weak.",
@@ -1690,10 +1699,10 @@ AUG = {
          [("author", "AU-thor"), ("authority", "au-THOR-i-ty")]),
         ("grow", "An author makes something grow",
          ["Etymonline glosses <i>auctor</i> as one who causes to grow. A Latin <i>auctor</i> could be a founder, a maker or a "
-          "leader, as well as a writer. An <i>auction</i> grows too: Latin <i>auctiō</i> was an increase, and the price "
+          "leader, as well as a writer. Watkins 1985 lists <i>auction</i> under <i>aug&emacr;re</i>: at an auction the price "
           "increases with each bid.",
-          "<i>Nickname</i> is the root on its English road. Old English had <i>ēaca</i>, an addition, and Middle English "
-          "<i>ekename</i>, an added name. <i>An ekename</i> was heard as <i>a nekename</i>, and the n moved (Indo-European "
+          "<i>Nickname</i> comes from the same root through Old English. Watkins 1985 gives Old English <i>&emacr;aca</i>, an addition. "
+          "Middle English had <i>ekename</i>, an added name. <i>An ekename</i> was heard as <i>a nekename</i>, and the n moved (Indo-European "
           "Lexicon)."],
          [("auction", "auct + ion: an increase"), ("eke", "add to")]),
     ],
@@ -1705,7 +1714,7 @@ AUG = {
                 "Long ago, <b>author</b> had no h. Writers added it later.",
                 "An <b>auction</b> grows: the price goes up with each bid."],
     "uc": "the family follows Etymonline (<i>author</i>), the Indo-European Lexicon (*aug-) and Upward and Davidson, read on 28 "
-          "November 2026. Next: <i>augur</i> and <i>inaugurate</i>, whose link to the root is less certain, and <i>auxiliary</i>.",
+          "November 2026. The headings were checked against Watkins 1985, <i>aug-1</i>, on 30 November 2026. Next: <i>augur</i> and <i>inaugurate</i>, whose link to the root is less certain, and <i>auxiliary</i>.",
     "label": "Root family: *aug-",
     "desc": "A family of author: the root *aug-, to increase, and author, authority, authorship, authorize, coauthor, augment and auction, with the h that came into author in the 1500s and the beat that moves in authority.",
 }
