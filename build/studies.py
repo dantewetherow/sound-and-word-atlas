@@ -54,7 +54,7 @@ STUDIES = [{
     "root": "*deuk-", "root_page": "roots/deuk.html", "list": "lists/family-deuk.html",
     "words": ["duct", "produce", "product", "production", "reduce", "reduction", "conduct", "educate", "education",
               "educational", "educator", "miseducation", "introduce", "introduction", "aqueduct"],
-    "blurb": "A duct leads air along, and duce and duct take turns: <i>produce</i>, <i>product</i>. Then <i>ex-</i> becomes "
+    "blurb": "A duct leads air along, and duce and duct appear in the same families: <i>produce</i>, <i>product</i>. Then <i>ex-</i> becomes "
              "<i>e-</i>, and <i>education</i> is built a part at a time. The e of <i>-ate</i> drops out, and the i of <i>-ion</i> "
              "makes the a long. The study ends with <i>educational</i>, <i>miseducation</i> and where the stress falls.",
 }, {
@@ -77,7 +77,7 @@ STUDIES = [{
     "words": ["sign", "signs", "signing", "signal", "signature", "signatory", "signet", "signify", "significant", "significance",
               "design", "designer", "designate", "designation", "assign", "assignment", "resign", "resignation", "consign",
               "insignia", "seal", "sigil"],
-    "blurb": "The classic question: why is there a g in <i>sign</i> when you can&rsquo;t hear it? <i>Signal</i>, <i>signature</i> "
+    "blurb": "The question: why is there a g in <i>sign</i> when you can&rsquo;t hear it? <i>Signal</i>, <i>signature</i> "
              "and <i>signify</i> sound it, and the spelling keeps the same part in all of them. Then: how the silent g makes the i "
              "long, <i>design</i> as marking out, and the sign matrix. Last, <i>seal</i>: a sign that lost its g.",
 }, {
@@ -645,9 +645,9 @@ def educ_deck():
 <div class="pair" style="margin-top:0">{word("duct", 150)}</div>
 <p class="lede" data-s="1">A duct leads air through a building. An aqueduct leads water.</p>
 <p class="q" data-s="2"><b>duct</b>, and its partner <b>duce</b>: <b>lead</b>.</p>""",
-            "Latin <i>d&umacr;cere</i>, to lead, and <i>ductus</i>, led. English borrowed the verbs with duce and their "
-            "nouns with duct. The root is <i>*deuk-</i>, to lead, to pull: English kept its own words from it too, <i>tug</i> "
-            "and <i>tow</i>.", steps=2)
+            "Latin <i>d&umacr;cere</i>, to lead, and <i>ductus</i>, a leading (Merriam-Webster). English verbs have duce and their "
+            "nouns duct. The root is <i>*deuk-</i>, to lead. Old English words from it gave <i>tug</i> "
+            "and <i>tow</i> (Watkins 1985).", steps=2)
 
     def felt(head, rows, says, note):
         cells = "".join(f'<div data-s="{k + 1}"><span class="w">{w}</span><span class="g">{g}</span></div>' for k, (w, g) in enumerate(rows))
@@ -655,7 +655,7 @@ def educ_deck():
 <div class="felt">{cells}</div>
 <p class="q" data-s="{len(rows) + 1}">{says}</p>""", note, steps=len(rows) + 1)
 
-    felt("duce and duct take turns", [("pro<b>duce</b>", "lead forward: make"), ("pro<b>duct</b>", "what is made"),
+    felt("duce and duct", [("pro<b>duce</b>", "lead forward: make"), ("pro<b>duct</b>", "what is made"),
                                       ("re<b>duce</b>", "lead back: make less"), ("re<b>duct</b>ion", "the making less")],
          "The verb is spelled with <b>duce</b>. Add an ending, and it is spelled with <b>duct</b>.",
          "duce is Latin&rsquo;s present form, duct its past form: <i>produce</i>, <i>product</i>, <i>production</i>; "
@@ -720,7 +720,7 @@ def educ_deck():
             "keeps the parts, and the notation has no mark for the blend.", steps=4)
 
     six = [("duct", "a pipe that leads air"), ("product", "what is made"), ("reduce", "make less"),
-           ("conduct", "how you lead yourself"), ("education", "the bringing up"), ("team", "English kept its own: a group pulling together")]
+           ("conduct", "how you lead yourself"), ("education", "the bringing up"), ("team", "from Old English: a group working together")]
     cells = "".join(f'<div data-s="{k + 1}">{word(w, 84)}<span class="g">{g}</span></div>' for k, (w, g) in enumerate(six))
     D.slide("The family", f"""<h2 class="head">One old word for <b class="r">lead</b>, a family of words</h2>
 <div class="fam">{cells}</div>""",
@@ -1897,13 +1897,13 @@ def spek_deck():
             "<i>Scope</i> comes from the same root through Greek <i>skopein</i>, to see (Watkins 1985). Say spec and scope and listen for the "
             "p and the k changing places. <i>Tele</i> is far and <i>micro</i> is small.", steps=3)
 
-    D.slide("Spy and spice", f"""<h2 class="head">Two short cousins</h2>
+    D.slide("Spy and spice", f"""<h2 class="head">spy and spice</h2>
 <div class="pair" style="margin-top:0">{word("spy", 130)}{word("spice", 130)}</div>
 <p class="lede" data-s="1">A spy looks without being seen.</p>
-<p class="lede" data-s="2">Spice was once species: kinds of goods to sell.</p>
+<p class="lede" data-s="2">Spice comes from species: a kind.</p>
 <p class="q" data-s="3">Both words came to English through French.</p>""",
             "<i>Spy</i> is Old French <i>espier</i>, from a Germanic word for watching. <i>Spice</i> is Old French "
-            "<i>espice</i>, from Latin <i>speci&emacr;s</i> (Indo-European Lexicon). Neither keeps the spelling spec, so a "
+            "<i>espice</i>, from Late Latin <i>speci&emacr;s</i> (Wiktionary, <i>spice</i>). Neither keeps the spelling spec, so a "
             "learner needs to be shown the link.", steps=3)
 
     D.slide("What we found", """<h2 class="head">What we found</h2>

@@ -181,7 +181,7 @@ CLUSTERS = [
           ("intelligible", ["intel-", "lig", "-ible"], "able to be understood")],
          [("diligent", ["di-", "lig", "-ent"], "careful and hard-working"), ("diligence", ["di-", "lig", "-ence"], "careful, steady work")],
      ]},
-    {"key": "french", "label": "les, lite", "spells": ["les", "lite"], "head": "worn down in French",
+    {"key": "french", "label": "les, lite", "spells": ["les", "lite"], "head": "through French",
      "road": "Two Latin words that came into English through French. Latin <i>l&emacr;cti&omacr;</i>, a reading, became Old French <i>le&ccedil;on</i> (Wiktionary, <i>lesson</i>). Latin <i>&emacr;ligere</i>, to choose, became Old French <i>eslire</i>, whose past form gave <i>eslite</i> (Merriam-Webster, <i>elite</i>)",
      "groups": [
          [("lesson", None, "something to read or learn", "les")],
@@ -482,8 +482,8 @@ HAP = {
                 ("Sonia Ben Hedia, <i>Gemination and Degemination in English Affixation</i> (Language Science Press, 2019)",
                  "https://langsci-press.org/catalog/book/221")],
     "spell_h": "One base, two spellings",
-    "spell_sub": "The p doubles only when a vowel comes next, as the n of <i>fun</i> does in <i>funny</i>. The box keeps the a short (<a href=\"../steps/14.html\">step 14</a>). Before a consonant nothing reaches back, and "
-                 "English doesn&rsquo;t end a word in pp (<a href=\"../steps/06.html\">step 6</a>), so one p does the job.",
+    "spell_sub": "The p doubles only when a vowel comes next, as the n of <i>fun</i> does in <i>funny</i>. The box keeps the a short (<a href=\"../steps/14.html\">step 14</a>). Before a consonant there is no vault, and "
+                 "English doesn&rsquo;t end a word in pp (<a href=\"../steps/06.html\">step 6</a>), so one p is enough.",
     "spell_drawn": [("happen", "happ + en: a vowel comes next"), ("hapless", "hap + less: a consonant comes next"),
                     ("mishap", "mis + hap: hap ends the word")],
     "fam_sub": "Each word with its parts and what it means, grouped by what comes after <i>hap</i>. Each word links to its history in Etymonline.",
@@ -1283,7 +1283,7 @@ SIGN_CLUSTERS = [
     {"key": "silent", "label": "sign, g silent", "spells": ["sign"], "head": "the g kept but not said",
      "road": "<i>sign</i> at the end of a word, or with an English ending after it",
      "note": "The g sits in its cone: not said, but kept, because <i>signal</i> and <i>signature</i> say it. With the g silent, the i "
-             "spells its name, as it does in <i>find</i> and <i>child</i>. English endings don&rsquo;t wake the g: <i>signs</i>, "
+             "spells its name, as it does in <i>find</i> and <i>child</i>. The g is not said before English endings: <i>signs</i>, "
              "<i>signing</i>, <i>designer</i>, <i>assignment</i>.",
      "groups": [
          [("sign", ["sign"], "a mark that tells you something; to write your name"), ("signs", ["sign", "-s"], "more than one sign"),
@@ -1362,7 +1362,7 @@ SIGN = {
          ["Scholars disagree about the root under Latin <i>signum</i>. Pokorny, the Indo-European Lexicon and Watkins 1985 "
           "put it with <i>*sekw-</i>, to follow: a sign as a standard one follows. Michiel de Vaan&rsquo;s Latin dictionary "
           "(2008) puts it with <i>*sek-</i>, to cut: a sign as a mark cut into something. A study in the <i>Journal of Latin "
-          "Linguistics</i> (2025) argues for follow again, on the sounds of <i>signum</i>&rsquo;s cousins in Oscan.",
+          "Linguistics</i> (2025) argues for follow again, on the sounds of related words in Oscan.",
           "The family on this page does not depend on the answer: every word in it is built on <i>sign</i>, a mark. For that "
           "reason this page treats sign as a base, not a root. If follow is right, <i>sign</i> shares a root with <i>sequence</i>, "
           "<i>second</i> and <i>pursue</i> (Watkins 1985, <i>sekw-</i>1)."], []),
@@ -2057,7 +2057,7 @@ GHEND_CLUSTERS = [
      ]},
     {"key": "prison", "label": "prison", "spells": ["prison"], "head": "a seizing",
      "road": "Old French <i>prison</i>, from Latin <i>prehensionem</i>, a seizing (Wiktionary, via Kaikki)",
-     "note": "The Latin word is <i>prehension</i>, worn down in French to <i>prison</i>.",
+     "note": "English also has the Latin form, in <i>prehension</i>. <i>Prison</i> is the same word through French.",
      "groups": [
          [("prison", ["prison"], "a building where people are held"), ("prisoner", ["prison", "-er"], "someone held in a prison"),
           ("imprison", ["im-", "prison"], "put in a prison")],

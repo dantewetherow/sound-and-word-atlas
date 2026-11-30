@@ -63,7 +63,7 @@ L = {
     59: R,
     60: ("c before e for /s/", "The nice-nudge: a small arc from the e to the c it softens. One e can nudge and vault at once: <i>nice</i>."),
     61: ("g before e for /j/", "The nice-nudge on g."),
-    62: ("a final e that sends no vault", "The cone without the vault: the e of <i>have</i> sits in its dotted ring and sends nothing, so the a keeps its cup."),
+    62: ("a final e that sends no vault", "The cone without the vault: the e of <i>have</i> is in a dotted ring with no vault, so the a keeps its cup."),
     63: ("-es", "The seam before es."),
     64: ("-ed", "The seam before ed: one spelling for three sounds."),
     65: ("-ing", "The seam before ing, and the bond bar under its ng."),
