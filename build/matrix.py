@@ -21,6 +21,16 @@ def _key(p):
 _DICT = None
 INFL = ("-s", "-es", "-ed", "-ing")
 
+# Checked 30 November 2026, when Dante found knowed in the know matrix. The CMU Pronouncing Dictionary lists dialect,
+# slang and rare forms beside standard ones, so a spelling being in it isn't enough.
+# Verbs whose past is not -ed: no regular -ed form is offered for them (knew and known, not knowed).
+IRREGULAR = {"know", "be", "do", "go", "see", "give", "get", "take", "make", "write", "ride", "read", "say", "keep",
+             "eat", "sing", "forget", "beget", "mistake", "wind", "undo", "redo", "rewrite", "think", "bring", "buy",
+             "catch", "teach", "find", "hold", "stand", "speak", "break", "choose", "drive", "fly", "grow", "throw"}
+# Spellings the CMU list has that aren't standard written English, or are slang, archaic or rare as a plural or verb.
+NOT_STANDARD = {"knowed", "beens", "dones", "moded", "informations", "todays", "somewheres", "aways", "prisoned",
+                "duked", "duking", "illegals", "legals", "informals", "actives"}
+
 
 def _known(w):
     global _DICT
@@ -50,7 +60,8 @@ def forms(w, parts):
         out += [(w + "ed", parts + ["-ed"]), (w + "ing", parts + ["-ing"])]
         if re.search(r"[^aeiou][aeiou][bdgklmnprt]$", w):
             out += [(w + w[-1] + "ed", head + [last + "+" + w[-1], "-ed"]), (w + w[-1] + "ing", head + [last + "+" + w[-1], "-ing"])]
-    return [(f, ps) for f, ps in out if _known(f)]
+    return [(f, ps) for f, ps in out if _known(f) and f not in NOT_STANDARD
+            and not (ps[-1] == "-ed" and _key(ps[-2]) in IRREGULAR)]
 
 
 def analyse(base, sums):
