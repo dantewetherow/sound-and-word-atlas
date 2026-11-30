@@ -104,6 +104,7 @@ ROOT_SRC = {             # a root spelling whose gloss draws on more than its fa
     "spic": W("spek-") + "; Wiktionary, <i>pr&omacr;spici&omacr;</i>",
     "spice": "Wiktionary, <i>spice</i>",
     "pert": W("per-4") + "; Lewis and Short, <i>expertus</i>",
+    "leuk": "Etymonline, <i>*leuk-</i>", "leuko": "Etymonline, <i>*leuk-</i>",
     "au": W("awi-"), "tele": W("kwel-2"), "micro": W("sme-"),
     "legis": "Merriam-Webster, <i>legislator</i>",
     "league": "Lewis and Short, <i>coll&emacr;ga</i>",
@@ -903,17 +904,16 @@ ROOTS = [LEG, HAP, DEUK, SEM, MED]
 # under Marginal or debated (12 November 2026). Illustrate is drawn as Dante ruled that day: il + lustr + ate, the seams
 # at the joins of the parts, the syllables il | lus | trate crossing them.
 LEUK_ROADS = [
-    ("Latin <i>l&umacr;str&amacr;re</i>", "to make bright, to light up", [("lustr", "lustr, lustre")]),
-    ("Latin <i>l&umacr;men</i>", "a light", [("lumin", "lumen, lumin")]),
+    ("Latin <i>l&umacr;str&amacr;re</i>", "to purify, to illuminate", [("lustr", "lustr, lustre")]),
+    ("Latin <i>l&umacr;men</i>", "light", [("lumin", "lumen, lumin")]),
     ("Latin <i>l&umacr;x</i>, <i>l&umacr;c&emacr;re</i>", "light; to shine", [("luc", "luc, lux")]),
-    ("Latin <i>l&umacr;na</i>", "the moon: the bright one", [("lun", "lun")]),
-    ("Greek <i>leukos</i>", "white, bright", [("greek", "leuk")]),
-    ("Old English <i>l&emacr;oht</i>", "light", [("germanic", "light")]),
+    ("Latin <i>l&umacr;na</i>", "the moon", [("lun", "lun")]),
+    ("Greek <i>leukos</i> (Etymonline)", "white, bright", [("greek", "leuk")]),
+    ("Old English <i>l&emacr;oht</i>, from Germanic", "light", [("germanic", "light")]),
 ]
 LEUK_CLUSTERS = [
     {"key": "lustr", "label": "lustr, lustre", "spells": ["lustr", "lustre"], "head": "make bright; a shine",
-     "road": "Latin <i>l&umacr;str&amacr;re</i>, to make bright, to light up, joined in <i>ill&umacr;str&amacr;re</i> to <i>in-</i>, in, on",
-     "note": "To illustrate is to throw light on a thing. It meant that before it meant pictures. First it meant to make bright or famous, then to make clear by examples, and only later to add pictures to a book.",
+     "road": "Latin <i>l&umacr;str&amacr;re</i>, to purify, to illuminate (Watkins 1985). Latin <i>ill&umacr;str&amacr;re</i> is <i>in-</i> + <i>l&umacr;str&amacr;re</i> (Etymonline, <i>illustrate</i>)",
      "groups": [
          [("illustrate", ["il-", "lustr", "-ate"], "throw light on: make clear, by an example or a picture"),
           ("illustration", ["il-", "lustr", "-at(e)", "-ion"], "an example or a picture that makes something clear"),
@@ -923,9 +923,8 @@ LEUK_CLUSTERS = [
           ("lacklustre", ["lack", "lustre"], "without shine: dull")],
      ]},
     {"key": "lumin", "label": "lumen, lumin", "spells": ["lumen", "lumin"], "head": "a light",
-     "road": "Latin <i>l&umacr;men</i>, a light; <i>l&umacr;minis</i>, of a light",
-     "note": "Latin wrote <i>lumen</i> on its own and <i>lumin-</i> with an ending after it, as English does: lumen, but "
-             "lumin + ous.",
+     "road": "Latin <i>l&umacr;men</i>, light, an opening",
+     "note": "English writes <i>lumen</i> on its own and <i>lumin</i> with an ending after it: lumen, but lumin + ous.",
      "groups": [
          [("illuminate", ["il-", "lumin", "-ate"], "light up; make clear"),
           ("illumination", ["il-", "lumin", "-at(e)", "-ion"], "a lighting up")],
@@ -933,9 +932,8 @@ LEUK_CLUSTERS = [
          [("lumen", ["lumen"], "a measure of light: what a bulb&rsquo;s box counts")],
      ]},
     {"key": "luc", "label": "luc, lux", "spells": ["luc", "lux"], "head": "light; shine",
-     "road": "Latin <i>l&umacr;x</i>, light, <i>l&umacr;cis</i>, of light, and <i>l&umacr;c&emacr;re</i>, to shine",
-     "note": "<i>Lux</i> is luc + s. The x spells the c and the s together, so the c doesn&rsquo;t show. Take the s away and the c "
-             "comes back: <i>lucid</i>, <i>lucent</i>.",
+     "road": "Latin <i>l&umacr;x</i>, light, and <i>l&umacr;c&emacr;re</i>, to shine",
+     "note": "We read <i>lux</i> as luc + s: the x spells the sounds of c and s together. Without the s, the c shows: <i>lucid</i>, <i>lucent</i>.",
      "groups": [
          [("lucid", ["luc", "-id"], "clear: easy to understand"),
           ("elucidate", ["e-", "luc", "-id", "-ate"], "make clear: bring out into the light")],
@@ -944,20 +942,20 @@ LEUK_CLUSTERS = [
          [("lux", ["lux"], "a measure of the light falling on a surface")],
      ]},
     {"key": "lun", "label": "lun, lune", "spells": ["lun", "lune", "lun(e)"], "head": "the moon",
-     "road": "Latin <i>l&umacr;na</i>, the moon, from an older <i>*leuksn&amacr;</i>: the bright one",
+     "road": "Latin <i>l&umacr;na</i>, the moon",
      "groups": [[("lune", ["lune"], "a crescent, the shape of a new moon"), ("lunar", ["lun(e)", "-ar"], "having to do with the moon")]]},
     {"key": "greek", "label": "leuk", "spells": ["leuk", "leuko"], "head": "white, bright",
-     "road": "Greek <i>leukos</i>, white, bright",
+     "road": "Greek <i>leukos</i>, white, bright (Etymonline, <i>*leuk-</i>). Watkins 1985 does not list it under this root",
      "groups": [
          [("leukemia", ["leuk", "-emia"], "a cancer of the blood, named for its white cells; <i>leukaemia</i> in British spelling"),
           ("leukocyte", ["leuko", "cyte"], "a white blood cell")],
      ]},
     {"key": "germanic", "label": "light", "spells": ["light"], "head": "light: English&rsquo;s own word",
-     "road": "Old English <i>l&emacr;oht</i>, light",
+     "road": "Old English <i>l&emacr;oht</i>, light, from Germanic",
      "note": "Not every <i>light</i> is this root&rsquo;s. See <a href=\"#two-h\">Two lights</a>.",
      "groups": [
          [("light", ["light"], "brightness: what lets us see"), ("lighten", ["light", "-en"], "make brighter")],
-         [("lightning", None, "a flash of light in a storm: once <i>lightening</i>", "light")],
+         [("lightning", None, "a flash of light in a storm", "light")],
      ]},
 ]
 PARTS.update({
@@ -970,30 +968,34 @@ PARTS.update({
     "-en": "make or become (<i>lighten</i>); or a past form (<i>taken</i>)",
 })
 ROOT_PARTS.update({
-    "lustr": "make bright: Latin <i>l&umacr;str&amacr;re</i>",
-    "lustre": "a shine: Latin <i>l&umacr;str&amacr;re</i>, through French",
-    "lumin": "a light: Latin <i>l&umacr;men</i>, <i>l&umacr;minis</i>",
-    "lumen": "a light: Latin <i>l&umacr;men</i>",
-    "luc": "light, shine: Latin <i>l&umacr;x</i>, <i>l&umacr;cis</i>, <i>l&umacr;c&emacr;re</i>",
+    "lustr": "purify, illuminate: Latin <i>l&umacr;str&amacr;re</i>",
+    "lustre": "a shine",
+    "lumin": "light: Latin <i>l&umacr;men</i>",
+    "lumen": "light: Latin <i>l&umacr;men</i>",
+    "luc": "light, shine: Latin <i>l&umacr;x</i>, <i>l&umacr;c&emacr;re</i>",
     "lux": "light: Latin <i>l&umacr;x</i>",
     "lun": "the moon: Latin <i>l&umacr;na</i>",
-    "lune": "the moon: Latin <i>l&umacr;na</i>, through French <i>lune</i>",
+    "lune": "the moon: Latin <i>l&umacr;na</i>",
     "leuk": "white: Greek <i>leukos</i>",
     "leuko": "white: Greek <i>leukos</i>",
     "light": "light: Old English <i>l&emacr;oht</i>",
 })
 LEUK_DEBATED = {"lead": DEBATED_LEAD, "clusters": [
-    {"key": "lynx", "label": "lynx", "spells": ["lynx"], "head": "a wild cat", "road": "Greek <i>lynx</i>, through Latin",
-     "why": "The Indo-European Lexicon lists <i>lynx</i> with the root. Etymonline leaves it off its list for the root. Its entry for the word gives the link only as probable: the cat named for its sharp sight.",
+    {"key": "lynx", "label": "lynx", "spells": ["lynx"], "head": "a wild cat", "road": "Greek <i>lunx</i>, lynx",
+     "why": "Watkins 1985 says some attribute Greek <i>lunx</i> to this root, as if named for its shining eyes, but that it is more likely of obscure origin. The Indo-European Lexicon lists it with the root. Etymonline gives the link only as probable.",
      "groups": [[("lynx", None, "a wild cat with sharp eyes", "lynx")]]},
 ]}
 LEUK = {
     "slug": "leuk", "root": "*leuk-", "gloss": "light, brightness", "kind": "a root family",
     "h1_s": "*leuk- means &lsquo;light&rsquo;",
-    "lead": "Light, brightness: to shine. Latin made this Proto-Indo-European root into <i>l&umacr;x</i>, light, and <i>l&umacr;c&emacr;re</i>, to shine. It also made <i>l&umacr;men</i>, a light; <i>l&umacr;str&amacr;re</i>, to make bright; and <i>l&umacr;na</i>, the moon, the bright one. Greek made it <i>leukos</i>, white. English kept "
-            "<i>light</i>. <i>Illustrate</i> is in this family: to throw light on a thing, by an example or a picture.",
+    "lead": "A Proto-Indo-European root meaning light, brightness. Latin has <i>l&umacr;x</i>, light; <i>l&umacr;c&emacr;re</i>, to shine; "
+            "<i>l&umacr;men</i>, light; <i>l&umacr;na</i>, the moon; and <i>l&umacr;str&amacr;re</i>, to purify, to illuminate. "
+            "Old English has <i>l&emacr;oht</i>, light (Watkins 1985). <i>Illustrate</i> is in this family: to put light on a thing, by an example or a picture.",
+    "watkins": "leuk-",
+    "cite": "Forms and meanings in the headings: Watkins 1985, <i>leuk-</i>, except where another source is named.",
     "drawn": ("illustrate", "illustrate, marked: il + lustr + ate"),
-    "sources": [("Indo-European Lexicon, leuk- (Linguistics Research Center, University of Texas at Austin), which follows Pokorny: the list this family is drawn from", "https://lrc.la.utexas.edu/lex/master/1197"),
+    "sources": [WSRC("leuk-"),
+                ("Indo-European Lexicon, leuk- (Linguistics Research Center, University of Texas at Austin), which follows Pokorny: the list this family is drawn from", "https://lrc.la.utexas.edu/lex/master/1197"),
                 ("Etymonline, *leuk-: the root&rsquo;s list, which has illustration, illumination and every word here", "https://www.etymonline.com/word/*leuk-"),
                 ("Etymonline: <i>illustrate</i>, from Latin <i>ill&umacr;str&amacr;re</i>, in- + <i>l&umacr;str&amacr;re</i>", "https://www.etymonline.com/search?q=illustrate"),
                 ("Etymonline: <i>illuminate</i>, from Latin in- + <i>l&umacr;men</i>", "https://www.etymonline.com/word/Illuminate"),
@@ -1001,29 +1003,28 @@ LEUK = {
     "roads": LEUK_ROADS, "clusters": LEUK_CLUSTERS, "debated": LEUK_DEBATED, "parts": PARTS, "root_parts": ROOT_PARTS,
     "extra": [
         ("il", "Il-: in- before l",
-         ["Why two l&rsquo;s in <i>illustrate</i>? The first belongs to the prefix. Latin <i>in-</i> became <i>il-</i> before "
-          "the l of <i>lustr</i> and <i>lumin</i>, as it does before <i>legal</i>. Each part brings its own l: il + lustr + ate, "
-          "il + lumin + ate.",
+         ["<i>Illustrate</i> has two l&rsquo;s because each part brings one: il + lustr + ate, il + lumin + ate. The prefix "
+          "is <i>in-</i>, spelled <i>il-</i> before l, as in <i>illegal</i>.",
           "Here <i>in-</i> means in, into: to put light into a thing. In <i>illegal</i> it means not. They are two Latin "
-          "prefixes spelled alike, and both are written <i>il-</i> before l. <i>Pellucid</i> does the same with "
+          "prefixes spelled alike (Watkins 1985, <i>en</i> and <i>ne</i>), and both are spelled <i>il-</i> before l. <i>Pellucid</i> does the same with "
           "<i>per-</i>, through: pel + luc + id.",
           "More on prefixes that change to match is with <a href=\"sem.html#front-h\"><i>assimilate</i></a>."], []),
         ("lux", "The c inside lux",
-         ["<i>Lux</i>, light, ends in x, and x spells two sounds, /k/ and /s/. In Latin those were the c of the root and an "
-          "ending s: luc + s. Wherever the s isn&rsquo;t there, the c shows again: <i>lucid</i>, <i>lucent</i>, "
+         ["<i>Lux</i>, light, ends in x, and x spells two sounds, /k/ and /s/. We read them as the c of the root and an "
+          "s: luc + s. Wherever the s isn&rsquo;t there, the c shows again: <i>lucid</i>, <i>lucent</i>, "
           "<i>translucent</i>, <i>elucidate</i>. A speller who knows the root is <i>luc</i> knows why those words have a c "
           "and not a k or an s."], []),
         ("two", "Two lights",
          ["English has two words spelled <i>light</i>. One is this root&rsquo;s: brightness, a lamp, to light a fire. The "
-          "other means not heavy, and it comes from another root, <i>*legwh-</i>, which also gave <i>lung</i>, the light "
-          "organ. They met in the same spelling by chance.",
+          "other means not heavy. It comes from another root, <i>*legwh-</i>, which also gave <i>lung</i> (Etymonline, <i>*legwh-</i>). "
+          "The two words have the same spelling by chance.",
           "So <i>lighten</i> is two words as well: to make brighter, and to make less heavy. The sentence says which. The "
           "word sum is the same, light + en, because each <i>light</i> is a base in its own right."], []),
     ],
     "students": ["light", "lighten", "lunar", "lucid", "translucent", "illuminate", "illustrate", "illustration"],
     "s_lead": "These words come from one old word that meant <i>light</i>.",
-    "uc": "the word list follows the Indo-European Lexicon, which follows Pokorny. It was checked on 12 November 2026 against Etymonline&rsquo;s list for the root, which has every word here or the word it&rsquo;s made from. <i>Lynx</i>, "
-          "which Etymonline gives only as probable, is under Marginal or debated. Next: check it against Watkins.",
+    "uc": "the headings and notes were checked against Watkins 1985, <i>leuk-</i>, on 30 November 2026, with the other sources named beside them. "
+          "Watkins 1985 does not list Greek <i>leukos</i> under the root; Etymonline does. <i>Lynx</i> is under Marginal or debated.",
     "label": "Root family: *leuk-",
     "desc": "The root *leuk-, light, and its family: illustrate, illuminate, lucid, translucent, lunar and light, with why illustrate has two l's and lucid has a c.",
 }
