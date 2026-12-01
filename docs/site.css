@@ -1533,6 +1533,16 @@ table.pl td { font-family: var(--display); font-size: 1.3rem; }
 .wd-bw .wd-plain { font-size: clamp(1.8rem, 4.2vw, 3rem); }
 .wd-bw svg { display: block; height: clamp(70px, 9vw, 110px); width: auto; }
 .wd-rule { font-size: 0.9rem; color: var(--soft); margin: 0; }
+.wd-rate { display: flex; justify-content: center; gap: 12px; padding: 0 16px 3vh; }
+.wd-drill.ended .wd-rate { display: none; }
+.wd-drill { grid-template-rows: auto auto 1fr auto; }
+.wd-rate button { font: inherit; font-size: clamp(1rem, 2vw, 1.3rem); font-weight: 500; min-width: 7.5em; padding: 12px 18px; border-radius: 14px; border: 2px solid transparent; cursor: pointer; color: #fff; }
+.wd-rate kbd { font: inherit; font-size: 0.75em; opacity: .7; margin-left: 6px; }
+.wd-r { background: #b5402f; } .wd-y { background: #b07d12; } .wd-g { background: #3d7a4a; }
+.wd-rate button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.wd-left { max-width: 60ch; margin: 0 auto; } .wd-left p { margin: 6px 0; }
+.wd-left span { display: inline-block; padding: 1px 9px; border-radius: 999px; margin: 2px; color: #fff; }
+
 .wd-bw svg.wd-auto { border-bottom: 2px dotted var(--soft); }
 .word.rule figcaption { font-size: 0.72rem; color: var(--soft); font-style: italic; }
 .step-drill { margin: 6px 0 10px; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; color: var(--soft); font-size: 0.9rem; }
