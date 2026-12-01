@@ -129,7 +129,11 @@ JS = """<script>(() => {
   // the marks: each word's walk file
   const wid = w => 'w-' + w.toLowerCase().replace(/[\\u2019']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const cache = {};
-  const rec = w => cache[w] || (cache[w] = fetch('walk/' + wid(w) + '.json').then(r => r.ok ? r.json() : null).catch(() => null));
+  // a word's walk file, once; a fetch that fails (a dropped connection on a busy network) is tried again, and isn't
+  // remembered as missing, so the word is marked the next time it comes up (1 December 2026: no showed unmarked)
+  const get1 = w => fetch('walk/' + wid(w) + '.json').then(r => r.ok ? r.json() : (r.status === 404 ? null : Promise.reject(r.status)));
+  const rec = w => cache[w] || (cache[w] = get1(w).catch(() => new Promise(ok => setTimeout(ok, 400)).then(() => get1(w)))
+    .catch(() => { delete cache[w]; return null; }));
   const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
   const plain = w => '<span class="wd-plain">' + esc(w) + '</span>';
   async function drawn(w) { const r = await rec(w); const f = r && r.forms && r.forms[0];
