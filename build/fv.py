@@ -123,7 +123,7 @@ def write(OUT, door_page, X):
     toc = "".join(f'<a href="#{i}">{h}</a>' for i, (h, *_) in zip(ids, SETS)) + '<a href="#verbs">Noun f, verb v</a><a href="#th-s">th and s</a><a href="#of">of and off</a>'
     src = "".join(f'<li><a href="{u}">{t}</a></li>' if u else f'<li>{t}</li>' for t, u in SOURCES)
     body = f"""<section class="hero"><div class="wrap">
-<p class="eyebrow t-only"><a href="explorations.html">Explorations</a></p>
+<p class="eyebrow t-only"><a href="explorations.html">Collections</a></p>
 <h1>From f to v</h1>
 <p class="lead">In a few old words, f changes to v when the word becomes a plural or a verb: <i>knife, knives</i>; <i>half, halve</i>.</p>
 <p class="sub t-only">Every common English noun that makes its plural this way is here. So are the ones that go both ways and the ones that just add s. Then the same change making verbs, and in th and s, where the spelling can&rsquo;t show it.</p>

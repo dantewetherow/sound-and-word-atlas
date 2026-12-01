@@ -31,7 +31,7 @@ DOOR = {d[0]: d for d in DOORS}
 HEADS = {
     "progressions": ("Steps", DOORS[0][3], "Steps"),
     "notations": ("The marks", "The marks, and what each one shows.", "Marks"),
-    "explorations": ("Explorations", "Words to take apart and build: a family, contractions, ablaut, and f to v.", "Words"),
+    "explorations": ("Collections", "Sets of words that belong together and sit along the path: f to v, write and wrote, this and that, contractions.", "Words"),
     "constructions": ("Sentences", "How sentences are built: actors, operators and actions, and the flip from claim to question.", "Sentences"),
     "derivations": ("Word families", "The root families, grouped by kind of action.", "Roots"),
     "instructions": ("To print and present", "Presentations, word cards and morpheme cards.", None),
@@ -54,7 +54,7 @@ PAGES = [
     ("notations.html", "progressions", "The marks", "The marks of Legomorphic Notation, each drawn alone on one word."),
     ("walk.html", "walk", "Words", "Look up a word and walk through it, a move at a time, with its parts."),
     ("studies.html", "walk", "Word studies", "Presentations for learners: one family of words per deck, built a part at a time."),
-    ("explorations.html", "walk", "Explorations", "Words to take apart and build: note, notate, notation; contractions; write, wrote, written."),
+    ("explorations.html", "walk", "Collections", "Sets of words that belong together, each with its step: wolf, wolves; write, wrote, written; this, that, these, those; contractions."),
     ("contractions.html", "walk", "Squeezed into oblivion", "Contractions: the vowel squeezed out, the apostrophe in its place: the apostrophe catastrophe."),
     ("ablaut.html", "walk", "Ablaut", "write, wrote, written: the vowel changes to mark time, and the spelling around it does its usual jobs."),
     ("fv-grid.html", "walk", "The f and v grid", "Every f word that can turn to v, by plural, verb, adjectives and related words: clusters, gaps and breaks."),
@@ -349,8 +349,8 @@ def write(OUT, page, header, footer, X):
     LW, svg_of = X["LW"], X["svg_of"]
     fam = "".join(f'<figure class="word" id="{word_id(w)}">{svg_of(w, 58, label=f"{w}, marked")}<figcaption><span class="ws">{s}</span><span class="t-only">{c}</span></figcaption></figure>'
                   for w, s, c in X["morph"])
-    door_page("explorations", "Explorations · Sounds and Words, Assembled", "Words to take apart and build: families and contrasts.", f"""{door_head("explorations")}
-<section class="about"><div class="wrap"><div class="door-tiles"><a class="dtile" href="#note-family"><b>A family: <i>note</i>, <i>notate</i>, <i>notation</i></b><span class="t-only">A word built in three moves, each from the one before.</span></a><a class="dtile" href="contractions.html"><b>Squeezed into oblivion</b><span class="t-only">Contractions: the vowel squeezed out and the apostrophe in its place.</span></a><a class="dtile" href="ablaut.html"><b>Ablaut</b><span class="t-only"><i>write</i>, <i>wrote</i>, <i>written</i>: the vowel changes to mark time, and the spelling around it does its usual jobs.</span></a><a class="dtile" href="fv.html"><b>From f to v</b><span class="t-only"><i>knife</i>, <i>knives</i>; <i>leaf</i>, <i>leaves</i>; <i>half</i>, <i>halve</i>: the f turns to v, and the spelling shows it.</span></a><a class="dtile" href="fv-grid.html"><b>The f and v grid</b><span class="t-only">Every f word that can turn to v, by plural, verb, adjectives and related words: where the pattern holds and where it breaks.</span></a></div></div></section>
+    door_page("explorations", "Collections · Sounds and Words, Assembled", "Collections of words that sit along the path, each with the step it hangs from.", f"""{door_head("explorations")}
+<section class="about"><div class="wrap"><p class="sub t-only">A collection pulls together things from several steps. Each one hangs from the step where its last word can be read, and earlier steps link forward to it. A teacher can read one aloud well before then.</p><div class="door-tiles"><a class="dtile" href="#note-family"><b>A family: <i>note</i>, <i>notate</i>, <i>notation</i></b><span class="t-only">A word built in three moves, each from the one before.</span></a>{"".join(f'<a class="dtile" href="{h}"><b>{n}</b><span class="t-only">{l} <i>Step {at}.</i></span></a>' for h, n, l, at, _ in __import__("path").COLLECTIONS)}<a class="dtile" href="fv-grid.html"><b>The f and v grid</b><span class="t-only">Every f word that can turn to v, by plural, verb, adjectives and related words: where the pattern holds and where it breaks.</span></a></div></div></section>
 <section class="about" id="note-family" aria-labelledby="nf-h"><div class="wrap">
 <h2 id="nf-h">A family: <i>note</i>, <i>notate</i>, <i>notation</i></h2>
 <p class="sub t-only">Each word is built from the one before it. At each seam the <i>e</i> drops, and its job, making the <i>o</i> spell its name, passes to the next vowel.</p>
@@ -527,7 +527,8 @@ HOME_BANDS = [   # (band, what it holds, [(href, name for teachers, name in Boar
         ("progressions.html", "The steps", None, "All 40 steps in teaching order, on one page.", False),
         ("guide.html", "The tools along the path", None, "The word walk, spelling, matrices, the dictionary, the marks and word studies: what each is and where it lives.", False),
         ("walk.html", "Word walk", None, "Look up any word and step through its marks one at a time, then its parts.", False),
-        ("lists/index.html", "Spelling lists", None, "A list for each step and word family, each with a check.", True)]),
+        ("lists/index.html", "Spelling lists", None, "A list for each step and word family, each with a check.", True),
+        ("explorations.html", "Collections", None, "Sets of words that belong together, each with the step it hangs from.", False)]),
     ("1 ABC", "before step 1", [
         ("letters.html", "A: the alphabet", None, "Letters, names and sounds, with a sound circle under each letter.", False),
         ("vowels.html", "B: the vowels", None, "a, e, i, o, u and y: short against long, and every vowel sound.", False),
@@ -547,8 +548,8 @@ HOME_BANDS = [   # (band, what it holds, [(href, name for teachers, name in Boar
     ("5 Morphemes", "steps 13 to 15", [
         ("steps/13.html", "Steps 13 to 15", None, "The seam, the box, and the e that drops.", False),
         ("parts.html", "The dictionary", "Parts", "Every part: prefixes, suffixes, roots and joins, with the words that use each.", False),
-        ("ablaut.html", "Ablaut", None, "Showing time by a vowel change: write, wrote, written.", False),
-        ("fv.html", "From f to v", None, "From step 13: knife, knives; leaf, leaves.", False)]),
+        ("ablaut.html", "Showing time", None, "A collection, read ahead from step 13: write, wrote, written.", False),
+        ("fv.html", "From f to v", None, "A collection, read ahead from step 13: knife, knives; leaf, leaves.", False)]),
     ("6 Longer words", "steps 16 to 29", [
         ("steps/16.html", "Steps 16 to 29", None, "Longer words, weak vowels, -le, the vowel teams and their second sounds, silent letters.", False),
         ("studies.html", "Word studies", None, "Presentations for learners: one word family per deck.", False)]),
@@ -651,7 +652,7 @@ def write_search(OUT, X):
         else:
             add("word", w, f"cards/dolch-word-cards-nouns.pdf#page={2 * (nouns.index(w) // 10) + 2}", "Dolch noun, word cards", teacher=True)
     for w, *_ in X["morph"]:   # the family on Explorations
-        if w not in where: add("word", w, f"explorations.html#{word_id(w)}", "Explorations")
+        if w not in where: add("word", w, f"explorations.html#{word_id(w)}", "Collections")
     for w, u, label in X.get("roots", []):   # the families' words
         if w not in where: add("word", w, u, label)
     P = X.get("parts")
@@ -699,10 +700,10 @@ PATH = (["tools.html", "guide.html", "letters.html", "vowels.html", "contrasts.h
 PATH_NAME = {"tools.html": "The path", "guide.html": "The tools", "progressions.html": "The steps", "derivations.html": "Word families",
              "letters.html": "A: the alphabet", "vowels.html": "B: the vowels", "contrasts.html": "C: consonant contrasts"}
 # a jump-off: the step it comes from (a number), or the page it sits behind
-JUMPS = {"silent-e.html": 9, "syllables.html": 16, "studies/hope.html": 9, "fv.html": 13, "fv-grid.html": "fv.html", "studies/fv.html": 13,
+JUMPS = {"silent-e.html": 9, "syllables.html": 16, "studies/hope.html": 9, "fv.html": 28, "fv-grid.html": "fv.html", "studies/fv.html": 13,
          "studies/voice.html": "contrasts.html", "teams.html": 5, "word-drill.html": "progressions.html", "notations.html": "guide.html", "system.html": "tools.html", "progressions.html": "tools.html",
          "walk.html": "guide.html", "lists/index.html": "guide.html", "studies/phonesthemes.html": 6, "studies/protect.html": 13, "studies/education.html": 15,
-         "studies/sign.html": 25, "studies/form.html": 30, "studies/spek.html": 31, "studies/leg.html": 31, "studies/per.html": 31, "ablaut.html": 13, "parts.html": 13, "contractions.html": 27, "surprising.html": "derivations.html",
+         "studies/sign.html": 27, "studies/form.html": 34, "studies/spek.html": 36, "studies/leg.html": 35, "studies/per.html": 36, "ablaut.html": 27, "parts.html": 13, "contractions.html": 30, "surprising.html": "derivations.html",
          "studies.html": "guide.html", "explorations.html": "tools.html", "about.html": "system.html"}
 
 
@@ -754,7 +755,7 @@ def finish(OUT, pages):
                 pp = SHELF_PARENT[p]; pt = next(t2 for p2, _, t2, _ in pages if p2 == pp)
                 trail.append(f'<li><a href="{up}{pp}">{html.escape(pt)}</a></li>')
             elif p in WORDS_PARENT:
-                trail.append(f'<li><a href="{up}{WORDS_PARENT[p]}">Explorations</a></li>')
+                trail.append(f'<li><a href="{up}{WORDS_PARENT[p]}">Collections</a></li>')
             if p.startswith("lists/ufli-"):
                 trail.append(f'<li><a href="{up}connections.html">Programs and word lists</a></li><li><a href="{up}ufli.html">UFLI Foundations</a></li>')
             elif p.startswith("lists/") and p != "lists/index.html":

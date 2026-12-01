@@ -565,7 +565,7 @@ def write(OUT, door_page, X):
         links = list(where.get(w, []))
         if w in elp or w in d220: links.append({"t": "Word lists", "u": f"word-lists.html#{doors.word_id(w)}", "x": 1})
         if w in nouns: links.append({"t": "Noun cards", "u": f"cards/dolch-word-cards-nouns.pdf#page={2 * (nouns.index(w) // 10) + 2}", "x": 1})
-        if w in {m for m, *_ in X["morph"]}: links.append({"t": "Explorations", "u": f"explorations.html#{doors.word_id(w)}"})
+        if w in {m for m, *_ in X["morph"]}: links.append({"t": "Collections", "u": f"explorations.html#{doors.word_id(w)}"})
         links += fam.get(w, [])
         import studies
         links += [{"t": f"Word study: {s['title']}", "u": studies.link(s)} for s in studies.for_word(w)]

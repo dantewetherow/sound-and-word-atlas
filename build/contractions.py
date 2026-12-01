@@ -50,7 +50,7 @@ def write(OUT, door_page, X):
         figs = "".join(fig(w, f"<span class=ws>{s}</span><span class=t-only>{sent}</span>", 40) for w, s, sent in rows)
         secs.append(f'<section class="about ct-group"><div class="wrap"><h2>{h}</h2><p class="sub t-only">{sub}</p><div class="words rrow">{figs}</div></div></section>')
     body = f"""<section class="hero"><div class="wrap">
-<p class="eyebrow t-only">Explorations</p>
+<p class="eyebrow t-only"><a href="explorations.html">Collections</a></p>
 <h1>Squeezed into oblivion</h1>
 <p class="lead">In a contraction, two words join and the second one, small and quick, loses its vowel. The vowel is squeezed into oblivion, and an apostrophe lands where it was: an apostrophe catastrophe. The apostrophe is drawn red, in the vowel&rsquo;s colour, with no circle: it holds the vowel&rsquo;s place and spells nothing.</p>
 </div></section>

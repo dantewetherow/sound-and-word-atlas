@@ -101,7 +101,7 @@ def write(OUT, door_page, X):
         r = "".join(f'<div class="ab-row">{"".join(fig(w, s, 40) for w, s in row)}</div>' for row in rows)
         secs.append(f'<section class="about"><div class="wrap"><h2>{h}</h2><p class="sub t-only">{sub}</p><div class="ab-rows">{r}</div></div></section>')
     body = f"""<section class="hero"><div class="wrap">
-<p class="eyebrow t-only">Explorations</p>
+<p class="eyebrow t-only"><a href="explorations.html">Collections</a></p>
 <h1>Ablaut: the vowel marks the time</h1>
 <p class="lead">Ablaut is a change of the vowel inside a word to mark time: <i>write</i>, <i>wrote</i>, <i>written</i>. The consonants stay the same and the vowel changes. Verbs that work this way are called strong verbs. Their system goes back to Proto-Indo-European. The <i>-ed</i> ending developed later (<a href="https://en.wikipedia.org/wiki/Germanic_strong_verb">Wikipedia, Germanic strong verb</a>).</p>
 </div></section>

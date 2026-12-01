@@ -67,7 +67,7 @@ def write(door_page):
               "Every English f word that can turn to v, by plural, verb forms, adjectives and related words: the clusters, the gaps and where the pattern breaks.",
               f"""<style>{CSS}</style>
 <section class="hero"><div class="wrap">
-<p class="eyebrow t-only"><a href="explorations.html">Explorations</a> &middot; <a href="fv.html">From f to v</a></p>
+<p class="eyebrow t-only"><a href="explorations.html">Collections</a> &middot; <a href="fv.html">From f to v</a></p>
 <h1>The f and v grid</h1>
 <p class="lead">Every English word whose f can turn to v, by the forms it takes: plural, verb, adjectives and related words.</p>
 <p class="sub">Each cell shows its f or v. Blue is f, said without voice; red is v, said with it.</p>

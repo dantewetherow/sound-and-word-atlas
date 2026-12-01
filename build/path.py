@@ -29,17 +29,30 @@ STUDY = {"C": [("studies/voice.html", "Voiced and unvoiced")],
 FAMILY = {9: [("skribh", "scribe, script")], 12: [("ar", "art, arm")], 13: [("steg", "tect")], 15: [("deuk", "duce, duct"), ("med", "mod, med")],
           23: [("leuk", "lumin, luc")], 25: [("aug", "author")], 27: [("sign", "sign"), ("gno", "know, cogn")], 28: [("skei", "sci")], 32: [("hap", "hap")],
           34: [("form", "form")], 35: [("leg", "leg, lect"), ("ghend", "hend, hens")], 36: [("spek", "spec, spect"), ("per", "peri, pert")], 39: [("sem", "simil, semble")]}
-EXPLORE = {5: [("teams.html", "Letter teams")],
-           6: [("lists/phonesthemes.html", "Phonesthemes")],
-           11: [("teams.html", "Letter teams")],
-           13: [("ablaut.html", "Showing time: write, wrote, written"), ("fv.html", "From f to v")],
-           22: [("lists/say-pay-lay.html", "say, pay, lay")],
-           30: [("contractions.html", "Contractions")],
-           36: [("surprising.html", "Surprising connections")]}
+# Collections (1 December 2026, Dante): sets of words that pull together things from several steps: wolf, wolves, knife,
+# knives; this, that, these, those. They stay out of the steps. Each hangs from the step where its last word becomes
+# readable (coverage.route_step), and the earlier steps that teach part of it link forward to it, because a teacher can
+# read a collection aloud before its learners can. One list, used by the lesson matrix, the step pages and the
+# Collections page (explorations.html). (href, name, what is in it, its step, the steps that link forward to it)
+COLLECTIONS = [
+    ("lists/phonesthemes.html", "Phonesthemes", "Words that share a first cluster and a kind of meaning: <i>gl</i> in <i>glow</i>, <i>gleam</i>, <i>glitter</i>.", 6, []),
+    ("lists/say-pay-lay.html", "say, pay, lay", "<i>said</i>, <i>paid</i>, <i>laid</i>: three words that turn ay to ai before d.", 24, [11, 22]),
+    ("ablaut.html", "Showing time: write, wrote, written", "The vowel changes to mark time: <i>sing</i>, <i>sang</i>, <i>sung</i>; <i>drive</i>, <i>drove</i>, <i>driven</i>.", 27, [13, 17]),
+    ("fv.html", "From f to v", "<i>wolf</i>, <i>wolves</i>; <i>wife</i>, <i>wives</i>; <i>knife</i>, <i>knives</i>; <i>leaf</i>, <i>leaves</i>; <i>half</i>, <i>halves</i>.", 28, [13, 22, 27]),
+    ("contractions.html", "Contractions", "Two words join: the vowel is squeezed out and the apostrophe takes its place.", 30, []),
+    ("lists/this-that-then.html", "this, that, these, those, then, there", "A closed set of words that point, all starting with th.", 31, [5, 9]),
+    ("surprising.html", "Surprising connections", "Words from one root that no longer look related.", 36, []),
+]
+TOOLS = {5: [("teams.html", "Letter teams")], 11: [("teams.html", "Letter teams")]}     # not collections, but in the same column
+EXPLORE = {}
+for _h, _n, _l, _at, _fwd in COLLECTIONS:
+    EXPLORE.setdefault(_at, []).append((_h, _n))
+    for _s in _fwd: EXPLORE.setdefault(_s, []).append((_h, f"{_n} (at step {_at})"))
+for _s, _v in TOOLS.items(): EXPLORE.setdefault(_s, []).extend(_v)
 NOTES = {9: [("silent-e.html", "Silent e")], 16: [("syllables.html", "Where a syllable swoop ends")]}
 SPELL = {1: "open-or-closed", 15: "the-e-drops", 31: "this-that-then"}       # a step whose list has a name of its own
 COLS = [("Contrast or cluster", False), ("Word study", False), ("Spelling", False), ("Family and matrix", False),
-        ("Exploration", False), ("Teaching notes", True)]
+        ("Collections", False), ("Teaching notes", True)]
 
 
 def _links(items, up=""):
@@ -81,7 +94,7 @@ def matrix(STEPS, MORE, md, slugs, chapters):
     head = "".join(f'<th scope="col" class="{"t-only" if t else ""}">{c}</th>' for c, t in COLS)
     return f"""<section class="lm-wrap" id="matrix" aria-labelledby="lm-h">
 <h2 id="lm-h">The lesson matrix</h2>
-<p class="sub t-only">Each row is a lesson. Read across for what goes with it: a contrast, a word study, a spelling list, a family and an exploration. A cell marked <i>to build</i> has nothing in it yet.</p>
+<p class="sub t-only">Each row is a lesson. Read across for what goes with it: a contrast, a word study, a spelling list, a family and a collection. A cell marked <i>to build</i> has nothing in it yet.</p>
 <div class="lm-scroll" tabindex="0" role="region" aria-label="The lesson matrix, scrolls sideways"><table class="lm">
 <thead><tr><th scope="col">Lesson</th>{head}</tr></thead>
 <tbody>{"".join(out)}</tbody></table></div>
@@ -89,7 +102,7 @@ def matrix(STEPS, MORE, md, slugs, chapters):
 
 
 def step_row(n, slugs):
-    """On a step page: the rest of the step's row, so its list, study, family and exploration are one click away."""
+    """On a step page: the rest of the step's row, so its list, study, family and collections are one click away."""
     names = [c for c, _ in COLS]
     cells = _cells(n, "", slugs, "../")
     bits = [f'<span class="{"t-only" if COLS[i][1] else ""}"><b>{names[i]}</b> {x.replace("<br>", " &middot; ")}</span>' for i, x in enumerate(cells) if x]
@@ -113,21 +126,21 @@ def start_band():
 
 # ------------------------------------------------------------------ the pages
 VOWELS = [   # (letter, short word, long word, what the letter does further along: (text, step))
-    ("a", "mad", "made", [("<i>ar</i> in <i>car</i>", 12), ("<i>ai</i> and <i>ay</i> in <i>rain</i>, <i>day</i>", 20), ("<i>aw</i> in <i>saw</i>", 23)]),
-    ("e", "them", "theme", [("<i>ee</i> in <i>see</i>", 11), ("<i>er</i> in <i>her</i>", 12), ("<i>ea</i> in <i>eat</i> and <i>head</i>", 22)]),
-    ("i", "dim", "dime", [("<i>igh</i> in <i>night</i>", 11), ("<i>ir</i> in <i>bird</i>", 12), ("<i>ie</i> in <i>pie</i>", 20)]),
-    ("o", "not", "note", [("<i>or</i> in <i>for</i>", 12), ("<i>oo</i> in <i>moon</i> and <i>book</i>", 22), ("<i>ou</i>, <i>ow</i>, <i>oi</i>, <i>oy</i>", 24)]),
-    ("u", "cub", "cube", [("<i>ur</i> in <i>turn</i>", 12), ("<i>ue</i> and <i>ew</i> in <i>blue</i>, <i>new</i>", 21)]),
-    ("y", "gym", "type", [("long <i>i</i> at the end of <i>my</i>", 3), ("<i>ay</i> in <i>day</i>", 11), ("long <i>e</i> at the end of <i>happy</i>", 29)]),
+    ("a", "mad", "made", [("<i>ar</i> in <i>car</i>", 12), ("<i>ai</i> and <i>ay</i> in <i>rain</i>, <i>day</i>", 22), ("<i>aw</i> in <i>saw</i>", 25)]),
+    ("e", "them", "theme", [("<i>ee</i> in <i>see</i>", 11), ("<i>er</i> in <i>her</i>", 12), ("<i>ea</i> in <i>eat</i> and <i>head</i>", 24)]),
+    ("i", "dim", "dime", [("<i>igh</i> in <i>night</i>", 11), ("<i>ir</i> in <i>bird</i>", 12), ("<i>ie</i> in <i>pie</i>", 22)]),
+    ("o", "not", "note", [("<i>or</i> in <i>for</i>", 12), ("<i>oo</i> in <i>moon</i> and <i>book</i>", 24), ("<i>ou</i>, <i>ow</i>, <i>oi</i>, <i>oy</i>", 26)]),
+    ("u", "cub", "cube", [("<i>ur</i> in <i>turn</i>", 12), ("<i>ue</i> and <i>ew</i> in <i>blue</i>, <i>new</i>", 23)]),
+    ("y", "gym", "type", [("long <i>i</i> at the end of <i>my</i>", 3), ("<i>ay</i> in <i>day</i>", 11), ("long <i>e</i> at the end of <i>happy</i>", 32)]),
 ]
 SOUNDS = [   # every vowel sound, with a key word and the step where its spelling arrives
     ("The short vowels", [("cat", 4), ("bed", 4), ("pig", 4), ("hot", 4), ("cup", 4)]),
     ("The long vowels", [("cake", 9), ("these", 9), ("time", 9), ("home", 9), ("cube", 9)]),
-    ("Two more from <i>oo</i>", [("moon", 21), ("book", 22)]),
-    ("The glides", [("cow", 24), ("coin", 24)]),
-    ("The <i>aw</i> sound", [("saw", 23)]),
+    ("Two more from <i>oo</i>", [("moon", 23), ("book", 24)]),
+    ("The glides", [("cow", 26), ("coin", 26)]),
+    ("The <i>aw</i> sound", [("saw", 25)]),
     ("With <i>r</i>", [("car", 12), ("for", 12), ("her", 12)]),
-    ("The schwa", [("about", 16)]),
+    ("The schwa", [("about", 17)]),
 ]
 PAIRS = [   # (unvoiced letter, word, voiced letter, word, note for teachers)
     ("p", "pat", "b", "bat", ""), ("t", "ten", "d", "den", ""), ("c, k", "cap", "g", "gap", ""),
