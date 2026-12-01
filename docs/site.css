@@ -840,6 +840,7 @@ header.site.pinned.open nav.doors { display: flex; padding-block: 6px 4px; }
 /* morpheme cards (tent cards): on screen, the teacher's side as a tile; in print, the whole card, eight to a page
    (six where the teacher's side runs long), cut on the solid lines and folded on the dotted one (24 November 2026) */
 .tents { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin-top: 8px; }
+.tpage { display: contents; }
 .tent { background: var(--card); border: 1px solid var(--line); border-top: 5px solid var(--tc, var(--soft)); border-radius: 12px; }
 .tent.t-pre { --tc: var(--modal); } .tent.t-suf { --tc: var(--verb); } .tent.t-root { --tc: var(--ink); } .tent.t-proc { --tc: var(--soft); }
 .tpanel { display: grid; gap: 6px; padding: 14px 16px; }
@@ -854,10 +855,15 @@ header.site.pinned.open nav.doors { display: flex; padding-block: 6px 4px; }
   @page { size: letter; margin: 0.35in; }
   .tents-page .tset .wrap > h2 { display: none; }
   .tents-page .wrap { max-width: none; padding: 0; }
-  .tents { display: flex; flex-wrap: wrap; gap: 0; margin: 0; }
-  .tent { width: 50%; height: 2.55in; margin: 0; padding: 0; display: grid; grid-template-rows: 1fr 1fr; break-inside: avoid; page-break-inside: avoid;
+  .tents { display: block; margin: 0; }
+  /* each sheet is its own block of two columns, four rows (or three), sized to fit inside the page margins */
+  .tpage { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 2.5in; align-content: start; break-inside: avoid; page-break-inside: avoid; }
+  .tents.six .tpage { grid-auto-rows: 3.33in; }
+  .tpage + .tpage { break-before: page; page-break-before: always; }
+  .tents-page .tset, .tents-page .tset .wrap { margin: 0; padding: 0; }
+  .tents-page .board { display: none; }
+  .tent { width: auto; height: auto; margin: 0; padding: 0; display: grid; grid-template-rows: 1fr 1fr; break-inside: avoid; page-break-inside: avoid;
           border: 1px solid #aaa; border-radius: 0; background: #fff; overflow: hidden; }
-  .tents.six .tent { height: 3.4in; }
   .tpanel { place-content: center; text-align: center; padding: 0.06in 0.18in; gap: 2px; overflow: hidden; }
   .tpanel.flip { display: grid; transform: rotate(180deg); border-bottom: 1.5px dotted #888; }
   .tent .tpart { color: #000; line-height: 1; }

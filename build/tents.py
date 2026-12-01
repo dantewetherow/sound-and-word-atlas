@@ -149,7 +149,7 @@ def card(kind, part, mean, rule, ex, link=None):
 
 def write(OUT, page, header, footer, X):
     sec = lambda h, kind, cards, sub: (f'<section class="about tset"><div class="wrap"><h2>{h}</h2><p class="sub noprint">{sub}</p>'
-                                       f'<div class="tents{six(cards)}">{"".join(cards)}</div></div></section>')
+                                       f'<div class="tents{six(cards)}">{paged(cards)}</div></div></section>')
     sets = write_sets(OUT, page, header, footer, X)
     body = f"""{header(0)}
 <main class="tents-page">
@@ -185,6 +185,13 @@ def write(OUT, page, header, footer, X):
     (OUT / "tents.html").write_text(page("Morpheme cards · Sounds and Words, Assembled", body, 0,
                                          "Printable morpheme cards that stand up, eight to a page: prefixes, roots, suffixes, the joins that change a letter, and a set for each word matrix."), encoding="utf-8")
     return len(PREFIXES) + len(ROOTS) + len(SUFFIXES) + len(PROCESSES)
+
+
+def paged(cards):
+    """The cards in pages (30 November 2026): eight or six to a sheet, each sheet its own block, so a printer can't
+    split a row across two sheets or run one sheet's cards onto the next. On screen the sheets don't show."""
+    n = 6 if six(cards) else 8
+    return "".join(f'<div class="tpage">{"".join(cards[i:i + n])}</div>' for i in range(0, len(cards), n))
 
 
 def six(cards):
@@ -242,7 +249,7 @@ def write_sets(OUT, page, header, footer, X):
 <p class="board"><a href="#" onclick="window.print(); return false;">Print the cards</a>: {"six" if six(uniq) else "eight"} to a page. Cut along the solid lines, fold along the dotted line, and stand each card up.</p>
 {mtx}
 </div></section>
-<section class="about tset"><div class="wrap"><h2 class="noprint">{len(uniq)} cards</h2><div class="tents{six(uniq)}">{"".join(uniq)}</div></div></section>
+<section class="about tset"><div class="wrap"><h2 class="noprint">{len(uniq)} cards</h2><div class="tents{six(uniq)}">{paged(uniq)}</div></div></section>
 </main>
 {footer(1)}"""
         (OUT / "tents" / f"{base}.html").write_text(page(f"Morpheme cards: {base} · Sounds and Words, Assembled", body, 1,
