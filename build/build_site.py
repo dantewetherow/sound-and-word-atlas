@@ -288,6 +288,13 @@ def new_marks(m):
 
 # ------------------------------------------------------------------ step pages
 import popwalk, path
+_SPELL = []
+def SPELL_STEPS():
+    """The steps the spelling drill has words for: those with a spelling list of their own."""
+    if not _SPELL:
+        import doors, spell_drill
+        _SPELL.append({d["n"] for d in spell_drill.data()})
+    return _SPELL[0]
 import lists as _lists
 for i, s in enumerate(STEPS):
     n = s["n"]; band = s["band"]
@@ -378,7 +385,7 @@ for i, s in enumerate(STEPS):
 <h1 class="s-only s-step">Step {n}</h1>
 {draft}
 <p class="board t-only"><a href="?view=board">Open this step on the board</a>: the words big, without the notes. Tap any word to walk it, a mark at a time.</p>
-<p class="step-drill"><a href="../word-drill.html#step-{n}">Drill this step</a> <span class="t-only">its words and contrasts, one at a time</span> &middot; <a href="../spelling-drill.html#step-{n}">Spell this step</a> <span class="t-only">hear each word, then spell it</span></p>
+<p class="step-drill"><a href="../word-drill.html#step-{n}">Drill this step</a> <span class="t-only">its words and contrasts, one at a time</span>{(' &middot; <a href="../spelling-drill.html#step-' + str(n) + '">Spell this step</a> <span class="t-only">hear each word, then spell it</span>') if n in SPELL_STEPS() else ""}</p>
 {path.step_row(n, {L['slug'] for L in _lists.LISTS})}
 </div>
 <div class="plate">
