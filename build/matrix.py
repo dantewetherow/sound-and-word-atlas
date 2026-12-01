@@ -576,12 +576,17 @@ JS = """<script>(() => {
     const w = words[path.join('|')];
     const defs = JSON.parse((m.querySelector('.mdef') || {}).textContent || '{}');
     const written = w && (JSON.parse((m.querySelector('.mgl') || {}).textContent || '{}').s || {})[path.join('|')];   // hap + p + y: the join as the sum writes it
-    const fin = '<b>' + (written || join(path, m)) + '</b> ' + (w ? '&rarr; <span class="yes">' + w + '</span>' + (defs[w] ? ': <span class="mdf">' + defs[w] + '</span>' : '')
+    const fin = '<b>' + (written || join(path, m)) + '</b> ' + (w ? '&rarr; <span class="yes" data-walk="w-' + w.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '" data-w="' + w + '" tabindex="0" role="button" title="More about this word">' + w + '</span>' + (defs[w] ? ': <span class="mdf">' + defs[w] + '</span>' : '')
       : '<span class="test">is not a word in this family.' + (m.dataset.mv === 'boxes' ? ' Is it a word somewhere else? Say it, use it in a sentence, check a dictionary.' : '') + '</span>');
     // on the full screen the sum builds here a part at a time with the marked word above, then gives the definition
     if (m.classList.contains('mfs') && w) { m._fin = fin; out.innerHTML = '<b>' + join(path.slice(0, 1), m) + '</b>'; } else { m._fin = null; out.innerHTML = fin; }
     assemble(m, path, w);
   }
+  // ?flow=word (1 December 2026): a link from a word's pop-up opens the family page with that word's path lit
+  window.addEventListener('load', () => { const q = new URLSearchParams(location.search).get('flow'); if (!q) return;
+    setTimeout(() => { const b = [...document.querySelectorAll('.mtx .mw')].find(x => x.textContent.trim() === q && x.offsetParent !== null)
+        || [...document.querySelectorAll('.mtx .mw')].find(x => x.textContent.trim() === q);
+      if (b) { b.click(); b.closest('.mtx').scrollIntoView({ block: 'center' }); } }, 400); });
   document.addEventListener('click', e => {
     const p = e.target.closest('.mtx .mp'), w = e.target.closest('.mtx .mw');
     if (p) { const m = p.closest('.mtx'), on = !p.classList.contains('on');
@@ -622,3 +627,8 @@ JS = """<script>(() => {
     set(v);
   });
 })();</script>"""
+
+
+# A flow's built word opens the word pop-up (1 December 2026), so every page with a flow carries the pop-up.
+import popwalk as _popwalk
+JS = JS + _popwalk.DIALOG + _popwalk.SCRIPT

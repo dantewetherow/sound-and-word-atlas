@@ -366,7 +366,8 @@ def write(OUT, page, header, footer, X):
 
     import ablaut, contractions
     import fv                                             # from f to v (28 November 2026)
-    X["ablaut_words"] = ablaut.write(OUT, door_page, X) + contractions.write(OUT, door_page, X) + fv.write(OUT, door_page, X)
+    X["coll_words"] = {"ablaut.html": ablaut.write(OUT, door_page, X), "contractions.html": contractions.write(OUT, door_page, X), "fv.html": fv.write(OUT, door_page, X)}
+    X["ablaut_words"] = [w for ws in X["coll_words"].values() for w in ws]
     import fv_grid; fv_grid.write(door_page)              # the f and v grid (28 November 2026)
     import path as _path; _path.write(door_page, X)        # the ABC pages and the guide to the tools (29 November 2026)
     import silent_e; silent_e.write(door_page, X)
@@ -787,6 +788,9 @@ def finish(OUT, pages):
             src = re.sub(r'<svg class="nz"([^>]*?) aria-label="([a-z\'’-]+), marked"', tag, src)
             if hit and "</body>" in src:
                 src = src.replace("</body>", f"{popwalk.DIALOG}\n{popwalk.SCRIPT}\n</body>", 1)
+        if 'class="mtx' in src and 'dialog class="pwalk"' not in src and "</body>" in src:      # a flow's built word opens the pop-up too (1 December 2026)
+            import popwalk
+            src = src.replace("</body>", f"{popwalk.DIALOG}\n{popwalk.SCRIPT}\n</body>", 1)
         if d:
             src = src.replace(f'data-door="{d}">', f'data-door="{d}" aria-current="{"page" if p == f"{d}.html" else "true"}">', 1)
         f.write_text(src, encoding="utf-8")

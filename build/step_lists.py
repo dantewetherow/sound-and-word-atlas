@@ -226,11 +226,11 @@ L.append(S(18, "A suffix can add a weak vowel to a word. The base keeps its spel
      ("harmony", "", "They sang in harmony."), ("remedy", "", "Rest is a good remedy."), ("signature", "sign + ature", "Write your signature here."),
      ("similar", "", "The two hats are similar.")],
     ("The suffix -ment has a weak vowel. The base keeps its spelling.", [("govern", "govern", ""), ("government", "govern + ment", ""), ("manage", "manage", ""), ("management", "manage + ment", "")]),
-    ["agree + ment", "govern + ment", "manage + ment", "develop + ment", "enjoy + ment", "treat + ment"],
+    ["agree + ment", "govern + ment", "manage + ment", "develop + ment", "pay + ment", "ship + ment"],
     [("Take your", "medicine or medical", "."), ("Sign the", "agreement or agreeing", "."), ("They sang in", "harmony or harmful", "."), ("The two are", "similar or simple", ".")],
-    [("pay + ment", "payment"), ("move + ment", "movement"), ("excite + ment", "excitement"), ("argue + ment", "argument")],
+    [("punish + ment", "punishment"), ("base + ment", "basement"), ("excite + ment", "excitement"), ("argue + ment", "argument")],
     ["Carney notes that no vowel letter stands for the weak vowel alone (p. 203). A base the learner can already spell settles most of the letters.",
-     "The check ends with <i>argument</i>, where the e of <i>argue</i> drops before -ment. Most bases keep it: <i>movement</i>, <i>excitement</i>."],
+     "The check ends with <i>argument</i>, where the e of <i>argue</i> drops before -ment. Most bases keep it: <i>basement</i>, <i>excitement</i>."],
     more_links=[("Step 17", "steps/17.html", "a weak vowel in a two-syllable word")]))
 
 L.append(S(19, "A final <b>le</b> is a syllable of its own. A short vowel before it needs two consonants to block the vault (<b>apple</b>); a long one has one (<b>table</b>).",

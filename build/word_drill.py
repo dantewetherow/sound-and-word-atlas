@@ -66,7 +66,7 @@ def write(door_page, X):
 <p class="sub t-only"><i>Plain, tap for marks</i>: the learner reads the plain word, then a tap shows it marked, to check. Reading unmarked words is the goal, so it helps to move to it once a step&rsquo;s marks are known. <b>Again</b>, <b>Nearly</b> and <b>Got it</b> are the teacher&rsquo;s call on each card (keys 1, 2, 3). A card marked Again comes back after about three cards, Nearly after about eight, and Got it is done. The end lists what is still to practise. A plain tap goes on without a call. Tap, Space or the right arrow goes on; the left arrow goes back; Esc stops. Nothing is saved but these settings, in this browser.</p>
 </div></section>
 <div class="tm-drill wd-drill" hidden role="dialog" aria-modal="true" aria-label="Word drill" tabindex="-1">
-  <div class="tm-dbar"><span class="tm-count" aria-live="polite"></span><span class="wd-step"></span><span class="tm-clock"></span><button type="button" class="tm-close" aria-label="Stop the drill">&times;</button></div>
+  <div class="tm-dbar"><span class="tm-count" aria-live="polite"></span><span class="wd-step"></span><button type="button" class="wd-about t-only" data-walk="">About this word</button><span class="tm-clock"></span><button type="button" class="tm-close" aria-label="Stop the drill">&times;</button></div>
   <div class="tm-prog"><i></i></div>
   <div class="tm-card wd-card"></div>
   <div class="wd-rate" role="group" aria-label="How well was it read?"><button type="button" data-rate="r" class="wd-r">Again <kbd>1</kbd></button><button type="button" data-rate="y" class="wd-y">Nearly <kbd>2</kbd></button><button type="button" data-rate="g" class="wd-g">Got it <kbd>3</kbd></button></div>
@@ -77,6 +77,8 @@ def write(door_page, X):
   <div class="wd-bbody"></div>
 </div>
 <script type="application/json" class="wd-data">{json.dumps(D, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script>
+{__import__("popwalk").DIALOG}
+{__import__("popwalk").SCRIPT}
 {JS}"""
     door_page("word-drill", "Word drill · Sounds and Words, Assembled",
               "Each step's words and contrasts as a drill: easiest first or shuffled, contrasts side by side or one word at a time, marked, plain, or plain with the marks a tap away.", inner)
@@ -147,6 +149,9 @@ JS = """<script>(() => {
     const it = deck[i], g = ++gen, marked = opt.marks === 'on' || (opt.marks === 'check' && shown);
     cnt.textContent = (i + 1) + ' of ' + deck.length; bar.style.width = ((i + 1) / deck.length * 100) + '%';
     stepl.textContent = 'Step ' + it.step.n + ': ' + it.step.t;
+    const ab = dr.querySelector('.wd-about'), w0 = it.words[it.words.length === 1 ? 0 : 0];      // the pop-up: this word's steps, lists, family and parts
+    ab.dataset.walk = 'w-' + w0.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); ab.dataset.w = w0;
+    ab.textContent = it.words.length > 1 ? 'About ' + w0 : 'About this word';
     const parts = await Promise.all(it.words.map(w => marked ? drawn(w) : plain(w)));
     if (g !== gen) return;
     let h = '<div class="wd-row' + (it.set ? ' wd-pair' : '') + '">' + parts.map(p => '<div class="wd-w">' + p + '</div>').join('') + '</div>';

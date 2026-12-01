@@ -11,14 +11,15 @@ DIALOG = """<dialog class="pwalk" aria-label="Word walk">
 <div class="wstage" role="img" tabindex="0"></div>
 <p class="gcap" aria-live="polite"></p>
 <div class="nav"><button type="button" class="back">Back</button><span class="dots"></span><button type="button" class="next">Next</button></div>
-<p class="pw-links pw-parts"></p>
-<p class="pw-links pw-where"></p>
+<div class="pw-find" aria-label="Find this word on the site"></div>
 <p class="more"><a class="open">Try it on the Word walk page</a></p>
 </dialog>"""
 
 SCRIPT = """<script>(() => {
-  const dlg = document.querySelector('dialog.pwalk'); if (!dlg || !dlg.showModal) return;
-  const up = document.body.dataset.up || '../';
+  const dlg = document.querySelector('dialog.pwalk'); if (!dlg || !dlg.showModal || window.__pwalk) return;
+  window.__pwalk = 1;                                    // one pop-up a page, however many scripts bring it
+  const css = document.querySelector('link[rel="stylesheet"][href*="site.css"]');
+  const up = document.body.dataset.up || (css ? css.getAttribute('href').replace(/site\\.css.*$/, '') : '../');
   const wstage = dlg.querySelector('.wstage'), wcap = dlg.querySelector('.gcap'), wdots = dlg.querySelector('.dots');
   let wsteps = [], wstep = 0;
   const it = x => '<i>' + x.replace(/[<&]/g, '') + '</i>';
@@ -92,8 +93,13 @@ SCRIPT = """<script>(() => {
     dlg.querySelector('.open').href = up + 'walk.html?w=' + encodeURIComponent(rec.w);
     // the dictionary and the word's pages, one click away (29 November 2026)
     const esc = x => String(x).replace(/[<&"]/g, ''), dot = ' \u00b7 ';
-    dlg.querySelector('.pw-parts').innerHTML = (rec.sum || []).length ? 'In the dictionary: ' + rec.sum.map(s => s.u ? `<a href="${up}${s.u}">${esc(s.k)}</a>` : esc(s.k)).join(dot) : '';
-    dlg.querySelector('.pw-where').innerHTML = (rec.where || []).length ? 'Where it lives: ' + rec.where.map(l => `<a href="${up}${l.u}">${esc(l.t)}</a>`).join(dot) : '';
+    // Find this word (1 December 2026, Dante: the links were there but too small to see): its steps, its spelling
+    // lists, its family, flow, studies and collections, and its parts, each as a button in a labelled row.
+    const kind = l => l.g === 'list' ? 'Spelling' : /^Step /.test(l.t) ? 'On the path' : (l.g || /^(Word study|Root family|Base family|Collections)/.test(l.t)) ? 'Family and study' : 'Lists and cards';
+    const rows = {}; (rec.where || []).forEach(l => { (rows[kind(l)] = rows[kind(l)] || []).push(`<a href="${up}${l.u}">${esc(l.t.replace(/^Spelling list: /, ''))}</a>`); });
+    if ((rec.sum || []).length) rows['Parts'] = rec.sum.map(s => s.u ? `<a href="${up}${s.u}">${esc(s.k)}</a>` : `<span>${esc(s.k)}</span>`);
+    dlg.querySelector('.pw-find').innerHTML = ['On the path', 'Spelling', 'Family and study', 'Parts', 'Lists and cards'].filter(k => rows[k])
+      .map(k => `<p><b>${k}</b>${rows[k].join('')}</p>`).join('');
     wsteps = buildPlan(f); wstep = 0; curD = null; if (!dlg.open) dlg.showModal(); setD(wsteps[0].d); wstage.focus({ preventScroll: true }); requestAnimationFrame(wapply);
   }
   const wnext = d => { const n = Math.max(0, Math.min(wsteps.length - 1, wstep + d)); if (n !== wstep) { wstep = n; wapply(); } };

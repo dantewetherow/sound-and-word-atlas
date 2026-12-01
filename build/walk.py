@@ -490,9 +490,34 @@ def write(OUT, door_page, X):
         for w in [x for g in m["pairs"] for x in g] + m["words"]:
             if not any(l["t"].startswith(f"Step {n}") for l in where.get(w, [])):
                 where.setdefault(w, []).append({"t": f"Step {n}, more words", "u": f"steps/{int(n):02d}.html#more"})
+    # Cross-links (1 December 2026, Dante: from a word to its lists, its family, its flow, its studies and its parts).
+    # The spelling lists a word is on:
+    import lists as _lists
+    for L in _lists.LISTS:
+        for w in [x[0] for x in L["words"]]:
+            if not any(l["u"] == f"lists/{L['slug']}.html" for l in where.get(w, [])):
+                where.setdefault(w, []).append({"t": "Spelling list: " + re.sub(r"^Step \d+: ", "", re.sub(r"<[^>]+>|&[a-z]+;", "", L["title"])), "u": f"lists/{L['slug']}.html", "g": "list"})
     fam = {}
     for w, u, label in X.get("roots", []):   # the families behind Derivations, for their words that are drawn
-        fam.setdefault(w, []).append({"t": label, "u": u})
+        fam.setdefault(w, []).append({"t": label, "u": u, "g": "fam"})
+    # the word flow a word is in: the link opens the family page with the word's path lit (matrix.py reads ?flow=)
+    import roots as _roots, matrix as _matrix, path as _path
+    for R in _roots.ROOTS:
+        if R.get("clusters"):
+            cw = _roots.cluster_words(R)
+            flows = [(sp, c["key"], [(w, p) for c2, w, p, m, b in cw if c2 is c and p]) for c in R["clusters"] for sp in c["spells"]]
+        else:
+            flows = [(R["root"], "", _matrix.branch_sums(R))]
+        for sp, key, sums_ in flows:
+            for w in _matrix.analyse(sp, sums_)[1].values():
+                u = f"roots/{R['slug']}.html?flow={w}#" + (f"c-{key}" if key else "flow-h")
+                if not any(l.get("g") == "flow" for l in fam.get(w, [])):
+                    fam.setdefault(w, []).append({"t": f"Word flow: {sp}", "u": u, "g": "flow"})
+    # the collections a word is in
+    cname = {h: n for h, n, *_ in _path.COLLECTIONS}
+    for h, ws in (X.get("coll_words") or {}).items():
+        for w in ws:
+            fam.setdefault(w, []).append({"t": "Collection: " + cname.get(h, h), "u": h, "g": "coll"})
     P = X.get("parts") or {"sums": {}}
     words = set(where) | set(X["list_words"]) | {w for w, *_ in X["morph"]} | {"legomorphic"} | {w for w in fam if w in LW.W} | set(P["sums"])
     words |= {"sign"}        # sign, before its walkthrough is built: in the walk now so sign and signal can be set side by side
