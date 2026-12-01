@@ -69,7 +69,7 @@ RULES = [
       ("photograph", "k.ph l.o | c.t b.o + | c.gr s.a k.ph ; schwa 3", "photo + graph")],
      [("telephone", "c.t s.e c.l | b.e | k.ph l.o c.n e> ; schwa 3", ""),
       ("photograph", "k.ph l.o | c.t b.o | c.gr s.a k.ph ; schwa 3", "")],
-     "Both are still shown in plain letters, so neither side is the site's marking yet. Rule 17 points to the seam: structured word inquiry writes tele + phone and "
+     "Rule 17 points to the seam: structured word inquiry writes tele + phone and "
      "photo + graph, and the family pages already seam homo + phone and techno + log.", ("With a seam", "No seam")),
     ("B5", "mor-phics or morph-ics: where the swoop breaks", "Does the syllable swoop of legomorphics break before the ph, or after it with the part?",
      [("legomorphic", None, "morph | ic: the base is whole")], [],
@@ -77,6 +77,7 @@ RULES = [
 ]
 # Calls in A and B that Dante has ruled on: (id, date, ruling). They move to "Ruled" at the foot of the page.
 RULED = {
+    "B4": ("1 December", "A seam between the parts: tele + phone, photo + graph, as homo + phone and techno + log on the family pages."),
     "A1": ("21 November", "Keep the ee over a final y that spells ee (happy, city, very), with the box and blocked vault where a double stands before it."),
     "A2": ("21 November", "u. It reads most cleanly."),
     "A5": ("21 November", "A short o, as in got."),

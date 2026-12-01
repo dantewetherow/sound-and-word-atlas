@@ -190,7 +190,8 @@ GREEK = ("Whether a seam goes between the parts of *telephone* (tele + phone) an
 # The contractions came off on 13 November 2026, drawn with the red apostrophe (contractions.py).
 # Act, create and their families came off on 20 November 2026, marked by the rules in mark_check.py (creation as nation
 # and education: the i of g.ti sends the vault). Dante confirmed the marks of action, creation and creator on 21 November.
-UNMARKED = {"telephone": GREEK, "photograph": GREEK}
+# Telephone and photograph came off on 1 December 2026: Dante ruled a seam between the Greek parts (call B4).
+UNMARKED = {}
 
 # Words whose marking waits on Dante's ruling (the Marking calls in the manual, 11 November 2026). The word walk's Try it
 # says so under Ours, so a learner's defensible mark isn't shown up by a call that isn't made yet. Take a word off once
