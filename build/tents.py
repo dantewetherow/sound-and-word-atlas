@@ -157,7 +157,7 @@ def write(OUT, page, header, footer, X):
 <p class="eyebrow t-only">For teachers &middot; Extension</p>
 <h1>Morpheme cards</h1>
 <p class="lead">Cards that stand up on a desk: prefixes, roots, suffixes, and cards for the joins that change something. Stand a prefix, a root and a suffix in a row and read the word. Then keep the affixes and swap the root. The affixes are few and come back again and again; the roots change.</p>
-<p class="board"><a href="#" onclick="window.print(); return false;">Print the cards</a>: eight to a page, or six where the teacher&rsquo;s side runs long. <a href="#swap">Which rows make words</a> is below them, and <a href="#sets">a set for each word matrix</a> after that. Cut along the solid lines, fold each card along the dotted line, and stand it up. Both sides show the part; the side that faces you also says what it means and how it joins.</p>
+<p class="board">{pdf_link(OUT, "morpheme-cards.pdf", "")}: eight to a page, or six where the teacher&rsquo;s side runs long. <a href="#swap">Which rows make words</a> is below them, and <a href="#sets">a set for each word matrix</a> after that. Cut along the solid lines, fold each card along the dotted line, and stand it up. Both sides show the part; the side that faces you also says what it means and how it joins.</p>
 </div></section>
 {sec("Prefixes", "pre", [card("pre", p, m, r, e) for p, m, r, e in PREFIXES], "Some prefixes change their last letter to match the root they join. The card shows when.")}
 {sec("Roots", "root", [card("root", p, m, None, e, l) for p, m, l, e in ROOTS], "The first ten are the bases of the word families, extension work for intermediate and middle school. The last eight are common roots with no family page yet.")}
@@ -185,6 +185,15 @@ def write(OUT, page, header, footer, X):
     (OUT / "tents.html").write_text(page("Morpheme cards · Sounds and Words, Assembled", body, 0,
                                          "Printable morpheme cards that stand up, eight to a page: prefixes, roots, suffixes, the joins that change a letter, and a set for each word matrix."), encoding="utf-8")
     return len(PREFIXES) + len(ROOTS) + len(SUFFIXES) + len(PROCESSES)
+
+
+def pdf_link(OUT, name, up):
+    """Print the cards: the set's PDF where build_tent_pdfs.py has made it (an iPad keeps its page breaks only in a
+    PDF), with this page's own print beside it."""
+    page = '<a href="#" onclick="window.print(); return false;">print this page</a>'
+    if (OUT / "cards" / name).exists():
+        return f'<a href="{up}cards/{name}">Print the cards (PDF)</a>, or {page}'
+    return '<a href="#" onclick="window.print(); return false;">Print the cards</a>'
 
 
 def paged(cards):
@@ -246,7 +255,7 @@ def write_sets(OUT, page, header, footer, X):
 <p class="eyebrow t-only"><a href="../tents.html">Morpheme cards</a> &middot; {H.escape(label)}</p>
 <h1>Morpheme cards: {H.escape(base)}</h1>
 <p class="lead">The parts of the <a href="{back}">{H.escape(base)} matrix</a> on the {H.escape(label.split(": ")[-1])} page, as cards that stand up. The base comes first, then the prefixes and suffixes found with it. Stand them in a row to build a word from the matrix, then try a path the matrix doesn&rsquo;t list and test it.</p>
-<p class="board"><a href="#" onclick="window.print(); return false;">Print the cards</a>: {"six" if six(uniq) else "eight"} to a page. Cut along the solid lines, fold along the dotted line, and stand each card up.</p>
+<p class="board">{pdf_link(OUT, f"morpheme-cards-{base}.pdf", "../")}: {"six" if six(uniq) else "eight"} to a page. Cut along the solid lines, fold along the dotted line, and stand each card up.</p>
 {mtx}
 </div></section>
 <section class="about tset"><div class="wrap"><h2 class="noprint">{len(uniq)} cards</h2><div class="tents{six(uniq)}">{paged(uniq)}</div></div></section>

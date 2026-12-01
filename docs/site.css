@@ -857,8 +857,8 @@ header.site.pinned.open nav.doors { display: flex; padding-block: 6px 4px; }
   .tents-page .wrap { max-width: none; padding: 0; }
   .tents { display: block; margin: 0; }
   /* each sheet is its own block of two columns, four rows (or three), sized to fit inside the page margins */
-  .tpage { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 2.5in; align-content: start; break-inside: avoid; page-break-inside: avoid; }
-  .tents.six .tpage { grid-auto-rows: 3.33in; }
+  .tpage { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 2.4in; align-content: start; break-inside: avoid; page-break-inside: avoid; }
+  .tents.six .tpage { grid-auto-rows: 3.2in; }
   .tpage + .tpage { break-before: page; page-break-before: always; }
   .tents-page .tset, .tents-page .tset .wrap { margin: 0; padding: 0; }
   .tents-page .board { display: none; }
