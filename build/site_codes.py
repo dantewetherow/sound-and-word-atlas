@@ -61,35 +61,35 @@ SITE_CODES = {
     # and tiger, silly as middle and sunny without the seam
     "robin": "c.r s.o c.b | s.i c.n", "robot": "c.r l.o | c.b s.o c.t",
     "river": "c.r s.i c.v | r.er", "silly": "c.s s.i x.ll | b.y ; bv 3>2 ; says 3 ee",
-    # step 17: consonant + le (as the table and bugle card, and little)
+    # step 19: consonant + le (as the table and bugle card, and little)
     "table": "c.t l.a | c.b le ; vault 3>1", "bugle": "c.b l.u | c.g le ; vault 3>1",
     "title": "c.t l.i | c.t le ; vault 3>1", "apple": "s.a x.pp | le ; bv 2>1", "middle": "c.m s.i x.dd | le ; bv 3>2",
-    # step 18: long before two consonants (as old, find)
+    # step 20: long before two consonants (as old, find)
     "cold": "c.c l.o c.ld", "most": "c.m l.o c.st", "child": "g.ch l.i c.ld", "wild": "c.w l.i c.ld",
-    # step 20: teams for the long vowels (as eat, say)
+    # step 22: teams for the long vowels (as eat, say)
     "rain": "c.r t.ai c.n", "paid": "c.p t.ai c.d", "boat": "c.b t.oa c.t", "pie": "c.p t.ie",
-    # step 21: the long u sound (as too, new, blue)
+    # step 23: the long u sound (as too, new, blue)
     "moon": "c.m t.oo c.n", "food": "c.f t.oo c.d", "grew": "c.gr t.ew", "true": "c.tr t.ue", "soup": "c.s t.ou c.p",
-    # step 22: a team's second sound, marked alike (as look, head)
+    # step 24: a team's second sound, marked alike (as look, head)
     "book": "c.b t.oo c.k ; says 1 ʊ", "bread": "c.br t.ea c.d ; cup 2",
-    # step 23 (as saw)
+    # step 25 (as saw)
     "law": "c.l t.aw",
-    # step 24 (as the coin card)
+    # step 26 (as the coin card)
     "coin": "c.c t.oi c.n", "point": "c.p t.oi c.nt", "boy": "c.b t.oy", "toy": "c.t t.oy",
-    # step 25: silent letters join their unit (as know, write, and going's ng)
+    # step 27: silent letters join their unit (as know, write, and going's ng)
     "knee": "k.kn t.ee", "wrong": "k.wr s.o k.ng", "lamb": "c.l s.a k.mb", "climb": "c.cl l.i k.mb",
-    # step 26: more r-controlled units (as the hair and hear card, before, are)
+    # step 29: more r-controlled units (as the hair and hear card, before, are)
     "hair": "c.h r.air", "hear": "c.h r.ear", "more": "c.m r.or e0", "care": "c.c r.ar e0",
-    # step 29: -y, -ly and y turns to i (as going's seam, funny, goes)
+    # step 32: -y, -ly and y turns to i (as going's seam, funny, goes)
     "sadly": "c.s s.a c.d + | c.l b.y ; says 4 ee", "slowly": "c.sl t.ow + | c.l b.y ; says 3 ee",
     "happily": "c.h s.a x.pp + | b.i + | c.l b.y ; bv 3>2 ; schwa 3 ; says 5 ee", "happier": "c.h s.a x.pp + | b.i + | r.er ; bv 3>2 ; says 3 ee",
     "tried": "c.tr l.i + e0 c.d", "carries": "c.c b.a x.rr | b.i + e0 c.s ; bv 3>2 ; says 3 ee",
-    # step 30: un- and re-, the seam before the root (as into; re- marked as be is)
+    # step 33: un- and re-, the seam before the root (as into; re- marked as be is)
     "undo": "s.u c.n + | c.d b.o ; says 3 oo", "untie": "s.u c.n + | c.t t.ie",
     "unhappy": "s.u c.n + | c.h s.a x.pp + | b.y ; bv 5>4 ; says 5 ee", "unlock": "s.u c.n + | c.l s.o k.ck",
     "redo": "c.r l.e + | c.d b.o ; says 3 oo", "replay": "c.r l.e + | c.pl t.ay",
     "refill": "c.r l.e + | c.f s.i k.ll", "reread": "c.r l.e + | c.r t.ea c.d",
-    # step 32: ph as a black bond bar (as kn); photo as pony
+    # step 40: ph as a black bond bar (as kn); photo as pony
     "photo": "k.ph l.o | c.t l.o", "phone": "k.ph l.o c.n e>", "graph": "c.gr s.a k.ph",
     "alphabet": "s.a c.l | k.ph b.a | c.b s.e c.t ; schwa 3",
     # the steps' contrasts, drawn on the step pages since 10 November 2026, each as the word named beside it
@@ -100,7 +100,7 @@ SITE_CODES = {
     "due": "c.d t.ue", "dew": "c.d t.ew",                         # as blue and new
     "snow": "c.sn t.ow",                                          # as the noun cards draw it
     "knot": "k.kn s.o c.t", "wrap": "k.wr s.a c.p", "rap": "c.r s.a c.p",   # as know and write; rap as not
-    # contrasts added to steps 4, 5, 9, 10 and 17 on 10 November 2026: closed words as not and bed, vaulted ones as make and page
+    # contrasts added to steps 4, 5, 9, 10 and 19 on 10 November 2026: closed words as not and bed, vaulted ones as make and page
     "sob": "c.s s.o c.b", "shed": "g.sh s.e c.d", "mad": "c.m s.a c.d", "dim": "c.d s.i c.m", "dime": "c.d l.i c.m e>",
     "cub": "c.c s.u c.b", "cube": "c.c l.u c.b e>", "cap": "c.c s.a c.p", "cape": "c.c l.a c.p e>",
     "rag": "c.r s.a c.g", "rage": "c.r l.a c.g e> ; nudge 3>2", "bubble": "c.b s.u x.bb | le ; bv 3>2",   # bubble as apple and middle
@@ -165,6 +165,13 @@ PART_CODES = {
     "graph": "c.gr s.a k.ph", "phone": "k.ph l.o c.n e>", "morph": "c.m r.or k.ph",
     "-ive": "s.i c.v e0",                                         # as give and live (step 8)
     "-ion": "s.a c.c | g.ti b.o c.n ; seam 2",                    # drawn inside action, as notation's ti (ruled 8 November 2026)
+    # the parts on the eight steps added on 1 December 2026, each marked as it is in the step's own words
+    "-ment": "c.m b.e c.nt ; schwa 1",
+    "pro-": "c.pr l.o", "pre-": "c.pr l.e", "inter-": "s.i c.n | c.t r.er",
+    "col-": "c.c s.o c.l", "cor-": "c.c r.or", "as-": "s.a c.s", "at-": "s.a c.t", "sup-": "c.s s.u c.p",
+    "-ure": "r.ur e0", "-al": "b.a c.l ; schwa 0", "-ic": "s.i c.c", "-ent": "b.e c.nt ; schwa 0", "-ant": "b.a c.nt ; schwa 0",
+    "-ity": "b.i | c.t b.y ; schwa 0 ; says 2 ee", "-ous": "t.ou c.s ; schwa 0",
+    "tele": "c.t s.e c.l | b.e ; schwa 3", "photo": "k.ph l.o | c.t l.o", "scope": "c.sc l.o c.p e>",
 }
 # A part drawn inside a word, because its marks need a letter of the base: the word its code spells.
 PART_WORD = {"-ion": "action"}
@@ -232,7 +239,7 @@ CALLS = [
      "The seam splits what would otherwise read as sh and ph. The ar of hazard takes the r-controlled unit of car, "
      "though it spells the er sound: a unit's second sound is marked alike, as look's oo is."),
     ("gone", "a bare o and an e in a cone, as done",
-     "Gone has the short o of got for most speakers, and done has the u of up. Both are marked as borrowing vowels at step 19, "
+     "Gone has the short o of got for most speakers, and done has the u of up. Both are marked as borrowing vowels at step 21, "
      "since the e sends no vault. A short mark on gone's o would be the other reading."),
     ("produce, conduct (the *deuk- page), drafts", "two markings each: the verb with a bare first vowel, the noun with a marked one",
      "Stress falls on the root in the verb (proDUCE, conDUCT) and on the prefix in the noun (PROduce, CONduct). With no "

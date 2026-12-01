@@ -43,7 +43,7 @@ HEADS = {
 # The tree: (path, layer, title, one-line summary). Steps join it in tree().
 PAGES = [
     ("index.html", None, "Home", "Welcome: Legomorphics assembling, what the site is, and the way in."),
-    ("tools.html", None, "The path", "The site as seven chapters, from the first sound to the word families, with the teachers' shelf."),
+    ("tools.html", None, "The path", "The site as eight chapters, from the first sound to words built from parts, with the teachers' shelf."),
     ("progressions.html", "progressions", "Steps", "The legomorphic path through English spelling: the steps in their bands."),
     ("guide.html", None, "The tools along the path", "An introduction to each tool that runs through the site: the word walk, spelling, matrices, the dictionary, the marks and word studies."),
     ("vowels.html", "progressions", "The vowels", "B of ABC: a, e, i, o, u and y, short against long, and every vowel sound with the step where its spelling arrives."),
@@ -504,7 +504,7 @@ def write(OUT, page, header, footer, X):
 # Every major button on the home page (22 November 2026, Dante's list): the word walk first, then the rest.
 # (href, name, one line, for teachers only)
 # The path as chapters (29 November 2026, Dante: "it just feels like a website ... I want a sense that you walk in and the
-# path walks you through, and you can jump off the path"). Seven chapters in the order orthographic mapping builds a word:
+# path walks you through, and you can jump off the path"). Seven chapters then, eight since the path grew to 40 steps on 1 December, in the order orthographic mapping builds a word:
 # sounds, letters, units and their jobs, the parts that carry meaning, the word in its family. The steps are the spine;
 # everything else is a jump-off from a chapter, or sits on the teachers' shelf. This replaces the five bands of 25 November.
 CHAPTERS = [(1, "ABC", "before step 1: the alphabet, the vowels, the consonant contrasts", None),
@@ -512,8 +512,9 @@ CHAPTERS = [(1, "ABC", "before step 1: the alphabet, the vowels, the consonant c
             (3, "Units", "steps 5 to 8", (5, 8)),
             (4, "Jobs across letters", "steps 9 to 12", (9, 12)),
             (5, "Morphemes", "steps 13 to 15", (13, 15)),
-            (6, "Longer words", "steps 16 to 26", (16, 26)),
-            (7, "Families", "steps 27 to 32", (27, 32))]
+            (6, "Longer words", "steps 16 to 29", (16, 29)),
+            (7, "Families", "steps 30 to 33", (30, 33)),
+            (8, "Words built from parts", "steps 34 to 40", (34, 40))]
 CHAPTER = {n: name for n, name, _, _ in CHAPTERS}
 
 
@@ -523,7 +524,7 @@ def chapter_of(step): return next(n for n, _, _, r in CHAPTERS if r and r[0] <= 
 HOME_BANDS = [   # (band, what it holds, [(href, name for teachers, name in Board view or None, one line, for teachers only)])
     ("Start here", "how the site works", [
         ("system.html", "How it fits together", None, "Sound, letter, part, word and sentence as one system.", True),
-        ("progressions.html", "The steps", None, "All 32 steps in teaching order, on one page.", False),
+        ("progressions.html", "The steps", None, "All 40 steps in teaching order, on one page.", False),
         ("guide.html", "The tools along the path", None, "The word walk, spelling, matrices, the dictionary, the marks and word studies: what each is and where it lives.", False),
         ("walk.html", "Word walk", None, "Look up any word and step through its marks one at a time, then its parts.", False),
         ("lists/index.html", "Spelling lists", None, "A list for each step and word family, each with a check.", True)]),
@@ -548,14 +549,16 @@ HOME_BANDS = [   # (band, what it holds, [(href, name for teachers, name in Boar
         ("parts.html", "The dictionary", "Parts", "Every part: prefixes, suffixes, roots and joins, with the words that use each.", False),
         ("ablaut.html", "Ablaut", None, "Showing time by a vowel change: write, wrote, written.", False),
         ("fv.html", "From f to v", None, "From step 13: knife, knives; leaf, leaves.", False)]),
-    ("6 Longer words", "steps 16 to 26", [
-        ("steps/16.html", "Steps 16 to 26", None, "Longer words, -le, the vowel teams and their second sounds, silent letters.", False),
+    ("6 Longer words", "steps 16 to 29", [
+        ("steps/16.html", "Steps 16 to 29", None, "Longer words, weak vowels, -le, the vowel teams and their second sounds, silent letters.", False),
         ("studies.html", "Word studies", None, "Presentations for learners: one word family per deck.", False)]),
-    ("7 Families", "steps 27 to 32", [
-        ("steps/27.html", "Steps 27 to 32", None, "Contractions, the th and wh words, and the Latin families.", False),
+    ("7 Families", "steps 30 to 33", [
+        ("steps/30.html", "Steps 30 to 33", None, "Contractions, the th and wh words, -y and -ly, un- and re-.", False),
         ("derivations.html", "Word families", None, "The root families, grouped by kind of action, with word sums and a matrix for each.", False),
-        ("contractions.html", "Contractions", None, "From step 27: the vowel squeezed out, the apostrophe in its place.", False),
+        ("contractions.html", "Contractions", None, "From step 30: the vowel squeezed out, the apostrophe in its place.", False),
         ("surprising.html", "Surprising connections", None, "Words from one root that no longer look related.", False)]),
+    ("8 Words built from parts", "steps 34 to 40", [
+        ("steps/34.html", "Steps 34 to 40", None, "Prefixes that keep or change their spelling, the suffixes, ti, ci and si, and ph, ch and ps.", False)]),
     ("Sentences", "words working together", [
         ("gym.html", "Sentence gym", "Gym", "Build sentences from each step&rsquo;s words.", False)]),
     ("For teachers", "to print, present and look up", [
@@ -692,7 +695,7 @@ def door_label(d):
 
 # Where a page sits (29 November 2026): the path in order, and the pages that are jump-offs from a step or a chapter.
 PATH = (["tools.html", "guide.html", "letters.html", "vowels.html", "contrasts.html"]
-        + [f"steps/{n:02d}.html" for n in range(1, 33)] + ["derivations.html"])
+        + [f"steps/{n:02d}.html" for n in range(1, 41)] + ["derivations.html"])
 PATH_NAME = {"tools.html": "The path", "guide.html": "The tools", "progressions.html": "The steps", "derivations.html": "Word families",
              "letters.html": "A: the alphabet", "vowels.html": "B: the vowels", "contrasts.html": "C: consonant contrasts"}
 # a jump-off: the step it comes from (a number), or the page it sits behind

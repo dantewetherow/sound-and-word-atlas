@@ -327,7 +327,6 @@
    "dog",
    "sun",
    "pig",
-   "bed",
    "box",
    "fox",
    "jam",
@@ -343,7 +342,6 @@
    "sad",
    "bet",
    "net",
-   "wet",
    "fed",
    "pet",
    "kit",
@@ -456,9 +454,6 @@
    "bath",
    "thin",
    "chat",
-   "much",
-   "such",
-   "which",
    "inch"
   ]
  },
@@ -560,7 +555,6 @@
    "clap",
    "skip",
    "sell",
-   "spell",
    "miss",
    "kick",
    "pick",
@@ -660,14 +654,11 @@
    "subscribe",
    "prescribe",
    "like",
-   "time",
    "make",
    "take",
    "made",
    "life",
-   "home",
    "same",
-   "name",
    "side",
    "came",
    "line",
@@ -727,21 +718,11 @@
    "cage",
    "gem",
    "cell",
-   "gym",
    "fence",
    "since",
    "dance",
-   "place",
-   "city",
-   "face",
-   "nice",
-   "age",
-   "page",
    "stage",
    "race",
-   "huge",
-   "cent",
-   "giant",
    "slice",
    "spice",
    "lace",
@@ -806,10 +787,7 @@
    "sheep",
    "feet",
    "seed",
-   "day",
    "way",
-   "may",
-   "see",
    "keep",
    "need",
    "sleep",
@@ -817,7 +795,6 @@
    "week",
    "meet",
    "high",
-   "night",
    "light",
    "right",
    "bright",
@@ -888,23 +865,18 @@
    "fork",
    "corn",
    "horn",
-   "car",
    "hard",
    "arm",
    "sharp",
-   "for",
    "short",
    "north",
    "sort",
    "storm",
-   "her",
    "term",
    "first",
    "girl",
-   "bird",
    "shirt",
    "third",
-   "turn",
    "hurt",
    "burn",
    "church",
@@ -999,11 +971,9 @@
    "fished",
    "scripted",
    "plays",
-   "played",
    "stays",
    "stayed",
    "staying",
-   "sees",
    "seeing",
    "helps",
    "singing",
@@ -1081,16 +1051,13 @@
    "dropped",
    "clapped",
    "batted",
-   "sunny",
    "bunny",
    "puppy",
    "running",
    "sitting",
    "stopped",
    "funny",
-   "happy",
    "bigger",
-   "getting",
    "cutting",
    "winning",
    "hopping",
@@ -1150,12 +1117,9 @@
    "shiny",
    "stony",
    "lacy",
-   "icy",
    "hoping",
    "described",
    "inscribed",
-   "making",
-   "racing",
    "smoky",
    "taking",
    "riding",
@@ -1168,46 +1132,114 @@
  "16": {
   "pairs": [
    [
-    "pilot",
-    "pivot"
-   ],
-   [
     "hoping",
     "hopping"
+   ],
+   [
+    "robin",
+    "robot"
    ]
   ],
   "words": [
    "baby",
    "lady",
-   "silent",
    "spider",
-   "label",
    "hotel",
+   "zero",
+   "tulip",
+   "unit",
+   "cabin",
+   "visit",
+   "habit",
+   "rapid",
+   "exit",
+   "limit",
+   "finish",
+   "punish",
+   "solid",
+   "topic",
+   "comic",
+   "magic",
+   "valid",
+   "acid",
+   "tennis"
+  ]
+ },
+ "17": {
+  "pairs": [
+   [
+    "pilot",
+    "pivot"
+   ],
+   [
+    "pocket",
+    "rocket"
+   ],
+   [
+    "jacket",
+    "packet",
+    "racket"
+   ],
+   [
+    "hidden",
+    "ridden"
+   ],
+   [
+    "garden",
+    "harden"
+   ],
+   [
+    "taken",
+    "token"
+   ]
+  ],
+  "words": [
+   "label",
    "student",
    "final",
    "frozen",
    "broken",
-   "zero",
-   "tulip",
-   "unit",
-   "bacon",
-   "cabin",
    "camel",
    "panel",
-   "planet",
    "salad",
-   "visit",
-   "open",
-   "robot",
-   "seven",
-   "lemon",
-   "music",
-   "basic",
-   "paper",
-   "tiger"
+   "taken",
+   "given",
+   "hidden",
+   "kitten",
+   "button",
+   "cotton",
+   "sudden",
+   "garden",
+   "kitchen",
+   "chicken",
+   "wagon",
+   "melon",
+   "basket",
+   "pocket",
+   "jacket",
+   "rocket",
+   "woman",
+   "women"
   ]
  },
- "17": {
+ "18": {
+  "pairs": [
+   [
+    "pay",
+    "payment"
+   ]
+  ],
+  "words": [
+   "family",
+   "remember",
+   "company",
+   "holiday",
+   "customer",
+   "forgotten",
+   "happening"
+  ]
+ },
+ "19": {
   "pairs": [
    [
     "scribe",
@@ -1252,10 +1284,6 @@
    "turtle",
    "paddle",
    "bottle",
-   "table",
-   "little",
-   "middle",
-   "apple",
    "bubble",
    "jungle",
    "uncle",
@@ -1264,7 +1292,7 @@
    "single"
   ]
  },
- "18": {
+ "20": {
   "pairs": [
    [
     "find",
@@ -1319,19 +1347,10 @@
    "blind",
    "grind",
    "behind",
-   "postscript",
-   "old",
-   "cold",
-   "hold",
-   "both",
-   "most",
-   "find",
-   "kind",
-   "child",
-   "wild"
+   "hold"
   ]
  },
- "19": {
+ "21": {
   "pairs": [
    [
     "some",
@@ -1374,14 +1393,11 @@
    "wonder",
    "move",
    "love",
-   "come",
-   "some",
-   "done",
    "son",
    "won"
   ]
  },
- "20": {
+ "22": {
   "pairs": [
    [
     "tail",
@@ -1445,24 +1461,16 @@
    "clean",
    "leaf",
    "teach",
-   "rain",
-   "paid",
    "tail",
-   "eat",
-   "read",
-   "boat",
    "road",
    "coat",
    "goat",
    "soap",
-   "show",
-   "grow",
    "snow",
-   "pie",
    "tie"
   ]
  },
- "21": {
+ "23": {
   "pairs": [
    [
     "blew",
@@ -1516,20 +1524,13 @@
    "clue",
    "group",
    "youth",
-   "too",
-   "moon",
-   "food",
    "soon",
-   "new",
-   "grew",
    "blew",
-   "blue",
-   "true",
    "fruit",
    "suit"
   ]
  },
- "22": {
+ "24": {
   "pairs": [
    [
     "boot",
@@ -1565,20 +1566,13 @@
    "thread",
    "spread",
    "instead",
-   "good",
-   "look",
-   "book",
    "foot",
-   "head",
-   "bread",
    "dead",
-   "put",
-   "pull",
    "push",
    "bush"
   ]
  },
- "23": {
+ "25": {
   "pairs": [
    [
     "law",
@@ -1646,19 +1640,13 @@
    "call",
    "fall",
    "hall",
-   "saw",
-   "draw",
-   "law",
-   "all",
    "ball",
    "wall",
-   "small",
    "tall",
-   "talk",
-   "walk"
+   "talk"
   ]
  },
- "24": {
+ "26": {
   "pairs": [
    [
     "cow",
@@ -1716,24 +1704,15 @@
    "oil",
    "boil",
    "soil",
-   "out",
    "about",
-   "round",
-   "how",
-   "now",
-   "down",
    "brown",
    "cow",
    "owl",
-   "coin",
-   "point",
-   "boy",
-   "toy",
    "joy",
    "enjoy"
   ]
  },
- "25": {
+ "27": {
   "pairs": [
    [
     "not",
@@ -1781,21 +1760,41 @@
    "comb",
    "crumb",
    "limb",
-   "gnat",
-   "gnaw",
-   "know",
    "knew",
-   "knee",
-   "knife",
-   "write",
-   "wrong",
-   "lamb",
-   "climb",
-   "sign",
-   "design"
+   "sign"
   ]
  },
- "26": {
+ "28": {
+  "pairs": [
+   [
+    "guilt",
+    "built"
+   ],
+   [
+    "ghost",
+    "host"
+   ],
+   [
+    "calf",
+    "half"
+   ],
+   [
+    "guest",
+    "quest"
+   ],
+   [
+    "guard",
+    "card"
+   ]
+  ],
+  "words": [
+   "gnome",
+   "guilt",
+   "dialogue",
+   "catalogue"
+  ]
+ },
+ "29": {
   "pairs": [
    [
     "stair",
@@ -1845,22 +1844,16 @@
    "shore",
    "score",
    "wore",
-   "care",
    "share",
    "square",
    "rare",
    "stare",
-   "hair",
    "fair",
-   "hear",
-   "more",
    "four",
-   "your",
-   "our",
    "flour"
   ]
  },
- "27": {
+ "30": {
   "pairs": [
    [
     "its",
@@ -1908,7 +1901,7 @@
    "let’s"
   ]
  },
- "28": {
+ "31": {
   "pairs": [
    [
     "thin",
@@ -1949,12 +1942,10 @@
    "whisk",
    "whip",
    "which",
-   "where",
-   "there",
-   "those"
+   "where"
   ]
  },
- "29": {
+ "32": {
   "pairs": [
    [
     "cry",
@@ -2006,13 +1997,11 @@
    "dried",
    "fried",
    "spied",
-   "slowly",
-   "happily",
    "tries",
    "babies"
   ]
  },
- "30": {
+ "33": {
   "pairs": [
    [
     "unpack",
@@ -2066,21 +2055,107 @@
    "reheat",
    "renew",
    "unscripted",
-   "undo",
-   "untie",
-   "unlock",
    "unpack",
    "unload",
-   "unhappy",
-   "redo",
-   "replay",
-   "refill",
-   "reread",
    "reload",
    "rewind"
   ]
  },
- "31": {
+ "34": {
+  "pairs": [
+   [
+    "protect",
+    "detect"
+   ],
+   [
+    "inform",
+    "deform"
+   ],
+   [
+    "extend",
+    "pretend"
+   ],
+   [
+    "disagree",
+    "agree"
+   ],
+   [
+    "dislike",
+    "like"
+   ],
+   [
+    "prepaid",
+    "paid"
+   ]
+  ],
+  "words": [
+   "postscript",
+   "detect",
+   "select",
+   "prospect",
+   "conform",
+   "deform",
+   "induce",
+   "deduce",
+   "inscribe",
+   "prescribe",
+   "expect",
+   "discount",
+   "disorder",
+   "dislike",
+   "subway",
+   "pretend",
+   "export"
+  ]
+ },
+ "35": {
+  "pairs": [
+   [
+    "attend",
+    "extend"
+   ],
+   [
+    "assign",
+    "design"
+   ],
+   [
+    "approve",
+    "improve"
+   ],
+   [
+    "announce",
+    "pronounce"
+   ],
+   [
+    "elect",
+    "select"
+   ],
+   [
+    "export",
+    "import"
+   ]
+  ],
+  "words": [
+   "correct",
+   "commit",
+   "support",
+   "assemble",
+   "suspend",
+   "comprehend",
+   "apprehend",
+   "acquaint",
+   "imprison",
+   "immodest",
+   "account",
+   "apply",
+   "collide",
+   "offend",
+   "affect",
+   "improve",
+   "import"
+  ]
+ },
+ "36": {
   "pairs": [
    [
     "act",
@@ -2132,7 +2207,6 @@
    ]
   ],
   "words": [
-   "social",
    "official",
    "magician",
    "delicious",
@@ -2140,30 +2214,112 @@
    "ancient",
    "species",
    "suspicion",
-   "descriptive",
-   "prescriptive",
    "transcription",
-   "action",
-   "actor",
-   "active",
-   "react",
-   "create",
-   "creation",
-   "creator",
-   "nation",
-   "station",
    "motion",
    "lotion",
    "section",
    "fiction",
    "direction",
    "protection",
-   "collection",
-   "special",
-   "musician"
+   "collection"
   ]
  },
- "32": {
+ "37": {
+  "pairs": [
+   [
+    "detect",
+    "detector",
+    "detective"
+   ],
+   [
+    "conduct",
+    "conductor"
+   ],
+   [
+    "inspect",
+    "inspector"
+   ],
+   [
+    "select",
+    "selective"
+   ],
+   [
+    "create",
+    "creator"
+   ]
+  ],
+  "words": [
+   "descriptive",
+   "prescriptive",
+   "actor",
+   "active",
+   "creator",
+   "educator",
+   "narrator",
+   "narrative",
+   "protector",
+   "collective",
+   "selective",
+   "detector"
+  ]
+ },
+ "38": {
+  "pairs": [
+   [
+    "norm",
+    "normal"
+   ],
+   [
+    "music",
+    "musical"
+   ],
+   [
+    "magic",
+    "magical"
+   ]
+  ],
+  "words": [
+   "musical",
+   "magical",
+   "logic",
+   "signal",
+   "intelligence",
+   "significance",
+   "elegant",
+   "diligent",
+   "ignorant",
+   "informal",
+   "abnormal",
+   "diagnostic"
+  ]
+ },
+ "39": {
+  "pairs": [
+   [
+    "flex",
+    "flexible"
+   ],
+   [
+    "fame",
+    "famous"
+   ],
+   [
+    "nerve",
+    "nervous"
+   ]
+  ],
+  "words": [
+   "illegible",
+   "formality",
+   "authorize",
+   "specialize",
+   "possible",
+   "terrible",
+   "famous",
+   "nervous"
+  ]
+ },
+ "40": {
   "pairs": [
    [
     "photo",
@@ -2184,21 +2340,28 @@
    [
     "graph",
     "autograph"
+   ],
+   [
+    "echo",
+    "echoes"
    ]
   ],
   "words": [
-   "photo",
-   "phone",
-   "graph",
-   "telephone",
-   "photograph",
-   "alphabet",
    "graphic",
    "paragraph",
    "autograph",
    "elephant",
    "dolphin",
-   "trophy"
+   "trophy",
+   "ache",
+   "chronic",
+   "ecology",
+   "periscope",
+   "telegraph",
+   "homophone",
+   "homograph",
+   "sphere",
+   "nephew"
   ]
  }
 }

@@ -51,7 +51,7 @@ def write(door_page, X):
 </div></section>
 <section class="about wd" aria-labelledby="wd-h"><div class="wrap">
 <h2 id="wd-h">Steps</h2>
-<div class="wd-quick" role="group" aria-label="Choose steps"><button type="button" data-pick="1-4">Steps 1 to 4</button><button type="button" data-pick="1-12">1 to 12</button><button type="button" data-pick="13-18">13 to 18: endings</button><button type="button" data-pick="all">All</button><button type="button" data-pick="none">None</button></div>
+<div class="wd-quick" role="group" aria-label="Choose steps"><button type="button" data-pick="1-4">Steps 1 to 4</button><button type="button" data-pick="1-12">1 to 12</button><button type="button" data-pick="13-15">13 to 15: endings</button><button type="button" data-pick="16-21">16 to 21: longer words</button><button type="button" data-pick="34-40">34 to 40: words from parts</button><button type="button" data-pick="all">All</button><button type="button" data-pick="none">None</button></div>
 <div class="wd-chips" role="group" aria-label="Steps in the drill">{chips}</div>
 <div class="tm-set wd-set" role="group" aria-label="Drill settings">
   {seg("what", "Words", [("both", "Words and contrasts"), ("words", "Words"), ("sets", "Contrasts")])}

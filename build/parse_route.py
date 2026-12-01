@@ -6,7 +6,7 @@ src, out = sys.argv[1], sys.argv[2]
 t = open(src, encoding="utf-8").read()
 intro = re.search(r"## The (?:route|path)\n(.+?)\n", t).group(1).replace("[link: orientation map]", "orientation map")
 bands, steps = [], {}
-for m in re.finditer(r"### ([^\n|]+?)\n\| Step \| Words \| New marks \| Kernel words \|(.+?)(?=### |Steps 16 to 32|$)", t, re.S):
+for m in re.finditer(r"### ([^\n|]+?)\n\| Step \| Words \| New marks \| Kernel words \|(.+?)(?=### |Steps 16 to 40|$)", t, re.S):
     band = m.group(1).strip(); body = m.group(2)
     cells = [c.strip() for c in body.split("|")]
     cells = [c for c in cells if c != ""]
@@ -34,7 +34,7 @@ for n, ps, why in rows:
     steps[int(n)]["parts"], steps[int(n)]["parts_why"] = [x.strip() for x in ps.replace("*", "").split(",") if x.strip()], why
 open_m = re.search(r"Open on these steps:\n(.+?)\n\n### Carney", t, re.S)
 open_items = [re.sub(r"\s+", " ", x).strip() for x in open_m.group(1).split("- ") if x.strip()]
-notes = re.search(r"\| Steps 16 to 32(.+?)\nOpen on these steps", t, re.S)
+notes = re.search(r"\| Steps 16 to 40(.+?)\nOpen on these steps", t, re.S)
 def words_of(md):
     md = md.replace("**", "")
     main = md.split("; contrast")[0]
@@ -50,7 +50,7 @@ for s in steps.values():
     s["contrast_md"] = c.group(1) if c else ""
 json.dump({"intro": intro, "bands": bands, "steps": [steps[k] for k in sorted(steps)],
            "carney_intro": carney_intro, "moves_intro": moves_intro, "parts_intro": parts_intro, "open": open_items,
-           "note_16_32": ("Steps 16 to 32" + notes.group(1)).strip() if notes else ""},
+           "note_16_32": ("Steps 16 to 40" + notes.group(1)).strip() if notes else ""},
           open(out, "w"), ensure_ascii=False, indent=1)
 print(len(steps), "steps;", [ (b["name"], b["steps"]) for b in bands ])
 print("open items:", len(open_items), "· moves:", [s["n"] for s in steps.values() if s.get("move")])

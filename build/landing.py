@@ -211,7 +211,7 @@ def tools_body(doors_html):
     return f"""<style>{css()}</style>
 <section class="landing solo" aria-labelledby="tools-h"><div class="wrap">
 <h1 id="tools-h">The path</h1>
-<p class="sublead">Seven chapters, from ABC to the word families. Each lesson is a row: read across for what goes with it.</p>
+<p class="sublead">Eight chapters, from ABC to words built from parts. Each lesson is a row: read across for what goes with it.</p>
 <p class="sub">None of it is levelled by grade. Any learner, at any age, may need any part of it.</p>
 {doors_html}
 </div></section>"""

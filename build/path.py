@@ -1,7 +1,7 @@
 """The lesson matrix, the ABC pages and the guide to the site's tools (29 November 2026).
 
 Dante, after the site became a path of seven chapters: chapter 1 is ABC (A the alphabet, B the vowels, C the consonant
-contrasts); contrasts and clusters organize everything; the 32 steps are the rows of one lesson matrix, and the columns
+contrasts); contrasts and clusters organize everything; the 40 steps are the rows of one lesson matrix, and the columns
 are what goes with each step: its contrast, a word study, a spelling list, a family with its matrix, an exploration,
 and teaching notes. A cell with nothing in it yet says so in Details, so the gaps can be seen and filled a few at a
 time. Each tool that runs through the site (the word walk, spelling, matrices, the dictionary of parts, the marks, word
@@ -22,21 +22,22 @@ STUDY = {"C": [("studies/voice.html", "Voiced and unvoiced")],
          9: [("studies/hope.html", "Hop, hope")],
          13: [("studies/protect.html", "Protect"), ("studies/fv.html", "From f to v")],
          15: [("studies/education.html", "Education")],
-         25: [("studies/sign.html", "Sign")],
-         30: [("studies/form.html", "Form")],
-         31: [("studies/spek.html", "A special species"), ("studies/leg.html", "Legend"), ("studies/per.html", "Experiment")]}
+         27: [("studies/sign.html", "Sign")],
+         34: [("studies/form.html", "Form")],
+         35: [("studies/leg.html", "Legend")],
+         36: [("studies/spek.html", "A special species"), ("studies/per.html", "Experiment")]}
 FAMILY = {9: [("skribh", "scribe, script")], 12: [("ar", "art, arm")], 13: [("steg", "tect")], 15: [("deuk", "duce, duct"), ("med", "mod, med")],
-          21: [("leuk", "lumin, luc")], 23: [("aug", "author")], 25: [("sign", "sign"), ("gno", "know, cogn"), ("skei", "sci")], 29: [("hap", "hap")],
-          30: [("form", "form")], 31: [("spek", "spec, spect"), ("ghend", "hend, hens"), ("leg", "leg, lect"), ("per", "peri, pert"), ("sem", "simil, semble")]}
+          23: [("leuk", "lumin, luc")], 25: [("aug", "author")], 27: [("sign", "sign"), ("gno", "know, cogn")], 28: [("skei", "sci")], 32: [("hap", "hap")],
+          34: [("form", "form")], 35: [("leg", "leg, lect"), ("ghend", "hend, hens")], 36: [("spek", "spec, spect"), ("per", "peri, pert")], 39: [("sem", "simil, semble")]}
 EXPLORE = {5: [("teams.html", "Letter teams")],
            6: [("lists/phonesthemes.html", "Phonesthemes")],
            11: [("teams.html", "Letter teams")],
            13: [("ablaut.html", "Showing time: write, wrote, written"), ("fv.html", "From f to v")],
-           20: [("lists/say-pay-lay.html", "say, pay, lay")],
-           27: [("contractions.html", "Contractions")],
-           31: [("surprising.html", "Surprising connections")]}
+           22: [("lists/say-pay-lay.html", "say, pay, lay")],
+           30: [("contractions.html", "Contractions")],
+           36: [("surprising.html", "Surprising connections")]}
 NOTES = {9: [("silent-e.html", "Silent e")], 16: [("syllables.html", "Where a syllable swoop ends")]}
-SPELL = {1: "open-or-closed", 15: "the-e-drops", 28: "this-that-then"}       # a step whose list has a name of its own
+SPELL = {1: "open-or-closed", 15: "the-e-drops", 31: "this-that-then"}       # a step whose list has a name of its own
 COLS = [("Contrast or cluster", False), ("Word study", False), ("Spelling", False), ("Family and matrix", False),
         ("Exploration", False), ("Teaching notes", True)]
 
@@ -63,7 +64,7 @@ def _contrast(s, MORE, md):
 
 
 def matrix(STEPS, MORE, md, slugs, chapters):
-    """The lesson matrix for the path page: ABC and the 32 steps down the side, what goes with each across."""
+    """The lesson matrix for the path page: ABC and the 40 steps down the side, what goes with each across."""
     gap = '<span class="lm-gap t-only">to build</span>'
     def row(key, href, name, cells):
         tds = "".join(f'<td class="{"t-only" if t else ""}" data-col="{html.escape(c)}">{x or gap}</td>' for (c, t), x in zip(COLS, cells))
@@ -226,7 +227,7 @@ def write(door_page, X):
 <li>The plural <i>s</i> is unvoiced in <i>cats</i> and voiced in <i>dogs</i>. It takes the voicing of the sound before it.</li>
 <li>The ending <i>-ed</i> does the same: unvoiced in <i>jumped</i>, voiced in <i>played</i> ({step(13)}).</li>
 <li><i>Knife</i> and <i>knives</i> swap an unvoiced sound for its voiced partner (<a href="fv.html">From f to v</a>).</li>
-<li><i>Thin</i> and <i>this</i> share a spelling across the pair ({step(28)}).</li>
+<li><i>Thin</i> and <i>this</i> share a spelling across the pair ({step(31)}).</li>
 </ul>
 <p class="lm-gap">Teaching notes for this page, on why to teach by contrast and how to vary it for different learners, are to write.</p>
 </div></section>""")

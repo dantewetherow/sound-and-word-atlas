@@ -34,10 +34,10 @@ LISTS = [{
         "<i>I</i> is the one word that is always a capital, wherever it falls in a sentence.",
         "The check uses words that aren&rsquo;t on the list. <i>Sit</i>, <i>win</i> and <i>kid</i> are closed the same way. "
         "<i>Find</i> is where the idea stops: before <i>nd</i> the i stays long though the syllable is closed. That waits for "
-        "step 18, and a learner who writes it correctly has met it somewhere else.",
+        "step 20, and a learner who writes it correctly has met it somewhere else.",
     ],
     "links": [("Step 1", "steps/01.html", "open or closed, on the path"), ("Step 4", "steps/04.html", "one consonant closes it"),
-              ("Step 18", "steps/18.html", "long before two consonants: <i>find</i>")],
+              ("Step 20", "steps/20.html", "long before two consonants: <i>find</i>")],
     "source": "Edward Carney, <i>A Survey of English Spelling</i> (1994): short vowels can&rsquo;t end an open syllable and long "
               "vowels can, p. 134; short i, p. 135; long i, p. 151; s for /z/, p. 238; <i>find</i> and <i>kind</i>, pp. 332&ndash;333.",
     "desc": "A spelling list for step 1: I, hi, it, in, is, if, him, his, open against closed, with words to close, sentences and a check.",
@@ -68,7 +68,7 @@ LISTS = [{
         "The check uses words that aren&rsquo;t on the list. A learner who writes <i>repaid</i> and <i>mislaid</i> has the "
         "convention; one who writes <i>prayed</i> and <i>delayed</i> has its limit too.",
     ],
-    "links": [("Step 22", "steps/22.html", "where <i>said</i> sits on the path"), ("Step 13", "steps/13.html", "<i>played</i>, and a suffix at the seam"),
+    "links": [("Step 24", "steps/24.html", "where <i>said</i> sits on the path"), ("Step 13", "steps/13.html", "<i>played</i>, and a suffix at the seam"),
               ("Sentences", "constructions.html", "frames to say the words in")],
     "source": "Greg Brooks, <i>Dictionary of the British English Spelling System</i> (2015), pp. 191, 196 and 230; the "
               "analysis is from the manual, &ldquo;Say, pay, lay&rdquo;.",
@@ -93,7 +93,7 @@ LISTS = [{
         "middle with one p.",
     ],
     "links": [("The hap family", "roots/hap.html", "all its words, and why <i>happy</i> has two p&rsquo;s"), ("Step 14", "steps/14.html", "the box blocks the vault"),
-              ("Step 29", "steps/29.html", "y turns to i")],
+              ("Step 32", "steps/32.html", "y turns to i")],
     "source": "Etymonline, <i>hap</i> and <i>happy</i>; Edward Carney, <i>A Survey of English Spelling</i> (1994), pp. 1&ndash;3, on <i>happy</i> among the doubles.",
     "desc": "A spelling list on one base: happy, happier, happily, unhappy, happen, mishap, hapless, with why the p doubles in some and not in others.",
 }, {
@@ -121,7 +121,7 @@ LISTS = [{
     "source": "Edward Carney, <i>A Survey of English Spelling</i> (1994): the e drops before an ending that begins with a vowel, p. 130.",
     "desc": "A spelling list on one join: making, taking, giving, having, racing, hoping, icy, with hoping beside hopping.",
 }, {
-    "slug": "this-that-then", "group": "step", "n": 28, "pattern": 4, "title": "this, that, these, those, then, there", "kind": "A closed set",
+    "slug": "this-that-then", "group": "step", "n": 31, "pattern": 4, "title": "this, that, these, those, then, there", "kind": "A closed set",
     "principle": "These are the pointing words. Each starts with <b>th</b>, said with a buzz, and each has a partner: one or "
                  "many, near or far, a time or a place.",
     "words": [("this", "", "This one is mine."), ("these", "", "These are mine."), ("that", "", "That one is yours."),
@@ -139,7 +139,7 @@ LISTS = [{
         "The th in every one of these has its voiced sound, as in <i>the</i>. In most other words th is unvoiced, as in "
         "<i>thin</i>.",
     ],
-    "links": [("Step 28", "steps/28.html", "the th and wh family"), ("Sentences", "constructions.html", "where these words work")],
+    "links": [("Step 31", "steps/31.html", "the th and wh family"), ("Sentences", "constructions.html", "where these words work")],
     "source": "Edward Carney, <i>A Survey of English Spelling</i> (1994): the voiced th of <i>the</i>, <i>this</i>, <i>these</i>, <i>that</i>, <i>those</i>, <i>then</i> and <i>there</i>, p. 232.",
     "desc": "A spelling list on a closed set: this, these, that, those, then, there, with their partners in wh.",
 }]

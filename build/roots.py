@@ -514,7 +514,7 @@ HAP = {
         ("pairs", "Letter pairs the seam splits",
          ["Read these without the seam and they go wrong. In <i>mishap</i> the s and the h meet across the seam, so they "
           "don&rsquo;t spell <i>sh</i>: mis + hap, not mish + ap. In <i>haphazard</i> the p and the h meet the same way, so "
-          "they don&rsquo;t spell the sound of <i>ph</i> in <a href=\"../steps/32.html\"><i>phone</i></a>: hap + hazard. "
+          "they don&rsquo;t spell the sound of <i>ph</i> in <a href=\"../steps/40.html\"><i>phone</i></a>: hap + hazard. "
           "<i>Shepherd</i> (sheep + herd) and <i>uphill</i> work like this too."],
          [("mishap", "s + h, not sh"), ("haphazard", "p + h, not ph")]),
         ("meant", "What happy meant",
@@ -1851,7 +1851,7 @@ SKRIBH = {
                 "<b>describe</b> has a b. <b>description</b> has a p.",
                 "<b>manu + script</b>: written by hand."],
     "uc": "the family follows Etymonline (<i>script</i>), the Indo-European Lexicon and Merriam-Webster, read on 28 November 2026, and Watkins 1985, <i>skr&imacr;bh-</i>, checked on 30 November 2026. "
-          "Its words are placed on the steps where their patterns are taught (steps 6, 9, 13, 15, 17, 18, 30 and 31). Next: "
+          "Its words are placed on the steps where their patterns are taught (steps 6, 9, 13, 15, 19, 20, 33 and 36). Next: "
           "<i>ascribe</i>, where ad- loses its d, and <i>scrivener</i>.",
     "label": "Root family: *skribh-",
     "desc": "A family of scribe and script: the root *skribh-, to cut, and scribe, scribble, describe, prescribe, subscribe, transcribe, script, description, prescription, transcript, manuscript and the rest, with the b that becomes p before t, a matrix for each, and shrive.",
@@ -2304,7 +2304,7 @@ GNO = {
         ("kn", "know and cognition",
          ["<i>Know</i> comes from Old English <i>cnawan</i>, and through it from the root (Etymonline, <i>known</i>). <i>Cognition</i> "
           "comes from Latin <i>cognoscere</i>. The k of <i>know</i> stands where the g of <i>cognition</i> stands, before the n.",
-          "In <i>know</i> the k is silent and joins the n in one unit (<a href=\"../steps/25.html\">step 25</a>). Etymonline calls "
+          "In <i>know</i> the k is silent and joins the n in one unit (<a href=\"../steps/27.html\">step 27</a>). Etymonline calls "
           "the c of <i>acknowledge</i> unetymological. It suggests the c was kept to show the old sound of kn."],
          [("know", ""), ("acknowledge", "")]),
         ("could", "could: an l that was never said",

@@ -97,7 +97,7 @@ def clusters(words):
     """Words in clusters that share a spelling (28 November 2026, at Dante's request: examples clustered or in
     contrast, not loose): first by a shared ending (cave, wave, save; cake, lake; the -ly words), then by a shared
     beginning (game, gate; un-, re-), each cluster in the order the words came. A shared spelling that takes in more
-    than ten words is the step's own pattern (every -le word at step 17), so those are split by a longer one.
+    than ten words is the step's own pattern (every -le word at step 19), so those are split by a longer one.
     Whatever is left goes last, together."""
     left, out = list(words), []
     def take(key):
@@ -249,23 +249,23 @@ def uc(text):
 # changed item in the manual stops the build until its notes here are written.
 UC_OPEN = {
  "Teams with two sounds": {
-  22: "decided 21 November 2026 for *oo*: the *oo* of *book* takes a small *ʊ* over it, and the *oo* of *moon* takes "
-      "none. Still open: the other teams with two sounds, such as *ow* at step 24.",
-  24: "*ow* joins the teams with two sounds here, as in *now* and *snow*. The *oo* of *book* now takes *ʊ* (ruled 21 "
+  24: "decided 21 November 2026 for *oo*: the *oo* of *book* takes a small *ʊ* over it, and the *oo* of *moon* takes "
+      "none. Still open: the other teams with two sounds, such as *ow* at step 26.",
+  26: "*ow* joins the teams with two sounds here, as in *now* and *snow*. The *oo* of *book* now takes *ʊ* (ruled 21 "
       "November 2026); whether *ow* takes a mark to tell its two sounds apart is still open. Next: decide, then redraw "
       "the words that change."},
- "Step 19 could move up": {
-  19: "this step may move up to follow step 13. Its words turn up in reading from the start. Every unit it uses is in "
+ "Step 21 could move up": {
+  21: "this step may move up to follow step 13. Its words turn up in reading from the start. Every unit it uses is in "
       "place by step 13, where the seam lets *does* be built as *do* + *es*. Next: decide where it sits in the path.",
-  13: "step 19, a vowel that borrows a sound, may move up to follow this step. Every unit it uses is in place by "
+  13: "step 21, a vowel that borrows a sound, may move up to follow this step. Every unit it uses is in place by "
       "here. Next: decide where it sits in the path."},
  "The black bond bar": {
   **{n: "the black bond bar goes under consonant units such as *qu*, *wh* and *ng*. It is used from early "
-        "on the path but isn't named as a new mark until step 25. Next: decide whether to name it at step 5." for n in (4, 5, 13)},
-  25: "the black bond bar is named as a new mark here, but *qu*, *wh* and *ng* take it from earlier steps. Next: decide "
+        "on the path but isn't named as a new mark until step 27. Next: decide whether to name it at step 5." for n in (4, 5, 13)},
+  27: "the black bond bar is named as a new mark here, but *qu*, *wh* and *ng* take it from earlier steps. Next: decide "
       "whether to name it at step 5 instead."},
  "The pointer pill": {
-  28: "the pointer pill is a proposed mark, not a settled one. Next: decide whether it joins the legend."},
+  31: "the pointer pill is a proposed mark, not a settled one. Next: decide whether it joins the legend."},
 }
 for item in route["open"]:
     key = next((k for k in UC_OPEN if item.startswith(k)), None)
@@ -276,7 +276,7 @@ for item in route["open"]:
 def open_items_for(n):
     return [UC_OPEN[k][n] for k in UC_OPEN if n in UC_OPEN[k] and any(i.startswith(k) for i in route["open"])]
 
-DRAFT_FROM = 16                         # steps 16 to 32 were added as a first draft on 15 October 2026
+DRAFT_FROM = 16                         # the steps from 16 on were added as a first draft on 15 October 2026 (16 to 32 then; 40 steps since 1 December)
 DRAFT_NOTE = f"steps {DRAFT_FROM} to {N} are a first draft. Next: a second look at their order and their words."
 
 def new_marks(m):
@@ -359,7 +359,7 @@ for i, s in enumerate(STEPS):
                      '<p>The full account, with sources, is the article <a href="../silent-e.html">Silent e</a>. For learners, the word study <a href="../studies/hope.html">Hop, hope</a>.</p></div>')
     if str(n) in GYM_STEPS and "gym.html" not in doors.UNLISTED:   # the step's gym (17 November 2026; unlisted from 18 November)
         notes.append(f'<div class="note"><h2>Gymnasium</h2><p><a href="../gym.html?step={n}">Practise this step in the gym</a>: build sentences from its words on a balance, a round at a time, tipping claims into questions.</p></div>')
-    if n == 27:                                              # the contractions page (13 November 2026)
+    if n == 30:                                              # the contractions page (13 November 2026)
         notes.append('<div class="note"><h2>More contractions</h2><p><a href="../contractions.html">Squeezed into oblivion</a>: twenty-four contractions, each an apostrophe catastrophe: a vowel squeezed out and an apostrophe in its place.</p></div>')
     for text in open_items_for(n):
         notes.append(f'<div class="note uc">{uc(md(text))}</div>')
@@ -480,7 +480,7 @@ home_body = f"""{header(0, home=True)}
 {footer(0)}""", 0, "Every tool on the site in bands, from the alphabet and letter teams to word families, word studies and the teachers' shelf."), encoding="utf-8")
 if STANDALONE:
     home = page("Sounds and Words, Assembled", home_body, 0,
-                "The legomorphic path through English spelling, for teachers: 32 steps, with every word marked in Legomorphic Notation.")
+                "The legomorphic path through English spelling, for teachers: 40 steps, with every word marked in Legomorphic Notation.")
 else:
     home = home_head + home_body
 (OUT / "index.html").write_text(home, encoding="utf-8")
