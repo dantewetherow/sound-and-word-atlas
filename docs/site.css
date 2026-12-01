@@ -1554,3 +1554,39 @@ table.pl td { font-family: var(--display); font-size: 1.3rem; }
 .step-drill a:focus-visible { outline: 2px solid var(--modal); outline-offset: 2px; }
 
 .wd-about { font: inherit; font-size: 0.85rem; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; background: var(--card); color: var(--ink); cursor: pointer; }
+
+/* spelling drill (1 December 2026) */
+.sd-novoice { border: 1px solid var(--verb); border-radius: 10px; padding: 8px 12px; }
+.sd-drill [hidden], .sd [hidden] { display: none !important; }
+.sd-drill.ended { overflow: auto; }
+.sd-test { font: inherit; font-size: 0.9rem; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; background: var(--card); color: var(--ink); cursor: pointer; }
+.sd-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 16px; }
+.sd-hear { font: inherit; font-size: clamp(1.1rem, 2.4vw, 1.6rem); border: 2px solid var(--ink); border-radius: 999px; padding: 12px 28px; background: var(--card); color: var(--ink); cursor: pointer; }
+.sd-form { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.sd-in { font: inherit; font-size: clamp(1.6rem, 4vw, 2.6rem); width: min(16em, 80vw); padding: 8px 14px; border: 2px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--ink); text-align: center; }
+.sd-in:focus { outline: 3px solid var(--modal); outline-offset: 2px; }
+.sd-out { text-align: center; min-height: 2em; }
+.sd-word svg { height: clamp(90px, 18vh, 170px); width: auto; max-width: 90vw; }
+.sd-plain { font-size: clamp(2rem, 6vw, 4rem); }
+.sd-ok { color: #2e7d4f; font-weight: 600; font-size: 1.3rem; margin: 0; }
+.sd-no { margin: 0; font-size: 1.15rem; } .sd-no b { color: #b3402e; }
+.sd-sent { color: var(--soft); margin: 6px 0 0; }
+.sd-end { overflow: auto; max-height: 82vh; text-align: left; max-width: 46rem; margin: 0 auto; padding: 0 16px; }
+.sd-big { font-size: 1.35rem; }
+.sd-table { border-collapse: collapse; width: 100%; margin: 8px 0; } .sd-table th { text-align: left; white-space: nowrap; padding: 4px 12px 4px 0; vertical-align: top; font-weight: 600; } .sd-table td { padding: 4px 0; }
+.sd-table span, .sd-last span[class^="wd-"] { display: inline-block; padding: 1px 9px; border-radius: 999px; margin: 2px; color: #fff; }
+.sd-table .wd-g, .sd-last .wd-g { background: #2e7d4f; } .sd-table .wd-y, .sd-last .wd-y { background: #b7791f; } .sd-table .wd-r, .sd-last .wd-r { background: #b3402e; }
+.sd-note, .sd-when { color: var(--soft); font-size: 0.9rem; }
+.sd-last { border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin: 12px 0; } .sd-last h2 { font-size: 1.1rem; margin: 4px 0; }
+.wd-tab { border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin: 12px 0; } .wd-tab p { margin: 4px 0; }
+.wd-tab button { font: inherit; font-size: 0.9rem; border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px; background: var(--card); color: var(--ink); cursor: pointer; }
+@media print { body.tm-on > *:not(.sd-drill) { display: none !important; } .sd-drill { position: static !important; } .sd-drill .tm-dbar, .sd-drill .tm-prog, .sd-end button { display: none !important; } .sd-end { max-height: none; } .sd-table span { color: #000; border: 1px solid #000; background: none !important; } .sd-table .wd-r { font-weight: 700; } }
+
+/* the starting-step ladders (1 December 2026) */
+.pl-t { border-collapse: collapse; width: 100%; max-width: 52rem; }
+.pl-t th, .pl-t td { border-bottom: 1px solid var(--line); padding: 7px 12px 7px 0; text-align: left; vertical-align: baseline; }
+.pl-t tbody th { font-weight: 600; color: var(--soft); width: 3em; }
+.pl-read td { font-size: 1.5rem; }
+.pl-spell td span { color: var(--soft); font-size: 0.92rem; display: block; }
+.pl-box { width: 2.2em; } .pl-box::after { content: ""; display: inline-block; width: 1.1em; height: 1.1em; border: 1.5px solid var(--ink); border-radius: 3px; vertical-align: middle; }
+@media print { .pl { break-before: page; } .pl-t tr { break-inside: avoid; } .pl-read td { font-size: 20pt; } }

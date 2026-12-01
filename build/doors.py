@@ -51,6 +51,9 @@ PAGES = [
     ("letters.html", "progressions", "Letters, names and sounds", "Before step 1: the alphabet in the song's units, as tiles to turn over, with a sound circle under each letter."),
     ("teams.html", "progressions", "Letter teams", "The common digraphs and trigraphs in their colours, each with a key word, and a drill."),
     ("word-drill.html", "progressions", "Word drill", "Each step's words and contrasts as a drill, easiest first: marked, plain, or plain with the marks a tap away."),
+    ("spelling-drill.html", "progressions", "Spelling drill", "Hear a word and a sentence, then spell it: each step's list as a drill, with a finder for the step to start at."),
+    ("placement.html", "progressions", "Finding a starting step", "A reading ladder and a spelling ladder to print, to find where a learner should start."),
+    ("tracker.html", "progressions", "Tracker", "A spreadsheet to download and keep: each learner's reading step and spelling step."),
     ("notations.html", "progressions", "The marks", "The marks of Legomorphic Notation, each drawn alone on one word."),
     ("walk.html", "walk", "Words", "Look up a word and walk through it, a move at a time, with its parts."),
     ("studies.html", "walk", "Word studies", "Presentations for learners: one family of words per deck, built a part at a time."),
@@ -323,7 +326,7 @@ def write(OUT, page, header, footer, X):
 <h2 id="route-h" class="t-only">The legomorphic path at a glance</h2>
 <p class="lead t-only">{X["route_lead"]} Open a step to see its words marked, the marks it brings in, and the pages in Carney's survey that back it.</p>
 <p class="sub t-only">Each word is shown with its letters in colour: red for vowel letters, green for <em>sh</em>, <em>th</em> and <em>ch</em>, black for the rest.</p>
-<div class="door-tiles route-tiles"><a class="dtile" href="letters.html"><b>Before step 1: letters</b><span class="t-only">Letters, names and sounds: the alphabet in the song&rsquo;s units, with a sound circle under each letter.</span></a><a class="dtile" href="teams.html"><b>Letter teams</b><span class="t-only">The common digraphs and trigraphs in their colours, each with a key word, and a drill.</span></a><a class="dtile" href="word-drill.html"><b>Word drill</b><span class="t-only">Each step&rsquo;s words and contrasts, one at a time or all at once, from the easiest words into the endings.</span></a><a class="dtile" href="notations.html"><b>The marks</b><span class="t-only">The twelve marks, each drawn alone on one word.</span></a></div>
+<div class="door-tiles route-tiles"><a class="dtile" href="letters.html"><b>Before step 1: letters</b><span class="t-only">Letters, names and sounds: the alphabet in the song&rsquo;s units, with a sound circle under each letter.</span></a><a class="dtile" href="teams.html"><b>Letter teams</b><span class="t-only">The common digraphs and trigraphs in their colours, each with a key word, and a drill.</span></a><a class="dtile" href="word-drill.html"><b>Word drill</b><span class="t-only">Each step&rsquo;s words and contrasts, one at a time or all at once, from the easiest words into the endings.</span></a><a class="dtile" href="spelling-drill.html"><b>Spelling drill</b><span class="t-only">Hear a word and a sentence, then spell it. A finder gives the step to start at.</span></a><a class="dtile" href="placement.html"><b>Finding a starting step</b><span class="t-only">A reading ladder and a spelling ladder to print.</span></a><a class="dtile" href="tracker.html"><b>Tracker</b><span class="t-only">A spreadsheet to keep: each learner&rsquo;s reading step and spelling step.</span></a><a class="dtile" href="notations.html"><b>The marks</b><span class="t-only">The twelve marks, each drawn alone on one word.</span></a></div>
 {X["bands_html"]}
 {uc(X["draft_note"])}
 </div></section>""")
@@ -334,6 +337,9 @@ def write(OUT, page, header, footer, X):
     X["team_words"] = teams.write(door_page, X)
     import word_drill                                     # each step's words and contrasts as a drill (30 November 2026)
     word_drill.write(door_page, X)
+    import spell_drill, tracker                           # the spelling drill, the tracker and the starting-step ladders (1 December 2026)
+    spell_drill.write(door_page, X)
+    tracker.write(OUT, door_page, X)
 
     # Notations: the legend, moved from the home page.
     note_word = X["svg_of"]("notation", 58, label="notation, marked")
@@ -536,6 +542,9 @@ HOME_BANDS = [   # (band, what it holds, [(href, name for teachers, name in Boar
         ("contrasts.html", "C: consonant contrasts", None, "Voice on or off, stop or flow, and where in the mouth.", False),
         ("teams.html", "Letter teams", None, "Digraphs and trigraphs in their colours, each with a key word, and a drill.", False),
         ("word-drill.html", "Word drill", None, "Each step's words and contrasts as a drill, easiest first.", False),
+        ("spelling-drill.html", "Spelling drill", None, "Hear a word and a sentence, then spell it.", False),
+        ("placement.html", "Finding a starting step", None, "A reading ladder and a spelling ladder to print.", False),
+        ("tracker.html", "Tracker", None, "A spreadsheet to keep: each learner's reading step and spelling step.", False),
         ("notations.html", "The marks", None, "Each mark in the notation, shown on one word.", False)]),
     ("2 Sounds and syllables", "steps 1 to 4", [
         ("steps/01.html", "Steps 1 to 4", None, "Open and closed syllables, and the first prefixes.", False)]),
@@ -702,7 +711,7 @@ PATH_NAME = {"tools.html": "The path", "guide.html": "The tools", "progressions.
              "letters.html": "A: the alphabet", "vowels.html": "B: the vowels", "contrasts.html": "C: consonant contrasts"}
 # a jump-off: the step it comes from (a number), or the page it sits behind
 JUMPS = {"silent-e.html": 9, "syllables.html": 16, "studies/hope.html": 9, "fv.html": 28, "fv-grid.html": "fv.html", "studies/fv.html": 13,
-         "studies/voice.html": "contrasts.html", "teams.html": 5, "word-drill.html": "progressions.html", "notations.html": "guide.html", "system.html": "tools.html", "progressions.html": "tools.html",
+         "studies/voice.html": "contrasts.html", "teams.html": 5, "word-drill.html": "progressions.html", "spelling-drill.html": "progressions.html", "placement.html": "progressions.html", "tracker.html": "progressions.html", "notations.html": "guide.html", "system.html": "tools.html", "progressions.html": "tools.html",
          "walk.html": "guide.html", "lists/index.html": "guide.html", "studies/phonesthemes.html": 6, "studies/protect.html": 13, "studies/education.html": 15,
          "studies/sign.html": 27, "studies/form.html": 34, "studies/spek.html": 36, "studies/leg.html": 35, "studies/per.html": 36, "ablaut.html": 27, "parts.html": 13, "contractions.html": 30, "surprising.html": "derivations.html",
          "studies.html": "guide.html", "explorations.html": "tools.html", "about.html": "system.html"}

@@ -378,7 +378,7 @@ for i, s in enumerate(STEPS):
 <h1 class="s-only s-step">Step {n}</h1>
 {draft}
 <p class="board t-only"><a href="?view=board">Open this step on the board</a>: the words big, without the notes. Tap any word to walk it, a mark at a time.</p>
-<p class="step-drill"><a href="../word-drill.html#step-{n}">Drill this step</a> <span class="t-only">its words and contrasts, one at a time</span></p>
+<p class="step-drill"><a href="../word-drill.html#step-{n}">Drill this step</a> <span class="t-only">its words and contrasts, one at a time</span> &middot; <a href="../spelling-drill.html#step-{n}">Spell this step</a> <span class="t-only">hear each word, then spell it</span></p>
 {path.step_row(n, {L['slug'] for L in _lists.LISTS})}
 </div>
 <div class="plate">

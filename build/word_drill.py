@@ -9,7 +9,8 @@ them all at once to read through.
 The teacher picks the steps, then: the pattern words, the contrasts, or both; easiest first (the path's order) or
 shuffled; a contrast side by side, or one word at a time through the set (me, met, be, bet); marked, plain, or plain
 with the marks one tap away, so a learner can read the word unmarked and check it against the marks. The marks come
-from each word's walk file. Nothing is saved but the settings, in this browser: no names, no scores."""
+from each word's walk file. The settings are kept in this browser. Since 1 December 2026 the ratings are kept too, for this tab only
+(sessionStorage): closing the tab clears them. No names, and nothing leaves the browser."""
 import html, json, pathlib, re
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -61,9 +62,11 @@ def write(door_page, X):
   {seg("pace", "Pace", [("0", "By tap"), ("3000", "3 s"), ("5000", "5 s")])}
 </div>
 <div class="wd-go-row"><button type="button" class="tm-go wd-go">Drill</button><button type="button" class="tm-go wd-all">Read through</button><span class="wd-n" aria-live="polite"></span></div>
+<div class="wd-tab" hidden><p class="wd-tsum"></p><div class="wd-tleft wd-left"></div><p><button type="button" class="wd-tgo">Drill the ones still to practise</button> <button type="button" class="wd-tclear">Clear this tab</button></p></div>
 <p class="sub t-only">Choose the steps, then <b>Drill</b> for one card at a time, or <b>Read through</b> for all the words at once, step by step. Contrasts change one thing, the step&rsquo;s new thing: me and met, hop and hope, hoping and hopping. <i>One at a time</i> runs through a contrast word by word and shows the whole set under it, so the learner can alternate.</p>
 <p class="sub t-only">Some words were marked by rule, not by hand. The drill says so under the word, and on the read-through they have a dotted line under them.</p>
-<p class="sub t-only"><i>Plain, tap for marks</i>: the learner reads the plain word, then a tap shows it marked, to check. Reading unmarked words is the goal, so it helps to move to it once a step&rsquo;s marks are known. <b>Again</b>, <b>Nearly</b> and <b>Got it</b> are the teacher&rsquo;s call on each card (keys 1, 2, 3). A card marked Again comes back after about three cards, Nearly after about eight, and Got it is done. The end lists what is still to practise. A plain tap goes on without a call. Tap, Space or the right arrow goes on; the left arrow goes back; Esc stops. Nothing is saved but these settings, in this browser.</p>
+<p class="sub t-only"><i>Plain, tap for marks</i>: the learner reads the plain word, then a tap shows it marked, to check. Reading unmarked words is the goal, so it helps to move to it once a step&rsquo;s marks are known. <b>Again</b>, <b>Nearly</b> and <b>Got it</b> are the teacher&rsquo;s call on each card (keys 1, 2, 3). A card marked Again comes back after about three cards, Nearly after about eight, and Got it is done. The end lists what is still to practise. A plain tap goes on without a call. Tap, Space or the right arrow goes on; the left arrow goes back; Esc stops.</p>
+<p class="sub t-only">The ratings are remembered in this tab until it is closed, so one tab can stay open for one learner or one group. They aren&rsquo;t saved anywhere else, and the drill takes no names. <a href="spelling-drill.html">The spelling drill</a> says each word for the learner to spell.</p>
 </div></section>
 <div class="tm-drill wd-drill" hidden role="dialog" aria-modal="true" aria-label="Word drill" tabindex="-1">
   <div class="tm-dbar"><span class="tm-count" aria-live="polite"></span><span class="wd-step"></span><button type="button" class="wd-about t-only" data-walk="">About this word</button><span class="tm-clock"></span><button type="button" class="tm-close" aria-label="Stop the drill">&times;</button></div>
@@ -169,11 +172,24 @@ JS = """<script>(() => {
   }
   // the teacher's call on a card (1 December 2026, Dante): red comes back after about three cards, yellow after about
   // eight, green is done. Kept only while the drill is open: no names, nothing saved. A plain tap rates nothing.
-  let marks = {};
+  // The ratings are remembered in this tab (1 December 2026, Dante): one tab for one learner or one group, and closing
+  // the tab clears them. sessionStorage is per tab and never leaves the browser: no names, nothing sent anywhere.
+  let marks = {}, mem = {};
+  try { mem = JSON.parse(sessionStorage.getItem('wdrill:marks') || '{}'); } catch (e) { mem = {}; }
+  const keep = () => { try { sessionStorage.setItem('wdrill:marks', JSON.stringify(mem)); } catch (e) {} tab(); };
+  function tab() {
+    const box = page.querySelector('.wd-tab'), all = Object.values(mem), left = all.filter(m => m.r !== 'g'), by = {};
+    if (!all.length) { box.hidden = true; return; }
+    left.forEach(m => { (by[m.it.step.n] = by[m.it.step.n] || []).push('<span class="wd-' + m.r + '">' + esc(m.it.words.join(' / ')) + '</span>'); });
+    box.hidden = false;
+    box.querySelector('.wd-tsum').textContent = 'In this tab so far. Got it: ' + all.filter(m => m.r === 'g').length + '. Nearly: ' + all.filter(m => m.r === 'y').length + '. Again: ' + all.filter(m => m.r === 'r').length + '.';
+    box.querySelector('.wd-tleft').innerHTML = left.length ? Object.keys(by).sort((a, b) => a - b).map(n => '<p><b>Step ' + n + '</b> ' + by[n].join(' ') + '</p>').join('') : '';
+    box.querySelector('.wd-tgo').hidden = !left.length;
+  }
   function rate(r) {
     if (!end.hidden) return;
     const it = deck[i], key = it.step.n + ':' + (it.of ? it.of.join('/') + '#' + it.at : it.words.join('/'));
-    marks[key] = { r, it };
+    marks[key] = { r, it }; mem[key] = { r, it: { step: { n: it.step.n, t: it.step.t }, words: it.words, of: it.of, at: it.at, set: it.set } }; keep();
     if (r !== 'g') deck.splice(Math.min(deck.length, i + (r === 'r' ? 4 : 9)), 0, Object.assign({}, it, { again: true }));
     shown = true; next();
   }
@@ -190,14 +206,17 @@ JS = """<script>(() => {
   }
   const stopBeat = () => { clearInterval(beat); beat = null; };
   function startBeat() { stopBeat(); const p = +opt.pace; if (p) beat = setInterval(() => { if (!paused) next(); }, opt.marks === 'check' ? p / 2 : p); }
-  function start() {
-    deck = items(); if (!deck.length) return;
+  function start(only) {
+    deck = Array.isArray(only) ? only : items(); if (!deck.length) return;
     i = 0; shown = false; paused = false; marks = {}; dr.classList.remove('ended'); end.hidden = true; dr.hidden = false; document.body.classList.add('tm-on');
     t0 = Date.now(); clearInterval(tick); tick = setInterval(() => { clock.textContent = mmss(Date.now() - t0); }, 250); clock.textContent = '0:00';
     draw(); startBeat(); dr.focus({ preventScroll: true });
   }
   function stop() { stopBeat(); clearInterval(tick); dr.hidden = true; document.body.classList.remove('tm-on'); page.querySelector('.wd-go').focus(); }
-  page.querySelector('.wd-go').addEventListener('click', start);
+  page.querySelector('.wd-go').addEventListener('click', () => start());
+  page.querySelector('.wd-tgo').addEventListener('click', () => start(Object.values(mem).filter(m => m.r !== 'g').sort((a, b) => a.it.step.n - b.it.step.n).map(m => m.it)));
+  page.querySelector('.wd-tclear').addEventListener('click', () => { mem = {}; keep(); });
+  tab();
   dr.querySelector('.tm-close').addEventListener('click', e => { e.stopPropagation(); stop(); });
   dr.querySelector('.tm-done').addEventListener('click', e => { e.stopPropagation(); stop(); });
   dr.querySelector('.tm-again').addEventListener('click', e => { e.stopPropagation(); start(); });
