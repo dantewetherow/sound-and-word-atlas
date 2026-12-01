@@ -221,7 +221,11 @@ PIN_JS = """<script>(() => {
       const m = head.querySelector('.menu'); if (m) m.setAttribute('aria-expanded', 'false'); }
   };
   // pin once the header has gone; unpin only once there's room for it again, so it can't flicker at the line
-  const check = () => set(pinned ? scrollY > H - head.offsetHeight : scrollY > head.offsetHeight);
+  // All pages open (1 December 2026, Dante): the header doesn't pin while it is open, so the list scrolls with the page
+  // to its end instead of vanishing with the doors when the header goes compact
+  const ap = head.querySelector('details.allpages');
+  const check = () => { if (ap && ap.open && !pinned) return; set(pinned ? scrollY > H - head.offsetHeight : scrollY > head.offsetHeight); };
+  if (ap) ap.addEventListener('toggle', () => { if (!ap.open) check(); });
   let ticking = false;
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; check(); }); } }, {passive: true});
   // a phone's address bar showing and hiding is a resize too: only a change of width means the header needs measuring

@@ -807,6 +807,12 @@ header.site.pinned .crumbs ol { flex-wrap: nowrap; overflow: hidden; white-space
 header.site.pinned .crumbs li[aria-current] { overflow: hidden; text-overflow: ellipsis; }
 header.site.pinned nav.doors { grid-area: doors; display: none; }
 header.site.pinned.open nav.doors { display: flex; padding-block: 6px 4px; }
+/* All pages opened from the pinned header: the list scrolls inside itself, within the screen */
+header.site.pinned details.allpages .ap-panel { max-height: calc(100dvh - 150px); overflow-y: auto; overscroll-behavior: contain; }
+@media (max-width: 760px) {
+  header.site.pinned.open { max-height: 100dvh; overflow-y: auto; overscroll-behavior: contain; }
+  header.site.pinned details.allpages .ap-panel { max-height: none; overflow: visible; }
+}
 @media (min-width: 761px) { .js-menu header.site.pinned .menu { display: inline-block; } }
 /* a tablet held upright: the logo, search and the switches fill the row, so the trail gets a row of its own */
 @media (min-width: 761px) and (max-width: 1023px) {
