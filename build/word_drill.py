@@ -1,0 +1,238 @@
+"""Word drill (30 November 2026): word-drill.html, under Steps beside Letter teams.
+
+Dante asked for a drill that starts with the site's easiest words, in their patterns, and goes on into basic
+affixation. Reading with a learner that day, the contrasts helped most: me and met, be and bet, the open-syllable
+pronouns, read in pattern and repetition, read through, and alternated. So the drill takes each step's words and its
+contrasts (route.json and more_words.json, the same lists the step pages draw) and runs them one at a time, or shows
+them all at once to read through.
+
+The teacher picks the steps, then: the pattern words, the contrasts, or both; easiest first (the path's order) or
+shuffled; a contrast side by side, or one word at a time through the set (me, met, be, bet); marked, plain, or plain
+with the marks one tap away, so a learner can read the word unmarked and check it against the marks. The marks come
+from each word's walk file. Nothing is saved but the settings, in this browser: no names, no scores."""
+import html, json, pathlib, re
+
+HERE = pathlib.Path(__file__).resolve().parent
+
+
+def _words(v):
+    return v if isinstance(v, list) else (eval(v) if v else [])
+
+
+def data():
+    route = json.loads((HERE / "data" / "route.json").read_text(encoding="utf-8"))
+    more = json.loads((HERE / "data" / "more_words.json").read_text(encoding="utf-8"))
+    out = []
+    for s in route["steps"]:
+        n = int(s["n"])
+        m = more.get(str(n), {})
+        words = list(dict.fromkeys(_words(s.get("words")) + m.get("words", [])))
+        sets = []
+        for g in re.findall(r"\*([^*]+)\*", s.get("contrast_md") or ""):
+            for part in g.split(","):
+                ws = [w.strip() for w in part.split("/") if w.strip()]
+                if len(ws) > 1: sets.append(ws)
+        for g in m.get("pairs", []):
+            if g not in sets: sets.append(g)
+        out.append({"n": n, "t": re.sub(r"\*", "", s["title"]), "w": words, "c": sets})
+    return out
+
+
+def write(door_page, X):
+    D = data()
+    chips = "".join(f'<button type="button" class="wd-chip" data-n="{d["n"]}" aria-pressed="false" title="{html.escape(d["t"])}">'
+                    f'<b>{d["n"]}</b><span>{html.escape(d["t"])}</span></button>' for d in D)
+    seg = lambda key, label, opts: (f'<div class="seg" role="radiogroup" aria-label="{label}">' + "".join(
+        f'<button type="button" role="radio" aria-checked="false" data-{key}="{v}">{t}</button>' for v, t in opts) + "</div>")
+    inner = f"""<section class="hero"><div class="wrap">
+<p class="eyebrow t-only"><a href="progressions.html">Steps</a> &middot; Word drill</p>
+<h1>Word drill</h1>
+<p class="lead">Each step&rsquo;s words and contrasts, one at a time or all at once. Start with the easiest words and go on into the endings and prefixes.</p>
+</div></section>
+<section class="about wd" aria-labelledby="wd-h"><div class="wrap">
+<h2 id="wd-h">Steps</h2>
+<div class="wd-quick" role="group" aria-label="Choose steps"><button type="button" data-pick="1-4">Steps 1 to 4</button><button type="button" data-pick="1-12">1 to 12</button><button type="button" data-pick="13-18">13 to 18: endings</button><button type="button" data-pick="all">All</button><button type="button" data-pick="none">None</button></div>
+<div class="wd-chips" role="group" aria-label="Steps in the drill">{chips}</div>
+<div class="tm-set wd-set" role="group" aria-label="Drill settings">
+  {seg("what", "Words", [("both", "Words and contrasts"), ("words", "Words"), ("sets", "Contrasts")])}
+  {seg("order", "Order", [("in", "Easiest first"), ("mix", "Shuffled")])}
+  {seg("pair", "Contrasts", [("side", "Side by side"), ("one", "One at a time")])}
+  {seg("marks", "Marks", [("on", "Marked"), ("plain", "Plain"), ("check", "Plain, tap for marks")])}
+  {seg("pace", "Pace", [("0", "By tap"), ("3000", "3 s"), ("5000", "5 s")])}
+</div>
+<div class="wd-go-row"><button type="button" class="tm-go wd-go">Drill</button><button type="button" class="tm-go wd-all">Read through</button><span class="wd-n" aria-live="polite"></span></div>
+<p class="sub t-only">Choose the steps, then <b>Drill</b> for one card at a time, or <b>Read through</b> for all the words at once, step by step. Contrasts change one thing, the step&rsquo;s new thing: me and met, hop and hope, hoping and hopping. <i>One at a time</i> runs through a contrast word by word and shows the whole set under it, so the learner can alternate.</p>
+<p class="sub t-only"><i>Plain, tap for marks</i>: the learner reads the plain word, then a tap shows it marked, to check. Reading unmarked words is the goal, so it helps to move to it once a step&rsquo;s marks are known. Tap, Space or the right arrow goes on; the left arrow goes back; Esc stops. Nothing is saved but these settings, in this browser.</p>
+</div></section>
+<div class="tm-drill wd-drill" hidden role="dialog" aria-modal="true" aria-label="Word drill" tabindex="-1">
+  <div class="tm-dbar"><span class="tm-count" aria-live="polite"></span><span class="wd-step"></span><span class="tm-clock"></span><button type="button" class="tm-close" aria-label="Stop the drill">&times;</button></div>
+  <div class="tm-prog"><i></i></div>
+  <div class="tm-card wd-card"></div>
+  <div class="tm-end" hidden><p class="tm-sum"></p><button type="button" class="tm-again">Again</button> <button type="button" class="tm-done">Done</button></div>
+</div>
+<div class="wd-board" hidden role="dialog" aria-modal="true" aria-label="Read through" tabindex="-1">
+  <div class="tm-dbar"><span class="wd-btitle">Read through</span><span class="tm-clock"></span><button type="button" class="tm-close" aria-label="Close">&times;</button></div>
+  <div class="wd-bbody"></div>
+</div>
+<script type="application/json" class="wd-data">{json.dumps(D, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script>
+{JS}"""
+    door_page("word-drill", "Word drill · Sounds and Words, Assembled",
+              "Each step's words and contrasts as a drill: easiest first or shuffled, contrasts side by side or one word at a time, marked, plain, or plain with the marks a tap away.", inner)
+
+
+JS = """<script>(() => {
+  const page = document.querySelector('.wd'); if (!page) return;
+  const D = JSON.parse(document.querySelector('.wd-data').textContent);
+  const chips = [...page.querySelectorAll('.wd-chip')];
+  const get = (k, d) => { try { return localStorage.getItem('wdrill:' + k) || d; } catch (e) { return d; } };
+  const put = (k, v) => { try { localStorage.setItem('wdrill:' + k, v); } catch (e) {} };
+  const opt = { what: get('what', 'both'), order: get('order', 'in'), pair: get('pair', 'side'), marks: get('marks', 'on'), pace: get('pace', '0') };
+  page.querySelectorAll('.wd-set .seg').forEach(seg => {
+    const bs = [...seg.querySelectorAll('button')], key = Object.keys(bs[0].dataset)[0];
+    const mark = () => bs.forEach(b => b.setAttribute('aria-checked', b.dataset[key] === opt[key])); mark();
+    bs.forEach(b => b.addEventListener('click', () => { opt[key] = b.dataset[key]; put(key, opt[key]); mark(); count(); }));
+  });
+  // steps: from the link (#step-9), else what this browser chose last, else steps 1 to 4
+  const pick = ns => { chips.forEach(c => c.setAttribute('aria-pressed', ns.includes(+c.dataset.n))); put('steps', ns.join(',')); count(); };
+  const chosen = () => chips.filter(c => c.getAttribute('aria-pressed') === 'true').map(c => +c.dataset.n);
+  page.addEventListener('click', e => {
+    const c = e.target.closest('.wd-chip'); if (c) { c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') !== 'true'); put('steps', chosen().join(',')); count(); }
+    const q = e.target.closest('[data-pick]'); if (q) { const v = q.dataset.pick; const r = (a, b) => D.map(d => d.n).filter(n => n >= a && n <= b);
+      pick(v === 'all' ? r(1, 99) : v === 'none' ? [] : r(...v.split('-').map(Number))); }
+  });
+  // the deck: each step in order, its words then its contrasts (or one of them); a contrast is one card side by side,
+  // or one card a word, carrying its set
+  function items() {
+    const out = [];
+    for (const d of D.filter(d => chosen().includes(d.n))) {
+      const w = opt.what !== 'sets' ? d.w.map(x => ({ step: d, words: [x] })) : [];
+      let c = [];
+      if (opt.what !== 'words') for (const s of d.c) {
+        if (opt.pair === 'side') c.push({ step: d, words: s, set: true });
+        else s.forEach((x, k) => c.push({ step: d, words: [x], of: s, at: k }));
+      }
+      out.push(...w, ...c);
+    }
+    if (opt.order === 'mix') {                      // shuffle, but keep a contrast's words together, in their order
+      const groups = []; out.forEach(it => { if (it.of && it.at > 0) groups[groups.length - 1].push(it); else groups.push([it]); });
+      for (let k = groups.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [groups[k], groups[j]] = [groups[j], groups[k]]; }
+      return groups.flat();
+    }
+    return out;
+  }
+  const n = page.querySelector('.wd-n');
+  function count() { const k = items().length; n.textContent = chosen().length ? k + (k === 1 ? ' card' : ' cards') : 'Choose a step.'; }
+  const saved = get('steps', '1,2,3,4').split(',').filter(Boolean).map(Number);
+  const hs = (location.hash.match(/^#step-(\\d+)$/) || [])[1];
+  pick(hs ? [+hs] : saved);
+  // the marks: each word's walk file
+  const wid = w => 'w-' + w.toLowerCase().replace(/[\\u2019']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const cache = {};
+  const rec = w => cache[w] || (cache[w] = fetch('walk/' + wid(w) + '.json').then(r => r.ok ? r.json() : null).catch(() => null));
+  const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+  const plain = w => '<span class="wd-plain">' + esc(w) + '</span>';
+  async function drawn(w) { const r = await rec(w); const f = r && r.forms && r.forms[0];
+    return f ? `<svg viewBox="0 0 ${f.W} ${f.H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(w)}, marked">${f.svg}</svg>` : plain(w); }
+  const dr = document.querySelector('.wd-drill'), card = dr.querySelector('.wd-card'), cnt = dr.querySelector('.tm-count'),
+        stepl = dr.querySelector('.wd-step'), clock = dr.querySelector('.tm-clock'), bar = dr.querySelector('.tm-prog i'), end = dr.querySelector('.tm-end');
+  let deck = [], i = 0, shown = false, t0 = 0, tick = null, beat = null, paused = false, gen = 0;
+  const mmss = ms => { const s = Math.round(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+  async function draw() {
+    const it = deck[i], g = ++gen, marked = opt.marks === 'on' || (opt.marks === 'check' && shown);
+    cnt.textContent = (i + 1) + ' of ' + deck.length; bar.style.width = ((i + 1) / deck.length * 100) + '%';
+    stepl.textContent = 'Step ' + it.step.n + ': ' + it.step.t;
+    const parts = await Promise.all(it.words.map(w => marked ? drawn(w) : plain(w)));
+    if (g !== gen) return;
+    let h = '<div class="wd-row' + (it.set ? ' wd-pair' : '') + '">' + parts.map(p => '<div class="wd-w">' + p + '</div>').join('') + '</div>';
+    if (it.of) h += '<div class="wd-of">' + it.of.map((x, k) => k === it.at ? '<b>' + esc(x) + '</b>' : esc(x)).join(' <span>/</span> ') + '</div>';
+    card.innerHTML = h;
+    if (!shown) { card.classList.remove('in'); void card.offsetWidth; card.classList.add('in'); }
+    const nx = deck[i + 1]; if (nx && opt.marks !== 'plain') nx.words.forEach(rec);       // fetch the next card's marks ahead
+  }
+  function next() {
+    if (!end.hidden) return;
+    if (opt.marks === 'check' && !shown) { shown = true; draw(); return; }
+    if (i + 1 >= deck.length) return finish();
+    i++; shown = false; draw();
+  }
+  function back() { if (!end.hidden || i === 0) return; i--; shown = false; draw(); }
+  function finish() {
+    stopBeat(); clearInterval(tick); const ms = Date.now() - t0;
+    end.querySelector('.tm-sum').textContent = deck.length + (deck.length === 1 ? ' card' : ' cards') + ' in ' + mmss(ms) + '.';
+    card.innerHTML = ''; end.hidden = false; end.querySelector('.tm-again').focus();
+  }
+  const stopBeat = () => { clearInterval(beat); beat = null; };
+  function startBeat() { stopBeat(); const p = +opt.pace; if (p) beat = setInterval(() => { if (!paused) next(); }, opt.marks === 'check' ? p / 2 : p); }
+  function start() {
+    deck = items(); if (!deck.length) return;
+    i = 0; shown = false; paused = false; end.hidden = true; dr.hidden = false; document.body.classList.add('tm-on');
+    t0 = Date.now(); clearInterval(tick); tick = setInterval(() => { clock.textContent = mmss(Date.now() - t0); }, 250); clock.textContent = '0:00';
+    draw(); startBeat(); dr.focus({ preventScroll: true });
+  }
+  function stop() { stopBeat(); clearInterval(tick); dr.hidden = true; document.body.classList.remove('tm-on'); page.querySelector('.wd-go').focus(); }
+  page.querySelector('.wd-go').addEventListener('click', start);
+  dr.querySelector('.tm-close').addEventListener('click', e => { e.stopPropagation(); stop(); });
+  dr.querySelector('.tm-done').addEventListener('click', e => { e.stopPropagation(); stop(); });
+  dr.querySelector('.tm-again').addEventListener('click', e => { e.stopPropagation(); start(); });
+  dr.addEventListener('click', e => { if (e.target.closest('button')) return; if (beat) { paused = !paused; dr.classList.toggle('paused', paused); } else next(); });
+  // read through: every chosen word on one board, step by step, the contrasts in rows to read across
+  const bd = document.querySelector('.wd-board'), body = bd.querySelector('.wd-bbody');
+  async function board() {
+    const st = D.filter(d => chosen().includes(d.n)); if (!st.length) return;
+    const marked = opt.marks === 'on';
+    const cell = async w => '<span class="wd-bw">' + (marked ? await drawn(w) : plain(w)) + '</span>';
+    let h = '';
+    for (const d of st) {
+      h += '<section><h3>Step ' + d.n + ': ' + esc(d.t) + '</h3>';
+      if (opt.what !== 'sets') h += '<div class="wd-bwords">' + (await Promise.all(d.w.map(cell))).join('') + '</div>';
+      if (opt.what !== 'words' && d.c.length) h += '<div class="wd-bsets">' + (await Promise.all(d.c.map(async s => '<div class="wd-bset">' + (await Promise.all(s.map(cell))).join('') + '</div>'))).join('') + '</div>';
+      h += '</section>';
+    }
+    body.innerHTML = h; body.classList.toggle('marked', marked); bd.hidden = false; document.body.classList.add('tm-on'); bd.focus({ preventScroll: true }); body.scrollTop = 0;
+  }
+  const close = () => { bd.hidden = true; document.body.classList.remove('tm-on'); page.querySelector('.wd-all').focus(); };
+  page.querySelector('.wd-all').addEventListener('click', board);
+  bd.querySelector('.tm-close').addEventListener('click', close);
+  document.addEventListener('keydown', e => {
+    if (!bd.hidden && e.key === 'Escape') { e.preventDefault(); return close(); }
+    if (dr.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); stop(); }
+    else if ([' ', 'ArrowRight', 'Enter', 'PageDown'].includes(e.key) && !e.target.closest('button')) { e.preventDefault(); next(); }
+    else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); back(); }
+  });
+})();</script>"""
+
+CSS = """
+/* word drill (30 November 2026) */
+.wd-quick { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+.wd-quick button { font: inherit; font-size: 0.85rem; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; background: var(--card); color: var(--ink); cursor: pointer; }
+.wd-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+.wd-chip { font: inherit; font-size: 0.8rem; line-height: 1.25; text-align: left; display: flex; gap: 8px; align-items: baseline; border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; background: var(--card); color: var(--soft); cursor: pointer; min-width: 0; }
+.wd-chip b { font-size: 1rem; font-weight: 600; color: var(--ink); min-width: 1.4em; }
+.wd-chip span { overflow: hidden; text-overflow: ellipsis; }
+.wd-chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.wd-chip[aria-pressed="true"] b { color: var(--paper); }
+.wd-chip:focus-visible, .wd-quick button:focus-visible { outline: 2px solid var(--modal); outline-offset: 2px; }
+.wd-go-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 4px 0 12px; }
+.wd-n { color: var(--soft); font-size: 0.9rem; }
+.wd-step { color: var(--soft); font-size: 0.95rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.wd-card { gap: 3vh; }
+.wd-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4vw; }
+.wd-w svg { display: block; height: min(36vh, 28vw); width: auto; max-width: 90vw; }
+.wd-pair .wd-w svg { height: min(30vh, 20vw); max-width: 44vw; }
+.wd-plain { font-family: var(--body); font-weight: 400; font-size: clamp(3rem, 14vw, 9rem); line-height: 1.1; color: var(--ink); }
+.wd-pair .wd-plain { font-size: clamp(2.4rem, 9vw, 6.5rem); }
+.wd-of { font-size: clamp(1.1rem, 2.6vw, 1.8rem); color: var(--soft); }
+.wd-of b { color: var(--ink); font-weight: 600; }
+.wd-of span { opacity: .5; }
+.wd-board { position: fixed; inset: 0; z-index: 100; background: var(--paper); display: grid; grid-template-rows: auto 1fr; outline: none; }
+.wd-board[hidden] { display: none; }
+.wd-btitle { color: var(--ink); }
+.wd-bbody { overflow-y: auto; padding: 8px max(16px, 3vw) 40px; }
+.wd-bbody h3 { font-size: 1rem; font-weight: 500; color: var(--soft); margin: 18px 0 8px; }
+.wd-bwords, .wd-bsets { display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: center; }
+.wd-bsets { margin-top: 14px; gap: 12px 18px; }
+.wd-bset { display: inline-flex; gap: 14px; align-items: center; padding: 6px 14px; border: 1px solid var(--line); border-radius: 12px; }
+.wd-bw .wd-plain { font-size: clamp(1.8rem, 4.2vw, 3rem); }
+.wd-bw svg { display: block; height: clamp(70px, 9vw, 110px); width: auto; }
+"""

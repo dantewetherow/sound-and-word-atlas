@@ -50,6 +50,7 @@ PAGES = [
     ("contrasts.html", "progressions", "Consonant contrasts", "C of ABC: voiced against unvoiced, stop against flow, and where each consonant is made in the mouth."),
     ("letters.html", "progressions", "Letters, names and sounds", "Before step 1: the alphabet in the song's units, as tiles to turn over, with a sound circle under each letter."),
     ("teams.html", "progressions", "Letter teams", "The common digraphs and trigraphs in their colours, each with a key word, and a drill."),
+    ("word-drill.html", "progressions", "Word drill", "Each step's words and contrasts as a drill, easiest first: marked, plain, or plain with the marks a tap away."),
     ("notations.html", "progressions", "The marks", "The marks of Legomorphic Notation, each drawn alone on one word."),
     ("walk.html", "walk", "Words", "Look up a word and walk through it, a move at a time, with its parts."),
     ("studies.html", "walk", "Word studies", "Presentations for learners: one family of words per deck, built a part at a time."),
@@ -322,7 +323,7 @@ def write(OUT, page, header, footer, X):
 <h2 id="route-h" class="t-only">The legomorphic path at a glance</h2>
 <p class="lead t-only">{X["route_lead"]} Open a step to see its words marked, the marks it brings in, and the pages in Carney's survey that back it.</p>
 <p class="sub t-only">Each word is shown with its letters in colour: red for vowel letters, green for <em>sh</em>, <em>th</em> and <em>ch</em>, black for the rest.</p>
-<div class="door-tiles route-tiles"><a class="dtile" href="letters.html"><b>Before step 1: letters</b><span class="t-only">Letters, names and sounds: the alphabet in the song&rsquo;s units, with a sound circle under each letter.</span></a><a class="dtile" href="teams.html"><b>Letter teams</b><span class="t-only">The common digraphs and trigraphs in their colours, each with a key word, and a drill.</span></a><a class="dtile" href="notations.html"><b>The marks</b><span class="t-only">The twelve marks, each drawn alone on one word.</span></a></div>
+<div class="door-tiles route-tiles"><a class="dtile" href="letters.html"><b>Before step 1: letters</b><span class="t-only">Letters, names and sounds: the alphabet in the song&rsquo;s units, with a sound circle under each letter.</span></a><a class="dtile" href="teams.html"><b>Letter teams</b><span class="t-only">The common digraphs and trigraphs in their colours, each with a key word, and a drill.</span></a><a class="dtile" href="word-drill.html"><b>Word drill</b><span class="t-only">Each step&rsquo;s words and contrasts, one at a time or all at once, from the easiest words into the endings.</span></a><a class="dtile" href="notations.html"><b>The marks</b><span class="t-only">The twelve marks, each drawn alone on one word.</span></a></div>
 {X["bands_html"]}
 {uc(X["draft_note"])}
 </div></section>""")
@@ -331,6 +332,8 @@ def write(OUT, page, header, footer, X):
     letters.write(door_page, door_head)
     import teams                                          # digraphs and trigraphs, with a drill (24 November 2026)
     X["team_words"] = teams.write(door_page, X)
+    import word_drill                                     # each step's words and contrasts as a drill (30 November 2026)
+    word_drill.write(door_page, X)
 
     # Notations: the legend, moved from the home page.
     note_word = X["svg_of"]("notation", 58, label="notation, marked")
@@ -529,6 +532,7 @@ HOME_BANDS = [   # (band, what it holds, [(href, name for teachers, name in Boar
         ("vowels.html", "B: the vowels", None, "a, e, i, o, u and y: short against long, and every vowel sound.", False),
         ("contrasts.html", "C: consonant contrasts", None, "Voice on or off, stop or flow, and where in the mouth.", False),
         ("teams.html", "Letter teams", None, "Digraphs and trigraphs in their colours, each with a key word, and a drill.", False),
+        ("word-drill.html", "Word drill", None, "Each step's words and contrasts as a drill, easiest first.", False),
         ("notations.html", "The marks", None, "Each mark in the notation, shown on one word.", False)]),
     ("2 Sounds and syllables", "steps 1 to 4", [
         ("steps/01.html", "Steps 1 to 4", None, "Open and closed syllables, and the first prefixes.", False)]),
@@ -693,7 +697,7 @@ PATH_NAME = {"tools.html": "The path", "guide.html": "The tools", "progressions.
              "letters.html": "A: the alphabet", "vowels.html": "B: the vowels", "contrasts.html": "C: consonant contrasts"}
 # a jump-off: the step it comes from (a number), or the page it sits behind
 JUMPS = {"silent-e.html": 9, "syllables.html": 16, "studies/hope.html": 9, "fv.html": 13, "fv-grid.html": "fv.html", "studies/fv.html": 13,
-         "studies/voice.html": "contrasts.html", "teams.html": 5, "notations.html": "guide.html", "system.html": "tools.html", "progressions.html": "tools.html",
+         "studies/voice.html": "contrasts.html", "teams.html": 5, "word-drill.html": "progressions.html", "notations.html": "guide.html", "system.html": "tools.html", "progressions.html": "tools.html",
          "walk.html": "guide.html", "lists/index.html": "guide.html", "studies/phonesthemes.html": 6, "studies/protect.html": 13, "studies/education.html": 15,
          "studies/sign.html": 25, "studies/form.html": 30, "studies/spek.html": 31, "studies/leg.html": 31, "studies/per.html": 31, "ablaut.html": 13, "parts.html": 13, "contractions.html": 27, "surprising.html": "derivations.html",
          "studies.html": "guide.html", "explorations.html": "tools.html", "about.html": "system.html"}

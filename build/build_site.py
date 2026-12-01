@@ -298,7 +298,7 @@ for i, s in enumerate(STEPS):
     if more:
         own = {w for _, groups in sets_of(s["words_md"]) for g in groups for w in g}
         cells.append('<p class="set-label" id="more">More words</p>')
-        cells.append('<p class="set-why t-only">More words with this step&rsquo;s pattern, using only what the path has taught so far. Contrasts first: read across each pair for the one difference.</p>')
+        cells.append(f'<p class="set-why t-only">More words with this step&rsquo;s pattern, using only what the path has taught so far. Contrasts first: read across each pair for the one difference. <a href="../word-drill.html#step-{n}">Drill this step</a>.</p>')
         for g in more["pairs"]:
             cells.append('<div class="group pair">' + "".join(word_cells(g, 58)) + "</div>")
         singles = [w for w in more["words"] if w not in own]

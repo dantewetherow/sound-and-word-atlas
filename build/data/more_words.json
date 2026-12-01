@@ -1,9 +1,143 @@
 {
+ "1": {
+  "pairs": [
+   [
+    "I",
+    "it"
+   ],
+   [
+    "I",
+    "in"
+   ],
+   [
+    "I",
+    "is"
+   ],
+   [
+    "I",
+    "if"
+   ],
+   [
+    "it",
+    "sit",
+    "fit"
+   ],
+   [
+    "in",
+    "sin",
+    "fin",
+    "tin"
+   ],
+   [
+    "is",
+    "its"
+   ],
+   [
+    "if",
+    "it"
+   ]
+  ],
+  "words": [
+   "sit",
+   "fit",
+   "fin",
+   "tin",
+   "sin",
+   "its"
+  ]
+ },
+ "2": {
+  "pairs": [
+   [
+    "at",
+    "it"
+   ],
+   [
+    "an",
+    "in",
+    "on"
+   ],
+   [
+    "as",
+    "is",
+    "us"
+   ],
+   [
+    "up",
+    "us"
+   ],
+   [
+    "am",
+    "an",
+    "at"
+   ],
+   [
+    "on",
+    "an"
+   ],
+   [
+    "top",
+    "tip",
+    "tap"
+   ],
+   [
+    "pot",
+    "pit",
+    "pat"
+   ],
+   [
+    "nut",
+    "not"
+   ]
+  ],
+  "words": [
+   "map",
+   "top",
+   "fun",
+   "sun",
+   "fan",
+   "pop",
+   "fat",
+   "tap",
+   "pin",
+   "pit",
+   "pat",
+   "nut",
+   "mat",
+   "nap",
+   "sip",
+   "pup",
+   "mop",
+   "tip",
+   "pot",
+   "pan",
+   "sum",
+   "tan"
+  ]
+ },
  "3": {
   "pairs": [
    [
+    "me",
+    "my"
+   ],
+   [
+    "be",
+    "by"
+   ],
+   [
+    "he",
+    "hi"
+   ],
+   [
+    "so",
     "no",
-    "on"
+    "go"
+   ],
+   [
+    "we",
+    "me",
+    "be"
    ]
   ],
   "words": [
@@ -21,6 +155,50 @@
  },
  "4": {
   "pairs": [
+   [
+    "me",
+    "met"
+   ],
+   [
+    "we",
+    "wet"
+   ],
+   [
+    "he",
+    "hem"
+   ],
+   [
+    "hi",
+    "hit"
+   ],
+   [
+    "go",
+    "got"
+   ],
+   [
+    "so",
+    "sob"
+   ],
+   [
+    "no",
+    "not"
+   ],
+   [
+    "pat",
+    "pet",
+    "pit",
+    "pot"
+   ],
+   [
+    "tap",
+    "tip",
+    "top"
+   ],
+   [
+    "ten",
+    "tin",
+    "tan"
+   ],
    [
     "no",
     "nod"
@@ -67,11 +245,66 @@
    "bed",
    "box",
    "fox",
-   "jam"
+   "jam",
+   "men",
+   "yes",
+   "red",
+   "cut",
+   "cup",
+   "ten",
+   "kid",
+   "dad",
+   "ran",
+   "sad",
+   "bet",
+   "net",
+   "wet",
+   "fed",
+   "pet",
+   "kit",
+   "lid",
+   "hen",
+   "nod"
   ]
  },
  "5": {
   "pairs": [
+   [
+    "hut",
+    "shut"
+   ],
+   [
+    "hot",
+    "shot"
+   ],
+   [
+    "sin",
+    "shin"
+   ],
+   [
+    "cop",
+    "chop"
+   ],
+   [
+    "cap",
+    "chap"
+   ],
+   [
+    "hip",
+    "chip"
+   ],
+   [
+    "pat",
+    "path"
+   ],
+   [
+    "wit",
+    "with"
+   ],
+   [
+    "tan",
+    "than"
+   ],
    [
     "sip",
     "ship"
@@ -109,24 +342,80 @@
    "rich",
    "lunch",
    "bench",
-   "thud"
+   "thud",
+   "ship",
+   "shop",
+   "shut",
+   "rush",
+   "cash",
+   "math",
+   "path",
+   "bath",
+   "thin",
+   "chat",
+   "much",
+   "such",
+   "which",
+   "inch"
   ]
  },
  "6": {
   "pairs": [
    [
+    "top",
+    "stop"
+   ],
+   [
+    "pot",
+    "spot"
+   ],
+   [
+    "sip",
+    "slip"
+   ],
+   [
+    "lip",
+    "flip"
+   ],
+   [
+    "tap",
+    "trap"
+   ],
+   [
+    "rag",
+    "drag"
+   ],
+   [
+    "lack",
+    "black"
+   ],
+   [
+    "sell",
+    "spell"
+   ],
+   [
     "pack",
     "peck",
-    "pick"
+    "pick",
+    "puck"
    ],
    [
     "bill",
     "bell"
    ],
    [
+    "fill",
+    "fell"
+   ],
+   [
     "miss",
     "mess",
     "moss"
+   ],
+   [
+    "pack",
+    "peck",
+    "pick"
    ],
    [
     "lack",
@@ -148,7 +437,67 @@
    "pass",
    "boss",
    "dress",
-   "script"
+   "script",
+   "stop",
+   "step",
+   "spot",
+   "plan",
+   "club",
+   "drop",
+   "trip",
+   "flag",
+   "frog",
+   "grab",
+   "sled",
+   "slip",
+   "snap",
+   "swim",
+   "spin",
+   "crab",
+   "clap",
+   "skip",
+   "sell",
+   "spell",
+   "miss",
+   "kick",
+   "pick",
+   "back",
+   "black",
+   "duck",
+   "truck",
+   "neck",
+   "clock"
+  ]
+ },
+ "7": {
+  "pairs": [
+   [
+    "would",
+    "could",
+    "should"
+   ]
+  ],
+  "words": []
+ },
+ "8": {
+  "pairs": [
+   [
+    "have",
+    "had"
+   ],
+   [
+    "give",
+    "gift"
+   ],
+   [
+    "live",
+    "lift"
+   ]
+  ],
+  "words": [
+   "solve",
+   "twelve",
+   "valve"
   ]
  },
  "9": {
@@ -178,20 +527,36 @@
     "tube"
    ],
    [
-    "plan",
-    "plane"
-   ],
-   [
-    "slid",
-    "slide"
-   ],
-   [
     "rod",
     "rode"
    ],
    [
     "cut",
     "cute"
+   ],
+   [
+    "not",
+    "note"
+   ],
+   [
+    "mad",
+    "made"
+   ],
+   [
+    "rid",
+    "ride"
+   ],
+   [
+    "bit",
+    "bite"
+   ],
+   [
+    "slid",
+    "slide"
+   ],
+   [
+    "plan",
+    "plane"
    ],
    [
     "script",
@@ -210,11 +575,47 @@
    "describe",
    "inscribe",
    "subscribe",
-   "prescribe"
+   "prescribe",
+   "like",
+   "time",
+   "make",
+   "take",
+   "made",
+   "life",
+   "home",
+   "same",
+   "name",
+   "side",
+   "came",
+   "line",
+   "five",
+   "hope",
+   "close",
+   "late",
+   "fire",
+   "wife",
+   "fine",
+   "date",
+   "size",
+   "drive",
+   "vote",
+   "safe",
+   "note",
+   "mine",
+   "ride",
+   "stone",
+   "wake",
+   "bike",
+   "cute",
+   "tube"
   ]
  },
  "10": {
   "pairs": [
+   [
+    "rag",
+    "rage"
+   ],
    [
     "wag",
     "wage"
@@ -224,16 +625,32 @@
     "stage"
    ],
    [
+    "hug",
+    "huge"
+   ],
+   [
     "lack",
     "lace"
+   ],
+   [
+    "rack",
+    "race"
+   ],
+   [
+    "slick",
+    "slice"
    ],
    [
     "track",
     "trace"
    ],
    [
-    "slick",
-    "slice"
+    "cat",
+    "cent"
+   ],
+   [
+    "got",
+    "gym"
    ]
   ],
   "words": [
@@ -250,7 +667,22 @@
    "gym",
    "fence",
    "since",
-   "dance"
+   "dance",
+   "place",
+   "city",
+   "face",
+   "nice",
+   "age",
+   "page",
+   "stage",
+   "race",
+   "huge",
+   "cent",
+   "giant",
+   "slice",
+   "spice",
+   "lace",
+   "prince"
   ]
  },
  "11": {
@@ -268,12 +700,28 @@
     "beet"
    ],
    [
+    "ten",
+    "teen"
+   ],
+   [
     "lit",
     "light"
    ],
    [
     "sit",
     "sight"
+   ],
+   [
+    "fit",
+    "fight"
+   ],
+   [
+    "hit",
+    "high"
+   ],
+   [
+    "pal",
+    "play"
    ]
   ],
   "words": [
@@ -290,7 +738,25 @@
    "green",
    "sheep",
    "feet",
-   "seed"
+   "seed",
+   "day",
+   "way",
+   "may",
+   "see",
+   "keep",
+   "need",
+   "sleep",
+   "sweet",
+   "week",
+   "meet",
+   "high",
+   "night",
+   "light",
+   "right",
+   "bright",
+   "sight",
+   "tight",
+   "fight"
   ]
  },
  "12": {
@@ -304,8 +770,8 @@
     "hard"
    ],
    [
-    "ban",
-    "barn"
+    "ham",
+    "harm"
    ],
    [
     "pot",
@@ -318,6 +784,26 @@
    [
     "bun",
     "burn"
+   ],
+   [
+    "hut",
+    "hurt"
+   ],
+   [
+    "spot",
+    "sport"
+   ],
+   [
+    "shot",
+    "short"
+   ],
+   [
+    "fist",
+    "first"
+   ],
+   [
+    "ban",
+    "barn"
    ],
    [
     "cub",
@@ -334,11 +820,70 @@
    "art",
    "fork",
    "corn",
-   "horn"
+   "horn",
+   "car",
+   "hard",
+   "arm",
+   "sharp",
+   "for",
+   "short",
+   "north",
+   "sort",
+   "storm",
+   "her",
+   "term",
+   "first",
+   "girl",
+   "bird",
+   "shirt",
+   "third",
+   "turn",
+   "hurt",
+   "burn",
+   "church",
+   "nurse"
   ]
  },
  "13": {
   "pairs": [
+   [
+    "play",
+    "plays",
+    "played",
+    "playing"
+   ],
+   [
+    "stay",
+    "stays",
+    "stayed",
+    "staying"
+   ],
+   [
+    "see",
+    "sees",
+    "seeing"
+   ],
+   [
+    "sing",
+    "sings",
+    "singing"
+   ],
+   [
+    "cat",
+    "cats"
+   ],
+   [
+    "dog",
+    "dogs"
+   ],
+   [
+    "jump",
+    "jumps"
+   ],
+   [
+    "help",
+    "helps"
+   ],
    [
     "play",
     "played"
@@ -385,23 +930,23 @@
    "trying",
    "frying",
    "fished",
-   "scripted"
+   "scripted",
+   "plays",
+   "played",
+   "stays",
+   "stayed",
+   "staying",
+   "sees",
+   "seeing",
+   "helps",
+   "singing",
+   "rings",
+   "brings",
+   "things"
   ]
  },
  "14": {
   "pairs": [
-   [
-    "diner",
-    "dinner"
-   ],
-   [
-    "super",
-    "supper"
-   ],
-   [
-    "later",
-    "latter"
-   ],
    [
     "run",
     "running"
@@ -419,12 +964,44 @@
     "funny"
    ],
    [
-    "mud",
-    "muddy"
+    "sun",
+    "sunny"
    ],
    [
     "big",
     "bigger"
+   ],
+   [
+    "hot",
+    "hotter"
+   ],
+   [
+    "mud",
+    "muddy"
+   ],
+   [
+    "win",
+    "winning"
+   ],
+   [
+    "swim",
+    "swimming"
+   ],
+   [
+    "hop",
+    "hopped"
+   ],
+   [
+    "diner",
+    "dinner"
+   ],
+   [
+    "super",
+    "supper"
+   ],
+   [
+    "later",
+    "latter"
    ]
   ],
   "words": [
@@ -439,26 +1016,58 @@
    "batted",
    "sunny",
    "bunny",
-   "puppy"
+   "puppy",
+   "running",
+   "sitting",
+   "stopped",
+   "funny",
+   "happy",
+   "bigger",
+   "getting",
+   "cutting",
+   "winning",
+   "hopping",
+   "planned",
+   "muddy"
   ]
  },
  "15": {
   "pairs": [
    [
-    "taping",
-    "tapping"
+    "hoping",
+    "hopping"
    ],
    [
-    "moping",
-    "mopping"
+    "taping",
+    "tapping"
    ],
    [
     "riding",
     "ridding"
    ],
    [
+    "filing",
+    "filling"
+   ],
+   [
     "planed",
     "planned"
+   ],
+   [
+    "scraped",
+    "scrapped"
+   ],
+   [
+    "make",
+    "making"
+   ],
+   [
+    "ride",
+    "riding"
+   ],
+   [
+    "moping",
+    "mopping"
    ],
    [
     "describe",
@@ -485,7 +1094,16 @@
    "icy",
    "hoping",
    "described",
-   "inscribed"
+   "inscribed",
+   "making",
+   "racing",
+   "smoky",
+   "taking",
+   "riding",
+   "liked",
+   "named",
+   "saved",
+   "used"
   ]
  },
  "16": {
@@ -497,6 +1115,34 @@
    [
     "pilot",
     "pivot"
+   ],
+   [
+    "even",
+    "seven"
+   ],
+   [
+    "robot",
+    "robin"
+   ],
+   [
+    "silent",
+    "silly"
+   ],
+   [
+    "super",
+    "supper"
+   ],
+   [
+    "diner",
+    "dinner"
+   ],
+   [
+    "later",
+    "latter"
+   ],
+   [
+    "hoping",
+    "hopping"
    ],
    [
     "rival",
@@ -523,18 +1169,42 @@
    "panel",
    "planet",
    "salad",
-   "visit"
+   "visit",
+   "open",
+   "robot",
+   "seven",
+   "lemon",
+   "music",
+   "basic",
+   "paper",
+   "tiger"
   ]
  },
  "17": {
   "pairs": [
    [
+    "title",
+    "little"
+   ],
+   [
+    "table",
+    "babble"
+   ],
+   [
+    "bugle",
+    "bubble"
+   ],
+   [
     "maple",
     "apple"
    ],
    [
+    "cradle",
+    "paddle"
+   ],
+   [
     "idle",
-    "riddle"
+    "middle"
    ],
    [
     "noble",
@@ -543,6 +1213,10 @@
    [
     "scribe",
     "scribble"
+   ],
+   [
+    "idle",
+    "riddle"
    ]
   ],
   "words": [
@@ -563,7 +1237,17 @@
    "purple",
    "turtle",
    "paddle",
-   "bottle"
+   "bottle",
+   "table",
+   "little",
+   "middle",
+   "apple",
+   "bubble",
+   "jungle",
+   "uncle",
+   "circle",
+   "noble",
+   "single"
   ]
  },
  "18": {
@@ -575,6 +1259,34 @@
    [
     "child",
     "chill"
+   ],
+   [
+    "mind",
+    "mint"
+   ],
+   [
+    "kind",
+    "kid"
+   ],
+   [
+    "wild",
+    "will"
+   ],
+   [
+    "cold",
+    "cod"
+   ],
+   [
+    "most",
+    "cost"
+   ],
+   [
+    "host",
+    "lost"
+   ],
+   [
+    "bold",
+    "bond"
    ],
    [
     "roll",
@@ -601,11 +1313,29 @@
    "blind",
    "grind",
    "behind",
-   "postscript"
+   "postscript",
+   "old",
+   "cold",
+   "hold",
+   "both",
+   "most",
+   "find",
+   "kind",
+   "child",
+   "wild"
   ]
  },
  "19": {
   "pairs": [
+   [
+    "home",
+    "come"
+   ],
+   [
+    "bone",
+    "done",
+    "gone"
+   ],
    [
     "some",
     "sum"
@@ -619,12 +1349,16 @@
     "nun"
    ],
    [
-    "won",
-    "one"
-   ],
-   [
     "stove",
     "love"
+   ],
+   [
+    "cove",
+    "cover"
+   ],
+   [
+    "won",
+    "one"
    ]
   ],
   "words": [
@@ -641,7 +1375,13 @@
    "oven",
    "cover",
    "wonder",
-   "move"
+   "move",
+   "love",
+   "come",
+   "some",
+   "done",
+   "son",
+   "won"
   ]
  },
  "20": {
@@ -669,6 +1409,30 @@
    [
     "road",
     "rode"
+   ],
+   [
+    "ran",
+    "rain"
+   ],
+   [
+    "pan",
+    "pain"
+   ],
+   [
+    "bet",
+    "beat"
+   ],
+   [
+    "cot",
+    "coat"
+   ],
+   [
+    "got",
+    "goat"
+   ],
+   [
+    "rod",
+    "road"
    ]
   ],
   "words": [
@@ -683,11 +1447,31 @@
    "dream",
    "clean",
    "leaf",
-   "teach"
+   "teach",
+   "rain",
+   "paid",
+   "tail",
+   "eat",
+   "read",
+   "boat",
+   "road",
+   "coat",
+   "goat",
+   "soap",
+   "show",
+   "grow",
+   "snow",
+   "pie",
+   "tie"
   ]
  },
  "21": {
   "pairs": [
+   [
+    "do",
+    "due",
+    "dew"
+   ],
    [
     "blew",
     "blue"
@@ -695,6 +1479,30 @@
    [
     "flew",
     "flu"
+   ],
+   [
+    "hot",
+    "hoot"
+   ],
+   [
+    "shot",
+    "shoot"
+   ],
+   [
+    "rot",
+    "root"
+   ],
+   [
+    "mod",
+    "mood"
+   ],
+   [
+    "hop",
+    "hoop"
+   ],
+   [
+    "cub",
+    "cube"
    ]
   ],
   "words": [
@@ -715,7 +1523,18 @@
    "glue",
    "clue",
    "group",
-   "youth"
+   "youth",
+   "too",
+   "moon",
+   "food",
+   "soon",
+   "new",
+   "grew",
+   "blew",
+   "blue",
+   "true",
+   "fruit",
+   "suit"
   ]
  },
  "22": {
@@ -729,12 +1548,32 @@
     "good"
    ],
    [
+    "moon",
+    "book"
+   ],
+   [
     "heal",
     "health"
    ],
    [
     "mean",
     "meant"
+   ],
+   [
+    "eat",
+    "head"
+   ],
+   [
+    "bead",
+    "bread"
+   ],
+   [
+    "dream",
+    "dreamt"
+   ],
+   [
+    "leap",
+    "leapt"
    ]
   ],
   "words": [
@@ -753,26 +1592,69 @@
    "weather",
    "thread",
    "spread",
-   "instead"
+   "instead",
+   "good",
+   "look",
+   "book",
+   "foot",
+   "head",
+   "bread",
+   "dead",
+   "put",
+   "pull",
+   "push",
+   "bush"
   ]
  },
  "23": {
   "pairs": [
    [
-    "bat",
-    "ball"
+    "law",
+    "lay"
+   ],
+   [
+    "jaw",
+    "jay"
+   ],
+   [
+    "raw",
+    "ray"
+   ],
+   [
+    "claw",
+    "clay"
+   ],
+   [
+    "straw",
+    "stray"
+   ],
+   [
+    "paw",
+    "pay"
+   ],
+   [
+    "cat",
+    "call"
+   ],
+   [
+    "hat",
+    "hall"
    ],
    [
     "tack",
     "talk"
    ],
    [
-    "law",
-    "low"
-   ],
-   [
     "draw",
     "drew"
+   ],
+   [
+    "bat",
+    "ball"
+   ],
+   [
+    "law",
+    "low"
    ]
   ],
   "words": [
@@ -791,11 +1673,29 @@
    "author",
    "call",
    "fall",
-   "hall"
+   "hall",
+   "saw",
+   "draw",
+   "law",
+   "all",
+   "ball",
+   "wall",
+   "small",
+   "tall",
+   "talk",
+   "walk"
   ]
  },
  "24": {
   "pairs": [
+   [
+    "now",
+    "snow"
+   ],
+   [
+    "cow",
+    "crow"
+   ],
    [
     "owl",
     "bowl"
@@ -805,8 +1705,28 @@
     "grown"
    ],
    [
-    "cow",
-    "crow"
+    "loud",
+    "load"
+   ],
+   [
+    "out",
+    "oat"
+   ],
+   [
+    "toy",
+    "toe"
+   ],
+   [
+    "boy",
+    "bow"
+   ],
+   [
+    "coin",
+    "cone"
+   ],
+   [
+    "boil",
+    "bowl"
    ]
   ],
   "words": [
@@ -827,11 +1747,30 @@
    "towel",
    "oil",
    "boil",
-   "soil"
+   "soil",
+   "out",
+   "about",
+   "round",
+   "how",
+   "now",
+   "down",
+   "brown",
+   "cow",
+   "owl",
+   "coin",
+   "point",
+   "boy",
+   "toy",
+   "joy",
+   "enjoy"
   ]
  },
  "25": {
   "pairs": [
+   [
+    "not",
+    "knot"
+   ],
    [
     "no",
     "know"
@@ -839,6 +1778,10 @@
    [
     "new",
     "knew"
+   ],
+   [
+    "rap",
+    "wrap"
    ],
    [
     "right",
@@ -851,6 +1794,14 @@
    [
     "ring",
     "wring"
+   ],
+   [
+    "sign",
+    "signal"
+   ],
+   [
+    "climb",
+    "climber"
    ]
   ],
   "words": [
@@ -867,7 +1818,17 @@
    "crumb",
    "limb",
    "gnat",
-   "gnaw"
+   "gnaw",
+   "know",
+   "knew",
+   "knee",
+   "knife",
+   "write",
+   "wrong",
+   "lamb",
+   "climb",
+   "sign",
+   "design"
   ]
  },
  "26": {
@@ -885,8 +1846,28 @@
     "fare"
    ],
    [
+    "pair",
+    "pear"
+   ],
+   [
+    "hear",
+    "here"
+   ],
+   [
+    "dear",
+    "dare"
+   ],
+   [
     "flour",
     "flower"
+   ],
+   [
+    "were",
+    "there"
+   ],
+   [
+    "are",
+    "care"
    ],
    [
     "hour",
@@ -907,7 +1888,20 @@
    "store",
    "shore",
    "score",
-   "wore"
+   "wore",
+   "care",
+   "share",
+   "square",
+   "rare",
+   "stare",
+   "hair",
+   "fair",
+   "hear",
+   "more",
+   "four",
+   "your",
+   "our",
+   "flour"
   ]
  },
  "27": {
@@ -927,6 +1921,14 @@
    [
     "shell",
     "she’ll"
+   ],
+   [
+    "your",
+    "you’re"
+   ],
+   [
+    "there",
+    "they’re"
    ]
   ],
   "words": [
@@ -945,11 +1947,25 @@
    "I’ll",
    "I’ve",
    "we’ve",
-   "you’re"
+   "you’re",
+   "they’re",
+   "let’s"
   ]
  },
  "28": {
   "pairs": [
+   [
+    "then",
+    "when"
+   ],
+   [
+    "there",
+    "where"
+   ],
+   [
+    "that",
+    "what"
+   ],
    [
     "thin",
     "this"
@@ -961,6 +1977,18 @@
    [
     "wail",
     "whale"
+   ],
+   [
+    "wine",
+    "whine"
+   ],
+   [
+    "wear",
+    "where"
+   ],
+   [
+    "weather",
+    "whether"
    ]
   ],
   "words": [
@@ -975,7 +2003,11 @@
    "white",
    "wheel",
    "whisk",
-   "whip"
+   "whip",
+   "which",
+   "where",
+   "there",
+   "those"
   ]
  },
  "29": {
@@ -995,6 +2027,30 @@
    [
     "key",
     "keys"
+   ],
+   [
+    "try",
+    "tried"
+   ],
+   [
+    "play",
+    "played"
+   ],
+   [
+    "spy",
+    "spies"
+   ],
+   [
+    "easy",
+    "easily"
+   ],
+   [
+    "sad",
+    "sadly"
+   ],
+   [
+    "day",
+    "days"
    ]
   ],
   "words": [
@@ -1013,7 +2069,11 @@
    "cried",
    "dried",
    "fried",
-   "spied"
+   "spied",
+   "slowly",
+   "happily",
+   "tries",
+   "babies"
   ]
  },
  "30": {
@@ -1033,6 +2093,23 @@
    [
     "untie",
     "retie"
+   ],
+   [
+    "do",
+    "undo",
+    "redo"
+   ],
+   [
+    "lock",
+    "unlock"
+   ],
+   [
+    "fold",
+    "unfold"
+   ],
+   [
+    "wrap",
+    "unwrap"
    ]
   ],
   "words": [
@@ -1052,11 +2129,43 @@
    "recheck",
    "reheat",
    "renew",
-   "unscripted"
+   "unscripted",
+   "undo",
+   "untie",
+   "unlock",
+   "unpack",
+   "unload",
+   "unhappy",
+   "redo",
+   "replay",
+   "refill",
+   "reread",
+   "reload",
+   "rewind"
   ]
  },
  "31": {
   "pairs": [
+   [
+    "act",
+    "action"
+   ],
+   [
+    "create",
+    "creation"
+   ],
+   [
+    "direct",
+    "direction"
+   ],
+   [
+    "protect",
+    "protection"
+   ],
+   [
+    "collect",
+    "collection"
+   ],
    [
     "special",
     "specific"
@@ -1097,7 +2206,63 @@
    "suspicion",
    "descriptive",
    "prescriptive",
-   "transcription"
+   "transcription",
+   "action",
+   "actor",
+   "active",
+   "react",
+   "create",
+   "creation",
+   "creator",
+   "nation",
+   "station",
+   "motion",
+   "lotion",
+   "section",
+   "fiction",
+   "direction",
+   "protection",
+   "collection",
+   "special",
+   "musician"
+  ]
+ },
+ "32": {
+  "pairs": [
+   [
+    "photo",
+    "photograph"
+   ],
+   [
+    "graph",
+    "graphic"
+   ],
+   [
+    "phone",
+    "telephone"
+   ],
+   [
+    "graph",
+    "paragraph"
+   ],
+   [
+    "graph",
+    "autograph"
+   ]
+  ],
+  "words": [
+   "photo",
+   "phone",
+   "graph",
+   "telephone",
+   "photograph",
+   "alphabet",
+   "graphic",
+   "paragraph",
+   "autograph",
+   "elephant",
+   "dolphin",
+   "trophy"
   ]
  }
 }
