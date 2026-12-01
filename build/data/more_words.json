@@ -3,14 +3,6 @@
   "pairs": [
    [
     "I",
-    "it"
-   ],
-   [
-    "I",
-    "in"
-   ],
-   [
-    "I",
     "is"
    ],
    [
@@ -213,10 +205,6 @@
    [
     "go",
     "got"
-   ],
-   [
-    "so",
-    "sob"
    ],
    [
     "no",
@@ -642,14 +630,6 @@
     "cute"
    ],
    [
-    "not",
-    "note"
-   ],
-   [
-    "mad",
-    "made"
-   ],
-   [
     "rid",
     "ride"
    ],
@@ -716,10 +696,6 @@
  "10": {
   "pairs": [
    [
-    "rag",
-    "rage"
-   ],
-   [
     "wag",
     "wage"
    ],
@@ -728,16 +704,8 @@
     "stage"
    ],
    [
-    "hug",
-    "huge"
-   ],
-   [
     "lack",
     "lace"
-   ],
-   [
-    "rack",
-    "race"
    ],
    [
     "slick",
@@ -1133,20 +1101,12 @@
  "15": {
   "pairs": [
    [
-    "hoping",
-    "hopping"
-   ],
-   [
     "taping",
     "tapping"
    ],
    [
     "riding",
     "ridding"
-   ],
-   [
-    "filing",
-    "filling"
    ],
    [
     "planed",
@@ -1212,22 +1172,6 @@
     "pivot"
    ],
    [
-    "even",
-    "seven"
-   ],
-   [
-    "super",
-    "supper"
-   ],
-   [
-    "diner",
-    "dinner"
-   ],
-   [
-    "later",
-    "latter"
-   ],
-   [
     "hoping",
     "hopping"
    ]
@@ -1265,10 +1209,6 @@
  },
  "17": {
   "pairs": [
-   [
-    "bugle",
-    "bubble"
-   ],
    [
     "scribe",
     "scribble"
@@ -1335,10 +1275,6 @@
     "chill"
    ],
    [
-    "mind",
-    "mint"
-   ],
-   [
     "kind",
     "kid"
    ],
@@ -1349,10 +1285,6 @@
    [
     "cold",
     "cod"
-   ],
-   [
-    "most",
-    "cost"
    ],
    [
     "host",
@@ -1401,15 +1333,6 @@
  },
  "19": {
   "pairs": [
-   [
-    "home",
-    "come"
-   ],
-   [
-    "bone",
-    "done",
-    "gone"
-   ],
    [
     "some",
     "sum"
@@ -1542,11 +1465,6 @@
  "21": {
   "pairs": [
    [
-    "do",
-    "due",
-    "dew"
-   ],
-   [
     "blew",
     "blue"
    ],
@@ -1618,20 +1536,8 @@
     "foot"
    ],
    [
-    "food",
-    "good"
-   ],
-   [
-    "heal",
-    "health"
-   ],
-   [
     "mean",
     "meant"
-   ],
-   [
-    "bead",
-    "bread"
    ],
    [
     "dream",
@@ -1755,10 +1661,6 @@
  "24": {
   "pairs": [
    [
-    "now",
-    "snow"
-   ],
-   [
     "cow",
     "crow"
    ],
@@ -1862,10 +1764,6 @@
     "wring"
    ],
    [
-    "sign",
-    "signal"
-   ],
-   [
     "climb",
     "climber"
    ]
@@ -1922,14 +1820,6 @@
    [
     "flour",
     "flower"
-   ],
-   [
-    "were",
-    "there"
-   ],
-   [
-    "are",
-    "care"
    ],
    [
     "hour",
@@ -2021,18 +1911,6 @@
  "28": {
   "pairs": [
    [
-    "then",
-    "when"
-   ],
-   [
-    "there",
-    "where"
-   ],
-   [
-    "that",
-    "what"
-   ],
-   [
     "thin",
     "this"
    ],
@@ -2093,14 +1971,6 @@
    [
     "key",
     "keys"
-   ],
-   [
-    "try",
-    "tried"
-   ],
-   [
-    "play",
-    "played"
    ],
    [
     "spy",
