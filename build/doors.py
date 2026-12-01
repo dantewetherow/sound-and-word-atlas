@@ -21,7 +21,7 @@ import html, json, re
 DOORS = [   # slug, name, (unused), in plain words, the short word in student view (None: for teachers only)
     ("progressions", "Steps", "", "Lessons in reading and spelling, in order: the legomorphic path through English spelling. Start here to learn the notation.", "Steps"),
     ("walk", "Words", "", "Look up a word and walk through it: its marks, a move at a time, and its parts.", "Words"),
-    ("parts", "Parts", "", "Prefixes, suffixes, roots and joins, each with every word that has it.", "Parts"),
+    ("parts", "Parts dictionary", "", "Prefixes, suffixes, roots and joins, each with every word that has it.", "Parts"),
     ("teachers", "For teachers", "", "To print and present, how the path lines up with programs, and the reasons and sources.", None),
 ]
 DOOR = {d[0]: d for d in DOORS}
@@ -45,7 +45,7 @@ PAGES = [
     ("index.html", None, "Home", "Welcome: Legomorphics assembling, what the site is, and the way in."),
     ("tools.html", None, "The path", "The site as eight chapters, from the first sound to words built from parts, with the teachers' shelf."),
     ("progressions.html", "progressions", "Steps", "The legomorphic path through English spelling: the steps in their bands."),
-    ("guide.html", None, "The tools along the path", "An introduction to each tool that runs through the site: the word walk, spelling, matrices, the dictionary, the marks and word studies."),
+    ("guide.html", None, "The tools along the path", "An introduction to each tool that runs through the site: the word walk, spelling, matrices, the parts dictionary, the marks and word studies."),
     ("vowels.html", "progressions", "The vowels", "B of ABC: a, e, i, o, u and y, short against long, and every vowel sound with the step where its spelling arrives."),
     ("contrasts.html", "progressions", "Consonant contrasts", "C of ABC: voiced against unvoiced, stop against flow, and where each consonant is made in the mouth."),
     ("letters.html", "progressions", "Letters, names and sounds", "Before step 1: the alphabet in the song's units, as tiles to turn over, with a sound circle under each letter."),
@@ -59,10 +59,12 @@ PAGES = [
     ("studies.html", "walk", "Word studies", "Presentations for learners: one family of words per deck, built a part at a time."),
     ("explorations.html", "walk", "Collections", "Sets of words that belong together, each with its step: wolf, wolves; write, wrote, written; this, that, these, those; contractions."),
     ("contractions.html", "walk", "Squeezed into oblivion", "Contractions: the vowel squeezed out, the apostrophe in its place: the apostrophe catastrophe."),
-    ("ablaut.html", "walk", "Ablaut", "write, wrote, written: the vowel changes to mark time, and the spelling around it does its usual jobs."),
+    ("people.html", "walk", "Wolf, woman, wife and werewolf", "A collection: the Old English words man, wif and wer, and the words they are still in."),
+    ("french.html", "walk", "Spellings from French", "A collection: ch for the sound of sh, -ique, and -et for long a."),
+    ("ablaut.html", "walk", "What’s that ablaut?", "write, wrote, written: the vowel changes to mark time, and the spelling around it does its usual jobs."),
     ("fv-grid.html", "walk", "The f and v grid", "Every f word that can turn to v, by plural, verb, adjectives and related words: clusters, gaps and breaks."),
     ("fv.html", "walk", "From f to v", "knife, knives; leaf, leaves; wolf, wolves: every f-to-v plural, half and halve, and th and s doing the same."),
-    ("parts.html", "parts", "Parts", "Prefixes, suffixes, roots and joins, each with every word that has it."),
+    ("parts.html", "parts", "Parts dictionary", "Prefixes, suffixes, roots and joins, each with every word that has it."),
     ("roots/leg.html", "parts", "*leg-: to gather", "The first root family: Greek and Latin words for gathering, choosing, reading and saying."),
     ("roots/deuk.html", "parts", "*deuk-: to lead", "A root family: produce, reduce, conduct, educate, duke and tug, with a lesson on stress."),
     ("roots/sem.html", "parts", "*sem-: one, same", "A root family: similar, simple, assemble and same, with a lesson on doubles at the front of a word."),
@@ -111,7 +113,7 @@ SHELF_PARENT = {"gym.html": "constructions.html", "ufli.html": "connections.html
 # Pages built and kept at their address, but linked from nowhere: no site map, search, door or step-page link (18 November 2026:
 # the gym, while it needs work). Take a page out of this set to list it again.
 UNLISTED = {"gym.html"}
-WORDS_PARENT = {"contractions.html": "explorations.html", "ablaut.html": "explorations.html", "fv.html": "explorations.html", "fv-grid.html": "explorations.html"}
+WORDS_PARENT = {"people.html": "explorations.html", "french.html": "explorations.html", "contractions.html": "explorations.html", "ablaut.html": "explorations.html", "fv.html": "explorations.html", "fv-grid.html": "explorations.html"}
 # Pages on the teachers' shelf that the board view still shows.
 BOARD_OK = {"constructions.html"}
 TEACHERS = {s for s, *_, w in DOORS if w is None}
@@ -373,6 +375,8 @@ def write(OUT, page, header, footer, X):
     import ablaut, contractions
     import fv                                             # from f to v (28 November 2026)
     X["coll_words"] = {"ablaut.html": ablaut.write(OUT, door_page, X), "contractions.html": contractions.write(OUT, door_page, X), "fv.html": fv.write(OUT, door_page, X)}
+    import collections_more
+    X["coll_words"]["people.html"] = collections_more.write(OUT, door_page, X)
     X["ablaut_words"] = [w for ws in X["coll_words"].values() for w in ws]
     import fv_grid; fv_grid.write(door_page)              # the f and v grid (28 November 2026)
     import path as _path; _path.write(door_page, X)        # the ABC pages and the guide to the tools (29 November 2026)
@@ -521,7 +525,7 @@ CHAPTERS = [(1, "ABC", "before step 1: the alphabet, the vowels, the consonant c
             (5, "Morphemes", "steps 13 to 15", (13, 15)),
             (6, "Longer words", "steps 16 to 29", (16, 29)),
             (7, "Families", "steps 30 to 33", (30, 33)),
-            (8, "Words built from parts", "steps 34 to 40", (34, 40))]
+            (8, "Words built from parts", "steps 34 to 41", (34, 41))]
 CHAPTER = {n: name for n, name, _, _ in CHAPTERS}
 
 
@@ -531,8 +535,8 @@ def chapter_of(step): return next(n for n, _, _, r in CHAPTERS if r and r[0] <= 
 HOME_BANDS = [   # (band, what it holds, [(href, name for teachers, name in Board view or None, one line, for teachers only)])
     ("Start here", "how the site works", [
         ("system.html", "How it fits together", None, "Sound, letter, part, word and sentence as one system.", True),
-        ("progressions.html", "The steps", None, "All 40 steps in teaching order, on one page.", False),
-        ("guide.html", "The tools along the path", None, "The word walk, spelling, matrices, the dictionary, the marks and word studies: what each is and where it lives.", False),
+        ("progressions.html", "The steps", None, "All 41 steps in teaching order, on one page.", False),
+        ("guide.html", "The tools along the path", None, "The word walk, spelling, matrices, the parts dictionary, the marks and word studies: what each is and where it lives.", False),
         ("walk.html", "Word walk", None, "Look up any word and step through its marks one at a time, then its parts.", False),
         ("lists/index.html", "Spelling lists", None, "A list for each step and word family, each with a check.", True),
         ("explorations.html", "Collections", None, "Sets of words that belong together, each with the step it hangs from.", False)]),
@@ -557,9 +561,11 @@ HOME_BANDS = [   # (band, what it holds, [(href, name for teachers, name in Boar
         ("studies/hope.html", "Hop, hope", None, "From step 9: a word study on the e at the end.", False)]),
     ("5 Morphemes", "steps 13 to 15", [
         ("steps/13.html", "Steps 13 to 15", None, "The seam, the box, and the e that drops.", False),
-        ("parts.html", "The dictionary", "Parts", "Every part: prefixes, suffixes, roots and joins, with the words that use each.", False),
-        ("ablaut.html", "Showing time", None, "A collection, read ahead from step 13: write, wrote, written.", False),
-        ("fv.html", "From f to v", None, "A collection, read ahead from step 13: knife, knives; leaf, leaves.", False)]),
+        ("parts.html", "Parts dictionary", "Parts", "Every part: prefixes, suffixes, roots and joins, with the words that use each.", False),
+        ("ablaut.html", "What&rsquo;s that ablaut?", None, "A collection, read ahead from step 13: write, wrote, written.", False),
+        ("fv.html", "From f to v", None, "A collection, read ahead from step 13: knife, knives; leaf, leaves.", False),
+        ("people.html", "Wolf, woman, wife and werewolf", None, "A collection: Old English man, wif and wer.", False),
+        ("french.html", "Spellings from French", None, "A collection: chef, unique, ballet.", False)]),
     ("6 Longer words", "steps 16 to 29", [
         ("steps/16.html", "Steps 16 to 29", None, "Longer words, weak vowels, -le, the vowel teams and their second sounds, silent letters.", False),
         ("studies.html", "Word studies", None, "Presentations for learners: one word family per deck.", False)]),
@@ -568,8 +574,8 @@ HOME_BANDS = [   # (band, what it holds, [(href, name for teachers, name in Boar
         ("derivations.html", "Word families", None, "The root families, grouped by kind of action, with word sums and a matrix for each.", False),
         ("contractions.html", "Contractions", None, "From step 30: the vowel squeezed out, the apostrophe in its place.", False),
         ("surprising.html", "Surprising connections", None, "Words from one root that no longer look related.", False)]),
-    ("8 Words built from parts", "steps 34 to 40", [
-        ("steps/34.html", "Steps 34 to 40", None, "Prefixes that keep or change their spelling, the suffixes, ti, ci and si, and ph, ch and ps.", False)]),
+    ("8 Words built from parts", "steps 34 to 41", [
+        ("steps/34.html", "Steps 34 to 41", None, "Prefixes that keep or change their spelling, the suffixes, ti, ci and si, ph, ch and ps, and ough.", False)]),
     ("Sentences", "words working together", [
         ("gym.html", "Sentence gym", "Gym", "Build sentences from each step&rsquo;s words.", False)]),
     ("For teachers", "to print, present and look up", [
@@ -706,14 +712,14 @@ def door_label(d):
 
 # Where a page sits (29 November 2026): the path in order, and the pages that are jump-offs from a step or a chapter.
 PATH = (["tools.html", "guide.html", "letters.html", "vowels.html", "contrasts.html"]
-        + [f"steps/{n:02d}.html" for n in range(1, 41)] + ["derivations.html"])
+        + [f"steps/{n:02d}.html" for n in range(1, 42)] + ["derivations.html"])
 PATH_NAME = {"tools.html": "The path", "guide.html": "The tools", "progressions.html": "The steps", "derivations.html": "Word families",
              "letters.html": "A: the alphabet", "vowels.html": "B: the vowels", "contrasts.html": "C: consonant contrasts"}
 # a jump-off: the step it comes from (a number), or the page it sits behind
 JUMPS = {"silent-e.html": 9, "syllables.html": 16, "studies/hope.html": 9, "fv.html": 28, "fv-grid.html": "fv.html", "studies/fv.html": 13,
          "studies/voice.html": "contrasts.html", "teams.html": 5, "word-drill.html": "progressions.html", "spelling-drill.html": "progressions.html", "placement.html": "progressions.html", "tracker.html": "progressions.html", "notations.html": "guide.html", "system.html": "tools.html", "progressions.html": "tools.html",
          "walk.html": "guide.html", "lists/index.html": "guide.html", "studies/phonesthemes.html": 6, "studies/protect.html": 13, "studies/education.html": 15,
-         "studies/sign.html": 27, "studies/form.html": 34, "studies/spek.html": 36, "studies/leg.html": 35, "studies/per.html": 36, "ablaut.html": 27, "parts.html": 13, "contractions.html": 30, "surprising.html": "derivations.html",
+         "studies/sign.html": 27, "studies/form.html": 34, "studies/spek.html": 36, "studies/leg.html": 35, "studies/per.html": 36, "ablaut.html": 27, "people.html": 28, "french.html": 41, "parts.html": 13, "contractions.html": 30, "surprising.html": "derivations.html",
          "studies.html": "guide.html", "explorations.html": "tools.html", "about.html": "system.html"}
 
 

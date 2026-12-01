@@ -1,5 +1,5 @@
 {
- "intro": "The legomorphic path has forty steps in nine bands. Each mark enters with the first word that needs it, and the verb kernel runs through every band. The orientation map shows the same route with each word's letters in colour.",
+ "intro": "The legomorphic path has forty-one steps in ten bands. Each mark enters with the first word that needs it, and the verb kernel runs through every band. The orientation map shows the same route with each word's letters in colour.",
  "bands": [
   {
    "name": "Sounds and syllables",
@@ -84,6 +84,12 @@
     38,
     39,
     40
+   ]
+  },
+  {
+   "name": "One more unit",
+   "steps": [
+    41
    ]
   }
  ],
@@ -475,8 +481,8 @@
    "n": 16,
    "title": "Open and closed in longer words",
    "band": "Single vowels",
-   "words_md": "one part, long: *tiger, paper, open, robot*; one part, short: *seven, lemon, robin*; two parts: *music, basic, today, around*; contrast *even/seven, diner/dinner, super/supper, later/latter*",
-   "marks": "none. A long first vowel has its long mark and no vault. A short one takes the consonant into its syllable (*sev·en*). A weak one stays bare; step 17 is given to it. Where a suffix took a dropped *e*'s place, its vowel sends the vault: *mus(e) + ic*",
+   "words_md": "one part, long: *tiger, paper, robot, super, later*; one part, short: *robin, visit, habit, cabin*; two parts: *music, basic*; contrast *even/seven, diner/dinner, super/supper, later/latter*",
+   "marks": "none. A long first vowel has its long mark and no vault. A short one takes the consonant into its syllable (*sev·en*). A weak one stays bare, as in the contrast *even* and *seven*; step 17 is given to it. Where a suffix took a dropped *e*'s place, its vowel sends the vault: *mus(e) + ic*",
    "kernel_md": "none",
    "carney": "In a vowel-consonant-vowel run the first vowel is often short, and hard to predict without stress, p. 275; open syllables, p. 134",
    "move": "Try the first vowel long, then short, then weak. Keep the one that makes a word you know, then mark it.",
@@ -484,15 +490,15 @@
    "words": [
     "tiger",
     "paper",
-    "open",
     "robot",
-    "seven",
-    "lemon",
+    "super",
+    "later",
     "robin",
+    "visit",
+    "habit",
+    "cabin",
     "music",
-    "basic",
-    "today",
-    "around"
+    "basic"
    ],
    "contrast_md": "*even/seven, diner/dinner, super/supper, later/latter*"
   },
@@ -500,7 +506,7 @@
    "n": 17,
    "title": "A weak vowel in a two-syllable word",
    "band": "Single vowels",
-   "words_md": "the second vowel weak: *human, bacon, moment, model, planet, ticket, pilot, silent, lesson, happen*; the first vowel weak: *away, ago, upon*; contrast *go/ago, way/away, lesson/lessen, medal/metal, pedal/petal*",
+   "words_md": "the second vowel weak: *open, seven, lemon, human, bacon, moment, model, planet, ticket, pilot, silent, lesson, happen*; the first vowel weak: *away, ago, upon, today*; contrast *go/ago, way/away, lesson/lessen, medal/metal, pedal/petal*",
    "marks": "the schwa: a small ə over a vowel said weakly. The vowel stays bare, with no long mark and no short mark",
    "kernel_md": "none",
    "carney": "No vowel letter stands for the weak vowel alone, p. 203",
@@ -509,6 +515,9 @@
    ],
    "parts_why": "A weak vowel alone in its syllable, as *away* and *ago*.",
    "words": [
+    "open",
+    "seven",
+    "lemon",
     "human",
     "bacon",
     "moment",
@@ -521,7 +530,8 @@
     "happen",
     "away",
     "ago",
-    "upon"
+    "upon",
+    "today"
    ],
    "contrast_md": "*go/ago, way/away, lesson/lessen, medal/metal, pedal/petal*"
   },
@@ -1011,7 +1021,7 @@
    "n": 38,
    "title": "-al, -ic, -ary, -ent and -ance",
    "band": "Words built from parts",
-   "words_md": "-al and -ic: *formal, normal, medical, logical, artistic, harmonic*; -ary: *legendary*; -ent, -ant, -ence, -ance: *intelligent, significant, ignorance, experience*; contrast *form/formal, logic/logical, artist/artistic, legend/legendary, ignorant/ignorance, intelligent/intelligence*",
+   "words_md": "-al and -ic: *formal, normal, medical, logical, artistic, harmonic*; -ary: *ordinary, legendary*; -ent, -ant, -ence, -ance: *intelligent, significant, ignorance, experience*; contrast *form/formal, logic/logical, artist/artistic, legend/legendary, ignorant/ignorance, intelligent/intelligence*",
    "marks": "none: the seam before the suffix. The suffix vowel is weak, so it takes the schwa",
    "kernel_md": "none",
    "carney": "*-al* as an adjective ending, p. 207; *-ance* and *-ence*, *-ant* and *-ent*, p. 422; *-ary*, p. 431",
@@ -1029,6 +1039,7 @@
     "logical",
     "artistic",
     "harmonic",
+    "ordinary",
     "legendary",
     "intelligent",
     "significant",
@@ -1106,6 +1117,29 @@
     "type"
    ],
    "contrast_md": "*photograph/autograph/paragraph, biology/geology/ecology, microscope/telescope/periscope, telephone/telescope/telegraph*"
+  },
+  {
+   "n": 41,
+   "title": "ough and augh",
+   "band": "One more unit",
+   "words_md": "the vowel of saw: *thought, bought, brought, fought, caught, taught, daughter*; long o: *though, dough*; the vowel of moon: *through*; two syllables: *thorough*; contrast *though/through/thought, through/thorough, bought/brought, taught/caught*",
+   "marks": "none: *ough* and *augh* are each one vowel unit, with one sound circle",
+   "kernel_md": "none",
+   "carney": "*ough* as one unit in *fought*, p. 68; *bought, brought, fought, thought* and *caught, daughter, taught*, p. 184",
+   "words": [
+    "thought",
+    "bought",
+    "brought",
+    "fought",
+    "caught",
+    "taught",
+    "daughter",
+    "though",
+    "dough",
+    "through",
+    "thorough"
+   ],
+   "contrast_md": "*though/through/thought, through/thorough, bought/brought, taught/caught*"
   }
  ],
  "carney_intro": "Edward Carney's *A Survey of English Spelling* (Routledge, 1994) describes every unit on the path, and the path leans on it from the first step to the last. The pages are Carney's printed pages; a sound named on its own is the start of his section on that sound. How a phonics program lines up with the path is in a crosswalk, a separate PDF for each program. The first is for UFLI Foundations.",
@@ -1117,5 +1151,5 @@
   "The black bond bar enters the map's key at step 27, but *qu* (step 4), *wh* (step 5) and *ng* (step 13) already take it on the cards and in the appendix. The key could name it at step 5.",
   "The pointer pill at step 31 is a proposed mark, not a decided one."
  ],
- "note_16_32": "Steps 16 to 32 were added as a draft on 15 October 2026. On 1 December 2026 the path grew to forty steps: the weak vowel took steps 17 and 18, more units with a silent letter took step 28, and words built from parts took steps 34 to 40. The step numbers below are the new ones.\nThese counts were made on the thirty-two-step path and haven't been run again. With the same script and assumptions as the table for the Early Literacy Profile (Central Okanagan) (ELP), 144 of the 148 ELP words were readable by step 29. *Of, laugh, pretty* and *people* stayed one-offs; *laugh* now has a place at step 28. In adult text (wordfreq, top 6,000 words), the share of running words readable on the path rose from about 46% at step 15 to about 70% at step 29."
+ "note_16_32": "Steps 16 to 32 were added as a draft on 15 October 2026. On 1 December 2026 the path grew to forty steps: the weak vowel took steps 17 and 18, more units with a silent letter took step 28, and words built from parts took steps 34 to 40. Step 41, ough and augh, was added the same day. The step numbers below are the new ones.\nThese counts were made on the thirty-two-step path and haven't been run again. With the same script and assumptions as the table for the Early Literacy Profile (Central Okanagan) (ELP), 144 of the 148 ELP words were readable by step 29. *Of, laugh, pretty* and *people* stayed one-offs; *laugh* now has a place at step 28. In adult text (wordfreq, top 6,000 words), the share of running words readable on the path rose from about 46% at step 15 to about 70% at step 29."
 }

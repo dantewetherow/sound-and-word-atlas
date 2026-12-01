@@ -181,7 +181,7 @@ L.append(S(13, "A suffix joins at the seam and the base keeps its spelling: <b>g
     ["Learners who spell <i>jumped</i> as <i>jumpt</i> are spelling the sound. The seam shows the suffix: one spelling, "
      "three sounds (Carney, pp. 18&ndash;19).",
      "The check ends with <i>hopping</i>: a short word doubles its last letter before the suffix. That is step 14."],
-    more_links=[("Step 14", "steps/14.html", "the box blocks the vault"), ("Parts", "parts.html", "the suffixes")]))
+    more_links=[("Step 14", "steps/14.html", "the box blocks the vault"), ("Parts dictionary", "parts.html", "the suffixes")]))
 
 L.append(S(14, "Two consonants between vowels block the vault, so the first vowel stays short. A short word doubles its last consonant to build the block: <b>get</b>, <b>getting</b>.",
     [("spelling", "spell + ing", "We have spelling today."), ("getting", "get + t + ing", "It is getting late."), ("helped", "help + ed", "She helped me."),
@@ -429,7 +429,7 @@ L.append(S(36, "A base from Latin keeps its spelling through its family (Watkins
     ["If <i>-tion</i> is spelled as one suffix, the base cannot be seen. With <i>-ion</i>, <i>action</i> is <i>act</i> + <i>ion</i> and "
      "the t was there all along.",
      "The check ends with <i>actual</i>, where the t of act spells /ch/: the base keeps its spelling, not its sound."],
-    more_links=[("Parts", "parts.html#lessons", "it&rsquo;s -ion, not -tion"), ("The *deuk- family", "roots/deuk.html", "produce, production")]))
+    more_links=[("Parts dictionary", "parts.html#lessons", "it&rsquo;s -ion, not -tion"), ("The *deuk- family", "roots/deuk.html", "produce, production")]))
 
 L.append(S(37, "Four suffixes join at a seam: <b>narr + ate</b>, <b>collect + or</b>, <b>protect + ive</b>, <b>lect + ure</b>. An e drops before a suffix that starts with a vowel.",
     [("educate", "e + duc + ate", "Schools educate children."), ("narrate", "narr + ate", "She will narrate the film."), ("collector", "col + lect + or", "He is a stamp collector."),
@@ -512,6 +512,19 @@ def F(slug, principle, words, contrast, build, use, check, notes):
         "desc": f"A spelling list for the {R['root']} family: " + ", ".join(w for w, _ in words) + ".",
     }
 
+
+L.append(S(41, "The letters <b>ough</b> and <b>augh</b> are each one unit. The unit spells one vowel sound, and the word tells you which: <b>thought</b>, <b>though</b>, <b>through</b>.",
+    [("thought", "", "I thought about it."), ("bought", "", "We bought some bread."), ("brought", "", "She brought her lunch."), ("fought", "", "The cats fought over a toy."),
+     ("caught", "", "He caught the ball."), ("taught", "", "My aunt taught me to swim."), ("daughter", "", "Her daughter is six."), ("though", "", "It was fun, though it rained."),
+     ("through", "", "Walk through the gate."), ("thorough", "", "Do a thorough job.")],
+    ("One letter more each time, and a new sound each time.", [("though", "though", ""), ("through", "through", ""), ("thought", "thought", ""), ("thorough", "thorough", "")]),
+    ["th + ough", "th + ough + t", "th + r + ough", "b + ough + t", "c + augh + t", "t + augh + t"],
+    [("I", "thought or though", "it was Friday."), ("We walked", "through or thorough", "the park."), ("She", "bought or brought", "a gift at the store."), ("He", "caught or taught", "a cold.")],
+    [("ough + t", "ought"), ("s + ough + t", "sought"), ("d + ough", "dough"), ("t + ough", "tough")],
+    ["Carney treats <i>ough</i> as one unit in <i>fought</i> (p. 68). He lists <i>bought</i>, <i>brought</i>, <i>fought</i> and <i>thought</i> with <i>caught</i>, <i>daughter</i> and <i>taught</i> (p. 184).",
+     "A sentence to read and to write, from Dante Wetherow: <i>I thought it through, and though it was tough, I was thorough.</i>",
+     "The check ends with <i>tough</i>: there the unit is <i>ou</i>, and <i>gh</i> spells /f/, as at <a href=\"../steps/28.html\">step 28</a>."],
+    build_h="Build it from its units", more_links=[("Step 28", "steps/28.html", "gh for /f/: laugh, rough, tough")]))
 
 L.append(F("leg", "One root, three spellings: <b>leg</b> (<i>legend</i>), <b>lect</b> (<i>collect</i>) and <b>lig</b> (<i>eligible</i>). Each means to gather, to choose or to read.",
     [("legend", "We read a legend about a dragon."), ("legible", "Make your writing legible."), ("collect", "I collect stamps."), ("select", "Select a book."),

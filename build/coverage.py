@@ -18,7 +18,7 @@ How a word gets its place:
 The Roll and Read first appearances were collected from UFLI's Roll and Read pages for lessons 13 to 128 (12 November
 2026) and are kept in data/ufli_first.json for the words this page uses.
 
-Pacing: the path has 40 steps and UFLI 128 lessons, and neither says how long a step or a lesson takes, so the two are
+Pacing: the path has 41 steps and UFLI 128 lessons, and neither says how long a step or a lesson takes, so the two are
 compared at checkpoints where they have taught the same thing (CHECKPOINTS), and across the whole sequence as a share
 of its length."""
 import json, pathlib, re
@@ -48,7 +48,7 @@ UNITS = {
     "ay": (11, 84), "ai": (22, 84), "ee": (11, 85), "ea": (22, 85), "ey": (22, 114), "oa": (22, 86), "oe": (22, 86),
     "ow": (22, 86), "ie": (22, 87), "igh": (11, 87), "oo": (23, 90), "ew": (23, 91), "ue": (23, 91), "ui": (23, 91),
     "ou": (26, 96), "au": (25, 93), "aw": (25, 93), "al": (25, None), "oi": (26, 95), "oy": (26, 95), "eigh": (22, 114),
-    "ough": (None, 116), "augh": (None, 116), "eo": (None, None), "ei": (None, None), "uy": (None, None),
+    "ough": (41, 116), "augh": (41, 116), "eo": (None, None), "ei": (None, None), "uy": (None, None),
     # r-controlled
     "ar": (12, 77), "or": (12, 78), "ore": (29, 78), "er": (12, 80), "ir": (12, 81), "ur": (12, 81), "ear": (29, 113),
     "air": (29, 112), "are": (29, 112), "ere": (29, 112), "our": (29, None), "eir": (29, None), "oor": (29, None), "our_": (29, None),

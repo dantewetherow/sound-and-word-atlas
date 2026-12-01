@@ -1,7 +1,7 @@
 """The lesson matrix, the ABC pages and the guide to the site's tools (29 November 2026).
 
 Dante, after the site became a path of seven chapters: chapter 1 is ABC (A the alphabet, B the vowels, C the consonant
-contrasts); contrasts and clusters organize everything; the 40 steps are the rows of one lesson matrix, and the columns
+contrasts); contrasts and clusters organize everything; the 41 steps are the rows of one lesson matrix, and the columns
 are what goes with each step: its contrast, a word study, a spelling list, a family with its matrix, an exploration,
 and teaching notes. A cell with nothing in it yet says so in Details, so the gaps can be seen and filled a few at a
 time. Each tool that runs through the site (the word walk, spelling, matrices, the dictionary of parts, the marks, word
@@ -37,11 +37,13 @@ FAMILY = {9: [("skribh", "scribe, script")], 12: [("ar", "art, arm")], 13: [("st
 COLLECTIONS = [
     ("lists/phonesthemes.html", "Phonesthemes", "Words that share a first cluster and a kind of meaning: <i>gl</i> in <i>glow</i>, <i>gleam</i>, <i>glitter</i>.", 6, []),
     ("lists/say-pay-lay.html", "say, pay, lay", "<i>said</i>, <i>paid</i>, <i>laid</i>: three words that turn ay to ai before d.", 24, [11, 22]),
-    ("ablaut.html", "Showing time: write, wrote, written", "The vowel changes to mark time: <i>sing</i>, <i>sang</i>, <i>sung</i>; <i>drive</i>, <i>drove</i>, <i>driven</i>.", 27, [13, 17]),
+    ("ablaut.html", "What&rsquo;s that ablaut?", "The vowel changes to mark time: <i>sing</i>, <i>sang</i>, <i>sung</i>; <i>drive</i>, <i>drove</i>, <i>driven</i>.", 27, [13, 17]),
     ("fv.html", "From f to v", "<i>wolf</i>, <i>wolves</i>; <i>wife</i>, <i>wives</i>; <i>knife</i>, <i>knives</i>; <i>leaf</i>, <i>leaves</i>; <i>half</i>, <i>halves</i>.", 28, [13, 22, 27]),
+    ("people.html", "Wolf, woman, wife and werewolf", "Old English <i>man</i>, <i>wif</i> and <i>wer</i>, and the words they are still in.", 28, [13, 21]),
     ("contractions.html", "Contractions", "Two words join: the vowel is squeezed out and the apostrophe takes its place.", 30, []),
     ("lists/this-that-then.html", "this, that, these, those, then, there", "A closed set of words that point, all starting with th.", 31, [5, 9]),
     ("surprising.html", "Surprising connections", "Words from one root that no longer look related.", 36, []),
+    ("french.html", "Spellings from French", "<i>chef</i>, <i>machine</i>; <i>unique</i>, <i>antique</i>; <i>ballet</i>, <i>bouquet</i>.", 41, [5]),
 ]
 TOOLS = {5: [("teams.html", "Letter teams")], 11: [("teams.html", "Letter teams")]}     # not collections, but in the same column
 EXPLORE = {}
@@ -51,7 +53,7 @@ for _h, _n, _l, _at, _fwd in COLLECTIONS:
 for _s, _v in TOOLS.items(): EXPLORE.setdefault(_s, []).extend(_v)
 NOTES = {9: [("silent-e.html", "Silent e")], 16: [("syllables.html", "Where a syllable swoop ends")]}
 SPELL = {1: "open-or-closed", 15: "the-e-drops", 31: "this-that-then"}       # a step whose list has a name of its own
-COLS = [("Contrast or cluster", False), ("Word study", False), ("Spelling", False), ("Family and matrix", False),
+COLS = [("Contrasts", False), ("Word study", False), ("Spelling", False), ("Family and matrix", False),
         ("Collections", False), ("Teaching notes", True)]
 
 
@@ -77,7 +79,7 @@ def _contrast(s, MORE, md):
 
 
 def matrix(STEPS, MORE, md, slugs, chapters):
-    """The lesson matrix for the path page: ABC and the 40 steps down the side, what goes with each across."""
+    """The lesson matrix for the path page: ABC and the 41 steps down the side, what goes with each across."""
     gap = '<span class="lm-gap t-only">to build</span>'
     def row(key, href, name, cells):
         tds = "".join(f'<td class="{"t-only" if t else ""}" data-col="{html.escape(c)}">{x or gap}</td>' for (c, t), x in zip(COLS, cells))
@@ -115,7 +117,7 @@ def start_band():
     tiles = [("guide.html#walk", "Word walk", "Tap any marked word and step through its marks, then its parts."),
              ("guide.html#spelling", "Spelling", "A list and a check for each step and each family."),
              ("art-and-science.html", "Sums, flows and matrices", "How parts, word sums, families and word flows work."),
-             ("guide.html#dictionary", "The dictionary", "Every prefix, suffix and root, with the words that use it."),
+             ("guide.html#dictionary", "Parts dictionary", "Every prefix, suffix and root, with the words that use it."),
              ("guide.html#marks", "The marks", "Each mark in the notation, shown on one word."),
              ("guide.html#studies", "Word studies", "Presentations for learners, one for a step or a family.")]
     t = "".join(f'<a class="door-tile" href="{h}"><span class="dn">{n}</span><span class="pw">{l}</span></a>' for h, n, l in tiles)
@@ -273,10 +275,10 @@ def write(door_page, X):
                     "Tap parts along the arrows to build a word. The page writes the word sum and says whether the word is in the family. Right to left reads the word back from its last part.",
                     "On each family page, under Family and matrix in the lesson matrix. A word&rsquo;s walk links to its family.",
                     "art-and-science.html", "How sums, flows and matrices work")
-              + sec("dictionary", "The dictionary", "The dictionary holds every part: prefixes, suffixes, roots and joins. Each part gathers all the words that use it.",
+              + sec("dictionary", "Parts dictionary", "The parts dictionary holds every part: prefixes, suffixes, roots and joins. Each part gathers all the words that use it.",
                     "Type a part or a word to find it. The parts are sorted by kind: prefixes, suffixes, roots, bases and joins. Open a part for its meaning and its words.",
                     "From the parts under any word walk, from Affixes and roots on a step, and from every word sum in a family.",
-                    "parts.html", "Open the dictionary")
+                    "parts.html", "Open the parts dictionary")
               + sec("marks", "The marks", "The notation has a small set of marks. Each is drawn alone on one word, with what it tells a reader.",
                     "Read them in order, or look one up when it first appears on a step.",
                     "Each step lists its new marks in the notes beside its words.",

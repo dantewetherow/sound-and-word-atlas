@@ -48,7 +48,7 @@ JOINS = [
      "Etymonline gives these forms under each prefix. The doubled letter near the front of a word often marks this join.", None, None),
     ("e-added", "A silent e is added", "<i>Done</i> is do + n and <i>gone</i> is go + n. The <i>n</i> is the past participle ending, "
      "as in <i>seen</i> and <i>known</i>. The spelling adds a silent <i>e</i>, left from the 1500s, when printers added final e "
-     "to most words (Scragg, p. 80).", "ablaut.html", "Showing time"),
+     "to most words (Scragg, p. 80).", "ablaut.html", "What&rsquo;s that ablaut?"),
     ("f-to-v", "f turns to v", "A few words that end in <i>f</i> or <i>fe</i> write <i>v</i> before <i>-es</i>, as they are said.", None, None),
 ]
 
@@ -393,7 +393,7 @@ def write(OUT, door_page, X):
     fams += '<a class="dtile" href="explorations.html#note-family"><b>note</b><span>note, notate, notation</span></a>'
     n_sum = sum(1 for w in words if not marked(w))
     body = f"""<section class="hero door-hero"><div class="wrap">
-<h1>Parts</h1>
+<h1>Parts dictionary</h1>
 <p class="lead t-only">A dictionary files words by their first letter, which scatters a part across the alphabet. Here each part gathers its words, wherever it sits in them, so the meaning they share shows.</p>
 <form class="pfilter" role="search" autocomplete="off" hidden><label class="sr" for="pf">Find a part or a word</label>
 <input id="pf" type="search" placeholder="Find a part or a word: ion, re, happy" spellcheck="false" autocapitalize="off"><span class="pcount" aria-live="polite"></span></form>
@@ -415,7 +415,7 @@ def write(OUT, door_page, X):
 {X["uc"]("the parts come from the words analysed so far: the path, the grade 3 word sums and the first families. Next: more families, starting with <i>accommodate</i> and the prefix <i>com-</i>, and a search by where a part sits in the word.")}
 </div></section>
 {PARTS_JS}{pop_js()}{__import__("matrix").JS}"""
-    door_page("parts", "Parts · Sounds and Words, Assembled", "Every analysed word, gathered by the parts it is built from.", body)
+    door_page("parts", "Parts dictionary · Sounds and Words, Assembled", "Every analysed word, gathered by the parts it is built from.", body)
 
     # for the Words layer: each word's sum, part by part, and for the search: every part
     sums = {}

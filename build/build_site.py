@@ -487,7 +487,7 @@ home_body = f"""{header(0, home=True)}
 {footer(0)}""", 0, "Every tool on the site in bands, from the alphabet and letter teams to word families, word studies and the teachers' shelf."), encoding="utf-8")
 if STANDALONE:
     home = page("Sounds and Words, Assembled", home_body, 0,
-                "The legomorphic path through English spelling, for teachers: 40 steps, with every word marked in Legomorphic Notation.")
+                "The legomorphic path through English spelling, for teachers: 41 steps, with every word marked in Legomorphic Notation.")
 else:
     home = home_head + home_body
 (OUT / "index.html").write_text(home, encoding="utf-8")

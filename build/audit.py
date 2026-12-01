@@ -36,6 +36,8 @@ RHET = [
 ]
 STEP_TITLES = sorted((s["title"] for s in json.loads((pathlib.Path(__file__).resolve().parent / "data" / "route.json").read_text(encoding="utf-8"))["steps"]
                       if "title" in s), key=len, reverse=True) if (pathlib.Path(__file__).resolve().parent / "data" / "route.json").exists() else []
+# Dante's own pun, asked back on 1 December 2026 so the misspelling catches the eye: it stays.
+HEAD_OK = re.compile(r"^what(&rsquo;|’|')?s that ablaut\?$", re.I)
 SLOGAN_HEAD = re.compile(r"(\?$|^(the|a|an) \w+ (does|did) it|again$|^what(&rsquo;|’|')?s that|^take the .* away|^where the rule stops)", re.I)
 
 
@@ -52,7 +54,7 @@ def audit_page(path):
             if sec: sec.decompose()
     for h in main.find_all(["h1", "h2", "h3"]):
         t = h.get_text(" ", strip=True)
-        if SLOGAN_HEAD.search(t): out.append(("Q", t, "describe what is under the heading"))
+        if SLOGAN_HEAD.search(t) and not HEAD_OK.search(t): out.append(("Q", t, "describe what is under the heading"))
         for pat, note in RHET:
             if re.search(pat, t, re.I): out.append(("R", t, note))
     for el in main.find_all(["p", "li", "td", "dd", "figcaption"]):

@@ -159,7 +159,7 @@ def write(OUT, page, header, footer, svg_of, LW):
 <section class="about" id="histories" aria-labelledby="wh-h"><div class="wrap prose">
 <h2 id="wh-h">Words and their histories</h2>
 <ul class="credits">
-<li><b>Douglas Harper</b>, <a href="https://www.etymonline.com/">Online Etymology Dictionary</a>. The histories behind <a href="parts.html">Parts</a>: every word in a family links to its entry.</li>
+<li><b>Douglas Harper</b>, <a href="https://www.etymonline.com/">Online Etymology Dictionary</a>. The histories behind the <a href="parts.html">Parts dictionary</a>: every word in a family links to its entry.</li>
 <li><b>Calvert Watkins</b>, <i>The American Heritage Dictionary of Indo-European Roots</i>, 3rd ed. (Houghton Mifflin Harcourt, 2011). The later edition. The family pages were checked against the 1985 edition below, not this one.</li>
 <li><b>Calvert Watkins</b>, ed., <i>The American Heritage Dictionary of Indo-European Roots</i> (Houghton Mifflin, 1985). The main source for the roots behind the word families: each root&rsquo;s meaning, its forms in Latin, Greek and Old English, and the English words it gives. Cited on the family pages as Watkins 1985.</li>
 <li><b>The Linguistics Research Center</b>, University of Texas at Austin, <a href="https://lrc.la.utexas.edu/lex">Indo-European Lexicon</a>, which follows <b>Julius Pokorny</b>, <i>Indogermanisches etymologisches W&ouml;rterbuch</i> (1959). The English, Latin and Greek words from each root, as on the <a href="roots/leg.html">*leg-</a> and <a href="roots/hap.html">hap</a> pages.</li>

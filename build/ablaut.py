@@ -102,7 +102,8 @@ def write(OUT, door_page, X):
         secs.append(f'<section class="about"><div class="wrap"><h2>{h}</h2><p class="sub t-only">{sub}</p><div class="ab-rows">{r}</div></div></section>')
     body = f"""<section class="hero"><div class="wrap">
 <p class="eyebrow t-only"><a href="explorations.html">Collections</a></p>
-<h1>Ablaut: the vowel marks the time</h1>
+<h1>What&rsquo;s that ablaut?</h1>
+<p class="lead"><i>write</i>, <i>wrote</i>, <i>written</i></p>
 <p class="lead">Ablaut is a change of the vowel inside a word to mark time: <i>write</i>, <i>wrote</i>, <i>written</i>. The consonants stay the same and the vowel changes. Verbs that work this way are called strong verbs. Their system goes back to Proto-Indo-European. The <i>-ed</i> ending developed later (<a href="https://en.wikipedia.org/wiki/Germanic_strong_verb">Wikipedia, Germanic strong verb</a>).</p>
 </div></section>
 <section class="about" id="write"><div class="wrap">
@@ -120,5 +121,5 @@ def write(OUT, door_page, X):
 <p>The <i>-en</i> takes a seam, as it does in <i>been</i> (<i>be + en</i>), <i>driven</i> and <i>awaken</i>. Some of these pairs are also on <a href="lists/apart.html#new-knew">Spelled apart</a>: <i>knew</i> and <i>new</i>, <i>blew</i> and <i>blue</i>. Every word here can be looked up in <a href="walk.html">Words</a>.</p>
 {X["uc"]("the first page for a presentation on ablaut, since 13 November 2026. Next: a spelling list on the pattern, and the animated deck once the page reads right.")}
 </div></section>"""
-    door_page("ablaut", "Ablaut · Sounds and Words, Assembled", "write, wrote, written: the vowel changes to mark time, and the spelling around it does its usual jobs.", body)
+    door_page("ablaut", "What’s that ablaut? · Sounds and Words, Assembled", "write, wrote, written: the vowel changes to mark time, and the spelling around it does its usual jobs.", body)
     return sorted({w for w, *_ in CORE} | {w for _, _, rows in SETS for row in rows for w, _ in row})
