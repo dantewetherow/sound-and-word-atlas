@@ -160,7 +160,7 @@ PART_CODES = {
     "mode": "c.m l.o c.d e>", "note": "c.n l.o c.t e>", "-ate": "l.a c.t e>", "-ize": "l.i c.z e>",
     "duce": "c.d l.u c.c e> ; nudge 3>2", "-ance": "b.a c.n c.c e0 ; nudge 3>2", "-ence": "b.e c.n c.c e0 ; nudge 3>2",
     "-er": "r.er", "-or": "r.or", "-ar": "r.ar", "per-": "c.p r.er",
-    "-s": "c.s", "-es": "e0 c.s", "-ed": "e0 c.d", "-ing": "s.i k.ng",
+    "-s": "c.s", "-es": "b.e c.s ; schwa 0", "-ed": "e0 c.d", "-ing": "s.i k.ng",
     "a-": "b.a", "-able": "b.a | c.b le", "-ible": "b.i | c.b le", "ple": "c.p le", "-y": "b.y", "-ly": "c.l b.y",
     "graph": "c.gr s.a k.ph", "phone": "k.ph l.o c.n e>", "morph": "c.m r.or k.ph",
     "-ive": "s.i c.v e0",                                         # as give and live (step 8)

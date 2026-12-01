@@ -176,6 +176,7 @@ def forms(w, parts):
     drop = lambda p: p[:-1] + "(e)" if p.endswith("e") else p
     cy = re.search(r"[^aeiou]y$", w)
     if re.search(r"(s|x|z|ch|sh)$", w): out.append((w + "es", parts + ["-es"]))
+    elif re.search(r"[cgsz]e$", w): out.append((w + "s", head + [drop(last), "-es"]))     # scienc(e) + es: the e of -es is said (30 November 2026, Dante)
     elif cy: out.append((w[:-1] + "ies", head + [last + ">i", "-es"]))
     else: out.append((w + "s", parts + ["-s"]))
     if w.endswith("e"):

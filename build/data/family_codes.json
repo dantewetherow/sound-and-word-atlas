@@ -387,7 +387,7 @@
 "spies": "c.sp l.i + e0 c.s",
 "spying": "c.sp l.y + | s.i k.ng",
 "spice": "c.sp l.i c.c e> ; nudge 3>2",
-"spices": "c.sp l.i | c.c b.e + c.s ; nudge 3>2 ; schwa 3",
+"spices": "c.sp l.i | c.c + b.e c.s ; nudge 3>2 ; schwa 3",
 "spicy": "c.sp l.i | c.c + b.y ; vault 3>1 ; nudge 3>2 ; says 3 ee",
 "comprehend": "c.c s.o c.m + | c.pr b.e + | c.h s.e c.nd ; schwa 4",
 "comprehends": "c.c s.o c.m + | c.pr b.e + | c.h s.e c.nd + c.s ; schwa 4",

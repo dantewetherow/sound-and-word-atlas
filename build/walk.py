@@ -354,7 +354,16 @@ def step_stages(LW, parts, can_draw, drawing, part_code, walk_stage, F=80.0):
                 return m.group(0).replace("<text ", '<text class="jo" style="animation-delay:2.2s" ', 1) if idx[0] - 1 in strike else m.group(0)
             g_all = re.sub(r'<text x="[\d.]+" y="[\d.]+" fill="[^"]+">', tag_e, g_all)
             # the e's marks stay: the ending's vowel lands where the e was and takes over its job (the vault to i in
-            # describing; in scribbler, the vault the box still blocks)
+            # describing; in scribbler, the vault the box still blocks). Where the e sent no vault (science: it only
+            # nudged the c), its cone goes, since the ending's vowel is said: scienc(e) + es keeps the nudge, not the cone.
+            ex_ = allx[strike[0]]
+            vaults = [d for d in re.findall(r'<path d="([^"]+)"[^>]*stroke="var\(--modal\)"', g_all) if " C" in d]   # a vault arcs (C); a nudge dips (Q)
+            sends = any(abs(float(x) - ex_) < 0.35 * F for d_ in vaults for x in re.findall(r'(?<![\d.])(\d+\.?\d*)(?= [\d.]+)', d_)[:1] + re.findall(r'(\d+\.?\d*) [\d.]+$', d_.strip()))
+            if not sends:
+                def cone(m):
+                    cx = float(re.search(r'cx="([\d.]+)"', m.group(0)).group(1))
+                    return m.group(0).replace(m.group(1), m.group(1) + ' class="jo" style="animation-delay:2.2s"', 1) if abs(cx - ex_) < 0.45 * F else m.group(0)
+                g_all = re.sub(r'(<(?:circle|ellipse))(?![^>]*class=)[^>]*stroke="var\(--soft\)"[^>]*/>', cone, g_all)
         if strike and (rep or (src and k == 1)):             # struck letters that go: they fade out
             idx = [0]
             def tag(m):

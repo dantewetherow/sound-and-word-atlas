@@ -1932,7 +1932,7 @@ SPEK_CLUSTERS = [
      "note": "<i>Spice</i> and <i>species</i> are doublets: two English words from one Latin word (Wiktionary). The silent "
              "e marks the long i and keeps the c soft.",
      "groups": [
-         [("spice", ["spice"], "a seed, bark or root used for flavour"), ("spices", ["spice", "-s"], "more than one spice"),
+         [("spice", ["spice"], "a seed, bark or root used for flavour"), ("spices", ["spic(e)", "-es"], "more than one spice"),
           ("spicy", ["spic(e)", "-y"], "full of spice")],
      ]},
 ]
