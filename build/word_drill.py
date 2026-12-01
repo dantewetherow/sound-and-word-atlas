@@ -62,6 +62,7 @@ def write(door_page, X):
 </div>
 <div class="wd-go-row"><button type="button" class="tm-go wd-go">Drill</button><button type="button" class="tm-go wd-all">Read through</button><span class="wd-n" aria-live="polite"></span></div>
 <p class="sub t-only">Choose the steps, then <b>Drill</b> for one card at a time, or <b>Read through</b> for all the words at once, step by step. Contrasts change one thing, the step&rsquo;s new thing: me and met, hop and hope, hoping and hopping. <i>One at a time</i> runs through a contrast word by word and shows the whole set under it, so the learner can alternate.</p>
+<p class="sub t-only">Some words were marked by rule, not by hand. The drill says so under the word, and on the read-through they have a dotted line under them.</p>
 <p class="sub t-only"><i>Plain, tap for marks</i>: the learner reads the plain word, then a tap shows it marked, to check. Reading unmarked words is the goal, so it helps to move to it once a step&rsquo;s marks are known. Tap, Space or the right arrow goes on; the left arrow goes back; Esc stops. Nothing is saved but these settings, in this browser.</p>
 </div></section>
 <div class="tm-drill wd-drill" hidden role="dialog" aria-modal="true" aria-label="Word drill" tabindex="-1">
@@ -132,7 +133,7 @@ JS = """<script>(() => {
   const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
   const plain = w => '<span class="wd-plain">' + esc(w) + '</span>';
   async function drawn(w) { const r = await rec(w); const f = r && r.forms && r.forms[0];
-    return f ? `<svg viewBox="0 0 ${f.W} ${f.H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(w)}, marked">${f.svg}</svg>` : plain(w); }
+    return f ? `<svg viewBox="0 0 ${f.W} ${f.H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(w)}, marked${r.auto ? ' by rule' : ''}"${r.auto ? ' class="wd-auto"' : ''}>${f.svg}</svg>` : plain(w); }
   const dr = document.querySelector('.wd-drill'), card = dr.querySelector('.wd-card'), cnt = dr.querySelector('.tm-count'),
         stepl = dr.querySelector('.wd-step'), clock = dr.querySelector('.tm-clock'), bar = dr.querySelector('.tm-prog i'), end = dr.querySelector('.tm-end');
   let deck = [], i = 0, shown = false, t0 = 0, tick = null, beat = null, paused = false, gen = 0;
@@ -145,6 +146,7 @@ JS = """<script>(() => {
     if (g !== gen) return;
     let h = '<div class="wd-row' + (it.set ? ' wd-pair' : '') + '">' + parts.map(p => '<div class="wd-w">' + p + '</div>').join('') + '</div>';
     if (it.of) h += '<div class="wd-of">' + it.of.map((x, k) => k === it.at ? '<b>' + esc(x) + '</b>' : esc(x)).join(' <span>/</span> ') + '</div>';
+    if (marked && /class="wd-auto"/.test(parts.join(''))) h += '<p class="wd-rule">Marked by rule, not yet checked.</p>';
     card.innerHTML = h;
     if (!shown) { card.classList.remove('in'); void card.offsetWidth; card.classList.add('in'); }
     const nx = deck[i + 1]; if (nx && opt.marks !== 'plain') nx.words.forEach(rec);       // fetch the next card's marks ahead
@@ -235,4 +237,6 @@ CSS = """
 .wd-bset { display: inline-flex; gap: 14px; align-items: center; padding: 6px 14px; border: 1px solid var(--line); border-radius: 12px; }
 .wd-bw .wd-plain { font-size: clamp(1.8rem, 4.2vw, 3rem); }
 .wd-bw svg { display: block; height: clamp(70px, 9vw, 110px); width: auto; }
+.wd-rule { font-size: 0.9rem; color: var(--soft); margin: 0; }
+.wd-bw svg.wd-auto { border-bottom: 2px dotted var(--soft); }
 """

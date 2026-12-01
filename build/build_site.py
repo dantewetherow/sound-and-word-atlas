@@ -46,6 +46,15 @@ MORE = json.loads((pathlib.Path(__file__).resolve().parent / "data" / "more_word
 for w, c in json.loads((pathlib.Path(__file__).resolve().parent / "data" / "more_codes.json").read_text(encoding="utf-8")).items(): codes.setdefault(w, c)
 # The *per- word study's family (19 November 2026): experiment, experience and their kin, marked after very and here.
 for w, c in json.loads((pathlib.Path(__file__).resolve().parent / "data" / "family_codes.json").read_text(encoding="utf-8")).items(): codes.setdefault(w, c)
+# Words on the steps marked by rule (30 November 2026): a More word or a contrast with no code of its own takes its
+# rule-made code (auto_codes.json), so it draws on the step page, and is labelled as marked by rule there, in the
+# drill and in its walk.
+_auto = json.loads((pathlib.Path(__file__).resolve().parent / "data" / "auto_codes.json").read_text(encoding="utf-8"))
+_onsteps = {w for m in MORE.values() for w in m["words"] + [x for g in m["pairs"] for x in g]}
+for _s in route["steps"]:
+    _onsteps |= {w.strip() for g in (_s.get("contrast_md") or "").replace("*", "").split(",") for w in g.split("/") if w.strip()}
+RULE = {w for w in _onsteps if w not in codes and w in _auto}
+for w in RULE: codes[w] = _auto[w]
 LW.W.clear(); LW.W.update(codes)
 STEPS = route["steps"]; N = len(STEPS)
 BUILT = "12 November 2026"
@@ -148,6 +157,8 @@ def word_cells(group, F, seen=None):
         elif w in SC.UNMARKED or w not in LW.W:
             cells.append(f'<figure class="word unmarked"{tag}><span class="plain" style="font-size:{F:.0f}px">{html.escape(w)}</span>'
                          f'<figcaption>(under construction)</figcaption></figure>')
+        elif w in RULE:                    # marked by rule, not yet checked: said so under the word, for teachers
+            cells.append(f'<figure class="word rule"{tag}{wk()} aria-label="Walk the word {html.escape(w)}, marked by rule">{svg_of(w, F)}<figcaption class="t-only">marked by rule</figcaption></figure>')
         else:
             cells.append(f'<figure class="word"{tag}{wk()} aria-label="Walk the word {html.escape(w)}">{svg_of(w, F)}</figure>')
     return cells
@@ -601,6 +612,7 @@ X = dict(uc=uc, md=md, plain=plain, route_lead=ROUTE_LEAD, bands_html="".join(ba
          elp=ELP_ALL, dolch=DOLCH_ALL, SC=SC, with_code=with_code)
 X["step_parts"] = {}
 X["auto_codes"] = json.loads((HERE / "data" / "auto_codes.json").read_text(encoding="utf-8"))   # marked by rule: the walk and search only
+X["rule_steps"] = RULE
 for s in STEPS:
     for k in s.get("parts", []): X["step_parts"].setdefault(k, []).append(s["n"])
 doors.write(OUT, page, header, footer, X)

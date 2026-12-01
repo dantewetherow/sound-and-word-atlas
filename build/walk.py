@@ -534,8 +534,8 @@ def write(OUT, door_page, X):
             continue
         forms = SC.VARIANTS.get(w) or [(None, "")]
         undo = []
-        is_auto = w not in LW.W and w in AUTO and not SC.VARIANTS.get(w)
-        if is_auto: undo.append(with_code(w, AUTO[w]))
+        is_auto = (w not in LW.W and w in AUTO and not SC.VARIANTS.get(w)) or w in X.get("rule_steps", ())
+        if is_auto and w not in LW.W: undo.append(with_code(w, AUTO[w]))
         try:
             for part in (PAIRS.get(w) or HYPHENED.get(w) or (w,)):          # the nouns' codes, only while they're drawn
                 if part not in LW.W and part in NOUN_CODES: undo.append(with_code(part, NOUN_CODES[part]))
