@@ -64,7 +64,7 @@ RULES = [
      [("ducal", "c.d l.u | c.c + b.a c.l ; vault 3>1 ; schwa 3", "duke/+al, with a vault")],
      "Under rule 17 (structured word inquiry), <i>lunar</i> has its vault from <i>lune</i>. <i>Duke</i> is in the family "
      "of <i>ducal</i> but changes its k to c, so the base is <i>duc</i> and there's no e to replace."),
-    ("B4", "a seam between Greek parts", "Do telephone and photograph take a seam between their Greek parts (Watkins 1985: tele- from kwel-2, phone from bha-2, photo from bha-1)?",
+    ("B4", "a seam in telephone and photograph", "Do telephone and photograph take a seam between their Greek parts (Watkins 1985: tele- from kwel-2, phone from bha-2, photo from bha-1)?",
      [("telephone", "c.t s.e c.l | b.e + | k.ph l.o c.n e> ; schwa 3", "tele + phone"),
       ("photograph", "k.ph l.o | c.t b.o + | c.gr s.a k.ph ; schwa 3", "photo + graph")],
      [("telephone", "c.t s.e c.l | b.e | k.ph l.o c.n e> ; schwa 3", ""),
