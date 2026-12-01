@@ -482,6 +482,9 @@ HAP = {
                  "https://open.maricopa.edu/essentialsoflinguistics/chapter/3-5-aspirated-stops-in-english/"),
                 ("Sonia Ben Hedia, <i>Gemination and Degemination in English Affixation</i> (Language Science Press, 2019)",
                  "https://langsci-press.org/catalog/book/221")],
+    "flow_sub": "Every word in the family on one base. Tap parts to build a word, or tap a word to light its path. Where a vowel comes next the p doubles, shown as hap + p.",
+    "flow_more": [("happier", ["hap+p", "-y>i", "-er"]), ("happiest", ["hap+p", "-y>i", "-est"]), ("unhappily", ["un-", "hap+p", "-y>i", "-ly"]),
+                  ("unhappiness", ["un-", "hap+p", "-y>i", "-ness"])],
     "spell_h": "One base, two spellings",
     "spell_sub": "The p doubles only when a vowel comes next, as the n of <i>fun</i> does in <i>funny</i>. The box keeps the a short (<a href=\"../steps/14.html\">step 14</a>). Before a consonant there is no vault, and "
                  "English doesn&rsquo;t end a word in pp (<a href=\"../steps/06.html\">step 6</a>), so one p is enough.",
@@ -2842,12 +2845,21 @@ def write(OUT, page, header, footer, X):
                                  + (f'<span class="rs">{ws}</span>' if ws else "") + f'<span class="rm">{mean}</span></li>')
                     found.append((w, f"roots/{R['slug']}.html#{doors.word_id(w)}", R["label"]))
                 cards.append(f'<section class="rbranch"><h3>{lang}</h3><p class="rh">{head}</p><ul>{"".join(items)}</ul></section>')
+            import matrix                                              # a word flow for a base family too (1 December 2026, Dante: hap)
+            fsums = matrix.branch_sums(R)
+            flow = matrix.build(R["root"], fsums, label=R["root"], up="../")
+            flow = f"""<section class="about" aria-labelledby="flow-h"><div class="wrap">
+<h2 id="flow-h">The word flow</h2>
+<p class="sub t-only">{R.get("flow_sub", "")}</p>
+{flow}{matrix.JS}
+</div></section>
+""" if flow else ""
             middle = f"""<section class="about t-only" aria-labelledby="sp-h"><div class="wrap">
 <h2 id="sp-h">{R["spell_h"]}</h2>
 <p class="sub">{R["spell_sub"]}</p>
 {spell}
 </div></section>
-<section class="about t-only" aria-labelledby="fam-h"><div class="wrap">
+{flow}<section class="about t-only" aria-labelledby="fam-h"><div class="wrap">
 <h2 id="fam-h">The family</h2>
 <p class="sub">{R["fam_sub"]}</p>
 <div class="rbranches">{"".join(cards)}</div>

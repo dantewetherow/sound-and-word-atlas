@@ -194,7 +194,13 @@ def forms(w, parts):
 def analyse(base, sums):
     """The matrix's boxes and its words: ({position: {part: {words}}}, {"pre|base|suf": word}). Positions count out
     from the base: -1 is the prefix next to it, 1 the suffix next to it. Each word brings its inflected forms."""
-    cols, words = {}, {}
+    return _analyse(base, sums)[:2]
+
+
+def _analyse(base, sums):
+    """analyse, and a third thing: {path: the sum as written} for each word whose join changes a letter, so the path
+    line can show hap + p + y and not hap + y (1 December 2026)."""
+    cols, words, shown = {}, {}, {}
     have = {w for w, _ in sums}
     extra = [f for w, ps in sums for f in forms(w, list(ps)) if f[0] not in have]
     seen = set()
@@ -208,7 +214,32 @@ def analyse(base, sums):
         for d, k in enumerate(reversed(pre), 1): cols.setdefault(-d, {}).setdefault(k, set()).add(w)
         for d, k in enumerate(suf, 1): cols.setdefault(d, {}).setdefault(k, set()).add(w)
         words["|".join(pre + [base] + suf)] = w
-    return cols, words
+        if any(c in p for p in parts for c in "+>("):
+            try:
+                import parts as PT
+                shown["|".join(pre + [base] + suf)] = " + ".join("(y&rarr;i)" if p == "-y>i" else PT.split_part(p)[1] for p in parts)
+            except Exception:
+                pass
+    return cols, words, shown
+
+
+def branch_sums(R):
+    """A base family's sums as the flow reads them (1 December 2026): happ is hap+p, the i of happily is -y>i, and the
+    prefixes and suffixes carry their hyphens. The same reading parts.collect gives them."""
+    import parts as PT
+    out = []
+    for _, _, ws in R["branches"]:
+        for w, parts, sp, mean in ws:
+            if not parts: continue
+            ps = []
+            for i, p in enumerate(parts):
+                if p == "happ": ps.append("hap+p")
+                elif p == "i": ps.append("-y>i")
+                elif i == 0 and p in PT.PREFIXES and len(parts) > 1: ps.append(p + "-")
+                elif i > 0 and p in PT.SUFFIXES: ps.append("-" + p)
+                else: ps.append(p)
+            out.append((w, ps))
+    return out + [(w, ps) for w, ps in R.get("flow_more", []) if w not in {x for x, _ in out}]
 
 
 MIN_CARDS = 3          # a matrix with this many words or more gets its own set of morpheme cards
@@ -220,7 +251,11 @@ def card_sets():
     import roots
     out, seen = [], set()
     for R in roots.ROOTS:
-        if not R.get("clusters"): continue
+        if not R.get("clusters"):                          # a base family (hap): one set on its base, with the flow's own sums
+            sums = branch_sums(R)
+            if len(analyse(R["root"], sums)[1]) >= MIN_CARDS and R["root"] not in seen:
+                seen.add(R["root"]); out.append((R["root"], R["slug"], R["label"], "", sums))
+            continue
         words = roots.cluster_words(R)
         for c in R["clusters"]:
             for sp in c["spells"]:
@@ -254,7 +289,7 @@ def build(base, sums, label=None, up=""):
     """base: the part's key ('tect'); sums: [(word, [part, ...])], parts as the sums write them ('pro-', 'tect',
     '-ion', '-at(e)'). Returns the matrix's html, or '' if no word adds anything to the base. up: the path to the
     site's root, for the link to this matrix's morpheme cards."""
-    cols, words = analyse(base, sums)
+    cols, words, shown = _analyse(base, sums)
     if not words: return ""
     order = lambda col: sorted(col, key=lambda k: (-len(col[k]), k))
     def box(pos):
@@ -266,7 +301,7 @@ def build(base, sums, label=None, up=""):
     chips = "".join(f'<button type="button" class="mw" data-path="{html.escape(k)}">{html.escape(w)}</button>'
                     for k, w in sorted(words.items(), key=lambda kv: (kv[0].count("|"), kv[1])))
     data = json.dumps(words, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    gl = json.dumps(glosses(base, words), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    gl = json.dumps({**glosses(base, words), "s": shown}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     df = json.dumps(definitions(words), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     return (f'<div class="mtx" data-base="{html.escape(base)}" data-mv="flow" data-dir="ltr" role="group" aria-label="{html.escape(label or base)}: the word matrix">'
             '<div class="mbar"><button type="button" class="mfull" aria-pressed="false">Full screen</button>'
@@ -540,7 +575,8 @@ JS = """<script>(() => {
     if (path.length === 1) { assemble(m, path, words[path[0]] || null); out.textContent = 'Tap the parts to build a path. Any place can be skipped.'; return; }
     const w = words[path.join('|')];
     const defs = JSON.parse((m.querySelector('.mdef') || {}).textContent || '{}');
-    const fin = '<b>' + join(path, m) + '</b> ' + (w ? '&rarr; <span class="yes">' + w + '</span>' + (defs[w] ? ': <span class="mdf">' + defs[w] + '</span>' : '')
+    const written = w && (JSON.parse((m.querySelector('.mgl') || {}).textContent || '{}').s || {})[path.join('|')];   // hap + p + y: the join as the sum writes it
+    const fin = '<b>' + (written || join(path, m)) + '</b> ' + (w ? '&rarr; <span class="yes">' + w + '</span>' + (defs[w] ? ': <span class="mdf">' + defs[w] + '</span>' : '')
       : '<span class="test">is not a word in this family.' + (m.dataset.mv === 'boxes' ? ' Is it a word somewhere else? Say it, use it in a sentence, check a dictionary.' : '') + '</span>');
     // on the full screen the sum builds here a part at a time with the marked word above, then gives the definition
     if (m.classList.contains('mfs') && w) { m._fin = fin; out.innerHTML = '<b>' + join(path.slice(0, 1), m) + '</b>'; } else { m._fin = null; out.innerHTML = fin; }
