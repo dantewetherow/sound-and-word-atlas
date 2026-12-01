@@ -295,6 +295,7 @@ CSS = """
 .mtx.mfs { position: fixed; inset: 0; z-index: 200; margin: 0; background: var(--paper); overflow: auto; padding: 3vh 4vw; display: grid; align-content: safe center; justify-items: center; gap: 2vh; }
 .mtx.mfs .mfull { position: fixed; top: 14px; right: 16px; font-size: 1rem; padding: 8px 16px; }
 .mtx.mfs .mcol { padding: 1.2vh 1.4vw; border-width: 3px; margin-left: -3px; }
+.mtx.mfs .mcol:first-child { margin-left: 0; }
 .mtx.mfs .mp { font-size: clamp(1.3rem, 2.8vw, 2.8rem); padding: 0.2vh 0.8vw; }
 .mtx.mfs .mbase { font-size: clamp(2.8rem, 6.5vw, 6.5rem); padding: 2vh 2.4vw; border-width: 5px; }
 .mtx.mfs .mpath { font-size: clamp(1.1rem, 2.2vw, 2.1rem); text-align: center; }
@@ -359,7 +360,7 @@ body.mfs-on { overflow: hidden; }
 .mtx.mfs .masm-cap { display: none; }
 .mtx.mfs .mflow { flex: 1 1 0; min-height: 0; width: 94vw; }
 .mtx.mfs .mflow svg { width: 100%; height: 100%; }
-.mtx.mfs .mgrid { flex: 1 1 0; min-height: 0; overflow: auto; align-content: center; justify-content: center; }
+.mtx.mfs .mgrid { flex: 1 1 0; min-height: 0; overflow: auto; align-content: safe center; justify-content: safe center; }
 .mtx.mfs .mpath { margin: 0; }
 .mtx.mfs .mlist { max-height: 15vh; overflow-y: auto; font-size: clamp(0.85rem, 1.2vw, 1.15rem); }
 """

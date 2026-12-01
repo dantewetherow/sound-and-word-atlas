@@ -198,14 +198,18 @@ def double_join(prev, letters, xs, S, parts, k, seg, key_for, seam, LW, F=80.0):
     t0 = 0.0 if edrop else -0.8                              # without an e to strike, everything comes sooner
     T = lambda t: f"{max(t + t0, 0):.2f}s"
     out = []
+    # Dante's order (30 November 2026): the ending comes in beside the word, after a seam, with the word untouched; the
+    # e is struck; the ending slides over the e's place as the e and its marks go, and throws its own vault back; then
+    # the consonant doubles and pushes the ending back, and the box stops the vault.
+    tin, tx, tgo = 0.2, 0.9, 1.5                             # the ending in; the e struck; the e goes and the ending slides in
     if edrop:                                                # the e of the base: struck, then gone
         n = [0]
         def tag(m):
             n[0] += 1
-            return m.group(0).replace("<text ", f'<text class="jo" style="animation-delay:1.0s" ', 1) if n[0] - 1 == len(letters) - 1 else m.group(0)
+            return m.group(0).replace("<text ", f'<text class="jo" style="animation-delay:{tgo}s" ', 1) if n[0] - 1 == len(letters) - 1 else m.group(0)
         prev = re.sub(r'<text x="[\d.]+" y="[\d.]+" fill="[^"]+">', tag, prev)
         # and what the e did: its cone, its vault and arrowhead, and the long mark it gave the vowel, go with it
-        jo = lambda m: m.group(0).replace(m.group(1), m.group(1) + ' class="jo" style="animation-delay:1.0s"', 1)
+        jo = lambda m: m.group(0).replace(m.group(1), m.group(1) + f' class="jo" style="animation-delay:{tgo}s"', 1)
         prev = re.sub(r'(<(?:circle|ellipse))[^>]*stroke="var\(--soft\)"[^>]*/>', jo, prev)
         prev = re.sub(r'(<path) d="M[^"]*[CL][^"]*"[^>]*stroke="var\(--modal\)"[^>]*/>', jo, prev)
         yb = f"{B - 0.91 * F:.1f}"
@@ -213,32 +217,34 @@ def double_join(prev, letters, xs, S, parts, k, seg, key_for, seam, LW, F=80.0):
     out.append(prev)
     if edrop:
         xe = xs[-1]
-        out.append(f'<line class="jx jo" pathLength="1" style="animation-delay:.55s,1.0s" x1="{xe - 0.30 * F:.1f}" y1="{B + 0.08 * F:.1f}" x2="{xe + 0.30 * F:.1f}" y2="{B - 0.70 * F:.1f}" stroke="var(--verb)" stroke-width="{0.07 * F:.1f}" stroke-linecap="round"/>')
+        out.append(f'<line class="jx jo" pathLength="1" style="animation-delay:{tx}s,{tgo}s" x1="{xe - 0.30 * F:.1f}" y1="{B + 0.08 * F:.1f}" x2="{xe + 0.30 * F:.1f}" y2="{B - 0.70 * F:.1f}" stroke="var(--verb)" stroke-width="{0.07 * F:.1f}" stroke-linecap="round"/>')
     x_seam = xb + S / 2 + G / 2
     x0 = xb + S + G                                          # the ending's first letter, where the e was
     g, pxs = seg(nt, key_for(nt, parts[k]), x0)
-    push = f'style="--dx:{S:.1f}px;animation-delay:{T(2.9)}"'
-    out.append(f'<g class="jp" {push}>' + seam(x_seam, f' class="js" style="animation-delay:{T(0.2) if edrop else "0s"}"')
-               + f'<g class="jm" style="--dx:{0.6 * F:.1f}px;animation-delay:{T(1.15)}">{g}</g></g>')
+    push = f'style="--dx:{S:.1f}px;animation-delay:{T(3.4)}"'
+    shift = S if edrop else 0.6 * F                          # it waits beside the e, then slides in over its place
+    out.append(f'<g class="jp" {push}><g class="jin" style="--dx:{shift:.1f}px;animation-delay:{T(tgo) if edrop else T(1.15)}">'
+               + seam(x_seam, f' class="js" style="animation-delay:{tin}s"')
+               + f'<g class="ja" style="animation-delay:{tin}s">{g}</g></g></g>')
     # the vault the ending's vowel throws back, before the doubling: drawn, then gone when the box comes
     xv, ys = pxs[vi], B - 0.74 * F
     ex, ey = xt + 0.05 * F, B - 1.12 * F
     c1, c2 = (xv - 0.04 * F, B - 1.40 * F), (ex + 0.41 * F, B - 1.40 * F)
-    vd = f'style="--d1:{T(1.75)};--d2:{T(2.9)}"'
+    vd = f'style="--d1:{T(2.2)};--d2:{T(3.4)}"'
     out.append(f'<path class="jv" pathLength="1" {vd} d="M{xv:.1f} {ys:.1f} C{c1[0]:.1f} {c1[1]:.1f} {c2[0]:.1f} {c2[1]:.1f} {ex:.1f} {ey:.1f}" fill="none" stroke="{LW.BLUE}" stroke-width="{0.043 * F:.1f}" stroke-linecap="round"/>')
     dx, dy = ex - c2[0], ey - c2[1]; d = math.hypot(dx, dy) or 1; dx, dy = dx / d, dy / d; c, sn, sz = math.cos(0.5), math.sin(0.5), 0.12 * F
     a = (ex + sz * (-dx * c + dy * sn), ey + sz * (-dx * sn - dy * c)); b = (ex + sz * (-dx * c - dy * sn), ey + sz * (dx * sn - dy * c))
-    out.append(f'<path class="jt" style="--d1:{T(2.45)};--d2:{T(2.9)}" d="M{a[0]:.1f} {a[1]:.1f} L{ex:.1f} {ey:.1f} L{b[0]:.1f} {b[1]:.1f}" fill="none" stroke="{LW.BLUE}" stroke-width="{0.043 * F:.1f}" stroke-linecap="round" stroke-linejoin="round"/>')
+    out.append(f'<path class="jt" style="--d1:{T(2.85)};--d2:{T(3.4)}" d="M{a[0]:.1f} {a[1]:.1f} L{ex:.1f} {ey:.1f} L{b[0]:.1f} {b[1]:.1f}" fill="none" stroke="{LW.BLUE}" stroke-width="{0.043 * F:.1f}" stroke-linecap="round" stroke-linejoin="round"/>')
     # the doubled letter comes out of the first one
     fill = re.findall(r'<text[^>]*x="[\d.]+" y="[\d.]+" fill="([^"]+)">', prev)[ci]
-    out.append(f'<text class="jn" style="--dx:{-S:.1f}px;animation-delay:{T(2.9)}" x="{xb + S:.1f}" y="{B:.1f}" font-family="Lexend, system-ui, sans-serif" font-size="{F:.1f}" text-anchor="middle" fill="{fill}">{html.escape(dbl)}</text>')
+    out.append(f'<text class="jn" style="--dx:{-S:.1f}px;animation-delay:{T(3.4)}" x="{xb + S:.1f}" y="{B:.1f}" font-family="Lexend, system-ui, sans-serif" font-size="{F:.1f}" text-anchor="middle" fill="{fill}">{html.escape(dbl)}</text>')
     # the box round the pair, and the vault it stops
     bx1, bx2 = xb - 0.30 * F, xb + S + 0.30 * F
-    out.append(f'<rect class="jb" pathLength="1" style="animation-delay:{T(3.55)}" x="{bx1:.1f}" y="{B - 0.84 * F:.1f}" width="{bx2 - bx1:.1f}" height="{0.96 * F:.1f}" rx="{0.10 * F:.1f}" fill="none" stroke="{LW.BLUE}" stroke-width="{0.036 * F:.1f}"/>')
+    out.append(f'<rect class="jb" pathLength="1" style="animation-delay:{T(4.0)}" x="{bx1:.1f}" y="{B - 0.84 * F:.1f}" width="{bx2 - bx1:.1f}" height="{0.96 * F:.1f}" rx="{0.10 * F:.1f}" fill="none" stroke="{LW.BLUE}" stroke-width="{0.036 * F:.1f}"/>')
     xv2, bx, yx = xv + S, xb + S / 2, B - 1.07 * F
-    out.append(f'<path class="jb" pathLength="1" style="animation-delay:{T(3.95)}" d="M{xv2:.1f} {ys:.1f} Q{(xv2 + bx) / 2 + 0.10 * F:.1f} {B - 1.52 * F:.1f} {bx + 0.07 * F:.1f} {yx:.1f}" fill="none" stroke="{LW.BLUE}" stroke-width="{0.043 * F:.1f}" stroke-linecap="round"/>')
+    out.append(f'<path class="jb" pathLength="1" style="animation-delay:{T(4.4)}" d="M{xv2:.1f} {ys:.1f} Q{(xv2 + bx) / 2 + 0.10 * F:.1f} {B - 1.52 * F:.1f} {bx + 0.07 * F:.1f} {yx:.1f}" fill="none" stroke="{LW.BLUE}" stroke-width="{0.043 * F:.1f}" stroke-linecap="round"/>')
     dd = 0.08 * F
-    out.append(f'<path class="jxx" style="animation-delay:{T(4.5)}" d="M{bx - dd:.1f} {yx - dd:.1f} L{bx + dd:.1f} {yx + dd:.1f} M{bx + dd:.1f} {yx - dd:.1f} L{bx - dd:.1f} {yx + dd:.1f}" fill="none" stroke="{LW.RED}" stroke-width="{0.05 * F:.1f}" stroke-linecap="round"/>')
+    out.append(f'<path class="jxx" style="animation-delay:{T(4.95)}" d="M{bx - dd:.1f} {yx - dd:.1f} L{bx + dd:.1f} {yx + dd:.1f} M{bx + dd:.1f} {yx - dd:.1f} L{bx - dd:.1f} {yx + dd:.1f}" fill="none" stroke="{LW.RED}" stroke-width="{0.05 * F:.1f}" stroke-linecap="round"/>')
     W = pxs[-1] + S + Sp / 2 + 0.30 * F
     v = letters[ti]
     cap = (f"Add <i>-{html.escape(disp(parts[k]))}</i>. " + ("The <i>e</i> drops. " if edrop else "")
@@ -347,12 +353,8 @@ def step_stages(LW, parts, can_draw, drawing, part_code, walk_stage, F=80.0):
                 idx[0] += 1
                 return m.group(0).replace("<text ", '<text class="jo" style="animation-delay:2.2s" ', 1) if idx[0] - 1 in strike else m.group(0)
             g_all = re.sub(r'<text x="[\d.]+" y="[\d.]+" fill="[^"]+">', tag_e, g_all)
-            # what the e did (its cone, its vault, the long mark it gave): it goes with it, where the stretch has one of each
-            jo = lambda m: m.group(0).replace(m.group(1), m.group(1) + ' class="jo" style="animation-delay:2.2s"', 1)
-            pats = [r'(<(?:circle|ellipse))[^>]*stroke="var\(--soft\)"[^>]*/>', r'(<path) d="M[^"]*[CL][^"]*"[^>]*stroke="var\(--modal\)"[^>]*/>',
-                    r'(<line) x1="[\d.]+" y1="' + re.escape(f"{B - 0.91 * F:.1f}") + r'" x2="[\d.]+" y2="' + re.escape(f"{B - 0.91 * F:.1f}") + r'" stroke="var\(--verb\)"[^>]*/>']
-            if all(len(re.findall(pt, g_all)) == 1 for pt in pats):
-                for pt in pats: g_all = re.sub(pt, jo, g_all)
+            # the e's marks stay: the ending's vowel lands where the e was and takes over its job (the vault to i in
+            # describing; in scribbler, the vault the box still blocks)
         if strike and (rep or (src and k == 1)):             # struck letters that go: they fade out
             idx = [0]
             def tag(m):

@@ -1745,7 +1745,7 @@ SKRIBH_CLUSTERS = [
          [("scribe", ["scribe"], "someone who writes things out by hand; to mark a line by scratching"), ("scribes", ["scribe", "-s"], "more than one scribe"),
           ("scribal", ["scrib(e)", "-al"], "having to do with scribes or copying by hand")],
          [("scribble", ["scrib(e)+b", "-le"], "write or draw quickly, in messy marks"),
-          ("scribbler", ["scrib(e)+b", "-l(e)", "-er"], "someone who scribbles")],
+          ("scribbler", ["scrib(e)+b", "-l(e)", "-er"], "someone who scribbles; in parts of Canada, a notebook (DCHP-2)")],
          [("describe", ["de-", "scribe"], "write down: tell what something is like"), ("described", ["de-", "scrib(e)", "-ed"], "told what it was like"),
           ("describing", ["de-", "scrib(e)", "-ing"], "telling what it is like"), ("describable", ["de-", "scrib(e)", "-able"], "able to be described"),
           ("indescribable", ["in-", "de-", "scrib(e)", "-able"], "too great or too strange to describe")],
