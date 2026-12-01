@@ -366,7 +366,7 @@ def write_index(OUT, page, header, footer, X):
 </div></section>
 <section class="about" id="families"><div class="wrap">
 <h2>Families</h2>
-<p class="sub">Extension work, for intermediate and middle school: one root, many words. Each list takes its word sums from the family&rsquo;s page. The <a href="../tents.html">affix tent cards</a> go with them.</p>
+<p class="sub">Extension work, for intermediate and middle school: one root, many words. Each list takes its word sums from the family&rsquo;s page. The <a href="../tents.html">morpheme cards</a> go with them.</p>
 <div class="door-tiles">{fams}</div>
 </div></section>
 <section class="about"><div class="wrap">

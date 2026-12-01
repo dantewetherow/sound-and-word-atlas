@@ -1,0 +1,130 @@
+{
+ "groups": {
+  "assim": [
+   "account",
+   "affect",
+   "announce",
+   "apply",
+   "approve",
+   "arrive",
+   "attend",
+   "collide",
+   "command",
+   "commit",
+   "connect",
+   "correct",
+   "offend",
+   "support"
+  ],
+  "weak1": [
+   "ago",
+   "agree",
+   "upon"
+  ],
+  "chk": [
+   "anchor",
+   "chemistry",
+   "echo",
+   "echoes"
+  ],
+  "greek": [
+   "autograph",
+   "eucalyptus",
+   "paragraph",
+   "telegraph"
+  ],
+  "ough": [
+   "bought",
+   "brought",
+   "caught",
+   "daughter",
+   "dough",
+   "fought",
+   "ought",
+   "taught",
+   "thorough",
+   "though",
+   "thought"
+  ],
+  "weak2": [
+   "button",
+   "chicken",
+   "cotton",
+   "garden",
+   "harden",
+   "human",
+   "kitchen",
+   "kitten",
+   "lessen",
+   "manage",
+   "medal",
+   "melon",
+   "metal",
+   "moment",
+   "packet",
+   "pedal",
+   "petal",
+   "racket",
+   "rocket",
+   "sudden",
+   "ticket",
+   "token",
+   "wagon"
+  ],
+  "other": [
+   "comic",
+   "fame",
+   "finish",
+   "limit",
+   "man",
+   "punish",
+   "solid",
+   "topic",
+   "world"
+  ],
+  "long": [
+   "company",
+   "customer",
+   "family",
+   "govern",
+   "holiday",
+   "remember",
+   "werewolf"
+  ],
+  "tisi": [
+   "decision",
+   "nation",
+   "station",
+   "vision"
+  ],
+  "prefix": [
+   "develop",
+   "disagree",
+   "export",
+   "import",
+   "improve",
+   "prepaid",
+   "pretend",
+   "pronounce"
+  ],
+  "suffix": [
+   "famous",
+   "flexible",
+   "magical",
+   "musical",
+   "nervous",
+   "possible",
+   "terrible"
+  ],
+  "silent": [
+   "ghost",
+   "guard",
+   "guilt",
+   "scene",
+   "scent"
+  ],
+  "ary": [
+   "ordinary"
+  ]
+ }
+}

@@ -203,6 +203,7 @@ def write(OUT, door_page, LW):
 <p class="eyebrow"><a href="explanations.html">Reasons and sources</a></p>
 <h1>Marking calls</h1>
 <p class="lead">Every place the marks rest on a choice that isn&rsquo;t settled, in one place. Each call is drawn as the site marks it now, with the other reading beside it. The rules the marks already follow are in <a href="definitions.html">Definitions</a> and on the <a href="about.html">About</a> page.</p>
+<p class="sub">A hundred words marked on 1 December 2026 are waiting for a look, grouped by pattern, on <a href="review.html">Marks to review</a>.</p>
 </div></section>
 <section class="calls"><div class="wrap">
 <h2>A. Calls made with the new marks</h2>

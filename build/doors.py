@@ -59,6 +59,7 @@ PAGES = [
     ("studies.html", "walk", "Word studies", "Presentations for learners: one family of words per deck, built a part at a time."),
     ("explorations.html", "walk", "Collections", "Sets of words that belong together, each with its step: wolf, wolves; write, wrote, written; this, that, these, those; contractions."),
     ("contractions.html", "walk", "Squeezed into oblivion", "Contractions: the vowel squeezed out, the apostrophe in its place: the apostrophe catastrophe."),
+    ("review.html", None, "Marks to review", "The words marked by hand on 1 December 2026, grouped by pattern, for a ruling on each group."),
     ("people.html", "walk", "Wolf, woman, wife and werewolf", "A collection: the Old English words man, wif and wer, and the words they are still in."),
     ("french.html", "walk", "Spellings from French", "A collection: ch for the sound of sh, -ique, and -et for long a."),
     ("ablaut.html", "walk", "What’s that ablaut?", "write, wrote, written: the vowel changes to mark time, and the spelling around it does its usual jobs."),
@@ -369,12 +370,14 @@ def write(OUT, page, header, footer, X):
 {uc("next, the first contrast, <i>hop</i> and <i>hope</i>, built in full. That means their families marked, cards to print, a presentation for teachers and an exercise for learners. Then more families and contrasts, and a page for every word.")}
 <p class="t-only">For word sums now, the <a href="cards.html#word-sums">grade 3 word sum cards</a> take high-frequency words apart at their seams.</p>
 <p class="s-only s-soon">More words to take apart are coming soon.</p>
-<p><a href="parts.html">Every word that&rsquo;s taken apart, by its parts</a>.</p>
+<p><a href="parts.html">Parts dictionary</a>: every word that&rsquo;s taken apart, by its parts.</p>
 </div></section>""")
 
     import ablaut, contractions
     import fv                                             # from f to v (28 November 2026)
     X["coll_words"] = {"ablaut.html": ablaut.write(OUT, door_page, X), "contractions.html": contractions.write(OUT, door_page, X), "fv.html": fv.write(OUT, door_page, X)}
+    import review_page                                    # the hand codes of 1 December, grouped for Dante's rulings
+    review_page.write(OUT, door_page, X)
     import collections_more
     X["coll_words"]["people.html"] = collections_more.write(OUT, door_page, X)
     X["ablaut_words"] = [w for ws in X["coll_words"].values() for w in ws]

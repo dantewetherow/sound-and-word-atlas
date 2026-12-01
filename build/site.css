@@ -1590,3 +1590,7 @@ table.pl td { font-family: var(--display); font-size: 1.3rem; }
 .pl-spell td span { color: var(--soft); font-size: 0.92rem; display: block; }
 .pl-box { width: 2.2em; } .pl-box::after { content: ""; display: inline-block; width: 1.1em; height: 1.1em; border: 1.5px solid var(--ink); border-radius: 3px; vertical-align: middle; }
 @media print { .pl { break-before: page; } .pl-t tr { break-inside: avoid; } .pl-read td { font-size: 20pt; } }
+
+/* marks to review (1 December 2026) */
+.rv figcaption code { font-size: 0.68rem; color: var(--soft); white-space: normal; display: block; max-width: 22em; }
+.rv-rest { gap: 18px 26px; }
