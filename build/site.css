@@ -1532,3 +1532,6 @@ table.pl td { font-family: var(--display); font-size: 1.3rem; }
 .wd-bset { display: inline-flex; gap: 14px; align-items: center; padding: 6px 14px; border: 1px solid var(--line); border-radius: 12px; }
 .wd-bw .wd-plain { font-size: clamp(1.8rem, 4.2vw, 3rem); }
 .wd-bw svg { display: block; height: clamp(70px, 9vw, 110px); width: auto; }
+.step-drill { margin: 6px 0 10px; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; color: var(--soft); font-size: 0.9rem; }
+.step-drill a { display: inline-block; font-size: 0.95rem; font-weight: 500; text-decoration: none; padding: 7px 16px; border-radius: 999px; background: var(--ink); color: var(--paper); }
+.step-drill a:focus-visible { outline: 2px solid var(--modal); outline-offset: 2px; }

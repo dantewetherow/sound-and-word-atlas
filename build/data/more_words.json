@@ -23,18 +23,22 @@
     "fit"
    ],
    [
-    "in",
-    "sin",
-    "fin",
-    "tin"
-   ],
-   [
     "is",
     "its"
    ],
    [
     "if",
     "it"
+   ],
+   [
+    "in",
+    "fin",
+    "tin",
+    "pin"
+   ],
+   [
+    "fit",
+    "fin"
    ]
   ],
   "words": [
@@ -42,8 +46,8 @@
    "fit",
    "fin",
    "tin",
-   "sin",
-   "its"
+   "its",
+   "pin"
   ]
  },
  "2": {
@@ -88,6 +92,41 @@
    [
     "nut",
     "not"
+   ],
+   [
+    "mat",
+    "pat",
+    "sat",
+    "fat"
+   ],
+   [
+    "map",
+    "tap",
+    "nap",
+    "sap"
+   ],
+   [
+    "mat",
+    "map",
+    "man"
+   ],
+   [
+    "fun",
+    "fan",
+    "fin"
+   ],
+   [
+    "sun",
+    "sum"
+   ],
+   [
+    "pin",
+    "pit"
+   ],
+   [
+    "top",
+    "mop",
+    "pop"
    ]
   ],
   "words": [
@@ -235,6 +274,64 @@
     "hit",
     "hot",
     "hut"
+   ],
+   [
+    "red",
+    "bed",
+    "fed",
+    "led",
+    "wed"
+   ],
+   [
+    "cat",
+    "hat",
+    "rat",
+    "vat",
+    "bat"
+   ],
+   [
+    "dog",
+    "log",
+    "fog",
+    "jog"
+   ],
+   [
+    "kid",
+    "lid",
+    "rid",
+    "did"
+   ],
+   [
+    "box",
+    "fox",
+    "fix",
+    "six"
+   ],
+   [
+    "zip",
+    "lip",
+    "dip",
+    "rip",
+    "hip"
+   ],
+   [
+    "cut",
+    "cup",
+    "cub"
+   ],
+   [
+    "jam",
+    "ham",
+    "ram"
+   ],
+   [
+    "van",
+    "can",
+    "man"
+   ],
+   [
+    "quit",
+    "quiz"
    ]
   ],
   "words": [
@@ -276,10 +373,6 @@
    [
     "hot",
     "shot"
-   ],
-   [
-    "sin",
-    "shin"
    ],
    [
     "cop",
@@ -328,6 +421,28 @@
    [
     "mat",
     "math"
+   ],
+   [
+    "hip",
+    "whip"
+   ],
+   [
+    "hen",
+    "when"
+   ],
+   [
+    "mat",
+    "math",
+    "mash"
+   ],
+   [
+    "chip",
+    "ship",
+    "whip"
+   ],
+   [
+    "chop",
+    "shop"
    ]
   ],
   "words": [
@@ -482,16 +597,8 @@
  "8": {
   "pairs": [
    [
-    "have",
-    "had"
-   ],
-   [
     "give",
-    "gift"
-   ],
-   [
-    "live",
-    "lift"
+    "live"
    ]
   ],
   "words": [
@@ -557,10 +664,6 @@
    [
     "plan",
     "plane"
-   ],
-   [
-    "script",
-    "scribe"
    ]
   ],
   "words": [
@@ -643,14 +746,6 @@
    [
     "track",
     "trace"
-   ],
-   [
-    "cat",
-    "cent"
-   ],
-   [
-    "got",
-    "gym"
    ]
   ],
   "words": [
@@ -716,12 +811,16 @@
     "fight"
    ],
    [
-    "hit",
+    "hi",
     "high"
    ],
    [
-    "pal",
-    "play"
+    "red",
+    "reed"
+   ],
+   [
+    "wed",
+    "weed"
    ]
   ],
   "words": [
@@ -1109,24 +1208,12 @@
  "16": {
   "pairs": [
    [
-    "tiger",
-    "trigger"
-   ],
-   [
     "pilot",
     "pivot"
    ],
    [
     "even",
     "seven"
-   ],
-   [
-    "robot",
-    "robin"
-   ],
-   [
-    "silent",
-    "silly"
    ],
    [
     "super",
@@ -1143,10 +1230,6 @@
    [
     "hoping",
     "hopping"
-   ],
-   [
-    "rival",
-    "river"
    ]
   ],
   "words": [
@@ -1183,40 +1266,31 @@
  "17": {
   "pairs": [
    [
-    "title",
-    "little"
-   ],
-   [
-    "table",
-    "babble"
-   ],
-   [
     "bugle",
     "bubble"
-   ],
-   [
-    "maple",
-    "apple"
-   ],
-   [
-    "cradle",
-    "paddle"
-   ],
-   [
-    "idle",
-    "middle"
-   ],
-   [
-    "noble",
-    "nibble"
    ],
    [
     "scribe",
     "scribble"
    ],
    [
-    "idle",
-    "riddle"
+    "table",
+    "cable",
+    "fable",
+    "stable"
+   ],
+   [
+    "candle",
+    "handle"
+   ],
+   [
+    "middle",
+    "riddle",
+    "fiddle"
+   ],
+   [
+    "bubble",
+    "rubble"
    ]
   ],
   "words": [
@@ -1548,20 +1622,12 @@
     "good"
    ],
    [
-    "moon",
-    "book"
-   ],
-   [
     "heal",
     "health"
    ],
    [
     "mean",
     "meant"
-   ],
-   [
-    "eat",
-    "head"
    ],
    [
     "bead",
@@ -1721,12 +1787,12 @@
     "bow"
    ],
    [
-    "coin",
-    "cone"
-   ],
-   [
     "boil",
     "bowl"
+   ],
+   [
+    "oil",
+    "owl"
    ]
   ],
   "words": [
@@ -1854,10 +1920,6 @@
     "here"
    ],
    [
-    "dear",
-    "dare"
-   ],
-   [
     "flour",
     "flower"
    ],
@@ -1872,6 +1934,10 @@
    [
     "hour",
     "our"
+   ],
+   [
+    "hear",
+    "hair"
    ]
   ],
   "words": [
