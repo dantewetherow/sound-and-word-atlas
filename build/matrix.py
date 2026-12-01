@@ -125,7 +125,12 @@ def glosses(base, words):
     """The flow's gloss data for one matrix: each part's short gloss, the sense each word takes where a part has two,
     and the base read as done to, after -able or -ible."""
     keys = {k for path in words for k in path.split("|")}
-    out = {"p": {k: short(k) for k in sorted(keys) if short(k) is not None}, "w": {}, "pp": {}}
+    out = {"p": {k: short(k) for k in sorted(keys) if short(k) is not None}, "w": {}, "pp": {}, "l": {}}
+    try:
+        import parts as PT
+        out["l"] = {k: PT.elided(k) for k in sorted(keys) if PT.elided(k)}
+    except Exception:
+        pass
     for path, w in words.items():
         ps = path.split("|")
         head = ps[:-1] if ps[-1] in INFL and len(ps) > 1 else ps
@@ -235,6 +240,15 @@ def cards_href(base, up=""):
     return f"{up}tents/{base}.html" if base in _SETS else None
 
 
+def _label(k):
+    """A part as the flow and the boxes show it: tran(s) for tran-, the letter it lost in brackets."""
+    try:
+        import parts as PT
+        return PT.elided(k) or k.strip("-")
+    except Exception:
+        return k.strip("-")
+
+
 def build(base, sums, label=None, up=""):
     """base: the part's key ('tect'); sums: [(word, [part, ...])], parts as the sums write them ('pro-', 'tect',
     '-ion', '-at(e)'). Returns the matrix's html, or '' if no word adds anything to the base. up: the path to the
@@ -244,7 +258,7 @@ def build(base, sums, label=None, up=""):
     order = lambda col: sorted(col, key=lambda k: (-len(col[k]), k))
     def box(pos):
         col = cols[pos]
-        ps = "".join(f'<button type="button" class="mp" data-pos="{pos}" data-p="{html.escape(k)}">{html.escape(k.strip("-"))}</button>' for k in order(col))
+        ps = "".join(f'<button type="button" class="mp" data-pos="{pos}" data-p="{html.escape(k)}">{html.escape(_label(k))}</button>' for k in order(col))
         return f'<div class="mcol" data-pos="{pos}">{ps}</div>'
     pre = "".join(box(p) for p in sorted(p for p in cols if p < 0))
     suf = "".join(box(p) for p in sorted(p for p in cols if p > 0))
@@ -366,7 +380,9 @@ body.mfs-on { overflow: hidden; }
 """
 
 JS = """<script>(() => {
-  const join = ps => ps.map(p => p.replace(/^-|-$/g, '')).join(' + ');
+  const labs = m => m._labs || (m._labs = (JSON.parse((m.querySelector('.mgl') || {}).textContent || '{}').l) || {});
+  const lab = (m, p) => labs(m)[p] || p.replace(/^-|-$/g, '');
+  const join = (ps, m) => ps.map(p => m ? lab(m, p) : p.replace(/^-|-$/g, '')).join(' + ');
   function state(m) {
     const base = m.dataset.base, sel = [...m.querySelectorAll('.mp.on')].map(b => [+b.dataset.pos, b.dataset.p]);
     const pre = sel.filter(s => s[0] < 0).sort((a, b) => a[0] - b[0]).map(s => s[1]);
@@ -383,7 +399,7 @@ JS = """<script>(() => {
     const st = m.querySelector('.masm-stage'), cap = m.querySelector('.masm-cap'); if (!st) return;
     const run = (m._run = (m._run || 0) + 1), live = () => m._run === run, wait = ms => new Promise(r => setTimeout(r, ms));
     const out = m.querySelector('.mpath'), done = () => { if (m._fin && live()) { out.innerHTML = m._fin; m._fin = null; } };
-    let nj = 0; const sumTo = n => { if (m._fin && live()) out.innerHTML = '<b>' + join(path.slice(0, Math.min(n, path.length))) + '</b>'; };
+    let nj = 0; const sumTo = n => { if (m._fin && live()) out.innerHTML = '<b>' + join(path.slice(0, Math.min(n, path.length)), m) + '</b>'; };
     const plain = () => { done(); st.innerHTML = '<span class="plainp">' + path.map(p => '<span>' + p.replace(/^-|-$/g, '').replace(/[<&]/g, '') + '</span>').join('<i></i>') + '</span>'; cap.innerHTML = ''; };
     const whole = (f, ms) => { st.innerHTML = svgOf(f); st.querySelectorAll('line.nz4').forEach(l => { l.setAttribute('pathLength', '1'); l.classList.add('dr'); });
       st.getBoundingClientRect(); requestAnimationFrame(() => st.querySelectorAll('[class*="nz"]').forEach(el => { if (el.classList.contains('tip')) el.style.transitionDelay = '.8s'; el.classList.add('on'); })); return wait(ms); };
@@ -429,7 +445,7 @@ JS = """<script>(() => {
       cols[p].sort((a, b) => bary(a) - bary(b) || nodes[b].nb.length - nodes[a].nb.length || (a < b ? -1 : 1));
       cols[p].forEach((k, n) => { y[k] = (n - (cols[p].length - 1) / 2) * RH; });
     }));
-    const wOf = k => nodes[k].pos === 0 ? Math.max(60, 16 * base.length + 30) : Math.max(38, 9 * bare(nodes[k].p).length + 22);
+    const wOf = k => nodes[k].pos === 0 ? Math.max(60, 16 * base.length + 30) : Math.max(38, 9 * lab(m, nodes[k].p).length + 22);
     const colW = {}; ps.forEach(p => { colW[p] = Math.max(...cols[p].map(wOf)); });
     const gap = 54, x = {}; let cx = 6; ps.forEach(p => { x[p] = cx; cx += colW[p] + gap; });
     const vals = Object.values(y), top = Math.min(...vals), bot = Math.max(...vals);
@@ -482,11 +498,11 @@ JS = """<script>(() => {
       const n = F.nodes[k], G = geo(k), isB = n.pos === 0, on = onN.has(k);
       const nd = sv('g', { class: 'fn' + (isB ? ' fb' : '') + (on && !isB ? ' on' : '') });
       if (!isB) { nd.setAttribute('tabindex', '0'); nd.setAttribute('role', 'button'); nd.setAttribute('aria-pressed', on ? 'true' : 'false');
-        nd.setAttribute('aria-label', bare(n.p) + (n.pos < 0 ? ', prefix' : ', suffix'));
+        nd.setAttribute('aria-label', lab(m, n.p) + (n.pos < 0 ? ', prefix' : ', suffix'));
         const go = () => flowPick(m, n.pos, n.p);
         nd.addEventListener('click', go); nd.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }); }
       nd.appendChild(sv('rect', { x: G.x0, y: G.yc - G.h / 2, width: G.w, height: G.h, rx: isB ? 6 : 4 }));
-      const t = sv('text', { x: G.x0 + G.w / 2, y: G.yc }); t.textContent = bare(n.p); nd.appendChild(t);
+      const t = sv('text', { x: G.x0 + G.w / 2, y: G.yc }); t.textContent = lab(m, n.p); nd.appendChild(t);
       svg.appendChild(nd);
     }
     const had = box.contains(document.activeElement) ? document.activeElement.getAttribute('aria-label') : null;
@@ -501,7 +517,7 @@ JS = """<script>(() => {
     const G = JSON.parse((m.querySelector('.mgl') || {}).textContent || '{}'), P = G.p || {}, PP = G.pp || {};
     const w = JSON.parse(m.querySelector('.mdata').textContent)[path.join('|')], O = (G.w || {})[w] || {}, base = m.dataset.base;
     const g = (p, n) => { if (p === base && PP[p] && ['-able', '-ible'].includes(path[n + 1])) return PP[p]; return O[p] || P[p]; };
-    const bits = path.map((p, n) => [p, g(p, n)]).reverse().filter(([p, t]) => t !== '').map(([p, t]) => '<span><b>' + bare(p) + '</b> ' + (t || '?') + '</span>');
+    const bits = path.map((p, n) => [p, g(p, n)]).reverse().filter(([p, t]) => t !== '').map(([p, t]) => '<span><b>' + lab(m, p) + '</b> ' + (t || '?') + '</span>');
     el.innerHTML = 'Read from the right: ' + bits.join('<i aria-hidden="true">&larr;</i>') + '<small>A literal gloss, part by part. Check it against the meaning.</small>';
     el.hidden = false;
   }
@@ -523,10 +539,10 @@ JS = """<script>(() => {
     if (path.length === 1) { assemble(m, path, words[path[0]] || null); out.textContent = 'Tap the parts to build a path. Any place can be skipped.'; return; }
     const w = words[path.join('|')];
     const defs = JSON.parse((m.querySelector('.mdef') || {}).textContent || '{}');
-    const fin = '<b>' + join(path) + '</b> ' + (w ? '&rarr; <span class="yes">' + w + '</span>' + (defs[w] ? ': <span class="mdf">' + defs[w] + '</span>' : '')
+    const fin = '<b>' + join(path, m) + '</b> ' + (w ? '&rarr; <span class="yes">' + w + '</span>' + (defs[w] ? ': <span class="mdf">' + defs[w] + '</span>' : '')
       : '<span class="test">is not a word in this family.' + (m.dataset.mv === 'boxes' ? ' Is it a word somewhere else? Say it, use it in a sentence, check a dictionary.' : '') + '</span>');
     // on the full screen the sum builds here a part at a time with the marked word above, then gives the definition
-    if (m.classList.contains('mfs') && w) { m._fin = fin; out.innerHTML = '<b>' + join(path.slice(0, 1)) + '</b>'; } else { m._fin = null; out.innerHTML = fin; }
+    if (m.classList.contains('mfs') && w) { m._fin = fin; out.innerHTML = '<b>' + join(path.slice(0, 1), m) + '</b>'; } else { m._fin = null; out.innerHTML = fin; }
     assemble(m, path, w);
   }
   document.addEventListener('click', e => {

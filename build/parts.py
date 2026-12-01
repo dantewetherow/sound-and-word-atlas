@@ -240,6 +240,15 @@ def collect(X):
     return words, means, root_means
 
 
+def elided(p):
+    """A prefix that lost its last letters before the next part, shown with them in brackets (30 November 2026, Dante):
+    tran- is tran(s), as in transcribe; su- is su(b). A prefix whose letter changed (ac-, col-) is shown as it is."""
+    src = ASSIM.get(p)
+    if not src: return None
+    a, b = src.strip("-"), p.strip("-")
+    return f"{b}({a[len(b):]})" if a.startswith(b) and len(a) > len(b) else None
+
+
 def split_part(p):
     """A sum's part as (key, what the sum shows): hap+p is the base hap, shown hap + p; mak(e) is make; carry>i is carry."""
     if "+" in p: b, d = p.split("+"); return key_of(b), f"{html.escape(b)} + {html.escape(d)}"      # scrib(e)+b is the base scribe
@@ -248,6 +257,7 @@ def split_part(p):
         if d == "ve": return b, f"{html.escape(k[:-2])}(f&rarr;v)e"
         if d == "v": return b, f"{html.escape(k[:-1])}(f&rarr;v)"
         return b, f"{html.escape(k[:-1])}(y&rarr;i)" if len(k) > 1 else "y&rarr;i"
+    if elided(p): return key_of(p), html.escape(elided(p))
     return key_of(p), shown(p)
 
 
