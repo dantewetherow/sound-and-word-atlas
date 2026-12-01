@@ -40,7 +40,7 @@ def data():
 
 def write(door_page, X):
     D = data()
-    chips = "".join(f'<button type="button" class="wd-chip" data-n="{d["n"]}" aria-pressed="false" title="{html.escape(d["t"])}">'
+    chips = "".join(f'<button type="button" class="wd-chip" id="step-{d["n"]}" data-n="{d["n"]}" aria-pressed="false" title="{html.escape(d["t"])}">'
                     f'<b>{d["n"]}</b><span>{html.escape(d["t"])}</span></button>' for d in D)
     seg = lambda key, label, opts: (f'<div class="seg" role="radiogroup" aria-label="{label}">' + "".join(
         f'<button type="button" role="radio" aria-checked="false" data-{key}="{v}">{t}</button>' for v, t in opts) + "</div>")
