@@ -97,8 +97,10 @@ SCRIPT = """<script>(() => {
     // lists, its family, flow, studies and collections, and its parts, each as a button in a labelled row.
     const kind = l => l.g === 'list' ? 'Spelling' : /^Step /.test(l.t) ? 'On the path' : (l.g || /^(Word study|Root family|Base family|Collections)/.test(l.t)) ? 'Family and study' : 'Lists and cards';
     const rows = {}; (rec.where || []).forEach(l => { (rows[kind(l)] = rows[kind(l)] || []).push(`<a href="${up}${l.u}">${esc(l.t.replace(/^Spelling list: /, ''))}</a>`); });
+    // the word's root (2 December 2026): Watkins 2011; the family page if the site has one, else the dictionary entry
+    if ((rec.root || []).length) rows['Root (Watkins 2011)'] = rec.root.map(r => `<span class="rt">${esc(r.r)}, ${esc(r.m)}</span>` + (r.f ? `<a href="${up}${r.u}">The family page</a>` : `<a href="${r.u}" rel="noopener">${esc(rec.w)} in the dictionary</a>`));
     if ((rec.sum || []).length) rows['Parts'] = rec.sum.map(s => s.u ? `<a href="${up}${s.u}">${esc(s.k)}</a>` : `<span>${esc(s.k)}</span>`);
-    dlg.querySelector('.pw-find').innerHTML = ['On the path', 'Spelling', 'Family and study', 'Parts', 'Lists and cards'].filter(k => rows[k])
+    dlg.querySelector('.pw-find').innerHTML = ['On the path', 'Spelling', 'Family and study', 'Root (Watkins 2011)', 'Parts', 'Lists and cards'].filter(k => rows[k])
       .map(k => `<p><b>${k}</b>${rows[k].join('')}</p>`).join('');
     wsteps = buildPlan(f); wstep = 0; curD = null; if (!dlg.open) dlg.showModal(); setD(wsteps[0].d); wstage.focus({ preventScroll: true }); requestAnimationFrame(wapply);
   }

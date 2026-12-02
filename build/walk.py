@@ -16,6 +16,17 @@ the walk takes only words that are marked and ruled here."""
 import html, json, math, re, pathlib
 import doors
 
+# A word's Indo-European root (2 December 2026, Dante: "Let's go with your suggestion"): root, meaning, and a link to
+# the family page if the site has one, else to the word's entry in the American Heritage Dictionary, which names the
+# root. Data matched from Watkins 2011 for words on the site only (build/data/watkins_roots.json).
+_WR = json.loads((pathlib.Path(__file__).resolve().parent / "data" / "watkins_roots.json").read_text(encoding="utf-8"))["words"]
+AHD_WORD = "https://ahdictionary.com/word/search.html?q="
+def root_of(w):
+    """[{r, m, u, f}] for a word on the site with a known root, else None."""
+    rs = _WR.get(w.lower())
+    if not rs: return None
+    return [{"r": r, "m": m, "u": f"roots/{f}.html" if f else AHD_WORD + w.lower(), **({"f": 1} if f else {})} for r, m, f in rs]
+
 KIND_JOBS = {"vault": "vowel vault", "blockedvault": "block box", "nudge": "nice-nudge", "cone": "cone of silence", "block": "block box"}
 PAIRS = {"Santa Claus": ("Santa", "Claus")}
 HYPHENED = {"good-bye": ("good", "bye")}
@@ -551,7 +562,7 @@ def write(OUT, door_page, X):
         def sum_only():
             """A word that's taken apart but not marked yet: its sum and where its family is, with no drawing."""
             links = [{"t": sum_["home"][1], "u": sum_["home"][0]}] if sum_["home"] else []
-            (OUT / "walk" / f"{wid}.json").write_text(json.dumps({"w": w, "forms": [], "where": links, "sum": sum_["parts"], "mean": sum_["mean"]}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+            (OUT / "walk" / f"{wid}.json").write_text(json.dumps({"w": w, "forms": [], "where": links, "sum": sum_["parts"], "mean": sum_["mean"], **({"root": root_of(w)} if root_of(w) else {})}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
             index.append([w, wid])
         if w in SC.UNMARKED:
             if sum_: sum_only()
@@ -596,6 +607,7 @@ def write(OUT, door_page, X):
         links += [{"t": f"Word study: {s['title']}", "u": studies.link(s)} for s in studies.for_word(w)]
         if any(s["slug"] == "leg" for s in studies.for_word(w)): links.append({"t": "Legō in Latin and in Greek", "u": "roots/leg.html#lego-h", "x": 1})
         rec = {"w": w, "forms": out, "where": links}
+        if root_of(w): rec["root"] = root_of(w)
         if w in SC.OPEN: rec["open"] = 1
         if is_auto: rec["auto"] = 1
         if sum_: rec["sum"], rec["mean"] = sum_["parts"], sum_["mean"]
@@ -782,6 +794,9 @@ WALK_JS = r"""<script>(() => {
       pop.hidden = true;
       sumBox.innerHTML = j.sum ? '<span class="ws-l">Word sum</span> ' + j.sum.map(p => '<button type="button" class="part' + (p.r ? ' root' : '') + '" data-p="' + esc(p.k) + '">' + p.s + '</button>').join(' + ') + ' &rarr; <i>' + esc(j.w) + '</i>'
         + (j.mean ? '<span class="ws-m t-only">' + esc(j.mean) + '</span>' : '') : '';
+      // the word's root (2 December 2026): Watkins 2011, linked to the family page or the dictionary entry
+      where.innerHTML += (j.root || []).map(r => '<span class="ws-root">Root: ' + esc(r.r) + ', ' + esc(r.m) + ' (Watkins 2011). '
+        + (r.f ? '<a href="' + esc(r.u) + '">The family page</a>' : '<a href="' + esc(r.u) + '" rel="noopener">' + esc(j.w) + ' in the American Heritage Dictionary</a>') + '</span>').join('');
       draw();
       if (root.dataset.url !== 'off') { const u = new URL(location.href); u.searchParams.set('w', j.w); history.replaceState(null, '', u); }
     });

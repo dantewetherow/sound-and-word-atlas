@@ -1,0 +1,7665 @@
+{
+"_note": "Word to Indo-European root, for the word pop-up. Roots and meanings from Watkins 2011 (The American Heritage Dictionary, 5th ed., Appendix I), matched by Claude on 2 December 2026 from the print text, checked by hand for wrong senses; meanings shortened. Only words that appear on the site. Each value: [root, meaning, family page slug or empty].",
+"words": {
+"abduct": [
+[
+"*deuk-",
+"to lead",
+"deuk"
+]
+],
+"able": [
+[
+"*ghabh-",
+"to give or receive",
+""
+]
+],
+"abnormal": [
+[
+"*gnō-",
+"to know",
+"gno"
+]
+],
+"about": [
+[
+"*ud-",
+"up, out",
+""
+]
+],
+"absent": [
+[
+"*es-",
+"to be",
+""
+]
+],
+"accommodate": [
+[
+"*med-",
+"to take appropriate measures",
+"med"
+]
+],
+"account": [
+[
+"*pau-²",
+"to cut, strike, stamp",
+""
+]
+],
+"acid": [
+[
+"*ak-",
+"sharp",
+""
+]
+],
+"acknowledge": [
+[
+"*an-",
+"on",
+""
+],
+[
+"*gnō-",
+"to know",
+"gno"
+]
+],
+"acquaint": [
+[
+"*gnō-",
+"to know",
+"gno"
+]
+],
+"act": [
+[
+"*ag-",
+"to drive, draw, move",
+""
+]
+],
+"active": [
+[
+"*ag-",
+"to drive, draw, move",
+""
+]
+],
+"actor": [
+[
+"*ag-",
+"to drive, draw, move",
+""
+]
+],
+"adduce": [
+[
+"*deuk-",
+"to lead",
+"deuk"
+]
+],
+"adorn": [
+[
+"*ar-",
+"to fit together",
+"ar"
+]
+],
+"adventure": [
+[
+"*gwā-",
+"to go, come",
+""
+]
+],
+"adverb": [
+[
+"*wer-⁵",
+"to speak",
+""
+]
+],
+"after": [
+[
+"*apo-",
+"off, away",
+""
+]
+],
+"age": [
+[
+"*aiw-",
+"vital force, life, long life, eternity",
+""
+]
+],
+"agent": [
+[
+"*ag-",
+"to drive, draw, move",
+""
+]
+],
+"ago": [
+[
+"*ghē-",
+"to release, let go",
+""
+]
+],
+"agree": [
+[
+"*gwerə-²",
+"to favor",
+""
+]
+],
+"agriculture": [
+[
+"*agro-",
+"field",
+""
+]
+],
+"aid": [
+[
+"*ad-",
+"to, near, at",
+""
+]
+],
+"alley": [
+[
+"*ambhi",
+"around",
+""
+]
+],
+"always": [
+[
+"*wegh-",
+"to go, transport in a vehicle",
+""
+]
+],
+"am": [
+[
+"*es-",
+"to be",
+""
+]
+],
+"an": [
+[
+"*oi-no-",
+"one, unique",
+""
+]
+],
+"and": [
+[
+"*en",
+"in",
+""
+]
+],
+"anthology": [
+[
+"*leg-",
+"to collect",
+"leg"
+]
+],
+"any": [
+[
+"*oi-no-",
+"one, unique",
+""
+]
+],
+"apology": [
+[
+"*leg-",
+"to collect",
+"leg"
+]
+],
+"apply": [
+[
+"*plek-",
+"to plait",
+""
+]
+],
+"approve": [
+[
+"*per¹",
+"forward, through",
+""
+]
+],
+"aqueduct": [
+[
+"*akw-ā-",
+"water",
+""
+],
+[
+"*deuk-",
+"to lead",
+"deuk"
+]
+],
+"are": [
+[
+"*er-¹",
+"to move, set in motion",
+""
+]
+],
+"argue": [
+[
+"*arg-",
+"to shine",
+""
+]
+],
+"aristocracy": [
+[
+"*ar-",
+"to fit together",
+"ar"
+]
+],
+"arithmetic": [
+[
+"*ar-",
+"to fit together",
+"ar"
+]
+],
+"arm": [
+[
+"*ar-",
+"to fit together",
+"ar"
+]
+],
+"army": [
+[
+"*ar-",
+"to fit together",
+"ar"
+]
+],
+"art": [
+[
+"*ar-",
+"to fit together",
+"ar"
+]
+],
+"article": [
+[
+"*ar-",
+"to fit together",
+"ar"
+]
+],
+"artisan": [
+[
+"*ar-",
+"to fit together",
+"ar"
+]
+],
+"artist": [
+[
+"*ar-",
+"to fit together",
+"ar"
+]
+],
+"as": [
+[
+"*kwo-",
+"stem of relative and question words",
+""
+]
+],
+"ash": [
+[
+"*as-",
+"to burn, glow",
+""
+]
+],
+"ask": [
+[
+"*ais-",
+"to wish, desire",
+""
+]
+],
+"assemble": [
+[
+"*sem-¹",
+"one",
+"sem"
+]
+],
+"assimilate": [
+[
+"*sem-¹",
+"one",
+"sem"
+]
+],
+"assist": [
+[
+"*stā-",
+"to stand",
+"sta"
+]
+],
+"at": [
+[
+"*ad-",
+"to, near, at",
+""
+]
+],
+"auction": [
+[
+"*aug-",
+"to increase",
+"aug"
+]
+],
+"audition": [
+[
+"*au-",
+"to perceive",
+""
+]
+],
+"auditor": [
+[
+"*au-",
+"to perceive",
+""
+]
+],
+"augment": [
+[
+"*aug-",
+"to increase",
+"aug"
+]
+],
+"author": [
+[
+"*aug-",
+"to increase",
+"aug"
+]
+],
+"authorize": [
+[
+"*aug-",
+"to increase",
+"aug"
+]
+],
+"away": [
+[
+"*wegh-",
+"to go, transport in a vehicle",
+""
+]
+],
+"ball": [
+[
+"*bhel-²",
+"to blow, swell",
+""
+]
+],
+"ban": [
+[
+"*bhā-²",
+"to speak",
+""
+]
+],
+"band": [
+[
+"*bhendh-",
+"to bind",
+""
+]
+],
+"bare": [
+[
+"*bhoso-",
+"naked",
+""
+]
+],
+"barn": [
+[
+"*bhares-",
+"barley",
+""
+]
+],
+"basis": [
+[
+"*gwā-",
+"to go, come",
+""
+]
+],
+"be": [
+[
+"*bheuə-",
+"to be, exist, grow",
+""
+]
+],
+"bead": [
+[
+"*gwhedh-",
+"to ask, pray",
+""
+]
+],
+"beam": [
+[
+"*bheuə-",
+"to be, exist, grow",
+""
+]
+],
+"bear": [
+[
+"*bher-¹",
+"to carry",
+""
+]
+],
+"beat": [
+[
+"*bhau-",
+"to strike",
+""
+]
+],
+"beef": [
+[
+"*gwou-",
+"ox, bull, cow",
+""
+]
+],
+"before": [
+[
+"*per¹",
+"forward, through",
+""
+]
+],
+"beget": [
+[
+"*ghend-",
+"to seize, take",
+"ghend"
+]
+],
+"behind": [
+[
+"*ko-",
+"this",
+""
+]
+],
+"bend": [
+[
+"*bhendh-",
+"to bind",
+""
+]
+],
+"best": [
+[
+"*bhad-",
+"good",
+""
+]
+],
+"between": [
+[
+"*dwo-",
+"two",
+""
+]
+],
+"bib": [
+[
+"*pō(i)-",
+"to drink",
+""
+]
+],
+"bicycle": [
+[
+"*kwel-¹",
+"to revolve, move around, sojourn, dwell",
+""
+]
+],
+"bind": [
+[
+"*bhendh-",
+"to bind",
+""
+]
+],
+"birth": [
+[
+"*bher-¹",
+"to carry",
+""
+]
+],
+"bishop": [
+[
+"*spek-",
+"to observe",
+"spek"
+]
+],
+"bite": [
+[
+"*bheid-",
+"to split",
+""
+]
+],
+"black": [
+[
+"*bhel-¹",
+"to shine, flash, burn",
+""
+]
+],
+"blade": [
+[
+"*bhel-³",
+"to thrive, bloom",
+""
+]
+],
+"bland": [
+[
+"*mel-¹",
+"soft",
+""
+]
+],
+"blank": [
+[
+"*bhel-¹",
+"to shine, flash, burn",
+""
+]
+],
+"blanket": [
+[
+"*bhel-¹",
+"to shine, flash, burn",
+""
+]
+],
+"bleach": [
+[
+"*bhel-¹",
+"to shine, flash, burn",
+""
+]
+],
+"blend": [
+[
+"*bhel-¹",
+"to shine, flash, burn",
+""
+]
+],
+"blind": [
+[
+"*bhel-¹",
+"to shine, flash, burn",
+""
+]
+],
+"blue": [
+[
+"*bhel-¹",
+"to shine, flash, burn",
+""
+]
+],
+"blush": [
+[
+"*bhel-¹",
+"to shine, flash, burn",
+""
+]
+],
+"bog": [
+[
+"*bheug-",
+"to bend",
+""
+]
+],
+"bold": [
+[
+"*bhel-²",
+"to blow, swell",
+""
+]
+],
+"bond": [
+[
+"*bhendh-",
+"to bind",
+""
+]
+],
+"bonus": [
+[
+"*deu-²",
+"to do, perform, show favor, revere",
+""
+]
+],
+"book": [
+[
+"*bhāgo-",
+"beech tree",
+""
+]
+],
+"brace": [
+[
+"*mregh-u-",
+"short",
+""
+]
+],
+"brake": [
+[
+"*bhreg-",
+"to break",
+""
+]
+],
+"bread": [
+[
+"*bhreu-",
+"to boil, bubble, effervesce, burn",
+""
+]
+],
+"break": [
+[
+"*bhreg-",
+"to break",
+""
+]
+],
+"breakfast": [
+[
+"*past-",
+"solid, firm",
+""
+]
+],
+"brew": [
+[
+"*bhreu-",
+"to boil, bubble, effervesce, burn",
+""
+]
+],
+"bright": [
+[
+"*bherəg-",
+"to shine",
+""
+]
+],
+"broth": [
+[
+"*bhreu-",
+"to boil, bubble, effervesce, burn",
+""
+]
+],
+"brother": [
+[
+"*bhrāter-",
+"brother",
+""
+]
+],
+"brow": [
+[
+"*bhrū-",
+"eyebrow",
+""
+]
+],
+"brown": [
+[
+"*bher-²",
+"bright, brown",
+""
+]
+],
+"bugle": [
+[
+"*gwou-",
+"ox, bull, cow",
+""
+]
+],
+"bull": [
+[
+"*bhel-²",
+"to blow, swell",
+""
+]
+],
+"burden": [
+[
+"*bher-¹",
+"to carry",
+""
+]
+],
+"burglar": [
+[
+"*bhergh-²",
+"high",
+""
+]
+],
+"by": [
+[
+"*ambhi",
+"around",
+""
+]
+],
+"cable": [
+[
+"*kap-",
+"to grasp",
+""
+]
+],
+"call": [
+[
+"*gal-",
+"to call, shout",
+""
+]
+],
+"can": [
+[
+"*gnō-",
+"to know",
+"gno"
+]
+],
+"candid": [
+[
+"*kand-",
+"to shine",
+""
+]
+],
+"car": [
+[
+"*kers-",
+"to run",
+""
+]
+],
+"carpet": [
+[
+"*kerp-",
+"to gather, pluck, harvest",
+""
+]
+],
+"carry": [
+[
+"*kers-",
+"to run",
+""
+]
+],
+"case": [
+[
+"*kad-",
+"to fall",
+""
+]
+],
+"cave": [
+[
+"*keuə-",
+"to swell",
+""
+]
+],
+"cell": [
+[
+"*kel-¹",
+"to cover, conceal, save",
+""
+]
+],
+"cellar": [
+[
+"*kel-¹",
+"to cover, conceal, save",
+""
+]
+],
+"census": [
+[
+"*kens-",
+"to proclaim, speak solemnly",
+""
+]
+],
+"cent": [
+[
+"*dekm̥",
+"ten",
+""
+]
+],
+"chair": [
+[
+"*sed-",
+"to sit",
+""
+]
+],
+"chance": [
+[
+"*kad-",
+"to fall",
+""
+]
+],
+"charge": [
+[
+"*kers-",
+"to run",
+""
+]
+],
+"chin": [
+[
+"*genu-²",
+"jawbone, chin",
+""
+]
+],
+"christmas": [
+[
+"*ghrēi-",
+"to rub",
+""
+]
+],
+"church": [
+[
+"*keuə-",
+"to swell",
+""
+]
+],
+"circle": [
+[
+"*sker-²",
+"to turn, bend",
+""
+]
+],
+"circumscribe": [
+[
+"*skrībh-",
+"to cut, separate, sift",
+"skribh"
+]
+],
+"circus": [
+[
+"*sker-²",
+"to turn, bend",
+""
+]
+],
+"city": [
+[
+"*kei-¹",
+"to lie",
+""
+]
+],
+"claim": [
+[
+"*kelə-²",
+"to shout",
+""
+]
+],
+"class": [
+[
+"*kelə-²",
+"to shout",
+""
+]
+],
+"clear": [
+[
+"*kelə-²",
+"to shout",
+""
+]
+],
+"coast": [
+[
+"*kost-",
+"bone",
+""
+]
+],
+"cognate": [
+[
+"*genə-",
+"to give birth, beget",
+"gene"
+]
+],
+"cognition": [
+[
+"*gnō-",
+"to know",
+"gno"
+]
+],
+"coil": [
+[
+"*leg-",
+"to collect",
+"leg"
+]
+],
+"collar": [
+[
+"*kwel-¹",
+"to revolve, move around, sojourn, dwell",
+""
+]
+],
+"colleague": [
+[
+"*leg-",
+"to collect",
+"leg"
+]
+],
+"collect": [
+[
+"*leg-",
+"to collect",
+"leg"
+]
+],
+"comb": [
+[
+"*gembh-",
+"tooth, nail",
+""
+]
+],
+"come": [
+[
+"*gwā-",
+"to go, come",
+""
+]
+],
+"command": [
+[
+"*man-²",
+"hand",
+""
+]
+],
+"commode": [
+[
+"*med-",
+"to take appropriate measures",
+"med"
+]
+],
+"commodious": [
+[
+"*med-",
+"to take appropriate measures",
+"med"
+]
+],
+"commodity": [
+[
+"*med-",
+"to take appropriate measures",
+"med"
+]
+],
+"comprehend": [
+[
+"*ghend-",
+"to seize, take",
+"ghend"
+]
+],
+"conduce": [
+[
+"*deuk-",
+"to lead",
+"deuk"
+]
+],
+"conduct": [
+[
+"*deuk-",
+"to lead",
+"deuk"
+]
+],
+"confirm": [
+[
+"*dher-",
+"to hold firmly, support",
+""
+]
+],
+"connote": [
+[
+"*gnō-",
+"to know",
+"gno"
+]
+],
+"conscience": [
+[
+"*skei-",
+"to cut, split",
+"skei"
+]
+],
+"conscious": [
+[
+"*skei-",
+"to cut, split",
+"skei"
+]
+],
+"conscript": [
+[
+"*skrībh-",
+"to cut, separate, sift",
+"skribh"
+]
+],
+"consist": [
+[
+"*stā-",
+"to stand",
+"sta"
+]
+],
+"conspicuous": [
+[
+"*spek-",
+"to observe",
+"spek"
+]
+],
+"constitute": [
+[
+"*stā-",
+"to stand",
+"sta"
+]
+],
+"contact": [
+[
+"*tag-",
+"to touch, handle",
+""
+]
+],
+"contain": [
+[
+"*ten-",
+"to stretch",
+""
+]
+],
+"continue": [
+[
+"*ten-",
+"to stretch",
+""
+]
+],
+"convey": [
+[
+"*wegh-",
+"to go, transport in a vehicle",
+""
+]
+],
+"convoy": [
+[
+"*wegh-",
+"to go, transport in a vehicle",
+""
+]
+],
+"cook": [
+[
+"*pekw-",
+"to cook, ripen",
+""
+]
+],
+"copy": [
+[
+"*op-",
+"to work, produce in abundance",
+""
+]
+],
+"cord": [
+[
+"*gherə-",
+"gut, entrail",
+""
+]
+],
+"corn": [
+[
+"*gr̥ə-no-",
+"grain",
+""
+]
+],
+"correct": [
+[
+"*reg-",
+"to move in a straight line; to rule",
+""
+]
+],
+"cow": [
+[
+"*gwou-",
+"ox, bull, cow",
+""
+]
+],
+"coy": [
+[
+"*kweiə-",
+"to rest, be quiet",
+""
+]
+],
+"crab": [
+[
+"*gerbh-",
+"to scratch",
+""
+]
+],
+"crack": [
+[
+"*gerə-²",
+"to cry hoarsely",
+""
+]
+],
+"cram": [
+[
+"*ger-",
+"to gather",
+""
+]
+],
+"crawl": [
+[
+"*gerbh-",
+"to scratch",
+""
+]
+],
+"cream": [
+[
+"*ghrēi-",
+"to rub",
+""
+]
+],
+"create": [
+[
+"*ker-²",
+"to grow",
+""
+]
+],
+"crest": [
+[
+"*sker-²",
+"to turn, bend",
+""
+]
+],
+"crew": [
+[
+"*ker-²",
+"to grow",
+""
+]
+],
+"crisis": [
+[
+"*krei-",
+"to sieve, discriminate, distinguish",
+""
+]
+],
+"crisp": [
+[
+"*sker-²",
+"to turn, bend",
+""
+]
+],
+"crown": [
+[
+"*sker-²",
+"to turn, bend",
+""
+]
+],
+"crust": [
+[
+"*kreus-",
+"to begin to freeze, form a crust",
+""
+]
+],
+"culture": [
+[
+"*kwel-¹",
+"to revolve, move around, sojourn, dwell",
+""
+]
+],
+"curb": [
+[
+"*sker-²",
+"to turn, bend",
+""
+]
+],
+"curve": [
+[
+"*sker-²",
+"to turn, bend",
+""
+]
+],
+"cycle": [
+[
+"*kwel-¹",
+"to revolve, move around, sojourn, dwell",
+""
+]
+],
+"danger": [
+[
+"*dem-",
+"house, household",
+""
+]
+],
+"dare": [
+[
+"*dhers-",
+"to venture, be bold",
+""
+]
+],
+"date": [
+[
+"*dō-",
+"to give",
+""
+]
+],
+"daughter": [
+[
+"*dhugəter-",
+"daughter",
+""
+]
+],
+"dawn": [
+[
+"*agh-",
+"a day",
+""
+]
+],
+"day": [
+[
+"*agh-",
+"a day",
+""
+]
+],
+"deal": [
+[
+"*dail-",
+"to divide",
+""
+]
+],
+"decay": [
+[
+"*kad-",
+"to fall",
+""
+]
+],
+"deck": [
+[
+"*(s)teg-",
+"to cover",
+"steg"
+]
+],
+"decoy": [
+[
+"*to-",
+"that",
+""
+]
+],
+"deduce": [
+[
+"*deuk-",
+"to lead",
+"deuk"
+]
+],
+"deduct": [
+[
+"*deuk-",
+"to lead",
+"deuk"
+]
+],
+"deed": [
+[
+"*dhē-",
+"to set, put",
+""
+]
+],
+"deep": [
+[
+"*dheub-",
+"deep, hollow",
+""
+]
+],
+"delay": [
+[
+"*leip-",
+"to stick, adhere",
+""
+]
+],
+"delegate": [
+[
+"*leg-",
+"to collect",
+"leg"
+]
+],
+"demand": [
+[
+"*man-²",
+"hand",
+""
+]
+],
+"dentist": [
+[
+"*dent-",
+"tooth",
+""
+]
+],
+"describe": [
+[
+"*skrībh-",
+"to cut, separate, sift",
+"skribh"
+]
+],
+"designate": [
+[
+"*sekw-¹",
+"to follow",
+""
+]
+],
+"despicable": [
+[
+"*spek-",
+"to observe",
+"spek"
+]
+],
+"destitute": [
+[
+"*stā-",
+"to stand",
+"sta"
+]
+],
+"destroy": [
+[
+"*ster-²",
+"to spread",
+""
+]
+],
+"detect": [
+[
+"*(s)teg-",
+"to cover",
+"steg"
+]
+],
+"diagnosis": [
+[
+"*gnō-",
+"to know",
+"gno"
+]
+],
+"dialogue": [
+[
+"*leg-",
+"to collect",
+"leg"
+]
+],
+"diligent": [
+[
+"*leg-",
+"to collect",
+"leg"
+]
+],
+"dime": [
+[
+"*dekm̥",
+"ten",
+""
+]
+],
+"direct": [
+[
+"*reg-",
+"to move in a straight line; to rule",
+""
+]
+],
+"disarm": [
+[
+"*ar-",
+"to fit together",
+"ar"
+]
+],
+"disgrace": [
+[
+"*gwerə-²",
+"to favor",
+""
+]
+],
+"disk": [
+[
+"*deik-",
+"to show, pronounce solemnly",
+""
+]
+],
+"dismay": [
+[
+"*magh-",
+"to be able, have power",
+""
+]
+],
+"display": [
+[
+"*plek-",
+"to plait",
+""
+]
+],
+"doctor": [
+[
+"*dek-",
+"to take, accept",
+""
+]
+],
+"dome": [
+[
+"*dem-",
+"house, household",
+""
+]
+],
+"doom": [
+[
+"*dhē-",
+"to set, put",
+""
+]
+],
+"dose": [
+[
+"*dō-",
+"to give",
+""
+]
+],
+"dough": [
+[
+"*dheigh-",
+"to form, build",
+""
+]
+],
+"dread": [
+[
+"*ar-",
+"to fit together",
+"ar"
+]
+],
+"dreary": [
+[
+"*dhreu-",
+"to fall, flow, drip, droop",
+""
+]
+],
+"drip": [
+[
+"*dhreu-",
+"to fall, flow, drip, droop",
+""
+]
+],
+"drive": [
+[
+"*dhreibh-",
+"to drive, push",
+""
+]
+],
+"drop": [
+[
+"*dhreu-",
+"to fall, flow, drip, droop",
+""
+]
+],
+"drove": [
+[
+"*dhreibh-",
+"to drive, push",
+""
+]
+],
+"ducal": [
+[
+"*deuk-",
+"to lead",
+"deuk"
+]
+],
+"duchess": [
+[
+"*deuk-",
+"to lead",
+"deuk"
+]
+],
+"duchy": [
+[
+"*deuk-",
+"to lead",
+"deuk"
+]
+],
+"duct": [
+[
+"*deuk-",
+"to lead",
+"deuk"
+]
+],
+"ductile": [
+[
+"*deuk-",
+"to lead",
+"deuk"
+]
+],
+"due": [
+[
+"*ghabh-",
+"to give or receive",
+""
+]
+],
+"duke": [
+[
+"*deuk-",
+"to lead",
+"deuk"
+]
+],
+"duty": [
+[
+"*ghabh-",
+"to give or receive",
+""
+]
+],
+"dyslexia": [
+[
+"*leg-",
+"to collect",
+"leg"
+]
+],
+"each": [
+[
+"*līk-",
+"body, form",
+""
+]
+],
+"ear": [
+[
+"*ous-",
+"ear",
+""
+]
+],
+"east": [
+[
+"*aus-",
+"to shine",
+""
+]
+],
+"eat": [
+[
+"*ed-",
+"to eat",
+""
+]
+],
+"eclectic": [
+[
+"*leg-",
+"to collect",
+"leg"
+]
+],
+"ecology": [
+[
+"*weik-¹",
+"clan",
+""
+]
+],
+"edge": [
+[
+"*ak-",
+"sharp",
+""
+]
+],
+"educate": [
+[
+"*deuk-",
+"to lead",
+"deuk"
+]
+],
+"educe": [
+[
+"*deuk-",
+"to lead",
+"deuk"
+]
+],
+"egg": [
+[
+"*awi-",
+"bird",
+""
+]
+],
+"ego": [
+[
+"*eg",
+"I",
+""
+]
+],
+"eight": [
+[
+"*oktō(u)",
+"eight",
+""
+]
+],
+"eighty": [
+[
+"*oktō(u)",
+"eight",
+""
+]
+],
+"eke": [
+[
+"*aug-",
+"to increase",
+"aug"
+]
+],
+"elect": [
+[
+"*leg-",
+"to collect",
+"leg"
+]
+],
+"elucidate": [
+[
+"*leuk-",
+"light, brightness",
+"leuk"
+]
+],
+"employ": [
+[
+"*plek-",
+"to plait",
+""
+]
+],
+"end": [
+[
+"*ant-",
+"front, forehead",
+""
+]
+],
+"energy": [
+[
+"*werg-",
+"to do",
+""
+]
+],
+"enjoy": [
+[
+"*gāu-",
+"to rejoice",
+""
+]
+],
+"enormous": [
+[
+"*gnō-",
+"to know",
+"gno"
+]
+],
+"enough": [
+[
+"*kom",
+"beside, near, by, with",
+""
+],
+[
+"*nek-²",
+"to reach, attain",
+""
+]
+],
+"ensemble": [
+[
+"*sem-¹",
+"one",
+"sem"
+]
+],
+"epilogue": [
+[
+"*leg-",
+"to collect",
+"leg"
+]
+],
+"esquire": [
+[
+"*skei-",
+"to cut, split",
+"skei"
+]
+],
+"establish": [
+[
+"*stā-",
+"to stand",
+"sta"
+]
+],
+"estate": [
+[
+"*stā-",
+"to stand",
+"sta"
+]
+],
+"eucalyptus": [
+[
+"*kel-¹",
+"to cover, conceal, save",
+""
+]
+],
+"euphoria": [
+[
+"*bher-¹",
+"to carry",
+""
+]
+],
+"ever": [
+[
+"*aiw-",
+"vital force, life, long life, eternity",
+""
+]
+],
+"every": [
+[
+"*aiw-",
+"vital force, life, long life, eternity",
+""
+],
+[
+"*līk-",
+"body, form",
+""
+]
+],
+"evil": [
+[
+"*wap-",
+"bad, evil",
+""
+]
+],
+"exist": [
+[
+"*stā-",
+"to stand",
+"sta"
+]
+],
+"exit": [
+[
+"*ei-",
+"to go",
+""
+]
+],
+"expect": [
+[
+"*spek-",
+"to observe",
+"spek"
+]
+],
+"experience": [
+[
+"*per-³",
+"to try, risk",
+"per"
+]
+],
+"experiment": [
+[
+"*per-³",
+"to try, risk",
+"per"
+]
+],
+"expert": [
+[
+"*per-³",
+"to try, risk",
+"per"
+]
+],
+"explain": [
+[
+"*pelə-²",
+"flat",
+""
+]
+],
+"export": [
+[
+"*per-²",
+"to lead, pass over",
+""
+]
+],
+"eye": [
+[
+"*okw-",
+"to see",
+""
+]
+],
+"face": [
+[
+"*dhē-",
+"to set, put",
+""
+]
+],
+"faith": [
+[
+"*bheidh-",
+"to trust, confide, persuade",
+""
+]
+],
+"famous": [
+[
+"*bhā-²",
+"to speak",
+""
+]
+],
+"fan": [
+[
+"*wet-¹",
+"to blow, inspire, spiritually arouse",
+""
+]
+],
+"fang": [
+[
+"*pag-",
+"to fasten",
+""
+]
+],
+"far": [
+[
+"*per¹",
+"forward, through",
+""
+]
+],
+"farm": [
+[
+"*dher-",
+"to hold firmly, support",
+""
+]
+],
+"fast": [
+[
+"*past-",
+"solid, firm",
+""
+]
+],
+"fat": [
+[
+"*peiə-",
+"to be fat, swell",
+""
+]
+],
+"fate": [
+[
+"*bhā-²",
+"to speak",
+""
+]
+],
+"father": [
+[
+"*pəter-",
+"father",
+""
+]
+],
+"fear": [
+[
+"*per-³",
+"to try, risk",
+"per"
+]
+],
+"feast": [
+[
+"*dhēs-",
+"used in words about religion",
+""
+]
+],
+"feather": [
+[
+"*pet-",
+"to rush, fly",
+""
+]
+],
+"fee": [
+[
+"*peku-",
+"wealth, movable property",
+""
+]
+],
+"feel": [
+[
+"*pāl-",
+"to touch, feel, shake",
+""
+]
+],
+"fend": [
+[
+"*gwhen-",
+"to strike, kill",
+""
+]
+],
+"fetch": [
+[
+"*ped-",
+"foot",
+""
+]
+],
+"feud": [
+[
+"*peku-",
+"wealth, movable property",
+""
+]
+],
+"few": [
+[
+"*pau-¹",
+"few, little",
+""
+]
+],
+"fiction": [
+[
+"*dheigh-",
+"to form, build",
+""
+]
+],
+"figment": [
+[
+"*dheigh-",
+"to form, build",
+""
+]
+],
+"find": [
+[
+"*pent-",
+"to tread, go",
+""
+]
+],
+"fire": [
+[
+"*paəwr̥",
+"fire",
+""
+]
+],
+"first": [
+[
+"*per¹",
+"forward, through",
+""
+]
+],
+"fist": [
+[
+"*penkwe",
+"five",
+""
+]
+],
+"five": [
+[
+"*penkwe",
+"five",
+""
+]
+],
+"fixture": [
+[
+"*dhīgw-",
+"to stick, fix",
+""
+]
+],
+"flake": [
+[
+"*plāk-¹",
+"to be flat",
+""
+]
+],
+"flame": [
+[
+"*bhel-¹",
+"to shine, flash, burn",
+""
+]
+],
+"flat": [
+[
+"*plat-",
+"to spread",
+""
+]
+],
+"flatter": [
+[
+"*plat-",
+"to spread",
+""
+]
+],
+"flaw": [
+[
+"*plāk-¹",
+"to be flat",
+""
+]
+],
+"flax": [
+[
+"*plek-",
+"to plait",
+""
+]
+],
+"flee": [
+[
+"*pleu-",
+"to flow",
+""
+]
+],
+"fling": [
+[
+"*plāk-²",
+"to strike",
+""
+]
+],
+"floor": [
+[
+"*pelə-²",
+"flat",
+""
+]
+],
+"flow": [
+[
+"*pleu-",
+"to flow",
+""
+]
+],
+"flower": [
+[
+"*bhel-³",
+"to thrive, bloom",
+""
+]
+],
+"fold": [
+[
+"*pel-²",
+"to fold",
+""
+]
+],
+"food": [
+[
+"*pā-",
+"to protect, feed",
+""
+]
+],
+"foot": [
+[
+"*ped-",
+"foot",
+""
+]
+],
+"for": [
+[
+"*per¹",
+"forward, through",
+""
+]
+],
+"force": [
+[
+"*bhergh-²",
+"high",
+""
+]
+],
+"forget": [
+[
+"*ghend-",
+"to seize, take",
+"ghend"
+]
+],
+"fort": [
+[
+"*bhergh-²",
+"high",
+""
+]
+],
+"forth": [
+[
+"*per¹",
+"forward, through",
+""
+]
+],
+"forty": [
+[
+"*kwetwer-",
+"four",
+""
+]
+],
+"foul": [
+[
+"*pū̆-",
+"to rot, decay",
+""
+]
+],
+"four": [
+[
+"*kwetwer-",
+"four",
+""
+]
+],
+"fowl": [
+[
+"*pleu-",
+"to flow",
+""
+]
+],
+"fraction": [
+[
+"*bhreg-",
+"to break",
+""
+]
+],
+"fracture": [
+[
+"*bhreg-",
+"to break",
+""
+]
+],
+"frail": [
+[
+"*bhreg-",
+"to break",
+""
+]
+],
+"fraught": [
+[
+"*aik-",
+"to be master of, possess",
+""
+]
+],
+"free": [
+[
+"*prī-",
+"to love",
+""
+]
+],
+"freight": [
+[
+"*aik-",
+"to be master of, possess",
+""
+]
+],
+"frost": [
+[
+"*preus-",
+"to freeze, burn",
+""
+]
+],
+"full": [
+[
+"*pelə-¹",
+"to fill",
+""
+]
+],
+"fur": [
+[
+"*pā-",
+"to protect, feed",
+""
+]
+],
+"furnish": [
+[
+"*per¹",
+"forward, through",
+""
+]
+],
+"furniture": [
+[
+"*per¹",
+"forward, through",
+""
+]
+],
+"further": [
+[
+"*per¹",
+"forward, through",
+""
+]
+],
+"future": [
+[
+"*bheuə-",
+"to be, exist, grow",
+""
+]
+],
+"garden": [
+[
+"*gher-¹",
+"to grasp, enclose",
+""
+]
+],
+"gem": [
+[
+"*gembh-",
+"tooth, nail",
+""
+]
+],
+"gender": [
+[
+"*genə-",
+"to give birth, beget",
+"gene"
+]
+],
+"general": [
+[
+"*genə-",
+"to give birth, beget",
+"gene"
+]
+],
+"generate": [
+[
+"*genə-",
+"to give birth, beget",
+"gene"
+]
+],
+"generation": [
+[
+"*genə-",
+"to give birth, beget",
+"gene"
+]
+],
+"generic": [
+[
+"*genə-",
+"to give birth, beget",
+"gene"
+]
+],
+"generous": [
+[
+"*genə-",
+"to give birth, beget",
+"gene"
+]
+],
+"genesis": [
+[
+"*genə-",
+"to give birth, beget",
+"gene"
+]
+],
+"genius": [
+[
+"*genə-",
+"to give birth, beget",
+"gene"
+]
+],
+"gentle": [
+[
+"*genə-",
+"to give birth, beget",
+"gene"
+]
+],
+"germ": [
+[
+"*genə-",
+"to give birth, beget",
+"gene"
+]
+],
+"get": [
+[
+"*ghend-",
+"to seize, take",
+"ghend"
+]
+],
+"give": [
+[
+"*ghabh-",
+"to give or receive",
+""
+]
+],
+"glance": [
+[
+"*ghel-²",
+"to shine",
+""
+]
+],
+"glare": [
+[
+"*ghel-²",
+"to shine",
+""
+]
+],
+"gleam": [
+[
+"*ghel-²",
+"to shine",
+""
+]
+],
+"gloss": [
+[
+"*ghel-²",
+"to shine",
+""
+]
+],
+"glow": [
+[
+"*ghel-²",
+"to shine",
+""
+]
+],
+"gnome": [
+[
+"*gnō-",
+"to know",
+"gno"
+]
+],
+"go": [
+[
+"*ghē-",
+"to release, let go",
+""
+]
+],
+"gold": [
+[
+"*ghel-²",
+"to shine",
+""
+]
+],
+"grace": [
+[
+"*gwerə-²",
+"to favor",
+""
+]
+],
+"grade": [
+[
+"*ghredh-",
+"to walk, go",
+""
+]
+],
+"grain": [
+[
+"*gr̥ə-no-",
+"grain",
+""
+]
+],
+"gram": [
+[
+"*gerbh-",
+"to scratch",
+""
+]
+],
+"graphic": [
+[
+"*gerbh-",
+"to scratch",
+""
+]
+],
+"grasp": [
+[
+"*ghrebh-¹",
+"to seize, reach",
+""
+]
+],
+"grass": [
+[
+"*ghrē-",
+"to grow, become green",
+""
+]
+],
+"grave": [
+[
+"*ghrebh-²",
+"to dig, bury, scratch",
+""
+]
+],
+"green": [
+[
+"*ghrē-",
+"to grow, become green",
+""
+]
+],
+"grime": [
+[
+"*ghrēi-",
+"to rub",
+""
+]
+],
+"grow": [
+[
+"*ghrē-",
+"to grow, become green",
+""
+]
+],
+"guard": [
+[
+"*wer-³",
+"to perceive, watch out for",
+""
+]
+],
+"guess": [
+[
+"*ghend-",
+"to seize, take",
+"ghend"
+]
+],
+"guide": [
+[
+"*weid-",
+"to see",
+""
+]
+],
+"gust": [
+[
+"*gheu-",
+"to pour, pour a libation",
+""
+]
+],
+"gut": [
+[
+"*gheu-",
+"to pour, pour a libation",
+""
+]
+],
+"habit": [
+[
+"*ghabh-",
+"to give or receive",
+""
+]
+],
+"hack": [
+[
+"*keg-",
+"hook, tooth",
+""
+]
+],
+"haggle": [
+[
+"*kau-",
+"to hew, strike",
+""
+]
+],
+"half": [
+[
+"*skel-¹",
+"to cut",
+""
+]
+],
+"hang": [
+[
+"*konk-",
+"to hang",
+""
+]
+],
+"hapless": [
+[
+"*kob-",
+"to suit, fit, succeed",
+"hap"
+]
+],
+"happen": [
+[
+"*kob-",
+"to suit, fit, succeed",
+"hap"
+]
+],
+"happy": [
+[
+"*kob-",
+"to suit, fit, succeed",
+"hap"
+]
+],
+"hard": [
+[
+"*kar-",
+"hard",
+""
+]
+],
+"hardly": [
+[
+"*kar-",
+"hard",
+""
+]
+],
+"hare": [
+[
+"*kas-",
+"gray",
+""
+]
+],
+"harmony": [
+[
+"*ar-",
+"to fit together",
+"ar"
+]
+],
+"hatred": [
+[
+"*ar-",
+"to fit together",
+"ar"
+]
+],
+"haul": [
+[
+"*kelə-²",
+"to shout",
+""
+]
+],
+"haunt": [
+[
+"*tkei-",
+"to settle, dwell",
+""
+]
+],
+"have": [
+[
+"*kap-",
+"to grasp",
+""
+]
+],
+"hay": [
+[
+"*kau-",
+"to hew, strike",
+""
+]
+],
+"head": [
+[
+"*kaput-",
+"head",
+""
+]
+],
+"heal": [
+[
+"*kailo-",
+"whole, uninjured, of good omen",
+""
+]
+],
+"health": [
+[
+"*kailo-",
+"whole, uninjured, of good omen",
+""
+]
+],
+"hear": [
+[
+"*kous-",
+"to hear",
+""
+]
+],
+"heat": [
+[
+"*kai-",
+"heat",
+""
+]
+],
+"heavy": [
+[
+"*kap-",
+"to grasp",
+""
+]
+],
+"helmet": [
+[
+"*kel-¹",
+"to cover, conceal, save",
+""
+]
+],
+"hen": [
+[
+"*kan-",
+"to sing",
+""
+]
+],
+"hence": [
+[
+"*ko-",
+"this",
+""
+]
+],
+"her": [
+[
+"*ko-",
+"this",
+""
+]
+],
+"here": [
+[
+"*ko-",
+"this",
+""
+]
+],
+"hill": [
+[
+"*kel-²",
+"to be prominent",
+""
+]
+],
+"him": [
+[
+"*ko-",
+"this",
+""
+]
+],
+"hog": [
+[
+"*kau-",
+"to hew, strike",
+""
+]
+],
+"hole": [
+[
+"*kel-¹",
+"to cover, conceal, save",
+""
+]
+],
+"home": [
+[
+"*tkei-",
+"to settle, dwell",
+""
+]
+],
+"hook": [
+[
+"*keg-",
+"hook, tooth",
+""
+]
+],
+"horn": [
+[
+"*ker-¹",
+"horn, head",
+""
+]
+],
+"host": [
+[
+"*ghos-ti-",
+"stranger, guest, host",
+""
+]
+],
+"hot": [
+[
+"*kai-",
+"heat",
+""
+]
+],
+"hound": [
+[
+"*kwon-",
+"dog",
+""
+]
+],
+"how": [
+[
+"*kwo-",
+"stem of relative and question words",
+""
+]
+],
+"huddle": [
+[
+"*(s)keu-",
+"to cover, conceal",
+""
+]
+],
+"human": [
+[
+"*dhghem-",
+"earth",
+""
+]
+],
+"humble": [
+[
+"*dhghem-",
+"earth",
+""
+]
+],
+"hut": [
+[
+"*(s)keu-",
+"to cover, conceal",
+""
+]
+],
+"idol": [
+[
+"*weid-",
+"to see",
+""
+]
+],
+"ignorant": [
+[
+"*gnō-",
+"to know",
+"gno"
+]
+],
+"ignore": [
+[
+"*gnō-",
+"to know",
+"gno"
+]
+],
+"illuminate": [
+[
+"*leuk-",
+"light, brightness",
+"leuk"
+]
+],
+"illusion": [
+[
+"*leid-",
+"to play, jest",
+""
+]
+],
+"import": [
+[
+"*per-²",
+"to lead, pass over",
+""
+]
+],
+"in": [
+[
+"*en",
+"in",
+""
+]
+],
+"inch": [
+[
+"*oi-no-",
+"one, unique",
+""
+]
+],
+"incognito": [
+[
+"*gnō-",
+"to know",
+"gno"
+]
+],
+"index": [
+[
+"*deik-",
+"to show, pronounce solemnly",
+""
+]
+],
+"induce": [
+[
+"*deuk-",
+"to lead",
+"deuk"
+]
+],
+"inert": [
+[
+"*ar-",
+"to fit together",
+"ar"
+]
+],
+"innate": [
+[
+"*genə-",
+"to give birth, beget",
+"gene"
+]
+],
+"inscribe": [
+[
+"*skrībh-",
+"to cut, separate, sift",
+"skribh"
+]
+],
+"insect": [
+[
+"*sek-",
+"to cut",
+""
+]
+],
+"insignia": [
+[
+"*sekw-¹",
+"to follow",
+""
+]
+],
+"insist": [
+[
+"*stā-",
+"to stand",
+"sta"
+]
+],
+"inspect": [
+[
+"*spek-",
+"to observe",
+"spek"
+]
+],
+"instant": [
+[
+"*stā-",
+"to stand",
+"sta"
+]
+],
+"institute": [
+[
+"*stā-",
+"to stand",
+"sta"
+]
+],
+"intelligent": [
+[
+"*leg-",
+"to collect",
+"leg"
+]
+],
+"introduce": [
+[
+"*en",
+"in",
+""
+]
+],
+"item": [
+[
+"*i-",
+"a pronoun stem",
+""
+]
+],
+"jelly": [
+[
+"*gel-",
+"cold",
+""
+]
+],
+"join": [
+[
+"*yeug-",
+"to join",
+""
+]
+],
+"joint": [
+[
+"*yeug-",
+"to join",
+""
+]
+],
+"joke": [
+[
+"*yek-",
+"to speak",
+""
+]
+],
+"joy": [
+[
+"*gāu-",
+"to rejoice",
+""
+]
+],
+"judge": [
+[
+"*deik-",
+"to show, pronounce solemnly",
+""
+]
+],
+"juncture": [
+[
+"*yeug-",
+"to join",
+""
+]
+],
+"ken": [
+[
+"*gnō-",
+"to know",
+"gno"
+]
+],
+"kin": [
+[
+"*genə-",
+"to give birth, beget",
+"gene"
+]
+],
+"kind": [
+[
+"*genə-",
+"to give birth, beget",
+"gene"
+]
+],
+"kindergarten": [
+[
+"*genə-",
+"to give birth, beget",
+"gene"
+],
+[
+"*gher-¹",
+"to grasp, enclose",
+""
+]
+],
+"kindred": [
+[
+"*ar-",
+"to fit together",
+"ar"
+],
+[
+"*genə-",
+"to give birth, beget",
+"gene"
+]
+],
+"king": [
+[
+"*genə-",
+"to give birth, beget",
+"gene"
+]
+],
+"knee": [
+[
+"*genu-¹",
+"knee",
+""
+]
+],
+"know": [
+[
+"*gnō-",
+"to know",
+"gno"
+]
+],
+"lady": [
+[
+"*dheigh-",
+"to form, build",
+""
+]
+],
+"lair": [
+[
+"*legh-",
+"to lie, lay",
+""
+]
+],
+"land": [
+[
+"*lendh-",
+"open land",
+""
+]
+],
+"late": [
+[
+"*lē-",
+"to let go, slacken",
+""
+]
+],
+"latter": [
+[
+"*lē-",
+"to let go, slacken",
+""
+]
+],
+"law": [
+[
+"*legh-",
+"to lie, lay",
+""
+]
+],
+"lawn": [
+[
+"*lendh-",
+"open land",
+""
+]
+],
+"lax": [
+[
+"*slēg-",
+"to be slack, be languid",
+""
+]
+],
+"lead": [
+[
+"*leit-",
+"to go forth, die",
+""
+]
+],
+"lease": [
+[
+"*slēg-",
+"to be slack, be languid",
+""
+]
+],
+"least": [
+[
+"*leis-²",
+"small",
+""
+]
+],
+"leave": [
+[
+"*leip-",
+"to stick, adhere",
+""
+]
+],
+"lecture": [
+[
+"*leg-",
+"to collect",
+"leg"
+]
+],
+"ledge": [
+[
+"*legh-",
+"to lie, lay",
+""
+]
+],
+"legacy": [
+[
+"*leg-",
+"to collect",
+"leg"
+]
+],
+"legal": [
+[
+"*leg-",
+"to collect",
+"leg"
+]
+],
+"legend": [
+[
+"*leg-",
+"to collect",
+"leg"
+]
+],
+"legible": [
+[
+"*leg-",
+"to collect",
+"leg"
+]
+],
+"legion": [
+[
+"*leg-",
+"to collect",
+"leg"
+]
+],
+"legislator": [
+[
+"*leg-",
+"to collect",
+"leg"
+],
+[
+"*telə-",
+"to lift, support, weigh",
+""
+]
+],
+"less": [
+[
+"*leis-²",
+"small",
+""
+]
+],
+"lesson": [
+[
+"*leg-",
+"to collect",
+"leg"
+]
+],
+"let": [
+[
+"*lē-",
+"to let go, slacken",
+""
+]
+],
+"lexicon": [
+[
+"*leg-",
+"to collect",
+"leg"
+]
+],
+"lick": [
+[
+"*leigh-",
+"to lick",
+""
+]
+],
+"lie": [
+[
+"*legh-",
+"to lie, lay",
+""
+]
+],
+"light": [
+[
+"*leuk-",
+"light, brightness",
+"leuk"
+]
+],
+"lightning": [
+[
+"*leuk-",
+"light, brightness",
+"leuk"
+]
+],
+"like": [
+[
+"*līk-",
+"body, form",
+""
+]
+],
+"likely": [
+[
+"*līk-",
+"body, form",
+""
+]
+],
+"line": [
+[
+"*lī̆no-",
+"flax",
+""
+]
+],
+"lint": [
+[
+"*lī̆no-",
+"flax",
+""
+]
+],
+"lip": [
+[
+"*leb-",
+"to lick",
+""
+]
+],
+"load": [
+[
+"*leit-",
+"to go forth, die",
+""
+]
+],
+"loan": [
+[
+"*leikw-",
+"to leave",
+""
+]
+],
+"logic": [
+[
+"*leg-",
+"to collect",
+"leg"
+]
+],
+"lone": [
+[
+"*oi-no-",
+"one, unique",
+""
+]
+],
+"long": [
+[
+"*del-¹",
+"long",
+""
+]
+],
+"loot": [
+[
+"*reup-",
+"to snatch",
+""
+]
+],
+"loss": [
+[
+"*leu-",
+"to loosen, divide, cut apart",
+""
+]
+],
+"lotion": [
+[
+"*leu(ə)-",
+"to wash",
+""
+]
+],
+"loud": [
+[
+"*kleu-",
+"to hear",
+""
+]
+],
+"lox": [
+[
+"*laks-",
+"salmon",
+""
+]
+],
+"loyal": [
+[
+"*leg-",
+"to collect",
+"leg"
+]
+],
+"lucent": [
+[
+"*leuk-",
+"light, brightness",
+"leuk"
+]
+],
+"lucid": [
+[
+"*leuk-",
+"light, brightness",
+"leuk"
+]
+],
+"lumen": [
+[
+"*leuk-",
+"light, brightness",
+"leuk"
+]
+],
+"luminary": [
+[
+"*leuk-",
+"light, brightness",
+"leuk"
+]
+],
+"luminous": [
+[
+"*leuk-",
+"light, brightness",
+"leuk"
+]
+],
+"lunar": [
+[
+"*leuk-",
+"light, brightness",
+"leuk"
+]
+],
+"lune": [
+[
+"*leuk-",
+"light, brightness",
+"leuk"
+]
+],
+"lung": [
+[
+"*legwh-",
+"light, having little weight",
+""
+]
+],
+"lynx": [
+[
+"*leuk-",
+"light, brightness",
+"leuk"
+]
+],
+"mad": [
+[
+"*mei-¹",
+"to change, go, move",
+""
+]
+],
+"magic": [
+[
+"*magh-",
+"to be able, have power",
+""
+]
+],
+"maid": [
+[
+"*maghu-",
+"young person of either sex",
+""
+]
+],
+"main": [
+[
+"*magh-",
+"to be able, have power",
+""
+]
+],
+"major": [
+[
+"*meg-",
+"great",
+""
+]
+],
+"make": [
+[
+"*mag-",
+"to knead, fashion, fit",
+""
+]
+],
+"manage": [
+[
+"*man-²",
+"hand",
+""
+]
+],
+"manuscript": [
+[
+"*man-²",
+"hand",
+""
+],
+[
+"*skrībh-",
+"to cut, separate, sift",
+"skribh"
+]
+],
+"many": [
+[
+"*menegh-",
+"copious",
+""
+]
+],
+"march": [
+[
+"*merg-",
+"boundary, border",
+""
+]
+],
+"margin": [
+[
+"*merg-",
+"boundary, border",
+""
+]
+],
+"mark": [
+[
+"*merg-",
+"boundary, border",
+""
+]
+],
+"marsh": [
+[
+"*mori-",
+"body of water",
+""
+]
+],
+"marvel": [
+[
+"*smei-",
+"to laugh, smile",
+""
+]
+],
+"mass": [
+[
+"*mag-",
+"to knead, fashion, fit",
+""
+]
+],
+"match": [
+[
+"*mag-",
+"to knead, fashion, fit",
+""
+]
+],
+"may": [
+[
+"*magh-",
+"to be able, have power",
+""
+]
+],
+"me": [
+[
+"*me-¹",
+"me, my",
+""
+]
+],
+"medal": [
+[
+"*medhyo-",
+"middle",
+""
+]
+],
+"medical": [
+[
+"*med-",
+"to take appropriate measures",
+"med"
+]
+],
+"medicate": [
+[
+"*med-",
+"to take appropriate measures",
+"med"
+]
+],
+"medicine": [
+[
+"*med-",
+"to take appropriate measures",
+"med"
+]
+],
+"melt": [
+[
+"*mel-¹",
+"soft",
+""
+]
+],
+"mete": [
+[
+"*med-",
+"to take appropriate measures",
+"med"
+]
+],
+"middle": [
+[
+"*medhyo-",
+"middle",
+""
+]
+],
+"mile": [
+[
+"*gheslo-",
+"thousand",
+""
+]
+],
+"milk": [
+[
+"*melg-",
+"to rub off",
+""
+]
+],
+"mind": [
+[
+"*men-¹",
+"to think",
+""
+]
+],
+"mine": [
+[
+"*me-¹",
+"me, my",
+""
+]
+],
+"mingle": [
+[
+"*mag-",
+"to knead, fashion, fit",
+""
+]
+],
+"mirror": [
+[
+"*smei-",
+"to laugh, smile",
+""
+]
+],
+"mishap": [
+[
+"*kob-",
+"to suit, fit, succeed",
+"hap"
+]
+],
+"miss": [
+[
+"*mei-¹",
+"to change, go, move",
+""
+]
+],
+"mistake": [
+[
+"*mei-¹",
+"to change, go, move",
+""
+]
+],
+"mister": [
+[
+"*meg-",
+"great",
+""
+]
+],
+"mix": [
+[
+"*meik-",
+"to mix",
+""
+]
+],
+"mixture": [
+[
+"*meik-",
+"to mix",
+""
+]
+],
+"moan": [
+[
+"*mei-no-",
+"opinion, intention",
+""
+]
+],
+"mob": [
+[
+"*meuə-",
+"to push away",
+""
+]
+],
+"modal": [
+[
+"*med-",
+"to take appropriate measures",
+"med"
+]
+],
+"mode": [
+[
+"*med-",
+"to take appropriate measures",
+"med"
+]
+],
+"model": [
+[
+"*med-",
+"to take appropriate measures",
+"med"
+]
+],
+"modern": [
+[
+"*med-",
+"to take appropriate measures",
+"med"
+]
+],
+"modest": [
+[
+"*med-",
+"to take appropriate measures",
+"med"
+]
+],
+"modulate": [
+[
+"*med-",
+"to take appropriate measures",
+"med"
+]
+],
+"module": [
+[
+"*med-",
+"to take appropriate measures",
+"med"
+]
+],
+"mold": [
+[
+"*med-",
+"to take appropriate measures",
+"med"
+]
+],
+"molt": [
+[
+"*mei-¹",
+"to change, go, move",
+""
+]
+],
+"moment": [
+[
+"*meuə-",
+"to push away",
+""
+]
+],
+"money": [
+[
+"*men-¹",
+"to think",
+""
+]
+],
+"moon": [
+[
+"*mē-²",
+"to measure",
+""
+]
+],
+"more": [
+[
+"*mē-³",
+"big",
+""
+]
+],
+"most": [
+[
+"*mē-³",
+"big",
+""
+]
+],
+"mother": [
+[
+"*māter-",
+"mother",
+""
+]
+],
+"motion": [
+[
+"*meuə-",
+"to push away",
+""
+]
+],
+"motor": [
+[
+"*meuə-",
+"to push away",
+""
+]
+],
+"mount": [
+[
+"*men-²",
+"to project",
+""
+]
+],
+"mouse": [
+[
+"*mūs-",
+"a mouse",
+""
+]
+],
+"mow": [
+[
+"*mē-⁴",
+"to mow",
+""
+]
+],
+"much": [
+[
+"*meg-",
+"great",
+""
+]
+],
+"music": [
+[
+"*men-¹",
+"to think",
+""
+]
+],
+"my": [
+[
+"*me-¹",
+"me, my",
+""
+]
+],
+"myself": [
+[
+"*me-¹",
+"me, my",
+""
+]
+],
+"nail": [
+[
+"*nogh-",
+"nail, claw",
+""
+]
+],
+"name": [
+[
+"*nō̆-men-",
+"name",
+""
+]
+],
+"narrate": [
+[
+"*gnō-",
+"to know",
+"gno"
+]
+],
+"natal": [
+[
+"*genə-",
+"to give birth, beget",
+"gene"
+]
+],
+"nation": [
+[
+"*genə-",
+"to give birth, beget",
+"gene"
+]
+],
+"native": [
+[
+"*genə-",
+"to give birth, beget",
+"gene"
+]
+],
+"nature": [
+[
+"*genə-",
+"to give birth, beget",
+"gene"
+]
+],
+"nectar": [
+[
+"*nek-¹",
+"death",
+""
+]
+],
+"neglect": [
+[
+"*ne",
+"not",
+""
+]
+],
+"nephew": [
+[
+"*nepōt-",
+"grandson, nephew",
+""
+]
+],
+"nerve": [
+[
+"*(s)neəu-",
+"tendon, sinew",
+""
+]
+],
+"nest": [
+[
+"*sed-",
+"to sit",
+""
+]
+],
+"net": [
+[
+"*ned-",
+"to bind, tie",
+""
+]
+],
+"never": [
+[
+"*aiw-",
+"vital force, life, long life, eternity",
+""
+],
+[
+"*ne",
+"not",
+""
+]
+],
+"new": [
+[
+"*newo-",
+"new",
+""
+]
+],
+"nice": [
+[
+"*ne",
+"not",
+""
+],
+[
+"*skei-",
+"to cut, split",
+"skei"
+]
+],
+"nickname": [
+[
+"*aug-",
+"to increase",
+"aug"
+]
+],
+"night": [
+[
+"*nekw-t-",
+"night",
+""
+]
+],
+"nine": [
+[
+"*newn̥",
+"nine",
+""
+]
+],
+"no": [
+[
+"*aiw-",
+"vital force, life, long life, eternity",
+""
+],
+[
+"*ne",
+"not",
+""
+]
+],
+"noble": [
+[
+"*gnō-",
+"to know",
+"gno"
+]
+],
+"noise": [
+[
+"*nāu-",
+"boat",
+""
+]
+],
+"none": [
+[
+"*ne",
+"not",
+""
+],
+[
+"*oi-no-",
+"one, unique",
+""
+]
+],
+"norm": [
+[
+"*gnō-",
+"to know",
+"gno"
+]
+],
+"normal": [
+[
+"*gnō-",
+"to know",
+"gno"
+]
+],
+"north": [
+[
+"*ner-¹",
+"under; on the left; north",
+""
+]
+],
+"nose": [
+[
+"*nas-",
+"nose",
+""
+]
+],
+"nothing": [
+[
+"*ne",
+"not",
+""
+]
+],
+"notice": [
+[
+"*gnō-",
+"to know",
+"gno"
+]
+],
+"notion": [
+[
+"*gnō-",
+"to know",
+"gno"
+]
+],
+"noun": [
+[
+"*nō̆-men-",
+"name",
+""
+]
+],
+"now": [
+[
+"*nu-",
+"now",
+""
+]
+],
+"numb": [
+[
+"*nem-",
+"to assign, allot",
+""
+]
+],
+"number": [
+[
+"*nem-",
+"to assign, allot",
+""
+]
+],
+"nuzzle": [
+[
+"*nas-",
+"nose",
+""
+]
+],
+"obey": [
+[
+"*au-",
+"to perceive",
+""
+]
+],
+"obtain": [
+[
+"*ten-",
+"to stretch",
+""
+]
+],
+"occasion": [
+[
+"*kad-",
+"to fall",
+""
+]
+],
+"of": [
+[
+"*apo-",
+"off, away",
+""
+]
+],
+"off": [
+[
+"*apo-",
+"off, away",
+""
+]
+],
+"offend": [
+[
+"*gwhen-",
+"to strike, kill",
+""
+]
+],
+"old": [
+[
+"*al-²",
+"to grow, nourish",
+""
+]
+],
+"omniscient": [
+[
+"*skei-",
+"to cut, split",
+"skei"
+]
+],
+"on": [
+[
+"*an-",
+"on",
+""
+]
+],
+"once": [
+[
+"*oi-no-",
+"one, unique",
+""
+]
+],
+"one": [
+[
+"*oi-no-",
+"one, unique",
+""
+]
+],
+"open": [
+[
+"*upo",
+"under, up from under, over",
+""
+]
+],
+"order": [
+[
+"*ar-",
+"to fit together",
+"ar"
+]
+],
+"ornament": [
+[
+"*ar-",
+"to fit together",
+"ar"
+]
+],
+"ought": [
+[
+"*aik-",
+"to be master of, possess",
+""
+]
+],
+"our": [
+[
+"*nes-²",
+"us, our",
+""
+]
+],
+"out": [
+[
+"*ud-",
+"up, out",
+""
+]
+],
+"over": [
+[
+"*uper",
+"over",
+""
+]
+],
+"own": [
+[
+"*aik-",
+"to be master of, possess",
+""
+]
+],
+"ox": [
+[
+"*uks-en-",
+"bull, ox",
+""
+]
+],
+"oyster": [
+[
+"*ost-",
+"bone",
+""
+]
+],
+"pact": [
+[
+"*pag-",
+"to fasten",
+""
+]
+],
+"page": [
+[
+"*pag-",
+"to fasten",
+""
+]
+],
+"pain": [
+[
+"*kwei-¹",
+"to pay, atone, compensate",
+""
+]
+],
+"paint": [
+[
+"*peig-",
+"to cut, mark",
+""
+]
+],
+"pan": [
+[
+"*petə-",
+"to spread",
+""
+]
+],
+"pant": [
+[
+"*bhā-¹",
+"to shine",
+""
+]
+],
+"paragraph": [
+[
+"*gerbh-",
+"to scratch",
+""
+]
+],
+"parlous": [
+[
+"*per-³",
+"to try, risk",
+"per"
+]
+],
+"part": [
+[
+"*perə-²",
+"to grant, allot",
+""
+]
+],
+"party": [
+[
+"*perə-²",
+"to grant, allot",
+""
+]
+],
+"pass": [
+[
+"*petə-",
+"to spread",
+""
+]
+],
+"pasture": [
+[
+"*pā-",
+"to protect, feed",
+""
+]
+],
+"path": [
+[
+"*pent-",
+"to tread, go",
+""
+]
+],
+"pedal": [
+[
+"*ped-",
+"foot",
+""
+]
+],
+"pelt": [
+[
+"*pel-³",
+"skin, hide",
+""
+]
+],
+"pen": [
+[
+"*pet-",
+"to rush, fly",
+""
+]
+],
+"per": [
+[
+"*per¹",
+"forward, through",
+""
+]
+],
+"peril": [
+[
+"*per-³",
+"to try, risk",
+"per"
+]
+],
+"persist": [
+[
+"*stā-",
+"to stand",
+"sta"
+]
+],
+"perspective": [
+[
+"*spek-",
+"to observe",
+"spek"
+]
+],
+"pew": [
+[
+"*ped-",
+"foot",
+""
+]
+],
+"phase": [
+[
+"*bhā-¹",
+"to shine",
+""
+]
+],
+"phone": [
+[
+"*bhā-²",
+"to speak",
+""
+]
+],
+"picture": [
+[
+"*peig-",
+"to cut, mark",
+""
+]
+],
+"pike": [
+[
+"*dhīgw-",
+"to stick, fix",
+""
+]
+],
+"pilot": [
+[
+"*ped-",
+"foot",
+""
+]
+],
+"pin": [
+[
+"*pet-",
+"to rush, fly",
+""
+]
+],
+"pine": [
+[
+"*peiə-",
+"to be fat, swell",
+""
+]
+],
+"pirate": [
+[
+"*per-³",
+"to try, risk",
+"per"
+]
+],
+"pitch": [
+[
+"*dhīgw-",
+"to stick, fix",
+""
+]
+],
+"plain": [
+[
+"*pelə-²",
+"flat",
+""
+]
+],
+"plan": [
+[
+"*plat-",
+"to spread",
+""
+]
+],
+"planet": [
+[
+"*pelə-²",
+"flat",
+""
+]
+],
+"plank": [
+[
+"*plāk-¹",
+"to be flat",
+""
+]
+],
+"plant": [
+[
+"*plat-",
+"to spread",
+""
+]
+],
+"pleat": [
+[
+"*plek-",
+"to plait",
+""
+]
+],
+"pledge": [
+[
+"*dlegh-",
+"to engage oneself",
+""
+]
+],
+"plus": [
+[
+"*pelə-¹",
+"to fill",
+""
+]
+],
+"point": [
+[
+"*peuk-",
+"to prick",
+""
+]
+],
+"policy": [
+[
+"*pelə-³",
+"citadel, fortified high place",
+""
+]
+],
+"porch": [
+[
+"*per-²",
+"to lead, pass over",
+""
+]
+],
+"pork": [
+[
+"*porko-",
+"young pig",
+""
+]
+],
+"port": [
+[
+"*per-²",
+"to lead, pass over",
+""
+]
+],
+"portion": [
+[
+"*perə-²",
+"to grant, allot",
+""
+]
+],
+"position": [
+[
+"*apo-",
+"off, away",
+""
+]
+],
+"possible": [
+[
+"*poti-",
+"powerful",
+""
+]
+],
+"post": [
+[
+"*stā-",
+"to stand",
+"sta"
+]
+],
+"postscript": [
+[
+"*skrībh-",
+"to cut, separate, sift",
+"skribh"
+]
+],
+"posture": [
+[
+"*apo-",
+"off, away",
+""
+]
+],
+"pound": [
+[
+"*(s)pen-",
+"to draw, stretch, spin",
+""
+]
+],
+"predatory": [
+[
+"*ghend-",
+"to seize, take",
+"ghend"
+]
+],
+"prefix": [
+[
+"*dhīgw-",
+"to stick, fix",
+""
+]
+],
+"prescient": [
+[
+"*skei-",
+"to cut, split",
+"skei"
+]
+],
+"prescribe": [
+[
+"*skrībh-",
+"to cut, separate, sift",
+"skribh"
+]
+],
+"preserve": [
+[
+"*ser-¹",
+"to protect",
+""
+]
+],
+"press": [
+[
+"*per-⁴",
+"to strike",
+""
+]
+],
+"pretend": [
+[
+"*ten-",
+"to stretch",
+""
+]
+],
+"pretzel": [
+[
+"*mregh-u-",
+"short",
+""
+]
+],
+"prevail": [
+[
+"*wal-",
+"to be strong",
+""
+]
+],
+"prey": [
+[
+"*ghend-",
+"to seize, take",
+"ghend"
+]
+],
+"price": [
+[
+"*per-⁵",
+"to traffic in, sell",
+""
+]
+],
+"prince": [
+[
+"*per¹",
+"forward, through",
+""
+]
+],
+"prison": [
+[
+"*ghend-",
+"to seize, take",
+"ghend"
+]
+],
+"privilege": [
+[
+"*leg-",
+"to collect",
+"leg"
+],
+[
+"*per¹",
+"forward, through",
+""
+]
+],
+"produce": [
+[
+"*deuk-",
+"to lead",
+"deuk"
+]
+],
+"prognosis": [
+[
+"*gnō-",
+"to know",
+"gno"
+]
+],
+"program": [
+[
+"*gerbh-",
+"to scratch",
+""
+]
+],
+"prolegomenon": [
+[
+"*leg-",
+"to collect",
+"leg"
+]
+],
+"prologue": [
+[
+"*leg-",
+"to collect",
+"leg"
+]
+],
+"pronoun": [
+[
+"*nō̆-men-",
+"name",
+""
+]
+],
+"proof": [
+[
+"*per¹",
+"forward, through",
+""
+]
+],
+"proscribe": [
+[
+"*skrībh-",
+"to cut, separate, sift",
+"skribh"
+]
+],
+"protect": [
+[
+"*(s)teg-",
+"to cover",
+"steg"
+]
+],
+"pulley": [
+[
+"*kwel-¹",
+"to revolve, move around, sojourn, dwell",
+""
+]
+],
+"puncture": [
+[
+"*peuk-",
+"to prick",
+""
+]
+],
+"punt": [
+[
+"*pent-",
+"to tread, go",
+""
+]
+],
+"pursue": [
+[
+"*sekw-¹",
+"to follow",
+""
+]
+],
+"quaint": [
+[
+"*gnō-",
+"to know",
+"gno"
+]
+],
+"quick": [
+[
+"*gwei-",
+"to live",
+""
+]
+],
+"quip": [
+[
+"*kwo-",
+"stem of relative and question words",
+""
+]
+],
+"quit": [
+[
+"*kweiə-",
+"to rest, be quiet",
+""
+]
+],
+"rack": [
+[
+"*reg-",
+"to move in a straight line; to rule",
+""
+]
+],
+"raid": [
+[
+"*reidh-",
+"to ride",
+""
+]
+],
+"rail": [
+[
+"*reg-",
+"to move in a straight line; to rule",
+""
+]
+],
+"rake": [
+[
+"*reg-",
+"to move in a straight line; to rule",
+""
+]
+],
+"ranch": [
+[
+"*sker-²",
+"to turn, bend",
+""
+]
+],
+"rapid": [
+[
+"*rep-",
+"to snatch",
+""
+]
+],
+"rash": [
+[
+"*rēd-",
+"to scrape, scratch, gnaw",
+""
+]
+],
+"rat": [
+[
+"*rēd-",
+"to scrape, scratch, gnaw",
+""
+]
+],
+"rate": [
+[
+"*ar-",
+"to fit together",
+"ar"
+]
+],
+"ratio": [
+[
+"*ar-",
+"to fit together",
+"ar"
+]
+],
+"raw": [
+[
+"*kreuə-",
+"raw flesh",
+""
+]
+],
+"ready": [
+[
+"*reidh-",
+"to ride",
+""
+]
+],
+"real": [
+[
+"*rē-",
+"to bestow, endow",
+""
+]
+],
+"reason": [
+[
+"*ar-",
+"to fit together",
+"ar"
+]
+],
+"recognize": [
+[
+"*gnō-",
+"to know",
+"gno"
+]
+],
+"red": [
+[
+"*reudh-",
+"red, ruddy",
+""
+]
+],
+"reduce": [
+[
+"*deuk-",
+"to lead",
+"deuk"
+]
+],
+"rein": [
+[
+"*ten-",
+"to stretch",
+""
+]
+],
+"reindeer": [
+[
+"*ker-¹",
+"horn, head",
+""
+]
+],
+"rejoin": [
+[
+"*yeug-",
+"to join",
+""
+]
+],
+"relegate": [
+[
+"*leg-",
+"to collect",
+"leg"
+]
+],
+"remain": [
+[
+"*men-³",
+"to remain",
+""
+]
+],
+"remedy": [
+[
+"*med-",
+"to take appropriate measures",
+"med"
+]
+],
+"remove": [
+[
+"*meuə-",
+"to push away",
+""
+]
+],
+"repeat": [
+[
+"*pet-",
+"to rush, fly",
+""
+]
+],
+"report": [
+[
+"*per-²",
+"to lead, pass over",
+""
+]
+],
+"reprisal": [
+[
+"*per-⁴",
+"to strike",
+""
+]
+],
+"rescind": [
+[
+"*skei-",
+"to cut, split",
+"skei"
+]
+],
+"rescue": [
+[
+"*kwēt-",
+"to shake",
+""
+]
+],
+"resemble": [
+[
+"*sem-¹",
+"one",
+"sem"
+]
+],
+"reserve": [
+[
+"*ser-¹",
+"to protect",
+""
+]
+],
+"resign": [
+[
+"*sekw-¹",
+"to follow",
+""
+]
+],
+"resist": [
+[
+"*stā-",
+"to stand",
+"sta"
+]
+],
+"respect": [
+[
+"*spek-",
+"to observe",
+"spek"
+]
+],
+"result": [
+[
+"*sel-",
+"to jump",
+""
+]
+],
+"retrospect": [
+[
+"*spek-",
+"to observe",
+"spek"
+]
+],
+"return": [
+[
+"*terə-¹",
+"to rub, turn",
+""
+]
+],
+"rich": [
+[
+"*reg-",
+"to move in a straight line; to rule",
+""
+]
+],
+"ridge": [
+[
+"*sker-²",
+"to turn, bend",
+""
+]
+],
+"right": [
+[
+"*reg-",
+"to move in a straight line; to rule",
+""
+]
+],
+"ring": [
+[
+"*sker-²",
+"to turn, bend",
+""
+]
+],
+"rink": [
+[
+"*sker-²",
+"to turn, bend",
+""
+]
+],
+"ripe": [
+[
+"*reidh-",
+"to ride",
+""
+]
+],
+"rise": [
+[
+"*er-¹",
+"to move, set in motion",
+""
+]
+],
+"rite": [
+[
+"*ar-",
+"to fit together",
+"ar"
+]
+],
+"road": [
+[
+"*reidh-",
+"to ride",
+""
+]
+],
+"robe": [
+[
+"*reup-",
+"to snatch",
+""
+]
+],
+"robot": [
+[
+"*orbh-",
+"to turn; change of status",
+""
+]
+],
+"root": [
+[
+"*wrād-",
+"branch, root",
+""
+]
+],
+"round": [
+[
+"*ret-",
+"to run, roll",
+""
+]
+],
+"rule": [
+[
+"*reg-",
+"to move in a straight line; to rule",
+""
+]
+],
+"run": [
+[
+"*rei-",
+"to flow, run",
+""
+]
+],
+"rupture": [
+[
+"*reup-",
+"to snatch",
+""
+]
+],
+"rust": [
+[
+"*reudh-",
+"red, ruddy",
+""
+]
+],
+"sad": [
+[
+"*sā-",
+"to satisfy",
+""
+]
+],
+"sake": [
+[
+"*sāg-",
+"to seek out",
+""
+]
+],
+"sample": [
+[
+"*em-",
+"to take, distribute",
+""
+]
+],
+"sauce": [
+[
+"*sal-",
+"salt",
+""
+]
+],
+"say": [
+[
+"*sekw-³",
+"to say, utter",
+""
+]
+],
+"scan": [
+[
+"*skand-",
+"to leap, climb",
+""
+]
+],
+"scar": [
+[
+"*sker-¹",
+"to cut",
+""
+]
+],
+"schism": [
+[
+"*skei-",
+"to cut, split",
+"skei"
+]
+],
+"schist": [
+[
+"*skei-",
+"to cut, split",
+"skei"
+]
+],
+"scholar": [
+[
+"*segh-",
+"to hold",
+""
+]
+],
+"school": [
+[
+"*segh-",
+"to hold",
+""
+]
+],
+"science": [
+[
+"*skei-",
+"to cut, split",
+"skei"
+]
+],
+"scold": [
+[
+"*sekw-³",
+"to say, utter",
+""
+]
+],
+"score": [
+[
+"*sker-¹",
+"to cut",
+""
+]
+],
+"scrap": [
+[
+"*sker-¹",
+"to cut",
+""
+]
+],
+"screw": [
+[
+"*sker-¹",
+"to cut",
+""
+]
+],
+"scribe": [
+[
+"*skrībh-",
+"to cut, separate, sift",
+"skribh"
+]
+],
+"script": [
+[
+"*skrībh-",
+"to cut, separate, sift",
+"skribh"
+]
+],
+"scripture": [
+[
+"*skrībh-",
+"to cut, separate, sift",
+"skribh"
+]
+],
+"sculpture": [
+[
+"*skel-¹",
+"to cut",
+""
+]
+],
+"scum": [
+[
+"*(s)keu-",
+"to cover, conceal",
+""
+]
+],
+"seam": [
+[
+"*syū-",
+"to bind, sew",
+""
+]
+],
+"secret": [
+[
+"*krei-",
+"to sieve, discriminate, distinguish",
+""
+],
+[
+"*s(w)e-",
+"self, oneself",
+""
+]
+],
+"section": [
+[
+"*sek-",
+"to cut",
+""
+]
+],
+"seduction": [
+[
+"*deuk-",
+"to lead",
+"deuk"
+],
+[
+"*s(w)e-",
+"self, oneself",
+""
+]
+],
+"seed": [
+[
+"*sē-",
+"to sow",
+""
+]
+],
+"select": [
+[
+"*leg-",
+"to collect",
+"leg"
+],
+[
+"*s(w)e-",
+"self, oneself",
+""
+]
+],
+"send": [
+[
+"*sent-",
+"to head for, go",
+""
+]
+],
+"settle": [
+[
+"*sed-",
+"to sit",
+""
+]
+],
+"seven": [
+[
+"*septm̥",
+"seven",
+""
+]
+],
+"shall": [
+[
+"*skel-²",
+"to be under an obligation",
+""
+]
+],
+"share": [
+[
+"*sker-¹",
+"to cut",
+""
+]
+],
+"sharp": [
+[
+"*sker-¹",
+"to cut",
+""
+]
+],
+"she": [
+[
+"*so-",
+"this, that",
+""
+]
+],
+"sheath": [
+[
+"*skei-",
+"to cut, split",
+"skei"
+]
+],
+"sheet": [
+[
+"*skeud-",
+"to shoot, chase, throw",
+""
+]
+],
+"shelf": [
+[
+"*skel-¹",
+"to cut",
+""
+]
+],
+"shin": [
+[
+"*skei-",
+"to cut, split",
+"skei"
+]
+],
+"shirt": [
+[
+"*sker-¹",
+"to cut",
+""
+]
+],
+"shoot": [
+[
+"*skeud-",
+"to shoot, chase, throw",
+""
+]
+],
+"shore": [
+[
+"*sker-¹",
+"to cut",
+""
+]
+],
+"short": [
+[
+"*sker-¹",
+"to cut",
+""
+]
+],
+"shot": [
+[
+"*skeud-",
+"to shoot, chase, throw",
+""
+]
+],
+"shout": [
+[
+"*skeud-",
+"to shoot, chase, throw",
+""
+]
+],
+"shrink": [
+[
+"*sker-²",
+"to turn, bend",
+""
+]
+],
+"shrive": [
+[
+"*skrībh-",
+"to cut, separate, sift",
+"skribh"
+]
+],
+"shut": [
+[
+"*skeud-",
+"to shoot, chase, throw",
+""
+]
+],
+"shuttle": [
+[
+"*skeud-",
+"to shoot, chase, throw",
+""
+]
+],
+"similar": [
+[
+"*sem-¹",
+"one",
+"sem"
+]
+],
+"simple": [
+[
+"*sem-¹",
+"one",
+"sem"
+]
+],
+"simultaneous": [
+[
+"*sem-¹",
+"one",
+"sem"
+]
+],
+"sin": [
+[
+"*es-",
+"to be",
+""
+]
+],
+"single": [
+[
+"*sem-¹",
+"one",
+"sem"
+]
+],
+"sip": [
+[
+"*seuə-²",
+"to take liquid",
+""
+]
+],
+"sir": [
+[
+"*sen-",
+"old",
+""
+]
+],
+"sister": [
+[
+"*swesor-",
+"sister",
+""
+]
+],
+"sit": [
+[
+"*sed-",
+"to sit",
+""
+]
+],
+"six": [
+[
+"*s(w)eks",
+"six",
+""
+]
+],
+"sixteen": [
+[
+"*dekm̥",
+"ten",
+""
+],
+[
+"*s(w)eks",
+"six",
+""
+]
+],
+"sixty": [
+[
+"*s(w)eks",
+"six",
+""
+]
+],
+"skeptic": [
+[
+"*spek-",
+"to observe",
+"spek"
+]
+],
+"ski": [
+[
+"*skei-",
+"to cut, split",
+"skei"
+]
+],
+"skin": [
+[
+"*sek-",
+"to cut",
+""
+]
+],
+"skirt": [
+[
+"*sker-¹",
+"to cut",
+""
+]
+],
+"slack": [
+[
+"*slēg-",
+"to be slack, be languid",
+""
+]
+],
+"sleep": [
+[
+"*slēb-",
+"to be weak, sleep",
+""
+]
+],
+"slick": [
+[
+"*lei-",
+"slimy",
+""
+]
+],
+"slime": [
+[
+"*lei-",
+"slimy",
+""
+]
+],
+"snore": [
+[
+"*pneu-",
+"to breathe",
+""
+]
+],
+"snow": [
+[
+"*sneigwh-",
+"snow",
+""
+]
+],
+"so": [
+[
+"*swo-",
+"so",
+""
+]
+],
+"soak": [
+[
+"*seuə-²",
+"to take liquid",
+""
+]
+],
+"social": [
+[
+"*sekw-¹",
+"to follow",
+""
+]
+],
+"socket": [
+[
+"*sū-",
+"pig",
+""
+]
+],
+"soil": [
+[
+"*sed-",
+"to sit",
+""
+]
+],
+"solar": [
+[
+"*sāwel-",
+"the sun",
+""
+]
+],
+"solve": [
+[
+"*leu-",
+"to loosen, divide, cut apart",
+""
+]
+],
+"some": [
+[
+"*sem-¹",
+"one",
+"sem"
+]
+],
+"song": [
+[
+"*sengwh-",
+"to sing, make an incantation",
+""
+]
+],
+"sort": [
+[
+"*ser-²",
+"to line up",
+""
+]
+],
+"sound": [
+[
+"*swen-",
+"to sound",
+""
+]
+],
+"soup": [
+[
+"*seuə-²",
+"to take liquid",
+""
+]
+],
+"south": [
+[
+"*sāwel-",
+"the sun",
+""
+]
+],
+"spawn": [
+[
+"*petə-",
+"to spread",
+""
+]
+],
+"species": [
+[
+"*spek-",
+"to observe",
+"spek"
+]
+],
+"specimen": [
+[
+"*spek-",
+"to observe",
+"spek"
+]
+],
+"spectacle": [
+[
+"*spek-",
+"to observe",
+"spek"
+]
+],
+"speed": [
+[
+"*spē-",
+"to thrive, prosper",
+""
+]
+],
+"spice": [
+[
+"*spek-",
+"to observe",
+"spek"
+]
+],
+"spin": [
+[
+"*(s)pen-",
+"to draw, stretch, spin",
+""
+]
+],
+"sport": [
+[
+"*per-²",
+"to lead, pass over",
+""
+]
+],
+"sprawl": [
+[
+"*sper-",
+"to strew",
+""
+]
+],
+"spray": [
+[
+"*sper-",
+"to strew",
+""
+]
+],
+"spread": [
+[
+"*sper-",
+"to strew",
+""
+]
+],
+"sprout": [
+[
+"*sper-",
+"to strew",
+""
+]
+],
+"spur": [
+[
+"*sperə-",
+"ankle",
+""
+]
+],
+"spy": [
+[
+"*spek-",
+"to observe",
+"spek"
+]
+],
+"squad": [
+[
+"*kwetwer-",
+"four",
+""
+]
+],
+"square": [
+[
+"*kwetwer-",
+"four",
+""
+]
+],
+"squat": [
+[
+"*ag-",
+"to drive, draw, move",
+""
+]
+],
+"squire": [
+[
+"*skei-",
+"to cut, split",
+"skei"
+]
+],
+"stable": [
+[
+"*stā-",
+"to stand",
+"sta"
+]
+],
+"stair": [
+[
+"*steigh-",
+"to stride, step, rise",
+""
+]
+],
+"stale": [
+[
+"*stel-",
+"to put, stand",
+""
+]
+],
+"stand": [
+[
+"*stā-",
+"to stand",
+"sta"
+]
+],
+"standard": [
+[
+"*kar-",
+"hard",
+""
+],
+[
+"*stā-",
+"to stand",
+"sta"
+]
+],
+"star": [
+[
+"*ster-³",
+"star",
+""
+]
+],
+"starch": [
+[
+"*ster-¹",
+"stiff",
+""
+]
+],
+"stare": [
+[
+"*ster-¹",
+"stiff",
+""
+]
+],
+"start": [
+[
+"*ster-¹",
+"stiff",
+""
+]
+],
+"state": [
+[
+"*stā-",
+"to stand",
+"sta"
+]
+],
+"static": [
+[
+"*stā-",
+"to stand",
+"sta"
+]
+],
+"station": [
+[
+"*stā-",
+"to stand",
+"sta"
+]
+],
+"statue": [
+[
+"*stā-",
+"to stand",
+"sta"
+]
+],
+"stature": [
+[
+"*stā-",
+"to stand",
+"sta"
+]
+],
+"statute": [
+[
+"*stā-",
+"to stand",
+"sta"
+]
+],
+"steak": [
+[
+"*steig-",
+"to stick",
+""
+]
+],
+"steed": [
+[
+"*stā-",
+"to stand",
+"sta"
+]
+],
+"stem": [
+[
+"*stā-",
+"to stand",
+"sta"
+]
+],
+"stern": [
+[
+"*ster-¹",
+"stiff",
+""
+]
+],
+"stitch": [
+[
+"*steig-",
+"to stick",
+""
+]
+],
+"stone": [
+[
+"*stāi-",
+"stone",
+""
+]
+],
+"store": [
+[
+"*stel-",
+"to put, stand",
+""
+]
+],
+"stork": [
+[
+"*ster-¹",
+"stiff",
+""
+]
+],
+"stout": [
+[
+"*stel-",
+"to put, stand",
+""
+]
+],
+"strain": [
+[
+"*streig-",
+"to stroke, rub, press",
+""
+]
+],
+"strange": [
+[
+"*eghs",
+"out",
+""
+]
+],
+"straw": [
+[
+"*ster-²",
+"to spread",
+""
+]
+],
+"stray": [
+[
+"*ster-²",
+"to spread",
+""
+]
+],
+"stream": [
+[
+"*sreu-",
+"to flow",
+""
+]
+],
+"street": [
+[
+"*ster-²",
+"to spread",
+""
+]
+],
+"stroke": [
+[
+"*streig-",
+"to stroke, rub, press",
+""
+]
+],
+"stud": [
+[
+"*stā-",
+"to stand",
+"sta"
+]
+],
+"stun": [
+[
+"*(s)tenə-",
+"to thunder",
+""
+]
+],
+"subdue": [
+[
+"*deuk-",
+"to lead",
+"deuk"
+]
+],
+"subscribe": [
+[
+"*skrībh-",
+"to cut, separate, sift",
+"skribh"
+]
+],
+"substitute": [
+[
+"*stā-",
+"to stand",
+"sta"
+]
+],
+"suck": [
+[
+"*seuə-²",
+"to take liquid",
+""
+]
+],
+"sue": [
+[
+"*sekw-¹",
+"to follow",
+""
+]
+],
+"suit": [
+[
+"*sekw-¹",
+"to follow",
+""
+]
+],
+"sum": [
+[
+"*uper",
+"over",
+""
+]
+],
+"support": [
+[
+"*per-²",
+"to lead, pass over",
+""
+]
+],
+"surplus": [
+[
+"*pelə-¹",
+"to fill",
+""
+]
+],
+"surprise": [
+[
+"*ghend-",
+"to seize, take",
+"ghend"
+]
+],
+"suspect": [
+[
+"*spek-",
+"to observe",
+"spek"
+]
+],
+"suspend": [
+[
+"*(s)pen-",
+"to draw, stretch, spin",
+""
+]
+],
+"swallow": [
+[
+"*swel-",
+"to eat, drink",
+""
+]
+],
+"swan": [
+[
+"*swen-",
+"to sound",
+""
+]
+],
+"swear": [
+[
+"*swer-",
+"to speak, talk",
+""
+]
+],
+"system": [
+[
+"*stā-",
+"to stand",
+"sta"
+]
+],
+"tale": [
+[
+"*del-²",
+"to recount, count",
+""
+]
+],
+"task": [
+[
+"*tag-",
+"to touch, handle",
+""
+]
+],
+"tax": [
+[
+"*tag-",
+"to touch, handle",
+""
+]
+],
+"teach": [
+[
+"*deik-",
+"to show, pronounce solemnly",
+""
+]
+],
+"team": [
+[
+"*deuk-",
+"to lead",
+"deuk"
+]
+],
+"technology": [
+[
+"*teks-",
+"to weave",
+""
+]
+],
+"telescope": [
+[
+"*spek-",
+"to observe",
+"spek"
+]
+],
+"tell": [
+[
+"*del-²",
+"to recount, count",
+""
+]
+],
+"temple": [
+[
+"*tem-",
+"to cut",
+""
+]
+],
+"ten": [
+[
+"*dekm̥",
+"ten",
+""
+]
+],
+"tenth": [
+[
+"*dekm̥",
+"ten",
+""
+]
+],
+"text": [
+[
+"*teks-",
+"to weave",
+""
+]
+],
+"thatch": [
+[
+"*(s)teg-",
+"to cover",
+"steg"
+]
+],
+"their": [
+[
+"*to-",
+"that",
+""
+]
+],
+"them": [
+[
+"*to-",
+"that",
+""
+]
+],
+"theme": [
+[
+"*dhē-",
+"to set, put",
+""
+]
+],
+"then": [
+[
+"*to-",
+"that",
+""
+]
+],
+"there": [
+[
+"*to-",
+"that",
+""
+]
+],
+"these": [
+[
+"*to-",
+"that",
+""
+]
+],
+"they": [
+[
+"*to-",
+"that",
+""
+]
+],
+"thigh": [
+[
+"*teuə-",
+"to swell",
+""
+]
+],
+"think": [
+[
+"*tong-",
+"to think, feel",
+""
+]
+],
+"thirst": [
+[
+"*ters-",
+"to dry",
+""
+]
+],
+"thirty": [
+[
+"*trei-",
+"three",
+""
+]
+],
+"this": [
+[
+"*to-",
+"that",
+""
+]
+],
+"thorough": [
+[
+"*terə-²",
+"to cross over, pass through, overcome",
+""
+]
+],
+"those": [
+[
+"*to-",
+"that",
+""
+]
+],
+"though": [
+[
+"*to-",
+"that",
+""
+]
+],
+"thought": [
+[
+"*tong-",
+"to think, feel",
+""
+]
+],
+"thrash": [
+[
+"*terə-¹",
+"to rub, turn",
+""
+]
+],
+"three": [
+[
+"*trei-",
+"three",
+""
+]
+],
+"thrill": [
+[
+"*terə-²",
+"to cross over, pass through, overcome",
+""
+]
+],
+"throne": [
+[
+"*dher-",
+"to hold firmly, support",
+""
+]
+],
+"through": [
+[
+"*terə-²",
+"to cross over, pass through, overcome",
+""
+]
+],
+"throw": [
+[
+"*terə-¹",
+"to rub, turn",
+""
+]
+],
+"thrust": [
+[
+"*treud-",
+"to squeeze",
+""
+]
+],
+"thumb": [
+[
+"*teuə-",
+"to swell",
+""
+]
+],
+"thus": [
+[
+"*to-",
+"that",
+""
+]
+],
+"ticket": [
+[
+"*steig-",
+"to stick",
+""
+]
+],
+"tide": [
+[
+"*dā-",
+"to divide",
+""
+]
+],
+"tiger": [
+[
+"*steig-",
+"to stick",
+""
+]
+],
+"tile": [
+[
+"*(s)teg-",
+"to cover",
+"steg"
+]
+],
+"time": [
+[
+"*dā-",
+"to divide",
+""
+]
+],
+"toast": [
+[
+"*ters-",
+"to dry",
+""
+]
+],
+"toe": [
+[
+"*deik-",
+"to show, pronounce solemnly",
+""
+]
+],
+"toga": [
+[
+"*(s)teg-",
+"to cover",
+"steg"
+]
+],
+"together": [
+[
+"*ghedh-",
+"to unite, join, fit",
+""
+],
+[
+"*per-²",
+"to lead, pass over",
+""
+]
+],
+"toil": [
+[
+"*teks-",
+"to weave",
+""
+]
+],
+"tone": [
+[
+"*ten-",
+"to stretch",
+""
+]
+],
+"too": [
+[
+"*de-",
+"a demonstrative stem",
+""
+]
+],
+"tooth": [
+[
+"*dent-",
+"tooth",
+""
+]
+],
+"torch": [
+[
+"*terkw-",
+"to twist",
+""
+]
+],
+"town": [
+[
+"*dheuə-",
+"to close, finish, come full circle",
+""
+]
+],
+"traduce": [
+[
+"*deuk-",
+"to lead",
+"deuk"
+]
+],
+"transcribe": [
+[
+"*skrībh-",
+"to cut, separate, sift",
+"skribh"
+]
+],
+"transducer": [
+[
+"*deuk-",
+"to lead",
+"deuk"
+]
+],
+"transit": [
+[
+"*ei-",
+"to go",
+""
+]
+],
+"translucent": [
+[
+"*leuk-",
+"light, brightness",
+"leuk"
+]
+],
+"transport": [
+[
+"*per-²",
+"to lead, pass over",
+""
+]
+],
+"tray": [
+[
+"*deru-",
+"to be firm, solid, steadfast",
+""
+]
+],
+"tree": [
+[
+"*deru-",
+"to be firm, solid, steadfast",
+""
+]
+],
+"trim": [
+[
+"*deru-",
+"to be firm, solid, steadfast",
+""
+]
+],
+"trophy": [
+[
+"*trep-",
+"to turn",
+""
+]
+],
+"trout": [
+[
+"*terə-¹",
+"to rub, turn",
+""
+]
+],
+"true": [
+[
+"*deru-",
+"to be firm, solid, steadfast",
+""
+]
+],
+"trunk": [
+[
+"*terə-²",
+"to cross over, pass through, overcome",
+""
+]
+],
+"trust": [
+[
+"*deru-",
+"to be firm, solid, steadfast",
+""
+]
+],
+"tug": [
+[
+"*deuk-",
+"to lead",
+"deuk"
+]
+],
+"turn": [
+[
+"*terə-¹",
+"to rub, turn",
+""
+]
+],
+"tusk": [
+[
+"*dent-",
+"tooth",
+""
+]
+],
+"twenty": [
+[
+"*dwo-",
+"two",
+""
+]
+],
+"twice": [
+[
+"*dwo-",
+"two",
+""
+]
+],
+"twin": [
+[
+"*dwo-",
+"two",
+""
+]
+],
+"twine": [
+[
+"*dwo-",
+"two",
+""
+]
+],
+"two": [
+[
+"*dwo-",
+"two",
+""
+]
+],
+"uncle": [
+[
+"*awo-",
+"an older male relative other than one’s father",
+""
+]
+],
+"uncouth": [
+[
+"*gnō-",
+"to know",
+"gno"
+]
+],
+"understand": [
+[
+"*stā-",
+"to stand",
+"sta"
+]
+],
+"unicorn": [
+[
+"*ker-¹",
+"horn, head",
+""
+]
+],
+"universe": [
+[
+"*oi-no-",
+"one, unique",
+""
+],
+[
+"*wer-²",
+"to turn, bend",
+""
+]
+],
+"until": [
+[
+"*ant-",
+"front, forehead",
+""
+]
+],
+"up": [
+[
+"*upo",
+"under, up from under, over",
+""
+]
+],
+"us": [
+[
+"*nes-²",
+"us, our",
+""
+]
+],
+"use": [
+[
+"*oit-",
+"to take along, fetch",
+""
+]
+],
+"vacant": [
+[
+"*euə-",
+"to leave, give out; empty",
+""
+]
+],
+"vacation": [
+[
+"*euə-",
+"to leave, give out; empty",
+""
+]
+],
+"vain": [
+[
+"*euə-",
+"to leave, give out; empty",
+""
+]
+],
+"valid": [
+[
+"*wal-",
+"to be strong",
+""
+]
+],
+"valley": [
+[
+"*wel-²",
+"to turn, roll",
+""
+]
+],
+"valve": [
+[
+"*wel-²",
+"to turn, roll",
+""
+]
+],
+"vat": [
+[
+"*wel-²",
+"to turn, roll",
+""
+]
+],
+"vent": [
+[
+"*wē-",
+"to blow",
+""
+]
+],
+"venue": [
+[
+"*gwā-",
+"to go, come",
+""
+]
+],
+"verb": [
+[
+"*wer-⁵",
+"to speak",
+""
+]
+],
+"verse": [
+[
+"*wer-²",
+"to turn, bend",
+""
+]
+],
+"very": [
+[
+"*wērə-o-",
+"true, trustworthy",
+""
+]
+],
+"vest": [
+[
+"*wes-²",
+"to clothe",
+""
+]
+],
+"vex": [
+[
+"*wegh-",
+"to go, transport in a vehicle",
+""
+]
+],
+"virtue": [
+[
+"*wī-ro-",
+"man",
+""
+]
+],
+"voice": [
+[
+"*wekw-",
+"to speak",
+""
+]
+],
+"waffle": [
+[
+"*webh-",
+"to weave; to move quickly",
+""
+]
+],
+"wake": [
+[
+"*weg-",
+"to be strong, be lively",
+""
+]
+],
+"walk": [
+[
+"*wel-²",
+"to turn, roll",
+""
+]
+],
+"wallow": [
+[
+"*wel-²",
+"to turn, roll",
+""
+]
+],
+"want": [
+[
+"*euə-",
+"to leave, give out; empty",
+""
+]
+],
+"was": [
+[
+"*wes-¹",
+"to live, dwell",
+""
+]
+],
+"wash": [
+[
+"*wed-¹",
+"water",
+""
+]
+],
+"watch": [
+[
+"*weg-",
+"to be strong, be lively",
+""
+]
+],
+"water": [
+[
+"*wed-¹",
+"water",
+""
+]
+],
+"wave": [
+[
+"*webh-",
+"to weave; to move quickly",
+""
+]
+],
+"way": [
+[
+"*wegh-",
+"to go, transport in a vehicle",
+""
+]
+],
+"wear": [
+[
+"*wes-²",
+"to clothe",
+""
+]
+],
+"web": [
+[
+"*webh-",
+"to weave; to move quickly",
+""
+]
+],
+"week": [
+[
+"*weik-²",
+"to bend, wind",
+""
+]
+],
+"weight": [
+[
+"*wegh-",
+"to go, transport in a vehicle",
+""
+]
+],
+"were": [
+[
+"*wes-¹",
+"to live, dwell",
+""
+]
+],
+"werewolf": [
+[
+"*wī-ro-",
+"man",
+""
+]
+],
+"west": [
+[
+"*wes-pero-",
+"evening, night",
+""
+]
+],
+"wet": [
+[
+"*wed-¹",
+"water",
+""
+]
+],
+"wheat": [
+[
+"*kweit-",
+"white",
+""
+]
+],
+"wheel": [
+[
+"*kwel-¹",
+"to revolve, move around, sojourn, dwell",
+""
+]
+],
+"where": [
+[
+"*kwo-",
+"stem of relative and question words",
+""
+]
+],
+"whether": [
+[
+"*kwo-",
+"stem of relative and question words",
+""
+]
+],
+"while": [
+[
+"*kweiə-",
+"to rest, be quiet",
+""
+]
+],
+"whip": [
+[
+"*weip-",
+"to turn, vacillate, tremble ecstatically",
+""
+]
+],
+"white": [
+[
+"*kweit-",
+"white",
+""
+]
+],
+"who": [
+[
+"*kwo-",
+"stem of relative and question words",
+""
+]
+],
+"why": [
+[
+"*kwo-",
+"stem of relative and question words",
+""
+]
+],
+"wiggle": [
+[
+"*wegh-",
+"to go, transport in a vehicle",
+""
+]
+],
+"will": [
+[
+"*wel-¹",
+"to wish, will",
+""
+]
+],
+"window": [
+[
+"*okw-",
+"to see",
+""
+]
+],
+"wing": [
+[
+"*wē-",
+"to blow",
+""
+]
+],
+"wise": [
+[
+"*weid-",
+"to see",
+""
+]
+],
+"wish": [
+[
+"*wen-¹",
+"to desire, strive for",
+""
+]
+],
+"witch": [
+[
+"*weg-",
+"to be strong, be lively",
+""
+]
+],
+"wobble": [
+[
+"*webh-",
+"to weave; to move quickly",
+""
+]
+],
+"word": [
+[
+"*wer-⁵",
+"to speak",
+""
+]
+],
+"work": [
+[
+"*werg-",
+"to do",
+""
+]
+],
+"world": [
+[
+"*wī-ro-",
+"man",
+""
+]
+],
+"worse": [
+[
+"*wers-",
+"to confuse, mix up",
+""
+]
+],
+"worst": [
+[
+"*wers-",
+"to confuse, mix up",
+""
+]
+],
+"wrap": [
+[
+"*wer-²",
+"to turn, bend",
+""
+]
+],
+"wring": [
+[
+"*wer-²",
+"to turn, bend",
+""
+]
+],
+"wrist": [
+[
+"*wer-²",
+"to turn, bend",
+""
+]
+],
+"wrong": [
+[
+"*wer-²",
+"to turn, bend",
+""
+]
+],
+"wrought": [
+[
+"*werg-",
+"to do",
+""
+]
+],
+"wry": [
+[
+"*wer-²",
+"to turn, bend",
+""
+]
+],
+"yarn": [
+[
+"*gherə-",
+"gut, entrail",
+""
+]
+],
+"year": [
+[
+"*yēr-",
+"year, season",
+""
+]
+],
+"yeast": [
+[
+"*yes-",
+"to boil, foam, bubble",
+""
+]
+],
+"yellow": [
+[
+"*ghel-²",
+"to shine",
+""
+]
+],
+"yelp": [
+[
+"*ghel-¹",
+"to call",
+""
+]
+],
+"you": [
+[
+"*yu-",
+"you",
+""
+]
+]
+}
+}
