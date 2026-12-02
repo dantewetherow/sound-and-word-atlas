@@ -148,7 +148,7 @@ ROOT_SRC = {             # a root spelling whose gloss draws on more than its fa
 }
 def part_src(k, R):
     if k in ROOT_SRC: return ROOT_SRC[k]
-    if k in PART_SRC: v = PART_SRC[k]; return v if v.startswith(("Wiktionary", "Etymonline", "Watkins", "Wikipedia")) else W(v)
+    if k in PART_SRC: v = PART_SRC[k]; return v if v.startswith(("Wiktionary", "Etymonline", "Watkins", "Wikipedia", "Oxford")) else W(v)
     if k in R["root_parts"] and R.get("watkins") and any(k in c["spells"] for c in R["clusters"] + (R.get("debated") or {}).get("clusters", [])): return W(R["watkins"])
     return ""
 
@@ -2941,7 +2941,7 @@ GENE_CLUSTERS = [
           ("kindness", ["kind", "-ness"], "the act of being kind"),
           ("unkind", ["un-", "kind"], "not kind"),
           ("mankind", ["man", "kind"], "all people"),
-          ("humankind", ["human", "kind"], "all people")],
+          ("humankind", ["hum", "-an", "kind"], "all people")],
          [("king", ["king"], "a man who rules a country"),
           ("kingdom", ["king", "-dom"], "a country ruled by a king or queen")],
      ]},
@@ -3658,7 +3658,7 @@ NE_CLUSTERS = [
          [("unkind", ["un-", "kind"], "not kind"),
           ("untrue", ["un-", "true"], "not true"),
           ("incorrect", ["in-", "cor-", "rect"], "not correct; wrong"),
-          ("inhuman", ["in-", "human"], "cruel; not human")],
+          ("inhuman", ["in-", "hum", "-an"], "cruel; not human")],
      ]},
     {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",
      "road": "Watkins 2011 lists these under *ne",
@@ -3708,67 +3708,91 @@ NE = {
 ROOTS = ROOTS + [NE]
 
 
-# human, a base family. Watkins 2011, dhghem-, earth: 1 (Old English guma, man: bridegroom), 3 (Greek khamai, on the
-# ground: chameleon), 4 (Latin humus, earth: humble, humiliate, humility, humus, exhume), 5a (Latin homo, human being,
-# man, from *(dh)ghom-on-, "earthling": homage, homicide), 5b (Latin humanus, human, kind, humane: human, humane, "in
-# part from dhghem-"). Dante's study of human was on hold until the link with humus was checked (1 December 2026).
+# human, a base family: hum + an (2 December 2026). Dante asked whether human is hum + an, putting it in a much larger
+# family. The OED (human, adj., etymology, pasted by Dante that day) gives classical Latin humanus as "the same base as
+# homin-, homo" + -anus, the -an suffix, "although the origin of the vocalism is unclear", and says human and humane split
+# apart in meaning from the 18th century, not fixed until the end of the 19th. He agreed to: base hum, a person; -an and
+# its form -ane; humus and humble as cousins through the root only. Watkins 2011, dhghem-, earth: 4 (Latin humus, earth:
+# humble, humility, humus, exhume), 5a (Latin homo, human being, from *(dh)ghom-on-, "earthling"), 5b (Latin humanus,
+# human, humane, "in part from dhghem-"). Dante's study of human was on hold until the link with humus was checked.
+OED_HUMAN = ("<i>Oxford English Dictionary</i>, <i>human</i>, adj., etymology: Latin <i>h&umacr;m&amacr;nus</i>, from &ldquo;the same base as "
+             "<i>homin-</i>, <i>hom&omacr;</i>&rdquo; + <i>-&amacr;nus</i>, the -an suffix; the vowel unexplained", "https://www.oed.com/dictionary/human_adj")
 HUMAN = {
-    "slug": "human", "root": "human", "gloss": "a person", "kind": "a base family",
-    "h1_s": "human: a person, and the earth",
-    "lead": "A person, or having to do with people. Latin <i>h&umacr;m&amacr;nus</i> meant human, kind, humane. "
-            "Watkins (2011) lists it under the root *dhghem-, earth, with Latin <i>hom&omacr;</i>, a human being, from a form meaning an earthling, "
-            "and Latin <i>humus</i>, earth. Every word in this family is built on the one base, <b>human</b>.",
+    "slug": "human", "root": "hum", "gloss": "a person", "kind": "a base family",
+    "h1_s": "hum: a person",
+    "lead": "<i>Human</i> is <b>hum</b> + an. Latin <i>h&umacr;m&amacr;nus</i> was built on the same base as <i>hom&omacr;</i>, a person, "
+            "with the suffix <i>-&amacr;nus</i>, English -an (<i>Oxford English Dictionary</i>). It is the -an of <i>Roman</i> and <i>urban</i>. "
+            "<i>Humane</i> is the same Latin word, spelled with -ane.",
     "watkins": "dhghem-",
-    "drawn": ("human", "human, marked: hu | man"),
-    "sources": [WSRC("dhghem-", ": Latin <i>h&umacr;m&amacr;nus</i>, <i>hom&omacr;</i> and <i>humus</i>")],
+    "drawn": ("human", "human, marked: hum + an, the a reaching back to the u"),
+    "sources": [OED_HUMAN, WSRC("dhghem-", ": Latin <i>hom&omacr;</i>, <i>humus</i> and <i>h&umacr;m&amacr;nus</i>")],
     "flow_sub": "Every word in the family on one base. Tap parts to build a word, or tap a word to light its path.",
-    "spell_h": "One base: the a weak or strong",
-    "spell_sub": "The u of <b>human</b> spells its name in an open syllable, hu. The a is weak, said as a schwa (<a href=\"../steps/17.html\">step 17</a>). "
-                 "In <i>humanity</i> the stress moves onto man, and the same a is said short. The spelling of the base stays the same.",
-    "spell_drawn": [("human", "hu | man: the a is weak"), ("humanity", "hu | man | i | ty: the a is short")],
-    "fam_sub": "Each word with its parts and what it means, grouped by what joins <i>human</i>.",
+    "spell_h": "One base: hum, with -an or -ane",
+    "spell_sub": "<b>Hum</b> is not a word on its own, so its vowel is set by what joins it. The a of -an reaches back over the m, "
+                 "and the u spells its name: hu | man. In <i>humanity</i> the stress moves onto man and the a is short. In <i>humane</i> the silent e makes the a long.",
+    "spell_drawn": [("human", "hum + an: the a reaches back to the u"), ("humanity", "hum + an + ity: the a is short"),
+                    ("humane", "hum + ane: the silent e marks the a as long")],
+    "fam_sub": "Each word with its parts and what it means, grouped by what joins <i>hum</i>.",
     "branches": [
-        ("On its own", "<b>human</b>: a person, or having to do with people.", [
-            ("human", ["human"], "human", "a person; having to do with people"),
+        ("With -an", "<b>hum</b> + an: a person, or having to do with people.", [
+            ("human", ["hum", "-an"], "hum", "a person; having to do with people"),
+            ("humans", ["hum", "-an", "-s"], "hum", "people"),
+            ("humanly", ["hum", "-an", "-ly"], "hum", "in a way a person can"),
+            ("humanity", ["hum", "-an", "-ity"], "hum", "all people; the quality of being kind"),
         ]),
-        ("With an ending", "<b>human</b> with a suffix after it.", [
-            ("humans", ["human", "s"], "human", "people"),
-            ("humanly", ["human", "ly"], "human", "in a way a person can"),
-            ("humanity", ["human", "ity"], "human", "all people; the quality of being kind"),
+        ("With -ane", "<b>hum</b> + ane: kind to people and animals.", [
+            ("humane", ["hum", "-ane"], "hum", "kind; causing as little pain as possible"),
+            ("humanely", ["hum", "-ane", "-ly"], "hum", "in a humane way"),
         ]),
-        ("With a prefix", "<b>human</b> with a prefix before it.", [
-            ("inhuman", ["in", "human"], "human", "cruel; not human"),
-            ("superhuman", ["super", "human"], "human", "beyond what a person can do"),
-            ("nonhuman", ["non", "human"], "human", "not human"),
+        ("With a prefix", "A prefix before <b>hum</b> + an.", [
+            ("inhuman", ["in-", "hum", "-an"], "hum", "cruel; not human"),
+            ("superhuman", ["super-", "hum", "-an"], "hum", "beyond what a person can do"),
+            ("nonhuman", ["non-", "hum", "-an"], "hum", "not human"),
         ]),
-        ("Joined to a word", "<b>human</b> joined to another word.", [
-            ("humankind", ["human", "kind"], "human", "all people"),
+        ("Joined to a word", "<b>hum</b> + an joined to another word.", [
+            ("humankind", ["hum", "-an", "kind"], "hum", "all people"),
         ]),
     ],
     "extra": [
-        ("earth", "Human, humus and humble: the earth",
-         ["Watkins (2011) puts three Latin words under one root, *dhghem-, earth. <i>Humus</i>, earth, gives <i>humble</i> and <i>humility</i>. "
-          "<i>Hom&omacr;</i>, a human being, is from a form he glosses as earthling. The third is <i>h&umacr;m&amacr;nus</i>, human. "
-          "So by his account a human is, at the root, an earthling. That <i>humble</i> is of the earth too is our reading of the same entry.",
-          "Watkins hedges on one link. He says <i>h&umacr;m&amacr;nus</i> is &ldquo;in part&rdquo; from the root and doesn&rsquo;t say where the rest comes from. "
-          "The link between <i>human</i> and <i>humus</i> is his, and it is not a certain one."],
-         [("human", "hu | man"), ("humble", "")]),
+        ("an", "Human, Roman, urban: the -an family",
+         ["The -an of <i>human</i> is Latin <i>-&amacr;nus</i>, of or belonging to (<i>Oxford English Dictionary</i>). "
+          "It is the -an of <i>Roman</i>, <i>urban</i> and <i>Canadian</i>. Latin <i>urb&amacr;nus</i> gave both <i>urban</i> and <i>urbane</i>, "
+          "and <i>h&umacr;m&amacr;nus</i> gave both <i>human</i> and <i>humane</i>.",
+          "By the OED&rsquo;s account, <i>human</i> and <i>humane</i> were one word that split. The two meanings parted from the 18th century, "
+          "and the split was not fixed until the end of the 19th. Stress on the second syllable went with the kind meaning, <i>humane</i>."],
+         [("human", "hum + an"), ("humane", "hum + ane")]),
+        ("earth", "Human, humus and humble: cousins",
+         ["The OED gives <i>h&umacr;m&amacr;nus</i> the base of <i>hom&omacr;</i>, a person, and calls the origin of its vowel unclear. "
+          "<i>Hom&omacr;</i> has an o, and <i>h&umacr;m&amacr;nus</i> a long u. It does not mention <i>humus</i>, earth.",
+          "Watkins (2011) traces <i>hom&omacr;</i> itself to the root *dhghem-, earth, as an earthling. He lists <i>humus</i>, earth, and <i>humble</i> under the same root, "
+          "and says <i>h&umacr;m&amacr;nus</i> is from it only &ldquo;in part&rdquo;. So <i>humble</i> and <i>humus</i> are cousins of <i>human</i> through the root, not members of this family. "
+          "That is why <i>hum</i> here means a person, not earth."],
+         [("humble", "")]),
         ("man", "Human has no man in it",
-         ["<i>Human</i> ends in the letters m, a, n, but it isn&rsquo;t human + man. It is one Latin word, <i>h&umacr;m&amacr;nus</i> (Watkins 2011, <i>dhghem-</i>). "
+         ["<i>Human</i> ends in the letters m, a, n, but it isn&rsquo;t hu + man. It is hum + an (<i>Oxford English Dictionary</i>). "
           "The <i>man</i> of <i>woman</i> is the English word <i>man</i>, from a different root, <i>man-</i>1 (Watkins 2011). "
-          "The <i>groom</i> of <i>bridegroom</i> is this root again: Old English <i>guma</i>, a man (Watkins 2011)."],
-         [("human", ""), ("woman", "")]),
+          "The <i>groom</i> of <i>bridegroom</i> is the earth root again: Old English <i>guma</i>, a man (Watkins 2011)."],
+         [("human", "hum + an"), ("woman", "")]),
     ],
-    "students": ["human", "humans", "humanity", "inhuman", "superhuman", "humankind"],
-    "s_lead": "These words come from <b>human</b>. It means a person.",
-    "s_pair": [("human", "A person."), ("humanity", "All people.")],
-    "s_paras": ["<b>human + ity</b>: all people.",
-                "<b>in + human</b>: cruel; not human.",
+    "students": ["human", "humans", "humanity", "humane", "inhuman", "humankind"],
+    "s_lead": "These words are built on <b>hum</b>. It means a person.",
+    "s_pair": [("human", "A person."), ("humane", "Kind to people and animals.")],
+    "s_paras": ["<b>hum + an</b>: human.",
+                "<b>hum + an + ity</b>: all people.",
+                "<b>hum + ane</b>: kind.",
                 "<b>Human</b> has no <i>man</i> in it."],
-    "uc": "made 2 December 2026 from Watkins 2011, <i>dhghem-</i>. Watkins says <i>h&umacr;m&amacr;nus</i> is only in part from the root.",
-    "label": "Base family: human",
-    "desc": "The base human and its family: humans, humanly, humanity, inhuman, superhuman, nonhuman and humankind, with the root *dhghem-, earth, behind human, humus and humble.",
+    "uc": "made 2 December 2026, as hum + an the same day, from the OED&rsquo;s <i>human</i>, adj., and Watkins 2011, <i>dhghem-</i>. "
+          "The origin of the long u is unexplained.",
+    "label": "Base family: hum",
+    "desc": "The base hum, a person, and its family: human, humans, humanly, humanity, humane, humanely, inhuman, superhuman, nonhuman and humankind, with the -an of Roman and urban.",
 }
+for _k, _v in {"hum": "a person: Latin <i>h&umacr;m&amacr;nus</i>, from the base of <i>hom&omacr;</i>"}.items():
+    ROOT_PARTS.setdefault(_k, _v)
+for _k, _v in {"-an": "of, belonging to: Latin <i>-&amacr;nus</i>, as in <i>Roman</i>, <i>urban</i>, <i>human</i>",
+               "-ane": "of, belonging to: a form of <i>-an</i>, as in <i>humane</i>, <i>urbane</i>"}.items():
+    PARTS.setdefault(_k, _v)
+ROOT_SRC.setdefault("hum", "Oxford English Dictionary, <i>human</i>, adj.")
+PART_SRC.setdefault("-an", "Oxford English Dictionary, <i>human</i>, adj."); PART_SRC.setdefault("-ane", "Oxford English Dictionary, <i>human</i>, adj.")
 ROOTS = ROOTS + [HUMAN]
 
 # Sources for the new families' parts (2 December 2026): each part's meaning is from its family's Watkins entry.
