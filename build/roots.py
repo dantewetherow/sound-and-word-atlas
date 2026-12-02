@@ -2617,6 +2617,74 @@ AR = {
 ROOTS = [LEG, HAP, DEUK, SEM, MED, LEUK, PER, SIGN, STEG, FORM, AUG, SKRIBH, SPEK, GHEND, GNO, SKEI, AR]
 
 
+# ------------------------------------------------------------------ hope
+# Made 2 December 2026, when Dante asked for a word flow for hope. A base family, as hap is. The history is from
+# Etymonline (hope, read that day: Old English hopian and late Old English hopa, "a word of unknown origin", found only in
+# the North Sea Germanic languages) and the Middle English Dictionary (hope n.1, from Old English hopa). Etymonline
+# doesn't connect hope with hop, so the page doesn't either. The spelling lesson is the site's own: steps 9 and 15.
+HOPE = {
+    "slug": "hope", "root": "hope", "gloss": "to trust, to wish", "kind": "a base family",
+    "h1_s": "hope: the e that stays and the e that goes",
+    "lead": "To trust that something good will come, or to wish for it. Old English had the verb <i>hopian</i> and, late, the noun <i>hopa</i>. "
+            "Etymonline calls it a word of unknown origin. It is found in the languages around the North Sea, such as Frisian and Dutch, "
+            "and German borrowed it from them. Every word in the family is built on the one base, <b>hope</b>. Whether its silent e stays depends on what comes next.",
+    "drawn": ("hope", "hope, marked: the e reaches back over the p to the o"),
+    "sources": [("Etymonline: <i>hope</i> (v.) and (n.), and <i>hopeful</i>", "https://www.etymonline.com/word/hope"),
+                ("<i>Middle English Dictionary</i>, <i>h&omacr;pe</i> n.(1), from Old English <i>hopa</i>",
+                 "https://quod.lib.umich.edu/m/middle-english-dictionary/dictionary/MED21163")],
+    "flow_sub": "Every word in the family on one base. Tap parts to build a word, or tap a word to light its path. Before -ing and -ed the e drops, shown as hop(e).",
+    "spell_h": "One base: the e stays or goes",
+    "spell_sub": "The e of <b>hope</b> reaches back over the p and makes the o say its name (<a href=\"../steps/09.html\">step 9</a>). "
+                 "Before an ending that starts with a vowel, the e drops and the ending&rsquo;s vowel takes over its job (<a href=\"../steps/15.html\">step 15</a>). "
+                 "Before an ending that starts with a consonant, nothing could do the job, so the e stays.",
+    "spell_drawn": [("hoping", "hop(e) + ing: the i reaches back"), ("hopeful", "hope + ful: the e stays"),
+                    ("hopping", "hop + p + ing: no e, so the p doubles")],
+    "fam_sub": "Each word with its parts and what it means, grouped by what comes after <i>hope</i>.",
+    "branches": [
+        ("On its own", "<b>hope</b>: the silent e marks the o as long.", [
+            ("hope", ["hope"], "hope", "a wish or trust that something good will come; to wish for it"),
+        ]),
+        ("Before a vowel", "<b>hop(e)</b>: the e drops, and the vowel of the ending reaches back to the o.", [
+            ("hoping", ["hop(e)", "ing"], "hope", "wishing, trusting"),
+            ("hoped", ["hop(e)", "ed"], "hope", "wished, trusted"),
+        ]),
+        ("Before a consonant", "<b>hope</b>: the ending can&rsquo;t reach back, so the e stays and keeps its job.", [
+            ("hopes", ["hope", "s"], "hope", "more than one hope; wishes"),
+            ("hopeful", ["hope", "ful"], "hope", "full of hope"),
+            ("hopefully", ["hope", "ful", "ly"], "hope", "in a hopeful way"),
+            ("hopefulness", ["hope", "ful", "ness"], "hope", "the state of being hopeful"),
+            ("hopeless", ["hope", "less"], "hope", "without hope"),
+            ("hopelessly", ["hope", "less", "ly"], "hope", "in a hopeless way"),
+            ("hopelessness", ["hope", "less", "ness"], "hope", "the state of being without hope"),
+        ]),
+    ],
+    # (id, heading, its paragraphs, words drawn under it as (word, caption))
+    "extra": [
+        ("hop", "Hope and hop",
+         ["<i>Hop</i> has no e to drop. Its o is short, kept short by the p after it. Before -ing the p doubles, so the i "
+          "can&rsquo;t reach the o: hop + p + ing. <i>Hope</i> drops its e instead: hop(e) + ing. <i>Hopping</i> and <i>hoping</i> differ by one "
+          "letter, the second p. The word study <a href=\"../studies/hope.html\">Hop, hope</a> "
+          "takes learners through it."],
+         [("hopping", "hop + p + ing"), ("hoping", "hop(e) + ing")]),
+        ("ful", "Full and -ful",
+         ["The suffix of <i>hopeful</i> is spelled with one l, though the word <i>full</i> has two. In <i>hopefully</i> the "
+          "l of -ful meets the l of -ly at a seam, and both stay: hope + ful + ly."],
+         [("hopefully", "hope + ful + ly")]),
+    ],
+    "students": ["hope", "hoping", "hopeful", "hopeless"],
+    "s_lead": "These words come from <b>hope</b>. It means to wish for something good.",
+    "s_pair": [("hoping", "The e is gone."), ("hopeful", "The e stays.")],
+    "s_paras": ["<b>hop(e) + ing</b>: the i does the e&rsquo;s job.",
+                "<b>hope + ful</b>: the f can&rsquo;t do it, so the e stays.",
+                "<b>hop + p + ing</b> is a different word: <i>hopping</i>."],
+    "uc": "made 2 December 2026. The history is from Etymonline and the Middle English Dictionary. Etymonline gives no link "
+          "with <i>hop</i>, and the page claims none.",
+    "label": "Base family: hope",
+    "desc": "The base hope and its family: hoping, hoped, hopeful, hopefully, hopeless, hopelessness, and why the e stays in some and goes in others.",
+}
+ROOTS = ROOTS + [HOPE]
+
+
 def bold_root(word, spelling):
     i = word.find(spelling)
     return html.escape(word) if i < 0 else html.escape(word[:i]) + "<b>" + html.escape(spelling) + "</b>" + html.escape(word[i + len(spelling):])
