@@ -2622,6 +2622,14 @@ ROOTS = [LEG, HAP, DEUK, SEM, MED, LEUK, PER, SIGN, STEG, FORM, AUG, SKRIBH, SPE
 # Etymonline (hope, read that day: Old English hopian and late Old English hopa, "a word of unknown origin", found only in
 # the North Sea Germanic languages) and the Middle English Dictionary (hope n.1, from Old English hopa). Etymonline
 # doesn't connect hope with hop, so the page doesn't either. The spelling lesson is the site's own: steps 9 and 15.
+class LazyFlow:
+    """A word flow drawn when the page is written, not when this file is read (matrix imports roots)."""
+    def __init__(self, base, sums): self.base, self.sums = base, sums
+    def __str__(self):
+        import matrix
+        return matrix.build(self.base, self.sums, label=self.base, up="../")
+
+
 HOPE = {
     "slug": "hope", "root": "hope", "gloss": "to trust, to wish", "kind": "a base family",
     "h1_s": "hope: the e that stays and the e that goes",
@@ -2630,6 +2638,7 @@ HOPE = {
             "and German borrowed it from them. Every word in the family is built on the one base, <b>hope</b>. Whether its silent e stays depends on what comes next.",
     "drawn": ("hope", "hope, marked: the e reaches back over the p to the o"),
     "sources": [("Etymonline: <i>hope</i> (v.) and (n.), and <i>hopeful</i>", "https://www.etymonline.com/word/hope"),
+                ("Merriam-Webster, <i>unhopeful</i>: not hopeful", "https://www.merriam-webster.com/dictionary/unhopeful"),
                 ("<i>Middle English Dictionary</i>, <i>h&omacr;pe</i> n.(1), from Old English <i>hopa</i>",
                  "https://quod.lib.umich.edu/m/middle-english-dictionary/dictionary/MED21163")],
     "flow_sub": "Every word in the family on one base. Tap parts to build a word, or tap a word to light its path. Before -ing and -ed the e drops, shown as hop(e).",
@@ -2653,6 +2662,7 @@ HOPE = {
             ("hopeful", ["hope", "ful"], "hope", "full of hope"),
             ("hopefully", ["hope", "ful", "ly"], "hope", "in a hopeful way"),
             ("hopefulness", ["hope", "ful", "ness"], "hope", "the state of being hopeful"),
+            ("unhopeful", ["un", "hope", "ful"], "hope", "not hopeful (Merriam-Webster)"),
             ("hopeless", ["hope", "less"], "hope", "without hope"),
             ("hopelessly", ["hope", "less", "ly"], "hope", "in a hopeless way"),
             ("hopelessness", ["hope", "less", "ness"], "hope", "the state of being without hope"),
@@ -2665,7 +2675,8 @@ HOPE = {
           "can&rsquo;t reach the o: hop + p + ing. <i>Hope</i> drops its e instead: hop(e) + ing. <i>Hopping</i> and <i>hoping</i> differ by one "
           "letter, the second p. The word study <a href=\"../studies/hope.html\">Hop, hope</a> "
           "takes learners through it."],
-         [("hopping", "hop + p + ing"), ("hoping", "hop(e) + ing")]),
+         [("hopping", "hop + p + ing"), ("hoping", "hop(e) + ing")],
+         LazyFlow("hop", [("hop", ["hop"]), ("hopper", ["hop+p", "-er"])])),
         ("ful", "Full and -ful",
          ["The suffix of <i>hopeful</i> is spelled with one l, though the word <i>full</i> has two. In <i>hopefully</i> the "
           "l of -ful meets the l of -ly at a seam, and both stay: hope + ful + ly."],
@@ -2680,9 +2691,171 @@ HOPE = {
     "uc": "made 2 December 2026. The history is from Etymonline and the Middle English Dictionary. Etymonline gives no link "
           "with <i>hop</i>, and the page claims none.",
     "label": "Base family: hope",
-    "desc": "The base hope and its family: hoping, hoped, hopeful, hopefully, hopeless, hopelessness, and why the e stays in some and goes in others.",
+    "desc": "The base hope and its family: hoping, hoped, hopeful, unhopeful, hopefully, hopeless, hopelessness, and why the e stays in some and goes in others.",
 }
 ROOTS = ROOTS + [HOPE]
+
+
+# ------------------------------------------------------------------ *sta-: to stand (2 December 2026)
+# Dante asked for a flow for stand under *sta-. Watkins 1985, sta-, read that day, is the source for every group: II.1
+# (Old English standan: stand, understand), II.5 (Old English stede: stead), I.3 (Latin stare, status, statuere:
+# station, stature, statute, constant, distant, instant, substance, circumstance, constitute, institute, substitute,
+# destitute, arrest, contrast, cost, obstacle, rest, superstition), II.8 (status: state, statistics), II.9 and II.10
+# (stable, establish), III.1 (Latin sistere: assist, consist, exist, insist, persist, resist; Greek histanai: system,
+# ecstasy), III.3 (post), IV.3 (restore, store) and VIII (steer, starboard). The spellings as bases (stand, stat, stant,
+# stance, stitute, sist, stead) and the sums are ours. Latin stantem is the stem of stans, standing: our reading, from
+# the forms Watkins gives (stare, status), is that stant and stance are that stem with -ant and -ance; we keep stant and
+# stance whole as bases, so a learner sees one part, and note the -ant and -ance pairs of step 38.
+STA_ROADS = [
+    ("Old English <i>standan</i>", "to stand", [("stand", "stand")]),
+    ("Old English <i>stede</i>", "a place", [("stead", "stead")]),
+    ("Latin <i>st&amacr;re</i>, <i>status</i>", "to stand; a standing, a condition", [("stat", "stat, state"), ("stant", "stant, stance")]),
+    ("Latin <i>statuere</i>", "to set up, to make stand", [("stitute", "stitute")]),
+    ("Latin <i>sistere</i>", "to set, to stop, to stand", [("sist", "sist")]),
+]
+STA_CLUSTERS = [
+    {"key": "stand", "label": "stand", "spells": ["stand"], "head": "to stand",
+     "road": "Old English <i>standan</i>, to stand (Watkins 1985)",
+     "note": "The English word itself. <i>Understand</i> was Old English <i>understandan</i>, to stand under: to know (Watkins 1985).",
+     "groups": [
+         [("stand", ["stand"], "be upright on your feet; put something upright"),
+          ("standing", ["stand", "-ing"], "upright; staying in place"),
+          ("standstill", ["stand", "still"], "a stop, with no movement")],
+         [("understand", ["under-", "stand"], "know what something means"),
+          ("understanding", ["under-", "stand", "-ing"], "the knowledge of what something means"),
+          ("misunderstand", ["mis-", "under-", "stand"], "get the meaning wrong"),
+          ("withstand", ["with-", "stand"], "stand up against; hold out against")],
+         [("standard", None, "a level used to measure things; from Old French <i>estandard</i>, a rallying place", "stand")],
+     ]},
+    {"key": "stead", "label": "stead", "spells": ["stead"], "head": "a place",
+     "road": "Old English <i>stede</i>, a place (Watkins 1985)",
+     "note": "A stead is a place, a place where something stands. <i>Instead</i> is in + stead: in the place of.",
+     "groups": [
+         [("stead", ["stead"], "a place, a role: in her stead"),
+          ("instead", ["in-", "stead"], "in place of something else"),
+          ("steady", ["stead", "-y"], "firm in its place; not shaking"),
+          ("unsteady", ["un-", "stead", "-y"], "not steady"),
+          ("homestead", ["home", "stead"], "a house and its land")],
+     ]},
+    {"key": "stat", "label": "stat, state", "spells": ["stat", "state"], "head": "a standing; a condition",
+     "road": "Latin <i>st&amacr;re</i>, to stand, its past form <i>status</i>, and <i>stat&umacr;ra</i>, height (Watkins 1985)",
+     "note": "A station is a place where something stands. A state was first a condition, the way something stands.",
+     "groups": [
+         [("station", ["stat", "-ion"], "a place where something stops or stands"),
+          ("stationary", ["stat", "-ion", "-ary"], "not moving"),
+          ("stature", ["stat", "-ure"], "height; how much someone is looked up to"),
+          ("statue", None, "a standing figure of stone, metal or wood", "stat"),
+          ("statute", None, "a law that is set down", "stat")],
+         [("state", ["state"], "how something is; a country, or a part of one"),
+          ("statement", ["state", "-ment"], "something said or written"),
+          ("estate", None, "a large piece of land with a house; everything a person owns", "state")],
+     ]},
+    {"key": "stant", "label": "stant, stance", "spells": ["stant", "stance"], "head": "standing",
+     "road": "Latin <i>st&amacr;re</i>, to stand, with its forms <i>stans</i>, <i>stantis</i>, standing (Watkins 1985)",
+     "note": "The same base with -ant or -ance, as on <a href=\"../steps/38.html\">step 38</a>: <i>distant</i> describes, <i>distance</i> names. "
+             "In <i>distant</i> and <i>distance</i> the prefix <i>dis-</i> lost its s before the s of the base: di(s).",
+     "groups": [
+         [("distant", ["di-", "stant"], "far away"),
+          ("distance", ["di-", "stance"], "how far it is from one place to another")],
+         [("instant", ["in-", "stant"], "a very short time; happening at once"),
+          ("instance", ["in-", "stance"], "an example")],
+         [("constant", ["con-", "stant"], "staying the same; going on all the time"),
+          ("substance", ["sub-", "stance"], "what a thing is made of"),
+          ("circumstance", ["circum-", "stance"], "a fact about what is going on around something"),
+          ("stance", ["stance"], "a way of standing; a view on something")],
+     ]},
+    {"key": "stitute", "label": "stitute", "spells": ["stitute"], "head": "to set up, to make stand",
+     "road": "Latin <i>statuere</i>, to set up, to make stand, which after a prefix became <i>-stituere</i> (Watkins 1985)",
+     "note": "After a prefix the a of the Latin verb became i: <i>statuere</i>, <i>constituere</i>. So the English part is stitute.",
+     "groups": [
+         [("institute", ["in-", "stitute"], "set up; a place set up for study"),
+          ("institution", ["in-", "stitut(e)", "-ion"], "something set up, such as a school or a bank"),
+          ("constitute", ["con-", "stitute"], "make up, form"),
+          ("constitution", ["con-", "stitut(e)", "-ion"], "the laws that set up how a country works; how a body is made up"),
+          ("substitute", ["sub-", "stitute"], "someone or something put in place of another"),
+          ("destitute", ["de-", "stitute"], "without money or a home: at first, left alone")],
+     ]},
+    {"key": "sist", "label": "sist", "spells": ["sist"], "head": "to set, to stand",
+     "road": "Latin <i>sistere</i>, to set, to stop, to stand (Watkins 1985)",
+     "note": "In <i>exist</i> the x of ex- takes in the s of sist, as in <i>expect</i>: ex + (s)ist.",
+     "groups": [
+         [("assist", ["as-", "sist"], "help: at first, stand by"),
+          ("assistant", ["as-", "sist", "-ant"], "a helper"),
+          ("consist", ["con-", "sist"], "be made up of"),
+          ("consistent", ["con-", "sist", "-ent"], "always the same")],
+         [("insist", ["in-", "sist"], "say firmly; not give in"),
+          ("persist", ["per-", "sist"], "keep going, though it is hard"),
+          ("persistent", ["per-", "sist", "-ent"], "keeping on; not giving up"),
+          ("resist", ["re-", "sist"], "stand against; push back"),
+          ("resistance", ["re-", "sist", "-ance"], "a pushing back against something")],
+         [("exist", ["ex-", "(s)ist"], "be; be real"),
+          ("existence", ["ex-", "(s)ist", "-ence"], "the state of being real")],
+     ]},
+    {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",
+     "road": "Watkins 1985 lists all these under *sta-, through Latin, Greek and Old English",
+     "note": "These have no word sum here: the root is in them, but it is hard to see as a part.",
+     "groups": [
+         [("stable", None, "steady, not likely to fall; a building for horses: Latin <i>stabilis</i>, <i>stabulum</i>", ""),
+          ("establish", None, "set up firmly: from Latin <i>stabilis</i>", ""),
+          ("obstacle", None, "something that stands in the way", ""),
+          ("system", None, "parts set up to work together: from Greek", ""),
+          ("static", None, "standing still, not changing: from Greek", "")],
+         [("stool", None, "a seat with no back: Old English <i>st&omacr;l</i>", ""),
+          ("stem", None, "the main stalk of a plant: Old English <i>stefn</i>", ""),
+          ("steed", None, "a horse: Old English <i>st&emacr;da</i>", "")],
+     ]},
+]
+STA_SURPRISE = [("cost, rest, arrest, contrast, obstacle and superstition", "listed under Latin <i>st&amacr;re</i>, to stand (Watkins 1985)"),
+                ("post", "a post in the ground: Latin <i>postis</i>, that which stands before (Watkins 1985)"),
+                ("restore", "Latin <i>restaur&amacr;re</i>, to restore, rebuild (Watkins 1985)"),
+                ("steer and starboard", "Old English <i>st&imacr;eran</i>, to steer, and <i>st&emacr;or</i>, a steering (Watkins 1985)")]
+for _k, _v in {
+    "stand": "stand: Old English <i>standan</i>",
+    "stead": "a place: Old English <i>stede</i>",
+    "stat": "a standing: Latin <i>status</i>",
+    "state": "a condition, a standing: Latin <i>status</i>",
+    "stant": "standing: Latin <i>stans</i>, <i>stantis</i>",
+    "stance": "a standing: from Latin <i>stans</i>, standing",
+    "stitute": "set up, make stand: Latin <i>-stituere</i>, from <i>statuere</i>",
+    "sist": "set, stand: Latin <i>sistere</i>",
+}.items():
+    ROOT_PARTS.setdefault(_k, _v)
+for _k, _v in {"under-": "under, among", "with-": "against, back",
+               "still": "not moving", "home": "the place where you live"}.items():
+    PARTS.setdefault(_k, _v)
+STA = {
+    "slug": "sta", "root": "*sta-", "gloss": "to stand", "kind": "a root family",
+    "h1_s": "*sta- means &lsquo;to stand&rsquo;",
+    "lead": "*sta- is a reconstructed root meaning to stand, with words for a place or a thing that stands (Watkins 1985). "
+            "English has it in its own word <i>stand</i>, and in <i>instead</i>, where a stead is a place. Latin built <i>st&amacr;re</i>, to stand, "
+            "<i>statuere</i>, to set up, and <i>sistere</i>, to set: they give <i>station</i>, <i>distant</i>, <i>institute</i> and <i>assist</i>.",
+    "watkins": "sta-",
+    "cite": "Forms and meanings in the headings: Watkins 1985, <i>sta-</i>.",
+    "drawn": ("understand", "understand, marked: under + stand"),
+    "sources": [WSRC("sta-"), WSRC("stak-", ": <i>stay</i> and <i>steel</i>, from an extension of *sta-")],
+    "roads": STA_ROADS, "clusters": STA_CLUSTERS, "parts": PARTS, "root_parts": ROOT_PARTS,
+    "extra": [
+        ("hidden", "Cost, rest, post and steer: the root worn down",
+         ["Watkins (1985) puts these under *sta- too. The root is in them, but worn down or joined so it no longer looks like a part."] +
+         ["<i>" + w + "</i>: " + why + "." for w, why in STA_SURPRISE], []),
+        ("vowel", "One root, many vowels",
+         ["The root has a long a in Latin <i>st&amacr;re</i> and a short a in <i>stand</i>. It has no vowel at all in <i>sistere</i>, "
+          "where the st is doubled at the front: si + st. Watkins (1985) gives each of these as a form of the root. "
+          "So <i>stand</i>, <i>state</i>, <i>assist</i> and <i>institute</i> share a root, though no one vowel runs through them."],
+         [("stand", ""), ("state", ""), ("assist", "as + sist")]),
+    ],
+    "students": ["stand", "understand", "instead", "station", "distant", "assist"],
+    "s_lead": "These words come from an old root that means <i>to stand</i>.",
+    "s_pair": [("stand", "Be upright."), ("instead", "In the place of.")],
+    "s_paras": ["<b>under + stand</b>: know what something means.",
+                "<b>in + stead</b>: a stead is a place.",
+                "<b>di(s) + stant</b>: standing apart, far away.",
+                "<b>as + sist</b>: stand by someone and help."],
+    "uc": "made 2 December 2026 from Watkins 1985, <i>sta-</i>. Next: sources beside Watkins for <i>statue</i>, <i>statute</i> and <i>estate</i>.",
+    "label": "Root family: *sta-",
+    "desc": "A family of stand: the root *sta-, to stand, and stand, understand, instead, steady, station, state, distant, instant, substance, institute, substitute, assist, exist and resist.",
+}
+ROOTS = ROOTS + [STA]
 
 
 def bold_root(word, spelling):

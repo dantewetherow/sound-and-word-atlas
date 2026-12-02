@@ -428,7 +428,7 @@ def write(OUT, page, header, footer, X):
     # root's meaning is from the sources on its own page.
     ACTIONS = [("Seeing and knowing", ["spek", "gno"]), ("Taking and gathering", ["ghend", "leg"]), ("Leading", ["deuk"]),
                ("Trying", ["per"]), ("Cutting and covering", ["skribh", "skei", "steg"]), ("Fitting together", ["ar"]), ("Measuring and increasing", ["med", "aug"]),
-               ("Wishing and trusting", ["hope"]), ("Not an action: a thing or a quality", ["sem", "leuk", "hap", "sign", "form"])]
+               ("Standing and setting", ["sta"]), ("Wishing and trusting", ["hope"]), ("Not an action: a thing or a quality", ["sem", "leuk", "hap", "sign", "form"])]
     byslug = {r["slug"]: r for r in roots.ROOTS}
     placed = {s for _, ss in ACTIONS for s in ss}
     assert placed == set(byslug), ("families not grouped", set(byslug) - placed)
