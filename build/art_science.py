@@ -3,7 +3,7 @@ families, word flows and matrices, linked from Start here on the home page and f
 
 Dante asked for a page on the art and science of legomorphics, then for it to be the page visitors meet first for how
 the matrices, families, parts and sums work. Art is from *ar-, to fit together; science is from *skei-, to cut, to split,
-through Latin scire, to know, which Watkins 1985 traces to "to separate one thing from another", "discern". The link from
+through Latin scire, to know, which Watkins 2011 (skei-) traces to "to separate one thing from another", "discern". The link from
 those meanings to word sums is our reading, and the page says so.
 
 Credits, as Dante set them: the word matrix is Melvyn Ramsden's (Real Spelling), brought into classrooms by Pete Bowers
@@ -70,7 +70,7 @@ def write(OUT, door_page, X):
 
 <section class="about" id="science"><div class="wrap">
 <h2>Science: cutting a word at its seams</h2>
-<p>Latin <i>sc&imacr;re</i> means to know. Watkins (1985) traces it to an older sense: to separate one thing from another, to discern. A word sum separates a word into its parts, and the marks separate its letters into units, each spelling one sound.</p>
+<p>Latin <i>sc&imacr;re</i> means to know. Watkins (2011, <i>skei-</i>) traces it to an older sense: to separate one thing from another, to discern. A word sum separates a word into its parts, and the marks separate its letters into units, each spelling one sound.</p>
 <div class="words rrow">{fig("science", "sci + ence")}{fig("conscious", "con + sci + ous")}{fig("conscience", "con + sci + ence")}</div>
 <p class="sub">In <i>science</i>, s and c spell /s/. In <i>conscious</i>, s, c and i spell /sh/. The part is sci in both. More on <a href="roots/skei.html">the *skei- page</a>.</p>
 {matrix.build("sci", sums("skei", "sci"), label="sci", up="")}

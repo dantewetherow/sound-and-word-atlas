@@ -45,7 +45,7 @@ GROUPS = [
         ("duke", "Latin <i>dux</i>, a leader"),
         ("tug", "Old English <i>teohan</i>, to pull"),
         ("team", "Old English <i>t&emacr;am</i>, a family, a brood")],
-     "Latin kept the d of the root. In the early Germanic languages, and so in English, it became t (Watkins 1985, table of sound correspondences). So <i>educate</i> and <i>duke</i> lead, and <i>tug</i>, "
+     "Latin kept the d of the root. In the early Germanic languages, and so in English, it became t (Watkins 2011, table of sound correspondences). So <i>educate</i> and <i>duke</i> lead, and <i>tug</i>, "
      "<i>tow</i> and <i>team</i> pull.",
      [("Watkins 2011, <i>deuk-</i>", "credits.html"), ("Indo-European Lexicon, deuk- (to pull): <i>educate</i>, <i>duke</i>, <i>tug</i>, <i>tow</i>, <i>team</i>", IEL + "0355"),
       ("Etymonline, <i>tug</i>: Old English <i>teohan</i>, to pull", "https://www.etymonline.com/word/tug")],
@@ -100,8 +100,8 @@ def write(OUT, door_page, X):
 <section class="about sc-group" id="grimm"><div class="wrap">
 <h2>p and f, d and t</h2>
 <div class="words rrow">{"".join(fig(w, c) for w, c in GRIMM)}</div>
-<p class="sub">Two changes in the early Germanic languages were regular: p became f, and d became t (Watkins 1985, table of sound correspondences). Latin kept the old sounds, and English borrowed Latin words later. So English has <i>father</i> beside <i>paternal</i> and <i>tooth</i> beside <i>dentist</i>, and the same change gave <i>fear</i> its f and <i>tug</i> its t.</p>
-<p class="sub t-only sc-src srcnote">Source: Watkins 1985, Table of Indo-European Sound Correspondences. Grimm&rsquo;s law, set out by Jacob Grimm in the second edition of his <i>Deutsche Grammatik</i> (1822). Each pair is in the Indo-European Lexicon under its root.</p>
+<p class="sub">Two changes in the early Germanic languages were regular: p became f, and d became t (Watkins 2011, table of sound correspondences). Latin kept the old sounds, and English borrowed Latin words later. So English has <i>father</i> beside <i>paternal</i> and <i>tooth</i> beside <i>dentist</i>, and the same change gave <i>fear</i> its f and <i>tug</i> its t.</p>
+<p class="sub t-only sc-src srcnote">Source: Watkins 2011, Table of Indo-European Sound Correspondences. Grimm&rsquo;s law, set out by Jacob Grimm in the second edition of his <i>Deutsche Grammatik</i> (1822). Each pair is in the Indo-European Lexicon under its root.</p>
 </div></section>"""
     door_page("surprising", "Surprising connections · Sounds and Words, Assembled",
               "Words from one root that no longer look related: experiment, pirate and fear; gold and yellow; two and twig; educate, tug and team; sign and seal.",

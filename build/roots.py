@@ -554,7 +554,7 @@ HAP = {
     "students": ["happy", "happen", "mishap", "perhaps"],
     "s_lead": "These words come from <b>hap</b>. It is an old word for luck.",
     "uc": "the family follows Etymonline and the Indo-European Lexicon. On 30 November 2026 it was checked against Watkins 1985, "
-          "<i>kob-</i>, which lists <i>hap</i>, <i>happen</i>, <i>happy</i>, <i>hapless</i> and <i>mishap</i> under Old Norse <i>happ</i>.",
+          "and on 2 December against Watkins 2011, <i>kob-</i>, which lists <i>hap</i>, <i>happen</i>, <i>happy</i>, <i>hapless</i> and <i>mishap</i> under Old Norse <i>happ</i>.",
     "label": "Base family: hap",
     "desc": "The base hap, chance or luck, and its family: happy, happen, mishap and haphazard, and why happy has two p's and mishap one.",
 }
@@ -638,7 +638,7 @@ DEUK_CLUSTERS = [
     {"key": "germanic", "label": "tow, tug, tie, team", "spells": ["tow", "tug", "tie", "team"], "head": "pull: English&rsquo;s own words",
      "road": "Old English <i>t&emacr;on</i>, to pull (<i>tug</i>), and <i>togian</i>, to drag (<i>tow</i>). Also <i>t&imacr;gan</i>, "
              "to bind (<i>tie</i>), and <i>t&emacr;am</i>, a family, a brood (<i>team</i>). English inherited these words; it did not borrow them",
-     "note": "Where a Latin word starts with d, the Old English word from the same root starts with t (Watkins 1985, table of sound "
+     "note": "Where a Latin word starts with d, the Old English word from the same root starts with t (Watkins 2011, table of sound "
              "correspondences). So <i>tug</i> and <i>duct</i> share a root. <i>Two</i> and <i>dual</i> do too, and so do <i>ten</i> and <i>decimal</i>.",
      "groups": [
          [("tow", None, "pull along behind", "tow"), ("tug", None, "pull hard", "tug")],
@@ -681,7 +681,7 @@ DEUK = {
     "cite": "Forms and meanings in the headings: Watkins 2011, <i>deuk-</i>, except where another source is named.",
     "drawn": ("duct", "duct, marked"),
     "sources": [WSRC("deuk-"),
-                ("Watkins 1985, Table of Indo-European Sound Correspondences: Latin initial d beside Old English initial t", "../credits.html"),
+                ("Watkins 2011, Table of Indo-European Sound Correspondences: Latin initial d beside Old English initial t", "../credits.html"),
                 ("Merriam-Webster, <i>duct</i>: Latin <i>ductus</i>, act of leading, from <i>d&umacr;cere</i>", "https://www.merriam-webster.com/dictionary/duct"),
                 ("Merriam-Webster, <i>duke</i>: Anglo-French <i>duc</i>, from Latin <i>dux</i>, from <i>d&umacr;cere</i>", "https://www.merriam-webster.com/dictionary/duke"),
                 ("Merriam-Webster, <i>conduit</i>: through Anglo-French, from Latin <i>cond&umacr;cere</i>", "https://merriam-webster.com/dictionary/Conduit"),
@@ -1451,7 +1451,7 @@ STEG_CLUSTERS = [
      "road": "Greek <i>stegein</i>, to cover (Watkins 2011), and <i>stegos</i>, a roof (Etymonline, <i>*(s)teg-</i>): the root with its s",
      "groups": [[("stegosaurus", None, "roofed lizard: a dinosaur named for the plates along its back", "steg")]]},
     {"key": "thatch", "label": "thatch, deck", "spells": ["thatch", "deck"], "head": "a cover, a roof",
-     "road": "Old English <i>&thorn;eccan</i>, to cover, and Middle Dutch <i>dec</i>, a roof, a covering. These Germanic words have k where Latin has g (Watkins 1985, table of sound correspondences)",
+     "road": "Old English <i>&thorn;eccan</i>, to cover, and Middle Dutch <i>dec</i>, a roof, a covering. These Germanic words have k where Latin has g (Watkins 2011, table of sound correspondences)",
      "groups": [[("thatch", None, "a roof of straw or reeds", "thatch"), ("deck", None, "the floor that covers a ship; any flat platform", "deck")]]},
 ]
 PARTS.update({
@@ -1477,7 +1477,7 @@ STEG = {
     "watkins": "(s)teg-",
     "cite": "Forms and meanings in the headings: Watkins 2011, <i>(s)teg-</i>, except where another source is named.",
     "drawn": ("protection", "protection, marked: pro + tect + ion, with the t and the i of -ion spelling sh"),
-    "sources": [WSRC("(s)teg-"), ("Watkins 1985, Table of Indo-European Sound Correspondences", "../credits.html"),
+    "sources": [WSRC("(s)teg-"), ("Watkins 2011, Table of Indo-European Sound Correspondences", "../credits.html"),
                 ("Indo-European Lexicon, (s)teg- 1, after Pokorny", "https://lrc.la.utexas.edu/lex/master/1879"),
                 ("Etymonline, <i>*(s)teg-</i>", "https://www.etymonline.com/word/*(s)teg-"),
                 ("Allen and Greenough&rsquo;s <i>New Latin Grammar</i>, &sect;15.10: g before t became c (Dickinson College Commentaries)", "https://dcc.dickinson.edu/grammar/latin/phonetic-changes"),
@@ -1609,7 +1609,7 @@ FORM = {
          [("education", "educat(e) + ion: educate is a verb"), ("information", "in + form + ation: no informate"), ("formation", "form + ation")]),
         ("in", "Two prefixes spelled in-",
          ["<i>Inform</i> and <i>informal</i> start with the same letters and different prefixes. In <i>inform</i>, in- means "
-          "in, into: to put a shape into a mind. In <i>informal</i>, in- means not: not formal. Latin had both (Watkins 1985, "
+          "in, into: to put a shape into a mind. In <i>informal</i>, in- means not: not formal. Latin had both (Watkins 2011, "
           "<i>en</i> and <i>ne</i>), and English spells both in-. The word&rsquo;s meaning tells you which one you have."],
          [("inform", "in + form: in, into"), ("informal", "in + form + al: not")]),
         ("cognate", "A cognate: information in Ukrainian",
@@ -2229,7 +2229,7 @@ GNO_CLUSTERS = [
           ("noticeable", ["notice", "-able"], "easy to see")],
      ]},
     {"key": "note", "label": "note", "spells": ["note", "not"], "head": "a mark",
-     "road": "Latin <i>nota</i>, a mark, note, sign. Watkins (1985, <i>gno-</i>) says it is &ldquo;traditionally but improbably&rdquo; "
+     "road": "Latin <i>nota</i>, a mark, note, sign. Watkins (2011, <i>gn&omacr;-</i>) says it is &ldquo;traditionally but improbably&rdquo; "
              "referred to the root. The Indo-European Lexicon lists it there.",
      "note": "These words are on this page because they are often given as members of the family. The evidence for that is weak.",
      "groups": [
@@ -2244,7 +2244,7 @@ GNO_CLUSTERS = [
          [("noble", ["noble"], "of high rank; good and honourable"), ("ignoble", [], "not honourable", "")],
      ]},
     {"key": "norm", "label": "norm", "spells": ["norm"], "head": "a rule",
-     "road": "Latin <i>norma</i>, a carpenter&rsquo;s square, a rule. Watkins (1985, <i>gno-</i>) says it is &ldquo;traditionally but "
+     "road": "Latin <i>norma</i>, a carpenter&rsquo;s square, a rule. Watkins (2011, <i>gn&omacr;-</i>) says it is &ldquo;traditionally but "
              "improbably&rdquo; referred to the root. The Indo-European Lexicon lists it there.",
      "note": "<i>Enormous</i> is e + norm + ous: out of the norm. Like <i>note</i>, these words are probably not from *gno-.",
      "groups": [
@@ -2368,7 +2368,7 @@ SKEI_ROADS = [
 ]
 SKEI_CLUSTERS = [
     {"key": "sci", "label": "sci", "spells": ["sci"], "head": "know",
-     "road": "Latin <i>sc&imacr;re</i>, to know, from an older sense: &lsquo;to separate one thing from another&rsquo;, &lsquo;discern&rsquo; (Watkins 1985)",
+     "road": "Latin <i>sc&imacr;re</i>, to know, from an older sense: &lsquo;to separate one thing from another&rsquo;, &lsquo;discern&rsquo; (Watkins 2011, <i>skei-</i>)",
      "note": "Every word here keeps sci. The sounds change. In <i>science</i> the sc spells /s/ and the i is long. In "
              "<i>conscious</i> and <i>conscience</i>, s, c and i together spell /sh/.",
      "groups": [
@@ -2463,7 +2463,7 @@ SKEI = {
           "Only the suffixes differ. <i>Science</i> and <i>conscience</i> both end in <i>-ence</i>."],
          [("conscience", "con + sci + ence"), ("conscious", "con + sci + ous")]),
         ("know", "Knowing as separating",
-         ["Watkins (1985) traces Latin <i>sc&imacr;re</i>, to know, to the sense &lsquo;to separate one thing from another&rsquo;, "
+         ["Watkins (2011, <i>skei-</i>) traces Latin <i>sc&imacr;re</i>, to know, to the sense &lsquo;to separate one thing from another&rsquo;, "
           "&lsquo;discern&rsquo;. Our reading: to know a thing, in this sense, is to tell it apart from other things.",
           "A word sum does something like that to a word. It cuts the word at its seams and names each part. See "
           "<a href=\"../art-and-science.html\">The art and science of legomorphics</a>."], []),

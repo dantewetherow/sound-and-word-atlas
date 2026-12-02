@@ -845,7 +845,7 @@ def leg_deck():
 <p class="lede" data-s="1">The name of the bricks is Danish: <b>leg godt</b>, <b>play well</b>. A different word, from a different place.</p>
 <p class="q" data-s="2">But a good picture: pieces that click together to make something new.</p>""",
             "The toy company&rsquo;s name is an abbreviation of Danish <i>leg godt</i>, play well (the LEGO Group&rsquo;s history page). "
-            "Watkins 1985 puts the Old Norse verb for play, <i>leika</i>, under a different root, <i>*leig-</i>. Look-alikes are worth naming, so learners test a family by meaning as well as by letters.", steps=2)
+            "Watkins 1985 puts the Old Norse verb for play, <i>leika</i>, under a different root, <i>*leig-</i> (the 2011 edition drops that entry). Look-alikes are worth naming, so learners test a family by meaning as well as by letters.", steps=2)
 
     six = ["collect", "select", "lesson", "legend", "lexicon", "legomorphic"]
     D.slide("The family", f"""<h2 class="head">One old word for <b class="r">gather</b>, a family of words</h2>

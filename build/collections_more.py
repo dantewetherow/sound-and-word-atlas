@@ -1,7 +1,7 @@
 """Two collections (1 December 2026, Dante): people.html and french.html.
 
 people.html: wolf, woman, wife, werewolf. Dante asked for a collection around the Old English words for people, after
-finding that wolf had no step: man (a person), wif (a woman) and wer (a man), and what became of each. Watkins 1985 has
+finding that wolf had no step: man (a person), wif (a woman) and wer (a man), and what became of each. Watkins 2011 has
 wer under *wi-ro- (werewolf, world) and man under *man-1. Woman as wif + man is from Wordorigins, which cites the OED.
 The o of wolf and woman is Carney's (p. 145). Human is left out on purpose: its link to Latin humus is being checked.
 

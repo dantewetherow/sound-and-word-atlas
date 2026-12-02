@@ -419,7 +419,7 @@ L.append(S(35, "Some prefixes change their last letter to match the base: <b>com
      "The check ends with <i>transcribe</i>: <i>trans</i> gives up its s before the s of <i>scribe</i>."],
     more_links=[("The *leg- family", "roots/leg.html", "collect, select, elect"), ("Step 34", "steps/34.html", "prefixes that keep their spelling")]))
 
-L.append(S(36, "A base from Latin keeps its spelling through its family (Watkins 1985 lists <i>act</i> under <i>ag-</i>): <b>act</b>, <b>act + ion</b>, <b>act + or</b>. It&rsquo;s <b>-ion</b>, not <i>-tion</i>: the t belongs to <i>act</i>.",
+L.append(S(36, "A base from Latin keeps its spelling through its family (Watkins 2011 lists <i>act</i> under <i>ag-</i>): <b>act</b>, <b>act + ion</b>, <b>act + or</b>. It&rsquo;s <b>-ion</b>, not <i>-tion</i>: the t belongs to <i>act</i>.",
     [("act", "act", "Act it out."), ("action", "act + ion", "Lights, camera, action!"), ("actor", "act + or", "She is an actor."),
      ("active", "act + ive", "Stay active."), ("react", "re + act", "How did he react?"), ("create", "create", "Create a picture."),
      ("creation", "creat(e) + ion", "What a creation!"), ("creator", "creat(e) + or", "Meet the creator of the game.")],
@@ -679,7 +679,7 @@ L.append(F("skei", "<b>sci</b> means know. In <i>science</i>, s and c spell /s/.
      ("She", "re + scind + ed", "the offer."), ("The", "ski + er", "raced down the slope.")],
     [("sci + ent + ific", "scientific"), ("con + sci + ous + ness", "consciousness"), ("sub + con + sci + ous", "subconscious"), ("pre + sci + ent", "prescient")],
     ["<i>Conscience</i> and <i>conscious</i> share con + sci. Only the suffixes differ: -ence and -ous.",
-     "Watkins (1985) traces Latin <i>sc&imacr;re</i>, to know, to an older sense: to separate one thing from another."]))
+     "Watkins (2011, <i>skei-</i>) traces Latin <i>sc&imacr;re</i>, to know, to an older sense: to separate one thing from another."]))
 
 L.append(F("ar", "<b>art</b> means skill or craft. It comes from a root meaning <b>fit together</b>, as do <b>arm</b> and <b>harmon</b>.",
     [("art", "We hung our art in the hall."), ("artist", "The artist mixed blue and yellow."),
@@ -692,7 +692,7 @@ L.append(F("ar", "<b>art</b> means skill or craft. It comes from a root meaning 
     [("The", "art + ist", "signed the painting."), ("The guards were", "un + arm + ed", "."),
      ("The band played in", "harmon + y", "."), ("That plant is", "art + i + fic + ial", ".")],
     [("art + ful", "artful"), ("un + arm + ed", "unarmed"), ("dis + harmon + y", "disharmony"), ("harmon + ic", "harmonic")],
-    ["<i>Harmony</i> is harmon + y, not harm + ony. <i>Harm</i> is from another root (Watkins 1985).",
+    ["<i>Harmony</i> is harmon + y, not harm + ony. <i>Harm</i> is from another root (Watkins 1985, <i>kormo-</i>; Watkins 2011 lists <i>harmony</i> under <i>ar-</i>).",
      "The arm you raise and the arm in <i>army</i> come from one form of the root (Watkins 2011)."]))
 
 L.append(F("ghend", "<b>hend</b> and <b>hens</b> mean take hold of. The verbs have <b>hend</b>. Before <i>-ion</i>, <i>-ive</i> and <i>-ible</i> the base is <b>hens</b>.",
