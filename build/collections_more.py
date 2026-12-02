@@ -3,7 +3,8 @@
 people.html: wolf, woman, wife, werewolf. Dante asked for a collection around the Old English words for people, after
 finding that wolf had no step: man (a person), wif (a woman) and wer (a man), and what became of each. Watkins 2011 has
 wer under *wi-ro- (werewolf, world) and man under *man-1. Woman as wif + man is from Wordorigins, which cites the OED.
-The o of wolf and woman is Carney's (p. 145). Human is left out on purpose: its link to Latin humus is being checked.
+The o of wolf and woman is Carney's (p. 145). Human was left out until its link to Latin humus was checked; on 2 December
+2026 it got its own family page (roots/human.html) from Watkins 2011, dhghem-, which gives humanus as only "in part" from the root.
 
 french.html: spellings from French. It was drafted as a step and Dante made it a collection: three small patterns with
 one history. Every word is from Carney's own lists. The words are shown plain: how to mark ch for the sh sound and a
@@ -55,7 +56,7 @@ def write(OUT, door_page, X):
 <section class="about" id="not"><div class="wrap">
 <h2>Not in the set</h2>
 <p><i>Husband</i> has neither <i>wer</i> nor <i>man</i> in it. It is <i>hus</i>, house, + <i>bonda</i>, a householder, modelled on Old Norse (Wordorigins).</p>
-<p><i>Human</i> has no <i>man</i> in it. It is from Latin <i>humanus</i> (Watkins 2011, <i>dhghem-</i>).</p>
+<p><i>Human</i> has no <i>man</i> in it. It is from Latin <i>h&umacr;m&amacr;nus</i>, which Watkins lists under a root for earth, <i>dhghem-</i>, beside <i>humus</i>, earth (Watkins 2011). Its family is on <a href="roots/human.html">human</a>.</p>
 <p class="sub t-only srcnote">Sources: Watkins 2011, <i>w&imacr;-ro-</i>, <i>man-1</i> and <i>dhghem-</i>. Carney 1994, p. 145. <a href="https://www.wordorigins.org/big-list-entries/man-woman">Wordorigins, man, woman, wife</a> and <a href="https://wordorigins.org/big-list-entries/husband">husband</a>, both citing the Oxford English Dictionary.</p>
 </div></section>"""
     door_page("people", "Wolf, woman, wife and werewolf · Sounds and Words, Assembled",

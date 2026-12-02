@@ -426,9 +426,9 @@ def write(OUT, page, header, footer, X):
     system_page.write(door_page, X)
     # Word families, grouped by the kind of action the root names (30 November 2026, Dante). The groups are ours; each
     # root's meaning is from the sources on its own page.
-    ACTIONS = [("Seeing and knowing", ["spek", "gno"]), ("Taking and gathering", ["ghend", "leg"]), ("Leading", ["deuk"]),
-               ("Trying", ["per"]), ("Cutting and covering", ["skribh", "skei", "steg"]), ("Fitting together", ["ar"]), ("Measuring and increasing", ["med", "aug"]),
-               ("Standing and setting", ["sta"]), ("Being born", ["gene"]), ("Wishing and trusting", ["hope"]), ("Not an action: a thing or a quality", ["sem", "leuk", "hap", "sign", "form"])]
+    ACTIONS = [("Seeing and knowing", ["spek", "gno"]), ("Taking and gathering", ["ghend", "leg"]), ("Leading and ruling", ["deuk", "reg"]), ("Carrying across", ["port"]),
+               ("Trying", ["per"]), ("Cutting and covering", ["skribh", "skei", "sker", "steg"]), ("Fitting together", ["ar"]), ("Measuring and increasing", ["med", "aug"]),
+               ("Standing and setting", ["sta"]), ("Being born", ["gene"]), ("Wishing and trusting", ["hope"]), ("Not an action: a thing or a quality", ["sem", "leuk", "hap", "sign", "form", "human"]), ("Not an action: pointing, asking, counting, saying no", ["to", "kwo", "oino", "ne"])]
     byslug = {r["slug"]: r for r in roots.ROOTS}
     placed = {s for _, ss in ACTIONS for s in ss}
     assert placed == set(byslug), ("families not grouped", set(byslug) - placed)

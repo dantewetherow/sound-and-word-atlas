@@ -26,9 +26,10 @@ STUDY = {"C": [("studies/voice.html", "Voiced and unvoiced")],
          34: [("studies/form.html", "Form")],
          35: [("studies/leg.html", "Legend")],
          36: [("studies/spek.html", "A special species"), ("studies/per.html", "Experiment")]}
-FAMILY = {9: [("skribh", "scribe, script")], 12: [("ar", "art, arm")], 13: [("steg", "tect")], 15: [("deuk", "duce, duct"), ("med", "mod, med"), ("hope", "hope")],
+FAMILY = {9: [("skribh", "scribe, script")], 12: [("ar", "art, arm")], 13: [("steg", "tect")], 15: [("deuk", "duce, duct"), ("med", "mod, med"), ("hope", "hope")], 16: [("human", "human")], 30: [("oino", "one, any, uni")],
+          31: [("to", "the, this, then"), ("kwo", "who, what, where")], 32: [("sker", "share, sharp, short")], 33: [("ne", "no, not, un-")],
           23: [("leuk", "lumin, luc")], 25: [("aug", "author")], 27: [("sign", "sign"), ("gno", "know, cogn")], 28: [("skei", "sci")], 32: [("hap", "hap")],
-          34: [("form", "form"), ("sta", "stand, stant, sist"), ("gene", "nat, gener, kin")], 35: [("leg", "leg, lect"), ("ghend", "hend, hens")], 36: [("spek", "spec, spect"), ("per", "peri, pert")], 39: [("sem", "simil, semble")]}
+          34: [("form", "form"), ("sta", "stand, stant, sist"), ("gene", "nat, gener, kin")], 35: [("leg", "leg, lect"), ("ghend", "hend, hens"), ("port", "port, fare")], 36: [("spek", "spec, spect"), ("per", "peri, pert"), ("reg", "rect, reg, rule")], 39: [("sem", "simil, semble")]}
 # Collections (1 December 2026, Dante): sets of words that pull together things from several steps: wolf, wolves, knife,
 # knives; this, that, these, those. They stay out of the steps. Each hangs from the step where its last word becomes
 # readable (coverage.route_step), and the earlier steps that teach part of it link forward to it, because a teacher can

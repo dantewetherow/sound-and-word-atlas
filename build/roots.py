@@ -1388,6 +1388,14 @@ SIGN = {
           "The family on this page does not depend on the answer: every word in it is built on <i>sign</i>, a mark. For that "
           "reason this page treats sign as a base, not a root. If follow is right, <i>sign</i> shares a root with <i>sequence</i>, "
           "<i>second</i> and <i>pursue</i> (Watkins 2011, <i>sekw-</i>1)."], []),
+        ("follow", "The root *sekw-: to follow",
+         ["Watkins (2011) lists <i>sign</i>, <i>designate</i>, <i>insignia</i> and <i>resign</i> under *sekw-, to follow, from Latin <i>signum</i>, "
+          "&ldquo;standard that one follows&rdquo;. The same entry gives the follow words. "
+          "From Latin <i>sequ&imacr;</i>, to follow, come <i>sequel</i>, <i>sequence</i>, <i>consequent</i>, <i>subsequent</i>, <i>execute</i>, <i>sue</i>, <i>suit</i> and <i>pursue</i>. "
+          "<i>Second</i> is the one that follows. <i>Social</i> and <i>society</i> are from Latin <i>socius</i>, a companion, first a follower.",
+          "If Watkins is right, a sign is a mark you follow, and the family of <i>sign</i> is cousin to <i>sequence</i>, <i>second</i> and <i>society</i>. "
+          "De Vaan&rsquo;s cut reading (above) would undo that. This page keeps sign as a base for that reason, and shows the root as Watkins gives it."],
+         [("sequence", ""), ("second", ""), ("social", "")]),
         ("saussure", "Signifier and signified",
          ["Ferdinand de Saussure built modern linguistics on this word. A linguistic sign, he said, has two sides, joined like the two sides of a sheet of paper. One is the <i>signifier</i>, the sound pattern; the other is the <i>signified</i>, the idea. His French "
           "words were <i>signifiant</i> and <i>signifi&eacute;</i>, the present and past forms of <i>signifier</i>, to signify.",
@@ -2988,6 +2996,790 @@ GENE = {
     "desc": "A family of nature: the root *gena-, to give birth, and nature, natural, nation, native, innate, generate, general, generous, kin, kind and king.",
 }
 ROOTS = ROOTS + [GENE]
+
+
+
+# ------------------------------------------------------------------ 2 December 2026: seven root families and human
+# Dante asked for families on the roots that reach the most words on the site (from the ranking of Watkins 2011 against
+# the site's word list): *per-2, *sker-1 and *reg-, and the pointing, asking, counting and denying roots *to-, *kwo-,
+# *oi-no- and *ne, because one and once are not decodable and the th- and wh- clusters mean something. The source for
+# every group is the root's entry in Watkins 2011, read that day from the print text (its section numbers are given
+# above each family). The spellings as bases and the sums are ours.
+
+# *per-2, to lead, pass over. Watkins 2011, per-2: III.3 (Latin portare, to carry: portable, porter, export, import,
+# important, report, sport, support, transport, deport), III.1b (Latin portus, harbour: port, passport, opportune),
+# III.2 (Latin porta, gate: porch, portal), II.1a (Old English faran, to go on a journey: fare, warfare, wayfarer,
+# welfare), II.3a (Old English ferian: ferry), III.1a (Old English ford), I.1 (Old Norse fjordhr: fjord).
+PORT_ROADS = [
+    ("Latin <i>port&amacr;re</i>", "to carry", [("port", "port")]),
+    ("Latin <i>portus</i>, <i>porta</i>", "a harbour; a gate", [("port2", "port")]),
+    ("Old English <i>faran</i>", "to travel", [("fare", "fare")]),
+]
+PORT_CLUSTERS = [
+    {"key": "port", "label": "port: carry", "spells": ["port"], "head": "to carry",
+     "road": "Latin <i>port&amacr;re</i>, to carry (Watkins 2011)",
+     "note": "To export is to carry out, to import is to carry in, and to transport is to carry across. "
+             "In <i>import</i> the prefix in- is spelled im- before the p, and in <i>support</i> sub- is spelled sup-, as on <a href=\"../steps/35.html\">step 35</a>.",
+     "groups": [
+         [("export", ["ex-", "port"], "send goods out to another country"),
+          ("import", ["im-", "port"], "bring goods in from another country"),
+          ("important", ["im-", "port", "-ant"], "mattering a lot"),
+          ("importance", ["im-", "port", "-ance"], "the quality of mattering a lot")],
+         [("report", ["re-", "port"], "tell about something that happened; a telling of it"),
+          ("reporter", ["re-", "port", "-er"], "someone who gathers and tells the news"),
+          ("support", ["sup-", "port"], "hold up; help"),
+          ("supporter", ["sup-", "port", "-er"], "someone who helps or cheers for a person or team")],
+         [("transport", ["trans-", "port"], "carry from one place to another"),
+          ("deport", ["de-", "port"], "send someone out of a country"),
+          ("portable", ["port", "-able"], "able to be carried"),
+          ("porter", ["port", "-er"], "someone who carries bags")],
+     ]},
+    {"key": "port2", "label": "port: harbour, gate", "spells": ["port"], "head": "a harbour; a gate",
+     "road": "Latin <i>portus</i>, harbour, and <i>porta</i>, gate (Watkins 2011)",
+     "note": "The same spelling for two more Latin words from the root. A port is a harbour, where you pass through to land. A portal is a gate.",
+     "groups": [
+         [("port", ["port"], "a harbour; a town with one"),
+          ("passport", ["pass", "port"], "a paper that lets you travel from one country to another"),
+          ("portal", ["port", "-al"], "a doorway or gate")],
+     ]},
+    {"key": "fare", "label": "fare", "spells": ["fare"], "head": "to go, to get along",
+     "road": "Old English <i>faran</i>, to travel, to get along (Watkins 2011)",
+     "note": "English kept its own word from the root. To fare is to get along: how did you fare? A fare is what you pay for a trip.",
+     "groups": [
+         [("fare", ["fare"], "the money paid for a trip; to get along"),
+          ("farewell", ["fare", "well"], "goodbye: go well"),
+          ("welfare", ["wel(l)", "fare"], "health and happiness; help given to people in need"),
+          ("warfare", ["war", "fare"], "the fighting of a war"),
+          ("wayfarer", ["way", "far(e)", "-er"], "someone who travels on foot")],
+     ]},
+    {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",
+     "road": "Watkins 2011 lists all these under *per-2",
+     "note": "These have no word sum here: the root is in them, but it is hard to see as a part.",
+     "groups": [
+         [("ford", None, "a shallow place to cross a river: Old English <i>ford</i>", ""),
+          ("ferry", None, "a boat that carries people across water: Old English <i>ferian</i>, to transport", ""),
+          ("fjord", None, "a long, narrow inlet of the sea: Old Norse", "")],
+         [("sport", None, "a game played for exercise or fun: listed with Latin <i>port&amacr;re</i>", ""),
+          ("porch", None, "a covered space at a door: Latin <i>porta</i>, gate", ""),
+          ("opportunity", None, "a good chance: Latin <i>opport&umacr;nus</i>, from <i>portus</i>, harbour", "")],
+     ]},
+]
+for _k, _v in {"port": "carry: Latin <i>port&amacr;re</i>; or a harbour, a gate: Latin <i>portus</i>, <i>porta</i>",
+               "fare": "go, get along: Old English <i>faran</i>"}.items():
+    ROOT_PARTS.setdefault(_k, _v)
+for _k, _v in {"sup-": "under, up from under: Latin <i>sub-</i>, spelled <i>sup-</i> before p", "pass": "go by, go through",
+               "well": "in a good way", "war": "fighting between countries or groups", "way": "a road or path"}.items():
+    PARTS.setdefault(_k, _v)
+PORT = {
+    "slug": "port", "root": "*per-", "gloss": "to lead, to pass over", "kind": "a root family",
+    "h1_s": "*per- means &lsquo;to lead, to pass over&rsquo;",
+    "lead": "*per- is a reconstructed root meaning to lead, to pass over (Watkins 2011, <i>per-</i>2). Latin built <i>port&amacr;re</i>, to carry, "
+            "which gives <i>export</i>, <i>import</i>, <i>report</i>, <i>support</i> and <i>transport</i>, and <i>portus</i>, a harbour, which gives <i>port</i>. "
+            "English kept its own word from the root: <i>fare</i>, to go. Watkins numbers this root <i>per-</i>2. "
+            "The *per- of <a href=\"per.html\">experiment</a> is a different root, <i>per-</i>3, to try.",
+    "watkins": "per-2",
+    "cite": "Forms and meanings in the headings: Watkins 2011, <i>per-</i>2.",
+    "drawn": ("transport", "transport, marked: trans + port"),
+    "sources": [WSRC("per-2")],
+    "roads": PORT_ROADS, "clusters": PORT_CLUSTERS, "parts": PARTS, "root_parts": ROOT_PARTS,
+    "extra": [
+        ("three", "One spelling, three Latin words",
+         ["Watkins (2011) lists three Latin words from the root, all spelled port in English. "
+          "They are <i>port&amacr;re</i>, to carry, <i>portus</i>, a harbour (first a passage), and <i>porta</i>, a gate. So <i>export</i> is carry out, a <i>port</i> is a harbour, "
+          "and a <i>portal</i> is a gate. The meaning of port in a word comes from the word, not from the spelling."],
+         [("export", "ex + port"), ("portal", "port + al")]),
+    ],
+    "students": ["port", "export", "import", "report", "support", "transport"],
+    "s_lead": "These words come from an old root that means <i>to carry across</i>.",
+    "s_pair": [("export", "Carry out."), ("import", "Carry in.")],
+    "s_paras": ["<b>ex + port</b>: carry goods out.",
+                "<b>im + port</b>: carry goods in.",
+                "<b>trans + port</b>: carry across.",
+                "<b>re + port</b>: carry the news back."],
+    "uc": "made 2 December 2026 from Watkins 2011, <i>per-</i>2.",
+    "label": "Root family: *per- (port)",
+    "desc": "A family of port: the root *per-, to lead, to pass over, and export, import, important, report, support, transport, portable, port, passport, fare, farewell and welfare.",
+}
+ROOTS = ROOTS + [PORT]
+
+
+# *sker-1, to cut. Watkins 2011, sker-1: I.1a (Old English sceran, to cut: shear), I.2b (Old English scearu, portion:
+# share), I.4 (Old Norse skor, notch, tally: score), I.8a-c (Germanic *skurtaz: Old English scort, short; Old English
+# scyrte, skirt, "cut piece": shirt; Old Norse skyrta, shirt: skirt), I.15 (Old English scora: shore), I.7 (shard),
+# I.12 (Latin curtus, short: curt), I.10 (Latin caro, flesh: carnival), IV.1a (Old English scearp: sharp), IV.2
+# (Old Norse skrap, skrapa: scrap, scrape), IV.4 (Old English scrybb: shrub).
+SKER_ROADS = [
+    ("Old English <i>sceran</i>, <i>scearu</i>", "to cut; a portion", [("share", "share, shear")]),
+    ("Old English <i>scearp</i>", "sharp, cutting", [("sharp", "sharp")]),
+    ("Old English <i>scort</i>, <i>scyrte</i>; Old Norse <i>skyrta</i>", "cut short; a cut piece", [("short", "short, shirt, skirt")]),
+    ("Old Norse <i>skor</i>; Old English <i>scora</i>", "a notch; a shore", [("score", "score, shore")]),
+]
+SKER_CLUSTERS = [
+    {"key": "share", "label": "share, shear", "spells": ["share", "shear", "shar"], "head": "to cut; a portion",
+     "road": "Old English <i>sceran</i>, to cut, and <i>scearu</i>, a portion (Watkins 2011)",
+     "note": "To shear is to cut. A share is a part cut off for someone.",
+     "groups": [
+         [("share", ["share"], "a part of something for one person; to give some of what you have"),
+          ("shared", ["shar(e)", "-ed"], "given out in parts; used by more than one person"),
+          ("sharing", ["shar(e)", "-ing"], "giving some of what you have to others"),
+          ("shear", ["shear"], "cut with large blades"),
+          ("shears", ["shear", "-s"], "large scissors")],
+     ]},
+    {"key": "sharp", "label": "sharp", "spells": ["sharp"], "head": "cutting",
+     "road": "Old English <i>scearp</i>, sharp (Watkins 2011)",
+     "note": "A sharp edge is one that cuts.",
+     "groups": [
+         [("sharp", ["sharp"], "having an edge or point that cuts well"),
+          ("sharpen", ["sharp", "-en"], "make sharp"),
+          ("sharpener", ["sharp", "-en", "-er"], "a tool that makes things sharp"),
+          ("sharply", ["sharp", "-ly"], "in a sharp way; suddenly"),
+          ("sharpness", ["sharp", "-ness"], "the quality of being sharp")],
+     ]},
+    {"key": "short", "label": "short, shirt, skirt", "spells": ["short", "shirt", "skirt"], "head": "cut short; a cut piece",
+     "road": "Old English <i>scort</i>, cut, short, and <i>scyrte</i>, a cut piece; Old Norse <i>skyrta</i>, a shirt (Watkins 2011)",
+     "note": "Short means cut off. A shirt and a skirt were each a cut piece of cloth. Watkins traces all three to one Germanic word.",
+     "groups": [
+         [("short", ["short"], "not long; not tall"),
+          ("shorten", ["short", "-en"], "make shorter"),
+          ("shortly", ["short", "-ly"], "soon; in a few words"),
+          ("shortcut", ["short", "cut"], "a quicker way to get somewhere or do something"),
+          ("shorts", ["short", "-s"], "short pants")],
+         [("shirt", ["shirt"], "a piece of clothing for the top of the body"),
+          ("undershirt", ["under-", "shirt"], "a shirt worn under another shirt"),
+          ("skirt", ["skirt"], "a piece of clothing that hangs from the waist")],
+     ]},
+    {"key": "score", "label": "score, shore", "spells": ["score", "shore"], "head": "a notch; the edge of land",
+     "road": "Old Norse <i>skor</i>, a notch, a tally; Old English <i>scora</i>, a shore (Watkins 2011)",
+     "note": "A score was a notch cut to keep count. Watkins lists <i>shore</i>, the edge of the land, under the same root.",
+     "groups": [
+         [("score", ["score"], "the points in a game; to get a point"),
+          ("scoreboard", ["score", "board"], "a board that shows the score"),
+          ("underscore", ["under-", "score"], "draw a line under; show that something matters")],
+         [("shore", ["shore"], "the land at the edge of a lake or sea"),
+          ("seashore", ["sea", "shore"], "the land beside the sea"),
+          ("ashore", ["a-", "shore"], "onto the shore")],
+     ]},
+    {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",
+     "road": "Watkins 2011 lists all these under *sker-1",
+     "note": "These have no word sum here: the root is in them, but it is hard to see as a part.",
+     "groups": [
+         [("shard", None, "a sharp broken piece: Old English <i>sceard</i>, a cut", ""),
+          ("scrap", None, "a small piece left over: Old Norse <i>skrap</i>", ""),
+          ("scrape", None, "rub with something rough or sharp: Old Norse <i>skrapa</i>", ""),
+          ("shrub", None, "a small bush: Old English <i>scrybb</i>", "")],
+         [("curt", None, "short and rude: Latin <i>curtus</i>, short", ""),
+          ("carnival", None, "a fair or festival: Latin <i>car&omacr;</i>, flesh", "")],
+     ]},
+]
+for _k, _v in {"share": "a portion: Old English <i>scearu</i>", "shar": "a portion: <i>share</i> with its e dropped",
+               "shear": "cut: Old English <i>sceran</i>", "sharp": "cutting: Old English <i>scearp</i>",
+               "short": "cut short: Old English <i>scort</i>", "shirt": "a cut piece of cloth: Old English <i>scyrte</i>",
+               "skirt": "a cut piece of cloth: Old Norse <i>skyrta</i>", "score": "a notch, a tally: Old Norse <i>skor</i>",
+               "shore": "the edge of land: Old English <i>scora</i>"}.items():
+    ROOT_PARTS.setdefault(_k, _v)
+for _k, _v in {"cut": "a cutting; to cut", "board": "a flat piece of wood", "sea": "the salt water that covers much of the earth"}.items():
+    PARTS.setdefault(_k, _v)
+SKER = {
+    "slug": "sker", "root": "*sker-", "gloss": "to cut", "kind": "a root family",
+    "h1_s": "*sker- means &lsquo;to cut&rsquo;",
+    "lead": "*sker- is a reconstructed root meaning to cut (Watkins 2011, <i>sker-</i>1). English kept many of its own words from it: "
+            "<i>shear</i>, <i>share</i>, <i>sharp</i>, <i>short</i>, <i>shirt</i> and <i>skirt</i>. "
+            "A share is a part cut off, and a shirt was a cut piece of cloth. Latin <i>curtus</i>, short, gives <i>curt</i>.",
+    "watkins": "sker-1",
+    "cite": "Forms and meanings in the headings: Watkins 2011, <i>sker-</i>1.",
+    "drawn": ("sharpen", "sharpen, marked: sharp + en"),
+    "sources": [WSRC("sker-1")],
+    "roads": SKER_ROADS, "clusters": SKER_CLUSTERS, "parts": PARTS, "root_parts": ROOT_PARTS,
+    "extra": [
+        ("shirt", "Shirt and skirt: one word, two spellings",
+         ["Watkins (2011) gives Old English <i>scyrte</i> and Old Norse <i>skyrta</i> as one Germanic word, a cut piece. "
+          "English kept both. The English one is spelled with sh and names the top; the Norse one keeps sk and names the bottom. "
+          "<i>Short</i> is the same Germanic word again: cut."],
+         [("shirt", ""), ("skirt", ""), ("short", "")]),
+        ("sh", "Sh words that cut",
+         ["Many of the family start with sh: share, shear, sharp, short, shirt, shore, shard. Watkins (2011) traces each to the root. "
+          "The sh is the root&rsquo;s s and k sounds as English came to say them; <i>skirt</i>, from Norse, kept the sk. That reading of the sounds is ours, from the forms Watkins gives."],
+         [("share", ""), ("sharp", "")]),
+    ],
+    "students": ["share", "sharp", "sharpen", "short", "shirt", "skirt"],
+    "s_lead": "These words come from an old root that means <i>to cut</i>.",
+    "s_pair": [("sharp", "It cuts well."), ("share", "A part cut off for you.")],
+    "s_paras": ["<b>sharp + en</b>: make sharp.",
+                "<b>short + en</b>: make short.",
+                "A <b>shirt</b> and a <b>skirt</b> were cut pieces of cloth."],
+    "uc": "made 2 December 2026 from Watkins 2011, <i>sker-</i>1.",
+    "label": "Root family: *sker-",
+    "desc": "A family of sharp: the root *sker-, to cut, and share, shear, sharp, sharpen, short, shorten, shirt, skirt, score and shore.",
+}
+ROOTS = ROOTS + [SKER]
+
+
+# *reg-, to move in a straight line; to lead, rule. Watkins 2011, reg-: I.1 (Old English riht: right), I.2 (Latin
+# regere, to lead straight, rule, past participle rectus, right, straight: correct, direct, erect, rectangle, region,
+# address, alert, surge, source), II.1d (Old English rice and Old French riche: rich), II.2 (Latin rex, king: regal,
+# reign, royal), III (Latin regula, straight piece of wood: rule, rail, regular), IV.1, IV.2 (rake, rack), IV.4
+# (reckon), V.2 (reckless).
+REG_ROADS = [
+    ("Old English <i>riht</i>", "right, straight", [("right", "right")]),
+    ("Latin <i>regere</i>, <i>r&emacr;ctus</i>", "to lead straight, to rule; straight", [("rect", "rect, reg")]),
+    ("Latin <i>r&emacr;gula</i>", "a straight piece of wood", [("rule", "rule, rail")]),
+    ("Old English <i>r&imacr;ce</i>, Old French <i>riche</i>", "strong, powerful; wealthy", [("rich", "rich")]),
+]
+REG_CLUSTERS = [
+    {"key": "right", "label": "right", "spells": ["right"], "head": "straight, correct",
+     "road": "Old English <i>riht</i>, right, just, correct, straight (Watkins 2011)",
+     "note": "English kept its own word from the root. Something right is straight and true.",
+     "groups": [
+         [("right", ["right"], "correct; the side opposite left"),
+          ("rightly", ["right", "-ly"], "in a right or fair way"),
+          ("rightful", ["right", "-ful"], "fair; belonging by right"),
+          ("upright", ["up", "right"], "standing straight up; honest"),
+          ("copyright", ["copy", "right"], "the right to copy and sell a book, song or picture")],
+     ]},
+    {"key": "rect", "label": "rect, reg", "spells": ["rect", "reg"], "head": "straight; to lead, to rule",
+     "road": "Latin <i>regere</i>, to lead straight, guide, rule, and its past form <i>r&emacr;ctus</i>, straight (Watkins 2011)",
+     "note": "To correct something is to make it straight. To direct is to point the way. "
+             "In <i>correct</i> the prefix con- is spelled cor- before the r, as on <a href=\"../steps/35.html\">step 35</a>.",
+     "groups": [
+         [("correct", ["cor-", "rect"], "right, with no mistakes; to fix a mistake"),
+          ("correction", ["cor-", "rect", "-ion"], "a change that fixes a mistake"),
+          ("correctly", ["cor-", "rect", "-ly"], "in a correct way"),
+          ("incorrect", ["in-", "cor-", "rect"], "not correct; wrong")],
+         [("direct", ["di-", "rect"], "straight, with no stops; to show the way"),
+          ("direction", ["di-", "rect", "-ion"], "the way something faces or goes; an instruction"),
+          ("director", ["di-", "rect", "-or"], "someone who directs a film, a play or a group"),
+          ("directly", ["di-", "rect", "-ly"], "in a straight line; right away"),
+          ("indirect", ["in-", "di-", "rect"], "not straight; going a longer way")],
+         [("erect", ["e-", "rect"], "upright; to build"),
+          ("rectangle", ["rect", "angle"], "a shape with four straight sides and four square corners"),
+          ("region", ["reg", "-ion"], "a part of a country or of the world"),
+          ("regional", ["reg", "-ion", "-al"], "of a region")],
+     ]},
+    {"key": "rule", "label": "rule, rail", "spells": ["rule", "rul", "rail"], "head": "a straight piece of wood",
+     "road": "Latin <i>r&emacr;gula</i>, a straight piece of wood, a rod (Watkins 2011)",
+     "note": "A ruler draws straight lines, and a ruler leads a country. Both are rule + er.",
+     "groups": [
+         [("rule", ["rule"], "a law or guide for what to do; to lead a country"),
+          ("ruler", ["rul(e)", "-er"], "a straight strip for measuring and drawing lines; someone who rules"),
+          ("ruling", ["rul(e)", "-ing"], "a decision by a judge; in charge"),
+          ("unruly", ["un-", "rul(e)", "-y"], "hard to control")],
+         [("rail", ["rail"], "a bar to hold or to run a train on"),
+          ("railing", ["rail", "-ing"], "a fence of rails"),
+          ("railway", ["rail", "way"], "a track for trains")],
+     ]},
+    {"key": "rich", "label": "rich", "spells": ["rich"], "head": "powerful; wealthy",
+     "road": "Old English <i>r&imacr;ce</i>, strong, powerful, and Old French <i>riche</i>, wealthy (Watkins 2011)",
+     "note": "Watkins traces <i>rich</i> to the root&rsquo;s word for a king. To be rich was first to be powerful.",
+     "groups": [
+         [("rich", ["rich"], "having a lot of money; full of something good"),
+          ("riches", ["rich", "-es"], "wealth"),
+          ("richly", ["rich", "-ly"], "in a rich way"),
+          ("enrich", ["en-", "rich"], "make richer or better")],
+     ]},
+    {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",
+     "road": "Watkins 2011 lists all these under *reg-",
+     "note": "These have no word sum here: the root is in them, but it is hard to see as a part.",
+     "groups": [
+         [("royal", None, "of a king or queen: Latin <i>r&emacr;x</i>, king", ""),
+          ("regal", None, "fit for a king: Latin <i>r&emacr;x</i>, king", ""),
+          ("reign", None, "the time a king or queen rules: Latin <i>r&emacr;x</i>, king", "")],
+         [("address", None, "where someone lives; to speak to: Latin <i>regere</i>", ""),
+          ("source", None, "where something comes from: Latin <i>regere</i>", ""),
+          ("surge", None, "a sudden rush forward: Latin <i>regere</i>", ""),
+          ("reckon", None, "think, count: Old English <i>gerecenian</i>, to put in order", "")],
+     ]},
+]
+for _k, _v in {"right": "straight, correct: Old English <i>riht</i>", "rect": "straight: Latin <i>r&emacr;ctus</i>",
+               "reg": "lead, rule: Latin <i>regere</i>", "rule": "a straight rod: Latin <i>r&emacr;gula</i>",
+               "rul": "a straight rod: <i>rule</i> with its e dropped", "rail": "a bar: from Latin <i>r&emacr;gula</i>",
+               "rich": "powerful, wealthy: Old English <i>r&imacr;ce</i>"}.items():
+    ROOT_PARTS.setdefault(_k, _v)
+for _k, _v in {"cor-": "with, together: Latin <i>con-</i>, spelled <i>cor-</i> before r", "up": "toward the top",
+               "copy": "a thing made the same as another", "angle": "a corner"}.items():
+    PARTS.setdefault(_k, _v)
+REG = {
+    "slug": "reg", "root": "*reg-", "gloss": "to move in a straight line; to rule", "kind": "a root family",
+    "h1_s": "*reg- means &lsquo;to move in a straight line&rsquo;",
+    "lead": "*reg- is a reconstructed root meaning to move in a straight line, with words for leading and ruling (Watkins 2011). "
+            "English kept its own word <i>right</i>. Latin built <i>regere</i>, to lead straight, to rule, and <i>r&emacr;ctus</i>, straight, which give "
+            "<i>correct</i> and <i>direct</i>. Latin <i>r&emacr;gula</i>, a straight rod, gives <i>rule</i> and <i>rail</i>, and <i>r&emacr;x</i> was a king.",
+    "watkins": "reg-",
+    "cite": "Forms and meanings in the headings: Watkins 2011, <i>reg-</i>.",
+    "drawn": ("direction", "direction, marked: di + rect + ion"),
+    "sources": [WSRC("reg-")],
+    "roads": REG_ROADS, "clusters": REG_CLUSTERS, "parts": PARTS, "root_parts": ROOT_PARTS,
+    "extra": [
+        ("ruler", "A ruler and a ruler",
+         ["Latin <i>r&emacr;gula</i> was a straight piece of wood (Watkins 2011). It gives <i>rule</i>. "
+          "A ruler on a desk draws straight lines, and a ruler of a country leads it. Both are rul(e) + er, and both go back to a straight line."],
+         [("ruler", "rul(e) + er")]),
+        ("right", "Right and rect",
+         ["Watkins (2011) gives English <i>right</i> and Latin <i>r&emacr;ctus</i>, straight, as forms of the same root. "
+          "So <i>right</i>, <i>correct</i> and <i>direct</i> are kin, though one is spelled with igh and the others with ec."],
+         [("right", ""), ("correct", "cor + rect")]),
+    ],
+    "students": ["right", "correct", "direct", "direction", "rule", "ruler"],
+    "s_lead": "These words come from an old root that means <i>straight</i>.",
+    "s_pair": [("ruler", "It draws straight lines."), ("correct", "Made straight; right.")],
+    "s_paras": ["<b>cor + rect</b>: made right.",
+                "<b>di + rect + ion</b>: the way to go.",
+                "A <b>ruler</b> draws lines. A ruler also leads a country."],
+    "uc": "made 2 December 2026 from Watkins 2011, <i>reg-</i>.",
+    "label": "Root family: *reg-",
+    "desc": "A family of right and rule: the root *reg-, to move in a straight line, and right, correct, direct, direction, region, rule, ruler, rail and rich.",
+}
+ROOTS = ROOTS + [REG]
+
+
+# *to-, the pointing root. Watkins 2011, to-: 1a (Old English the: the), 2 (Old Norse tho: though), 3 (Old English
+# thes: this, these, those), 4 (Old English thanne, thenne: than, then), 5 (thence), 6 (Old English thaer: there),
+# 7 (thither), 8 to 10 (Old Norse their, theira, theim: they, their, them), 11 (Old English thaet: that), 12 (thus).
+TO_ROADS = [
+    ("Old English <i>th&emacr;</i>, <i>thes</i>, <i>th&aelig;t</i>", "the, this, that", [("this", "the, this, that")]),
+    ("Old English <i>thanne</i>, <i>th&aelig;r</i>, <i>thus</i>", "then, there, thus", [("then", "then, there, thus")]),
+    ("Old Norse <i>their</i>, <i>theim</i>, <i>theira</i>", "they, them, their", [("they", "they, them, their")]),
+]
+TO_CLUSTERS = [
+    {"key": "this", "label": "the, this, that", "spells": ["th"], "head": "pointing at a thing",
+     "road": "Old English <i>th&emacr;</i>, <i>thes</i> and <i>th&aelig;t</i> (Watkins 2011)",
+     "note": "Words for pointing: this one, that one, the one.",
+     "groups": [
+         [("the", ["the"], "a word before a noun that means a certain one"),
+          ("this", ["this"], "the one here"),
+          ("that", ["that"], "the one there"),
+          ("these", ["these"], "the ones here"),
+          ("those", ["those"], "the ones there")],
+     ]},
+    {"key": "then", "label": "then, there, thus", "spells": ["th"], "head": "pointing at a time, a place, a way",
+     "road": "Old English <i>thanne</i>, then, <i>th&aelig;r</i>, there, and <i>thus</i> (Watkins 2011)",
+     "note": "The same pointing, at a time (then), a place (there) or a way (thus).",
+     "groups": [
+         [("then", ["then"], "at that time; next"),
+          ("than", ["than"], "a word for comparing: taller than"),
+          ("there", ["there"], "in that place"),
+          ("therefore", ["there", "fore"], "for that reason"),
+          ("thus", ["thus"], "in this way; so")],
+     ]},
+    {"key": "they", "label": "they, them, their", "spells": ["th"], "head": "pointing at people",
+     "road": "Old Norse <i>their</i>, <i>theim</i> and <i>theira</i>, and Old English <i>th&aelig;m</i> (Watkins 2011)",
+     "note": "Watkins traces <i>they</i>, <i>them</i> and <i>their</i> to Old Norse.",
+     "groups": [
+         [("they", ["they"], "those people or things"),
+          ("them", ["them"], "those people or things, after a doing word: I see them"),
+          ("their", ["their"], "belonging to them"),
+          ("theirs", ["their", "-s"], "the one belonging to them")],
+     ]},
+    {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",
+     "road": "Watkins 2011 lists these under *to-",
+     "note": "Old words, now rare, and a Middle English one.",
+     "groups": [
+         [("though", None, "even if: from Old Norse <i>th&omacr;</i>", ""),
+          ("thence", None, "from there: Old English <i>thanon</i>", ""),
+          ("thither", None, "to there: Old English <i>thider</i>", ""),
+          ("lest", None, "so that not: Old English <i>the</i>", "")],
+     ]},
+]
+for _k, _v in {"fore": "before, in front"}.items():
+    PARTS.setdefault(_k, _v)
+for _k, _v in {"the": "the: Old English <i>th&emacr;</i>", "this": "this: Old English <i>thes</i>", "these": "these: Old English <i>thes</i>",
+               "those": "those: Old English <i>thes</i>", "that": "that: Old English <i>th&aelig;t</i>", "then": "then: Old English <i>thanne</i>",
+               "than": "than: Old English <i>thanne</i>", "there": "there: Old English <i>th&aelig;r</i>", "thus": "thus: Old English <i>thus</i>",
+               "they": "they: Old Norse <i>their</i>", "them": "them: Old Norse <i>theim</i>, Old English <i>th&aelig;m</i>",
+               "their": "their: Old Norse <i>theira</i>"}.items():
+    ROOT_PARTS.setdefault(_k, _v)
+TO = {
+    "slug": "to", "root": "*to-", "gloss": "that: a word for pointing", "kind": "a root family",
+    "h1_s": "*to- is the root of &lsquo;that&rsquo;",
+    "lead": "*to- is a reconstructed pointing word, a demonstrative pronoun (Watkins 2011). English has it in the th- words that point: "
+            "<i>the</i>, <i>this</i>, <i>that</i>, <i>these</i>, <i>those</i>, <i>then</i>, <i>there</i> and <i>thus</i>. "
+            "<i>They</i>, <i>them</i> and <i>their</i> came in from Old Norse. Each one starts with th, where Watkins gives the root with t.",
+    "watkins": "to-",
+    "cite": "Forms and meanings in the headings: Watkins 2011, <i>to-</i>.",
+    "drawn": ("this", "this, marked: th + i + s"),
+    "sources": [WSRC("to-")],
+    "roads": TO_ROADS, "clusters": TO_CLUSTERS, "parts": PARTS, "root_parts": ROOT_PARTS,
+    "extra": [
+        ("wh", "There and where, then and when",
+         ["The pointing words of this family pair up with the asking words of <a href=\"kwo.html\">*kwo-</a>. Watkins (2011) gives the Germanic forms side by side. "
+          "They are <i>*th&emacr;r</i> and <i>*hwar-</i> (there, where), <i>*thana-</i> and <i>*hwan-</i> (then, when), <i>*thanana-</i> and <i>*hwanon</i> (thence, whence), "
+          "<i>*that</i> and <i>*hwat</i> (that, what).",
+          "Ask with wh, answer with th: Where? There. When? Then. What? That. The pairing is ours, from the forms Watkins gives."],
+         [("there", ""), ("where", "")]),
+    ],
+    "students": ["the", "this", "that", "then", "there", "they"],
+    "s_lead": "These words point. They all start with <b>th</b>.",
+    "s_pair": [("this", "The one here."), ("that", "The one there.")],
+    "s_paras": ["<b>Where?</b> There.",
+                "<b>When?</b> Then.",
+                "<b>What?</b> That."],
+    "uc": "made 2 December 2026 from Watkins 2011, <i>to-</i>.",
+    "label": "Root family: *to-",
+    "desc": "A family of the th- words that point: the root *to-, that, and the, this, that, these, those, then, than, there, thus, they, them and their.",
+}
+ROOTS = ROOTS + [TO]
+
+
+# *kwo-, the asking root. Watkins 2011, kwo-: 1a-h (Old English hwa, hwaet, hwy, hwilc, hu, hwanne, hwaer: who, whose,
+# whom, what, why, which, how, when, where), 2a-b (Old English hwaether, aeghwaether: whether, neither, either), 7a
+# (Latin quot: quote), 10 (Latin quantus: quantity), 11 (Latin qualis: quality).
+KWO_ROADS = [
+    ("Old English <i>hw&amacr;</i>, <i>hw&aelig;t</i>, <i>hw&aelig;r</i>", "who, what, where", [("wh", "wh")]),
+    ("Old English <i>h&umacr;</i>", "how", [("how", "how")]),
+    ("Latin <i>qu&amacr;lis</i>, <i>quantus</i>, <i>quot</i>", "of what kind, how great, how many", [("qu", "qu")]),
+]
+KWO_CLUSTERS = [
+    {"key": "wh", "label": "wh", "spells": ["wh"], "head": "asking words",
+     "road": "Old English <i>hw&amacr;</i>, who, <i>hw&aelig;t</i>, what, <i>hw&yacute;</i>, why, <i>hwilc</i>, which, <i>hwanne</i>, when, and <i>hw&aelig;r</i>, where (Watkins 2011)",
+     "note": "Old English wrote these words with hw (Watkins 2011). English now writes wh.",
+     "groups": [
+         [("who", ["who"], "which person"),
+          ("whose", ["whose"], "belonging to which person"),
+          ("whom", ["whom"], "which person, after a doing word or a joining word: to whom"),
+          ("whoever", ["who", "ever"], "any person who")],
+         [("what", ["what"], "which thing"),
+          ("whatever", ["what", "ever"], "anything at all that"),
+          ("why", ["why"], "for what reason"),
+          ("which", ["which"], "what one of a group")],
+         [("when", ["when"], "at what time"),
+          ("whenever", ["when", "ever"], "at any time that"),
+          ("where", ["where"], "in what place"),
+          ("wherever", ["wher(e)", "ever"], "in any place that"),
+          ("somewhere", ["some", "where"], "in some place"),
+          ("nowhere", ["no", "where"], "in no place")],
+         [("whether", ["whether"], "if; which of two")],
+     ]},
+    {"key": "how", "label": "how", "spells": ["h"], "head": "in what way",
+     "road": "Old English <i>h&umacr;</i>, how (Watkins 2011)",
+     "note": "<i>How</i> is from the same root as <i>who</i> and <i>what</i>, with no w written.",
+     "groups": [
+         [("how", ["how"], "in what way"),
+          ("however", ["how", "ever"], "in whatever way; but")],
+     ]},
+    {"key": "qu", "label": "qu", "spells": ["qu"], "head": "of what kind, how much",
+     "road": "Latin <i>qu&amacr;lis</i>, of what kind, <i>quantus</i>, how great, and <i>quot</i>, how many (Watkins 2011)",
+     "note": "Latin asked with qu where English asks with wh. Watkins gives both as the same root.",
+     "groups": [
+         [("quality", None, "how good something is; a feature", "qu"),
+          ("quantity", None, "how much or how many", "qu"),
+          ("quote", None, "repeat someone&rsquo;s exact words; a price given", "qu")],
+     ]},
+    {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",
+     "road": "Watkins 2011 lists these under *kwo-",
+     "note": "<i>Either</i> and <i>neither</i> come from Old English words for which of two, like <i>whether</i>.",
+     "groups": [
+         [("either", None, "one or the other of two: Old English <i>&aelig;ghw&aelig;ther</i>", ""),
+          ("neither", None, "not one and not the other: Old English, from <i>hw&aelig;ther</i>", "")],
+     ]},
+]
+for _k, _v in {"ever": "at any time", "some": "a certain one, not named"}.items():
+    PARTS.setdefault(_k, _v)
+for _k, _v in {"who": "which person: Old English <i>hw&amacr;</i>", "whose": "of which person: Old English <i>hw&aelig;s</i>",
+               "whom": "which person: Old English <i>hw&aelig;m</i>", "what": "which thing: Old English <i>hw&aelig;t</i>",
+               "why": "for what reason: Old English <i>hw&yacute;</i>", "which": "what one: Old English <i>hwilc</i>",
+               "when": "at what time: Old English <i>hwanne</i>", "whether": "which of two: Old English <i>hw&aelig;ther</i>",
+               "how": "in what way: Old English <i>h&umacr;</i>"}.items():
+    ROOT_PARTS.setdefault(_k, _v)
+KWO = {
+    "slug": "kwo", "root": "*kwo-", "gloss": "who, what: a word for asking", "kind": "a root family",
+    "h1_s": "*kwo- is the root of &lsquo;who&rsquo; and &lsquo;what&rsquo;",
+    "lead": "*kwo- is a reconstructed root for asking and joining words, the relative and question pronouns (Watkins 2011). "
+            "English has it in the wh- words: <i>who</i>, <i>what</i>, <i>why</i>, <i>which</i>, <i>when</i>, <i>where</i> and <i>whether</i>, and in <i>how</i>. "
+            "Latin had it with qu, which gives <i>quality</i> and <i>quantity</i>.",
+    "watkins": "kwo-",
+    "cite": "Forms and meanings in the headings: Watkins 2011, <i>k<sup>w</sup>o-</i>.",
+    "drawn": ("where", "where, marked: wh + er + e"),
+    "sources": [WSRC("kwo-")],
+    "roads": KWO_ROADS, "clusters": KWO_CLUSTERS, "parts": PARTS, "root_parts": ROOT_PARTS,
+    "extra": [
+        ("th", "Where and there, when and then",
+         ["The asking words of this family pair up with the pointing words of <a href=\"to.html\">*to-</a>. Where goes with there, when with then, what with that. "
+          "Watkins (2011) gives the Germanic forms of each pair side by side. Ask with wh, answer with th. The pairing is ours."],
+         [("where", ""), ("there", "")]),
+        ("who", "Who, whose and whom: wh said as h",
+         ["In <i>who</i>, <i>whose</i> and <i>whom</i> the wh is said as h, and in <i>how</i> no w is written at all. "
+          "Old English had <i>hw&amacr;</i> and <i>h&umacr;</i> (Watkins 2011). The spelling keeps the family together: every asking word but one starts with wh."],
+         [("who", "wh said as h"), ("how", "")]),
+    ],
+    "students": ["who", "what", "why", "when", "where", "how"],
+    "s_lead": "These words ask. Most of them start with <b>wh</b>.",
+    "s_pair": [("where", "In what place?"), ("when", "At what time?")],
+    "s_paras": ["<b>Where?</b> There.",
+                "<b>When?</b> Then.",
+                "<b>Who</b> starts with wh but says h."],
+    "uc": "made 2 December 2026 from Watkins 2011, <i>k<sup>w</sup>o-</i>.",
+    "label": "Root family: *kwo-",
+    "desc": "A family of the wh- words that ask: the root *kwo-, who, what, and who, what, why, which, when, where, whether, how, quality and quantity.",
+}
+ROOTS = ROOTS + [KWO]
+
+
+# *oi-no-, one. Watkins 2011, oi-no-: I.1a (Old English an, one: a, an, once, one, alone, atone, lone, lonely, none),
+# I.1b (Old English endleofan, "one left (beyond ten)": eleven), I.2 (Latin unus, one: uni-, union, unite, unity,
+# unicorn, universe), II.a (Old English aenig: any), II.b (Latin unicus: unique), II.c (Latin uncia, one twelfth of a
+# unit: inch, ounce).
+OINO_ROADS = [
+    ("Old English <i>&amacr;n</i>", "one", [("one", "one, an")]),
+    ("Old English <i>&aelig;nig</i>", "any", [("any", "any")]),
+    ("Latin <i>&umacr;nus</i>", "one", [("uni", "un, uni")]),
+    ("Latin <i>uncia</i>", "one twelfth", [("inch", "inch, ounce")]),
+]
+OINO_CLUSTERS = [
+    {"key": "one", "label": "one, an", "spells": ["one", "on", "an"], "head": "one",
+     "road": "Old English <i>&amacr;n</i>, one (Watkins 2011)",
+     "note": "<i>One</i> and <i>once</i> are spelled with o and said with a w sound that has no letter. In <i>alone</i> and <i>lone</i> the o spells its name. "
+             "<i>A</i> and <i>an</i> are the same Old English word, one.",
+     "groups": [
+         [("one", ["one"], "the number 1; a single thing"),
+          ("once", ["once"], "one time; at one time in the past"),
+          ("someone", ["some", "one"], "a person, not named"),
+          ("anyone", ["any", "one"], "any person"),
+          ("everyone", ["every", "one"], "every person")],
+         [("an", ["an"], "one; a word before a noun that starts with a vowel sound"),
+          ("alone", None, "with no one else", "one"),
+          ("lone", None, "the only one; by itself", "one"),
+          ("lonely", None, "sad from being alone", "one"),
+          ("atone", None, "make up for a wrong", "one")],
+     ]},
+    {"key": "any", "label": "any", "spells": ["any"], "head": "any one",
+     "road": "Old English <i>&aelig;nig</i>, one, anyone (Watkins 2011)",
+     "note": "<i>Any</i> was first one, anyone. Its a is said like a short e.",
+     "groups": [
+         [("any", ["any"], "one or some, no matter which"),
+          ("anybody", ["any", "body"], "any person"),
+          ("anything", ["any", "thing"], "a thing, no matter which"),
+          ("anywhere", ["any", "where"], "in any place")],
+     ]},
+    {"key": "uni", "label": "un, uni", "spells": ["uni", "un"], "head": "one",
+     "road": "Latin <i>&umacr;nus</i>, one (Watkins 2011)",
+     "note": "Latin&rsquo;s word for one. A union makes one out of many; a uniform is one form for everyone.",
+     "groups": [
+         [("union", ["un", "-ion"], "a joining into one; a group joined for a purpose"),
+          ("unity", ["un", "-ity"], "the state of being one or together"),
+          ("unite", None, "join into one", "un")],
+         [("uniform", ["uni-", "form"], "clothes that are the same for everyone in a group; all the same"),
+          ("unicorn", None, "an imaginary horse with one horn", "uni"),
+          ("universe", None, "everything that exists", "uni"),
+          ("unique", None, "the only one of its kind", "un")],
+     ]},
+    {"key": "inch", "label": "inch, ounce", "spells": ["inch", "ounce"], "head": "one twelfth",
+     "road": "Latin <i>uncia</i>, one twelfth of a unit (Watkins 2011)",
+     "note": "An inch is one twelfth of a foot. <i>Inch</i> and <i>ounce</i> are the same Latin word, <i>uncia</i>, a twelfth.",
+     "groups": [
+         [("inch", None, "a measure of length: one twelfth of a foot", "inch"),
+          ("ounce", None, "a small measure of weight", "ounce")],
+     ]},
+    {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",
+     "road": "Watkins 2011 lists these under *oi-no-",
+     "note": "These have no word sum here: the root is in them, but it is hard to see as a part.",
+     "groups": [
+         [("eleven", None, "the number 11: Old English <i>endleofan</i>, one left over after ten", ""),
+          ("none", None, "not one: also under <a href=\"ne.html\">*ne</a>, not", "")],
+     ]},
+]
+for _k, _v in {"one": "one: Old English <i>&amacr;n</i>", "on": "one: Old English <i>&amacr;n</i>", "an": "one: Old English <i>&amacr;n</i>",
+               "any": "one, any: Old English <i>&aelig;nig</i>", "once": "one time: Old English <i>&amacr;n</i>", "un": "one: Latin <i>&umacr;nus</i>", "uni": "one: Latin <i>&umacr;nus</i>",
+               "inch": "a twelfth: Latin <i>uncia</i>", "ounce": "a twelfth: Latin <i>uncia</i>"}.items():
+    ROOT_PARTS.setdefault(_k, _v)
+for _k, _v in {"every": "each one of a group", "body": "a person", "thing": "an object or idea", "where": "in what place"}.items():
+    PARTS.setdefault(_k, _v)
+OINO = {
+    "slug": "oino", "root": "*oi-no-", "gloss": "one", "kind": "a root family",
+    "h1_s": "*oi-no- means &lsquo;one&rsquo;",
+    "lead": "*oi-no- is a reconstructed root meaning one, unique (Watkins 2011). English kept its own words from it: "
+            "<i>one</i>, <i>once</i>, <i>an</i>, <i>a</i>, <i>any</i>, <i>alone</i> and <i>eleven</i>. Latin <i>&umacr;nus</i>, one, gives <i>union</i>, "
+            "<i>unity</i> and <i>uniform</i>, and Latin <i>uncia</i>, a twelfth, gives both <i>inch</i> and <i>ounce</i>.",
+    "watkins": "oi-no-",
+    "cite": "Forms and meanings in the headings: Watkins 2011, <i>oi-no-</i>.",
+    "drawn": ("one", "one: a w sound with no letter, and o said as u"),
+    "sources": [WSRC("oi-no-")],
+    "roads": OINO_ROADS, "clusters": OINO_CLUSTERS, "parts": PARTS, "root_parts": ROOT_PARTS,
+    "extra": [
+        ("one", "One and once: a spelling to learn, a family to see",
+         ["<i>One</i> and <i>once</i> can&rsquo;t be sounded out: the w sound has no letter, and the o is said like a short u. "
+          "The spelling keeps the family visible: <i>one</i>, <i>once</i>, <i>alone</i>, <i>lone</i>, <i>none</i>, <i>atone</i>. "
+          "Watkins (2011) lists every one of them under Old English <i>&amacr;n</i>, one. In <i>alone</i>, <i>lone</i> and <i>atone</i> the o spells its name, as the silent e would lead a reader to expect."],
+         [("one", ""), ("once", ""), ("alone", "")]),
+        ("inch", "Inch and ounce",
+         ["Latin <i>uncia</i> meant one twelfth of a unit (Watkins 2011). English has it twice: <i>inch</i>, a twelfth of a foot, and <i>ounce</i>. "
+          "Both go back to the Latin word for one."],
+         [("inch", ""), ("ounce", "")]),
+    ],
+    "students": ["one", "once", "someone", "anyone", "any", "union"],
+    "s_lead": "These words come from an old root that means <i>one</i>.",
+    "s_pair": [("one", "Say it: wun."), ("alone", "Say it: a-lone.")],
+    "s_paras": ["<b>some + one</b>: a person.",
+                "<b>any + one</b>: any person.",
+                "<b>un + ion</b>: many made into one."],
+    "uc": "made 2 December 2026 from Watkins 2011, <i>oi-no-</i>.",
+    "label": "Root family: *oi-no-",
+    "desc": "A family of one: the root *oi-no-, one, and one, once, someone, anyone, an, alone, any, anything, union, unity, uniform, inch and ounce.",
+}
+ROOTS = ROOTS + [OINO]
+
+
+# *ne, not. Watkins 2011, ne: 1a (Old English ne, not, and na, no: naught, naughty, neither, never, no, none, nor, not,
+# nothing), 1b (Old Norse nei: nay), 2 (Latin ne-, nullus: annul, null, nice), 4 (Latin nihil: nil, annihilate), 7a
+# (Latin neg-: neglect), 7b (Latin negare, to deny: deny, negate), 9 (the zero-grade *n-: Old English un-, Latin in-,
+# Greek a-, an-).
+NE_ROADS = [
+    ("Old English <i>ne</i>, <i>n&amacr;</i>", "not; no", [("no", "no, not, n")]),
+    ("Latin <i>neg&amacr;re</i>, <i>n&umacr;llus</i>", "to deny; none", [("neg", "neg, null")]),
+    ("Old English <i>un-</i>, Latin <i>in-</i>, Greek <i>a-</i>", "not, as a prefix", [("un", "un-, in-")]),
+]
+NE_CLUSTERS = [
+    {"key": "no", "label": "no, not, n", "spells": ["no", "n"], "head": "not; no",
+     "road": "Old English <i>ne</i>, not, and <i>n&amacr;</i>, no (Watkins 2011)",
+     "note": "English kept its own words from the root. Each starts with n.",
+     "groups": [
+         [("no", ["no"], "not any; the opposite of yes"),
+          ("not", None, "a word that makes a statement say the opposite", "n"),
+          ("nor", ["nor"], "and not"),
+          ("never", ["never"], "not ever; at no time")],
+         [("nothing", ["no", "thing"], "not anything"),
+          ("nobody", ["no", "body"], "no person"),
+          ("nowhere", ["no", "where"], "in no place"),
+          ("none", None, "not one; not any", "n"),
+          ("neither", None, "not one and not the other", "n")],
+         [("naught", None, "nothing", "n"),
+          ("naughty", ["naught", "-y"], "behaving badly")],
+     ]},
+    {"key": "neg", "label": "neg, null", "spells": ["neg", "null", "nul"], "head": "to deny; none",
+     "road": "Latin <i>neg&amacr;re</i>, to deny, the prefix <i>neg-</i>, not, and <i>n&umacr;llus</i>, none (Watkins 2011)",
+     "note": "Latin&rsquo;s words with the root. To neglect is not to choose, not to take care of: neg + lect, with the lect of <a href=\"leg.html\">collect</a>.",
+     "groups": [
+         [("negative", ["neg", "-at(e)", "-ive"], "saying no; less than zero"),
+          ("neglect", ["neg", "lect"], "fail to take care of"),
+          ("null", ["null"], "having no force; zero")],
+     ]},
+    {"key": "un", "label": "un-, in-", "spells": ["un", "in"], "head": "not, as a prefix",
+     "road": "Old English <i>un-</i>, Latin <i>in-</i> and Greek <i>a-</i>, <i>an-</i>, all from the root (Watkins 2011)",
+     "note": "The prefixes for not are the root too. Watkins (2011) gives Old English <i>un-</i>, Latin <i>in-</i> and Greek <i>a-</i> as one form of it.",
+     "groups": [
+         [("unkind", ["un-", "kind"], "not kind"),
+          ("untrue", ["un-", "true"], "not true"),
+          ("incorrect", ["in-", "cor-", "rect"], "not correct; wrong"),
+          ("inhuman", ["in-", "human"], "cruel; not human")],
+     ]},
+    {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",
+     "road": "Watkins 2011 lists these under *ne",
+     "note": "These have no word sum here: the root is in them, but it is hard to see as a part.",
+     "groups": [
+         [("nay", None, "no: Old Norse <i>nei</i>", ""),
+          ("deny", None, "say that something is not true: Latin <i>neg&amacr;re</i>", ""),
+          ("nil", None, "nothing, zero: Latin <i>nihil</i>", ""),
+          ("annul", None, "cancel, make as if it never was: Latin <i>n&umacr;llus</i>", ""),
+          ("nice", None, "pleasant, kind: Latin, from <i>ne-</i>, not", "")],
+     ]},
+]
+for _k, _v in {"no": "not; no: Old English <i>n&amacr;</i>", "nor": "and not: Old English",
+               "never": "not ever: Old English", "naught": "nothing: Old English", "n": "not: Old English <i>ne</i>",
+               "neg": "not; deny: Latin <i>neg-</i>, <i>neg&amacr;re</i>", "null": "none: Latin <i>n&umacr;llus</i>"}.items():
+    ROOT_PARTS.setdefault(_k, _v)
+for _k, _v in {"true": "real, correct"}.items():
+    PARTS.setdefault(_k, _v)
+NE = {
+    "slug": "ne", "root": "*ne", "gloss": "not", "kind": "a root family",
+    "h1_s": "*ne means &lsquo;not&rsquo;",
+    "lead": "*ne is a reconstructed root meaning not (Watkins 2011). English kept its own words from it, all starting with n: "
+            "<i>no</i>, <i>not</i>, <i>nor</i>, <i>never</i>, <i>none</i>, <i>nothing</i> and <i>neither</i>. Latin had <i>neg&amacr;re</i>, to deny, and <i>n&umacr;llus</i>, none. "
+            "The prefixes <i>un-</i> and <i>in-</i>, not, are the root too.",
+    "watkins": "ne",
+    "cite": "Forms and meanings in the headings: Watkins 2011, <i>ne</i>.",
+    "drawn": ("nothing", "nothing, marked: no + thing"),
+    "sources": [WSRC("ne")],
+    "roads": NE_ROADS, "clusters": NE_CLUSTERS, "parts": PARTS, "root_parts": ROOT_PARTS,
+    "extra": [
+        ("un", "Un- and in-: not, from the same root",
+         ["Watkins (2011) lists a form of the root with no vowel, *n&#805;-, which gives Old English <i>un-</i>, Latin <i>in-</i> and Greek <i>a-</i> and <i>an-</i>. "
+          "So the un- of <i>unkind</i> and the in- of <i>incorrect</i> are the same root as <i>no</i> and <i>not</i>. "
+          "Only the Latin <i>in-</i> that means not is this root; the <i>in-</i> of <i>inform</i>, into, is a different one."],
+         [("unkind", "un + kind"), ("incorrect", "in + cor + rect")]),
+    ],
+    "students": ["no", "not", "never", "nothing", "nobody", "unkind"],
+    "s_lead": "These words come from an old root that means <i>not</i>.",
+    "s_pair": [("no", "Not any."), ("nothing", "Not anything.")],
+    "s_paras": ["<b>no + thing</b>: not a thing.",
+                "<b>no + body</b>: not a person.",
+                "<b>un + kind</b>: not kind. Un- is the same root."],
+    "uc": "made 2 December 2026 from Watkins 2011, <i>ne</i>.",
+    "label": "Root family: *ne",
+    "desc": "A family of no and not: the root *ne, not, and no, not, nor, never, nothing, nobody, none, naughty, negative, neglect, and the prefixes un- and in-.",
+}
+ROOTS = ROOTS + [NE]
+
+
+# human, a base family. Watkins 2011, dhghem-, earth: 1 (Old English guma, man: bridegroom), 3 (Greek khamai, on the
+# ground: chameleon), 4 (Latin humus, earth: humble, humiliate, humility, humus, exhume), 5a (Latin homo, human being,
+# man, from *(dh)ghom-on-, "earthling": homage, homicide), 5b (Latin humanus, human, kind, humane: human, humane, "in
+# part from dhghem-"). Dante's study of human was on hold until the link with humus was checked (1 December 2026).
+HUMAN = {
+    "slug": "human", "root": "human", "gloss": "a person", "kind": "a base family",
+    "h1_s": "human: a person, and the earth",
+    "lead": "A person, or having to do with people. Latin <i>h&umacr;m&amacr;nus</i> meant human, kind, humane. "
+            "Watkins (2011) lists it under the root *dhghem-, earth, with Latin <i>hom&omacr;</i>, a human being, from a form meaning an earthling, "
+            "and Latin <i>humus</i>, earth. Every word in this family is built on the one base, <b>human</b>.",
+    "watkins": "dhghem-",
+    "drawn": ("human", "human, marked: hu | man"),
+    "sources": [WSRC("dhghem-", ": Latin <i>h&umacr;m&amacr;nus</i>, <i>hom&omacr;</i> and <i>humus</i>")],
+    "flow_sub": "Every word in the family on one base. Tap parts to build a word, or tap a word to light its path.",
+    "spell_h": "One base: the a weak or strong",
+    "spell_sub": "The u of <b>human</b> spells its name in an open syllable, hu. The a is weak, said as a schwa (<a href=\"../steps/17.html\">step 17</a>). "
+                 "In <i>humanity</i> the stress moves onto man, and the same a is said short. The spelling of the base stays the same.",
+    "spell_drawn": [("human", "hu | man: the a is weak"), ("humanity", "hu | man | i | ty: the a is short")],
+    "fam_sub": "Each word with its parts and what it means, grouped by what joins <i>human</i>.",
+    "branches": [
+        ("On its own", "<b>human</b>: a person, or having to do with people.", [
+            ("human", ["human"], "human", "a person; having to do with people"),
+        ]),
+        ("With an ending", "<b>human</b> with a suffix after it.", [
+            ("humans", ["human", "s"], "human", "people"),
+            ("humanly", ["human", "ly"], "human", "in a way a person can"),
+            ("humanity", ["human", "ity"], "human", "all people; the quality of being kind"),
+        ]),
+        ("With a prefix", "<b>human</b> with a prefix before it.", [
+            ("inhuman", ["in", "human"], "human", "cruel; not human"),
+            ("superhuman", ["super", "human"], "human", "beyond what a person can do"),
+            ("nonhuman", ["non", "human"], "human", "not human"),
+        ]),
+        ("Joined to a word", "<b>human</b> joined to another word.", [
+            ("humankind", ["human", "kind"], "human", "all people"),
+        ]),
+    ],
+    "extra": [
+        ("earth", "Human, humus and humble: the earth",
+         ["Watkins (2011) puts three Latin words under one root, *dhghem-, earth. <i>Humus</i>, earth, gives <i>humble</i> and <i>humility</i>. "
+          "<i>Hom&omacr;</i>, a human being, is from a form he glosses as earthling. The third is <i>h&umacr;m&amacr;nus</i>, human. "
+          "So by his account a human is, at the root, an earthling. That <i>humble</i> is of the earth too is our reading of the same entry.",
+          "Watkins hedges on one link. He says <i>h&umacr;m&amacr;nus</i> is &ldquo;in part&rdquo; from the root and doesn&rsquo;t say where the rest comes from. "
+          "The link between <i>human</i> and <i>humus</i> is his, and it is not a certain one."],
+         [("human", "hu | man"), ("humble", "")]),
+        ("man", "Human has no man in it",
+         ["<i>Human</i> ends in the letters m, a, n, but it isn&rsquo;t human + man. It is one Latin word, <i>h&umacr;m&amacr;nus</i> (Watkins 2011, <i>dhghem-</i>). "
+          "The <i>man</i> of <i>woman</i> is the English word <i>man</i>, from a different root, <i>man-</i>1 (Watkins 2011). "
+          "The <i>groom</i> of <i>bridegroom</i> is this root again: Old English <i>guma</i>, a man (Watkins 2011)."],
+         [("human", ""), ("woman", "")]),
+    ],
+    "students": ["human", "humans", "humanity", "inhuman", "superhuman", "humankind"],
+    "s_lead": "These words come from <b>human</b>. It means a person.",
+    "s_pair": [("human", "A person."), ("humanity", "All people.")],
+    "s_paras": ["<b>human + ity</b>: all people.",
+                "<b>in + human</b>: cruel; not human.",
+                "<b>Human</b> has no <i>man</i> in it."],
+    "uc": "made 2 December 2026 from Watkins 2011, <i>dhghem-</i>. Watkins says <i>h&umacr;m&amacr;nus</i> is only in part from the root.",
+    "label": "Base family: human",
+    "desc": "The base human and its family: humans, humanly, humanity, inhuman, superhuman, nonhuman and humankind, with the root *dhghem-, earth, behind human, humus and humble.",
+}
+ROOTS = ROOTS + [HUMAN]
+
+# Sources for the new families' parts (2 December 2026): each part's meaning is from its family's Watkins entry.
+for _ks, _e in [("the this that these those then than there thus they them their", "to-"),
+                ("who whose whom what why which when whether how", "kwo-"),
+                ("no n nor never naught neg null", "ne"), ("one once on an any un uni inch ounce", "oi-no-"),
+                ("right rect reg rule rul rail rich", "reg-"), ("share shar shear sharp short shirt skirt score shore", "sker-1"),
+                ("port fare", "per-2")]:
+    for _k in _ks.split(): ROOT_SRC.setdefault(_k, W(_e))
+ROOT_SRC.setdefault("kind", W("gena-"))
+PART_SRC.setdefault("sup-", "upo"); PART_SRC.setdefault("cor-", "kom")
 
 
 def bold_root(word, spelling):

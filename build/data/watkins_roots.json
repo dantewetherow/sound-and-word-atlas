@@ -1,5 +1,5 @@
 {
-"_note": "Word to Indo-European root, for the word pop-up. Roots and meanings from Watkins 2011 (The American Heritage Dictionary, 5th ed., Appendix I), matched by Claude on 2 December 2026 from the print text, checked by hand for wrong senses; meanings shortened. Only words that appear on the site. Each value: [root, meaning, family page slug or empty].",
+"_note": "Word to Indo-European root, for the word pop-up. Roots and meanings from Watkins 2011 (The American Heritage Dictionary, 5th ed., Appendix I), matched by Claude on 2 December 2026 from the print text, checked by hand for wrong senses; meanings shortened. Only words that appear on the site. Roots with a family page on the site link there (sign stands for *sekw-1, human for *dhghem-). Each value: [root, meaning, family page slug or empty].",
 "words": {
 "abduct": [
 [
@@ -199,7 +199,7 @@
 [
 "*oi-no-",
 "one, unique",
-""
+"oino"
 ]
 ],
 "and": [
@@ -220,7 +220,7 @@
 [
 "*oi-no-",
 "one, unique",
-""
+"oino"
 ]
 ],
 "apology": [
@@ -330,7 +330,7 @@
 [
 "*kwo-",
 "stem of relative and question words",
-""
+"kwo"
 ]
 ],
 "ash": [
@@ -1226,7 +1226,7 @@
 [
 "*reg-",
 "to move in a straight line; to rule",
-""
+"reg"
 ]
 ],
 "cow": [
@@ -1422,7 +1422,7 @@
 [
 "*to-",
 "that",
-""
+"to"
 ]
 ],
 "deduce": [
@@ -1492,7 +1492,7 @@
 [
 "*sekw-¹",
 "to follow",
-""
+"sign"
 ]
 ],
 "despicable": [
@@ -1555,7 +1555,7 @@
 [
 "*reg-",
 "to move in a straight line; to rule",
-""
+"reg"
 ]
 ],
 "disarm": [
@@ -2020,7 +2020,7 @@
 [
 "*per-²",
 "to lead, pass over",
-""
+"port"
 ]
 ],
 "eye": [
@@ -3014,7 +3014,7 @@
 [
 "*kwo-",
 "stem of relative and question words",
-""
+"kwo"
 ]
 ],
 "huddle": [
@@ -3028,14 +3028,14 @@
 [
 "*dhghem-",
 "earth",
-""
+"human"
 ]
 ],
 "humble": [
 [
 "*dhghem-",
 "earth",
-""
+"human"
 ]
 ],
 "hut": [
@@ -3084,7 +3084,7 @@
 [
 "*per-²",
 "to lead, pass over",
-""
+"port"
 ]
 ],
 "in": [
@@ -3098,7 +3098,7 @@
 [
 "*oi-no-",
 "one, unique",
-""
+"oino"
 ]
 ],
 "incognito": [
@@ -3154,7 +3154,7 @@
 [
 "*sekw-¹",
 "to follow",
-""
+"sign"
 ]
 ],
 "insist": [
@@ -3582,7 +3582,7 @@
 [
 "*oi-no-",
 "one, unique",
-""
+"oino"
 ]
 ],
 "long": [
@@ -4203,7 +4203,7 @@
 [
 "*ne",
 "not",
-""
+"ne"
 ]
 ],
 "nephew": [
@@ -4243,7 +4243,7 @@
 [
 "*ne",
 "not",
-""
+"ne"
 ]
 ],
 "new": [
@@ -4257,7 +4257,7 @@
 [
 "*ne",
 "not",
-""
+"ne"
 ],
 [
 "*skei-",
@@ -4295,7 +4295,7 @@
 [
 "*ne",
 "not",
-""
+"ne"
 ]
 ],
 "noble": [
@@ -4316,12 +4316,12 @@
 [
 "*ne",
 "not",
-""
+"ne"
 ],
 [
 "*oi-no-",
 "one, unique",
-""
+"oino"
 ]
 ],
 "norm": [
@@ -4356,7 +4356,7 @@
 [
 "*ne",
 "not",
-""
+"ne"
 ]
 ],
 "notice": [
@@ -4475,14 +4475,14 @@
 [
 "*oi-no-",
 "one, unique",
-""
+"oino"
 ]
 ],
 "one": [
 [
 "*oi-no-",
 "one, unique",
-""
+"oino"
 ]
 ],
 "open": [
@@ -4839,7 +4839,7 @@
 [
 "*per-²",
 "to lead, pass over",
-""
+"port"
 ]
 ],
 "pork": [
@@ -4853,7 +4853,7 @@
 [
 "*per-²",
 "to lead, pass over",
-""
+"port"
 ]
 ],
 "portion": [
@@ -5096,7 +5096,7 @@
 [
 "*sekw-¹",
 "to follow",
-""
+"sign"
 ]
 ],
 "quaint": [
@@ -5117,7 +5117,7 @@
 [
 "*kwo-",
 "stem of relative and question words",
-""
+"kwo"
 ]
 ],
 "quit": [
@@ -5131,7 +5131,7 @@
 [
 "*reg-",
 "to move in a straight line; to rule",
-""
+"reg"
 ]
 ],
 "raid": [
@@ -5145,14 +5145,14 @@
 [
 "*reg-",
 "to move in a straight line; to rule",
-""
+"reg"
 ]
 ],
 "rake": [
 [
 "*reg-",
 "to move in a straight line; to rule",
-""
+"reg"
 ]
 ],
 "ranch": [
@@ -5306,7 +5306,7 @@
 [
 "*per-²",
 "to lead, pass over",
-""
+"port"
 ]
 ],
 "reprisal": [
@@ -5348,7 +5348,7 @@
 [
 "*sekw-¹",
 "to follow",
-""
+"sign"
 ]
 ],
 "resist": [
@@ -5390,7 +5390,7 @@
 [
 "*reg-",
 "to move in a straight line; to rule",
-""
+"reg"
 ]
 ],
 "ridge": [
@@ -5404,7 +5404,7 @@
 [
 "*reg-",
 "to move in a straight line; to rule",
-""
+"reg"
 ]
 ],
 "ring": [
@@ -5481,7 +5481,7 @@
 [
 "*reg-",
 "to move in a straight line; to rule",
-""
+"reg"
 ]
 ],
 "run": [
@@ -5551,7 +5551,7 @@
 [
 "*sker-¹",
 "to cut",
-""
+"sker"
 ]
 ],
 "schism": [
@@ -5600,21 +5600,21 @@
 [
 "*sker-¹",
 "to cut",
-""
+"sker"
 ]
 ],
 "scrap": [
 [
 "*sker-¹",
 "to cut",
-""
+"sker"
 ]
 ],
 "screw": [
 [
 "*sker-¹",
 "to cut",
-""
+"sker"
 ]
 ],
 "scribe": [
@@ -5741,14 +5741,14 @@
 [
 "*sker-¹",
 "to cut",
-""
+"sker"
 ]
 ],
 "sharp": [
 [
 "*sker-¹",
 "to cut",
-""
+"sker"
 ]
 ],
 "she": [
@@ -5790,7 +5790,7 @@
 [
 "*sker-¹",
 "to cut",
-""
+"sker"
 ]
 ],
 "shoot": [
@@ -5804,14 +5804,14 @@
 [
 "*sker-¹",
 "to cut",
-""
+"sker"
 ]
 ],
 "short": [
 [
 "*sker-¹",
 "to cut",
-""
+"sker"
 ]
 ],
 "shot": [
@@ -5970,7 +5970,7 @@
 [
 "*sker-¹",
 "to cut",
-""
+"sker"
 ]
 ],
 "slack": [
@@ -6033,7 +6033,7 @@
 [
 "*sekw-¹",
 "to follow",
-""
+"sign"
 ]
 ],
 "socket": [
@@ -6159,7 +6159,7 @@
 [
 "*per-²",
 "to lead, pass over",
-""
+"port"
 ]
 ],
 "sprawl": [
@@ -6500,14 +6500,14 @@
 [
 "*sekw-¹",
 "to follow",
-""
+"sign"
 ]
 ],
 "suit": [
 [
 "*sekw-¹",
 "to follow",
-""
+"sign"
 ]
 ],
 "sum": [
@@ -6521,7 +6521,7 @@
 [
 "*per-²",
 "to lead, pass over",
-""
+"port"
 ]
 ],
 "surplus": [
@@ -6675,14 +6675,14 @@
 [
 "*to-",
 "that",
-""
+"to"
 ]
 ],
 "them": [
 [
 "*to-",
 "that",
-""
+"to"
 ]
 ],
 "theme": [
@@ -6696,28 +6696,28 @@
 [
 "*to-",
 "that",
-""
+"to"
 ]
 ],
 "there": [
 [
 "*to-",
 "that",
-""
+"to"
 ]
 ],
 "these": [
 [
 "*to-",
 "that",
-""
+"to"
 ]
 ],
 "they": [
 [
 "*to-",
 "that",
-""
+"to"
 ]
 ],
 "thigh": [
@@ -6752,7 +6752,7 @@
 [
 "*to-",
 "that",
-""
+"to"
 ]
 ],
 "thorough": [
@@ -6766,14 +6766,14 @@
 [
 "*to-",
 "that",
-""
+"to"
 ]
 ],
 "though": [
 [
 "*to-",
 "that",
-""
+"to"
 ]
 ],
 "thought": [
@@ -6843,7 +6843,7 @@
 [
 "*to-",
 "that",
-""
+"to"
 ]
 ],
 "ticket": [
@@ -6911,7 +6911,7 @@
 [
 "*per-²",
 "to lead, pass over",
-""
+"port"
 ]
 ],
 "toil": [
@@ -6995,7 +6995,7 @@
 [
 "*per-²",
 "to lead, pass over",
-""
+"port"
 ]
 ],
 "tray": [
@@ -7142,7 +7142,7 @@
 [
 "*oi-no-",
 "one, unique",
-""
+"oino"
 ],
 [
 "*wer-²",
@@ -7441,14 +7441,14 @@
 [
 "*kwo-",
 "stem of relative and question words",
-""
+"kwo"
 ]
 ],
 "whether": [
 [
 "*kwo-",
 "stem of relative and question words",
-""
+"kwo"
 ]
 ],
 "while": [
@@ -7476,14 +7476,14 @@
 [
 "*kwo-",
 "stem of relative and question words",
-""
+"kwo"
 ]
 ],
 "why": [
 [
 "*kwo-",
 "stem of relative and question words",
-""
+"kwo"
 ]
 ],
 "wiggle": [

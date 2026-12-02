@@ -397,7 +397,7 @@ def write(OUT, door_page, X):
 <p class="lead t-only">A dictionary files words by their first letter, which scatters a part across the alphabet. Here each part gathers its words, wherever it sits in them, so the meaning they share shows.</p>
 <form class="pfilter" role="search" autocomplete="off" hidden><label class="sr" for="pf">Find a part or a word</label>
 <input id="pf" type="search" placeholder="Find a part or a word: ion, re, happy" spellcheck="false" autocapitalize="off"><span class="pcount" aria-live="polite"></span></form>
-<p class="sub t-only">{len(words)} words are taken apart so far, {n_sum} of them as a word sum only, with no marks yet. A word that&rsquo;s marked opens in <a href="walk.html">Words</a>.</p>
+<p class="sub t-only">{len(words):,} words are taken apart so far, {n_sum} of them as a word sum only, with no marks yet. A word that&rsquo;s marked opens in <a href="walk.html">Words</a>.</p>
 </div></section>
 <section class="about" id="families" aria-labelledby="fam-h"><div class="wrap">
 <h2 id="fam-h">Families</h2>
