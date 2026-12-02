@@ -2858,6 +2858,120 @@ STA = {
 ROOTS = ROOTS + [STA]
 
 
+# ------------------------------------------------------------------ *gena-: to give birth (2 December 2026)
+# Dante asked for a flow for nature and its root. Watkins 1985, gena-, read that day, is the source: 12 (Latin nasci,
+# earlier gnasci, past participle natus, to be born: nature, nation, native, natal, innate, cognate), 3 (Latin genus,
+# gener-, race, kind: gender, general, generate, generic, generous, degenerate), 1 and 2 (Old English cyn, kin; cyning,
+# king; gecynd, kind, both the noun and the adjective; Old High German kind, child: kindergarten), 2d (Latin gens:
+# gentle, genteel, gentile), 4 (genius, ingenious, engine), 7 (germ), 8 (genesis), 11 (pregnant). The spellings as
+# bases and the sums are ours. -ure in nature follows the site's lecture and stature: nat + ure.
+GENE_ROADS = [
+    ("Latin <i>n&amacr;sc&imacr;</i>, <i>n&amacr;tus</i>", "to be born", [("nat", "nat, nate")]),
+    ("Latin <i>genus</i>, <i>generis</i>", "race, kind", [("gener", "gener")]),
+    ("Old English <i>cyn</i>, <i>gecynd</i>", "family, kin; origin, kind", [("kin", "kin, kind, king")]),
+]
+GENE_CLUSTERS = [
+    {"key": "nat", "label": "nat, nate", "spells": ["nat", "nate"], "head": "born",
+     "road": "Latin <i>n&amacr;sc&imacr;</i>, to be born, earlier <i>gn&amacr;sc&imacr;</i>, and its past form <i>n&amacr;tus</i>, born (Watkins 1985)",
+     "note": "Nature is what a thing is born with: how it is from the start. A nation was first a people born of one stock, and a native is someone born in a place.",
+     "groups": [
+         [("nature", ["nat", "-ure"], "the world of plants, animals and land; what something is like from the start"),
+          ("natural", ["nat", "-ur(e)", "-al"], "made by nature, not by people; as you would expect"),
+          ("naturally", ["nat", "-ur(e)", "-al", "-ly"], "in a natural way; of course"),
+          ("unnatural", ["un-", "nat", "-ur(e)", "-al"], "not natural; strange"),
+          ("supernatural", ["super-", "nat", "-ur(e)", "-al"], "beyond what nature can explain"),
+          ("naturalist", ["nat", "-ur(e)", "-al", "-ist"], "someone who studies plants and animals")],
+         [("nation", ["nat", "-ion"], "a country and its people"),
+          ("national", ["nat", "-ion", "-al"], "of a whole nation"),
+          ("international", ["inter-", "nat", "-ion", "-al"], "between nations"),
+          ("nationality", ["nat", "-ion", "-al", "-ity"], "the nation a person belongs to")],
+         [("native", ["nat", "-ive"], "born in a place; someone born there"),
+          ("natal", ["nat", "-al"], "to do with birth"),
+          ("prenatal", ["pre-", "nat", "-al"], "before birth"),
+          ("innate", ["in-", "nate"], "there from birth, not learned")],
+     ]},
+    {"key": "gener", "label": "gener", "spells": ["gener"], "head": "race, kind",
+     "road": "Latin <i>genus</i>, race, kind, with the stem <i>gener-</i> (Watkins 1985)",
+     "note": "A genus is a kind or a family. To generate is to bring a new one into being, and a generation is the people born at about one time.",
+     "groups": [
+         [("generate", ["gener", "-ate"], "make, bring into being"),
+          ("generation", ["gener", "-at(e)", "-ion"], "the people born at about the same time; the making of something"),
+          ("generator", ["gener", "-at(e)", "-or"], "a machine that makes power"),
+          ("degenerate", ["de-", "gener", "-ate"], "become worse"),
+          ("regenerate", ["re-", "gener", "-ate"], "grow again; make new")],
+         [("general", ["gener", "-al"], "for most people or things; an army officer of high rank"),
+          ("generally", ["gener", "-al", "-ly"], "most of the time"),
+          ("generous", ["gener", "-ous"], "glad to give"),
+          ("generic", ["gener", "-ic"], "of a whole kind; not a brand name")],
+         [("gender", None, "being female, male or another identity; in grammar, a class of nouns. Through Old French <i>gendre</i>", "gener")],
+     ]},
+    {"key": "kin", "label": "kin, kind, king", "spells": ["kin", "kind", "king"], "head": "family; kind",
+     "road": "Old English <i>cyn</i>, family, kin, and <i>gecynd</i>, origin, kind (Watkins 1985)",
+     "note": "English kept its own words from the root. <i>Kind</i> is two words: a sort (what kind?) and gentle (be kind). Watkins traces both to the root. A king was first, by his account, a son of the royal kin.",
+     "groups": [
+         [("kin", ["kin"], "family"),
+          ("kinship", ["kin", "-ship"], "the tie between family members; a close bond")],
+         [("kind", ["kind"], "a sort or type; gentle and caring"),
+          ("kindness", ["kind", "-ness"], "the act of being kind"),
+          ("unkind", ["un-", "kind"], "not kind"),
+          ("mankind", ["man", "kind"], "all people"),
+          ("humankind", ["human", "kind"], "all people")],
+         [("king", ["king"], "a man who rules a country"),
+          ("kingdom", ["king", "-dom"], "a country ruled by a king or queen")],
+     ]},
+    {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",
+     "road": "Watkins 1985 lists all these under *gena-",
+     "note": "These have no word sum here: the root is in them, but it is hard to see as a part.",
+     "groups": [
+         [("gentle", None, "soft and kind: Latin <i>gens</i>, a clan", ""),
+          ("genius", None, "a person of great skill; at first a spirit born with you", ""),
+          ("engine", None, "a machine that makes things move: Latin <i>ingenium</i>, inborn skill", ""),
+          ("genesis", None, "a beginning: from Greek", "")],
+         [("germ", None, "a tiny living thing; a seed or bud: Latin <i>germen</i>", ""),
+          ("pregnant", None, "carrying a baby before birth: Latin <i>praegn&amacr;s</i>", ""),
+          ("cognate", None, "born of the same family: Latin <i>co-</i> + <i>gn&amacr;tus</i>, which kept the g", ""),
+          ("kindergarten", None, "a class before grade one: German <i>Kinder</i>, children, + <i>Garten</i>, garden", "")],
+     ]},
+]
+for _k, _v in {"nat": "born: Latin <i>n&amacr;tus</i>", "nate": "born: Latin <i>n&amacr;tus</i>",
+               "gener": "race, kind: Latin <i>genus</i>, <i>generis</i>", "kin": "family: Old English <i>cyn</i>",
+               "kind": "a sort; gentle: Old English <i>gecynd</i>", "king": "a ruler: Old English <i>cyning</i>"}.items():
+    ROOT_PARTS.setdefault(_k, _v)
+for _k, _v in {"-ship": "the state of being", "-dom": "the state or place of", "man": "a person", "human": "a person", "inter-": "between"}.items():
+    PARTS.setdefault(_k, _v)
+GENE = {
+    "slug": "gene", "root": "*gena-", "gloss": "to give birth", "kind": "a root family",
+    "h1_s": "*gena- means &lsquo;to give birth&rsquo;",
+    "lead": "*gena- is a reconstructed root meaning to give birth, beget, with words for families and kinds (Watkins 1985). "
+            "Latin built <i>n&amacr;tus</i>, born, which gives <i>nature</i>, <i>nation</i> and <i>native</i>, and <i>genus</i>, a kind, "
+            "which gives <i>general</i> and <i>generate</i>. English kept its own words from the root: <i>kin</i>, <i>kind</i> and <i>king</i>.",
+    "watkins": "gena-",
+    "cite": "Forms and meanings in the headings: Watkins 1985, <i>gena-</i>.",
+    "drawn": ("nature", "nature, marked: nat + ure"),
+    "sources": [WSRC("gena-")],
+    "roads": GENE_ROADS, "clusters": GENE_CLUSTERS, "parts": PARTS, "root_parts": ROOT_PARTS,
+    "extra": [
+        ("g", "Nature, kind and the lost g",
+         ["Latin first had <i>gn&amacr;sc&imacr;</i>, to be born, and lost the g: <i>n&amacr;sc&imacr;</i>, <i>n&amacr;tus</i>. "
+          "The g is still there in <i>cognate</i>, co + gnatus, born together (Watkins 1985). So <i>nature</i> and <i>generate</i> "
+          "share a root, though one starts with n and the other with g.",
+          "In English the root&rsquo;s g became a k sound, which is why <i>kin</i> and <i>kind</i> start with k (Watkins 1985: Germanic <i>*kunjam</i>)."],
+         [("nature", "nat + ure"), ("generate", "gener + ate"), ("kind", "")]),
+    ],
+    "students": ["nature", "natural", "nation", "native", "kind", "general"],
+    "s_lead": "These words come from an old root that means <i>to be born</i>.",
+    "s_pair": [("nature", "How a thing is from birth."), ("native", "Born in a place.")],
+    "s_paras": ["<b>nat + ure</b>: nature.",
+                "<b>nat + ur(e) + al</b>: the e drops before -al.",
+                "<b>nat + ion</b>: a people born of one stock.",
+                "<b>kind</b> is from the same root, with a k sound."],
+    "uc": "made 2 December 2026 from Watkins 1985, <i>gena-</i>.",
+    "label": "Root family: *gena-",
+    "desc": "A family of nature: the root *gena-, to give birth, and nature, natural, nation, native, innate, generate, general, generous, kin, kind and king.",
+}
+ROOTS = ROOTS + [GENE]
+
+
 def bold_root(word, spelling):
     i = word.find(spelling)
     return html.escape(word) if i < 0 else html.escape(word[:i]) + "<b>" + html.escape(spelling) + "</b>" + html.escape(word[i + len(spelling):])
