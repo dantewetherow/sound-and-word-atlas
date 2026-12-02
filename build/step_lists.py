@@ -38,6 +38,7 @@ def S(n, principle, words, contrast, build, use, check, notes, build_h="Build it
 def short_src(t):
     """A family source as a short name: Watkins 1985, aug-1; Wiktionary, author (the detail stays on the family page)."""
     t = t.replace("Calvert Watkins, ed., <i>The American Heritage Dictionary of Indo-European Roots</i> (Houghton Mifflin, 1985)", "Watkins 1985")
+    t = t.replace("Calvert Watkins, <i>The American Heritage Dictionary of Indo-European Roots</i>, 3rd ed. (Houghton Mifflin Harcourt, 2011)", "Watkins 2011")
     return t.split(":")[0].split(" (Linguistics")[0]
 
 L = []
@@ -470,11 +471,11 @@ L.append(S(39, "Four more suffixes join at a seam: <b>leg + ible</b>, <b>author 
      "The check ends with <i>readable</i>. Carney: <i>-able</i> is the suffix still making new words, and it is fairly safe after a stem that is an English verb (p. 424)."],
     more_links=[("The *leg- family", "roots/leg.html", "legible, eligible"), ("Step 19", "steps/19.html", "consonant + le: -able")]))
 
-L.append(S(40, "Words from Greek spell /f/ with <b>ph</b>, and are built from Greek parts: <b>photo</b> (light), <b>phone</b> (sound), <b>graph</b> (writing) (Watkins 1985: <i>bh&amacr;-</i>1, <i>bh&amacr;-</i>2, <i>gerbh-</i>).",
+L.append(S(40, "Words from Greek spell /f/ with <b>ph</b>, and are built from Greek parts: <b>photo</b> (light), <b>phone</b> (sound), <b>graph</b> (writing) (Watkins 2011: <i>bh&amacr;-</i>1, <i>bh&amacr;-</i>2, <i>gerbh-</i>).",
     [("photo", "photo", "Take a photo."), ("phone", "phone", "Answer the phone."), ("graph", "graph", "Read the graph."),
      ("telephone", "tele + phone", "The telephone rang."), ("photograph", "photo + graph", "A photograph of my dog."),
      ("alphabet", "alpha + bet", "Sing the alphabet."), ("photographer", "photo + graph + er", "The photographer smiled.")],
-    ("<i>ph</i> in <i>phone</i>, from Greek (Watkins 1985); <i>f</i> in <i>fun</i>.", [("phone", "phone", ""), ("fun", "fun", "")]),
+    ("<i>ph</i> in <i>phone</i>, from Greek (Watkins 2011); <i>f</i> in <i>fun</i>.", [("phone", "phone", ""), ("fun", "fun", "")]),
     ["tele + phone", "photo + graph", "photo + graph + er", "auto + graph", "para + graph", "micro + phone"],
     [("The", "photo + graph + er", "took our picture."), ("Pick up the", "tele + phone", "."), ("Say the", "alpha + bet", "."), ("Draw a", "graph", "of the results.")],
     [("graph + ic", "graphic"), ("micro + phone", "microphone"), ("para + graph", "paragraph"), ("f + i + sh", "fish")],
@@ -534,7 +535,7 @@ L.append(F("leg", "One root, three spellings: <b>leg</b> (<i>legend</i>), <b>lec
     [("I keep my rocks in a", "col + lect + ion", "."), ("Please", "se + lect", "a colour."), ("Who won the", "e + lect + ion", "?"), ("Neat writing is", "leg + ible", ".")],
     [("re + col + lect", "recollect"), ("neg + lect + ful", "neglectful"), ("dia + lect", "dialect"), ("log + ic", "logic")],
     ["Collect has two l&rsquo;s because the prefix <i>con-</i> became <i>col-</i> before the l of lect. Each part brings its own.",
-     "The check ends with <i>logic</i>: the same root, from Greek, spelled log (Watkins 1985)."]))
+     "The check ends with <i>logic</i>: the same root, from Greek, spelled log (Watkins 2011)."]))
 
 L.append(F("deuk", "One root, to lead, with two spellings: <b>duce</b> for the verb (<i>produce</i>) and <b>duct</b> before an ending (<i>production</i>).",
     [("produce", "Farms produce food."), ("product", "This product is new."), ("production", "The school play was a big production."), ("reduce", "Reduce your speed."),
@@ -546,7 +547,7 @@ L.append(F("deuk", "One root, to lead, with two spellings: <b>duce</b> for the v
     ["The verb drops its e before <i>-er</i> (<i>producer</i>) and takes <i>duct</i> before <i>-ion</i> (<i>production</i>).",
      "The check ends with <i>conduct</i>, a noun and a verb with one spelling: CONduct, conDUCT. The stress moves; the spelling doesn&rsquo;t."]))
 
-L.append(F("sem", "<b>*sem-</b> means one, as one, together (Watkins 1985). Its Latin spellings are <b>simil</b> (like), <b>semble</b> (together) and <b>sim</b> (<i>simple</i>); its Greek one is <b>homo</b> (the same).",
+L.append(F("sem", "<b>*sem-</b> means one, as one, together (Watkins 2011). Its Latin spellings are <b>simil</b> (like), <b>semble</b> (together) and <b>sim</b> (<i>simple</i>); its Greek one is <b>homo</b> (the same).",
     [("similar", "Your hats are similar."), ("similarity", "There is a similarity between them."), ("assemble", "Assemble the robot."), ("resemble", "You resemble your dad."),
      ("resemblance", "I see the resemblance."), ("simple", "The game is simple."), ("homophone", "<i>Two</i> and <i>too</i> are homophones."), ("assimilate", "Some prefixes assimilate to the letter after them.")],
     ("<i>as-</i> before s doubles the s: as + semble, as + simil + ate.", ["assemble", "resemble"]),
@@ -554,7 +555,7 @@ L.append(F("sem", "<b>*sem-</b> means one, as one, together (Watkins 1985). Its 
     [("Your bikes look", "simil + ar", "."), ("Let&rsquo;s", "as + semble", "the puzzle."), ("Twins", "re + semble", "each other."), ("It&rsquo;s a", "sim + ple", "recipe.")],
     [("en + semble", "ensemble"), ("simul + at(e) + ion", "simulation"), ("homo + graph", "homograph"), ("homo + nym", "homonym")],
     ["<i>Assimilate</i> names the very thing its spelling shows: <i>ad-</i> became <i>as-</i> to match the s after it.",
-     "The check ends with <i>homonym</i>: Greek <i>homo</i>, the same, with <i>nym</i>, a name (Watkins 1985). <i>Same</i>, from Old Norse, and <i>some</i>, from Old English, have no parts to build."]))
+     "The check ends with <i>homonym</i>: Greek <i>homo</i>, the same, with <i>nym</i>, a name (Watkins 2011). <i>Same</i>, from Old Norse, and <i>some</i>, from Old English, have no parts to build."]))
 
 L.append(F("med", "<b>*med-</b> means to measure, to take fitting steps. Its spellings are <b>mod</b> (a measure, a manner: <i>mode</i>, <i>accommodate</i>) and <b>med</b> (to treat: <i>medical</i>).",
     [("mode", "Put the phone in quiet mode."), ("model", "We built a model plane."), ("modern", "A modern house."), ("module", "Finish the first module."),
@@ -566,7 +567,7 @@ L.append(F("med", "<b>*med-</b> means to measure, to take fitting steps. Its spe
     ["<i>Accommodate</i> is one of the most misspelled words in English. Its sum fixes it: ac + com + mod + ate, so two c&rsquo;s and two m&rsquo;s.",
      "The check ends with <i>modular</i>: the e of <i>module</i> drops before <i>-ar</i>, as it does before <i>-ate</i>. English&rsquo;s own word from the root, <i>must</i>, has no parts to build."]))
 
-L.append(F("leuk", "<b>*leuk-</b> means light. Its Latin spellings are <b>lustr</b> (<i>illustrate</i>), <b>lumin</b> (<i>illuminate</i>), <b>luc</b> (<i>lucid</i>) and <b>lun</b> (<i>lunar</i>). Old English gave <b>light</b> (Watkins 1985).",
+L.append(F("leuk", "<b>*leuk-</b> means light. Its Latin spellings are <b>lustr</b> (<i>illustrate</i>), <b>lumin</b> (<i>illuminate</i>), <b>luc</b> (<i>lucid</i>) and <b>lun</b> (<i>lunar</i>). Old English gave <b>light</b> (Watkins 2011).",
     [("illustrate", "Illustrate your story."), ("illustration", "Look at the illustration."), ("illuminate", "Lamps illuminate the street."), ("lucid", "Give a lucid answer."),
      ("translucent", "The glass is translucent."), ("lunar", "We watched a lunar eclipse."), ("light", "Turn on the light."), ("lighten", "Lighten the colour.")],
     ("Two l&rsquo;s in both: il + lustr, il + lumin.", ["illustrate", "illuminate"]),
@@ -576,7 +577,7 @@ L.append(F("leuk", "<b>*leuk-</b> means light. Its Latin spellings are <b>lustr<
     ["In <i>illustrate</i> the prefix is <i>in-</i>, in, into, written <i>il-</i> before l; in <i>illegal</i> it means not. Two prefixes, spelled alike.",
      "The check ends with <i>lightening</i>, making lighter. <i>Lightning</i>, the flash, is the same family with no e. The <i>light</i> that means not heavy sounds the same and comes from another root."]))
 
-L.append(F("per", "<b>*per-</b> means to try, to risk. Its Latin spellings are <b>peri</b> (<i>experiment</i>, <i>experience</i>), <b>pert</b> (<i>expert</i>) and <b>peril</b>. Its Greek spelling is <b>pir</b> (<i>empirical</i>). Old English gave <b>fear</b> (Watkins 1985).",
+L.append(F("per", "<b>*per-</b> means to try, to risk. Its Latin spellings are <b>peri</b> (<i>experiment</i>, <i>experience</i>), <b>pert</b> (<i>expert</i>) and <b>peril</b>. Its Greek spelling is <b>pir</b> (<i>empirical</i>). Old English gave <b>fear</b> (Watkins 2011).",
     [("experiment", "We did an experiment with ice."), ("experimental", "The plane is experimental."), ("experience", "Camp was a good experience."),
      ("experienced", "He is an experienced pilot."), ("expert", "Ask an expert."), ("expertise", "We need her expertise."),
      ("perilous", "The path up the hill was perilous."), ("empirical", "Science needs empirical tests.")],
@@ -585,7 +586,7 @@ L.append(F("per", "<b>*per-</b> means to try, to risk. Its Latin spellings are <
     [("We set up an", "ex + peri + ment", "with magnets."), ("Ask an", "ex + pert", "."), ("Crossing the ice was", "peril + ous", "."), ("Travel is a great", "ex + peri + ence", ".")],
     [("ex + peri + ment + ation", "experimentation"), ("ex + peri + ent + ial", "experiential"), ("ex + pert + ise", "expertise"), ("fear + ful", "fearful")],
     ["<i>Experiential</i> has a t where <i>experience</i> has a c: <i>-ence</i> and <i>-ential</i>, as in <i>essence</i> and <i>essential</i>.",
-     "The check ends with <i>fearful</i>: the same root, from Old English (Watkins 1985)."]))
+     "The check ends with <i>fearful</i>: the same root, from Old English (Watkins 2011)."]))
 
 L.append(F("sign", "<b>sign</b> means a mark. Its g is silent in <i>sign</i>, <i>design</i> and <i>assign</i>, and said in <i>signal</i>, <i>signature</i> and <i>signify</i>. The spelling keeps it everywhere, so the family stays in view.",
     [("sign", "The sign says stop."), ("signal", "Wait for the signal."), ("signature", "Write your signature here."), ("design", "Design a flag."),
@@ -692,7 +693,7 @@ L.append(F("ar", "<b>art</b> means skill or craft. It comes from a root meaning 
      ("The band played in", "harmon + y", "."), ("That plant is", "art + i + fic + ial", ".")],
     [("art + ful", "artful"), ("un + arm + ed", "unarmed"), ("dis + harmon + y", "disharmony"), ("harmon + ic", "harmonic")],
     ["<i>Harmony</i> is harmon + y, not harm + ony. <i>Harm</i> is from another root (Watkins 1985).",
-     "The arm you raise and the arm in <i>army</i> come from one form of the root (Watkins 1985)."]))
+     "The arm you raise and the arm in <i>army</i> come from one form of the root (Watkins 2011)."]))
 
 L.append(F("ghend", "<b>hend</b> and <b>hens</b> mean take hold of. The verbs have <b>hend</b>. Before <i>-ion</i>, <i>-ive</i> and <i>-ible</i> the base is <b>hens</b>.",
     [("comprehend", "Read it twice to comprehend it."), ("comprehension", "The test checks reading comprehension."),

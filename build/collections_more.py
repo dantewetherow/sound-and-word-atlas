@@ -22,7 +22,7 @@ def write(OUT, door_page, X):
     body = f"""<section class="hero"><div class="wrap">
 <p class="eyebrow t-only"><a href="explorations.html">Collections</a></p>
 <h1>Wolf, woman, wife and werewolf</h1>
-<p class="lead">Old English had three everyday words for people: <i>man</i>, a person; <i>wif</i>, a woman; and <i>wer</i>, a man (Watkins 1985; Wordorigins). Each is still inside a word we use.</p>
+<p class="lead">Old English had three everyday words for people: <i>man</i>, a person; <i>wif</i>, a woman; and <i>wer</i>, a man (Watkins 2011; Wordorigins). Each is still inside a word we use.</p>
 <nav class="ph-toc" aria-label="On this page"><a href="#three">Three old words</a><a href="#woman">Woman</a><a href="#wer">Werewolf and world</a><a href="#o">The o of wolf and woman</a><a href="#fv">One and more than one</a><a href="#not">Not in the set</a></nav>
 </div></section>
 <section class="about" id="three"><div class="wrap">
@@ -37,7 +37,7 @@ def write(OUT, door_page, X):
 </div></section>
 <section class="about" id="wer"><div class="wrap">
 <h2>Werewolf and world</h2>
-<p><i>Werewolf</i> is wer + wolf: man-wolf. <i>World</i> was <i>weorold</i>, from wer and an old word for age: the life or age of man. Latin <i>vir</i>, man, is from the same root, and gives <i>virile</i> and <i>virtue</i> (Watkins 1985, <i>wi-ro-</i>).</p>
+<p><i>Werewolf</i> is wer + wolf: man-wolf. <i>World</i> was <i>weorold</i>, from wer and an old word for age: the life or age of man. Latin <i>vir</i>, man, is from the same root, and gives <i>virile</i> and <i>virtue</i> (Watkins 2011, <i>w&imacr;-ro-</i>).</p>
 {row(fig("werewolf", "were + wolf"), fig("world"), fig("wolf"))}
 </div></section>
 <section class="about" id="o"><div class="wrap">
@@ -55,8 +55,8 @@ def write(OUT, door_page, X):
 <section class="about" id="not"><div class="wrap">
 <h2>Not in the set</h2>
 <p><i>Husband</i> has neither <i>wer</i> nor <i>man</i> in it. It is <i>hus</i>, house, + <i>bonda</i>, a householder, modelled on Old Norse (Wordorigins).</p>
-<p><i>Human</i> has no <i>man</i> in it. It is from Latin <i>humanus</i> (Watkins 1985, <i>dhghem-</i>).</p>
-<p class="sub t-only srcnote">Sources: Watkins 1985, <i>wi-ro-</i>, <i>man-1</i> and <i>dhghem-</i>. Carney 1994, p. 145. <a href="https://www.wordorigins.org/big-list-entries/man-woman">Wordorigins, man, woman, wife</a> and <a href="https://wordorigins.org/big-list-entries/husband">husband</a>, both citing the Oxford English Dictionary.</p>
+<p><i>Human</i> has no <i>man</i> in it. It is from Latin <i>humanus</i> (Watkins 2011, <i>dhghem-</i>).</p>
+<p class="sub t-only srcnote">Sources: Watkins 2011, <i>w&imacr;-ro-</i>, <i>man-1</i> and <i>dhghem-</i>. Carney 1994, p. 145. <a href="https://www.wordorigins.org/big-list-entries/man-woman">Wordorigins, man, woman, wife</a> and <a href="https://wordorigins.org/big-list-entries/husband">husband</a>, both citing the Oxford English Dictionary.</p>
 </div></section>"""
     door_page("people", "Wolf, woman, wife and werewolf · Sounds and Words, Assembled",
               "A collection: the Old English words man, wif and wer, and the words they are still in.", body)

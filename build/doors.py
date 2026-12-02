@@ -448,7 +448,7 @@ def write(OUT, page, header, footer, X):
 {groups}
 <section class="about t-only"><div class="wrap prose">
 <h2>Sources</h2>
-<p>Most of the roots are reconstructed Proto-Indo-European roots, marked with an asterisk. Each family is checked against Calvert Watkins&rsquo;s <i>American Heritage Dictionary of Indo-European Roots</i> (1985; see <a href="credits.html">Credits</a>). The <a href="https://lrc.la.utexas.edu/lex">Indo-European Lexicon</a> (University of Texas at Austin) lists the English words from each root. <a href="https://www.etymonline.com">Etymonline</a> gives the history of single words. Its grouping of roots by meaning, after Carl Darling Buck&rsquo;s 1949 dictionary of synonyms, is at <a href="https://lrc.la.utexas.edu/lex/semantic">Indo-European Lexicon: semantic fields</a>.</p>
+<p>Most of the roots are reconstructed Proto-Indo-European roots, marked with an asterisk. Each family is checked against Calvert Watkins&rsquo;s <i>American Heritage Dictionary of Indo-European Roots</i> (3rd edition, 2011; see <a href="credits.html">Credits</a>). The <a href="https://lrc.la.utexas.edu/lex">Indo-European Lexicon</a> (University of Texas at Austin) lists the English words from each root. <a href="https://www.etymonline.com">Etymonline</a> gives the history of single words. Its grouping of roots by meaning, after Carl Darling Buck&rsquo;s 1949 dictionary of synonyms, is at <a href="https://lrc.la.utexas.edu/lex/semantic">Indo-European Lexicon: semantic fields</a>.</p>
 </div></section>""")
 
     # Instructions and Explanations: teachers' doors, leading to the pages that are already here.

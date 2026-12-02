@@ -647,7 +647,7 @@ def educ_deck():
 <p class="q" data-s="2"><b>duct</b>, and its partner <b>duce</b>: <b>lead</b>.</p>""",
             "Latin <i>d&umacr;cere</i>, to lead, and <i>ductus</i>, a leading (Merriam-Webster). English verbs have duce and their "
             "nouns duct. The root is <i>*deuk-</i>, to lead. Old English words from it gave <i>tug</i> "
-            "and <i>tow</i> (Watkins 1985).", steps=2)
+            "and <i>tow</i> (Watkins 2011).", steps=2)
 
     def felt(head, rows, says, note):
         cells = "".join(f'<div data-s="{k + 1}"><span class="w">{w}</span><span class="g">{g}</span></div>' for k, (w, g) in enumerate(rows))
@@ -796,7 +796,7 @@ def leg_deck():
                                                                       ("dialogue", "talk between people"), ("prologue", "words before the story")],
          "In Greek, <b>legein</b> also means <b>say</b>.",
          "Greek <i>leg&omacr;</i>: I gather, I count, I say (Wiktionary). Greek gave "
-         "<i>logos</i>, speech, word, reason (Watkins 1985): lex, log, logue. <i>Dialogue</i> and <i>prologue</i> are set in type: the "
+         "<i>logos</i>, speech, word, reason (Watkins 2011): lex, log, logue. <i>Dialogue</i> and <i>prologue</i> are set in type: the "
          "site has no checked marks for -logue yet.")
 
     roads = [("gather, choose", "the root", ["col<b>lect</b>", "se<b>lect</b>", "e<b>lect</b>"]),
@@ -1172,7 +1172,7 @@ def protect_deck():
     rows2("An old word for cover", [("*(s)teg-", "to cover, often with a roof"), ("Latin <b>tegere</b>", "to cover"),
                                     ("Latin <b>tectus</b>", "covered: the part in <i>protect</i>")],
           "<b>tect</b> means <b>covered</b>.",
-          "The root is <i>*(s)teg-</i>, to cover (Watkins 1985). English has words from it by "
+          "The root is <i>*(s)teg-</i>, to cover (Watkins 2011). English has words from it by "
           "other routes: <i>thatch</i> and <i>deck</i> (Germanic), <i>tile</i> and <i>toga</i> (Latin), <i>stegosaurus</i> "
           "(Greek <i>stegos</i>, a roof). They are on the <a href=\"../roots/steg.html\">*(s)teg- page</a>. This study stays with tect.")
 
@@ -1281,7 +1281,7 @@ def protect_deck():
     D.slide("Build detect", f"""<h2 class="head">Take the cover off</h2>
 {join(["de", "tect"], ["off, away", "covered"], word("detect", 150), 1,
       "From the end: the cover taken <b>off</b>. To detect is to find out.")}""",
-            "Word sum: de + tect &rarr; <i>detect</i>. Watkins 1985 lists <i>detect</i> under Latin <i>tegere</i>, to cover. "
+            "Word sum: de + tect &rarr; <i>detect</i>. Watkins 2011 lists <i>detect</i> under Latin <i>tegere</i>, to cover. "
             "A detective&rsquo;s job is finding out.", steps=4)
 
     D.slide("The detect words", f"""<h2 class="head">The same endings on <b class="r">detect</b></h2>
@@ -1826,7 +1826,7 @@ def spek_deck():
     D.slide("An old word for look", f"""<h2 class="head">An old word for look</h2>
 <div class="felt" style="grid-template-columns:1fr">{cells}</div>
 <p class="q" data-s="4"><b>spec</b> means <b>look</b>.</p>""",
-            "The root is <i>*spek-</i>, to observe (Watkins 1985). Watkins gives Latin <i>speci&emacr;s</i> as a seeing, a sight, "
+            "The root is <i>*spek-</i>, to observe (Watkins 2011). Watkins gives Latin <i>speci&emacr;s</i> as a seeing, a sight, "
             "a form. Etymonline gives it also as a particular kind.", steps=4)
 
     D.slide("Species", f"""<h2 class="head">Species</h2>
@@ -1892,7 +1892,7 @@ def spek_deck():
 <p class="lede" data-s="1">A spectacle is a thing to look at. A spectator looks.</p>
 <p class="lede" data-s="2">A telescope looks far. A microscope looks at small things.</p>
 <p class="q" data-s="3">In Greek, the p and k swap places: <b>spec</b>, <b>scope</b>.</p>""",
-            "<i>Scope</i> comes from the same root through Greek <i>skopein</i>, to see (Watkins 1985). Say spec and scope and listen for the "
+            "<i>Scope</i> comes from the same root through Greek <i>skopein</i>, to see (Watkins 2011). Say spec and scope and listen for the "
             "p and the k changing places. <i>Tele</i> is far and <i>micro</i> is small.", steps=3)
 
     D.slide("Spy and spice", f"""<h2 class="head">spy and spice</h2>
@@ -1900,7 +1900,7 @@ def spek_deck():
 <p class="lede" data-s="1">A spy looks without being seen.</p>
 <p class="lede" data-s="2">Spice comes from species: a kind.</p>
 <p class="q" data-s="3">Both words came to English through French.</p>""",
-            "<i>Spy</i> is Old French <i>espier</i>, from a Germanic word (Watkins 1985). <i>Spice</i> is Old French "
+            "<i>Spy</i> is Old French <i>espier</i>, from a Germanic word (Watkins 2011). <i>Spice</i> is Old French "
             "<i>espice</i>, from Late Latin <i>speci&emacr;s</i> (Wiktionary, <i>spice</i>). Neither keeps the spelling spec, so a "
             "learner needs to be shown the link.", steps=3)
 

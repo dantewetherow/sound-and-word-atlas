@@ -34,10 +34,21 @@ def etym(word, slug):
 
 # Where each part's history is stated (30 November 2026). Watkins 1985 by entry; a part not here makes no claim about
 # its history, or takes its family's entry (R["watkins"]) when it is one of the root's own spellings, unless ROOT_SRC names more.
-WATKINS = "Watkins 1985"
+WATKINS = "Watkins 2011"
+# 2 December 2026: the citations moved to the third edition (2011), as printed in the online appendix of the American
+# Heritage Dictionary, checked entry by entry that day. REN gives the entries whose names changed; OLD_ONLY are
+# entries the online appendix doesn't have, which stay cited to the 1985 edition.
+W_REN = {"leg-1": "leg-", "aug-1": "aug-", "per-4": "per-3", "gena-": "gen&schwa;-", "gno-": "gn&omacr;-", "kae-id-": "ka&schwa;-id-",
+         "pel-3": "pel-2", "dhe-1": "dh&emacr;-", "op-1": "op-", "wi-ro-": "w&imacr;-ro-", "ghel-": "ghel-2", "sta-": "st&amacr;-"}
+W_OLD_ONLY = {"merph-", "kormo-", "sme-", "stak-"}
+AHD_URL = "https://ahdictionary.com/word/indoeurop.html"
 def W(entries):
-    """'leg-1' or 'ne; en' as a citation: Watkins 1985, *leg-1*; *ne*, *en*."""
-    return WATKINS + ", " + "; ".join(re.sub(r"(\d)$", r"</i>\1<i>", f"<i>{e.strip()}") + "</i>" for e in entries.split(";")).replace("<i></i>", "")
+    """'leg-1' or 'ne; en' as a citation: Watkins 2011, *leg-*; *ne*, *en*. An entry not in the 2011 appendix: Watkins 1985."""
+    es = [e.strip() for e in entries.split(";")]
+    fmt = lambda e: re.sub(r"(\d)$", r"</i>\1<i>", f"<i>{W_REN.get(e, e)}") + "</i>"
+    new = [fmt(e) for e in es if e not in W_OLD_ONLY]; old = [fmt(e) for e in es if e in W_OLD_ONLY]
+    parts = ([WATKINS + ", " + "; ".join(new)] if new else []) + (["Watkins 1985, " + "; ".join(old)] if old else [])
+    return "; ".join(parts).replace("<i></i>", "")
 PART_SRC = {
     "col-": "kom",
     "e-": "eghs",
@@ -95,8 +106,14 @@ PART_SRC = {
     "-s": "Wikipedia, <i>Adverbial genitive</i>; Wiktionary, <i>perhaps</i>",
 }
 def WSRC(entry, note=""):
-    """Watkins 1985 as an item in a family's sources list."""
-    return ("Calvert Watkins, ed., <i>The American Heritage Dictionary of Indo-European Roots</i> (Houghton Mifflin, 1985), " + re.sub(r"(\d)$", r"</i>\1", f"<i>{entry}") + ("" if entry[-1].isdigit() else "</i>") + f"{note}", "../credits.html")
+    """Watkins as an item in a family's sources list: the 2011 edition, linked to the online appendix, or the 1985
+    edition for an entry the appendix doesn't have."""
+    if entry in W_OLD_ONLY:
+        return ("Calvert Watkins, ed., <i>The American Heritage Dictionary of Indo-European Roots</i> (Houghton Mifflin, 1985), "
+                + f"<i>{entry}</i>{note}. Not in the 2011 edition&rsquo;s online appendix", "../credits.html")
+    e = W_REN.get(entry, entry)
+    return ("Calvert Watkins, <i>The American Heritage Dictionary of Indo-European Roots</i>, 3rd ed. (Houghton Mifflin Harcourt, 2011), "
+            + re.sub(r"(\d)$", r"</i>\1", f"<i>{e}") + ("" if e[-1].isdigit() else "</i>") + f"{note}", AHD_URL)
 ROOT_SRC = {             # a root spelling whose gloss draws on more than its family's Watkins entry
     "leg": W("leg-1") + "; Wiktionary, <i>leg&omacr;</i>",
     "lect": W("leg-1") + "; <i>Oxford Latin Dictionary</i>, <i>leg&omacr;</i>",
@@ -156,7 +173,7 @@ CLUSTERS = [
          [("elegant", ["e-", "leg", "-ant"], "chosen with care, graceful")],
      ]},
     {"key": "lect", "label": "lect", "spells": ["lect"], "head": "gathered, chosen, read",
-     "road": "Latin <i>lectus</i>, the past form of <i>legere</i> (<i>Oxford Latin Dictionary</i>). <i>Dialect</i> and <i>eclectic</i> come from Greek <i>legein</i> (Watkins 1985)",
+     "road": "Latin <i>lectus</i>, the past form of <i>legere</i> (<i>Oxford Latin Dictionary</i>). <i>Dialect</i> and <i>eclectic</i> come from Greek <i>legein</i> (Watkins 2011)",
      "note": "In this family, <i>-ion</i>, <i>-ive</i> and <i>-or</i> follow lect: <i>collection</i>, <i>selective</i>, <i>elector</i>.",
      "groups": [
          [("collect", ["col-", "lect"], "gather together"), ("collection", ["col-", "lect", "-ion"], "things gathered together"),
@@ -189,7 +206,7 @@ CLUSTERS = [
          [("elite", None, "the chosen few", "lite")],
      ]},
     {"key": "log", "label": "log", "spells": ["log"], "head": "word, reason, account",
-     "road": "Greek <i>logos</i>, speech, word, reason, from the same root as <i>legein</i>, to gather, to speak (Watkins 1985)",
+     "road": "Greek <i>logos</i>, speech, word, reason, from the same root as <i>legein</i>, to gather, to speak (Watkins 2011)",
      "note": "The -y of these words is not the -y of <a href=\"hap.html\"><i>happy</i></a>. Here it marks a study, an art or a quality.",
      "groups": [
          [("logic", ["log", "-ic"], "reasoning that holds together"), ("logical", ["log", "-ic", "-al"], "following reason"),
@@ -203,14 +220,14 @@ CLUSTERS = [
           ("technology", ["techno", "log", "-y"], "the study and use of tools and skills")],
      ]},
     {"key": "logue", "label": "logue", "spells": ["logue"], "head": "word, talk",
-     "road": "Greek <i>logos</i>, speech, word (Watkins 1985). Canadian spelling keeps the -ue of these words",
+     "road": "Greek <i>logos</i>, speech, word (Watkins 2011). Canadian spelling keeps the -ue of these words",
      "groups": [
          [("dialogue", ["dia-", "logue"], "talk between people"), ("monologue", ["mono-", "logue"], "talk by one person"),
           ("prologue", ["pro-", "logue"], "words before the story"), ("epilogue", ["epi-", "logue"], "words after the story"),
           ("catalogue", ["cata-", "logue"], "a list of things"), ("analogue", ["ana-", "logue"], "something that is like another")],
      ]},
     {"key": "lex", "label": "lex", "spells": ["lex"], "head": "word, speech",
-     "road": "Greek <i>legein</i>, to speak. Watkins 1985 lists <i>lexicon</i> and <i>dyslexia</i> under it",
+     "road": "Greek <i>legein</i>, to speak. Watkins 2011 lists <i>lexicon</i> and <i>dyslexia</i> under it",
      "groups": [
          [("lexicon", ["lex", "-ic", "-on"], "the words of a language"), ("lexical", ["lex", "-ic", "-al"], "to do with words"),
           ("dyslexia", ["dys-", "lex", "-ia"], "a lasting difficulty with reading and spelling words")],
@@ -410,10 +427,10 @@ LEG = {
     "slug": "leg", "root": "*leg-", "gloss": "to gather, to collect", "kind": "a root family",
     "h1_s": "*leg- means &lsquo;gather&rsquo;",
     "lead": "A Proto-Indo-European root meaning to collect. Its Latin verb, <i>legere</i>, meant to gather, to choose and to read. "
-            "Its Greek verb, <i>legein</i>, meant to gather and to speak (Watkins 1985). English has words from both. "
+            "Its Greek verb, <i>legein</i>, meant to gather and to speak (Watkins 2011). English has words from both. "
             "The name of this notation, <i>legomorphic</i>, is one of them. <a href=\"#lego-h\">How Latin and Greek poets used leg&omacr;</a>.",
     "watkins": "leg-1",
-    "cite": "Forms and meanings in the headings: Watkins 1985, <i>leg-</i>1, except where another source is named.",
+    "cite": "Forms and meanings in the headings: Watkins 2011, <i>leg-</i>, except where another source is named.",
     "drawn": ("legomorphic", "legomorphic, marked: leg + o + morph + ic"),
     "sources": [WSRC("leg-1", ": the root, its Latin and Greek verbs, the law branch"),
                 ("Etymonline, *leg-", "https://www.etymonline.com/word/%2Aleg-"),
@@ -451,7 +468,7 @@ LEG = {
     "roads": ROADS, "clusters": CLUSTERS, "debated": LEG_DEBATED, "parts": PARTS, "root_parts": ROOT_PARTS,
     "students": ["collect", "select", "elect", "lesson", "legend", "logic", "dialogue"],
     "s_lead": "These words come from one old word that meant <i>gather</i>.",
-    "uc": "the headings and notes were checked against Watkins 1985, <i>leg-</i>1, on 30 November 2026. Details that his entry "
+    "uc": "the headings and notes were checked against Watkins 2011, <i>leg-</i>, on 30 November 2026. Details that his entry "
           "does not give are cited to the source named beside them. Each word&rsquo;s own history is in its Etymonline entry. "
           "The words Watkins and Etymonline mark as uncertain (the law branch, and <i>legume</i>) are under Marginal or debated. "
           "Next: draw each word in the notation once its marking is ruled.",
@@ -464,7 +481,7 @@ LEG = {
 HAP = {
     "slug": "hap", "root": "hap", "gloss": "chance, luck", "kind": "a base family",
     "h1_s": "hap means &lsquo;luck&rsquo;",
-    "lead": "Chance, luck. English took <i>hap</i> from Old Norse <i>happ</i> around 1200. It&rsquo;s rarely said on its own now, but it is still in <i>happy</i>, <i>happen</i> and <i>mishap</i>. The Indo-European Lexicon and Watkins 1985 trace it to a root <i>*kob-</i>; Watkins glosses it to suit, to fit, to succeed. Its spelling shows how it joins: <b>happ</b> "
+    "lead": "Chance, luck. English took <i>hap</i> from Old Norse <i>happ</i> around 1200. It&rsquo;s rarely said on its own now, but it is still in <i>happy</i>, <i>happen</i> and <i>mishap</i>. The Indo-European Lexicon and Watkins 2011 trace it to a root <i>*kob-</i>; Watkins glosses it to suit, to fit, to succeed. Its spelling shows how it joins: <b>happ</b> "
             "before a vowel, <b>hap</b> everywhere else.",
     "drawn": ("happy", "happy, marked: happ + y"),
     "sources": [WSRC("kob-", ": Old Norse <i>happ</i>, chance, good luck"),
@@ -603,7 +620,7 @@ DEUK_CLUSTERS = [
      ]},
     {"key": "duc", "label": "duc", "spells": ["duc"], "head": "bring up",
      "road": "Latin <i>&emacr;duc&amacr;re</i>, to lead out, to bring up",
-     "note": "<i>Educate</i> and <i>educe</i> share their parts: e + duc + ate and e + duce. Watkins 1985 lists both under the root.",
+     "note": "<i>Educate</i> and <i>educe</i> share their parts: e + duc + ate and e + duce. Watkins 2011 lists both under the root.",
      "groups": [
          [("educate", ["e-", "duc", "-ate"], "bring up, teach"), ("education", ["e-", "duc", "-at(e)", "-ion"], "the bringing up and teaching of the young"),
           ("educator", ["e-", "duc", "-at(e)", "-or"], "one who teaches"),
@@ -658,10 +675,10 @@ DEUK = {
     "h1_s": "*deuk- means &lsquo;lead&rsquo;",
     "lead": "A Proto-Indo-European root meaning to lead. Latin has <i>d&umacr;cere</i>, to lead, and English has many words "
             "built on it with a prefix: <i>produce</i>, <i>reduce</i>, <i>introduce</i>, <i>conduct</i>. Old English had words "
-            "from the same root, the sources of <i>tug</i> and <i>tow</i> (Watkins 1985). The family shows why <i>reduce</i> "
+            "from the same root, the sources of <i>tug</i> and <i>tow</i> (Watkins 2011). The family shows why <i>reduce</i> "
             "makes <i>reduction</i>, and how stress tells <i>proDUCE</i> from <i>PROduce</i>.",
     "watkins": "deuk-",
-    "cite": "Forms and meanings in the headings: Watkins 1985, <i>deuk-</i>, except where another source is named.",
+    "cite": "Forms and meanings in the headings: Watkins 2011, <i>deuk-</i>, except where another source is named.",
     "drawn": ("duct", "duct, marked"),
     "sources": [WSRC("deuk-"),
                 ("Watkins 1985, Table of Indo-European Sound Correspondences: Latin initial d beside Old English initial t", "../credits.html"),
@@ -698,7 +715,7 @@ DEUK = {
     ],
     "students": ["produce", "product", "reduce", "conduct", "educate", "duct", "tug"],
     "s_lead": "These words come from one old word that meant <i>lead</i> or <i>pull</i>.",
-    "uc": "the headings and notes were checked against Watkins 1985, <i>deuk-</i>, on 30 November 2026, with the other sources named beside them. "
+    "uc": "the headings and notes were checked against Watkins 2011, <i>deuk-</i>, on 30 November 2026, with the other sources named beside them. "
           "Watkins lists every word here, or the word it is made from, except <i>conduit</i>, which Merriam-Webster traces to <i>cond&umacr;cere</i>. "
           "The weak vowel took its mark, &#601;, on 21 November 2026. Next: decide whether stress needs a mark.",
     "label": "Root family: *deuk-",
@@ -790,9 +807,9 @@ SEM = {
     "h1_s": "*sem- means &lsquo;one&rsquo; or &lsquo;same&rsquo;",
     "lead": "A Proto-Indo-European root meaning one; as one, together. Latin has <i>similis</i>, like, and <i>simul</i>, at the "
             "same time. Greek has <i>homos</i>, same. <i>Some</i> comes from Old English, and <i>same</i> and <i>seem</i> from "
-            "Old Norse (Watkins 1985). The family shows a spelling pattern: <i>assimilate</i> means to make like, and its double s is a prefix made like the next sound.",
+            "Old Norse (Watkins 2011). The family shows a spelling pattern: <i>assimilate</i> means to make like, and its double s is a prefix made like the next sound.",
     "watkins": "sem-1",
-    "cite": "Forms and meanings in the headings: Watkins 1985, <i>sem-</i>1, except where another source is named.",
+    "cite": "Forms and meanings in the headings: Watkins 2011, <i>sem-</i>1, except where another source is named.",
     "drawn": ("same", "same, marked"),
     "sources": [WSRC("sem-1"), WSRC("pel-3", ": <i>-plo-</i>, -fold, in <i>simplus</i>"),
                 ("Indo-European Lexicon, sem- (Linguistics Research Center, University of Texas at Austin), which follows Pokorny: the list this family is drawn from", "https://lrc.la.utexas.edu/lex/master/1686"),
@@ -832,7 +849,7 @@ SEM = {
     "uc": "the word list follows the Indo-European Lexicon, which follows Pokorny. It was checked on 10 November 2026 against Etymonline&rsquo;s list for the root, read in a copy of that dictionary. That list has <i>simulate</i>, <i>simulation</i>, "
           "<i>homophone</i> and <i>homonym</i>. <i>Simile</i> and <i>homograph</i> are in neither list and are here as "
           "plain kin of <i>similar</i> and <i>homophone</i>. On 30 November 2026 the headings and notes were checked against "
-          "Watkins 1985, <i>sem-</i>1. He gives <i>same</i> and <i>seem</i> as Old Norse, so the page no longer calls them inherited. "
+          "Watkins 2011, <i>sem-</i>1. He gives <i>same</i> and <i>seem</i> as Old Norse, so the page no longer calls them inherited. "
           "Next: decide whether the path needs a step for prefixes that change to match.",
     "label": "Root family: *sem-",
     "desc": "The root *sem-, one or same, and its family: similar, simple, single, assemble, resemble and same, with a lesson on assimilation: why assimilate, collect and accommodate double at the front.",
@@ -878,12 +895,12 @@ MED_CLUSTERS = [
          [("meditate", None, "think over", "med")],
      ]},
     {"key": "french", "label": "mould", "spells": ["mould"], "head": "a shape to measure by",
-     "road": "From Latin <i>modus</i>: Watkins 1985 lists <i>mold</i> under it",
+     "road": "From Latin <i>modus</i>: Watkins 2011 lists <i>mold</i> under it",
      "groups": [[("mould", None, "a hollow shape that gives its form to what is poured in; <i>mold</i> in American spelling", "mould")]],
     },
     {"key": "germanic", "label": "mete, must", "spells": ["mete", "must"], "head": "measure; be permitted: from Old English",
      "road": "Old English <i>metan</i>, to measure, and, possibly, <i>m&omacr;tan</i>, to have occasion, to be permitted or obliged",
-     "note": "<i>Must</i> is on the path as an <a href=\"../constructions.html\">operator</a>. Watkins 1985 links it to this root "
+     "note": "<i>Must</i> is on the path as an <a href=\"../constructions.html\">operator</a>. Watkins 2011 links it to this root "
              "only as possible, through Old English <i>m&omacr;tan</i>.",
      "groups": [[("mete", None, "measure out, as in <i>mete out</i>", "mete"), ("must", None, "have to", "must")]],
     },
@@ -904,9 +921,9 @@ MED = {
     "h1_s": "*med- means &lsquo;measure&rsquo;",
     "lead": "A Proto-Indo-European root meaning to take appropriate measures. Latin has <i>modus</i>, measure, manner; "
             "<i>med&emacr;r&imacr;</i>, to heal; and <i>medit&amacr;r&imacr;</i>, to think about. Old English has <i>metan</i>, to measure, "
-            "the source of <i>mete</i> (Watkins 1985). <i>Accommodate</i>, a word many people find hard to spell, is in this family. Its parts explain its spelling.",
+            "the source of <i>mete</i> (Watkins 2011). <i>Accommodate</i>, a word many people find hard to spell, is in this family. Its parts explain its spelling.",
     "watkins": "med-",
-    "cite": "Forms and meanings in the headings: Watkins 1985, <i>med-</i>, except where another source is named.",
+    "cite": "Forms and meanings in the headings: Watkins 2011, <i>med-</i>, except where another source is named.",
     "drawn": ("mode", "mode, marked"),
     "sources": [WSRC("med-"),
                 ("Indo-European Lexicon, med- (Linguistics Research Center, University of Texas at Austin), which follows Pokorny: the list this family is drawn from", "https://lrc.la.utexas.edu/lex/master/1238"),
@@ -927,7 +944,7 @@ MED = {
     "students": ["mode", "model", "modern", "medicine", "remedy", "must", "accommodate"],
     "s_lead": "These words come from one old word that meant <i>measure</i>.",
     "uc": "the word list follows the Indo-European Lexicon, which follows Pokorny. It was checked on 10 November 2026 against Etymonline&rsquo;s list for the root. "
-          "On 30 November 2026 the headings were checked against Watkins 1985, <i>med-</i>, who gives <i>must</i> only as possibly from the root.",
+          "On 30 November 2026 the headings were checked against Watkins 2011, <i>med-</i>, who gives <i>must</i> only as possibly from the root.",
     "label": "Root family: *med-",
     "desc": "The root *med-, to take the right measure, and its family: mode, model, modern, medicine, must and accommodate, with why accommodate has two c's and two m's.",
 }
@@ -945,12 +962,12 @@ LEUK_ROADS = [
     ("Latin <i>l&umacr;men</i>", "light", [("lumin", "lumen, lumin")]),
     ("Latin <i>l&umacr;x</i>, <i>l&umacr;c&emacr;re</i>", "light; to shine", [("luc", "luc, lux")]),
     ("Latin <i>l&umacr;na</i>", "the moon", [("lun", "lun")]),
-    ("Greek <i>leukos</i> (Etymonline)", "white, bright", [("greek", "leuk")]),
+    ("Greek <i>leukos</i> (Watkins 2011)", "clear, white", [("greek", "leuk")]),
     ("Old English <i>l&emacr;oht</i>, from Germanic", "light", [("germanic", "light")]),
 ]
 LEUK_CLUSTERS = [
     {"key": "lustr", "label": "lustr, lustre", "spells": ["lustr", "lustre"], "head": "make bright; a shine",
-     "road": "Latin <i>l&umacr;str&amacr;re</i>, to purify, to illuminate (Watkins 1985). Latin <i>ill&umacr;str&amacr;re</i> is <i>in-</i> + <i>l&umacr;str&amacr;re</i> (Etymonline, <i>illustrate</i>)",
+     "road": "Latin <i>l&umacr;str&amacr;re</i>, to purify, to illuminate (Watkins 2011). Latin <i>ill&umacr;str&amacr;re</i> is <i>in-</i> + <i>l&umacr;str&amacr;re</i> (Etymonline, <i>illustrate</i>)",
      "groups": [
          [("illustrate", ["il-", "lustr", "-ate"], "throw light on: make clear, by an example or a picture"),
           ("illustration", ["il-", "lustr", "-at(e)", "-ion"], "an example or a picture that makes something clear"),
@@ -982,7 +999,7 @@ LEUK_CLUSTERS = [
      "road": "Latin <i>l&umacr;na</i>, the moon",
      "groups": [[("lune", ["lune"], "a crescent, the shape of a new moon"), ("lunar", ["lun(e)", "-ar"], "having to do with the moon")]]},
     {"key": "greek", "label": "leuk", "spells": ["leuk", "leuko"], "head": "white, bright",
-     "road": "Greek <i>leukos</i>, white, bright (Etymonline, <i>*leuk-</i>). Watkins 1985 does not list it under this root",
+     "road": "Greek <i>leukos</i>, clear, white (Watkins 2011, <i>leuk-</i>; Etymonline). The 1985 edition did not list it under this root",
      "groups": [
          [("leukemia", ["leuk", "-emia"], "a cancer of the blood, named for its white cells; <i>leukaemia</i> in British spelling"),
           ("leukocyte", ["leuko", "cyte"], "a white blood cell")],
@@ -1019,7 +1036,7 @@ ROOT_PARTS.update({
 })
 LEUK_DEBATED = {"lead": DEBATED_LEAD, "clusters": [
     {"key": "lynx", "label": "lynx", "spells": ["lynx"], "head": "a wild cat", "road": "Greek <i>lunx</i>, lynx",
-     "why": "Watkins 1985 says some attribute Greek <i>lunx</i> to this root, as if named for its shining eyes, but that it is more likely of obscure origin. The Indo-European Lexicon lists it with the root. Etymonline gives the link only as probable.",
+     "why": "Watkins 2011 says some attribute Greek <i>lunx</i> to this root, as if named for its shining eyes, but that it is more likely of obscure origin. The Indo-European Lexicon lists it with the root. Etymonline gives the link only as probable.",
      "groups": [[("lynx", None, "a wild cat with sharp eyes", "lynx")]]},
 ]}
 LEUK = {
@@ -1027,9 +1044,9 @@ LEUK = {
     "h1_s": "*leuk- means &lsquo;light&rsquo;",
     "lead": "A Proto-Indo-European root meaning light, brightness. Latin has <i>l&umacr;x</i>, light; <i>l&umacr;c&emacr;re</i>, to shine; "
             "<i>l&umacr;men</i>, light; <i>l&umacr;na</i>, the moon; and <i>l&umacr;str&amacr;re</i>, to purify, to illuminate. "
-            "Old English has <i>l&emacr;oht</i>, light (Watkins 1985). <i>Illustrate</i> is in this family: to put light on a thing, by an example or a picture.",
+            "Old English has <i>l&emacr;oht</i>, light (Watkins 2011). <i>Illustrate</i> is in this family: to put light on a thing, by an example or a picture.",
     "watkins": "leuk-",
-    "cite": "Forms and meanings in the headings: Watkins 1985, <i>leuk-</i>, except where another source is named.",
+    "cite": "Forms and meanings in the headings: Watkins 2011, <i>leuk-</i>, except where another source is named.",
     "drawn": ("illustrate", "illustrate, marked: il + lustr + ate"),
     "sources": [WSRC("leuk-"),
                 ("Indo-European Lexicon, leuk- (Linguistics Research Center, University of Texas at Austin), which follows Pokorny: the list this family is drawn from", "https://lrc.la.utexas.edu/lex/master/1197"),
@@ -1043,7 +1060,7 @@ LEUK = {
          ["<i>Illustrate</i> has two l&rsquo;s because each part brings one: il + lustr + ate, il + lumin + ate. The prefix "
           "is <i>in-</i>, spelled <i>il-</i> before l, as in <i>illegal</i>.",
           "Here <i>in-</i> means in, into: to put light into a thing. In <i>illegal</i> it means not. They are two Latin "
-          "prefixes spelled alike (Watkins 1985, <i>en</i> and <i>ne</i>), and both are spelled <i>il-</i> before l. <i>Pellucid</i> does the same with "
+          "prefixes spelled alike (Watkins 2011, <i>en</i> and <i>ne</i>), and both are spelled <i>il-</i> before l. <i>Pellucid</i> does the same with "
           "<i>per-</i>, through: pel + luc + id.",
           "More on prefixes that change to match is with <a href=\"sem.html#front-h\"><i>assimilate</i></a>."], []),
         ("lux", "The c inside lux",
@@ -1060,8 +1077,9 @@ LEUK = {
     ],
     "students": ["light", "lighten", "lunar", "lucid", "translucent", "illuminate", "illustrate", "illustration"],
     "s_lead": "These words come from one old word that meant <i>light</i>.",
-    "uc": "the headings and notes were checked against Watkins 1985, <i>leuk-</i>, on 30 November 2026, with the other sources named beside them. "
-          "Watkins 1985 does not list Greek <i>leukos</i> under the root; Etymonline does. <i>Lynx</i> is under Marginal or debated.",
+    "uc": "the headings and notes were checked against Watkins 2011, <i>leuk-</i>, on 30 November 2026, with the other sources named beside them. "
+          "Watkins 2011 lists Greek <i>leukos</i> under the root, as Etymonline does; the 1985 edition did not. <i>Lynx</i> is under Marginal or debated, "
+          "and Watkins 2011 still calls it more likely of obscure origin.",
     "label": "Root family: *leuk-",
     "desc": "The root *leuk-, light, and its family: illustrate, illuminate, lucid, translucent, lunar and light, with why illustrate has two l's and lucid has a c.",
 }
@@ -1101,7 +1119,7 @@ PER_CLUSTERS = [
      ]},
     {"key": "peril", "label": "peril, parl", "spells": ["peril", "parl"], "head": "a trial; a danger",
      "road": "Latin <i>per&imacr;culum</i>, a trial, a danger",
-     "note": "Watkins 1985 lists <i>parlous</i> with <i>peril</i> under <i>per&imacr;culum</i>. It means risky, as in a parlous state of affairs.",
+     "note": "Watkins 2011 lists <i>parlous</i> with <i>peril</i> under <i>per&imacr;culum</i>. It means risky, as in a parlous state of affairs.",
      "groups": [
          [("peril", None, "danger", "peril"), ("perilous", ["peril", "-ous"], "full of danger"),
           ("parlous", None, "risky, dangerous", "parl")],
@@ -1172,7 +1190,7 @@ def _swalk():
     return (SWALK_CSS + '<div class="swalk">' + "".join(rows) + '</div><p class="pwkey">Large and red: the main stress. '
             'Middle: a lighter stress. Small and grey: weak, where the vowel is said quickly, often as the sound in the a of <i>about</i>.</p>')
 PER_TIME = ('<ol class="ptime">'
-    '<li><b>Proto-Indo-European <i>*per-</i></b>to try, to risk (Watkins 1985)</li>'
+    '<li><b>Proto-Indo-European <i>*per-</i></b>to try, to risk (Watkins 2011)</li>'
     '<li><b>Latin <i>exper&imacr;r&imacr;</i>, to try</b>Three words from one verb. <i>Exper&imacr;mentum</i>, an attempt, an experiment; '
     '<i>experientia</i>, a trial, a proof, experience; <i>expertus</i>, tried (Wiktionary; Lewis and Short)</li>'
     '<li><b>Middle English</b><i>Experiment</i> and <i>experience</i> both come through Old French (Wiktionary). '
@@ -1185,10 +1203,10 @@ PER = {
     "h1_s": "*per- means &lsquo;try&rsquo; or &lsquo;risk&rsquo;",
     "lead": "A Proto-Indo-European root meaning to try, to risk. Latin has <i>exper&imacr;r&imacr;</i>, to try, to learn by trying, "
             "and <i>per&imacr;culum</i>, a trial, a danger. Greek has <i>peira</i>, a trial. Old English has <i>f&aelig;r</i>, danger, "
-            "the source of <i>fear</i> (Watkins 1985). Two words in the family, <i>experiment</i> and <i>experience</i>, have the same "
+            "the source of <i>fear</i> (Watkins 2011). Two words in the family, <i>experiment</i> and <i>experience</i>, have the same "
             "letters up to the i and different sounds for the e. This page explains both.",
     "watkins": "per-4",
-    "cite": "Forms and meanings in the headings: Watkins 1985, <i>per-</i>4, except where another source is named.",
+    "cite": "Forms and meanings in the headings: Watkins 2011, <i>per-</i>3, except where another source is named.",
     "drawn": ("experience", "experience, marked: ex + peri + ence, with the vault that makes the e long"),
     "sources": [WSRC("per-4"),
                 ("Wiktionary, Latin <i>experior</i>: ex- + <i>*perior</i>, try; fourth conjugation", "https://en.wiktionary.com/wiki/experior"),
@@ -1241,9 +1259,9 @@ PER = {
           "<i>essential</i>, <i>confidence</i> and <i>confidential</i>. Latin <i>experientia</i> has a t (Wiktionary). English <i>experience</i> has a c, and <i>experiential</i> keeps the t. There the t spells sh before <i>-ial</i>, as it does in <i>notation</i>."],
          [], _swalk()),
         ("sounds", "One spelling, three sounds",
-         ["In the words from Latin the root is always spelled <i>per</i> (Watkins 1985), and its e spells three sounds. <i>Per</i> is closed and "
+         ["In the words from Latin the root is always spelled <i>per</i> (Watkins 2011), and its e spells three sounds. <i>Per</i> is closed and "
           "short in <i>experiment</i> and <i>peril</i>, open and long in <i>experience</i>, and an r unit in <i>expert</i>, as in "
-          "<i>her</i>. The words from Greek do the same with their i (Watkins 1985): open and long in <i>pirate</i>, closed and short in "
+          "<i>her</i>. The words from Greek do the same with their i (Watkins 2011): open and long in <i>pirate</i>, closed and short in "
           "<i>empirical</i>. Which syllable is stressed decides which sound the letter spells."],
          [("experiment", "per: short"), ("experience", "pe: long"), ("expert", "per: an r unit"), ("peril", "per: short"),
           ("pirate", "pi: long"), ("empirical", "pir: short")]),
@@ -1263,7 +1281,7 @@ PER = {
                 "In <b>pe</b>, the syllable is open, so the e spells its name.",
                 "Both words have an <b>i</b> after per. You can read them without knowing why it is there.",
                 "A <b>pirate</b> was someone who tried an attack. <b>Fear</b> is what you feel when danger is near. Same old word."],
-    "uc": "the headings and notes were checked against Watkins 1985, <i>per-</i>4, on 30 November 2026, with the other sources "
+    "uc": "the headings and notes were checked against Watkins 2011, <i>per-</i>3, on 30 November 2026, with the other sources "
           "named beside them. Next: check the vault from the i to the e in <i>experience</i> and <i>experiential</i> against <i>here</i> and <i>serious</i>.",
     "label": "Root family: *per-",
     "desc": "A word study of experiment and experience: the root *per-, to try or risk, and its family (expert, peril, pirate, empirical, fear), with why the e is short in one and long in the other, how the stress moves, and the history of the two words.",
@@ -1336,10 +1354,10 @@ ROOT_PARTS.update({
 SIGN = {
     "slug": "sign", "root": "sign", "gloss": "a mark", "kind": "a base family",
     "h1_s": "sign means &lsquo;a mark&rsquo;",
-    "lead": "Latin <i>signum</i> meant an identifying mark, a sign. Watkins 1985 traces it to <i>*sekw-</i>, to follow: a "
+    "lead": "Latin <i>signum</i> meant an identifying mark, a sign. Watkins 2011 traces it to <i>*sekw-</i>, to follow: a "
             "&lsquo;standard that one follows&rsquo;. The spelling of <i>sign</i> keeps a letter it does not sound: the g, heard in "
             "<i>signal</i> and <i>signature</i>. It is the usual first example of English spelling keeping a part the same when its sound changes.",
-    "cite": "Forms and meanings in the headings: Watkins 1985, <i>sekw-</i>1, except where another source is named.",
+    "cite": "Forms and meanings in the headings: Watkins 2011, <i>sekw-</i>1, except where another source is named.",
     "drawn": ("sign", "sign, marked: the g in its cone"),
     "sources": [WSRC("sekw-1", ": Latin <i>signum</i>, identifying mark"),
                 ("Merriam-Webster, <i>seal</i>: Anglo-French <i>seal</i>, <i>sel</i>, from Latin <i>sigillum</i>, a diminutive of <i>signum</i>", "https://www.merriam-webster.com/dictionary/SEAL"),
@@ -1363,13 +1381,13 @@ SIGN = {
           "<i>sign</i> the first word a class takes apart in structured word inquiry. This page follows that tradition."],
          [("sign", "the g in its cone, and a long i"), ("signal", "the g said: sig | nal"), ("design", "de + sign"), ("designate", "des | ig | nate: the g said")]),
         ("root", "The root under signum: follow or cut",
-         ["Scholars disagree about the root under Latin <i>signum</i>. Pokorny, the Indo-European Lexicon and Watkins 1985 "
+         ["Scholars disagree about the root under Latin <i>signum</i>. Pokorny, the Indo-European Lexicon and Watkins 2011 "
           "put it with <i>*sekw-</i>, to follow: a sign as a standard one follows. Michiel de Vaan&rsquo;s Latin dictionary "
           "(2008) puts it with <i>*sek-</i>, to cut: a sign as a mark cut into something. A study in the <i>Journal of Latin "
           "Linguistics</i> (2025) argues for follow again, on the sounds of related words in Oscan.",
           "The family on this page does not depend on the answer: every word in it is built on <i>sign</i>, a mark. For that "
           "reason this page treats sign as a base, not a root. If follow is right, <i>sign</i> shares a root with <i>sequence</i>, "
-          "<i>second</i> and <i>pursue</i> (Watkins 1985, <i>sekw-</i>1)."], []),
+          "<i>second</i> and <i>pursue</i> (Watkins 2011, <i>sekw-</i>1)."], []),
         ("saussure", "Signifier and signified",
          ["Ferdinand de Saussure built modern linguistics on this word. A linguistic sign, he said, has two sides, joined like the two sides of a sheet of paper. One is the <i>signifier</i>, the sound pattern; the other is the <i>signified</i>, the idea. His French "
           "words were <i>signifiant</i> and <i>signifi&eacute;</i>, the present and past forms of <i>signifier</i>, to signify.",
@@ -1384,7 +1402,7 @@ SIGN = {
                 "It stays so the words look like one family: sign, signal, signature, design.",
                 "When the g is silent, the i spells its name: s<b>i</b>gn, like f<b>i</b>nd.",
                 "A <b>seal</b> was a little sign pressed into wax. It lost its g long ago."],
-    "uc": "the headings and notes were checked against Watkins 1985, <i>sekw-</i>1, and Merriam-Webster on 30 November 2026. "
+    "uc": "the headings and notes were checked against Watkins 2011, <i>sekw-</i>1, and Merriam-Webster on 30 November 2026. "
           "The root is debated (see The root under signum). Next: the marks of <i>significant</i> and <i>signatory</i>.",
     "label": "Base family: sign",
     "desc": "The base sign, a mark, and its family: why sign keeps a g that signal and signature say, with design, assign, resign, designate, signify, significant and seal.",
@@ -1430,7 +1448,7 @@ STEG_CLUSTERS = [
      "groups": [[("tile", None, "a flat piece of baked clay, first for covering a roof", "til"),
                  ("toga", None, "the robe a Roman citizen wore", "tog")]]},
     {"key": "steg", "label": "steg", "spells": ["steg"], "head": "a roof",
-     "road": "Greek <i>stegein</i>, to cover (Watkins 1985), and <i>stegos</i>, a roof (Etymonline, <i>*(s)teg-</i>): the root with its s",
+     "road": "Greek <i>stegein</i>, to cover (Watkins 2011), and <i>stegos</i>, a roof (Etymonline, <i>*(s)teg-</i>): the root with its s",
      "groups": [[("stegosaurus", None, "roofed lizard: a dinosaur named for the plates along its back", "steg")]]},
     {"key": "thatch", "label": "thatch, deck", "spells": ["thatch", "deck"], "head": "a cover, a roof",
      "road": "Old English <i>&thorn;eccan</i>, to cover, and Middle Dutch <i>dec</i>, a roof, a covering. These Germanic words have k where Latin has g (Watkins 1985, table of sound correspondences)",
@@ -1452,12 +1470,12 @@ ROOT_PARTS.update({
 STEG = {
     "slug": "steg", "root": "*(s)teg-", "gloss": "to cover", "kind": "a root family: a word study",
     "h1_s": "*(s)teg- means &lsquo;to cover&rsquo;",
-    "lead": "A Proto-Indo-European root meaning to cover. Latin has <i>tegere</i>, to cover (Watkins 1985), with the past form "
+    "lead": "A Proto-Indo-European root meaning to cover. Latin has <i>tegere</i>, to cover (Watkins 2011), with the past form "
             "<i>t&emacr;ctus</i>, covered (latindictionary.io). English has <i>protect</i> and <i>detect</i> from it, and builds on them with "
             "many common affixes: <i>protection</i>, <i>protective</i>, <i>protector</i>, <i>unprotected</i>, <i>overprotective</i>, "
             "<i>detective</i>. The part stays tect throughout. The sounds around it change.",
     "watkins": "(s)teg-",
-    "cite": "Forms and meanings in the headings: Watkins 1985, <i>(s)teg-</i>, except where another source is named.",
+    "cite": "Forms and meanings in the headings: Watkins 2011, <i>(s)teg-</i>, except where another source is named.",
     "drawn": ("protection", "protection, marked: pro + tect + ion, with the t and the i of -ion spelling sh"),
     "sources": [WSRC("(s)teg-"), ("Watkins 1985, Table of Indo-European Sound Correspondences", "../credits.html"),
                 ("Indo-European Lexicon, (s)teg- 1, after Pokorny", "https://lrc.la.utexas.edu/lex/master/1879"),
@@ -1467,12 +1485,12 @@ STEG = {
     "roads": STEG_ROADS, "clusters": STEG_CLUSTERS, "parts": PARTS, "root_parts": ROOT_PARTS,
     "extra": [
         ("teg", "teg and tect: g becomes c before t",
-         ["Latin&rsquo;s verb was <i>tegere</i>, to cover, with a g (Watkins 1985). Its past form was <i>t&emacr;ctus</i>, covered, with a c (latindictionary.io). Before the "
+         ["Latin&rsquo;s verb was <i>tegere</i>, to cover, with a g (Watkins 2011). Its past form was <i>t&emacr;ctus</i>, covered, with a c (latindictionary.io). Before the "
           "t of the past form, a g became c. The two sounds, g and /k/, are made in the same place; /k/ is g without the voice. "
           "Allen and Greenough give the rule: g before t became c (&sect;15.10).",
           "The same change is in other families on this site. Latin <i>legere</i>, to gather, has the past form <i>lectus</i> "
           "(<i>Oxford Latin Dictionary</i>): <i>legend</i> beside <i>collect</i>. Latin <i>regere</i>, to rule or guide, has <i>rectus</i> "
-          "(Watkins 1985, <i>reg-</i>1): <i>regent</i> beside <i>direct</i>. English borrowed the past forms, so the words built on them spell tect, lect and rect."],
+          "(Watkins 2011, <i>reg-</i>1): <i>regent</i> beside <i>direct</i>. English borrowed the past forms, so the words built on them spell tect, lect and rect."],
          [("protect", "pro + tect: covered in front"), ("detect", "de + tect: the cover taken off"), ("collect", "col + lect: the same change in *leg-")]),
         ("sound", "One part, and the sounds around it",
          ["The spelling of tect never changes in this family. Three sounds next to it do.",
@@ -1509,7 +1527,7 @@ STEG = {
                 "In <b>protection</b>, the t and the i spell /sh/. The t stays in the spelling.",
                 "<b>protect</b> ends in /t/, so <b>-ed</b> is a syllable of its own: pro-tec-ted.",
                 "A <b>detective</b> takes the cover off: finds out what was covered up."],
-    "uc": "the headings and notes were checked against Watkins 1985, <i>(s)teg-</i>, on 30 November 2026, with the other sources "
+    "uc": "the headings and notes were checked against Watkins 2011, <i>(s)teg-</i>, on 30 November 2026, with the other sources "
           "named beside them. Next: <i>integument</i>, and more words with <i>de-</i>.",
     "label": "Root family: *(s)teg-",
     "desc": "A word study of protect: the root *(s)teg-, to cover, and the family built on tect (protection, protective, protector, unprotected, overprotective, detect, detective), with what each affix does to the sound.",
@@ -1661,7 +1679,7 @@ AUG_CLUSTERS = [
      "groups": [
          [("eke", ["eke"], "add to, a little at a time: eke out"), ("wax", ["wax"], "grow, as the moon waxes")],
          [("waist", [], "the middle of the body"),
-          ("nickname", [], "an added name: from Old English <i>&emacr;aca</i>, an addition (Watkins 1985)")],
+          ("nickname", [], "an added name: from Old English <i>&emacr;aca</i>, an addition (Watkins 2011)")],
      ]},
 ]
 for _k, _v in {"co-": "together, with: Latin <i>co-</i>, a form of <i>com-</i>",
@@ -1677,12 +1695,12 @@ ROOT_PARTS.update({
 AUG = {
     "slug": "aug", "root": "*aug-", "gloss": "to increase", "kind": "a root family",
     "h1_s": "*aug- means &lsquo;to increase&rsquo;",
-    "lead": "A Proto-Indo-European root meaning to increase. Latin has <i>aug&emacr;re</i>, to increase (Watkins 1985). Latin "
+    "lead": "A Proto-Indo-European root meaning to increase. Latin has <i>aug&emacr;re</i>, to increase (Watkins 2011). Latin "
             "<i>auctor</i>, from that verb, came into English through Old French <i>autor</i> (Wiktionary, <i>author</i>), and "
             "English later added an h. Old English had <i>&emacr;acan</i>, to increase, and <i>weaxan</i>, to grow, the sources of "
-            "<i>eke</i> and <i>wax</i> (Watkins 1985).",
+            "<i>eke</i> and <i>wax</i> (Watkins 2011).",
     "watkins": "aug-1",
-    "cite": "Forms and meanings in the headings: Watkins 1985, <i>aug-</i>1, except where another source is named.",
+    "cite": "Forms and meanings in the headings: Watkins 2011, <i>aug-</i>, except where another source is named.",
     "drawn": ("authority", "authority, marked: author + ity, with the beat on thor and the au weak"),
     "sources": [WSRC("aug-1"),
                 ("Wiktionary, <i>author</i>: Old French <i>autor</i>, from Latin <i>auctor</i>, from <i>auge&omacr;</i>; the h unetymological", "https://en.wiktionary.org/wiki/author"),
@@ -1708,9 +1726,9 @@ AUG = {
          [("author", "AU-thor"), ("authority", "au-THOR-i-ty")]),
         ("grow", "An author makes something grow",
          ["Etymonline glosses <i>auctor</i> as one who causes to grow. A Latin <i>auctor</i> could be a founder, a maker or a "
-          "leader, as well as a writer. Watkins 1985 lists <i>auction</i> under <i>aug&emacr;re</i>: at an auction the price "
+          "leader, as well as a writer. Watkins 2011 lists <i>auction</i> under <i>aug&emacr;re</i>: at an auction the price "
           "increases with each bid.",
-          "<i>Nickname</i> comes from the same root through Old English. Watkins 1985 gives Old English <i>&emacr;aca</i>, an addition. "
+          "<i>Nickname</i> comes from the same root through Old English. Watkins 2011 gives Old English <i>&emacr;aca</i>, an addition. "
           "Middle English had <i>ekename</i>, an added name. <i>An ekename</i> was heard as <i>a nekename</i>, and the n moved (Indo-European "
           "Lexicon)."],
          [("auction", "auct + ion: an increase"), ("eke", "add to")]),
@@ -1723,7 +1741,7 @@ AUG = {
                 "Long ago, <b>author</b> had no h. Writers added it later.",
                 "An <b>auction</b> grows: the price goes up with each bid."],
     "uc": "the family follows Etymonline (<i>author</i>), the Indo-European Lexicon (*aug-) and Upward and Davidson, read on 28 "
-          "November 2026. The headings were checked against Watkins 1985, <i>aug-</i>1, on 30 November 2026. Next: <i>augur</i> and <i>inaugurate</i>, whose link to the root is less certain, and <i>auxiliary</i>.",
+          "November 2026. The headings were checked against Watkins 2011, <i>aug-</i>, on 30 November 2026. Next: <i>augur</i> and <i>inaugurate</i>, whose link to the root is less certain, and <i>auxiliary</i>.",
     "label": "Root family: *aug-",
     "desc": "A family of author: the root *aug-, to increase, and author, authority, authorship, authorize, coauthor, augment and auction, with the h that came into author in the 1500s and the beat that moves in authority.",
 }
@@ -1780,7 +1798,7 @@ SKRIBH_CLUSTERS = [
      ]},
     {"key": "shrive", "label": "shrive", "spells": ["shrive"], "head": "set down a penance",
      "road": "Old English <i>scr&imacr;fan</i>, to set down a penance, from Latin <i>scr&imacr;bere</i> (Etymonline, <i>script</i>)",
-     "note": "Watkins 1985 lists <i>shrive</i> under <i>scr&imacr;bere</i>. The word is rare now.",
+     "note": "Watkins 2011 lists <i>shrive</i> under <i>scr&imacr;bere</i>. The word is rare now.",
      "groups": [
          [("shrive", [], "hear someone&rsquo;s confession and set a penance: an old word", "")],
      ]},
@@ -1798,12 +1816,12 @@ ROOT_PARTS.update({
 SKRIBH = {
     "slug": "skribh", "root": "*skribh-", "gloss": "to cut, to separate, to sift", "kind": "a root family",
     "h1_s": "*skribh- means &lsquo;to cut&rsquo;",
-    "lead": "A Proto-Indo-European root meaning to cut, separate, sift. Watkins 1985 gives it as an extension of <i>*sker-</i>, to cut. "
-            "Latin <i>scr&imacr;bere</i> meant to scratch, to incise, to write (Watkins 1985). In English the verbs keep scribe, and the nouns take script, from the past form <i>scr&imacr;ptus</i>. "
+    "lead": "A Proto-Indo-European root meaning to cut, separate, sift. Watkins 2011 gives it as an extension of <i>*sker-</i>, to cut. "
+            "Latin <i>scr&imacr;bere</i> meant to scratch, to incise, to write (Watkins 2011). In English the verbs keep scribe, and the nouns take script, from the past form <i>scr&imacr;ptus</i>. "
             "<i>Scribble</i> came from Medieval Latin <i>scr&imacr;bill&amacr;re</i> (Merriam-Webster). Etymonline: &ldquo;the original notion is of carving "
             "marks in stone, wood, etc.&rdquo;",
     "watkins": "skr&imacr;bh-",
-    "cite": "Forms and meanings in the headings: Watkins 1985, <i>skr&imacr;bh-</i>, except where another source is named.",
+    "cite": "Forms and meanings in the headings: Watkins 2011, <i>skr&imacr;bh-</i>, except where another source is named.",
     "drawn": ("description", "description, marked: de + script + ion, with the t and the i of -ion spelling sh"),
     "sources": [WSRC("skr&imacr;bh-", ": an extension of <i>sker-</i>1"),
                 ("Etymonline, <i>script</i>", "https://www.etymonline.com/word/script"),
@@ -1813,10 +1831,10 @@ SKRIBH = {
     "roads": SKRIBH_ROADS, "clusters": SKRIBH_CLUSTERS, "parts": PARTS, "root_parts": ROOT_PARTS,
     "extra": [
         ("bp", "scribe and script: b becomes p before t",
-         ["Latin&rsquo;s verb was <i>scr&imacr;bere</i>, with a b (Watkins 1985). Its past form was <i>scrīptus</i>, with a p. Before the t, the b "
+         ["Latin&rsquo;s verb was <i>scr&imacr;bere</i>, with a b (Watkins 2011). Its past form was <i>scrīptus</i>, with a p. Before the t, the b "
           "lost its voice: Allen and Greenough give <i>scrīptus</i> for <i>scrībtus</i> (&sect;15.6). b and p are made with the "
           "lips in the same way; p is b without the voice.",
-          "English has both forms (Watkins 1985). The verbs have scribe and the nouns script: <i>describe</i> and <i>description</i>, "
+          "English has both forms (Watkins 2011). The verbs have scribe and the nouns script: <i>describe</i> and <i>description</i>, "
           "<i>prescribe</i> and <i>prescription</i>, <i>subscribe</i> and <i>subscription</i>. The <a href=\"steg.html\">*(s)teg-</a> "
           "family has the same change with g and c: <i>tegere</i>, <i>tectus</i>."],
          [("describe", "de + scribe: the b"), ("description", "de + script + ion: the p")]),
@@ -1853,7 +1871,7 @@ SKRIBH = {
                 "<b>de + scribe</b>: write down what something is like.",
                 "<b>describe</b> has a b. <b>description</b> has a p.",
                 "<b>manu + script</b>: written by hand."],
-    "uc": "the family follows Etymonline (<i>script</i>), the Indo-European Lexicon and Merriam-Webster, read on 28 November 2026, and Watkins 1985, <i>skr&imacr;bh-</i>, checked on 30 November 2026. "
+    "uc": "the family follows Etymonline (<i>script</i>), the Indo-European Lexicon and Merriam-Webster, read on 28 November 2026, and Watkins 2011, <i>skr&imacr;bh-</i>, checked on 30 November 2026. "
           "Its words are placed on the steps where their patterns are taught (steps 6, 9, 13, 15, 19, 20, 33 and 36). Next: "
           "<i>ascribe</i>, where ad- loses its d, and <i>scrivener</i>.",
     "label": "Root family: *skribh-",
@@ -1872,7 +1890,7 @@ SPEK_ROADS = [("Latin <i>specere</i>, to look at, and <i>speci&emacr;s</i>, a si
               ("A Germanic word, through Old French <i>espier</i>", "watch", [("spy", "spy")])]
 SPEK_CLUSTERS = [
     {"key": "spec", "label": "spec", "spells": ["spec"], "head": "a look, a kind",
-     "road": "Latin <i>speci&emacr;s</i>, a seeing, a sight, a form (Watkins 1985), also a kind; <i>speci&amacr;lis</i>, belonging to a particular kind (Etymonline, <i>especial</i>)",
+     "road": "Latin <i>speci&emacr;s</i>, a seeing, a sight, a form (Watkins 2011), also a kind; <i>speci&amacr;lis</i>, belonging to a particular kind (Etymonline, <i>especial</i>)",
      "note": "What is special belongs to one kind. In <i>special</i> the c and the i spell "
              "one sound. In <i>specific</i> and <i>species</i> they spell two.",
      "groups": [
@@ -1961,11 +1979,11 @@ SPEK = {
     "slug": "spek", "root": "*spek-", "gloss": "to look, to observe", "kind": "a root family",
     "h1_s": "*spek- means &lsquo;to look&rsquo;",
     "lead": "A Proto-Indo-European root meaning to observe. Latin <i>specere</i> meant to look at, and Latin <i>speci&emacr;s</i> "
-            "a seeing, a sight, a form (Watkins 1985), and also a kind (Etymonline). What is <i>special</i> belongs to one kind. "
-            "Greek has the root with p and k in the other order, in <i>skopein</i>, to see (Watkins 1985). <i>Spy</i> comes "
-            "through Old French from a Germanic word (Watkins 1985). <i>Spice</i> comes through Old French from <i>speci&emacr;s</i> (Wiktionary).",
+            "a seeing, a sight, a form (Watkins 2011), and also a kind (Etymonline). What is <i>special</i> belongs to one kind. "
+            "Greek has the root with p and k in the other order, in <i>skopein</i>, to see (Watkins 2011). <i>Spy</i> comes "
+            "through Old French from a Germanic word (Watkins 2011). <i>Spice</i> comes through Old French from <i>speci&emacr;s</i> (Wiktionary).",
     "watkins": "spek-",
-    "cite": "Forms and meanings in the headings: Watkins 1985, <i>spek-</i>, except where another source is named.",
+    "cite": "Forms and meanings in the headings: Watkins 2011, <i>spek-</i>, except where another source is named.",
     "drawn": ("special", "special, marked: spec + ial, with the c and the i spelling sh across the seam"),
     "sources": [WSRC("spek-"),
                 ("Etymonline, <i>especial</i>, with <i>special</i> and <i>species</i>", "https://www.etymonline.com/word/especial"),
@@ -1988,7 +2006,7 @@ SPEK = {
         ("species", "A special species",
          ["<i>Special</i> comes from Latin <i>speci&amacr;lis</i>, belonging to a particular kind. It is the describing word made from "
           "<i>speci&emacr;s</i> (Etymonline, <i>especial</i>).",
-          "Watkins 1985 gives Latin <i>speci&emacr;s</i> as a seeing, a sight, a form. Etymonline gives it also as a particular sort or kind.",
+          "Watkins 2011 gives Latin <i>speci&emacr;s</i> as a seeing, a sight, a form. Etymonline gives it also as a particular sort or kind.",
           "The first e differs. It is long in <i>species</i> and short in <i>special</i>. The <i>ci</i> differs too. Here "
           "<i>species</i> is marked with a soft c and a long e after it. Some speakers say sh, as in <i>special</i>."],
          [("species", "a long e; c and ie, two sounds"), ("special", "a short e; ci, one sound")]),
@@ -1996,12 +2014,12 @@ SPEK = {
          ["<i>Expect</i> is ex + spect. Latin had both spellings, <i>exspect&omacr;</i> and <i>expect&omacr;</i> (Wiktionary). The x "
           "already ends in the sound of s, so English writes the s once. The sum puts the s in brackets, ex + (s)pect. The "
           "word walk shows the x taking it up.",
-          "In <i>suspect</i> the prefix loses a letter instead. Watkins 1985 gives <i>sus-</i> as a form of <i>sub-</i>, up from under."],
+          "In <i>suspect</i> the prefix loses a letter instead. Watkins 2011 gives <i>sus-</i> as a form of <i>sub-</i>, up from under."],
          [("inspect", "in + spect"), ("expect", "ex + (s)pect")]),
         ("e", "especially: a French e",
          ["Old French put an e before Latin words that began with sp, st or sc (Etymonline). English took <i>especial</i> from "
           "that French and <i>special</i> from the Latin, and kept both. <i>Spy</i> and <i>espy</i>, both from Old French "
-          "<i>espier</i>, are another pair (Watkins 1985)."],
+          "<i>espier</i>, are another pair (Watkins 2011)."],
          [("special", "no e"), ("especially", "with the French e")]),
     ],
     "students": ["special", "species", "inspect", "expect", "spectacle", "telescope"],
@@ -2011,7 +2029,7 @@ SPEK = {
                 "<b>in + spect</b>: look into something closely.",
                 "<b>ex + pect</b>: look out for what is coming.",
                 "<b>tele + scope</b>: a tool for looking far."],
-    "uc": "the headings and notes were checked against Watkins 1985, <i>spek-</i>, on 30 November 2026, with the other sources named beside them. Its marks "
+    "uc": "the headings and notes were checked against Watkins 2011, <i>spek-</i>, on 30 November 2026, with the other sources named beside them. Its marks "
           "use the green bar for <i>ci</i>, as for <i>ti</i>. Next: <i>aspect</i>, <i>spectrum</i>, <i>spectacular</i>, "
           "<i>despise</i> and <i>respite</i>.",
     "label": "Root family: *spek-",
@@ -2108,7 +2126,7 @@ GHEND = {
             "<i>comprehension</i>. Through French it has <i>surprise</i>, <i>prison</i> and <i>prey</i>. <i>Get</i> and "
             "<i>forget</i> came from the same root through Old Norse and Old English.",
     "watkins": "ghend-",
-    "cite": "Forms and meanings in the headings: Watkins 1985, <i>ghend-</i>, except where another source is named.",
+    "cite": "Forms and meanings in the headings: Watkins 2011, <i>ghend-</i>, except where another source is named.",
     "drawn": ("comprehension", "comprehension, marked: com + pre + hens + ion, with the s and the i spelling one sound"),
     "sources": [WSRC("ghend-"),
                 ("Etymonline, <i>*ghend-</i>", "https://www.etymonline.com/word/*ghend-"),
@@ -2204,7 +2222,7 @@ GNO_CLUSTERS = [
           ("acquaintance", ["ac-", "quaint", "-ance"], "a person one knows a little")],
      ]},
     {"key": "not", "label": "not, notice", "spells": ["not", "notice"], "head": "know",
-     "road": "Latin <i>(g)noscere</i>, to get to know, with <i>notio</i> and <i>notitia</i> (Watkins 1985, <i>gno-</i>)",
+     "road": "Latin <i>(g)noscere</i>, to get to know, with <i>notio</i> and <i>notitia</i> (Watkins 2011, <i>gn&omacr;-</i>)",
      "note": "Watkins lists <i>notice</i>, <i>notify</i>, <i>notion</i> and <i>notorious</i> under the root, from the Latin verb.",
      "groups": [
          [("notion", ["not", "-ion"], "an idea"), ("notice", ["notice"], "see; pay attention to"),
@@ -2220,7 +2238,7 @@ GNO_CLUSTERS = [
           ("connote", ["con-", "note"], "suggest beyond the plain meaning")],
      ]},
     {"key": "noble", "label": "noble", "spells": ["noble"], "head": "known, famous",
-     "road": "Latin <i>nobilis</i>, knowable, known, famous (Watkins 1985, <i>gno-</i>; Wiktionary, <i>nobilis</i>, via Kaikki)",
+     "road": "Latin <i>nobilis</i>, knowable, known, famous (Watkins 2011, <i>gn&omacr;-</i>; Wiktionary, <i>nobilis</i>, via Kaikki)",
      "note": "<i>Ignoble</i> is Latin <i>ignobilis</i>. After the prefix, the g of the root is written and said.",
      "groups": [
          [("noble", ["noble"], "of high rank; good and honourable"), ("ignoble", [], "not honourable", "")],
@@ -2234,14 +2252,14 @@ GNO_CLUSTERS = [
           ("abnormal", ["ab-", "norm", "-al"], "not normal"), ("enormous", ["e-", "norm", "-ous"], "very large")],
      ]},
     {"key": "narr", "label": "narr", "spells": ["narr"], "head": "tell",
-     "road": "Latin <i>narrare</i>, to tell, from <i>gnarus</i>, knowing, expert (Watkins 1985, <i>gno-</i>; Wiktionary, <i>narro</i>)",
+     "road": "Latin <i>narrare</i>, to tell, from <i>gnarus</i>, knowing, expert (Watkins 2011, <i>gn&omacr;-</i>; Wiktionary, <i>narro</i>)",
      "note": "To narrate is to make known. The g of <i>gnarus</i> was lost before Latin wrote <i>narrare</i>.",
      "groups": [
          [("narrate", ["narr", "-ate"], "tell a story"), ("narrator", ["narr", "-at(e)", "-or"], "the person who tells a story"),
           ("narrative", ["narr", "-at(e)", "-ive"], "told as a story"), ("narration", ["narr", "-at(e)", "-ion"], "the telling of a story")],
      ]},
     {"key": "ignore", "label": "ignore", "spells": ["ignore", "ignor"], "head": "not know",
-     "road": "Latin <i>ignorare</i>, not to know, to disregard: <i>i-</i> for <i>in-</i>, not (Watkins 1985, <i>gno-</i>)",
+     "road": "Latin <i>ignorare</i>, not to know, to disregard: <i>i-</i> for <i>in-</i>, not (Watkins 2011, <i>gn&omacr;-</i>)",
      "note": "<i>Ignore</i> now means pay no attention to. <i>Ignorant</i> keeps the older sense: not knowing.",
      "groups": [
          [("ignore", ["ignore"], "pay no attention to"), ("ignorant", ["ignor(e)", "-ant"], "not knowing"),
@@ -2280,11 +2298,11 @@ for _k, _v in {
 GNO = {
     "slug": "gno", "root": "*gno-", "gloss": "to know", "kind": "a root family",
     "h1_s": "*gno- means &lsquo;to know&rsquo;",
-    "lead": "*gno- is a reconstructed root meaning to know (Watkins 1985). It came into English through Old English as <i>know</i> and "
+    "lead": "*gno- is a reconstructed root meaning to know (Watkins 2011). It came into English through Old English as <i>know</i> and "
             "<i>can</i>. Latin gave <i>cognition</i>, <i>notion</i>, <i>noble</i> and <i>narrate</i>. French gave <i>quaint</i>, and "
             "Greek gave <i>diagnosis</i>. <i>Note</i> and <i>norm</i> are often listed with them, but Watkins doubts the link.",
     "watkins": "gno-",
-    "cite": "Forms and meanings in the headings: Watkins 1985, <i>gno-</i>, except where another source is named.",
+    "cite": "Forms and meanings in the headings: Watkins 2011, <i>gn&omacr;-</i>, except where another source is named.",
     "drawn": ("recognition", "recognition, marked: re + cognit + ion, with the g of the root said"),
     "sources": [WSRC("gno-"),
                 ("Indo-European Lexicon, g&#768;en-, g&#768;n&omacr;-, after Pokorny", "https://lrc.la.utexas.edu/lex/master/0567"),
@@ -2299,7 +2317,7 @@ GNO = {
     "roads": GNO_ROADS, "clusters": GNO_CLUSTERS, "parts": PARTS, "root_parts": ROOT_PARTS,
     "extra": [
         ("g", "Where the g is said",
-         ["Latin wrote the verb with or without its g: <i>(g)noscere</i> (Watkins 1985, <i>gno-</i>).",
+         ["Latin wrote the verb with or without its g: <i>(g)noscere</i> (Watkins 2011, <i>gn&omacr;-</i>).",
           "In English the g is written and said after a prefix: <i>cognition</i>, <i>ignore</i>, <i>diagnosis</i>, <i>agnostic</i>. "
           "The g ends one syllable and the n starts the next.",
           "Without a prefix the g is not written: <i>noble</i>, <i>notice</i>, <i>narrate</i>. This pattern is our own reading of the forms."],
@@ -2367,38 +2385,38 @@ SKEI_CLUSTERS = [
      ]},
     {"key": "nice", "label": "nice", "spells": ["nice"], "head": "not knowing",
      "road": "Latin <i>nescius</i>, not knowing, from <i>nesc&imacr;re</i>, not to know (Merriam-Webster, <i>nice</i>)",
-     "note": "Watkins (1985) lists <i>nice</i> under this root, in brackets: from it, but not directly. In Middle English "
+     "note": "Watkins (2011) lists <i>nice</i> under this root, in brackets: from it, but not directly. In Middle English "
              "<i>nice</i> meant foolish (Merriam-Webster). Its spelling shows nothing of sci.",
      "groups": [[("nice", None, "pleasant; kind; at first, foolish", "nice")]]},
     {"key": "scind", "label": "scind", "spells": ["scind"], "head": "split",
-     "road": "Latin <i>scindere</i>, to split (Watkins 1985)",
+     "road": "Latin <i>scindere</i>, to split (Watkins 2011)",
      "note": "As in <i>science</i>, the sc spells /s/.",
      "groups": [[("rescind", ["re-", "scind"], "cancel a rule, a law or an offer")]]},
     {"key": "schis", "label": "schis", "spells": ["schis"], "head": "split",
-     "road": "Greek <i>skhizein</i>, to split (Watkins 1985)",
+     "road": "Greek <i>skhizein</i>, to split (Watkins 2011)",
      "groups": [[("schism", None, "a split in a group over what it believes", "schis"),
                  ("schist", None, "a rock that splits into thin layers", "schis")]]},
     {"key": "shed", "label": "shed, shin", "spells": ["shed", "shin"], "head": "separate; a piece cut off",
-     "road": "Old English <i>sc&emacr;adan</i>, to separate, and <i>scinu</i>, the shin, from &lsquo;a piece cut off&rsquo; (Watkins 1985)",
+     "road": "Old English <i>sc&emacr;adan</i>, to separate, and <i>scinu</i>, the shin, from &lsquo;a piece cut off&rsquo; (Watkins 2011)",
      "note": "This <i>shed</i> is the verb: a tree sheds its leaves. The <i>shed</i> for tools is another word.",
      "groups": [[("shed", None, "let something fall off: a dog sheds its fur", "shed"),
                  ("shin", None, "the front of the leg below the knee", "shin")]]},
     {"key": "ski", "label": "ski", "spells": ["ski"], "head": "a stick, a snowshoe",
-     "road": "Old Norse <i>sk&imacr;dh</i>, a log, a stick, a snowshoe (Watkins 1985)",
+     "road": "Old Norse <i>sk&imacr;dh</i>, a log, a stick, a snowshoe (Watkins 2011)",
      "note": "A ski is a split piece of wood. The i of <i>ski</i> spells /ee/.",
      "groups": [[("ski", ["ski"], "a long narrow runner for sliding on snow; to move on skis"),
                  ("skier", ["ski", "-er"], "one who skis")]]},
     {"key": "squire", "label": "squire", "spells": ["squire"], "head": "a shield",
-     "road": "Latin <i>sc&umacr;tum</i>, a shield, from &lsquo;a board&rsquo; (Watkins 1985)",
+     "road": "Latin <i>sc&umacr;tum</i>, a shield, from &lsquo;a board&rsquo; (Watkins 2011)",
      "note": "<i>Esquire</i> is from Latin <i>sc&umacr;t&amacr;rius</i>, a shield bearer (Dictionary.com, <i>esquire</i>). "
-             "<i>Squire</i> is a shortened form (Watkins 1985 gives it in brackets).",
+             "<i>Squire</i> is a shortened form (Watkins 2011 gives it in brackets).",
      "groups": [[("esquire", None, "a title of respect; at first, a knight&rsquo;s shield bearer", "squire"),
                  ("squire", None, "a young man who served a knight", "squire")]]},
 ]
 SKEI_DEBATED = {"lead": DEBATED_LEAD, "clusters": [
     {"key": "sheath", "label": "sheath", "spells": ["sheath"], "head": "a split stick",
      "road": "Old English <i>sc&aelig;&thorn;</i>, a sheath",
-     "why": "Watkins 1985 gives <i>sheath</i> as &lsquo;perhaps&rsquo; from the same Old English verb as <i>shed</i>, as a split stick.",
+     "why": "Watkins 2011 gives <i>sheath</i> as &lsquo;perhaps&rsquo; from the same Old English verb as <i>shed</i>, as a split stick.",
      "groups": [[("sheath", None, "a close cover for a blade", "sheath")]]},
 ]}
 for _k, _v in {"omni-": "all: Latin <i>omnis</i>"}.items():
@@ -2420,12 +2438,12 @@ ROOT_SRC.update({"nice": "Merriam-Webster, <i>nice</i>", "squire": W("skei-") + 
 SKEI = {
     "slug": "skei", "root": "*skei-", "gloss": "to cut, to split", "kind": "a root family",
     "h1_s": "*skei- means &lsquo;to cut, to split&rsquo;",
-    "lead": "*skei- is a reconstructed root meaning to cut, to split (Watkins 1985). Latin <i>sc&imacr;re</i>, to know, comes from it. "
+    "lead": "*skei- is a reconstructed root meaning to cut, to split (Watkins 2011). Latin <i>sc&imacr;re</i>, to know, comes from it. "
             "Watkins traces that verb to an older sense: to separate one thing from another, to discern. English has <i>science</i>, "
             "<i>conscience</i> and <i>conscious</i> from <i>sc&imacr;re</i>, <i>schism</i> from Greek, <i>shed</i> and <i>shin</i> from "
             "Old English, and <i>ski</i> from Old Norse.",
     "watkins": "skei-",
-    "cite": "Forms and meanings in the headings: Watkins 1985, <i>skei-</i>, except where another source is named.",
+    "cite": "Forms and meanings in the headings: Watkins 2011, <i>skei-</i>, except where another source is named.",
     "drawn": ("science", "science, marked: sci + ence, with sc spelling /s/"),
     "sources": [WSRC("skei-"), WSRC("kae-id-", ": <i>scissors</i>, from Latin <i>caedere</i>"), WSRC("op-1", ": Latin <i>omnis</i>, all"),
                 ("Merriam-Webster, <i>nice</i>: from Latin <i>nescius</i>, ignorant, from <i>nesc&imacr;re</i>, not to know", "https://www.merriam-webster.com/dictionary/nice"),
@@ -2450,7 +2468,7 @@ SKEI = {
           "A word sum does something like that to a word. It cuts the word at its seams and names each part. See "
           "<a href=\"../art-and-science.html\">The art and science of legomorphics</a>."], []),
         ("scissors", "Looks related, but isn&rsquo;t: scissors",
-         ["<i>Scissors</i> starts with sc and names a tool that cuts. Watkins (1985) puts it under another root, *kae-id-, to strike, "
+         ["<i>Scissors</i> starts with sc and names a tool that cuts. Watkins (2011) puts it under another root, *kae-id-, to strike, "
           "through Latin <i>caedere</i>, to cut. It came into Middle English as <i>cisoures</i> and <i>sisoures</i>. The sc spelling "
           "came later, by association with Latin <i>scindere</i>, to split (Dictionary.com, <i>scissors</i>)."], []),
     ],
@@ -2462,7 +2480,7 @@ SKEI = {
                 "In <b>conscious</b>, s, c and i spell /sh/.",
                 "<b>Conscience</b> ends in <b>-ence</b>, like <b>science</b>.",
                 "<b>Omniscient</b> means knowing everything."],
-    "uc": "the family follows Watkins 1985, <i>skei-</i>, read on 30 November 2026, with the other sources named beside them. "
+    "uc": "the family follows Watkins 2011, <i>skei-</i>, read on 30 November 2026, with the other sources named beside them. "
           "The marks for sci in <i>conscious</i> and <i>conscience</i> are a first call, to be checked.",
     "label": "Root family: *skei-",
     "desc": "A family of science: the root *skei-, to cut, to split, and science, scientist, scientific, conscience, conscious, omniscient, prescient, nice, rescind, schism, shed, shin, ski and squire, with a matrix for sci.",
@@ -2482,7 +2500,7 @@ AR_ROADS = [
 ]
 AR_CLUSTERS = [
     {"key": "art", "label": "art", "spells": ["art"], "head": "art, skill, craft",
-     "road": "Latin <i>ars</i>, stem <i>art-</i>, art, skill, craft (Watkins 1985)",
+     "road": "Latin <i>ars</i>, stem <i>art-</i>, art, skill, craft (Watkins 2011)",
      "note": "Latin <i>ars</i> meant skill and craft as well as art. The part stays art in every word here, and the stress stays on it "
              "except in <i>artistic</i> and <i>artificial</i>.",
      "groups": [
@@ -2496,7 +2514,7 @@ AR_CLUSTERS = [
           ("inert", [], "not moving; not acting: at first, without skill", "")],
      ]},
     {"key": "arm", "label": "arm", "spells": ["arm"], "head": "the arm; tools, weapons",
-     "road": "Old English <i>earm</i>, the arm, and Latin <i>arma</i>, tools, arms (Watkins 1985). Both come from one form of the root",
+     "road": "Old English <i>earm</i>, the arm, and Latin <i>arma</i>, tools, arms (Watkins 2011). Both come from one form of the root",
      "note": "English has two words spelled arm. One is the arm you raise. The other is in <i>arms</i>, <i>army</i> and <i>disarm</i>: weapons.",
      "groups": [
          [("arm", ["arm"], "the part of the body from the shoulder to the hand; to give weapons to"),
@@ -2506,7 +2524,7 @@ AR_CLUSTERS = [
           ("alarm", None, "a warning sound or signal; from Italian <i>all&rsquo;arme</i>, to arms!", "arm")],
      ]},
     {"key": "harmon", "label": "harmon", "spells": ["harmon"], "head": "a joint; agreement",
-     "road": "Greek <i>harmonia</i>, a joint, harmony, from <i>harmos</i>, a joint (Merriam-Webster, <i>harmony</i>; Watkins 1985)",
+     "road": "Greek <i>harmonia</i>, a joint, harmony, from <i>harmos</i>, a joint (Merriam-Webster, <i>harmony</i>; Watkins 2011)",
      "note": "The o of harmon changes with the stress: a weak vowel in <i>harmony</i>, short in <i>harmonic</i>, long in <i>harmonious</i>.",
      "groups": [
          [("harmony", ["harmon", "-y"], "sounds or people that go well together"),
@@ -2516,20 +2534,20 @@ AR_CLUSTERS = [
           ("disharmony", ["dis-", "harmon", "-y"], "a lack of agreement")],
      ]},
     {"key": "joint", "label": "article, arthr", "spells": ["artic", "arthr"], "head": "a joint",
-     "road": "Latin <i>artus</i>, a joint, and Greek <i>arthron</i>, a joint (Watkins 1985)",
+     "road": "Latin <i>artus</i>, a joint, and Greek <i>arthron</i>, a joint (Watkins 2011)",
      "note": "An article is one item, joined to others: an article in a newspaper, the article <i>the</i>.",
      "groups": [[("article", None, "a piece of writing; one item of a set; the word <i>a</i>, <i>an</i> or <i>the</i>", "artic"),
                  ("arthritis", None, "a disease that makes the joints sore and stiff", "arthr"),
                  ("arthropod", None, "an animal with jointed legs, such as an insect, a spider or a crab", "arthr")]]},
     {"key": "aristo", "label": "aristo", "spells": ["aristo"], "head": "best",
-     "road": "Greek <i>aristos</i>, best (Watkins 1985)",
+     "road": "Greek <i>aristos</i>, best (Watkins 2011)",
      "groups": [[("aristocracy", None, "the families of highest rank in some countries", "aristo")]]},
 ]
-AR_DEBATED = {"lead": DEBATED_LEAD + " Watkins (1985) lists each group below under *ar-, marked as a variant form of the root or as a separate root.",
+AR_DEBATED = {"lead": DEBATED_LEAD + " Watkins (2011) lists each group below under *ar-, marked as a variant form of the root or as a separate root.",
               "clusters": [
     {"key": "order", "label": "order, ordin, orn", "spells": ["order", "ordin", "orn"], "head": "a row; to adorn",
      "road": "Latin <i>ordo</i>, order, at first a row of threads in a loom, and Latin <i>orn&amacr;re</i>, to adorn",
-     "why": "Watkins 1985 gives these under *or-dh-: &lsquo;possibly&rsquo; a variant form of *ar-, or a separate root.",
+     "why": "Watkins 2011 gives these under *or-dh-: &lsquo;possibly&rsquo; a variant form of *ar-, or a separate root.",
      "groups": [[("order", ["order"], "the way things follow one another; a command"), ("disorder", ["dis-", "order"], "a lack of order"),
                  ("ordinary", ["ordin", "-ary"], "usual; in the normal order of things"),
                  ("coordinate", ["co-", "ordin", "-ate"], "make parts work together"),
@@ -2537,14 +2555,14 @@ AR_DEBATED = {"lead": DEBATED_LEAD + " Watkins (1985) lists each group below und
                 [("ornament", None, "a decoration", "orn"), ("adorn", ["ad-", "orn"], "decorate")]]},
     {"key": "reason", "label": "rate, reason, read", "spells": ["rat", "reason", "read"], "head": "to consider; to advise",
      "road": "Latin <i>r&emacr;r&imacr;</i>, to consider, past form <i>ratus</i>, and Old English <i>r&aelig;dan</i>, to advise",
-     "why": "Watkins 1985 gives these under *r&emacr;-, &lsquo;variant or separate root&rsquo;. If the link holds, <i>read</i> and <i>art</i> are related.",
+     "why": "Watkins 2011 gives these under *r&emacr;-, &lsquo;variant or separate root&rsquo;. If the link holds, <i>read</i> and <i>art</i> are related.",
      "groups": [[("rate", None, "an amount measured against something else", "rat"), ("ratio", None, "how one amount compares with another", "rat"),
                  ("reason", None, "a cause; the power to think", "reason")],
                 [("read", None, "look at writing and take in its meaning; Old English <i>r&aelig;dan</i>, to advise", "read"),
                  ("riddle", None, "a puzzle in words", ""), ("kindred", None, "family; alike", ""), ("hatred", None, "strong dislike", "")]]},
     {"key": "rite", "label": "rite, arithm", "spells": ["rite", "arithm"], "head": "a custom; number",
      "road": "Latin <i>r&imacr;tus</i>, a rite, a custom, and Greek <i>arithmos</i>, number",
-     "why": "Watkins 1985 gives these under *ri-, a variant of the root or a separate root.",
+     "why": "Watkins 2011 gives these under *ri-, a variant of the root or a separate root.",
      "groups": [[("rite", None, "a ceremony done the same way each time", "rite"), ("arithmetic", None, "working with numbers", "arithm")]]},
 ]}
 for _k, _v in {
@@ -2568,12 +2586,12 @@ ROOT_SRC.update({"harmon": "Merriam-Webster, <i>harmony</i>; " + W("ar-")})
 AR = {
     "slug": "ar", "root": "*ar-", "gloss": "to fit together", "kind": "a root family",
     "h1_s": "*ar- means &lsquo;to fit together&rsquo;",
-    "lead": "*ar- is a reconstructed root meaning to fit together (Watkins 1985). Latin built <i>ars</i>, art, skill, craft, on it, "
+    "lead": "*ar- is a reconstructed root meaning to fit together (Watkins 2011). Latin built <i>ars</i>, art, skill, craft, on it, "
             "and <i>arma</i>, tools and weapons. Greek built <i>harmos</i>, a joint, and <i>aristos</i>, best. Old English had "
             "<i>earm</i>, the arm. Watkins also lists <i>order</i>, <i>reason</i>, <i>read</i> and <i>rite</i> under forms of the root, "
             "each marked as possibly a separate root.",
     "watkins": "ar-",
-    "cite": "Forms and meanings in the headings: Watkins 1985, <i>ar-</i>, except where another source is named.",
+    "cite": "Forms and meanings in the headings: Watkins 2011, <i>ar-</i>, except where another source is named.",
     "drawn": ("artist", "artist, marked: art + ist"),
     "sources": [WSRC("ar-"), WSRC("kormo-", ": <i>harm</i>, a separate root meaning pain"), WSRC("dhe-1", ": <i>artifact</i> and <i>artifice</i> in the index"),
                 ("Merriam-Webster, <i>inert</i>: Latin <i>iners</i>, unskilled, idle, from in- + <i>ars</i>, skill", "https://www.merriam-webster.com/dictionary/inert"),
@@ -2583,17 +2601,17 @@ AR = {
     "extra": [
         ("arm", "Two arms, one root",
          ["The arm you raise is Old English <i>earm</i>. The arm in <i>arms</i>, <i>army</i> and <i>disarm</i> is Latin <i>arma</i>, "
-          "tools, weapons. Watkins (1985) traces both to one form of the root, *ar(&schwa;)-mo-.",
+          "tools, weapons. Watkins (2011) traces both to one form of the root, *ar(&schwa;)-mo-.",
           "<i>Alarm</i> came from Italian <i>all&rsquo;arme</i>, to arms! (Merriam-Webster, <i>alarm</i>)."],
          [("arm", "the arm; to give weapons to"), ("disarm", "dis + arm"), ("alarm", "to arms!")]),
         ("inert", "inert: without art",
          ["<i>Inert</i> is from Latin <i>iners</i>, unskilled, idle, built from in-, not, and <i>ars</i>, skill (Merriam-Webster, <i>inert</i>). "
           "In <i>iners</i>, the a of <i>ars</i> is an e.",
-          "<i>Artificial</i> is art + i + fic + ial: made by skill. Watkins (1985) indexes <i>artifact</i> and <i>artifice</i> under *dh&emacr;-, "
+          "<i>Artificial</i> is art + i + fic + ial: made by skill. Watkins (2011) indexes <i>artifact</i> and <i>artifice</i> under *dh&emacr;-, "
           "to set, put, the root of the fic."],
          [("artificial", "art + i + fic + ial")]),
         ("harm", "Looks related, but isn&rsquo;t: harm",
-         ["<i>Harmony</i> starts with the letters of <i>harm</i>, but the two words are not related. Watkins (1985) puts <i>harm</i>, "
+         ["<i>Harmony</i> starts with the letters of <i>harm</i>, but the two words are not related. Watkins (2011) puts <i>harm</i>, "
           "Old English <i>hearm</i>, under a separate root, *kormo-, pain.",
           "<i>Harmony</i> comes through Latin from Greek <i>harmonia</i>, a joint, harmony, from <i>harmos</i>, a joint (Merriam-Webster, <i>harmony</i>). "
           "So the parts are harmon + y, not harm + ony."],
@@ -2609,7 +2627,7 @@ AR = {
                 "<b>art + ist + ic</b>: having to do with art.",
                 "<b>dis + arm</b>: take the weapons away.",
                 "<b>harmon + y</b>: the parts fit together."],
-    "uc": "the family follows Watkins 1985, <i>ar-</i>, read on 30 November 2026, with the other sources named beside them. "
+    "uc": "the family follows Watkins 2011, <i>ar-</i>, read on 30 November 2026, with the other sources named beside them. "
           "Next: <i>articulate</i>, with a source for its history.",
     "label": "Root family: *ar-",
     "desc": "A family of art: the root *ar-, to fit together, and art, artist, artistic, artificial, inert, arm, army, disarm, alarm, harmony, harmonious, article, arthritis and aristocracy, with order, reason, read and rite as debated members.",
@@ -2715,8 +2733,8 @@ STA_ROADS = [
 ]
 STA_CLUSTERS = [
     {"key": "stand", "label": "stand", "spells": ["stand"], "head": "to stand",
-     "road": "Old English <i>standan</i>, to stand (Watkins 1985)",
-     "note": "The English word itself. <i>Understand</i> was Old English <i>understandan</i>, to stand under: to know (Watkins 1985).",
+     "road": "Old English <i>standan</i>, to stand (Watkins 2011)",
+     "note": "The English word itself. <i>Understand</i> was Old English <i>understandan</i>, to stand under: to know (Watkins 2011).",
      "groups": [
          [("stand", ["stand"], "be upright on your feet; put something upright"),
           ("standing", ["stand", "-ing"], "upright; staying in place"),
@@ -2728,7 +2746,7 @@ STA_CLUSTERS = [
          [("standard", None, "a level used to measure things; from Old French <i>estandard</i>, a rallying place", "stand")],
      ]},
     {"key": "stead", "label": "stead", "spells": ["stead"], "head": "a place",
-     "road": "Old English <i>stede</i>, a place (Watkins 1985)",
+     "road": "Old English <i>stede</i>, a place (Watkins 2011)",
      "note": "A stead is a place, a place where something stands. <i>Instead</i> is in + stead: in the place of.",
      "groups": [
          [("stead", ["stead"], "a place, a role: in her stead"),
@@ -2738,7 +2756,7 @@ STA_CLUSTERS = [
           ("homestead", ["home", "stead"], "a house and its land")],
      ]},
     {"key": "stat", "label": "stat, state", "spells": ["stat", "state"], "head": "a standing; a condition",
-     "road": "Latin <i>st&amacr;re</i>, to stand, its past form <i>status</i>, and <i>stat&umacr;ra</i>, height (Watkins 1985)",
+     "road": "Latin <i>st&amacr;re</i>, to stand, its past form <i>status</i>, and <i>stat&umacr;ra</i>, height (Watkins 2011)",
      "note": "A station is a place where something stands. A state was first a condition, the way something stands.",
      "groups": [
          [("station", ["stat", "-ion"], "a place where something stops or stands"),
@@ -2751,7 +2769,7 @@ STA_CLUSTERS = [
           ("estate", None, "a large piece of land with a house; everything a person owns", "state")],
      ]},
     {"key": "stant", "label": "stant, stance", "spells": ["stant", "stance"], "head": "standing",
-     "road": "Latin <i>st&amacr;re</i>, to stand, with its forms <i>stans</i>, <i>stantis</i>, standing (Watkins 1985)",
+     "road": "Latin <i>st&amacr;re</i>, to stand, with its forms <i>stans</i>, <i>stantis</i>, standing (Watkins 2011)",
      "note": "The same base with -ant or -ance, as on <a href=\"../steps/38.html\">step 38</a>: <i>distant</i> describes, <i>distance</i> names. "
              "In <i>distant</i> and <i>distance</i> the prefix <i>dis-</i> lost its s before the s of the base: di(s).",
      "groups": [
@@ -2765,7 +2783,7 @@ STA_CLUSTERS = [
           ("stance", ["stance"], "a way of standing; a view on something")],
      ]},
     {"key": "stitute", "label": "stitute", "spells": ["stitute"], "head": "to set up, to make stand",
-     "road": "Latin <i>statuere</i>, to set up, to make stand, which after a prefix became <i>-stituere</i> (Watkins 1985)",
+     "road": "Latin <i>statuere</i>, to set up, to make stand, which after a prefix became <i>-stituere</i> (Watkins 2011)",
      "note": "After a prefix the a of the Latin verb became i: <i>statuere</i>, <i>constituere</i>. So the English part is stitute.",
      "groups": [
          [("institute", ["in-", "stitute"], "set up; a place set up for study"),
@@ -2776,7 +2794,7 @@ STA_CLUSTERS = [
           ("destitute", ["de-", "stitute"], "without money or a home: at first, left alone")],
      ]},
     {"key": "sist", "label": "sist", "spells": ["sist"], "head": "to set, to stand",
-     "road": "Latin <i>sistere</i>, to set, to stop, to stand (Watkins 1985)",
+     "road": "Latin <i>sistere</i>, to set, to stop, to stand (Watkins 2011)",
      "note": "In <i>exist</i> the x of ex- takes in the s of sist, as in <i>expect</i>: ex + (s)ist.",
      "groups": [
          [("assist", ["as-", "sist"], "help: at first, stand by"),
@@ -2792,7 +2810,7 @@ STA_CLUSTERS = [
           ("existence", ["ex-", "(s)ist", "-ence"], "the state of being real")],
      ]},
     {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",
-     "road": "Watkins 1985 lists all these under *sta-, through Latin, Greek and Old English",
+     "road": "Watkins 2011 lists all these under *sta-, through Latin, Greek and Old English",
      "note": "These have no word sum here: the root is in them, but it is hard to see as a part.",
      "groups": [
          [("stable", None, "steady, not likely to fall; a building for horses: Latin <i>stabilis</i>, <i>stabulum</i>", ""),
@@ -2805,10 +2823,10 @@ STA_CLUSTERS = [
           ("steed", None, "a horse: Old English <i>st&emacr;da</i>", "")],
      ]},
 ]
-STA_SURPRISE = [("cost, rest, arrest, contrast, obstacle and superstition", "listed under Latin <i>st&amacr;re</i>, to stand (Watkins 1985)"),
-                ("post", "a post in the ground: Latin <i>postis</i>, that which stands before (Watkins 1985)"),
-                ("restore", "Latin <i>restaur&amacr;re</i>, to restore, rebuild (Watkins 1985)"),
-                ("steer and starboard", "Old English <i>st&imacr;eran</i>, to steer, and <i>st&emacr;or</i>, a steering (Watkins 1985)")]
+STA_SURPRISE = [("cost, rest, arrest, contrast, obstacle and superstition", "listed under Latin <i>st&amacr;re</i>, to stand (Watkins 2011)"),
+                ("post", "a post in the ground: Latin <i>postis</i>, that which stands before (Watkins 2011)"),
+                ("restore", "Latin <i>restaur&amacr;re</i>, to restore, rebuild (Watkins 2011)"),
+                ("steer and starboard", "Old English <i>st&imacr;eran</i>, to steer, and <i>st&emacr;or</i>, a steering (Watkins 2011)")]
 for _k, _v in {
     "stand": "stand: Old English <i>standan</i>",
     "stead": "a place: Old English <i>stede</i>",
@@ -2826,21 +2844,21 @@ for _k, _v in {"under-": "under, among", "with-": "against, back",
 STA = {
     "slug": "sta", "root": "*sta-", "gloss": "to stand", "kind": "a root family",
     "h1_s": "*sta- means &lsquo;to stand&rsquo;",
-    "lead": "*sta- is a reconstructed root meaning to stand, with words for a place or a thing that stands (Watkins 1985). "
+    "lead": "*sta- is a reconstructed root meaning to stand, with words for a place or a thing that stands (Watkins 2011). "
             "English has it in its own word <i>stand</i>, and in <i>instead</i>, where a stead is a place. Latin built <i>st&amacr;re</i>, to stand, "
             "<i>statuere</i>, to set up, and <i>sistere</i>, to set: they give <i>station</i>, <i>distant</i>, <i>institute</i> and <i>assist</i>.",
     "watkins": "sta-",
-    "cite": "Forms and meanings in the headings: Watkins 1985, <i>sta-</i>.",
+    "cite": "Forms and meanings in the headings: Watkins 2011, <i>st&amacr;-</i>.",
     "drawn": ("understand", "understand, marked: under + stand"),
-    "sources": [WSRC("sta-"), WSRC("stak-", ": <i>stay</i> and <i>steel</i>, from an extension of *sta-")],
+    "sources": [WSRC("sta-")],
     "roads": STA_ROADS, "clusters": STA_CLUSTERS, "parts": PARTS, "root_parts": ROOT_PARTS,
     "extra": [
         ("hidden", "Cost, rest, post and steer: the root worn down",
-         ["Watkins (1985) puts these under *sta- too. The root is in them, but worn down or joined so it no longer looks like a part."] +
+         ["Watkins (2011) puts these under *sta- too. The root is in them, but worn down or joined so it no longer looks like a part."] +
          ["<i>" + w + "</i>: " + why + "." for w, why in STA_SURPRISE], []),
         ("vowel", "One root, many vowels",
          ["The root has a long a in Latin <i>st&amacr;re</i> and a short a in <i>stand</i>. It has no vowel at all in <i>sistere</i>, "
-          "where the st is doubled at the front: si + st. Watkins (1985) gives each of these as a form of the root. "
+          "where the st is doubled at the front: si + st. Watkins (2011) gives each of these as a form of the root. "
           "So <i>stand</i>, <i>state</i>, <i>assist</i> and <i>institute</i> share a root, though no one vowel runs through them."],
          [("stand", ""), ("state", ""), ("assist", "as + sist")]),
     ],
@@ -2851,7 +2869,7 @@ STA = {
                 "<b>in + stead</b>: a stead is a place.",
                 "<b>di(s) + stant</b>: standing apart, far away.",
                 "<b>as + sist</b>: stand by someone and help."],
-    "uc": "made 2 December 2026 from Watkins 1985, <i>sta-</i>. Next: sources beside Watkins for <i>statue</i>, <i>statute</i> and <i>estate</i>.",
+    "uc": "made 2 December 2026 from Watkins 2011, <i>st&amacr;-</i>. Next: sources beside Watkins for <i>statue</i>, <i>statute</i> and <i>estate</i>.",
     "label": "Root family: *sta-",
     "desc": "A family of stand: the root *sta-, to stand, and stand, understand, instead, steady, station, state, distant, instant, substance, institute, substitute, assist, exist and resist.",
 }
@@ -2872,7 +2890,7 @@ GENE_ROADS = [
 ]
 GENE_CLUSTERS = [
     {"key": "nat", "label": "nat, nate", "spells": ["nat", "nate"], "head": "born",
-     "road": "Latin <i>n&amacr;sc&imacr;</i>, to be born, earlier <i>gn&amacr;sc&imacr;</i>, and its past form <i>n&amacr;tus</i>, born (Watkins 1985)",
+     "road": "Latin <i>n&amacr;sc&imacr;</i>, to be born, earlier <i>gn&amacr;sc&imacr;</i>, and its past form <i>n&amacr;tus</i>, born (Watkins 2011)",
      "note": "Nature is what a thing is born with: how it is from the start. A nation was first a people born of one stock, and a native is someone born in a place.",
      "groups": [
          [("nature", ["nat", "-ure"], "the world of plants, animals and land; what something is like from the start"),
@@ -2891,7 +2909,7 @@ GENE_CLUSTERS = [
           ("innate", ["in-", "nate"], "there from birth, not learned")],
      ]},
     {"key": "gener", "label": "gener", "spells": ["gener"], "head": "race, kind",
-     "road": "Latin <i>genus</i>, race, kind, with the stem <i>gener-</i> (Watkins 1985)",
+     "road": "Latin <i>genus</i>, race, kind, with the stem <i>gener-</i> (Watkins 2011)",
      "note": "A genus is a kind or a family. To generate is to bring a new one into being, and a generation is the people born at about one time.",
      "groups": [
          [("generate", ["gener", "-ate"], "make, bring into being"),
@@ -2906,7 +2924,7 @@ GENE_CLUSTERS = [
          [("gender", None, "being female, male or another identity; in grammar, a class of nouns. Through Old French <i>gendre</i>", "gener")],
      ]},
     {"key": "kin", "label": "kin, kind, king", "spells": ["kin", "kind", "king"], "head": "family; kind",
-     "road": "Old English <i>cyn</i>, family, kin, and <i>gecynd</i>, origin, kind (Watkins 1985)",
+     "road": "Old English <i>cyn</i>, family, kin, and <i>gecynd</i>, origin, kind (Watkins 2011)",
      "note": "English kept its own words from the root. <i>Kind</i> is two words: a sort (what kind?) and gentle (be kind). Watkins traces both to the root. A king was first, by his account, a son of the royal kin.",
      "groups": [
          [("kin", ["kin"], "family"),
@@ -2920,7 +2938,7 @@ GENE_CLUSTERS = [
           ("kingdom", ["king", "-dom"], "a country ruled by a king or queen")],
      ]},
     {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",
-     "road": "Watkins 1985 lists all these under *gena-",
+     "road": "Watkins 2011 lists all these under *gena-",
      "note": "These have no word sum here: the root is in them, but it is hard to see as a part.",
      "groups": [
          [("gentle", None, "soft and kind: Latin <i>gens</i>, a clan", ""),
@@ -2942,20 +2960,20 @@ for _k, _v in {"-ship": "the state of being", "-dom": "the state or place of", "
 GENE = {
     "slug": "gene", "root": "*gena-", "gloss": "to give birth", "kind": "a root family",
     "h1_s": "*gena- means &lsquo;to give birth&rsquo;",
-    "lead": "*gena- is a reconstructed root meaning to give birth, beget, with words for families and kinds (Watkins 1985). "
+    "lead": "*gena- is a reconstructed root meaning to give birth, beget, with words for families and kinds (Watkins 2011). "
             "Latin built <i>n&amacr;tus</i>, born, which gives <i>nature</i>, <i>nation</i> and <i>native</i>, and <i>genus</i>, a kind, "
             "which gives <i>general</i> and <i>generate</i>. English kept its own words from the root: <i>kin</i>, <i>kind</i> and <i>king</i>.",
     "watkins": "gena-",
-    "cite": "Forms and meanings in the headings: Watkins 1985, <i>gena-</i>.",
+    "cite": "Forms and meanings in the headings: Watkins 2011, <i>gen&schwa;-</i>.",
     "drawn": ("nature", "nature, marked: nat + ure"),
     "sources": [WSRC("gena-")],
     "roads": GENE_ROADS, "clusters": GENE_CLUSTERS, "parts": PARTS, "root_parts": ROOT_PARTS,
     "extra": [
         ("g", "Nature, kind and the lost g",
          ["Latin first had <i>gn&amacr;sc&imacr;</i>, to be born, and lost the g: <i>n&amacr;sc&imacr;</i>, <i>n&amacr;tus</i>. "
-          "The g is still there in <i>cognate</i>, co + gnatus, born together (Watkins 1985). So <i>nature</i> and <i>generate</i> "
+          "The g is still there in <i>cognate</i>, co + gnatus, born together (Watkins 2011). So <i>nature</i> and <i>generate</i> "
           "share a root, though one starts with n and the other with g.",
-          "In English the root&rsquo;s g became a k sound, which is why <i>kin</i> and <i>kind</i> start with k (Watkins 1985: Germanic <i>*kunjam</i>)."],
+          "In English the root&rsquo;s g became a k sound, which is why <i>kin</i> and <i>kind</i> start with k (Watkins 2011: Germanic <i>*kunjam</i>)."],
          [("nature", "nat + ure"), ("generate", "gener + ate"), ("kind", "")]),
     ],
     "students": ["nature", "natural", "nation", "native", "kind", "general"],
@@ -2965,7 +2983,7 @@ GENE = {
                 "<b>nat + ur(e) + al</b>: the e drops before -al.",
                 "<b>nat + ion</b>: a people born of one stock.",
                 "<b>kind</b> is from the same root, with a k sound."],
-    "uc": "made 2 December 2026 from Watkins 1985, <i>gena-</i>.",
+    "uc": "made 2 December 2026 from Watkins 2011, <i>gen&schwa;-</i>.",
     "label": "Root family: *gena-",
     "desc": "A family of nature: the root *gena-, to give birth, and nature, natural, nation, native, innate, generate, general, generous, kin, kind and king.",
 }

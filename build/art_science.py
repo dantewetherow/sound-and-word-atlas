@@ -29,7 +29,7 @@ def write(OUT, door_page, X):
     body = f"""<section class="hero"><div class="wrap">
 <p class="eyebrow t-only"><a href="derivations.html">Word families</a> &middot; How sums, flows and matrices work</p>
 <h1>The art and science of legomorphics</h1>
-<p class="lead">Legomorphics takes a word apart and puts it back together. The two words for that come from two old roots. <i>Science</i> is from *skei-, to cut, to split. <i>Art</i> is from *ar-, to fit together (Watkins 1985).</p>
+<p class="lead">Legomorphics takes a word apart and puts it back together. The two words for that come from two old roots. <i>Science</i> is from *skei-, to cut, to split. <i>Art</i> is from *ar-, to fit together (Watkins 2011).</p>
 <p class="sub">This page shows the tools that do both: parts, word sums, families, and the word flows and matrices that hold a family.</p>
 <nav class="ph-toc" aria-label="On this page"><a href="#parts">Parts</a><a href="#sums">Word sums</a><a href="#families">Families</a><a href="#flows">Word flows and matrices</a><a href="#back">Reading right to left</a><a href="#science">Science</a><a href="#art">Art</a></nav>
 </div></section>
@@ -78,11 +78,11 @@ def write(OUT, door_page, X):
 
 <section class="about" id="art"><div class="wrap">
 <h2>Art: fitting the parts together</h2>
-<p>Latin <i>ars</i>, stem <i>art-</i>, means art, skill, craft. Watkins (1985) puts it under *ar-, to fit together, with <i>arm</i>, <i>harmony</i> and <i>article</i>. Building a word fits parts together at their seams.</p>
+<p>Latin <i>ars</i>, stem <i>art-</i>, means art, skill, craft. Watkins (2011) puts it under *ar-, to fit together, with <i>arm</i>, <i>harmony</i> and <i>article</i>. Building a word fits parts together at their seams.</p>
 <div class="words rrow">{fig("artist", "art + ist")}{fig("artistic", "art + ist + ic")}{fig("harmony", "harmon + y")}</div>
 <p class="sub">More on <a href="roots/ar.html">the *ar- page</a>.</p>
 {matrix.build("art", sums("ar", "art"), label="art", up="")}
-<p class="sub t-only srcnote">Sources: Watkins 1985, <i>skei-</i> and <i>ar-</i>. Applying art as fitting and science as cutting to word sums is our reading.</p>
+<p class="sub t-only srcnote">Sources: Watkins 2011, <i>skei-</i> and <i>ar-</i>. Applying art as fitting and science as cutting to word sums is our reading.</p>
 </div></section>
 {matrix.JS}"""
     door_page("art-and-science", "The art and science of legomorphics · Sounds and Words, Assembled",
