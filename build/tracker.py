@@ -15,6 +15,16 @@ SITE = "https://legomorphics.ca/"
 FILE = "downloads/legomorphics-tracker.xlsx"
 
 
+def _rank(w, n):
+    """0 if the word needs step n, 1 if it needs only earlier steps, 2 if it needs a later one or is learned by heart."""
+    import coverage, legomorphic_words as LW
+    try: need = coverage._needs(w, LW.parse(w), "route")
+    except Exception: return 1
+    if need is None: return 2
+    top = max(need) if need else 1
+    return 0 if top == n else 1 if top < n else 2
+
+
 def _rows(X):
     import lists, checks
     by_n = {}
@@ -26,7 +36,11 @@ def _rows(X):
     for s in X["STEPS"]:
         n = int(s["n"]); L = by_n.get(n)
         # three words to read: the step's own, none a single letter, none already on a lower row
+        # (3 December 2026) a word that needs this step comes first, so a miss says something about the step; a word that
+        # needs a later step, or is learned by heart, comes last
         cand = [w for w in s["words"] if re.fullmatch(r"[a-z]+['’]?[a-z]+", w)]
+        cand += [w for w in (html.unescape(r[0]) for r in (L["words"] if L else [])) if re.fullmatch(r"[a-z]+['’]?[a-z]+", w) and w not in cand]
+        cand.sort(key=lambda w: _rank(w, n))
         read = [w for w in cand if w not in used][:3]
         read += [w for w in cand if w not in read][:3 - len(read)]
         used |= set(read)
@@ -34,7 +48,8 @@ def _rows(X):
                      "list": f"lists/{L['slug']}.html" if L else "", "check": f"lists/{L['slug']}-check.html" if L and L["slug"] in checks.DATA else "",
                      "drill": f"word-drill.html#step-{n}", "spell": f"spelling-drill.html#step-{n}" if L else "",
                      "read": read,
-                     "dictate": [(r[0], html.unescape(re.sub(r"<[^>]+>", "", r[-1]))) for r in (L["words"] if L else []) if re.fullmatch(r"[a-z]+", r[0]) and r[-1]][:2]})
+                     "dictate": sorted([(html.unescape(r[0]), html.unescape(re.sub(r"<[^>]+>", "", r[-1]))) for r in (L["words"] if L else [])
+                                        if re.fullmatch(r"[a-z]+(?:’[a-z]+)?", html.unescape(r[0])) and r[-1]], key=lambda x: _rank(x[0], n))[:2]})
     return rows
 
 

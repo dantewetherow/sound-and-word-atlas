@@ -121,7 +121,7 @@ LISTS = [{
     "source": "Edward Carney, <i>A Survey of English Spelling</i> (1994): the e drops before an ending that begins with a vowel, p. 130.",
     "desc": "A spelling list on one join: making, taking, giving, having, racing, hoping, icy, with hoping beside hopping.",
 }, {
-    "slug": "this-that-then", "group": "step", "n": 31, "pattern": 4, "title": "this, that, these, those, then, there", "kind": "A closed set",
+    "slug": "this-that-then", "group": "step", "n": 32, "pattern": 4, "title": "this, that, these, those, then, there", "kind": "A closed set",
     "principle": "These are the pointing words. Each starts with <b>th</b>, said with a buzz, and each has a partner: one or "
                  "many, near or far, a time or a place.",
     "words": [("this", "", "This one is mine."), ("these", "", "These are mine."), ("that", "", "That one is yours."),

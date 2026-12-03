@@ -143,6 +143,8 @@ def _needs(word, p, side):
                 out.append(9 if side == "route" else VCE[low])
             elif after and any(x["kind"] in ("c", "k", "g", "x") for x in after) and not any(x["kind"] in ("e>", "e0") for x in after):
                 out.append(16 if side == "route" else 72)     # long before two consonants: old, find, both
+            elif side == "route" and any(m["type"] == "vault" and m["to"] == c0 or m["type"] == "vault" and m["from"] == c0 for m in p["marks"]):
+                out.append(15)                                # long from a dropped e: mak(e) + ing, ic(e) + y
             elif n_syll > 1 and syl < n_syll - 1 and not any(sylls[syl][1] == sm for sm in seams):
                 out.append(26 if side == "route" else 68)     # open, in a longer word: o|pen
             elif low == "y":
