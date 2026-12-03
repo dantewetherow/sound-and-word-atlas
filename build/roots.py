@@ -763,7 +763,7 @@ SEM_CLUSTERS = [
          [("ensemble", ["en-", "semble"], "all the parts together; a group that plays as one")],
      ]},
     {"key": "sim", "label": "sim, sin", "spells": ["sim", "sin"], "head": "one",
-     "road": "Latin <i>simplus</i> and <i>simplex</i>, simple, built as &lsquo;one-fold&rsquo;, and <i>singulus</i>, alone, single",
+     "road": "Latin <i>simplus</i> and <i>simplex</i>, simple, built as &lsquo;one-fold&rsquo;, and <i>singulus</i>, alone, single. <i>Simple</i> came through French (OED)",
      "groups": [
          [("simple", ["sim", "ple"], "of one fold: not mixed, not hard"), ("simplicity", ["sim", "plic", "-ity"], "the quality of being simple")],
          [("single", None, "one only", "sin"), ("singular", None, "one of a kind; in grammar, naming one", "sin")],
@@ -895,7 +895,7 @@ MED_CLUSTERS = [
          [("meditate", None, "think over", "med")],
      ]},
     {"key": "french", "label": "mould", "spells": ["mould"], "head": "a shape to measure by",
-     "road": "From Latin <i>modus</i>: Watkins 2011 lists <i>mold</i> under it",
+     "road": "From Latin <i>modus</i> (Watkins 2011 lists <i>mold</i> under it), through French <i>molde</i> (OED)",
      "groups": [[("mould", None, "a hollow shape that gives its form to what is poured in; <i>mold</i> in American spelling", "mould")]],
     },
     {"key": "germanic", "label": "mete, must", "spells": ["mete", "must"], "head": "measure; be permitted: from Old English",
@@ -1451,7 +1451,7 @@ STEG_CLUSTERS = [
           ("undetected", ["un-", "de-", "tect", "-ed"], "not found out")],
      ]},
     {"key": "teg", "label": "tile, toga", "spells": ["til", "tog"], "head": "a covering",
-     "road": "Latin <i>t&#x0113;gula</i>, a tile; Latin <i>toga</i>, a covering",
+     "road": "Latin <i>t&#x0113;gula</i>, a tile, a word English has had since Old English (OED); Latin <i>toga</i>, a covering",
      "note": "A tile covers a roof, and a toga covers a Roman. Neither shows tect, and neither is built with a prefix.",
      "groups": [[("tile", None, "a flat piece of baked clay, first for covering a roof", "til"),
                  ("toga", None, "the robe a Roman citizen wore", "tog")]]},
@@ -1687,7 +1687,7 @@ AUG_CLUSTERS = [
      "groups": [
          [("eke", ["eke"], "add to, a little at a time: eke out"), ("wax", ["wax"], "grow, as the moon waxes")],
          [("waist", [], "the middle of the body"),
-          ("nickname", [], "an added name: from Old English <i>&emacr;aca</i>, an addition (Watkins 2011)")],
+          ("nickname", [], "an added name: a form of <i>eke-name</i> (OED), from Old English <i>&emacr;aca</i>, an addition (Watkins 2011)")],
      ]},
 ]
 for _k, _v in {"co-": "together, with: Latin <i>co-</i>, a form of <i>com-</i>",
@@ -1938,7 +1938,7 @@ SPEK_CLUSTERS = [
          [("auspicious", ["au", "spic", "-ious"], "promising well: from watching birds for signs")],
      ]},
     {"key": "scope", "label": "scope", "spells": ["scope", "skept"], "head": "look at, aim",
-     "road": "Greek <i>skopein</i>, to see, and <i>skopos</i>, one who watches, a goal; <i>skeptesthai</i>, to examine",
+     "road": "Greek <i>skopein</i>, to see, and <i>skopos</i>, one who watches, a goal; <i>skeptesthai</i>, to examine. English <i>scope</i> came through Italian <i>scopo</i> (OED)",
      "note": "In these Greek words the p and the k of the root are in the other order: skep and skop. "
              "<i>Bishop</i> comes from the same Greek <i>skopos</i>.",
      "groups": [
@@ -2410,7 +2410,7 @@ SKEI_CLUSTERS = [
      "groups": [[("shed", None, "let something fall off: a dog sheds its fur", "shed"),
                  ("shin", None, "the front of the leg below the knee", "shin")]]},
     {"key": "ski", "label": "ski", "spells": ["ski"], "head": "a stick, a snowshoe",
-     "road": "Old Norse <i>sk&imacr;dh</i>, a log, a stick, a snowshoe (Watkins 2011)",
+     "road": "Old Norse <i>sk&imacr;dh</i>, a log, a stick, a snowshoe (Watkins 2011). English took <i>ski</i> from Norwegian in the 1700s (OED)",
      "note": "A ski is a split piece of wood. The i of <i>ski</i> spells /ee/.",
      "groups": [[("ski", ["ski"], "a long narrow runner for sliding on snow; to move on skis"),
                  ("skier", ["ski", "-er"], "one who skis")]]},
@@ -2953,7 +2953,7 @@ GENE_CLUSTERS = [
           ("genius", None, "a person of great skill; at first a spirit born with you", ""),
           ("engine", None, "a machine that makes things move: Latin <i>ingenium</i>, inborn skill", ""),
           ("genesis", None, "a beginning: from Greek", "")],
-         [("germ", None, "a tiny living thing; a seed or bud: Latin <i>germen</i>", ""),
+         [("germ", None, "a tiny living thing; a seed or bud: Latin <i>germen</i>, through French <i>germe</i> (OED)", ""),
           ("pregnant", None, "carrying a baby before birth: Latin <i>praegn&amacr;s</i>", ""),
           ("cognate", None, "born of the same family: Latin <i>co-</i> + <i>gn&amacr;tus</i>, which kept the g", ""),
           ("kindergarten", None, "a class before grade one: German <i>Kinder</i>, children, + <i>Garten</i>, garden", "")],
@@ -3058,8 +3058,8 @@ PORT_CLUSTERS = [
      "groups": [
          [("ford", None, "a shallow place to cross a river: Old English <i>ford</i>", ""),
           ("ferry", None, "a boat that carries people across water: Old English <i>ferian</i>, to transport", ""),
-          ("fjord", None, "a long, narrow inlet of the sea: Old Norse", "")],
-         [("sport", None, "a game played for exercise or fun: listed with Latin <i>port&amacr;re</i>", ""),
+          ("fjord", None, "a long, narrow inlet of the sea: Norwegian <i>fiord</i> (OED), from Old Norse", "")],
+         [("sport", None, "a game played for exercise or fun: short for <i>disport</i> (OED), which Watkins lists with Latin <i>port&amacr;re</i>", ""),
           ("porch", None, "a covered space at a door: Latin <i>porta</i>, gate", ""),
           ("opportunity", None, "a good chance: Latin <i>opport&umacr;nus</i>, from <i>portus</i>, harbour", "")],
      ]},
@@ -3168,7 +3168,7 @@ SKER_CLUSTERS = [
           ("scrape", None, "rub with something rough or sharp: Old Norse <i>skrapa</i>", ""),
           ("shrub", None, "a small bush: Old English <i>scrybb</i>", "")],
          [("curt", None, "short and rude: Latin <i>curtus</i>, short", ""),
-          ("carnival", None, "a fair or festival: Latin <i>car&omacr;</i>, flesh", "")],
+          ("carnival", None, "a fair or festival: Italian <i>carnevale</i> (OED), from Latin <i>car&omacr;</i>, flesh", "")],
      ]},
 ]
 for _k, _v in {"share": "a portion: Old English <i>scearu</i>", "shar": "a portion: <i>share</i> with its e dropped",
@@ -3256,7 +3256,7 @@ REG_CLUSTERS = [
           ("regional", ["reg", "-ion", "-al"], "of a region")],
      ]},
     {"key": "rule", "label": "rule, rail", "spells": ["rule", "rul", "rail"], "head": "a straight piece of wood",
-     "road": "Latin <i>r&emacr;gula</i>, a straight piece of wood, a rod (Watkins 2011)",
+     "road": "Latin <i>r&emacr;gula</i>, a straight piece of wood, a rod (Watkins 2011), through French <i>reule</i> (OED)",
      "note": "A ruler draws straight lines, and a ruler leads a country. Both are rule + er.",
      "groups": [
          [("rule", ["rule"], "a law or guide for what to do; to lead a country"),
@@ -3285,7 +3285,7 @@ REG_CLUSTERS = [
           ("reign", None, "the time a king or queen rules: Latin <i>r&emacr;x</i>, king", "")],
          [("address", None, "where someone lives; to speak to: Latin <i>regere</i>", ""),
           ("source", None, "where something comes from: Latin <i>regere</i>", ""),
-          ("surge", None, "a sudden rush forward: Latin <i>regere</i>", ""),
+          ("surge", None, "a sudden rush forward: Watkins lists it under Latin <i>regere</i>; the OED calls the noun partly of unknown origin", ""),
           ("reckon", None, "think, count: Old English <i>gerecenian</i>, to put in order", "")],
      ]},
 ]
@@ -3374,9 +3374,9 @@ TO_CLUSTERS = [
      "note": "Old words, now rare, and a Middle English one.",
      "groups": [
          [("though", None, "even if: from Old Norse <i>th&omacr;</i>", ""),
-          ("thence", None, "from there: Old English <i>thanon</i>", ""),
+          ("thence", None, "from there: Middle English <i>thenne</i> + s (OED); Watkins gives Old English <i>thanon</i>", ""),
           ("thither", None, "to there: Old English <i>thider</i>", ""),
-          ("lest", None, "so that not: Old English <i>the</i>", "")],
+          ("lest", None, "so that not: Old English <i>&thorn;&#x233; l&#x1E3;s &thorn;e</i>, the less that, shortened (OED)", "")],
      ]},
 ]
 for _k, _v in {"fore": "before, in front"}.items():
@@ -3468,7 +3468,7 @@ KWO_CLUSTERS = [
      "note": "<i>Either</i> and <i>neither</i> come from Old English words for which of two, like <i>whether</i>.",
      "groups": [
          [("either", None, "one or the other of two: Old English <i>&aelig;ghw&aelig;ther</i>", ""),
-          ("neither", None, "not one and not the other: Old English, from <i>hw&aelig;ther</i>", "")],
+          ("neither", None, "not one and not the other: Old English, from <i>hw&aelig;ther</i>; the OED gives it as a changed form of <i>nauther</i>", "")],
      ]},
 ]
 for _k, _v in {"ever": "at any time", "some": "a certain one, not named"}.items():
@@ -3805,6 +3805,15 @@ for _ks, _e in [("the this that these those then than there thus they them their
 ROOT_SRC.setdefault("kind", W("gena-"))
 PART_SRC.setdefault("sup-", "upo"); PART_SRC.setdefault("cor-", "kom")
 
+
+# The OED's free factsheets (2 December 2026). Dante asked to source the site from the OED; until his account is set up,
+# each family's words were checked against the factsheet every OED entry shows without a subscription: how the word came
+# into English (inherited, or borrowed from which language), its source words, and its earliest known use. The pages
+# changed where the factsheet adds to or differs from them (scope, sport, nickname, carnival, surge, thence, lest and
+# others); every family lists it as a source.
+OED_FACTSHEETS = ("<i>Oxford English Dictionary</i>, factsheets: how each word came into English, and its earliest known use. Checked 2 December 2026", "https://www.oed.com/")
+for _R in ROOTS:
+    if OED_FACTSHEETS not in _R["sources"]: _R["sources"] = list(_R["sources"]) + [OED_FACTSHEETS]
 
 def bold_root(word, spelling):
     i = word.find(spelling)
