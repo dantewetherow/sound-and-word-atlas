@@ -1362,7 +1362,7 @@ SIGN = {
     "sources": [WSRC("sekw-1", ": Latin <i>signum</i>, identifying mark"),
                 ("Merriam-Webster, <i>seal</i>: Anglo-French <i>seal</i>, <i>sel</i>, from Latin <i>sigillum</i>, a diminutive of <i>signum</i>", "https://www.merriam-webster.com/dictionary/SEAL"),
                 ("Indo-European Lexicon, seku̯- (Linguistics Research Center, University of Texas at Austin), which follows Pokorny: Latin <i>signum</i> under to follow", "https://lrc.la.utexas.edu/lex/master/1673"),
-                ("Wiktionary, Proto-Italic *seknom, after Michiel de Vaan, <i>Etymological Dictionary of Latin and the other Italic Languages</i> (Brill, 2008), p. 563: from *sek-, to cut", "https://en.wiktionary.com/wiki/Reconstruction:Proto-Italic/seknom"),
+                ("Michiel de Vaan, <i>Etymological Dictionary of Latin and the other Italic Languages</i> (Brill, 2008), p. 563, <i>signum</i>: from *sek-, to cut, with Oscan words for a statue and a Marrucinian word for cut meat", ""),
                 ("&ldquo;On the etymology of Latin <i>signum</i> and its Sabellic counterparts,&rdquo; <i>Journal of Latin Linguistics</i> (2025): for to follow, against to cut", "https://www.degruyterbrill.com/document/doi/10.1515/joll-2025-2004/html"),
                 ("Etymonline: <i>sign</i>, <i>signal</i>, <i>signature</i>, <i>design</i>, <i>seal</i> and the rest", "https://www.etymonline.com/search?q=sign"),
                 ("Edward Carney, <i>A Survey of English Spelling</i> (Routledge, 1994): the g of <i>sign</i> as an inert letter, pp. 41, 47, 247", "../credits.html"),
@@ -1383,7 +1383,7 @@ SIGN = {
         ("root", "The root under signum: follow or cut",
          ["Scholars disagree about the root under Latin <i>signum</i>. Pokorny, the Indo-European Lexicon and Watkins 2011 "
           "put it with <i>*sekw-</i>, to follow: a sign as a standard one follows. Michiel de Vaan&rsquo;s Latin dictionary "
-          "(2008) puts it with <i>*sek-</i>, to cut: a sign as a mark cut into something. A study in the <i>Journal of Latin "
+          "(2008, p. 563) puts it with <i>*sek-</i>, to cut: a sign as a mark cut into something. His evidence is in Latin&rsquo;s neighbours: Oscan words for a statue, something carved, and a Marrucinian word for cut meat. A study in the <i>Journal of Latin "
           "Linguistics</i> (2025) argues for follow again, on the sounds of related words in Oscan.",
           "The family on this page does not depend on the answer: every word in it is built on <i>sign</i>, a mark. For that "
           "reason this page treats sign as a base, not a root. If follow is right, <i>sign</i> shares a root with <i>sequence</i>, "
@@ -3725,7 +3725,8 @@ HUMAN = {
             "<i>Humane</i> is the same Latin word, spelled with -ane.",
     "watkins": "dhghem-",
     "drawn": ("human", "human, marked: hum + an, the a reaching back to the u"),
-    "sources": [OED_HUMAN, WSRC("dhghem-", ": Latin <i>hom&omacr;</i>, <i>humus</i> and <i>h&umacr;m&amacr;nus</i>")],
+    "sources": [OED_HUMAN, WSRC("dhghem-", ": Latin <i>hom&omacr;</i>, <i>humus</i> and <i>h&umacr;m&amacr;nus</i>"),
+                ("Michiel de Vaan, <i>Etymological Dictionary of Latin and the other Italic Languages</i> (Brill, 2008), pp. 287&ndash;288, <i>hom&omacr;</i>, and p. 292, <i>humus</i>: <i>hom&omacr;</i> an earthling; the explanation of <i>h&umacr;m&amacr;nus</i> unknown", "")],
     "flow_sub": "Every word in the family on one base. Tap parts to build a word, or tap a word to light its path.",
     "spell_h": "One base: hum, with -an or -ane",
     "spell_sub": "<b>Hum</b> is not a word on its own, so its vowel is set by what joins it. The a of -an reaches back over the m, "
@@ -3766,7 +3767,12 @@ HUMAN = {
           "<i>Hom&omacr;</i> has an o, and <i>h&umacr;m&amacr;nus</i> a long u. It does not mention <i>humus</i>, earth.",
           "Watkins (2011) traces <i>hom&omacr;</i> itself to the root *dhghem-, earth, as an earthling. He lists <i>humus</i>, earth, and <i>humble</i> under the same root, "
           "and says <i>h&umacr;m&amacr;nus</i> is from it only &ldquo;in part&rdquo;. So <i>humble</i> and <i>humus</i> are cousins of <i>human</i> through the root, not members of this family. "
-          "That is why <i>hum</i> here means a person, not earth."],
+          "That is why <i>hum</i> here means a person, not earth.",
+          "De Vaan (2008, pp. 287&ndash;288) agrees on <i>hom&omacr;</i>: an earthling, from the word for earth, with relatives in Old Latin <i>hem&omacr;nem</i>, Oscan <i>humuns</i>, men, "
+          "Gothic <i>guma</i> and Lithuanian <i>&zcaron;mon&#279;s</i>, people. On <i>h&umacr;m&amacr;nus</i> he is blunter than the OED: its explanation is unknown. "
+          "One proposal he reports takes it from an old word for earth, <i>*h&umacr;m</i>, which would make <i>hum</i> earth after all. He also notes the problems with it. "
+          "This page keeps <i>hum</i> as a person, which every source accepts.",
+          "So the long u in <i>human</i> is not a sign of a second part here. Every proposal de Vaan (2008) reports keeps it inside the earth root. They differ on which old form, and which sound change, gave Latin its long u. That reading of the proposals is ours."],
          [("humble", "")]),
         ("man", "Human has no man in it",
          ["<i>Human</i> ends in the letters m, a, n, but it isn&rsquo;t hu + man. It is hum + an (<i>Oxford English Dictionary</i>). "
