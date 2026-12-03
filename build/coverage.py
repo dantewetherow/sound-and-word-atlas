@@ -42,7 +42,7 @@ UNITS = {
     "gh": (25, None), "bu": (25, None), "gu": (25, None), "sc": (25, None), "lv": (25, None), "lf": (25, None),
     "gn": (25, None), "lk": (25, None), "lm": (25, None), "st": (25, None), "bt": (25, None), "mn": (25, None),
     # ti, ci and si for the sh sound (step 41); Greek ps and eu (step 45)
-    "ti": (41, 119), "ci": (41, 119), "si": (41, 119), "ssi": (41, 119), "ps": (45, None), "eu": (45, None),
+    "ti": (41, 119), "ci": (41, 119), "si": (41, 119), "ssi": (41, 119), "tu": (42, None), "su": (42, None), "ssu": (42, None), "ps": (45, None), "eu": (45, None),
     "qu": (4, 32),
     # vowel teams
     "ay": (11, 84), "ai": (18, 84), "ee": (11, 85), "ea": (18, 85), "ey": (18, 114), "oa": (18, 86), "oe": (18, 86),
@@ -50,7 +50,7 @@ UNITS = {
     "ou": (22, 96), "au": (21, 93), "aw": (21, 93), "al": (21, None), "oi": (22, 95), "oy": (22, 95), "eigh": (18, 114),
     "ough": (46, 116), "augh": (46, 116), "eo": (None, None), "ei": (None, None), "uy": (None, None),
     # r-controlled
-    "ar": (12, 77), "or": (12, 78), "ore": (26, 78), "er": (12, 80), "ir": (12, 81), "ur": (12, 81), "ear": (26, 113),
+    "re": (42, None), "ar": (12, 77), "or": (12, 78), "ore": (26, 78), "er": (12, 80), "ir": (12, 81), "ur": (12, 81), "ear": (26, 113),
     "air": (26, 112), "are": (26, 112), "ere": (26, 112), "our": (26, None), "eir": (26, None), "oor": (26, None), "our_": (26, None),
 }
 # a team saying a sound that isn't its usual one: the ai of said and again. UFLI teaches these as heart words.
@@ -74,9 +74,9 @@ PREFIX_KEEPS = {"pro", "de", "in", "con", "ex", "dis", "pre", "sub", "trans", "p
                 "super", "contra", "intro", "circum", "omni", "bene", "multi", "semi", "post", "non"}
 PREFIX_CHANGES = {"col", "com", "cor", "co", "il", "im", "ir", "ac", "af", "ag", "al", "an", "ap", "ar", "as", "at",
                   "e", "ef", "su", "suc", "suf", "sug", "sup", "sus", "tran", "tra", "di", "dif", "oc", "of", "op"}
-SUFFIX_STEP = {"ion": 41, "ate": 40, "at": 40, "or": 40, "ive": 40, "iv": 40, "ure": 40, "ur": 40,
+SUFFIX_STEP = {"ion": 41, "ate": 40, "at": 40, "or": 40, "ive": 40, "iv": 40, "ure": 42, "ur": 42,
                "al": 43, "ic": 43, "ary": 43, "ent": 43, "ant": 43, "ance": 43, "ence": 43, "anc": 43, "enc": 43,
-               "ible": 44, "ity": 44, "ous": 44, "ize": 44, "iz": 44, "ibl": 44}
+               "able": 44, "abl": 44, "ible": 44, "ity": 44, "ous": 44, "ize": 44, "iz": 44, "ibl": 44}
 IN_COMPOUNDS = {"into", "inside", "indoor", "indoors", "income", "input", "inland", "insight", "intake", "inlet", "onto",
                 "upon", "also", "always", "almost", "already", "although", "ago", "away", "alone", "along", "across",
                 "around", "about", "above", "another", "again", "among", "asleep", "awake", "aside", "ahead", "apart", "alive", "aloud"}

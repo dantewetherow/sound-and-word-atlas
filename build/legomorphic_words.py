@@ -221,7 +221,7 @@ def parse(word):
             for c in cols: marks.append({"type": "dot", "cols": [c], "color": "consonant"})
         elif kind == "g":
             sl = s.lower()                                    # a capital at the start of a sentence: She, The (13 November 2026)
-            assert sl in ("sh", "th", "ch", "tch", "ti", "ci", "si", "ssi"), (word, tok)
+            assert sl in ("sh", "th", "ch", "tch", "ti", "ci", "si", "ssi", "tu", "su", "ssu"), (word, tok)   # tu and su: ruled 3 December 2026
             for ch in s: letters.append({"ch": ch, "type": "team" if sl in ("sh", "th", "ch") or (sl == "tch" and ch.lower() != "t") else own(ch)})
             marks += [{"type": "blendbar", "from": cols[0], "to": cols[-1], "color": "team"}, {"type": "dot", "cols": cols, "color": "team"}]
         elif kind == "x":                                    # the box adds to the bar, never replaces it: a green digraph gets its bar below

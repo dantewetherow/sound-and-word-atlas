@@ -482,27 +482,28 @@ L.append(S(41, "A base from Latin keeps its spelling through its family (Watkins
      "The check ends with <i>actual</i>, where the t of act spells /ch/: the base keeps its spelling, not its sound."],
     more_links=[("Parts dictionary", "parts.html#lessons", "it&rsquo;s -ion, not -tion"), ("The *deuk- family", "roots/deuk.html", "produce, production")]))
 
-L.append(S(40, "Four suffixes join at a seam: <b>narr + ate</b>, <b>collect + or</b>, <b>protect + ive</b>, <b>lect + ure</b>. An e drops before a suffix that starts with a vowel.",
+L.append(S(40, "Three suffixes join at a seam: <b>narr + ate</b>, <b>collect + or</b>, <b>protect + ive</b>. An e drops before a suffix that starts with a vowel.",
     [("educate", "e + duc + ate", "Schools educate children."), ("narrate", "narr + ate", "She will narrate the film."), ("collector", "col + lect + or", "He is a stamp collector."),
      ("conductor", "con + duct + or", "The conductor raised her arms."), ("inspector", "in + spect + or", "The inspector checked the bus."),
      ("protective", "pro + tect + ive", "Wear protective glasses."), ("detective", "de + tect + ive", "The detective found a clue."),
-     ("productive", "pro + duct + ive", "We had a productive day."), ("lecture", "lect + ure", "The lecture was short."), ("scripture", "script + ure", "They read from scripture.")],
+     ("productive", "pro + duct + ive", "We had a productive day.")],
     ("One base, three endings. The e of -ate drops before -or and -ive.", [("narrate", "narr + ate", ""), ("narrator", "narr + at(e) + or", ""), ("narrative", "narr + at(e) + ive", "")]),
     ["protect + or", "protect + ive", "collect + or", "collect + ive", "educate + or", "narrate + or"],
     [("The", "narr + at(e) + or", "read the first line."), ("A", "de + tect + ive", "looks for clues."), ("The", "con + duct + or", "took our tickets."), ("Wear", "pro + tect + ive", "gloves.")],
     [("select + ive", "selective"), ("create + ive", "creative"), ("invent + or", "inventor"), ("teach + er", "teacher")],
-    ["Carney: <i>-or</i> names the one who does it, beside <i>-er</i> (p. 426); <i>-ive</i> is a common Latinate suffix (p. 231); <i>-ure</i> is in many common nouns (p. 206).",
+    ["Carney: <i>-or</i> names the one who does it, beside <i>-er</i> (p. 426); <i>-ive</i> is a common Latinate suffix (p. 231).",
      "The check ends with <i>teacher</i>: an English base takes <i>-er</i>."],
     more_links=[("Step 15", "steps/15.html", "the e drops, its jobs move"), ("Step 41", "steps/41.html", "act, actor, active")]))
 
 L.append(S(42, "Before <b>u</b>, t can spell /ch/ and s can spell /sh/ or /zh/: <b>nature</b>, <b>sure</b>, <b>measure</b>. <b>gi</b> spells /j/ in <b>region</b>, and <b>i</b> spells /y/ in <b>million</b>.",
-    [("nature", "", "We walk in nature."), ("picture", "", "Draw a picture."), ("future", "", "Plan for the future."), ("sure", "", "Are you sure?"),
+    [("nature", "nat + ure", "We walk in nature."), ("lecture", "lect + ure", "The lecture was short."), ("picture", "", "Draw a picture."), ("future", "", "Plan for the future."), ("sure", "", "Are you sure?"),
      ("measure", "", "Measure the table."), ("usual", "", "We sat in the usual spot."), ("region", "", "This region is dry."), ("million", "", "A million stars.")],
     ("The base keeps its spelling, and the sound of t or s changes.", [("act", "act", ""), ("actual", "actual", ""), ("please", "please", ""), ("pleasure", "pleasure", "")]),
     ["n + a + t + ure", "p + i + c + t + ure", "m + ea + s + ure", "r + e + gi + on", "m + i + ll + i + on", "u + s + u + al"],
     [("Draw a", "picture or pitcher", "."), ("Are you", "sure or shore", "?"), ("A", "million or melon", "stars."), ("We walk in", "nature or native", ".")],
     [("f + a + c + t + u + al", "factual"), ("tr + ea + s + ure", "treasure"), ("o + p + i + n + i + on", "opinion"), ("s + u + g + ar", "sugar")],
-    ["These sit beside ti, ci and si (step 41). <i>Actual</i> keeps the t of <i>act</i>, and <i>pleasure</i> keeps the s of <i>please</i>.",
+    ["The t or s and the u share a green bond bar, as ti and si do. In <i>nature</i> and <i>lecture</i> the seam is inside it: <i>nat + ure</i>, <i>lect + ure</i>. Carney: <i>-ure</i> is in many common nouns (p. 206).",
+     "These sit beside ti, ci and si (step 41). <i>Actual</i> keeps the t of <i>act</i>, and <i>pleasure</i> keeps the s of <i>please</i>.",
      "The check ends with <i>sugar</i>, where s spells /sh/ at the start of a word, as it does in <i>sure</i>."],
     more_links=[("Step 41", "steps/41.html", "ti, ci and si")]))
 
@@ -519,17 +520,18 @@ L.append(S(43, "These suffixes join at a seam, and most have a weak vowel: <b>fo
      "The check ends with <i>different</i>: nothing in its sound says e, not a."],
     more_links=[("The *leg- family", "roots/leg.html", "legend, intelligent"), ("Step 30", "steps/30.html", "weak vowels in longer words")]))
 
-L.append(S(44, "Four more suffixes join at a seam: <b>leg + ible</b>, <b>author + ity</b>, <b>peril + ous</b>, <b>harmon + ize</b>.",
-    [("flexible", "flex + ible", "The plan is flexible."), ("legible", "leg + ible", "Make your writing legible."), ("eligible", "e + lig + ible", "She is eligible to vote."),
+L.append(S(44, "More suffixes join at a seam: <b>read + able</b>, <b>leg + ible</b>, <b>author + ity</b>, <b>peril + ous</b>, <b>harmon + ize</b>.",
+    [("readable", "read + able", "Her writing is readable."), ("washable", "wash + able", "The paint is washable."), ("possible", "poss + ible", "Is it possible?"), ("legible", "leg + ible", "Make your writing legible."), ("eligible", "e + lig + ible", "She is eligible to vote."),
      ("authority", "author + ity", "The principal has authority."), ("similarity", "simil + ar + ity", "I see a similarity."), ("enormous", "e + norm + ous", "An enormous whale."),
      ("luminous", "lumin + ous", "The dial is luminous."), ("perilous", "peril + ous", "A perilous climb."), ("recognize", "re + cogn + ize", "Do you recognize me?"),
      ("harmonize", "harmon + ize", "The two voices harmonize.")],
-    ("One base, three words. The base keeps its spelling.", [("author", "author", ""), ("authority", "author + ity", ""), ("authorize", "author + ize", "")]),
-    ["leg + ible", "author + ity", "similar + ity", "formal + ity", "peril + ous", "apology + ize"],
+    ("Take <b>-able</b> off and a word is left: <i>wash</i>. Take <b>-ible</b> off and usually there isn&rsquo;t one: <i>poss</i>, <i>terr</i>.", [("wash", "wash", ""), ("washable", "wash + able", ""), ("possible", "poss + ible", ""), ("terrible", "terr + ible", "")]),
+    ["read + able", "wash + able", "leg + ible", "author + ity", "peril + ous", "apology + ize"],
     [("Is your writing", "leg + ible", "?"), ("The path was", "peril + ous", "."), ("I", "re + cogn + ize", "that song."), ("An", "e + norm + ous", "wave hit the beach.")],
-    [("danger + ous", "dangerous"), ("real + ity", "reality"), ("sense + ible", "sensible"), ("read + able", "readable")],
+    [("danger + ous", "dangerous"), ("real + ity", "reality"), ("fix + able", "fixable"), ("flex + ible", "flexible")],
     ["Carney has a section on <i>-able</i> and <i>-ible</i> (p. 424), and one on <i>-ous</i> joined to a stem that isn&rsquo;t a word alone (p. 440).",
-     "The check ends with <i>readable</i>. Carney: <i>-able</i> is the suffix still making new words, and it is fairly safe after a stem that is an English verb (p. 424)."],
+     "Carney: <i>-able</i> is the suffix still making new words, and it is fairly safe after a stem that is an English verb (p. 424). Our reading of that: a base that is a word alone, a free base, usually takes <i>-able</i>. A bound base, one that isn&rsquo;t a word alone, usually takes <i>-ible</i>.",
+     "The check ends with <i>flexible</i>, where the pattern breaks: <i>flex</i> is a word, and it takes <i>-ible</i>. <i>Capable</i> breaks it the other way."],
     more_links=[("The *leg- family", "roots/leg.html", "legible, eligible"), ("Step 32", "steps/32.html", "consonant + le: -able")]))
 
 L.append(S(45, "Words from Greek spell /f/ with <b>ph</b>, and are built from Greek parts: <b>photo</b> (light), <b>phone</b> (sound), <b>graph</b> (writing) (Watkins 2011: <i>bh&amacr;-</i>1, <i>bh&amacr;-</i>2, <i>gerbh-</i>).",

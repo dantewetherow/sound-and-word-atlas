@@ -51,7 +51,7 @@ NOUN_CODES = {
     "mother": "c.m b.o g.th | r.er ; says 1 u",                         # as other
     "nest": "c.n s.e c.st",                                  # as best
     "party": "c.p r.ar | c.t b.y ; says 3 ee",                           # as only
-    "picture": "c.p s.i c.c | c.t r.ur e0",                  # as were
+    "picture": "c.p s.i c.c | g.tu r.re",                  # as were
     "pig": "c.p s.i c.g",                                    # as big
     "rabbit": "c.r s.a x.bb | s.i c.t ; bv 3>2",             # as better
     "ring": "c.r s.i k.ng",                                  # as sing

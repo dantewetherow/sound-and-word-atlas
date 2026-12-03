@@ -25,7 +25,7 @@ CODES = {
     "Monday": "c.M b.o c.n | c.d t.ay ; says 1 u", "Wednesday": "c.W s.e k.dn e0 c.s | c.d t.ay", "heart": "c.h r.ear c.t",
     "about": "b.a | c.b t.ou c.t ; schwa 0", "answer": "s.a c.n | k.sw r.er", "honest": "t.ho | c.n b.e c.st ; cup 1 ; schwa 2", "honour": "t.ho | c.n r.our ; cup 1",
     "truth": "c.tr l.u g.th", "truly": "c.tr l.u + | c.l b.y ; says 3 ee", "busy": "c.b b.u | c.s b.y ; says 1 i ; says 3 ee", "build": "k.bu s.i c.ld",
-    "built": "k.bu s.i c.lt", "sure": "c.s r.ur e0", "whom": "k.wh b.o c.m ; says 1 oo", "whose": "k.wh b.o c.s e0 ; says 1 oo",
+    "built": "k.bu s.i c.lt", "sure": "g.su r.re", "whom": "k.wh b.o c.m ; says 1 oo", "whose": "k.wh b.o c.s e0 ; says 1 oo",
     "toward": "c.t b.o + | c.w r.ar c.d ; schwa 1", "through": "g.th c.r t.ough", "learn": "c.l r.ear c.n", "earth": "r.ear g.th",
     "early": "r.ear | c.l b.y ; says 2 ee", "guy": "k.gu l.y", "guess": "k.gu s.e k.ss", "guest": "k.gu s.e c.st", "guide": "k.gu l.i c.d e>",
     "young": "c.y t.ou k.ng ; cup 2", "touch": "c.t t.ou g.ch ; cup 2", "enough": "b.e | c.n t.ou k.gh ; schwa 0", "tough": "c.t t.ou k.gh",

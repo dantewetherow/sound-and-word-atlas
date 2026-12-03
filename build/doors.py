@@ -61,6 +61,7 @@ PAGES = [
     ("contractions.html", "walk", "Squeezed into oblivion", "Contractions: the vowel squeezed out, the apostrophe in its place: the apostrophe catastrophe."),
     ("review.html", None, "Marks to review", "The words marked by hand on 1 December 2026, grouped by pattern, for a ruling on each group."),
     ("people.html", "walk", "Wolf, woman, wife and werewolf", "A collection: the Old English words man, wif and wer, and the words they are still in."),
+    ("outliers.html", "walk", "Outliers", "Spellings that have no step yet, kept in one place until they find a home."),
     ("french.html", "walk", "Spellings from French", "A collection: ch for the sound of sh, -ique, and -et for long a."),
     ("ablaut.html", "walk", "What’s that ablaut?", "write, wrote, written: the vowel changes to mark time, and the spelling around it does its usual jobs."),
     ("fv-grid.html", "walk", "The f and v grid", "Every f word that can turn to v, by plural, verb, adjectives and related words: clusters, gaps and breaks."),
@@ -114,7 +115,7 @@ SHELF_PARENT = {"gym.html": "constructions.html", "ufli.html": "connections.html
 # Pages built and kept at their address, but linked from nowhere: no site map, search, door or step-page link (18 November 2026:
 # the gym, while it needs work). Take a page out of this set to list it again.
 UNLISTED = {"gym.html"}
-WORDS_PARENT = {"people.html": "explorations.html", "french.html": "explorations.html", "contractions.html": "explorations.html", "ablaut.html": "explorations.html", "fv.html": "explorations.html", "fv-grid.html": "explorations.html"}
+WORDS_PARENT = {"outliers.html": "explorations.html", "people.html": "explorations.html", "french.html": "explorations.html", "contractions.html": "explorations.html", "ablaut.html": "explorations.html", "fv.html": "explorations.html", "fv-grid.html": "explorations.html"}
 # Pages on the teachers' shelf that the board view still shows.
 BOARD_OK = {"constructions.html"}
 TEACHERS = {s for s, *_, w in DOORS if w is None}
@@ -375,6 +376,7 @@ def write(OUT, page, header, footer, X):
 <p class="t-only">For word sums now, the <a href="cards.html#word-sums">grade 3 word sum cards</a> take high-frequency words apart at their seams.</p>
 <p class="s-only s-soon">More words to take apart are coming soon.</p>
 <p><a href="parts.html">Parts dictionary</a>: every word that&rsquo;s taken apart, by its parts.</p>
+<p><a href="outliers.html">Outliers</a>: spellings that have no step yet, kept until they find a home.</p>
 </div></section>""")
 
     import ablaut, contractions
@@ -384,6 +386,8 @@ def write(OUT, page, header, footer, X):
     review_page.write(OUT, door_page, X)
     import collections_more
     X["coll_words"]["people.html"] = collections_more.write(OUT, door_page, X)
+    import outliers                                       # spellings with no step yet (3 December 2026)
+    outliers.write(OUT, door_page, X)
     X["ablaut_words"] = [w for ws in X["coll_words"].values() for w in ws]
     import fv_grid; fv_grid.write(door_page)              # the f and v grid (28 November 2026)
     import path as _path; _path.write(door_page, X)        # the ABC pages and the guide to the tools (29 November 2026)
@@ -547,7 +551,8 @@ HOME_BANDS = [   # (band, what it holds, [(href, name for teachers, name in Boar
         ("guide.html", "The tools", None, "The word walk, spelling, matrices, the parts dictionary, the marks and word studies: what each is and where it lives.", False),
         ("walk.html", "Word walk", None, "Look up any word and step through its marks one at a time, then its parts.", False),
         ("lists/index.html", "Spelling lists", None, "A list for each step and word family, each with a check.", True),
-        ("explorations.html", "Collections", None, "Sets of words that belong together, each with the step it hangs from.", False)]),
+        ("explorations.html", "Collections", None, "Sets of words that belong together, each with the step it hangs from.", False),
+        ("outliers.html", "Outliers", None, "Spellings that have no step yet, kept until they find a home.", False)]),
     ("1 ABC", "before step 1", [
         ("letters.html", "A: the alphabet", None, "Letters, names and sounds, with a sound circle under each letter.", False),
         ("vowels.html", "B: the vowels", None, "a, e, i, o, u and y: short against long, and every vowel sound.", False),
@@ -742,7 +747,7 @@ JUMPS = {"silent-e.html": 9, "syllables.html": 28, "studies/hope.html": 9, "fv.h
          "studies/voice.html": "contrasts.html", "teams.html": 5, "word-drill.html": "progressions.html", "spelling-drill.html": "progressions.html", "placement.html": "progressions.html", "tracker.html": "progressions.html", "notations.html": "guide.html", "system.html": "tools.html", "progressions.html": "tools.html",
          "walk.html": "guide.html", "lists/index.html": "guide.html", "studies/phonesthemes.html": 6, "studies/protect.html": 13, "studies/education.html": 15,
          "studies/sign.html": 24, "studies/form.html": 38, "studies/spek.html": 41, "studies/leg.html": 39, "studies/per.html": 41, "ablaut.html": 29, "people.html": 25, "french.html": 46, "parts.html": 13, "contractions.html": 34, "surprising.html": "derivations.html",
-         "studies.html": "guide.html", "explorations.html": "tools.html", "about.html": "system.html"}
+         "studies.html": "guide.html", "explorations.html": "tools.html", "outliers.html": "explorations.html", "about.html": "system.html"}
 
 
 def chapter_strip(p, pages, up):

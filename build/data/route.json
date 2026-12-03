@@ -1071,16 +1071,12 @@
   },
   {
    "n": 40,
-   "title": "-ate, -or, -ive and -ure",
+   "title": "-ate, -or and -ive",
    "band": "Words built from parts",
-   "words_md": "-ate: *educate, illustrate, narrate*; -or: *collector, conductor, inspector*; -ive: *protective, detective, productive*; -ure: *lecture, scripture*; contrast *act/actor/active, protect/protector/protective, collect/collector/collective, educate/educator, narrate/narrator/narrative*",
+   "words_md": "-ate: *educate, illustrate, narrate*; -or: *collector, conductor, inspector*; -ive: *protective, detective, productive*; contrast *act/actor/active, protect/protector/protective, collect/collector/collective, educate/educator, narrate/narrator/narrative*",
    "marks": "none: the seam before the suffix, and a vault from the suffix vowel where an *e* dropped",
    "kernel_md": "none",
-   "carney": "*-er* and *-or* for the one who does it, p. 426; *-ive*, a common Latinate suffix, p. 231; *-ure*, p. 206; verbs in *-ate* keep the full vowel, p. 207",
-   "parts": [
-    "-ure"
-   ],
-   "parts_why": "The suffix of *lecture* and *scripture*: lect + ure, script + ure.",
+   "carney": "*-er* and *-or* for the one who does it, p. 426; *-ive*, a common Latinate suffix, p. 231; verbs in *-ate* keep the full vowel, p. 207",
    "words": [
     "educate",
     "illustrate",
@@ -1090,9 +1086,7 @@
     "inspector",
     "protective",
     "detective",
-    "productive",
-    "lecture",
-    "scripture"
+    "productive"
    ],
    "contrast_md": "*act/actor/active, protect/protector/protective, collect/collector/collective, educate/educator, narrate/narrator/narrative*"
   },
@@ -1132,19 +1126,21 @@
    "n": 42,
    "title": "tu, su, gi and i: nature, measure, region, million",
    "band": "Words built from parts",
-   "words_md": "tu: *nature, picture, future, actual*; su: *sure, sugar, measure, treasure, usual*; gi: *region, religion*; i for the sound of y: *million, opinion, onion, union*; contrast *act/actual, fact/factual, please/pleasure, press/pressure*",
-   "marks": "none: the black bond bar under *gi*, as in *region*. Still open: whether *tu* and *su* take a bond bar, as *ti* and *si* do",
+   "words_md": "tu: *nature, picture, future, lecture, scripture, actual*; su: *sure, measure, treasure, pleasure, usual*; gi: *region, religion*; i for the sound of y: *million, opinion, onion, union*; contrast *act/actual, fact/factual, please/pleasure, press/pressure*",
+   "marks": "the green bond bar under *tu* and *su*, as under *ti* and *si*, with the seam inside it (ruled 3 December 2026). The black bond bar goes under *gi*",
    "kernel_md": "none",
-   "carney": "pages not yet checked",
+   "carney": "*-ure*, p. 206. The other pages are not yet checked",
    "words": [
     "nature",
     "picture",
     "future",
+    "lecture",
+    "scripture",
     "actual",
     "sure",
-    "sugar",
     "measure",
     "treasure",
+    "pleasure",
     "usual",
     "region",
     "religion",
@@ -1153,7 +1149,11 @@
     "onion",
     "union"
    ],
-   "contrast_md": "*act/actual, fact/factual, please/pleasure, press/pressure*"
+   "contrast_md": "*act/actual, fact/factual, please/pleasure, press/pressure*",
+   "parts": [
+    "-ure"
+   ],
+   "parts_why": "The suffix of *lecture* and *nature*: lect + ure, nat + ure. The t and the u share the bond bar."
   },
   {
    "n": 43,
@@ -1188,9 +1188,9 @@
   },
   {
    "n": 44,
-   "title": "-ible, -ity, -ous and -ize",
+   "title": "-able, -ible, -ity, -ous and -ize",
    "band": "Words built from parts",
-   "words_md": "-ible: *flexible, eligible, legible*; -ity: *authority, simplicity, similarity*; -ous: *enormous, conscious, luminous, perilous*; -ize: *recognize, apologize, harmonize*; contrast *legible/illegible, formal/formality, similar/similarity, peril/perilous, harmony/harmonize, apology/apologize, author/authority/authorize*",
+   "words_md": "-able: *readable, washable, fixable, teachable, comfortable*; -ible: *legible, eligible, possible, terrible, flexible*; -ity: *authority, simplicity, similarity*; -ous: *enormous, conscious, luminous, perilous*; -ize: *recognize, apologize, harmonize*; contrast *read/readable, wash/washable, legible/illegible, formal/formality, similar/similarity, peril/perilous, harmony/harmonize, apology/apologize, author/authority/authorize*",
    "marks": "none: the seam before the suffix",
    "kernel_md": "none",
    "carney": "*-able* and *-ible*, p. 424; *-ous* on a stem that isn't a word alone, p. 440",
@@ -1200,6 +1200,13 @@
    ],
    "parts_why": "Suffixes that join at a seam, as *similar + ity* and *peril + ous*.",
    "words": [
+    "readable",
+    "washable",
+    "fixable",
+    "teachable",
+    "comfortable",
+    "possible",
+    "terrible",
     "flexible",
     "eligible",
     "legible",
@@ -1214,7 +1221,7 @@
     "apologize",
     "harmonize"
    ],
-   "contrast_md": "*legible/illegible, formal/formality, similar/similarity, peril/perilous, harmony/harmonize, apology/apologize, author/authority/authorize*"
+   "contrast_md": "*read/readable, wash/washable, legible/illegible, formal/formality, similar/similarity, peril/perilous, harmony/harmonize, apology/apologize, author/authority/authorize*"
   },
   {
    "n": 45,
@@ -1289,5 +1296,5 @@
   "The black bond bar enters the map's key at step 24, but *qu* (step 4), *wh* (step 5) and *ng* (step 13) already take it on the cards and in the appendix. The key could name it at step 5.",
   "The pointer pill at step 35 is a proposed mark, not a decided one."
  ],
- "note_16_32": "The steps from 16 on were added as a draft on 15 October 2026, and the path grew to forty-one steps on 1 December 2026. On 3 December 2026 the steps were put in a new order, after an audit of how hard each step's words are. The vowel teams and units (steps 16 to 27) now come before longer words (steps 28 to 32). A step for compound words was added at step 33. The suffixes -ate, -or, -ive and -ure (step 40) now come before ti, ci and si (step 41). The same day four steps were added for spellings the path didn't teach: more teams with a second sound (step 23); or and ar after w, with eer and oar (step 27); a vowel that drops out, with -age and -ain (step 31); and tu, su, gi and i (step 42). The path has forty-six steps, and the step numbers below are the new ones.\nThese counts were made on the thirty-two-step path and haven't been run again. With the same script and assumptions as the table for the Early Literacy Profile (Central Okanagan) (ELP), 144 of the 148 ELP words were readable by step 26. *Of, laugh, pretty* and *people* stayed one-offs; *laugh* now has a place at step 25. In adult text (wordfreq, top 6,000 words), the share of running words readable on the path rose from about 46% at step 15 to about 70% at step 26."
+ "note_16_32": "The steps from 16 on were added as a draft on 15 October 2026, and the path grew to forty-one steps on 1 December 2026. On 3 December 2026 the steps were put in a new order, after an audit of how hard each step's words are. The vowel teams and units (steps 16 to 27) now come before longer words (steps 28 to 32). A step for compound words was added at step 33. The suffixes -ate, -or and -ive (step 40) now come before ti, ci and si (step 41). The same day four steps were added for spellings the path didn't teach: more teams with a second sound (step 23); or and ar after w, with eer and oar (step 27); a vowel that drops out, with -age and -ain (step 31); and tu, su, gi and i (step 42), where -ure moved, since tu and su take the green bond bar as ti and si do. The path has forty-six steps, and the step numbers below are the new ones.\nThese counts were made on the thirty-two-step path and haven't been run again. With the same script and assumptions as the table for the Early Literacy Profile (Central Okanagan) (ELP), 144 of the 148 ELP words were readable by step 26. *Of, laugh, pretty* and *people* stayed one-offs; *laugh* now has a place at step 25. In adult text (wordfreq, top 6,000 words), the share of running words readable on the path rose from about 46% at step 15 to about 70% at step 26."
 }
