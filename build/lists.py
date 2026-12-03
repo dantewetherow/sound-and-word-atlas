@@ -93,7 +93,7 @@ LISTS = [{
         "middle with one p.",
     ],
     "links": [("The hap family", "roots/hap.html", "all its words, and why <i>happy</i> has two p&rsquo;s"), ("Step 14", "steps/14.html", "the box blocks the vault"),
-              ("Step 33", "steps/33.html", "y turns to i")],
+              ("Step 36", "steps/36.html", "y turns to i")],
     "source": "Etymonline, <i>hap</i> and <i>happy</i>; Edward Carney, <i>A Survey of English Spelling</i> (1994), pp. 1&ndash;3, on <i>happy</i> among the doubles.",
     "desc": "A spelling list on one base: happy, happier, happily, unhappy, happen, mishap, hapless, with why the p doubles in some and not in others.",
 }, {
@@ -121,7 +121,7 @@ LISTS = [{
     "source": "Edward Carney, <i>A Survey of English Spelling</i> (1994): the e drops before an ending that begins with a vowel, p. 130.",
     "desc": "A spelling list on one join: making, taking, giving, having, racing, hoping, icy, with hoping beside hopping.",
 }, {
-    "slug": "this-that-then", "group": "step", "n": 32, "pattern": 4, "title": "this, that, these, those, then, there", "kind": "A closed set",
+    "slug": "this-that-then", "group": "step", "n": 35, "pattern": 4, "title": "this, that, these, those, then, there", "kind": "A closed set",
     "principle": "These are the pointing words. Each starts with <b>th</b>, said with a buzz, and each has a partner: one or "
                  "many, near or far, a time or a place.",
     "words": [("this", "", "This one is mine."), ("these", "", "These are mine."), ("that", "", "That one is yours."),
@@ -139,7 +139,7 @@ LISTS = [{
         "The th in every one of these has its voiced sound, as in <i>the</i>. In most other words th is unvoiced, as in "
         "<i>thin</i>.",
     ],
-    "links": [("Step 32", "steps/32.html", "the th and wh family"), ("Sentences", "constructions.html", "where these words work")],
+    "links": [("Step 35", "steps/35.html", "the th and wh family"), ("Sentences", "constructions.html", "where these words work")],
     "source": "Edward Carney, <i>A Survey of English Spelling</i> (1994): the voiced th of <i>the</i>, <i>this</i>, <i>these</i>, <i>that</i>, <i>those</i>, <i>then</i> and <i>there</i>, p. 232.",
     "desc": "A spelling list on a closed set: this, these, that, those, then, there, with their partners in wh.",
 }]

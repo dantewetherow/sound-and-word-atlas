@@ -1801,7 +1801,7 @@ def hope_deck():
 
 
 def spek_deck():
-    """For learners, with step 38 and the *spek- family (29 November 2026, at Dante's request): species and special are one
+    """For learners, with step 41 and the *spek- family (29 November 2026, at Dante's request): species and special are one
     word and its describing form; the ci of special against the ci of specific; the base picks c or t; the spect words,
     with the s of expect taken up by the x; scope, spy and spice. The page for teachers is roots/spek.html."""
     D = Deck()
@@ -1925,7 +1925,7 @@ def spek_deck():
 
     D.slide("For teachers", """<h2 class="head">For teachers</h2>
 <p class="lede">The family, with a matrix for each spelling: <a href="../roots/spek.html">*spek-</a>. Its <a href="../lists/family-spek.html">spelling list</a>.</p>
-<p class="lede">The step: <a href="../steps/38.html">step 38</a>, where <i>ti</i> and <i>ci</i> spell one sound across a seam.</p>
+<p class="lede">The step: <a href="../steps/41.html">step 41</a>, where <i>ti</i> and <i>ci</i> spell one sound across a seam.</p>
 <p class="lede">Related studies: <a href="sign.html">Sign</a> and <a href="protect.html">Protect, part by part</a>.</p>""", cls="mid")
     return D
 

@@ -66,7 +66,7 @@ TEACHING = [
      "A known word used as the model for words that share its spelling: <i>would</i> for <i>could</i> and <i>should</i>. An "
      "analog shares its letters with the words it leads to, which a rhyme doesn't have to do.", None),
     ("path", "noun",
-     "This site's scope and sequence: 42 steps through English spelling, with Edward Carney's <i>A Survey of English "
+     "This site's scope and sequence: 46 steps through English spelling, with Edward Carney's <i>A Survey of English "
      "Spelling</i> as its backbone. Called the route until 14 November 2026. See <a href=\"progressions.html\">the path</a>.", None),
     ("word sum", "noun",
      "A word written as its morphemes joined by plus signs, with an arrow to the word they make: <i>not(e) + ate &rarr; "

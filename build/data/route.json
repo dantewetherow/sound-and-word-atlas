@@ -1,5 +1,5 @@
 {
- "intro": "The legomorphic path has forty-two steps in eleven bands. Each mark enters with the first word that needs it, and the verb kernel runs through every band. The orientation map shows the same route with each word's letters in colour.",
+ "intro": "The legomorphic path has forty-six steps in eleven bands. Each mark enters with the first word that needs it, and the verb kernel runs through every band. The orientation map shows the same route with each word's letters in colour.",
  "bands": [
   {
    "name": "Sounds and syllables",
@@ -58,44 +58,48 @@
     22,
     23,
     24,
-    25
+    25,
+    26,
+    27
    ]
   },
   {
    "name": "Longer words",
    "steps": [
-    26,
-    27,
     28,
-    29
+    29,
+    30,
+    31,
+    32
    ]
   },
   {
    "name": "Families",
    "steps": [
-    30,
-    31,
-    32,
     33,
-    34
+    34,
+    35,
+    36,
+    37
    ]
   },
   {
    "name": "Words built from parts",
    "steps": [
-    35,
-    36,
-    37,
     38,
     39,
     40,
-    41
+    41,
+    42,
+    43,
+    44,
+    45
    ]
   },
   {
    "name": "One more unit",
    "steps": [
-    42
+    46
    ]
   }
  ],
@@ -633,6 +637,31 @@
   },
   {
    "n": 23,
+   "title": "More teams with a second sound",
+   "band": "More units",
+   "words_md": "ou: *young, touch, country, cousin*; ie: *field, piece, chief, thief, believe*; ei: *either, neither, ceiling, receive*; contrast *sound/young, out/touch, pie/piece, tie/thief*",
+   "marks": "none: the cup over the *u* of *young* and *touch*, as over the *e* of *head*",
+   "kernel_md": "none",
+   "carney": "pages not yet checked",
+   "words": [
+    "young",
+    "touch",
+    "country",
+    "cousin",
+    "field",
+    "piece",
+    "chief",
+    "thief",
+    "believe",
+    "either",
+    "neither",
+    "ceiling",
+    "receive"
+   ],
+   "contrast_md": "*sound/young, out/touch, pie/piece, tie/thief*"
+  },
+  {
+   "n": 24,
    "title": "Silent letters join their unit",
    "band": "More units",
    "words_md": "*know, knee, knife, write, wrong, lamb, climb, two*; contrast *knot/not, wrap/rap, sign/signal*",
@@ -652,10 +681,10 @@
    "contrast_md": "*knot/not, wrap/rap, sign/signal*"
   },
   {
-   "n": 24,
+   "n": 25,
    "title": "More units with a silent letter",
    "band": "More units",
-   "words_md": "gu: *guess, guest, guide, guy, guard*; bu: *build, built, buy*; gh and gn: *ghost, gnaw, gnat*; sc: *scene, scent*; lf and lv: *half, halves, calf, calves*; gh for /f/: *laugh, enough, rough, tough*; contrast *guess/guest, guy/buy, build/built, half/halves, calf/calves, rough/tough, sent/scent/cent, seen/scene*",
+   "words_md": "gu: *guess, guest, guide, guy, guard*; bu: *build, built, buy*; gh and gn: *ghost, gnaw, gnat*; sc: *scene, scent*; lf and lv: *half, halves, calf, calves*; gh for /f/: *laugh, enough, rough, tough*; a silent h, w or s: *hour, honest, answer, sword, whole, island*; contrast *guess/guest, guy/buy, build/built, half/halves, calf/calves, rough/tough, sent/scent/cent, seen/scene*",
    "marks": "none: the black bond bar, as under *kn*",
    "kernel_md": "none",
    "carney": "*bu* and *gu* as units in *buy* and *guy*, pp. 38 and 152; *ghost* and *tough*, p. 41; *sc* for /s/, as in *science*, p. 234; *half*, *calf*, *halve*, *calve*, p. 179",
@@ -680,12 +709,18 @@
     "laugh",
     "enough",
     "rough",
-    "tough"
+    "tough",
+    "hour",
+    "honest",
+    "answer",
+    "sword",
+    "whole",
+    "island"
    ],
    "contrast_md": "*guess/guest, guy/buy, build/built, half/halves, calf/calves, rough/tough, sent/scent/cent, seen/scene*"
   },
   {
-   "n": 25,
+   "n": 26,
    "title": "More r-controlled units",
    "band": "More units",
    "words_md": "*hair, hear, our, your, their, more, before, care, there, where*; contrast *were/there, are/care*",
@@ -707,11 +742,36 @@
    "contrast_md": "*were/there, are/care*"
   },
   {
-   "n": 26,
+   "n": 27,
+   "title": "or and ar after w, and eer and oar",
+   "band": "More units",
+   "words_md": "after w: *work, word, world, worth, worm, war, warm*; eer: *deer, cheer, steer*; oar: *board, roar, soar*; contrast *fork/work, cord/word, car/war, farm/warm, deer/dear*",
+   "marks": "none: the red bar, as under *or* and *ar*",
+   "kernel_md": "none",
+   "carney": "pages not yet checked",
+   "words": [
+    "work",
+    "word",
+    "world",
+    "worth",
+    "worm",
+    "war",
+    "warm",
+    "deer",
+    "cheer",
+    "steer",
+    "board",
+    "roar",
+    "soar"
+   ],
+   "contrast_md": "*fork/work, cord/word, car/war, farm/warm, deer/dear*"
+  },
+  {
+   "n": 28,
    "title": "Open and closed in longer words",
    "band": "Longer words",
    "words_md": "one part, long: *tiger, paper, robot, super, later*; one part, short: *robin, visit, habit, cabin*; two parts: *music, basic*; contrast *even/seven, diner/dinner, super/supper, later/latter*",
-   "marks": "none. A long first vowel has its long mark and no vault. A short one takes the consonant into its syllable (*sev·en*). A weak one stays bare, as in the contrast *even* and *seven*; step 27 is given to it. Where a suffix took a dropped *e*'s place, its vowel sends the vault: *mus(e) + ic*",
+   "marks": "none. A long first vowel has its long mark and no vault. A short one takes the consonant into its syllable (*sev·en*). A weak one stays bare, as in the contrast *even* and *seven*; step 29 is given to it. Where a suffix took a dropped *e*'s place, its vowel sends the vault: *mus(e) + ic*",
    "kernel_md": "none",
    "carney": "In a vowel-consonant-vowel run the first vowel is often short, and hard to predict without stress, p. 275; open syllables, p. 134",
    "move": "Try the first vowel long, then short, then weak. Keep the one that makes a word you know, then mark it.",
@@ -732,7 +792,7 @@
    "contrast_md": "*even/seven, diner/dinner, super/supper, later/latter*"
   },
   {
-   "n": 27,
+   "n": 29,
    "title": "A weak vowel in a two-syllable word",
    "band": "Longer words",
    "words_md": "the second vowel weak: *open, seven, lemon, human, bacon, moment, model, planet, ticket, pilot, silent, lesson, happen*; the first vowel weak: *away, ago, upon, today*; contrast *go/ago, way/away, lesson/lessen, medal/metal, pedal/petal*",
@@ -765,7 +825,7 @@
    "contrast_md": "*go/ago, way/away, lesson/lessen, medal/metal, pedal/petal*"
   },
   {
-   "n": 28,
+   "n": 30,
    "title": "Weak vowels in longer words",
    "band": "Longer words",
    "words_md": "*happiness, medicine, harmony, remedy, signature, similar, agreement, government, management, development*; contrast *happy/happiness, agree/agreement, govern/government, manage/management, develop/development*",
@@ -791,7 +851,32 @@
    "contrast_md": "*happy/happiness, agree/agreement, govern/government, manage/management, develop/development*"
   },
   {
-   "n": 29,
+   "n": 31,
+   "title": "A vowel that drops out, and -age and -ain",
+   "band": "Longer words",
+   "words_md": "the vowel drops out: *every, different, family, interest, camera, several, chocolate*; -age: *village, message, cabbage*; -ain: *certain, mountain, captain*; contrast *ever/every, differ/different, age/village, rain/certain*",
+   "marks": "none: each syllable is marked as it is said slowly. The schwa goes over the *a* of *-age* and the *ai* of *-ain*",
+   "kernel_md": "none",
+   "carney": "pages not yet checked",
+   "words": [
+    "every",
+    "different",
+    "family",
+    "interest",
+    "camera",
+    "several",
+    "chocolate",
+    "village",
+    "message",
+    "cabbage",
+    "certain",
+    "mountain",
+    "captain"
+   ],
+   "contrast_md": "*ever/every, differ/different, age/village, rain/certain*"
+  },
+  {
+   "n": 32,
    "title": "Consonant + le",
    "band": "Longer words",
    "words_md": "*table, bugle, title, little, apple, middle*; contrast *bugle/bubble, table/cable*",
@@ -815,7 +900,7 @@
    "contrast_md": "*bugle/bubble, table/cable*"
   },
   {
-   "n": 30,
+   "n": 33,
    "title": "Two words join",
    "band": "Families",
    "words_md": "*into, onto, upon, inside, outside, myself, himself, cannot, sunset, bedroom, birthday, football, something, without*; contrast *cannot/can’t*",
@@ -841,7 +926,7 @@
    "contrast_md": "*cannot/can’t*"
   },
   {
-   "n": 31,
+   "n": 34,
    "title": "Two words join and letters drop",
    "band": "Families",
    "words_md": "*I’m, it’s, isn’t, don’t, can’t, won’t, we’re*",
@@ -860,7 +945,7 @@
    "contrast_md": ""
   },
   {
-   "n": 32,
+   "n": 35,
    "title": "The th and wh family",
    "band": "Families",
    "words_md": "*this, that, these, those, then, there*; contrast *then/when, there/where, that/what*",
@@ -878,7 +963,7 @@
    "contrast_md": "*then/when, there/where, that/what*"
   },
   {
-   "n": 33,
+   "n": 36,
    "title": "-y, -ly and y turns to i",
    "band": "Families",
    "words_md": "*sadly, slowly, happily, happier, tried, carries*; contrast *try/tried, play/played*",
@@ -901,7 +986,7 @@
    "contrast_md": "*try/tried, play/played*"
   },
   {
-   "n": 34,
+   "n": 37,
    "title": "un- and re-",
    "band": "Families",
    "words_md": "*undo, untie, unhappy, unlock, redo, replay, refill, reread*",
@@ -926,7 +1011,7 @@
    "contrast_md": ""
   },
   {
-   "n": 35,
+   "n": 38,
    "title": "Latin prefixes that keep their spelling",
    "band": "Words built from parts",
    "words_md": "*protect, produce, describe, design, inform, inspect, conduct, extend, disagree, prepaid, subscribe, transform*; contrast *describe/inscribe/subscribe/prescribe, inform/conform/transform, produce/induce/deduce, inspect/prospect*",
@@ -956,7 +1041,7 @@
    "contrast_md": "*describe/inscribe/subscribe/prescribe, inform/conform/transform, produce/induce/deduce, inspect/prospect*"
   },
   {
-   "n": 36,
+   "n": 39,
    "title": "Latin prefixes that change or lose a letter",
    "band": "Words built from parts",
    "words_md": "the last letter changes to match the base: *collect, connect, command, assign, attend, arrive, approve, announce*; a letter is lost: *elect, suspect, transcribe*; contrast *select/elect/collect, inspect/suspect, describe/transcribe, design/assign, comprehend/apprehend*",
@@ -985,7 +1070,7 @@
    "contrast_md": "*select/elect/collect, inspect/suspect, describe/transcribe, design/assign, comprehend/apprehend*"
   },
   {
-   "n": 37,
+   "n": 40,
    "title": "-ate, -or, -ive and -ure",
    "band": "Words built from parts",
    "words_md": "-ate: *educate, illustrate, narrate*; -or: *collector, conductor, inspector*; -ive: *protective, detective, productive*; -ure: *lecture, scripture*; contrast *act/actor/active, protect/protector/protective, collect/collector/collective, educate/educator, narrate/narrator/narrative*",
@@ -1012,7 +1097,7 @@
    "contrast_md": "*act/actor/active, protect/protector/protective, collect/collector/collective, educate/educator, narrate/narrator/narrative*"
   },
   {
-   "n": 38,
+   "n": 41,
    "title": "ti, ci and si: action, special, vision",
    "band": "Words built from parts",
    "words_md": "the act family: *act, action, actor, active, react, create, creation, creator*; ti: *nation, station*; ci: *special, social, musician*; si: *vision, decision, extension*; contrast *act/action, create/creation, music/musician, extend/extension*",
@@ -1044,7 +1129,34 @@
    "contrast_md": "*act/action, create/creation, music/musician, extend/extension*"
   },
   {
-   "n": 39,
+   "n": 42,
+   "title": "tu, su, gi and i: nature, measure, region, million",
+   "band": "Words built from parts",
+   "words_md": "tu: *nature, picture, future, actual*; su: *sure, sugar, measure, treasure, usual*; gi: *region, religion*; i for the sound of y: *million, opinion, onion, union*; contrast *act/actual, fact/factual, please/pleasure, press/pressure*",
+   "marks": "none: the black bond bar under *gi*, as in *region*. Still open: whether *tu* and *su* take a bond bar, as *ti* and *si* do",
+   "kernel_md": "none",
+   "carney": "pages not yet checked",
+   "words": [
+    "nature",
+    "picture",
+    "future",
+    "actual",
+    "sure",
+    "sugar",
+    "measure",
+    "treasure",
+    "usual",
+    "region",
+    "religion",
+    "million",
+    "opinion",
+    "onion",
+    "union"
+   ],
+   "contrast_md": "*act/actual, fact/factual, please/pleasure, press/pressure*"
+  },
+  {
+   "n": 43,
    "title": "-al, -ic, -ary, -ent and -ance",
    "band": "Words built from parts",
    "words_md": "-al and -ic: *formal, normal, medical, logical, artistic, harmonic*; -ary: *ordinary, legendary*; -ent, -ant, -ence, -ance: *intelligent, significant, ignorance, experience*; contrast *form/formal, logic/logical, artist/artistic, legend/legendary, ignorant/ignorance, intelligent/intelligence*",
@@ -1075,7 +1187,7 @@
    "contrast_md": "*form/formal, logic/logical, artist/artistic, legend/legendary, ignorant/ignorance, intelligent/intelligence*"
   },
   {
-   "n": 40,
+   "n": 44,
    "title": "-ible, -ity, -ous and -ize",
    "band": "Words built from parts",
    "words_md": "-ible: *flexible, eligible, legible*; -ity: *authority, simplicity, similarity*; -ous: *enormous, conscious, luminous, perilous*; -ize: *recognize, apologize, harmonize*; contrast *legible/illegible, formal/formality, similar/similarity, peril/perilous, harmony/harmonize, apology/apologize, author/authority/authorize*",
@@ -1105,7 +1217,7 @@
    "contrast_md": "*legible/illegible, formal/formality, similar/similarity, peril/perilous, harmony/harmonize, apology/apologize, author/authority/authorize*"
   },
   {
-   "n": 41,
+   "n": 45,
    "title": "Greek parts: ph, ch for /k/, ps and y",
    "band": "Words built from parts",
    "words_md": "ph: *photo, phone, graph, telephone, photograph, alphabet*; ch for /k/: *echo, anchor, chemistry, technology*; ps and eu: *psychology, eucalyptus*; two Greek parts: *biology, geology, microscope, telescope*; y inside a word: *myth, gym, type*; contrast *photograph/autograph/paragraph, biology/geology/ecology, microscope/telescope/periscope, telephone/telescope/telegraph*",
@@ -1145,7 +1257,7 @@
    "contrast_md": "*photograph/autograph/paragraph, biology/geology/ecology, microscope/telescope/periscope, telephone/telescope/telegraph*"
   },
   {
-   "n": 42,
+   "n": 46,
    "title": "ough and augh",
    "band": "One more unit",
    "words_md": "the vowel of saw: *thought, bought, brought, fought, caught, taught, daughter*; long o: *though, dough*; the vowel of moon: *through*; two syllables: *thorough*; contrast *though/through/thought, through/thorough, bought/brought, taught/caught*",
@@ -1174,8 +1286,8 @@
  "open": [
   "Teams with two sounds (steps 20 and 22). The Orton-Gillingham manual puts a bar or a cup over *oo* (p. 17), and the vicinity pattern page says a team takes no long mark, short mark or vault. The marking calls of 7 October marked both sounds alike. Ruled 21 November 2026 for oo: the oo of book takes a small ʊ over it. Still open for ow.",
   "Step 17 could move up to follow step 13. Its words are met in marked text from rung 1, and every unit it uses is in place by step 13, where the seam lets *does* be built as *do* + *es*.",
-  "The black bond bar enters the map's key at step 23, but *qu* (step 4), *wh* (step 5) and *ng* (step 13) already take it on the cards and in the appendix. The key could name it at step 5.",
-  "The pointer pill at step 32 is a proposed mark, not a decided one."
+  "The black bond bar enters the map's key at step 24, but *qu* (step 4), *wh* (step 5) and *ng* (step 13) already take it on the cards and in the appendix. The key could name it at step 5.",
+  "The pointer pill at step 35 is a proposed mark, not a decided one."
  ],
- "note_16_32": "Steps 16 to 33 were added as a draft on 15 October 2026. On 1 December 2026 the path grew to forty-one steps: the weak vowel took two steps, more units with a silent letter took one, words built from parts took seven, and ough and augh took the last. On 3 December 2026 the steps were put in a new order. The vowel teams and units (steps 16 to 25) now come before longer words (steps 26 to 29). A step for compound words was added at step 30. The suffixes -ate, -or, -ive and -ure (step 37) now come before ti, ci and si (step 38). The path has forty-two steps, and the step numbers below are the new ones.\nThese counts were made on the thirty-two-step path and haven't been run again. With the same script and assumptions as the table for the Early Literacy Profile (Central Okanagan) (ELP), 144 of the 148 ELP words were readable by step 25. *Of, laugh, pretty* and *people* stayed one-offs; *laugh* now has a place at step 24. In adult text (wordfreq, top 6,000 words), the share of running words readable on the path rose from about 46% at step 15 to about 70% at step 25."
+ "note_16_32": "The steps from 16 on were added as a draft on 15 October 2026, and the path grew to forty-one steps on 1 December 2026. On 3 December 2026 the steps were put in a new order, after an audit of how hard each step's words are. The vowel teams and units (steps 16 to 27) now come before longer words (steps 28 to 32). A step for compound words was added at step 33. The suffixes -ate, -or, -ive and -ure (step 40) now come before ti, ci and si (step 41). The same day four steps were added for spellings the path didn't teach: more teams with a second sound (step 23); or and ar after w, with eer and oar (step 27); a vowel that drops out, with -age and -ain (step 31); and tu, su, gi and i (step 42). The path has forty-six steps, and the step numbers below are the new ones.\nThese counts were made on the thirty-two-step path and haven't been run again. With the same script and assumptions as the table for the Early Literacy Profile (Central Okanagan) (ELP), 144 of the 148 ELP words were readable by step 26. *Of, laugh, pretty* and *people* stayed one-offs; *laugh* now has a place at step 25. In adult text (wordfreq, top 6,000 words), the share of running words readable on the path rose from about 46% at step 15 to about 70% at step 26."
 }

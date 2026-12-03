@@ -6,13 +6,13 @@ complete; and a check of words that aren't on the list, the last of them where t
 takes its word sums from the family itself (roots.py), so they can't drift apart. The Carney references come from the
 step (route.json), the family's sources from the family.
 
-Steps 1, 15 and 32 already had lists (open-or-closed, the-e-drops, this-that-then), and the hap family had one: those
+Steps 1, 15 and 35 already had lists (open-or-closed, the-e-drops, this-that-then), and the hap family had one: those
 stay in lists.py and are counted in. Sentences are short and use words learners already say."""
 import html, json, pathlib, re
 
 ROUTE = json.loads((pathlib.Path(__file__).parent / "data" / "route.json").read_text())
 STEPS = {s["n"]: s for s in ROUTE["steps"]}
-HAVE = {1: "open-or-closed", 15: "the-e-drops", 32: "this-that-then"}      # steps whose list is a model in lists.py
+HAVE = {1: "open-or-closed", 15: "the-e-drops", 35: "this-that-then"}      # steps whose list is a model in lists.py
 
 
 def _md(s):
@@ -113,7 +113,7 @@ L.append(S(7, "Learn one, spell three. <b>would</b>, <b>could</b> and <b>should<
     ["Three words, one spelling to learn. The l in ould is empty: it has no sound (Carney, p. 249), and nothing in the "
      "family brings it back, so it stays in the unit.",
      "The check ends with <i>shoulder</i>, where ould spells its letters&rsquo; own sounds: the analog stops there."],
-    build_h="Build it", more_links=[("Step 31", "steps/31.html", "two words join: <i>wouldn&rsquo;t</i>")]))
+    build_h="Build it", more_links=[("Step 34", "steps/34.html", "two words join: <i>wouldn&rsquo;t</i>")]))
 
 L.append(S(8, "English words don&rsquo;t end in v. A silent <b>e</b> comes after it: <b>have</b>, <b>give</b>, <b>live</b>. The vowel stays short.",
     [("have", "", "I have a dog."), ("give", "", "Give me the ball."), ("live", "", "Where do you live?"), ("solve", "", "Can you solve it?")],
@@ -147,7 +147,7 @@ L.append(S(10, "An <b>e</b>, <b>i</b> or <b>y</b> right after a <b>c</b> or <b>g
     [("r + i + ce", "rice"), ("sp + a + ce", "space"), ("st + a + ge", "stage"), ("g + e + t", "get")],
     ["For c it nearly always holds (Carney&rsquo;s rule C.8, p. 303). For g it usually does, but some old English words "
      "keep a hard g before e or i: <i>get</i>, <i>give</i>, <i>girl</i>, <i>begin</i>. Try soft first, then hard.",
-     "The longer words in the sentence (<i>gentle</i>, <i>giant</i>, <i>cycling</i>, <i>city</i>, <i>centre</i>) are for the teacher to read aloud here. Learners read them from step 26.",
+     "The longer words in the sentence (<i>gentle</i>, <i>giant</i>, <i>cycling</i>, <i>city</i>, <i>centre</i>) are for the teacher to read aloud here. Learners read them from step 28.",
      "The check ends with <i>get</i>, where the nudge doesn&rsquo;t take."]))
 
 L.append(S(11, "Two vowel letters can spell one vowel sound together, as a team: <b>ay</b> in <b>day</b>, <b>ee</b> in <b>see</b>, <b>igh</b> in <b>night</b>.",
@@ -170,7 +170,7 @@ L.append(S(12, "When <b>r</b> follows a vowel it changes the vowel&rsquo;s sound
     [("st + ar", "star"), ("sh + or + t", "short"), ("g + ir + l", "girl"), ("w + or + d", "word")],
     ["Three spellings for one sound (er, ir, ur) means these are learned word by word, by their families.",
      "The check ends with <i>word</i>: after a w, or spells the sound of <i>her</i>."],
-    more_links=[("Step 25", "steps/25.html", "more r-controlled units")]))
+    more_links=[("Step 26", "steps/26.html", "more r-controlled units")]))
 
 L.append(S(13, "A suffix joins at the seam and the base keeps its spelling: <b>go + ing</b>, <b>play + ed</b>. <b>-ed</b> and <b>-s</b> keep one spelling whatever they sound like.",
     [("gets", "get + s", "He gets up early."), ("sees", "see + s", "She sees the bus."), ("going", "go + ing", "We are going home."),
@@ -197,7 +197,18 @@ L.append(S(14, "Two consonants between vowels block the vault, so the first vowe
      "The check ends with <i>fixing</i>: x never doubles, because it already spells two sounds."],
     more_links=[("Step 15", "steps/15.html", "the e drops")]))
 
-L.append(S(26, "In a two-syllable word with one consonant between the vowels, try the first vowel long, then short: <b>ti-ger</b>, but <b>sev-en</b>. Keep the one that makes a word you know.",
+L.append(S(27, "After <b>w</b>, <b>or</b> spells the sound of <i>her</i> and <b>ar</b> spells the sound of <i>for</i>: <b>work</b>, <b>warm</b>. <b>eer</b> and <b>oar</b> are two more r-controlled units: <b>deer</b>, <b>board</b>.",
+    [("work", "", "We work hard."), ("word", "", "Spell the word."), ("world", "", "The world is round."), ("warm", "", "The soup is warm."),
+     ("war", "", "The war ended."), ("deer", "", "A deer ran by."), ("cheer", "", "We cheer for the team."), ("board", "", "Write on the board.")],
+    ("After w the sound changes, and the spelling stays.", [("fork", "fork", ""), ("work", "work", ""), ("farm", "farm", ""), ("warm", "warm", "")]),
+    ["w + or + k", "w + or + d", "w + ar + m", "d + eer", "ch + eer", "b + oar + d"],
+    [("We", "work or walk", "hard."), ("The soup is", "warm or worm", "."), ("A", "deer or dear", "ran by."), ("Write on the", "board or bored", ".")],
+    [("w + or + th", "worth"), ("st + eer", "steer"), ("r + oar", "roar"), ("w + or + n", "worn")],
+    ["The a of <i>was</i> and <i>want</i> also changes its sound after w (steps 17 and 21).",
+     "The check ends with <i>worn</i>, where or keeps its own sound after w."],
+    more_links=[("Step 26", "steps/26.html", "more r-controlled units")]))
+
+L.append(S(28, "In a two-syllable word with one consonant between the vowels, try the first vowel long, then short: <b>ti-ger</b>, but <b>sev-en</b>. Keep the one that makes a word you know.",
     [("tiger", "", "The tiger is asleep."), ("paper", "", "Fold the paper."), ("robot", "", "The robot can walk."), ("seven", "", "I am seven."),
      ("lemon", "", "Squeeze the lemon."), ("robin", "", "A robin sang."), ("music", "", "Turn up the music."), ("river", "", "We swam in the river.")],
     ("The same pattern, different vowels: you have to try.", [("robot", "robot", ""), ("robin", "robin", ""), ("tiger", "tiger", ""), ("river", "river", "")]),
@@ -209,7 +220,7 @@ L.append(S(26, "In a two-syllable word with one consonant between the vowels, tr
      "The check ends with <i>silly</i>, where a double consonant settles it: no trying needed."],
     build_h="Say it in syllables"))
 
-L.append(S(27, "In many two-syllable words one vowel is said weakly. Its sound doesn&rsquo;t tell you the letter: <b>lesson</b>, <b>lessen</b>. Learn the letter with the word.",
+L.append(S(29, "In many two-syllable words one vowel is said weakly. Its sound doesn&rsquo;t tell you the letter: <b>lesson</b>, <b>lessen</b>. Learn the letter with the word.",
     [("human", "", "The human hand has five fingers."), ("bacon", "", "Bacon sizzled in the pan."), ("moment", "", "Wait a moment."),
      ("model", "", "He built a model plane."), ("planet", "", "Earth is a planet."), ("ticket", "", "I lost my ticket."),
      ("pilot", "", "The pilot landed the plane."), ("silent", "", "The room was silent."), ("away", "", "Put the toys away."), ("ago", "", "It was long ago.")],
@@ -219,9 +230,9 @@ L.append(S(27, "In many two-syllable words one vowel is said weakly. Its sound d
     [("o + pen", "open"), ("bas + ket", "basket"), ("a + lone", "alone"), ("les + son", "lesson")],
     ["Carney notes that no vowel letter stands for the weak vowel alone (p. 203). So the sound can&rsquo;t tell a speller which letter to write.",
      "The check ends with <i>lesson</i>: ask which letter the weak vowel takes, and what the other word is."],
-    build_h="Say it in syllables", more_links=[("Step 26", "steps/26.html", "open and closed in longer words")]))
+    build_h="Say it in syllables", more_links=[("Step 28", "steps/28.html", "open and closed in longer words")]))
 
-L.append(S(28, "A suffix can add a weak vowel to a word. The base keeps its spelling: <b>govern</b>, <b>govern + ment</b>.",
+L.append(S(30, "A suffix can add a weak vowel to a word. The base keeps its spelling: <b>govern</b>, <b>govern + ment</b>.",
     [("agreement", "agree + ment", "We made an agreement."), ("government", "govern + ment", "The government made a new law."),
      ("management", "manage + ment", "The store has new management."), ("development", "develop + ment", "We read about a new development."),
      ("happiness", "hap + p + (y&rarr;i) + ness", "Her happiness showed."), ("medicine", "", "Take your medicine."),
@@ -233,9 +244,21 @@ L.append(S(28, "A suffix can add a weak vowel to a word. The base keeps its spel
     [("punish + ment", "punishment"), ("base + ment", "basement"), ("excite + ment", "excitement"), ("argue + ment", "argument")],
     ["Carney notes that no vowel letter stands for the weak vowel alone (p. 203). A base the learner can already spell settles most of the letters.",
      "The check ends with <i>argument</i>, where the e of <i>argue</i> drops before -ment. Most bases keep it: <i>basement</i>, <i>excitement</i>."],
-    more_links=[("Step 27", "steps/27.html", "a weak vowel in a two-syllable word")]))
+    more_links=[("Step 29", "steps/29.html", "a weak vowel in a two-syllable word")]))
 
-L.append(S(29, "A final <b>le</b> is a syllable of its own. A short vowel before it needs two consonants to block the vault (<b>apple</b>); a long one has one (<b>table</b>).",
+L.append(S(31, "Said quickly, some words lose a vowel sound, but the letter stays: <b>every</b>, <b>different</b>, <b>family</b>. Say the word slowly to spell it.",
+    [("every", "", "I read every day."), ("different", "", "We like different games."), ("family", "", "My family is big."), ("interest", "", "The book held my interest."),
+     ("camera", "", "Smile for the camera."), ("several", "", "I have several pens."), ("village", "", "The village is small."), ("certain", "", "I am certain.")],
+    ("Said slowly, the vowel is there.", [("ever", "ever", ""), ("every", "every", ""), ("differ", "differ", ""), ("different", "different", "")]),
+    ["ev + er + y", "diff + er + ent", "fam + i + ly", "in + ter + est", "cam + er + a", "sev + er + al"],
+    [("I read", "every or ever", "day."), ("We like", "different or differ", "games."), ("The", "mountain or fountain", "is high."), ("I am", "certain or curtain", ".")],
+    [("choc + o + late", "chocolate"), ("mess + age", "message"), ("moun + tain", "mountain"), ("bus + i + ness", "business")],
+    ["Spell these by saying every syllable: <i>ev-er-y</i>, <i>dif-fer-ent</i>, <i>choc-o-late</i>. The marks show the slow form.",
+     "In <i>-age</i> and <i>-ain</i> at the end of a longer word the vowel is weak: <i>village</i>, <i>message</i>; <i>certain</i>, <i>mountain</i>.",
+     "The check ends with <i>business</i>: it is <i>busy</i> + <i>ness</i>, said in two syllables, and its u spells short i. Learn it as a word."],
+    build_h="Say it slowly", more_links=[("Step 30", "steps/30.html", "weak vowels in longer words")]))
+
+L.append(S(32, "A final <b>le</b> is a syllable of its own. A short vowel before it needs two consonants to block the vault (<b>apple</b>); a long one has one (<b>table</b>).",
     [("table", "", "Set the table."), ("title", "", "Read the title."), ("bugle", "", "He played the bugle."), ("little", "", "A little bird sang."),
      ("apple", "", "Eat an apple."), ("middle", "", "Stand in the middle."), ("bubble", "", "Blow a bubble.")],
     ("One consonant before le: long. Two: short.", [("title", "title", ""), ("little", "little", ""), ("table", "table", ""), ("apple", "apple", "")]),
@@ -321,7 +344,19 @@ L.append(S(22, "The sound of <b>ouch</b> is spelled <b>ou</b> or <b>ow</b>; the 
     ["<i>Down</i> and <i>town</i> have ow inside a word; the inside-and-end tendency is a help, not a rule (Carney, pp. 169, 202).",
      "The check ends with <i>grow</i>, where ow spells the long o."]))
 
-L.append(S(23, "Some letters are silent and join their unit: <b>kn</b> in <b>knee</b>, <b>wr</b> in <b>write</b>, <b>mb</b> in <b>lamb</b>. A silent letter that is said in another form of the word stands in a cone: the g of <b>sign</b>.",
+L.append(S(23, "Some teams spell a second sound. <b>ou</b> spells the u of <i>up</i> in <b>young</b>. <b>ie</b> and <b>ei</b> spell long e in <b>field</b> and <b>either</b>.",
+    [("young", "", "The pup is young."), ("touch", "", "Do not touch the stove."), ("country", "", "Canada is a big country."), ("field", "", "We ran in the field."),
+     ("piece", "", "Have a piece of pie."), ("chief", "", "The fire chief came."), ("either", "", "Pick either one."), ("ceiling", "", "Look up at the ceiling.")],
+    ("The same team, two sounds.", [("out", "out", ""), ("touch", "touch", ""), ("pie", "pie", ""), ("piece", "piece", "")]),
+    ["y + ou + ng", "t + ou + ch", "f + ie + ld", "ch + ie + f", "p + ie + ce", "ei + th + er"],
+    [("The pup is", "young or long", "."), ("We ran in the", "field or filled", "."), ("Have a", "piece or peace", "of pie."), ("Do not", "touch or teach", "it.")],
+    [("th + ie + f", "thief"), ("c + ou + s + i + n", "cousin"), ("n + ei + th + er", "neither"), ("v + ie + w", "view")],
+    ["Each of these teams has a commoner sound: <i>ou</i> in <i>out</i>, <i>ie</i> in <i>pie</i>. Try the common sound first, then the second.",
+     "After c, long e is spelled ei: <i>ceiling</i>, <i>receive</i>.",
+     "The check ends with <i>view</i>, where ie and w together spell the sound of <i>you</i>. Learn it as a word."],
+    more_links=[("Step 20", "steps/20.html", "a team&rsquo;s second sound")]))
+
+L.append(S(24, "Some letters are silent and join their unit: <b>kn</b> in <b>knee</b>, <b>wr</b> in <b>write</b>, <b>mb</b> in <b>lamb</b>. A silent letter that is said in another form of the word stands in a cone: the g of <b>sign</b>.",
     [("know", "", "I know the way."), ("knee", "", "I hurt my knee."), ("knife", "", "Use a knife and fork."), ("write", "", "Write your name."),
      ("wrong", "", "That&rsquo;s the wrong way."), ("lamb", "", "A baby lamb."), ("climb", "", "Climb the hill."), ("two", "", "I have two pets.")],
     ("The g of <i>sign</i> is said in <i>signal</i>, so it gets a cone, not a bond.", [("knot", "knot", ""), ("not", "not", ""), ("sign", "sign", ""), ("signal", "sign + al", "")]),
@@ -332,7 +367,7 @@ L.append(S(23, "Some letters are silent and join their unit: <b>kn</b> in <b>kne
      "(<i>sign</i>, <i>signal</i>), and empty if it never is (<i>knife</i>). The notation bonds the empty ones and cones the inert.",
      "The check ends with <i>sign</i>: ask the learner in which word the g is said."]))
 
-L.append(S(24, "Some pairs of letters spell one sound, with one letter silent: <b>gu</b> in <b>guess</b>, <b>bu</b> in <b>build</b>, <b>gh</b> in <b>ghost</b>, <b>sc</b> in <b>scene</b>.",
+L.append(S(25, "Some pairs of letters spell one sound, with one letter silent: <b>gu</b> in <b>guess</b>, <b>bu</b> in <b>build</b>, <b>gh</b> in <b>ghost</b>, <b>sc</b> in <b>scene</b>.",
     [("guess", "", "Guess the number."), ("guest", "", "A guest came for dinner."), ("guide", "", "The guide led the way."), ("guard", "", "A guard stood at the gate."),
      ("build", "", "Build a tower."), ("buy", "", "Buy some bread."), ("ghost", "", "The ghost was only a sheet."), ("scene", "", "The last scene was sad."),
      ("half", "", "Cut it in half."), ("laugh", "", "The joke made us laugh.")],
@@ -343,9 +378,9 @@ L.append(S(24, "Some pairs of letters spell one sound, with one letter silent: <
     ["Carney treats <i>gu</i> and <i>bu</i> as units in <i>guy</i> and <i>buy</i> (pp. 38 and 152). The u of <i>guest</i> keeps its g apart from the soft g of <i>gesture</i> (p. 46).",
      "<i>gh</i> spells /g/ at the start of <i>ghost</i> and /f/ at the end of <i>tough</i> (Carney, p. 41).",
      "The check ends with <i>gift</i>, an old word whose g stays hard with no u."],
-    more_links=[("Step 23", "steps/23.html", "silent letters join their unit"), ("Step 10", "steps/10.html", "the nice-nudge")]))
+    more_links=[("Step 24", "steps/24.html", "silent letters join their unit"), ("Step 10", "steps/10.html", "the nice-nudge")]))
 
-L.append(S(25, "More vowels change before <b>r</b>: <b>air</b>, <b>ear</b>, <b>ore</b>, <b>are</b>, <b>ere</b>. The vowel letters and the r work as one unit.",
+L.append(S(26, "More vowels change before <b>r</b>: <b>air</b>, <b>ear</b>, <b>ore</b>, <b>are</b>, <b>ere</b>. The vowel letters and the r work as one unit.",
     [("hair", "", "Brush your hair."), ("hear", "", "I can hear you."), ("more", "", "Can I have more?"), ("before", "", "Wash before lunch."),
      ("care", "", "Take care."), ("there", "", "Put it there."), ("where", "", "Where is my hat?"), ("your", "", "Is this your coat?")],
     ("The same letters, different sounds.", [("were", "were", ""), ("there", "there", ""), ("are", "are", ""), ("care", "care", "")]),
@@ -355,7 +390,7 @@ L.append(S(25, "More vowels change before <b>r</b>: <b>air</b>, <b>ear</b>, <b>o
     ["<i>Here</i> goes with <i>there</i> and <i>where</i>, the place words. <i>Hear</i> has <i>ear</i> in it: a "
      "reminder, not a reason, since the two words aren&rsquo;t related.", "The check ends with <i>bear</i>, where ear spells the sound of <i>air</i>."]))
 
-L.append(S(30, "Two words can join into one, and each keeps its spelling: <b>in + side</b> is <b>inside</b>, <b>sun + set</b> is <b>sunset</b>.",
+L.append(S(33, "Two words can join into one, and each keeps its spelling: <b>in + side</b> is <b>inside</b>, <b>sun + set</b> is <b>sunset</b>.",
     [("into", "in + to", "Jump into the pool."), ("inside", "in + side", "Come inside."), ("outside", "out + side", "Play outside."),
      ("myself", "my + self", "I did it myself."), ("cannot", "can + not", "I cannot see it."), ("sunset", "sun + set", "We saw the sunset."),
      ("bedroom", "bed + room", "My bedroom is small."), ("something", "some + thing", "I hear something.")],
@@ -366,9 +401,9 @@ L.append(S(30, "Two words can join into one, and each keeps its spelling: <b>in 
     ["Each word keeps its spelling when two join: a part is spelled the same wherever it goes (Carney, p. 18). So a learner "
      "who can spell <i>some</i> and <i>thing</i> can spell <i>something</i>.",
      "The check ends with <i>always</i>, where the idea stops: <i>all</i> loses an l, as it does in <i>also</i>, <i>almost</i> and <i>already</i>."],
-    build_h="Join them", more_links=[("Step 31", "steps/31.html", "two words join and letters drop")]))
+    build_h="Join them", more_links=[("Step 34", "steps/34.html", "two words join and letters drop")]))
 
-L.append(S(31, "Two words can join into one, with an apostrophe where letters are left out: <b>I + am</b> is <b>I&rsquo;m</b>, <b>do + not</b> is <b>don&rsquo;t</b>.",
+L.append(S(34, "Two words can join into one, with an apostrophe where letters are left out: <b>I + am</b> is <b>I&rsquo;m</b>, <b>do + not</b> is <b>don&rsquo;t</b>.",
     [("I&rsquo;m", "I + am", "I&rsquo;m here."), ("it&rsquo;s", "it + is", "It&rsquo;s late."), ("isn&rsquo;t", "is + not", "It isn&rsquo;t fair."),
      ("don&rsquo;t", "do + not", "Don&rsquo;t run."), ("can&rsquo;t", "can + not", "I can&rsquo;t see."), ("we&rsquo;re", "we + are", "We&rsquo;re ready.")],
     ("<i>It&rsquo;s</i> is <i>it is</i>; <i>its</i> means belonging to it.", [("it&rsquo;s", "it + is", ""), ("its", "its", "")]),
@@ -376,10 +411,11 @@ L.append(S(31, "Two words can join into one, with an apostrophe where letters ar
     [("", "it is", "raining."), ("I", "do not", "know."), ("She", "is not", "home."), ("", "we are", "late!")],
     [("you + are", "you&rsquo;re"), ("did + not", "didn&rsquo;t"), ("he + is", "he&rsquo;s"), ("will + not", "won&rsquo;t")],
     ["The apostrophe stands where letters were left out: one mark, wherever the gap is (Carney, p. 50).",
+     "The apostrophe has a second job, belonging: <i>Sam&rsquo;s hat</i>, <i>the dog&rsquo;s bed</i>. No letters are left out there. <i>Its</i>, meaning belonging to it, takes none.",
      "The check ends with <i>won&rsquo;t</i>, which changes its first word: <i>will</i> becomes <i>wo</i>. Learn it as a word."],
     build_h="Join them", more_links=[("Step 7", "steps/07.html", "would, could, should")]))
 
-L.append(S(33, "A <b>y</b> at the end of a base turns to <b>i</b> before most suffixes when a consonant comes before it: <b>try</b>, <b>tried</b>. After a vowel it stays: <b>play</b>, <b>played</b>.",
+L.append(S(36, "A <b>y</b> at the end of a base turns to <b>i</b> before most suffixes when a consonant comes before it: <b>try</b>, <b>tried</b>. After a vowel it stays: <b>play</b>, <b>played</b>.",
     [("sadly", "sad + ly", "He waved sadly."), ("slowly", "slow + ly", "The snail moved slowly."), ("happily", "happ(y&rarr;i) + ly", "They played happily."),
      ("happier", "happ(y&rarr;i) + er", "She is happier now."), ("tried", "tr(y&rarr;i) + ed", "I tried my best."), ("carries", "carr(y&rarr;i) + es", "He carries the bag."),
      ("cried", "cr(y&rarr;i) + ed", "The baby cried."), ("babies", "bab(y&rarr;i) + es", "The babies slept.")],
@@ -392,7 +428,7 @@ L.append(S(33, "A <b>y</b> at the end of a base turns to <b>i</b> before most su
      "The check ends with <i>drying</i>, where the y stays."],
     more_links=[("The hap family", "roots/hap.html", "happy, happier, happily")]))
 
-L.append(S(34, "<b>un-</b> and <b>re-</b> join at the front, and neither the prefix nor the base changes: <b>un + do</b>, <b>re + fill</b>.",
+L.append(S(37, "<b>un-</b> and <b>re-</b> join at the front, and neither the prefix nor the base changes: <b>un + do</b>, <b>re + fill</b>.",
     [("undo", "un + do", "Undo the knot."), ("untie", "un + tie", "Untie your shoes."), ("unhappy", "un + hap + p + y", "He felt unhappy."),
      ("unlock", "un + lock", "Unlock the door."), ("redo", "re + do", "Redo the page."), ("replay", "re + play", "Replay the song."),
      ("refill", "re + fill", "Refill my cup."), ("reread", "re + read", "Reread the story.")],
@@ -404,7 +440,7 @@ L.append(S(34, "<b>un-</b> and <b>re-</b> join at the front, and neither the pre
      "That is why <i>unnatural</i> has two n&rsquo;s.",
      "The check ends with <i>re-enter</i>, where the hyphen keeps two e&rsquo;s apart (Carney, p. 48)."]))
 
-L.append(S(35, "The prefixes <b>pro-</b>, <b>in-</b> and <b>de-</b> join the front of a base, and neither one changes: <b>pro + tect</b>, <b>in + spect</b>, <b>de + scribe</b>.",
+L.append(S(38, "The prefixes <b>pro-</b>, <b>in-</b> and <b>de-</b> join the front of a base, and neither one changes: <b>pro + tect</b>, <b>in + spect</b>, <b>de + scribe</b>.",
     [("protect", "pro + tect", "Helmets protect your head."), ("produce", "pro + duce", "Farms produce food."), ("describe", "de + scribe", "Describe your pet."),
      ("design", "de + sign", "Design a poster."), ("inform", "in + form", "Please inform the class."), ("inspect", "in + spect", "Inspect the bike first."),
      ("conduct", "con + duct", "She will conduct the band."), ("extend", "ex + tend", "Extend your arm."), ("subscribe", "sub + scribe", "Subscribe to the magazine."),
@@ -418,7 +454,7 @@ L.append(S(35, "The prefixes <b>pro-</b>, <b>in-</b> and <b>de-</b> join the fro
      "The check ends with <i>expect</i>: after ex, the base <i>spect</i> loses its s."],
     more_links=[("The *skribh- family", "roots/skribh.html", "scribe, script"), ("The *steg- family", "roots/steg.html", "protect, detect"), ("The *deuk- family", "roots/deuk.html", "produce, conduct")]))
 
-L.append(S(36, "Some prefixes change their last letter to match the base: <b>com</b> becomes <b>col</b> in <b>col + lect</b> (Carney, p. 207). That is why the letter is doubled.",
+L.append(S(39, "Some prefixes change their last letter to match the base: <b>com</b> becomes <b>col</b> in <b>col + lect</b> (Carney, p. 207). That is why the letter is doubled.",
     [("collect", "col + lect", "Collect the papers."), ("connect", "con + nect", "Connect the dots."), ("command", "com + mand", "The dog knows that command."),
      ("assign", "as + sign", "Assign each one a seat."), ("attend", "at + tend", "We attend the same school."), ("arrive", "ar + rive", "The bus will arrive soon."),
      ("approve", "ap + prove", "Did they approve the plan?"), ("announce", "an + nounce", "Announce the winner."), ("elect", "e + lect", "We elect a leader."),
@@ -431,9 +467,9 @@ L.append(S(36, "Some prefixes change their last letter to match the base: <b>com
      "His words for <i>com-</i> include <i>command</i>, <i>connect</i> and <i>collect</i>, and for <i>ad-</i>, <i>arrive</i>, <i>assign</i> and <i>attend</i> (p. 207).",
      "A prefix can lose a letter instead: <i>e + lect</i>, <i>su + spect</i>. Those two are this site&rsquo;s word sums.",
      "The check ends with <i>transcribe</i>: <i>trans</i> gives up its s before the s of <i>scribe</i>."],
-    more_links=[("The *leg- family", "roots/leg.html", "collect, select, elect"), ("Step 35", "steps/35.html", "prefixes that keep their spelling")]))
+    more_links=[("The *leg- family", "roots/leg.html", "collect, select, elect"), ("Step 38", "steps/38.html", "prefixes that keep their spelling")]))
 
-L.append(S(38, "A base from Latin keeps its spelling through its family (Watkins 2011 lists <i>act</i> under <i>ag-</i>): <b>act</b>, <b>act + ion</b>, <b>act + or</b>. It&rsquo;s <b>-ion</b>, not <i>-tion</i>: the t belongs to <i>act</i>.",
+L.append(S(41, "A base from Latin keeps its spelling through its family (Watkins 2011 lists <i>act</i> under <i>ag-</i>): <b>act</b>, <b>act + ion</b>, <b>act + or</b>. It&rsquo;s <b>-ion</b>, not <i>-tion</i>: the t belongs to <i>act</i>.",
     [("act", "act", "Act it out."), ("action", "act + ion", "Lights, camera, action!"), ("actor", "act + or", "She is an actor."),
      ("active", "act + ive", "Stay active."), ("react", "re + act", "How did he react?"), ("create", "create", "Create a picture."),
      ("creation", "creat(e) + ion", "What a creation!"), ("creator", "creat(e) + or", "Meet the creator of the game.")],
@@ -446,7 +482,7 @@ L.append(S(38, "A base from Latin keeps its spelling through its family (Watkins
      "The check ends with <i>actual</i>, where the t of act spells /ch/: the base keeps its spelling, not its sound."],
     more_links=[("Parts dictionary", "parts.html#lessons", "it&rsquo;s -ion, not -tion"), ("The *deuk- family", "roots/deuk.html", "produce, production")]))
 
-L.append(S(37, "Four suffixes join at a seam: <b>narr + ate</b>, <b>collect + or</b>, <b>protect + ive</b>, <b>lect + ure</b>. An e drops before a suffix that starts with a vowel.",
+L.append(S(40, "Four suffixes join at a seam: <b>narr + ate</b>, <b>collect + or</b>, <b>protect + ive</b>, <b>lect + ure</b>. An e drops before a suffix that starts with a vowel.",
     [("educate", "e + duc + ate", "Schools educate children."), ("narrate", "narr + ate", "She will narrate the film."), ("collector", "col + lect + or", "He is a stamp collector."),
      ("conductor", "con + duct + or", "The conductor raised her arms."), ("inspector", "in + spect + or", "The inspector checked the bus."),
      ("protective", "pro + tect + ive", "Wear protective glasses."), ("detective", "de + tect + ive", "The detective found a clue."),
@@ -457,9 +493,20 @@ L.append(S(37, "Four suffixes join at a seam: <b>narr + ate</b>, <b>collect + or
     [("select + ive", "selective"), ("create + ive", "creative"), ("invent + or", "inventor"), ("teach + er", "teacher")],
     ["Carney: <i>-or</i> names the one who does it, beside <i>-er</i> (p. 426); <i>-ive</i> is a common Latinate suffix (p. 231); <i>-ure</i> is in many common nouns (p. 206).",
      "The check ends with <i>teacher</i>: an English base takes <i>-er</i>."],
-    more_links=[("Step 15", "steps/15.html", "the e drops, its jobs move"), ("Step 38", "steps/38.html", "act, actor, active")]))
+    more_links=[("Step 15", "steps/15.html", "the e drops, its jobs move"), ("Step 41", "steps/41.html", "act, actor, active")]))
 
-L.append(S(39, "These suffixes join at a seam, and most have a weak vowel: <b>form + al</b>, <b>art + ist + ic</b>, <b>legend + ary</b>, <b>ignor(e) + ant</b>.",
+L.append(S(42, "Before <b>u</b>, t can spell /ch/ and s can spell /sh/ or /zh/: <b>nature</b>, <b>sure</b>, <b>measure</b>. <b>gi</b> spells /j/ in <b>region</b>, and <b>i</b> spells /y/ in <b>million</b>.",
+    [("nature", "", "We walk in nature."), ("picture", "", "Draw a picture."), ("future", "", "Plan for the future."), ("sure", "", "Are you sure?"),
+     ("measure", "", "Measure the table."), ("usual", "", "We sat in the usual spot."), ("region", "", "This region is dry."), ("million", "", "A million stars.")],
+    ("The base keeps its spelling, and the sound of t or s changes.", [("act", "act", ""), ("actual", "actual", ""), ("please", "please", ""), ("pleasure", "pleasure", "")]),
+    ["n + a + t + ure", "p + i + c + t + ure", "m + ea + s + ure", "r + e + gi + on", "m + i + ll + i + on", "u + s + u + al"],
+    [("Draw a", "picture or pitcher", "."), ("Are you", "sure or shore", "?"), ("A", "million or melon", "stars."), ("We walk in", "nature or native", ".")],
+    [("f + a + c + t + u + al", "factual"), ("tr + ea + s + ure", "treasure"), ("o + p + i + n + i + on", "opinion"), ("s + u + g + ar", "sugar")],
+    ["These sit beside ti, ci and si (step 41). <i>Actual</i> keeps the t of <i>act</i>, and <i>pleasure</i> keeps the s of <i>please</i>.",
+     "The check ends with <i>sugar</i>, where s spells /sh/ at the start of a word, as it does in <i>sure</i>."],
+    more_links=[("Step 41", "steps/41.html", "ti, ci and si")]))
+
+L.append(S(43, "These suffixes join at a seam, and most have a weak vowel: <b>form + al</b>, <b>art + ist + ic</b>, <b>legend + ary</b>, <b>ignor(e) + ant</b>.",
     [("formal", "form + al", "It was a formal dinner."), ("normal", "norm + al", "It was a normal day."), ("medical", "med + ic + al", "She works at a medical clinic."),
      ("logical", "log + ic + al", "That is a logical answer."), ("artistic", "art + ist + ic", "He is very artistic."), ("harmonic", "harmon + ic", "The song has a harmonic part."),
      ("significant", "sign + i + fic + ant", "It was a significant day."), ("legendary", "leg + end + ary", "A legendary hero."), ("ignorance", "ignor(e) + ance", "Ignorance is no excuse."),
@@ -470,9 +517,9 @@ L.append(S(39, "These suffixes join at a seam, and most have a weak vowel: <b>fo
     [("music + al", "musical"), ("comic + al", "comical"), ("hero + ic", "heroic"), ("differ + ent", "different")],
     ["Carney: <i>-al</i> is an adjective ending (p. 207). The vowel of <i>-ant</i> and <i>-ent</i>, and of <i>-ance</i> and <i>-ence</i>, is reduced, which he calls a notorious source of misspellings (p. 422). For <i>-ary</i>, see p. 431.",
      "The check ends with <i>different</i>: nothing in its sound says e, not a."],
-    more_links=[("The *leg- family", "roots/leg.html", "legend, intelligent"), ("Step 28", "steps/28.html", "weak vowels in longer words")]))
+    more_links=[("The *leg- family", "roots/leg.html", "legend, intelligent"), ("Step 30", "steps/30.html", "weak vowels in longer words")]))
 
-L.append(S(40, "Four more suffixes join at a seam: <b>leg + ible</b>, <b>author + ity</b>, <b>peril + ous</b>, <b>harmon + ize</b>.",
+L.append(S(44, "Four more suffixes join at a seam: <b>leg + ible</b>, <b>author + ity</b>, <b>peril + ous</b>, <b>harmon + ize</b>.",
     [("flexible", "flex + ible", "The plan is flexible."), ("legible", "leg + ible", "Make your writing legible."), ("eligible", "e + lig + ible", "She is eligible to vote."),
      ("authority", "author + ity", "The principal has authority."), ("similarity", "simil + ar + ity", "I see a similarity."), ("enormous", "e + norm + ous", "An enormous whale."),
      ("luminous", "lumin + ous", "The dial is luminous."), ("perilous", "peril + ous", "A perilous climb."), ("recognize", "re + cogn + ize", "Do you recognize me?"),
@@ -483,9 +530,9 @@ L.append(S(40, "Four more suffixes join at a seam: <b>leg + ible</b>, <b>author 
     [("danger + ous", "dangerous"), ("real + ity", "reality"), ("sense + ible", "sensible"), ("read + able", "readable")],
     ["Carney has a section on <i>-able</i> and <i>-ible</i> (p. 424), and one on <i>-ous</i> joined to a stem that isn&rsquo;t a word alone (p. 440).",
      "The check ends with <i>readable</i>. Carney: <i>-able</i> is the suffix still making new words, and it is fairly safe after a stem that is an English verb (p. 424)."],
-    more_links=[("The *leg- family", "roots/leg.html", "legible, eligible"), ("Step 29", "steps/29.html", "consonant + le: -able")]))
+    more_links=[("The *leg- family", "roots/leg.html", "legible, eligible"), ("Step 32", "steps/32.html", "consonant + le: -able")]))
 
-L.append(S(41, "Words from Greek spell /f/ with <b>ph</b>, and are built from Greek parts: <b>photo</b> (light), <b>phone</b> (sound), <b>graph</b> (writing) (Watkins 2011: <i>bh&amacr;-</i>1, <i>bh&amacr;-</i>2, <i>gerbh-</i>).",
+L.append(S(45, "Words from Greek spell /f/ with <b>ph</b>, and are built from Greek parts: <b>photo</b> (light), <b>phone</b> (sound), <b>graph</b> (writing) (Watkins 2011: <i>bh&amacr;-</i>1, <i>bh&amacr;-</i>2, <i>gerbh-</i>).",
     [("photo", "photo", "Take a photo."), ("phone", "phone", "Answer the phone."), ("graph", "graph", "Read the graph."),
      ("telephone", "tele + phone", "The telephone rang."), ("photograph", "photo + graph", "A photograph of my dog."),
      ("alphabet", "alpha + bet", "Sing the alphabet."), ("photographer", "photo + graph + er", "The photographer smiled.")],
@@ -528,7 +575,7 @@ def F(slug, principle, words, contrast, build, use, check, notes):
     }
 
 
-L.append(S(42, "The letters <b>ough</b> and <b>augh</b> are each one unit. The unit spells one vowel sound, and the word tells you which: <b>thought</b>, <b>though</b>, <b>through</b>.",
+L.append(S(46, "The letters <b>ough</b> and <b>augh</b> are each one unit. The unit spells one vowel sound, and the word tells you which: <b>thought</b>, <b>though</b>, <b>through</b>.",
     [("thought", "", "I thought about it."), ("bought", "", "We bought some bread."), ("brought", "", "She brought her lunch."), ("fought", "", "The cats fought over a toy."),
      ("caught", "", "He caught the ball."), ("taught", "", "My aunt taught me to swim."), ("daughter", "", "Her daughter is six."), ("though", "", "It was fun, though it rained."),
      ("through", "", "Walk through the gate."), ("thorough", "", "Do a thorough job.")],
@@ -538,8 +585,8 @@ L.append(S(42, "The letters <b>ough</b> and <b>augh</b> are each one unit. The u
     [("ough + t", "ought"), ("s + ough + t", "sought"), ("d + ough", "dough"), ("t + ough", "tough")],
     ["Carney treats <i>ough</i> as one unit in <i>fought</i> (p. 68). He lists <i>bought</i>, <i>brought</i>, <i>fought</i> and <i>thought</i> with <i>caught</i>, <i>daughter</i> and <i>taught</i> (p. 184).",
      "A sentence to read and to write, from Dante Wetherow: <i>I thought it through, and though it was tough, I was thorough.</i>",
-     "The check ends with <i>tough</i>: there the unit is <i>ou</i>, and <i>gh</i> spells /f/, as at <a href=\"../steps/24.html\">step 24</a>."],
-    build_h="Build it from its units", more_links=[("Step 24", "steps/24.html", "gh for /f/: laugh, rough, tough")]))
+     "The check ends with <i>tough</i>: there the unit is <i>ou</i>, and <i>gh</i> spells /f/, as at <a href=\"../steps/25.html\">step 25</a>."],
+    build_h="Build it from its units", more_links=[("Step 25", "steps/25.html", "gh for /f/: laugh, rough, tough")]))
 
 L.append(F("leg", "One root, three spellings: <b>leg</b> (<i>legend</i>), <b>lect</b> (<i>collect</i>) and <b>lig</b> (<i>eligible</i>). Each means to gather, to choose or to read.",
     [("legend", "We read a legend about a dragon."), ("legible", "Make your writing legible."), ("collect", "I collect stamps."), ("select", "Select a book."),

@@ -18,7 +18,7 @@ How a word gets its place:
 The Roll and Read first appearances were collected from UFLI's Roll and Read pages for lessons 13 to 128 (12 November
 2026) and are kept in data/ufli_first.json for the words this page uses.
 
-Pacing: the path has 42 steps and UFLI 128 lessons, and neither says how long a step or a lesson takes, so the two are
+Pacing: the path has 46 steps and UFLI 128 lessons, and neither says how long a step or a lesson takes, so the two are
 compared at checkpoints where they have taught the same thing (CHECKPOINTS), and across the whole sequence as a share
 of its length."""
 import json, pathlib, re
@@ -35,23 +35,23 @@ S_AS_Z = {"is", "as", "has", "his", "was"}        # s for /z/: UFLI lesson 21
 
 # units: text -> (route step, UFLI lesson); None where the sequence teaches it by heart
 UNITS = {
-    "sh": (5, 45), "th": (5, 46), "ch": (5, 48), "wh": (5, 50), "ph": (41, 50), "ng": (13, 51), "nk": (13, 52),
+    "sh": (5, 45), "th": (5, 46), "ch": (5, 48), "wh": (5, 50), "ph": (45, 50), "ng": (13, 51), "nk": (13, 52),
     "tch": (6, 69), "dg": (14, 70), "ck": (6, 44), "ll": (6, 42), "ss": (6, 42), "ff": (6, 42), "zz": (6, 42),
-    "kn": (23, 98), "wr": (23, 98), "mb": (23, 98), "tw": (23, None),
-    # more silent pairs (step 24, added 1 December 2026). UFLI has no lesson for them.
-    "gh": (24, None), "bu": (24, None), "gu": (24, None), "sc": (24, None), "lv": (24, None), "lf": (24, None),
-    "gn": (24, None), "lk": (24, None), "lm": (24, None), "st": (24, None), "bt": (24, None), "mn": (24, None),
-    # ti, ci and si for the sh sound (step 38); Greek ps and eu (step 41)
-    "ti": (38, 119), "ci": (38, 119), "si": (38, 119), "ssi": (38, 119), "ps": (41, None), "eu": (41, None),
+    "kn": (24, 98), "wr": (24, 98), "mb": (24, 98), "tw": (24, None),
+    # more silent pairs (step 25, added 1 December 2026). UFLI has no lesson for them.
+    "gh": (25, None), "bu": (25, None), "gu": (25, None), "sc": (25, None), "lv": (25, None), "lf": (25, None),
+    "gn": (25, None), "lk": (25, None), "lm": (25, None), "st": (25, None), "bt": (25, None), "mn": (25, None),
+    # ti, ci and si for the sh sound (step 41); Greek ps and eu (step 45)
+    "ti": (41, 119), "ci": (41, 119), "si": (41, 119), "ssi": (41, 119), "ps": (45, None), "eu": (45, None),
     "qu": (4, 32),
     # vowel teams
     "ay": (11, 84), "ai": (18, 84), "ee": (11, 85), "ea": (18, 85), "ey": (18, 114), "oa": (18, 86), "oe": (18, 86),
     "ow": (18, 86), "ie": (18, 87), "igh": (11, 87), "oo": (19, 90), "ew": (19, 91), "ue": (19, 91), "ui": (19, 91),
     "ou": (22, 96), "au": (21, 93), "aw": (21, 93), "al": (21, None), "oi": (22, 95), "oy": (22, 95), "eigh": (18, 114),
-    "ough": (42, 116), "augh": (42, 116), "eo": (None, None), "ei": (None, None), "uy": (None, None),
+    "ough": (46, 116), "augh": (46, 116), "eo": (None, None), "ei": (None, None), "uy": (None, None),
     # r-controlled
-    "ar": (12, 77), "or": (12, 78), "ore": (25, 78), "er": (12, 80), "ir": (12, 81), "ur": (12, 81), "ear": (25, 113),
-    "air": (25, 112), "are": (25, 112), "ere": (25, 112), "our": (25, None), "eir": (25, None), "oor": (25, None), "our_": (25, None),
+    "ar": (12, 77), "or": (12, 78), "ore": (26, 78), "er": (12, 80), "ir": (12, 81), "ur": (12, 81), "ear": (26, 113),
+    "air": (26, 112), "are": (26, 112), "ere": (26, 112), "our": (26, None), "eir": (26, None), "oor": (26, None), "our_": (26, None),
 }
 # a team saying a sound that isn't its usual one: the ai of said and again. UFLI teaches these as heart words.
 SECOND_SOUND = {"said": (20, None), "says": (20, None), "again": (20, None), "against": (20, None)}
@@ -67,16 +67,16 @@ O_FOR_OO = {"to", "do", "who", "two", "into", "today", "together", "whom", "whos
 BORROWS_OTHER = {"any": 20, "many": 20, "pretty": None}
 A_AFTER_W = {"was", "what", "want", "wash", "water", "watch", "wasp", "swan", "swap", "wand", "warm"}
 
-# Latin parts at a seam (1 December 2026). A prefix that keeps its spelling is step 35. One that has changed its last
-# letter to match the base, or lost it, is step 36: col + lect, e + ject, su + spect, tran + scribe. The suffixes are in
-# three steps, 37 to 39, and -ion is step 38.
+# Latin parts at a seam (1 December 2026). A prefix that keeps its spelling is step 38. One that has changed its last
+# letter to match the base, or lost it, is step 39: col + lect, e + ject, su + spect, tran + scribe. The suffixes are in
+# three steps, 37 to 39, and -ion is step 41.
 PREFIX_KEEPS = {"pro", "de", "in", "con", "ex", "dis", "pre", "sub", "trans", "per", "inter", "ad", "ob", "ab", "se",
                 "super", "contra", "intro", "circum", "omni", "bene", "multi", "semi", "post", "non"}
 PREFIX_CHANGES = {"col", "com", "cor", "co", "il", "im", "ir", "ac", "af", "ag", "al", "an", "ap", "ar", "as", "at",
                   "e", "ef", "su", "suc", "suf", "sug", "sup", "sus", "tran", "tra", "di", "dif", "oc", "of", "op"}
-SUFFIX_STEP = {"ion": 38, "ate": 37, "at": 37, "or": 37, "ive": 37, "iv": 37, "ure": 37, "ur": 37,
-               "al": 39, "ic": 39, "ary": 39, "ent": 39, "ant": 39, "ance": 39, "ence": 39, "anc": 39, "enc": 39,
-               "ible": 40, "ity": 40, "ous": 40, "ize": 40, "iz": 40, "ibl": 40}
+SUFFIX_STEP = {"ion": 41, "ate": 40, "at": 40, "or": 40, "ive": 40, "iv": 40, "ure": 40, "ur": 40,
+               "al": 43, "ic": 43, "ary": 43, "ent": 43, "ant": 43, "ance": 43, "ence": 43, "anc": 43, "enc": 43,
+               "ible": 44, "ity": 44, "ous": 44, "ize": 44, "iz": 44, "ibl": 44}
 IN_COMPOUNDS = {"into", "inside", "indoor", "indoors", "income", "input", "inland", "insight", "intake", "inlet", "onto",
                 "upon", "also", "always", "almost", "already", "although", "ago", "away", "alone", "along", "across",
                 "around", "about", "above", "another", "again", "among", "asleep", "awake", "aside", "ahead", "apart", "alive", "aloud"}
@@ -87,9 +87,20 @@ CHECKPOINTS = [
     ("Single letters and short vowels done", 4, 34),
     ("Silent e done", 9, 62),
     ("The first r-controlled units done", 12, 83),
-    ("All the r-controlled units done", 25, 113),
+    ("All the r-controlled units done", 27, 113),
 ]
 
+
+# Words placed on a step by hand (3 December 2026): the four steps added that day teach a second sound or a blend that the
+# unit tables above give to an earlier step (ou, ie, or after w), so their words are listed.
+PLACED = {}
+for _n, _ws in ((23, "young touch country cousin field piece chief thief believe either neither ceiling receive"),
+                (25, "hour honest answer island sword whole"),
+                (27, "work word world worth worm worse war warm ward deer cheer steer board roar soar"),
+                (31, "every different family interest camera several chocolate village message cabbage certain mountain captain"),
+                (32, "double trouble couple"),
+                (42, "nature picture future actual factual sure sugar measure treasure pleasure pressure usual region religion million opinion onion union")):
+    for _w in _ws.split(): PLACED[_w] = _n
 
 NOT_COMPOUND = {"human", "because", "before"}       # a seam between two strings that are words, in a word that isn't two words joined
 
@@ -102,6 +113,7 @@ def _words():
 
 def _needs(word, p, side):
     """What the word needs on one side ('route' or 'ufli'): a list of step or lesson numbers, or None if by heart."""
+    if side == "route" and word in PLACED: return [PLACED[word]]
     k = 0 if side == "route" else 1
     out = []
     units, sylls = p["units"], p["syllables"]
@@ -121,8 +133,8 @@ def _needs(word, p, side):
             if kind == "x" and low not in UNITS:              # a medial double (better, little): two closed syllables
                 out.append(14 if side == "route" else 67)
                 continue
-            if kind == "k" and low == "ch":                   # ch for /k/, a black bond: echo, chemistry (step 41)
-                out.append(41 if side == "route" else 118)
+            if kind == "k" and low == "ch":                   # ch for /k/, a black bond: echo, chemistry (step 45)
+                out.append(45 if side == "route" else 118)
                 continue
             if key not in UNITS and len(low) == 2 and low[0] == low[1]:   # any other double: carry, appear
                 out.append(14 if side == "route" else 67)
@@ -146,7 +158,7 @@ def _needs(word, p, side):
             elif side == "route" and any(m["type"] == "vault" and m["to"] == c0 or m["type"] == "vault" and m["from"] == c0 for m in p["marks"]):
                 out.append(15)                                # long from a dropped e: mak(e) + ing, ic(e) + y
             elif n_syll > 1 and syl < n_syll - 1 and not any(sylls[syl][1] == sm for sm in seams):
-                out.append(26 if side == "route" else 68)     # open, in a longer word: o|pen
+                out.append(28 if side == "route" else 68)     # open, in a longer word: o|pen
             elif low == "y":
                 out.append(3 if side == "route" else 73)
             else:
@@ -155,8 +167,8 @@ def _needs(word, p, side):
             w = word
             weak = n_syll > 1 and any(m["type"] == "over" and m.get("text") == "ə" and c0 in m["cols"] for m in p["marks"])
             if low == "y": out.append(14 if side == "route" else 74)
-            elif weak:                                        # marked with a schwa: two syllables at step 27, longer words at 18
-                out.append((27 if n_syll == 2 else 28) if side == "route" else 68)
+            elif weak:                                        # marked with a schwa: two syllables at step 29, longer words at 18
+                out.append((29 if n_syll == 2 else 30) if side == "route" else 68)
             elif w in BORROWS_OTHER: out.append(BORROWS_OTHER[w] if side == "route" else None)
             elif w in O_FOR_U: out.append(17 if side == "route" else None)
             elif w in O_FOR_OO: out.append(17 if side == "route" else None)
@@ -164,8 +176,8 @@ def _needs(word, p, side):
             elif low == "u" and w in {"put", "pull", "full", "push", "bush"}: out.append(20 if side == "route" else 89)
             elif low == "a" and "ll" in text[c0:c0 + 3].lower() or (low == "a" and text[c0:c0 + 2].lower() == "al"):
                 out.append(21 if side == "route" else 43)
-            elif n_syll > 1:                                  # a weak vowel: two syllables at step 27, longer words at 18
-                out.append((27 if n_syll == 2 else 28) if side == "route" else 68)
+            elif n_syll > 1:                                  # a weak vowel: two syllables at step 29, longer words at 18
+                out.append((29 if n_syll == 2 else 30) if side == "route" else 68)
             else: return None
             if out[-1] is None: return None
         elif kind == "t":
@@ -191,16 +203,16 @@ def _needs(word, p, side):
             if v is None or v[k] is None: return None
             out.append(v[k])
         elif kind == "le":
-            out.append(29 if side == "route" else 75)
+            out.append(32 if side == "route" else 75)
         elif kind == "e0":
             prev = units[i - 1]["text"].lower() if i else ""
             out.append((8 if prev.endswith("v") else 9) if side == "route" else 62)
         elif kind == "e>":
             pass
         elif kind == "z":
-            out.append(23 if side == "route" else 98)
+            out.append(24 if side == "route" else 98)
         elif kind == "ap":
-            out.append(31 if side == "route" else None)
+            out.append(34 if side == "route" else None)
             if out[-1] is None: return None
         elif kind == "w":
             return None
@@ -219,20 +231,20 @@ def _needs(word, p, side):
         elif rest == "ed": out.append(13 if side == "route" else 64)
         elif rest == "ing": out.append(13 if side == "route" else 65)
         elif rest == "y": out.append(14 if side == "route" else 74)
-        elif rest == "ly": out.append(33 if side == "route" else 101)
+        elif rest == "ly": out.append(36 if side == "route" else 101)
         elif rest in ("er", "est"): out.append(14 if side == "route" else 100)
-        elif head in ("un",): out.append(34 if side == "route" else 103)
-        elif head in ("re",): out.append(34 if side == "route" else 104)
+        elif head in ("un",): out.append(37 if side == "route" else 103)
+        elif head in ("re",): out.append(37 if side == "route" else 104)
         elif len(seams) == 1 and len(head) > 1 and len(rest) > 1 and head in _words() and rest in _words() and word not in NOT_COMPOUND:
-            out.append(30 if side == "route" else 67)                 # two words join whole: into, myself (step 30)
-        else: out.append(26 if side == "route" else 67)               # another seam in a longer word: be + cause, hap + p + en
-    # Latin parts at the seams (steps 35 to 40, added 1 December 2026): the first part as a prefix, the others as suffixes
+            out.append(33 if side == "route" else 67)                 # two words join whole: into, myself (step 33)
+        else: out.append(28 if side == "route" else 67)               # another seam in a longer word: be + cause, hap + p + en
+    # Latin parts at the seams (steps 38 to 44, added 1 December 2026): the first part as a prefix, the others as suffixes
     if seams and side == "route" and word not in IN_COMPOUNDS:
         cuts = [-1] + sorted(seams) + [len(text) - 1]
         segs = [text[a + 1:b + 1].lower() for a, b in zip(cuts, cuts[1:])]
         base_next = segs[1] not in ("s", "es", "ed", "ing", "er", "est", "y", "ly")    # com(e) + ing isn't a prefix
-        if segs[0] in PREFIX_KEEPS and base_next: out.append(35)
-        elif segs[0] in PREFIX_CHANGES and base_next: out.append(36)
+        if segs[0] in PREFIX_KEEPS and base_next: out.append(38)
+        elif segs[0] in PREFIX_CHANGES and base_next: out.append(39)
         for s in segs[1:]:
             if s in SUFFIX_STEP: out.append(SUFFIX_STEP[s])
     elif seams and side == "ufli":
@@ -242,7 +254,7 @@ def _needs(word, p, side):
     if re.search(r"[aou]ll\b", low_text) and not seams and n_syll == 1:   # all, oll and ull: ball, roll, full
         out.append(21 if side == "route" else 43)
     if n_syll > 1 and not seams:
-        out.append(26 if side == "route" else 67)
+        out.append(28 if side == "route" else 67)
     if side == "ufli" and word in S_AS_Z: out.append(21)
     return out
 
@@ -349,7 +361,7 @@ def section(rows):
 </div><div class="wrap prose">
 <p>At the start, the path is ahead on the ELP&rsquo;s first lists. Once the single letters and short vowels are in, the path reads {len(early_r)} words UFLI doesn&rsquo;t yet: {i(early_r)}. UFLI reads {i(early_u)}. These are the pronouns and small words of the kindergarten and CV lists. On Dolch&rsquo;s lists the two are even at that point. His first lists have many closed words (<i>big, can, red, run</i>), and UFLI&rsquo;s letter-by-letter order reaches them as fast.</p>
 <p>At silent e, the path is a little ahead on the ELP&rsquo;s words, and the two are even on Dolch&rsquo;s.</p>
-<p>In the middle, UFLI is ahead. By the end of its first r-controlled units, UFLI has also taught open syllables in longer words and endings. It has taught consonant + le and long vowels before two consonants too. The path teaches those after its r-controlled step (steps 13 to 29). So at that point UFLI reads {len(mid_u)} ELP words the path doesn&rsquo;t yet, among them {i(mid_u[:10])}.</p>
+<p>In the middle, UFLI is ahead. By the end of its first r-controlled units, UFLI has also taught open syllables in longer words and endings. It has taught consonant + le and long vowels before two consonants too. The path teaches those after its r-controlled step (steps 13 to 32). So at that point UFLI reads {len(mid_u)} ELP words the path doesn&rsquo;t yet, among them {i(mid_u[:10])}.</p>
 <p>By the end, the path reads more. The difference is no longer order. It is the words the path teaches with a reason and UFLI teaches as heart words: {i(only_r)}. Neither decodes {i(neither)}.</p>
 <p>So the case for the path&rsquo;s order is real but narrow: it is the first few weeks, and the small grammar words. The case for UFLI&rsquo;s order is the middle. The path&rsquo;s bigger difference is that it explains its kernel words, and that would hold in either order.</p>
 <p class="sub">How the counts were made. A word counts on the path from the step whose list has it. Or it counts from the latest step among the things it needs (its letters, units and marks), whichever is earlier. In UFLI a word counts from the first lesson whose Roll and Read page uses it. UFLI leaves heart words off those pages. Or it counts from the latest lesson among the things it needs, whichever is earlier. Lessons 1 to 12 have no Roll and Read page, so those lessons are placed by what they teach. We tested this on 1,907 words of five letters or fewer from the Roll and Read pages. Placing by what a word needs gave the lesson where UFLI first uses it in 88% of words, and within three lessons in 91%. This counts words, not learning: it says what a learner could decode, not what they will.</p>
