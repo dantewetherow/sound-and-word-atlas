@@ -170,34 +170,14 @@
   },
   "16": {
    "lessons": [
-    66,
-    67,
-    68
+    72
    ]
   },
   "17": {
    "lessons": [],
-   "note": "We haven't found a UFLI lesson given to the weak vowel. Its words meet one from the first lessons with two-syllable words."
-  },
-  "18": {
-   "lessons": [],
-   "note": "As step 17: no UFLI lesson is lined up with the weak vowel."
-  },
-  "19": {
-   "lessons": [
-    75
-   ]
-  },
-  "20": {
-   "lessons": [
-    72
-   ]
-  },
-  "21": {
-   "lessons": [],
    "note": "UFLI treats these as words learned by heart. The path reads them as a vowel borrowing another vowel's sound."
   },
-  "22": {
+  "18": {
    "lessons": [
     84,
     85,
@@ -206,44 +186,44 @@
     114
    ]
   },
-  "23": {
+  "19": {
    "lessons": [
     90,
     91,
     115
    ]
   },
-  "24": {
+  "20": {
    "lessons": [
     89,
     94
    ]
   },
-  "25": {
+  "21": {
    "lessons": [
     43,
     93,
     94
    ]
   },
-  "26": {
+  "22": {
    "lessons": [
     95,
     96
    ]
   },
-  "27": {
+  "23": {
    "lessons": [
     98
    ]
   },
-  "28": {
+  "24": {
    "lessons": [
     118
    ],
    "note": "UFLI's lesson 118 has gn and gh. The path adds gu, bu, sc and the lf of half."
   },
-  "29": {
+  "25": {
    "lessons": [
     78,
     82,
@@ -251,11 +231,37 @@
     113
    ]
   },
+  "26": {
+   "lessons": [
+    66,
+    67,
+    68
+   ]
+  },
+  "27": {
+   "lessons": [],
+   "note": "We haven't found a UFLI lesson given to the weak vowel. Its words meet one from the first lessons with two-syllable words."
+  },
+  "28": {
+   "lessons": [],
+   "note": "As step 27: no UFLI lesson is lined up with the weak vowel."
+  },
+  "29": {
+   "lessons": [
+    75
+   ]
+  },
   "30": {
+   "lessons": [
+    67
+   ],
+   "note": "Compound words. UFLI reaches them with its first two-syllable words, at lesson 67."
+  },
+  "31": {
    "lessons": [],
    "note": "No UFLI lesson teaches contractions."
   },
-  "31": {
+  "32": {
    "lessons": [
     46,
     47,
@@ -263,7 +269,7 @@
    ],
    "note": "UFLI teaches th and wh as digraphs. The path comes back to them as a family of words."
   },
-  "32": {
+  "33": {
    "lessons": [
     100,
     101,
@@ -271,27 +277,22 @@
     123
    ]
   },
-  "33": {
+  "34": {
    "lessons": [
     103,
     104
    ]
   },
-  "34": {
+  "35": {
    "lessons": [
     104,
     105
    ],
    "note": "UFLI teaches pre- and dis-. The path adds pro-, de-, in-, con-, ex-, sub- and trans-."
   },
-  "35": {
+  "36": {
    "lessons": [],
    "note": "No UFLI lesson teaches a prefix that changes to match its base, as col + lect."
-  },
-  "36": {
-   "lessons": [
-    119
-   ]
   },
   "37": {
    "lessons": [
@@ -301,23 +302,28 @@
    "note": "UFLI's -ture is the path's -ure: the t belongs to the base."
   },
   "38": {
+   "lessons": [
+    119
+   ]
+  },
+  "39": {
    "lessons": [],
    "note": "No UFLI lesson is lined up with these suffixes."
   },
-  "39": {
+  "40": {
    "lessons": [
     126
    ],
-   "note": "UFLI teaches -able and -ible together. On the path -able comes with consonant + le at step 19."
+   "note": "UFLI teaches -able and -ible together. On the path -able comes with consonant + le at step 29."
   },
-  "40": {
+  "41": {
    "lessons": [
     50,
     118
    ],
-   "note": "UFLI teaches ph with the first digraphs and ch for /k/ at lesson 118. The path keeps both for step 40."
+   "note": "UFLI teaches ph with the first digraphs and ch for /k/ at lesson 118. The path keeps both for step 41."
   },
-  "41": {
+  "42": {
    "lessons": [
     116
    ]

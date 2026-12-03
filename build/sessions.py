@@ -60,7 +60,7 @@ DECKS = [{
     "previews": [1, 5, 8, 10],
     "about": ("Why the <i>y</i> of <i>happy</i> becomes <i>i</i> in <i>happier</i>. Why it stays in <i>played</i>, <i>slyly</i> "
               "and <i>carrying</i>: put the <i>y</i> back and read what you&rsquo;ve written. It builds a click at a time, with the words "
-              "marked in the notation, and sits on step 32 of the path."),
+              "marked in the notation, and sits on step 33 of the path."),
 }, {
     "file": "out-with-the-old",
     "title": "Out with the old, in with the new",

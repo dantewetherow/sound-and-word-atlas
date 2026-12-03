@@ -1,7 +1,7 @@
 """The lesson matrix, the ABC pages and the guide to the site's tools (29 November 2026).
 
 Dante, after the site became a path of seven chapters: chapter 1 is ABC (A the alphabet, B the vowels, C the consonant
-contrasts); contrasts and clusters organize everything; the 41 steps are the rows of one lesson matrix, and the columns
+contrasts); contrasts and clusters organize everything; the 42 steps are the rows of one lesson matrix, and the columns
 are what goes with each step: its contrast, a word study, a spelling list, a family with its matrix, an exploration,
 and teaching notes. A cell with nothing in it yet says so in Details, so the gaps can be seen and filled a few at a
 time. Each tool that runs through the site (the word walk, spelling, matrices, the dictionary of parts, the marks, word
@@ -22,14 +22,15 @@ STUDY = {"C": [("studies/voice.html", "Voiced and unvoiced")],
          9: [("studies/hope.html", "Hop, hope")],
          13: [("studies/protect.html", "Protect"), ("studies/fv.html", "From f to v")],
          15: [("studies/education.html", "Education")],
-         27: [("studies/sign.html", "Sign")],
-         34: [("studies/form.html", "Form")],
-         35: [("studies/leg.html", "Legend")],
-         36: [("studies/spek.html", "A special species"), ("studies/per.html", "Experiment")]}
-FAMILY = {9: [("skribh", "scribe, script")], 12: [("ar", "art, arm")], 13: [("steg", "tect")], 15: [("deuk", "duce, duct"), ("med", "mod, med"), ("hope", "hope")], 16: [("human", "human")], 30: [("oino", "one, any, uni")],
-          31: [("to", "the, this, then"), ("kwo", "who, what, where")], 32: [("sker", "share, sharp, short")], 33: [("ne", "no, not, un-")],
-          23: [("leuk", "lumin, luc")], 25: [("aug", "author")], 27: [("sign", "sign"), ("gno", "know, cogn")], 28: [("skei", "sci")], 32: [("hap", "hap")],
-          34: [("form", "form"), ("sta", "stand, stant, sist"), ("gene", "nat, gener, kin")], 35: [("leg", "leg, lect"), ("ghend", "hend, hens"), ("port", "port, fare")], 36: [("spek", "spec, spect"), ("per", "peri, pert"), ("reg", "rect, reg, rule")], 39: [("sem", "simil, semble")]}
+         23: [("studies/sign.html", "Sign")],
+         35: [("studies/form.html", "Form")],
+         36: [("studies/leg.html", "Legend")],
+         38: [("studies/spek.html", "A special species"), ("studies/per.html", "Experiment")]}
+FAMILY = {9: [("skribh", "scribe, script")], 12: [("ar", "art, arm")], 13: [("steg", "tect")], 15: [("deuk", "duce, duct"), ("med", "mod, med"), ("hope", "hope")],
+          19: [("leuk", "lumin, luc")], 21: [("aug", "author")], 23: [("sign", "sign"), ("gno", "know, cogn")], 24: [("skei", "sci")], 27: [("human", "human")],
+          30: [("oino", "one, any, uni")], 32: [("to", "the, this, then"), ("kwo", "who, what, where")], 33: [("sker", "share, sharp, short"), ("hap", "hap")], 34: [("ne", "no, not, un-")],
+          35: [("form", "form"), ("sta", "stand, stant, sist"), ("gene", "nat, gener, kin")], 36: [("leg", "leg, lect"), ("ghend", "hend, hens"), ("port", "port, fare")],
+          38: [("spek", "spec, spect"), ("per", "peri, pert"), ("reg", "rect, reg, rule")], 40: [("sem", "simil, semble")]}
 # Collections (1 December 2026, Dante): sets of words that pull together things from several steps: wolf, wolves, knife,
 # knives; this, that, these, those. They stay out of the steps. Each hangs from the step where its last word becomes
 # readable (coverage.route_step), and the earlier steps that teach part of it link forward to it, because a teacher can
@@ -37,14 +38,14 @@ FAMILY = {9: [("skribh", "scribe, script")], 12: [("ar", "art, arm")], 13: [("st
 # Collections page (explorations.html). (href, name, what is in it, its step, the steps that link forward to it)
 COLLECTIONS = [
     ("lists/phonesthemes.html", "Phonesthemes", "Words that share a first cluster and a kind of meaning: <i>gl</i> in <i>glow</i>, <i>gleam</i>, <i>glitter</i>.", 6, []),
-    ("lists/say-pay-lay.html", "say, pay, lay", "<i>said</i>, <i>paid</i>, <i>laid</i>: three words that turn ay to ai before d.", 24, [11, 22]),
-    ("ablaut.html", "What&rsquo;s that ablaut?", "The vowel changes to mark time: <i>sing</i>, <i>sang</i>, <i>sung</i>; <i>drive</i>, <i>drove</i>, <i>driven</i>.", 27, [13, 17]),
-    ("fv.html", "From f to v", "<i>wolf</i>, <i>wolves</i>; <i>wife</i>, <i>wives</i>; <i>knife</i>, <i>knives</i>; <i>leaf</i>, <i>leaves</i>; <i>half</i>, <i>halves</i>.", 28, [13, 22, 27]),
-    ("people.html", "Wolf, woman, wife and werewolf", "Old English <i>man</i>, <i>wif</i> and <i>wer</i>, and the words they are still in.", 28, [13, 21]),
-    ("contractions.html", "Contractions", "Two words join: the vowel is squeezed out and the apostrophe takes its place.", 30, []),
-    ("lists/this-that-then.html", "this, that, these, those, then, there", "A closed set of words that point, all starting with th.", 31, [5, 9]),
-    ("surprising.html", "Surprising connections", "Words from one root that no longer look related.", 36, []),
-    ("french.html", "Spellings from French", "<i>chef</i>, <i>machine</i>; <i>unique</i>, <i>antique</i>; <i>ballet</i>, <i>bouquet</i>.", 41, [5]),
+    ("lists/say-pay-lay.html", "say, pay, lay", "<i>said</i>, <i>paid</i>, <i>laid</i>: three words that turn ay to ai before d.", 20, [11, 18]),
+    ("ablaut.html", "What’s that ablaut?", "The vowel changes to mark time: <i>sing</i>, <i>sang</i>, <i>sung</i>; <i>drive</i>, <i>drove</i>, <i>driven</i>.", 27, [13, 23]),
+    ("fv.html", "From f to v", "<i>wolf</i>, <i>wolves</i>; <i>wife</i>, <i>wives</i>; <i>knife</i>, <i>knives</i>; <i>leaf</i>, <i>leaves</i>; <i>half</i>, <i>halves</i>.", 24, [13, 18, 23]),
+    ("people.html", "Wolf, woman, wife and werewolf", "Old English <i>man</i>, <i>wif</i> and <i>wer</i>, and the words they are still in.", 24, [13, 17]),
+    ("contractions.html", "Contractions", "Two words join: the vowel is squeezed out and the apostrophe takes its place.", 31, []),
+    ("lists/this-that-then.html", "this, that, these, those, then, there", "A closed set of words that point, all starting with th.", 32, [5, 9]),
+    ("surprising.html", "Surprising connections", "Words from one root that no longer look related.", 38, []),
+    ("french.html", "Spellings from French", "<i>chef</i>, <i>machine</i>; <i>unique</i>, <i>antique</i>; <i>ballet</i>, <i>bouquet</i>.", 42, [5]),
 ]
 TOOLS = {5: [("teams.html", "Letter teams")], 11: [("teams.html", "Letter teams")]}     # not collections, but in the same column
 EXPLORE = {}
@@ -52,8 +53,8 @@ for _h, _n, _l, _at, _fwd in COLLECTIONS:
     EXPLORE.setdefault(_at, []).append((_h, _n))
     for _s in _fwd: EXPLORE.setdefault(_s, []).append((_h, f"{_n} (at step {_at})"))
 for _s, _v in TOOLS.items(): EXPLORE.setdefault(_s, []).extend(_v)
-NOTES = {9: [("silent-e.html", "Silent e")], 16: [("syllables.html", "Where a syllable swoop ends")]}
-SPELL = {1: "open-or-closed", 15: "the-e-drops", 31: "this-that-then"}       # a step whose list has a name of its own
+NOTES = {9: [("silent-e.html", "Silent e")], 26: [("syllables.html", "Where a syllable swoop ends")]}
+SPELL = {1: "open-or-closed", 15: "the-e-drops", 32: "this-that-then"}       # a step whose list has a name of its own
 COLS = [("Contrasts", False), ("Word study", False), ("Spelling", False), ("Family and matrix", False),
         ("Collections", False), ("Teaching notes", True)]
 
@@ -80,7 +81,7 @@ def _contrast(s, MORE, md):
 
 
 def matrix(STEPS, MORE, md, slugs, chapters):
-    """The lesson matrix for the path page: ABC and the 41 steps down the side, what goes with each across."""
+    """The lesson matrix for the path page: ABC and the 42 steps down the side, what goes with each across."""
     gap = '<span class="lm-gap t-only">to build</span>'
     def row(key, href, name, cells):
         tds = "".join(f'<td class="{"t-only" if t else ""}" data-col="{html.escape(c)}">{x or gap}</td>' for (c, t), x in zip(COLS, cells))
@@ -129,21 +130,21 @@ def start_band():
 
 # ------------------------------------------------------------------ the pages
 VOWELS = [   # (letter, short word, long word, what the letter does further along: (text, step))
-    ("a", "mad", "made", [("<i>ar</i> in <i>car</i>", 12), ("<i>ai</i> and <i>ay</i> in <i>rain</i>, <i>day</i>", 22), ("<i>aw</i> in <i>saw</i>", 25)]),
-    ("e", "them", "theme", [("<i>ee</i> in <i>see</i>", 11), ("<i>er</i> in <i>her</i>", 12), ("<i>ea</i> in <i>eat</i> and <i>head</i>", 24)]),
-    ("i", "dim", "dime", [("<i>igh</i> in <i>night</i>", 11), ("<i>ir</i> in <i>bird</i>", 12), ("<i>ie</i> in <i>pie</i>", 22)]),
-    ("o", "not", "note", [("<i>or</i> in <i>for</i>", 12), ("<i>oo</i> in <i>moon</i> and <i>book</i>", 24), ("<i>ou</i>, <i>ow</i>, <i>oi</i>, <i>oy</i>", 26)]),
-    ("u", "cub", "cube", [("<i>ur</i> in <i>turn</i>", 12), ("<i>ue</i> and <i>ew</i> in <i>blue</i>, <i>new</i>", 23)]),
-    ("y", "gym", "type", [("long <i>i</i> at the end of <i>my</i>", 3), ("<i>ay</i> in <i>day</i>", 11), ("long <i>e</i> at the end of <i>happy</i>", 32)]),
+    ("a", "mad", "made", [("<i>ar</i> in <i>car</i>", 12), ("<i>ai</i> and <i>ay</i> in <i>rain</i>, <i>day</i>", 18), ("<i>aw</i> in <i>saw</i>", 21)]),
+    ("e", "them", "theme", [("<i>ee</i> in <i>see</i>", 11), ("<i>er</i> in <i>her</i>", 12), ("<i>ea</i> in <i>eat</i> and <i>head</i>", 20)]),
+    ("i", "dim", "dime", [("<i>igh</i> in <i>night</i>", 11), ("<i>ir</i> in <i>bird</i>", 12), ("<i>ie</i> in <i>pie</i>", 18)]),
+    ("o", "not", "note", [("<i>or</i> in <i>for</i>", 12), ("<i>oo</i> in <i>moon</i> and <i>book</i>", 20), ("<i>ou</i>, <i>ow</i>, <i>oi</i>, <i>oy</i>", 22)]),
+    ("u", "cub", "cube", [("<i>ur</i> in <i>turn</i>", 12), ("<i>ue</i> and <i>ew</i> in <i>blue</i>, <i>new</i>", 19)]),
+    ("y", "gym", "type", [("long <i>i</i> at the end of <i>my</i>", 3), ("<i>ay</i> in <i>day</i>", 11), ("long <i>e</i> at the end of <i>happy</i>", 33)]),
 ]
 SOUNDS = [   # every vowel sound, with a key word and the step where its spelling arrives
     ("The short vowels", [("cat", 4), ("bed", 4), ("pig", 4), ("hot", 4), ("cup", 4)]),
     ("The long vowels", [("cake", 9), ("these", 9), ("time", 9), ("home", 9), ("cube", 9)]),
-    ("Two more from <i>oo</i>", [("moon", 23), ("book", 24)]),
-    ("The glides", [("cow", 26), ("coin", 26)]),
-    ("The <i>aw</i> sound", [("saw", 25)]),
+    ("Two more from <i>oo</i>", [("moon", 19), ("book", 20)]),
+    ("The glides", [("cow", 22), ("coin", 22)]),
+    ("The <i>aw</i> sound", [("saw", 21)]),
     ("With <i>r</i>", [("car", 12), ("for", 12), ("her", 12)]),
-    ("The schwa", [("about", 17)]),
+    ("The schwa", [("about", 27)]),
 ]
 PAIRS = [   # (unvoiced letter, word, voiced letter, word, note for teachers)
     ("p", "pat", "b", "bat", ""), ("t", "ten", "d", "den", ""), ("c, k", "cap", "g", "gap", ""),
@@ -243,7 +244,7 @@ def write(door_page, X):
 <li>The plural <i>s</i> is unvoiced in <i>cats</i> and voiced in <i>dogs</i>. It takes the voicing of the sound before it.</li>
 <li>The ending <i>-ed</i> does the same: unvoiced in <i>jumped</i>, voiced in <i>played</i> ({step(13)}).</li>
 <li><i>Knife</i> and <i>knives</i> swap an unvoiced sound for its voiced partner (<a href="fv.html">From f to v</a>).</li>
-<li><i>Thin</i> and <i>this</i> share a spelling across the pair ({step(31)}).</li>
+<li><i>Thin</i> and <i>this</i> share a spelling across the pair ({step(32)}).</li>
 </ul>
 <p class="lm-gap">Teaching notes for this page, on why to teach by contrast and how to vary it for different learners, are to write.</p>
 </div></section>""")
@@ -258,10 +259,10 @@ def write(door_page, X):
 <dl class="gd-dl"><dt>How to use it</dt><dd>{how}</dd><dt>Where you find it</dt><dd>{where}</dd></dl>
 <p><a class="btn" href="{href}">{go}</a></p>
 </div></section>"""
-    door_page("guide", "The tools along the path · Sounds and Words, Assembled",
+    door_page("guide", "The tools · Sounds and Words, Assembled",
               "An introduction to each tool that runs through the site: the word walk, spelling lists, family matrices, the dictionary of parts, the marks and the word studies.",
               f"""<section class="about"><div class="wrap">
-<h1>The tools along the path</h1>
+<h1>The tools</h1>
 <p class="lead t-only">Six tools turn up all along the path. Each is introduced here: what it is, how to use it, and where it lives.</p>
 </div></section>"""
               + sec("walk", "Word walk", "A word walk builds one word a mark at a time: letters, sounds, vowel marks, jobs, syllables, then parts.",

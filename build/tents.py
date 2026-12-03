@@ -68,7 +68,7 @@ ROOTS = [
 ]
 PROCESSES = [
     ("(e)", "Out with the old, in with the new", "Stand this over a silent e when a suffix starting with a vowel joins: the e drops and the new vowel does its job. creat(e) + ion, reduc(e) + ing.", "steps/15.html"),
-    ("y &rarr; i", "y turns to i", "Stand this over a y after a consonant when a suffix joins, except -ing. happ(y&rarr;i) + ly.", "steps/32.html"),
+    ("y &rarr; i", "y turns to i", "Stand this over a y after a consonant when a suffix joins, except -ing. happ(y&rarr;i) + ly.", "steps/33.html"),
     ("+ p, + t, + g&hellip;", "Double it", "Stand this at the seam when a short word with one short vowel and one consonant at the end meets a suffix that starts with a vowel. hop + p + ing.", "steps/14.html"),
     ("n &rarr; l, r, m", "The prefix changes", "Stand this over the last letter of in- or con- when it changes to match the root: in &rarr; il (illuminate), con &rarr; col (collect).", "roots/leg.html"),
 ]

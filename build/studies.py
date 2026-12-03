@@ -740,7 +740,7 @@ def educ_deck():
     D.slide("For teachers", f"""<h2 class="head">For teachers</h2>
 <p class="lede">Word sums: e + duc + ate &rarr; <i>educate</i>; e + duc + at(e) + ion &rarr; <i>education</i>; e + duc + at(e) + ion + al &rarr; <i>educational</i>; mis + e + duc + at(e) + ion &rarr; <i>miseducation</i>; pro + duce, pro + duct, re + duct + ion.</p>
 <p class="lede">The family follows the Indo-European Lexicon (deuk-), checked against Etymonline; <i>educate</i> is from Latin <i>&emacr;duc&amacr;re</i>, to bring up. The teacher&rsquo;s page is <a href="../roots/deuk.html">*deuk-</a>; the list to print is the <a href="../lists/family-deuk.html">*deuk- spelling list</a>.</p>
-<p class="lede">The words with marks are drawn in Legomorphic Notation; the marks are on the <a href="../notations.html">Notations</a> page.</p>""", cls="mid")
+<p class="lede">The words with marks are drawn in Legomorphic Notation; the marks are on the <a href="../notations.html">marks</a> page.</p>""", cls="mid")
     return D
 
 
@@ -867,7 +867,7 @@ def leg_deck():
     D.slide("For teachers", f"""<h2 class="head">For teachers</h2>
 <p class="lede">Word sums: col + lect &rarr; <i>collect</i>; se + lect &rarr; <i>select</i>; lect + ure &rarr; <i>lecture</i>; leg + end &rarr; <i>legend</i>; leg + ible &rarr; <i>legible</i>; lex + ic + on &rarr; <i>lexicon</i>; log + ic &rarr; <i>logic</i>; leg + o + morph + ic &rarr; <i>legomorphic</i>.</p>
 <p class="lede">The family follows Etymonline and the Indo-European Lexicon on <i>*leg-</i>, with Wiktionary on Greek <i>l&eacute;g&omacr;</i> and Latin <i>leg&omacr;</i>. The teacher&rsquo;s page is <a href="../roots/leg.html">*leg-</a>. Its section <a href="../roots/leg.html#lego-h">Leg&omacr; in Latin and in Greek</a> follows the verb through the poets, from a last breath to a name read on a tomb. The list to print is the <a href="../lists/family-leg.html">*leg- spelling list</a>.</p>
-<p class="lede">The words with marks are drawn in Legomorphic Notation; the marks are on the <a href="../notations.html">Notations</a> page.</p>""", cls="mid")
+<p class="lede">The words with marks are drawn in Legomorphic Notation; the marks are on the <a href="../notations.html">marks</a> page.</p>""", cls="mid")
     return D
 
 
@@ -1320,7 +1320,7 @@ def protect_deck():
     D.slide("For teachers", f"""<h2 class="head">For teachers</h2>
 <p class="lede">Word sums: pro + tect &rarr; <i>protect</i>; pro + tect + ed; pro + tect + ion; pro + tect + ive + ly; pro + tect + ive + ness; pro + tect + or; un + pro + tect + ed; over + pro + tect + ive; de + tect + ive; de + tect + ion; un + de + tect + ed.</p>
 <p class="lede">The root and its family follow the <a href="https://lrc.la.utexas.edu/lex/master/1879">Indo-European Lexicon, (s)teg-</a> and <a href="https://www.etymonline.com/word/*(s)teg-">Etymonline</a>. Latin&rsquo;s g before t: <a href="https://dcc.dickinson.edu/grammar/latin/phonetic-changes">Allen and Greenough, &sect;15.10</a>.</p>
-<p class="lede">The teacher&rsquo;s page is <a href="../roots/steg.html">*(s)teg-</a>; the list to print is the <a href="../lists/family-steg.html">*(s)teg- spelling list</a>. The marks are on the <a href="../notations.html">Notations</a> page.</p>""", cls="mid")
+<p class="lede">The teacher&rsquo;s page is <a href="../roots/steg.html">*(s)teg-</a>; the list to print is the <a href="../lists/family-steg.html">*(s)teg- spelling list</a>. The marks are on the <a href="../notations.html">marks</a> page.</p>""", cls="mid")
     return D
 
 
@@ -1801,7 +1801,7 @@ def hope_deck():
 
 
 def spek_deck():
-    """For learners, with step 36 and the *spek- family (29 November 2026, at Dante's request): species and special are one
+    """For learners, with step 38 and the *spek- family (29 November 2026, at Dante's request): species and special are one
     word and its describing form; the ci of special against the ci of specific; the base picks c or t; the spect words,
     with the s of expect taken up by the x; scope, spy and spice. The page for teachers is roots/spek.html."""
     D = Deck()
@@ -1925,7 +1925,7 @@ def spek_deck():
 
     D.slide("For teachers", """<h2 class="head">For teachers</h2>
 <p class="lede">The family, with a matrix for each spelling: <a href="../roots/spek.html">*spek-</a>. Its <a href="../lists/family-spek.html">spelling list</a>.</p>
-<p class="lede">The step: <a href="../steps/36.html">step 36</a>, where <i>ti</i> and <i>ci</i> spell one sound across a seam.</p>
+<p class="lede">The step: <a href="../steps/38.html">step 38</a>, where <i>ti</i> and <i>ci</i> spell one sound across a seam.</p>
 <p class="lede">Related studies: <a href="sign.html">Sign</a> and <a href="protect.html">Protect, part by part</a>.</p>""", cls="mid")
     return D
 

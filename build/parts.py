@@ -43,7 +43,7 @@ JOINS = [
     ("e-drop", "The e drops", "The base ends in a silent <i>e</i> and the ending starts with a vowel. The <i>e</i> drops, and its "
      "jobs pass to the ending&rsquo;s vowel.", "steps/15.html", "Step 15"),
     ("y-to-i", "y turns to i", "The base ends in a consonant and <i>y</i>. Before an ending the <i>y</i> is written <i>i</i>, "
-     "unless the ending starts with <i>i</i>.", "steps/32.html", "Step 32"),
+     "unless the ending starts with <i>i</i>.", "steps/33.html", "Step 33"),
     ("assim", "A prefix changes to match", "A Latin prefix takes the first letter of the root, or loses its own last letter. "
      "Etymonline gives these forms under each prefix. The doubled letter near the front of a word often marks this join.", None, None),
     ("e-added", "A silent e is added", "<i>Done</i> is do + n and <i>gone</i> is go + n. The <i>n</i> is the past participle ending, "

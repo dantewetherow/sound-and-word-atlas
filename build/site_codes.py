@@ -1,5 +1,5 @@
 """Marking codes for route words that had none in the deck tools, written for the site on 5 November 2026, for
-the hap family's page (roots/hap.html), added 9 November 2026, and for step 16's new words and contrasts, added
+the hap family's page (roots/hap.html), added 9 November 2026, and for step 26's new words and contrasts, added
 10 November 2026.
 
 Same code as legomorphic_words.py (see its docstring). Each line follows a word the tools already mark:
@@ -52,7 +52,7 @@ SITE_CODES = {
     "making": "c.m l.a | c.k + s.i k.ng ; vault 3>1", "having": "c.h s.a c.v + | s.i k.ng",
     "race": "c.r l.a c.c e> ; nudge 3>2", "racing": "c.r l.a | c.c + s.i k.ng ; vault 3>1 ; nudge 3>2",
     "ice": "l.i c.c e> ; nudge 2>1", "icy": "l.i | c.c + b.y ; vault 2>0 ; nudge 2>1 ; says 2 ee",
-    # step 16: open and closed in longer words (as over, open, pony; seven and lemon for a short first vowel)
+    # step 26: open and closed in longer words (as over, open, pony; seven and lemon for a short first vowel)
     "silent": "c.s l.i | c.l b.e c.nt ; schwa 3", "tiger": "c.t l.i | c.g r.er",
     "paper": "c.p l.a | c.p r.er",
     # music and basic are two parts, muse + ic and base + ic: the i took the dropped e's place, so it sends the vault (as making)
@@ -61,35 +61,35 @@ SITE_CODES = {
     # and tiger, silly as middle and sunny without the seam
     "robin": "c.r s.o c.b | s.i c.n", "robot": "c.r l.o | c.b s.o c.t",
     "river": "c.r s.i c.v | r.er", "silly": "c.s s.i x.ll | b.y ; bv 3>2 ; says 3 ee",
-    # step 19: consonant + le (as the table and bugle card, and little)
+    # step 29: consonant + le (as the table and bugle card, and little)
     "table": "c.t l.a | c.b le ; vault 3>1", "bugle": "c.b l.u | c.g le ; vault 3>1",
     "title": "c.t l.i | c.t le ; vault 3>1", "apple": "s.a x.pp | le ; bv 2>1", "middle": "c.m s.i x.dd | le ; bv 3>2",
-    # step 20: long before two consonants (as old, find)
+    # step 16: long before two consonants (as old, find)
     "cold": "c.c l.o c.ld", "most": "c.m l.o c.st", "child": "g.ch l.i c.ld", "wild": "c.w l.i c.ld",
-    # step 22: teams for the long vowels (as eat, say)
+    # step 18: teams for the long vowels (as eat, say)
     "rain": "c.r t.ai c.n", "paid": "c.p t.ai c.d", "boat": "c.b t.oa c.t", "pie": "c.p t.ie",
-    # step 23: the long u sound (as too, new, blue)
+    # step 19: the long u sound (as too, new, blue)
     "moon": "c.m t.oo c.n", "food": "c.f t.oo c.d", "grew": "c.gr t.ew", "true": "c.tr t.ue", "soup": "c.s t.ou c.p",
-    # step 24: a team's second sound, marked alike (as look, head)
+    # step 20: a team's second sound, marked alike (as look, head)
     "book": "c.b t.oo c.k ; says 1 ʊ", "bread": "c.br t.ea c.d ; cup 2",
-    # step 25 (as saw)
+    # step 21 (as saw)
     "law": "c.l t.aw",
-    # step 26 (as the coin card)
+    # step 22 (as the coin card)
     "coin": "c.c t.oi c.n", "point": "c.p t.oi c.nt", "boy": "c.b t.oy", "toy": "c.t t.oy",
-    # step 27: silent letters join their unit (as know, write, and going's ng)
+    # step 23: silent letters join their unit (as know, write, and going's ng)
     "knee": "k.kn t.ee", "wrong": "k.wr s.o k.ng", "lamb": "c.l s.a k.mb", "climb": "c.cl l.i k.mb",
-    # step 29: more r-controlled units (as the hair and hear card, before, are)
+    # step 25: more r-controlled units (as the hair and hear card, before, are)
     "hair": "c.h r.air", "hear": "c.h r.ear", "more": "c.m r.or e0", "care": "c.c r.ar e0",
-    # step 32: -y, -ly and y turns to i (as going's seam, funny, goes)
+    # step 33: -y, -ly and y turns to i (as going's seam, funny, goes)
     "sadly": "c.s s.a c.d + | c.l b.y ; says 4 ee", "slowly": "c.sl t.ow + | c.l b.y ; says 3 ee",
     "happily": "c.h s.a x.pp + | b.i + | c.l b.y ; bv 3>2 ; schwa 3 ; says 5 ee", "happier": "c.h s.a x.pp + | b.i + | r.er ; bv 3>2 ; says 3 ee",
     "tried": "c.tr l.i + e0 c.d", "carries": "c.c b.a x.rr | b.i + e0 c.s ; bv 3>2 ; says 3 ee",
-    # step 33: un- and re-, the seam before the root (as into; re- marked as be is)
+    # step 34: un- and re-, the seam before the root (as into; re- marked as be is)
     "undo": "s.u c.n + | c.d b.o ; says 3 oo", "untie": "s.u c.n + | c.t t.ie",
     "unhappy": "s.u c.n + | c.h s.a x.pp + | b.y ; bv 5>4 ; says 5 ee", "unlock": "s.u c.n + | c.l s.o k.ck",
     "redo": "c.r l.e + | c.d b.o ; says 3 oo", "replay": "c.r l.e + | c.pl t.ay",
     "refill": "c.r l.e + | c.f s.i k.ll", "reread": "c.r l.e + | c.r t.ea c.d",
-    # step 40: ph as a black bond bar (as kn); photo as pony
+    # step 41: ph as a black bond bar (as kn); photo as pony
     "photo": "k.ph l.o | c.t l.o", "phone": "k.ph l.o c.n e>", "graph": "c.gr s.a k.ph",
     "alphabet": "s.a c.l | k.ph b.a | c.b s.e c.t ; schwa 3",
     # the steps' contrasts, drawn on the step pages since 10 November 2026, each as the word named beside it
@@ -100,7 +100,7 @@ SITE_CODES = {
     "due": "c.d t.ue", "dew": "c.d t.ew",                         # as blue and new
     "snow": "c.sn t.ow",                                          # as the noun cards draw it
     "knot": "k.kn s.o c.t", "wrap": "k.wr s.a c.p", "rap": "c.r s.a c.p",   # as know and write; rap as not
-    # contrasts added to steps 4, 5, 9, 10 and 19 on 10 November 2026: closed words as not and bed, vaulted ones as make and page
+    # contrasts added to steps 4, 5, 9, 10 and 29 on 10 November 2026: closed words as not and bed, vaulted ones as make and page
     "sob": "c.s s.o c.b", "shed": "g.sh s.e c.d", "mad": "c.m s.a c.d", "dim": "c.d s.i c.m", "dime": "c.d l.i c.m e>",
     "cub": "c.c s.u c.b", "cube": "c.c l.u c.b e>", "cap": "c.c s.a c.p", "cape": "c.c l.a c.p e>",
     "rag": "c.r s.a c.g", "rage": "c.r l.a c.g e> ; nudge 3>2", "bubble": "c.b s.u x.bb | le ; bv 3>2",   # bubble as apple and middle
@@ -128,7 +128,7 @@ SITE_CODES = {
 
 # Rulings that change a word the deck tools (legomorphic_words.py, the card decks) still mark the old way. The site
 # takes these; the decks and printed cards keep their marks until they are rebuilt.
-# 10 November 2026, step 16: a long first vowel in a one-part word has its long mark and no vault, since no letter
+# 10 November 2026, step 26: a long first vowel in a one-part word has its long mark and no vault, since no letter
 # causes it (open, even, as tiger and paper above); today and around take the seam their word sum cards give them.
 SITE_RULED = {
     # a vowel unit saying one of its letters' short sounds carries the cup over that letter (13 November 2026)
@@ -239,7 +239,7 @@ CALLS = [
      "The seam splits what would otherwise read as sh and ph. The ar of hazard takes the r-controlled unit of car, "
      "though it spells the er sound: a unit's second sound is marked alike, as look's oo is."),
     ("gone", "a bare o and an e in a cone, as done",
-     "Gone has the short o of got for most speakers, and done has the u of up. Both are marked as borrowing vowels at step 21, "
+     "Gone has the short o of got for most speakers, and done has the u of up. Both are marked as borrowing vowels at step 17, "
      "since the e sends no vault. A short mark on gone's o would be the other reading."),
     ("produce, conduct (the *deuk- page), drafts", "two markings each: the verb with a bare first vowel, the noun with a marked one",
      "Stress falls on the root in the verb (proDUCE, conDUCT) and on the prefix in the noun (PROduce, CONduct). With no "
@@ -247,7 +247,7 @@ CALLS = [
      "a vault would name a cause the letters don't supply, and capitals show stress in captions. Some speakers say a short o, "
      "which would close the syllable instead (prod·uce). The ct of duct is one "
      "consonant cluster, as the nt of went."),
-    # step 16's new words and contrasts, 10 November 2026
+    # step 26's new words and contrasts, 10 November 2026
     ("robin", "a short o closed by b, and a short i in -in, with no vault",
      "As lemon and seven, and as the role cards draw robin. The i of -in is said lightly but still has the sound of "
      "the i in sit, so it takes a short mark, as in music and doing."),

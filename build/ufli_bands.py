@@ -65,7 +65,7 @@ BANDS = [
     (99, 118, "Prefixes and suffixes, doubling, the dropped e, y to i; more vowel spellings",
      "The seam at each join. The block box for doubling. Out with the old where the e drops. Y turns to i at the seam.",
      [("hopping", None), ("hoping", None), ("unhappy", None)],
-     "UFLI teaches these late and one rule at a time. The path reads common prefixes early and builds the joins at steps 14, 15, 32 and 33."),
+     "UFLI teaches these late and one rule at a time. The path reads common prefixes early and builds the joins at steps 14, 15, 33 and 34."),
     (119, 128, "-sion, -tion, -ture, -er, -or, -ist, -ness, -ment, -able, -ible; uni-, bi-, tri-",
      "The seam before the suffix, with the base whole: <i>act + ion</i>, <i>pict + ure</i>. The green bar of <i>ti</i> runs across the seam for the sound.",
      [("action", "s.a c.c | g.ti b.o c.n ; seam 2 ; schwa 3"), ("picture", None)],

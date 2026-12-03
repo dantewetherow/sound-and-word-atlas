@@ -534,7 +534,7 @@ HAP = {
         ("pairs", "Letter pairs the seam splits",
          ["Read these without the seam and they go wrong. In <i>mishap</i> the s and the h meet across the seam, so they "
           "don&rsquo;t spell <i>sh</i>: mis + hap, not mish + ap. In <i>haphazard</i> the p and the h meet the same way, so "
-          "they don&rsquo;t spell the sound of <i>ph</i> in <a href=\"../steps/40.html\"><i>phone</i></a>: hap + hazard. "
+          "they don&rsquo;t spell the sound of <i>ph</i> in <a href=\"../steps/41.html\"><i>phone</i></a>: hap + hazard. "
           "<i>Shepherd</i> (sheep + herd) and <i>uphill</i> work like this too."],
          [("mishap", "s + h, not sh"), ("haphazard", "p + h, not ph")]),
         ("meant", "What happy meant",
@@ -1880,7 +1880,7 @@ SKRIBH = {
                 "<b>describe</b> has a b. <b>description</b> has a p.",
                 "<b>manu + script</b>: written by hand."],
     "uc": "the family follows Etymonline (<i>script</i>), the Indo-European Lexicon and Merriam-Webster, read on 28 November 2026, and Watkins 2011, <i>skr&imacr;bh-</i>, checked on 30 November 2026. "
-          "Its words are placed on the steps where their patterns are taught (steps 6, 9, 13, 15, 19, 20, 33 and 36). Next: "
+          "Its words are placed on the steps where their patterns are taught (steps 6, 9, 13, 15, 16, 29, 34 and 38). Next: "
           "<i>ascribe</i>, where ad- loses its d, and <i>scrivener</i>.",
     "label": "Root family: *skribh-",
     "desc": "A family of scribe and script: the root *skribh-, to cut, and scribe, scribble, describe, prescribe, subscribe, transcribe, script, description, prescription, transcript, manuscript and the rest, with the b that becomes p before t, a matrix for each, and shrive.",
@@ -2333,7 +2333,7 @@ GNO = {
         ("kn", "know and cognition",
          ["<i>Know</i> comes from Old English <i>cnawan</i>, and through it from the root (Etymonline, <i>known</i>). <i>Cognition</i> "
           "comes from Latin <i>cognoscere</i>. The k of <i>know</i> stands where the g of <i>cognition</i> stands, before the n.",
-          "In <i>know</i> the k is silent and joins the n in one unit (<a href=\"../steps/27.html\">step 27</a>). Etymonline calls "
+          "In <i>know</i> the k is silent and joins the n in one unit (<a href=\"../steps/23.html\">step 23</a>). Etymonline calls "
           "the c of <i>acknowledge</i> unetymological. It suggests the c was kept to show the old sound of kn."],
          [("know", ""), ("acknowledge", "")]),
         ("could", "could: an l that was never said",
@@ -2732,7 +2732,7 @@ ROOTS = ROOTS + [HOPE]
 # ecstasy), III.3 (post), IV.3 (restore, store) and VIII (steer, starboard). The spellings as bases (stand, stat, stant,
 # stance, stitute, sist, stead) and the sums are ours. Latin stantem is the stem of stans, standing: our reading, from
 # the forms Watkins gives (stare, status), is that stant and stance are that stem with -ant and -ance; we keep stant and
-# stance whole as bases, so a learner sees one part, and note the -ant and -ance pairs of step 38.
+# stance whole as bases, so a learner sees one part, and note the -ant and -ance pairs of step 39.
 STA_ROADS = [
     ("Old English <i>standan</i>", "to stand", [("stand", "stand")]),
     ("Old English <i>stede</i>", "a place", [("stead", "stead")]),
@@ -2779,7 +2779,7 @@ STA_CLUSTERS = [
      ]},
     {"key": "stant", "label": "stant, stance", "spells": ["stant", "stance"], "head": "standing",
      "road": "Latin <i>st&amacr;re</i>, to stand, with its forms <i>stans</i>, <i>stantis</i>, standing (Watkins 2011)",
-     "note": "The same base with -ant or -ance, as on <a href=\"../steps/38.html\">step 38</a>: <i>distant</i> describes, <i>distance</i> names. "
+     "note": "The same base with -ant or -ance, as on <a href=\"../steps/39.html\">step 39</a>: <i>distant</i> describes, <i>distance</i> names. "
              "In <i>distant</i> and <i>distance</i> the prefix <i>dis-</i> lost its s before the s of the base: di(s).",
      "groups": [
          [("distant", ["di-", "stant"], "far away"),
@@ -3020,7 +3020,7 @@ PORT_CLUSTERS = [
     {"key": "port", "label": "port: carry", "spells": ["port"], "head": "to carry",
      "road": "Latin <i>port&amacr;re</i>, to carry (Watkins 2011)",
      "note": "To export is to carry out, to import is to carry in, and to transport is to carry across. "
-             "In <i>import</i> the prefix in- is spelled im- before the p, and in <i>support</i> sub- is spelled sup-, as on <a href=\"../steps/35.html\">step 35</a>.",
+             "In <i>import</i> the prefix in- is spelled im- before the p, and in <i>support</i> sub- is spelled sup-, as on <a href=\"../steps/36.html\">step 36</a>.",
      "groups": [
          [("export", ["ex-", "port"], "send goods out to another country"),
           ("import", ["im-", "port"], "bring goods in from another country"),
@@ -3242,7 +3242,7 @@ REG_CLUSTERS = [
     {"key": "rect", "label": "rect, reg", "spells": ["rect", "reg"], "head": "straight; to lead, to rule",
      "road": "Latin <i>regere</i>, to lead straight, guide, rule, and its past form <i>r&emacr;ctus</i>, straight (Watkins 2011)",
      "note": "To correct something is to make it straight. To direct is to point the way. "
-             "In <i>correct</i> the prefix con- is spelled cor- before the r, as on <a href=\"../steps/35.html\">step 35</a>.",
+             "In <i>correct</i> the prefix con- is spelled cor- before the r, as on <a href=\"../steps/36.html\">step 36</a>.",
      "groups": [
          [("correct", ["cor-", "rect"], "right, with no mistakes; to fix a mistake"),
           ("correction", ["cor-", "rect", "-ion"], "a change that fixes a mistake"),

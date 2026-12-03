@@ -44,7 +44,7 @@ def write(OUT, door_page, X):
 <section class="about" id="o"><div class="wrap">
 <h2>The o of wolf and woman</h2>
 <p>Both words are said with the vowel of <i>book</i>, and both spell it with a single o. Carney gives the reason: after w, an o was written to avoid a run of upright pen-strokes. His words are <i>wolf</i>, <i>wolverine</i>, <i>woman</i> and <i>worsted</i> (Carney 1994, p. 145).</p>
-<p class="sub t-only"><a href="steps/21.html">Step 21</a> has the same habit beside m, n and v: <i>come</i>, <i>some</i>, <i>done</i>.</p>
+<p class="sub t-only"><a href="steps/17.html">Step 17</a> has the same habit beside m, n and v: <i>come</i>, <i>some</i>, <i>done</i>.</p>
 </div></section>
 <section class="about" id="fv"><div class="wrap">
 <h2>One and more than one</h2>

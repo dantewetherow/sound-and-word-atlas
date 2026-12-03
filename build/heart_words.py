@@ -36,9 +36,9 @@ CODES = {
 GROUPS = [
     ("The heart goes away on the path", "These are regular once their step comes. A heart on them would teach that something regular is odd.", [
         ("ould, one spelling for three words (step 7)", ["could", "would", "should"], "Learn one and spell three."),
-        ("A long vowel before two consonants (step 20)", ["both", "almost"], "Like <i>most</i>, <i>old</i> and <i>find</i>."),
-        ("al for the vowel of <i>saw</i> (step 25)", ["talk", "walk"], "The l is silent and joins the vowel."),
-        ("An r-controlled unit (steps 12 and 29)", ["are", "were", "there", "where", "their", "your", "four", "fourth", "door", "floor", "poor", "learn", "earth", "early", "heart"],
+        ("A long vowel before two consonants (step 16)", ["both", "almost"], "Like <i>most</i>, <i>old</i> and <i>find</i>."),
+        ("al for the vowel of <i>saw</i> (step 21)", ["talk", "walk"], "The l is silent and joins the vowel."),
+        ("An r-controlled unit (steps 12 and 25)", ["are", "were", "there", "where", "their", "your", "four", "fourth", "door", "floor", "poor", "learn", "earth", "early", "heart"],
          "The unit spells the sound; several units spell more than one."),
         ("Parts that keep their spelling (seams)", ["into", "today", "nothing", "another", "toward"], "Each part is a word the learner knows."),
         ("Nothing irregular at all", ["very", "been"], "<i>Very</i> is closed, short e, then y. <i>Been</i> is a team, said with the vowel of <i>bin</i> in many places."),
@@ -46,13 +46,13 @@ GROUPS = [
     ("The heart part has a reason", "A word it comes from, a pattern with a history, or a letter doing a job for another letter.", [
         ("From a word the learner knows", ["said", "says", "does", "goes", "truth", "truly", "built"],
          "<i>Say</i>, <i>do</i>, <i>go</i>, <i>true</i>, <i>build</i>: the spelling keeps the word, and the sound moves."),
-        ("o for the vowel of <i>up</i>, beside m, n, v and th (step 21)", ["son", "won", "month", "Monday", "among", "above", "mother", "brother", "other", "come", "some", "done", "love"],
+        ("o for the vowel of <i>up</i>, beside m, n, v and th (step 17)", ["son", "won", "month", "Monday", "among", "above", "mother", "brother", "other", "come", "some", "done", "love"],
          "Old handwriting ran u into m, n and v, so scribes wrote o (Carney 1994: 69). One pattern, not thirteen hearts."),
-        ("o for the vowel of <i>moon</i>, and a after w (step 21)", ["to", "do", "who", "whom", "whose", "move", "two", "was", "what", "want"],
+        ("o for the vowel of <i>moon</i>, and a after w (step 17)", ["to", "do", "who", "whom", "whose", "move", "two", "was", "what", "want"],
          "<i>Two</i> keeps the w that <i>twin</i>, <i>twelve</i> and <i>twenty</i> say."),
-        ("gu keeps g hard (step 28)", ["guess", "guest", "guide", "guy"],
+        ("gu keeps g hard (step 24)", ["guess", "guest", "guide", "guy"],
          "Without the u, <i>gide</i> would read as <i>jide</i>: g before e, i or y is often soft (step 10). The bond bar shows the u working with the g. Before a, o or u the g is hard anyway, so <i>guard</i> doesn&rsquo;t need its u; it came with the word from French."),
-        ("A team spelling another of its sounds (step 24)", ["friend", "young", "touch"], "The bar stays: the spelling is the unit. Where the unit spells the short sound of one of its letters, that letter has the cup. Examples are the e of <i>friend</i> and the u of <i>young</i> and <i>touch</i>."),
+        ("A team spelling another of its sounds (step 20)", ["friend", "young", "touch"], "The bar stays: the spelling is the unit. Where the unit spells the short sound of one of its letters, that letter has the cup. Examples are the e of <i>friend</i> and the u of <i>young</i> and <i>touch</i>."),
     ]),
     ("By heart", "The heart is honest here. A story helps the word stick, but it won&rsquo;t help a learner read the next one.", [
         ("A letter spelling another letter&rsquo;s sound", ["of", "busy", "build", "pretty", "any", "many", "women", "woman", "minute", "sure"],
@@ -60,7 +60,7 @@ GROUPS = [
         ("One and once", ["one", "once"], "<i>Alone</i> and <i>only</i> keep the old sound of <i>one</i>: <i>all one</i>, <i>one-ly</i>."),
         ("A silent letter", ["hour", "honest", "honour", "answer", "Wednesday"],
          "The h of <i>hour</i> and <i>honest</i> is silent. It joins the vowel after it under one bar. An h is a breath shaped like the vowel that follows it, and here it is not said at all. <i>Answer</i> is Old English <i>andswaru</i>: <i>and-</i>, against, with the root of <i>swear</i> (Watkins 2011, <i>swer-</i>1). <i>Wednesday</i> is Woden&rsquo;s day (Watkins 2011, <i>wet-</i>1)."),
-        ("ough and augh", ["laugh", "enough", "tough", "rough", "through"], "Learned by family: <i>tough</i>, <i>rough</i>, <i>enough</i> rhyme. Step 28 shows the gh that spells /f/; the vowels still have to be learned."),
+        ("ough and augh", ["laugh", "enough", "tough", "rough", "through"], "Learned by family: <i>tough</i>, <i>rough</i>, <i>enough</i> rhyme. Step 24 shows the gh that spells /f/; the vowels still have to be learned."),
         ("Others", ["eye", "people", "again", "against", "because", "about", "always"], "<i>Again</i>, <i>about</i> and <i>always</i> start with a weak a; past it, they are regular. <i>People</i> keeps an o that <i>popular</i> says."),
     ]),
 ]
