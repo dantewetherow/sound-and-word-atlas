@@ -609,6 +609,11 @@ definitions.write(OUT, page, header, footer, svg_of, KEY, LW)
 for f in (HERE / "fonts").iterdir():
     shutil.copy(f, OUT / "fonts" / f.name)
 
+# Every family page goes on the site map (3 December 2026): 13 of 28 were missing, because the list in doors.py was kept by hand.
+import roots as _roots_for_map
+for _R in _roots_for_map.ROOTS:
+    if not any(_p[0] == f"roots/{_R['slug']}.html" for _p in doors.PAGES):
+        doors.PAGES.append((f"roots/{_R['slug']}.html", "parts", html.unescape(f"{_R['root']}: {_R['gloss']}"), html.unescape(_R["desc"])))
 PAGES = doors.tree(STEPS, plain)
 DOLCH_ALL = json.loads((HERE / "data" / "dolch.json").read_text(encoding="utf-8"))
 ELP_ALL = json.loads((HERE / "data" / "elp_hfw.json").read_text(encoding="utf-8"))
