@@ -253,7 +253,7 @@ LEG_DEBATED = {"lead": DEBATED_LEAD, "clusters": [
      "road": "Latin <i>l&emacr;x</i>, law; <i>l&emacr;gis</i>, of law, as in <i>l&emacr;gis l&amacr;tor</i>, a proposer of a law (Merriam-Webster, <i>legislator</i>)",
      "why": "Watkins gives this branch as possible only, with a question mark on law as a &lsquo;collection of rules&rsquo;. "
             "He also names a possible but uncertain link to another root, <i>*legh-</i>, to lie, to lay. On that reading, law is what is laid down, the source of English <i>law</i>. Etymonline gives <i>l&emacr;x</i> only as perhaps from "
-            "<i>*leg-</i>.",
+            "<i>*leg-</i>. De Vaan (2008, p. 337) also reads law as a collection of rules, and calls it uncertain whether the word goes back before Latin and its neighbours.",
      "groups": [
          [("legal", ["leg", "-al"], "to do with the law"), ("illegal", ["il-", "leg", "-al"], "against the law"),
           ("legitimate", None, "allowed by law", "leg")],
@@ -1203,7 +1203,7 @@ PER = {
     "h1_s": "*per- means &lsquo;try&rsquo; or &lsquo;risk&rsquo;",
     "lead": "A Proto-Indo-European root meaning to try, to risk. Latin has <i>exper&imacr;r&imacr;</i>, to try, to learn by trying, "
             "and <i>per&imacr;culum</i>, a trial, a danger. Greek has <i>peira</i>, a trial. Old English has <i>f&aelig;r</i>, danger, "
-            "the source of <i>fear</i> (Watkins 2011). Two words in the family, <i>experiment</i> and <i>experience</i>, have the same "
+            "the source of <i>fear</i> (Watkins 2011). De Vaan (2008, p. 446) reads the Latin words differently: he puts <i>exper&imacr;r&imacr;</i> and <i>per&imacr;culum</i> with <i>pari&omacr;</i>, to give birth, under a root meaning to provide. Two words in the family, <i>experiment</i> and <i>experience</i>, have the same "
             "letters up to the i and different sounds for the e. This page explains both.",
     "watkins": "per-4",
     "cite": "Forms and meanings in the headings: Watkins 2011, <i>per-</i>3, except where another source is named.",
@@ -1552,7 +1552,7 @@ import cognate
 FORM_ROADS = [("Latin <i>forma</i>, through Old French <i>forme</i>", "form, shape, appearance", [("form", "form")])]
 FORM_CLUSTERS = [
     {"key": "form", "label": "form", "spells": ["form"], "head": "a shape",
-     "road": "Latin <i>forma</i>, form, shape, through Old French <i>forme</i> (Etymonline, <i>form</i>). The verb <i>inform</i> is from Latin <i>inf&omacr;rm&amacr;re</i>, to shape, through Old French <i>enformer</i> (Dictionary.com, <i>inform</i>)",
+     "road": "Latin <i>forma</i>, form, shape, through Old French <i>forme</i> (Etymonline, <i>form</i>). De Vaan (2008, p. 233) calls its origin uncertain: perhaps from an older <i>*morma</i>, perhaps borrowed, like Greek <i>morph&emacr;</i>, from a third language. The verb <i>inform</i> is from Latin <i>inf&omacr;rm&amacr;re</i>, to shape, through Old French <i>enformer</i> (Dictionary.com, <i>inform</i>)",
      "note": "The part is form every time. Before -al, -ation and -ity, the beat moves off it (FOR-mal, for-MA-tion, for-MAL-i-ty), "
              "and its or goes weak, but the spelling holds.",
      "groups": [
@@ -1825,7 +1825,7 @@ SKRIBH = {
     "slug": "skribh", "root": "*skribh-", "gloss": "to cut, to separate, to sift", "kind": "a root family",
     "h1_s": "*skribh- means &lsquo;to cut&rsquo;",
     "lead": "A Proto-Indo-European root meaning to cut, separate, sift. Watkins 2011 gives it as an extension of <i>*sker-</i>, to cut. "
-            "Latin <i>scr&imacr;bere</i> meant to scratch, to incise, to write (Watkins 2011). In English the verbs keep scribe, and the nouns take script, from the past form <i>scr&imacr;ptus</i>. "
+            "Latin <i>scr&imacr;bere</i> meant to scratch, to incise, to write (Watkins 2011). De Vaan (2008, p. 546) gives its oldest sense as to carve, and a Latvian relative, <i>skr&imacr;p&amacr;t</i>, to scratch, to scribble, to write down. In English the verbs keep scribe, and the nouns take script, from the past form <i>scr&imacr;ptus</i>. "
             "<i>Scribble</i> came from Medieval Latin <i>scr&imacr;bill&amacr;re</i> (Merriam-Webster). Etymonline: &ldquo;the original notion is of carving "
             "marks in stone, wood, etc.&rdquo;",
     "watkins": "skr&imacr;bh-",
@@ -2238,7 +2238,7 @@ GNO_CLUSTERS = [
      ]},
     {"key": "note", "label": "note", "spells": ["note", "not"], "head": "a mark",
      "road": "Latin <i>nota</i>, a mark, note, sign. Watkins (2011, <i>gn&omacr;-</i>) says it is &ldquo;traditionally but improbably&rdquo; "
-             "referred to the root. The Indo-European Lexicon lists it there.",
+             "referred to the root. The Indo-European Lexicon lists it there. De Vaan (2008, p. 414) is firmer: <i>nota</i> cannot come from the root for know.",
      "note": "These words are on this page because they are often given as members of the family. The evidence for that is weak.",
      "groups": [
          [("note", ["note"], "a short written message"), ("notes", ["note", "-s"], "short written messages"),
@@ -2472,7 +2472,8 @@ SKEI = {
          [("conscience", "con + sci + ence"), ("conscious", "con + sci + ous")]),
         ("know", "Knowing as separating",
          ["Watkins (2011, <i>skei-</i>) traces Latin <i>sc&imacr;re</i>, to know, to the sense &lsquo;to separate one thing from another&rsquo;, "
-          "&lsquo;discern&rsquo;. Our reading: to know a thing, in this sense, is to tell it apart from other things.",
+          "&lsquo;discern&rsquo;. De Vaan (2008, p. 545) agrees in substance: <i>sc&imacr;re</i> belongs to a root meaning to cut, to incise, if to know grew out of to distinguish. "
+          "Our reading: to know a thing, in this sense, is to tell it apart from other things.",
           "A word sum does something like that to a word. It cuts the word at its seams and names each part. See "
           "<a href=\"../art-and-science.html\">The art and science of legomorphics</a>."], []),
         ("scissors", "Looks related, but isn&rsquo;t: scissors",
@@ -3086,7 +3087,9 @@ PORT = {
         ("three", "One spelling, three Latin words",
          ["Watkins (2011) lists three Latin words from the root, all spelled port in English. "
           "They are <i>port&amacr;re</i>, to carry, <i>portus</i>, a harbour (first a passage), and <i>porta</i>, a gate. So <i>export</i> is carry out, a <i>port</i> is a harbour, "
-          "and a <i>portal</i> is a gate. The meaning of port in a word comes from the word, not from the spelling."],
+          "and a <i>portal</i> is a gate. The meaning of port in a word comes from the word, not from the spelling.",
+          "De Vaan (2008, p. 482) explains all three as crossing. <i>Porta</i> is what is crossed, <i>portus</i> a crossing, kin to English <i>ford</i> and Norse <i>fjord</i>. "
+          "He takes <i>port&amacr;re</i>, to carry, from a word for a passage: to carry is to bring across."],
          [("export", "ex + port"), ("portal", "port + al")]),
     ],
     "students": ["port", "export", "import", "report", "support", "transport"],
@@ -3550,7 +3553,7 @@ OINO_CLUSTERS = [
           ("anywhere", ["any", "where"], "in any place")],
      ]},
     {"key": "uni", "label": "un, uni", "spells": ["uni", "un"], "head": "one",
-     "road": "Latin <i>&umacr;nus</i>, one (Watkins 2011)",
+     "road": "Latin <i>&umacr;nus</i>, one (Watkins 2011), written <i>oino</i> in Old Latin (de Vaan 2008, p. 642)",
      "note": "Latin&rsquo;s word for one. A union makes one out of many; a uniform is one form for everyone.",
      "groups": [
          [("union", ["un", "-ion"], "a joining into one; a group joined for a purpose"),
@@ -3666,7 +3669,7 @@ NE_CLUSTERS = [
      "groups": [
          [("nay", None, "no: Old Norse <i>nei</i>", ""),
           ("deny", None, "say that something is not true: Latin <i>neg&amacr;re</i>", ""),
-          ("nil", None, "nothing, zero: Latin <i>nihil</i>", ""),
+          ("nil", None, "nothing, zero: Latin <i>nihil</i>, from <i>ne h&imacr;lum</i>, not a bit (de Vaan 2008, p. 285)", ""),
           ("annul", None, "cancel, make as if it never was: Latin <i>n&umacr;llus</i>", ""),
           ("nice", None, "pleasant, kind: Latin, from <i>ne-</i>, not", "")],
      ]},
@@ -3694,6 +3697,11 @@ NE = {
           "So the un- of <i>unkind</i> and the in- of <i>incorrect</i> are the same root as <i>no</i> and <i>not</i>. "
           "Only the Latin <i>in-</i> that means not is this root; the <i>in-</i> of <i>inform</i>, into, is a different one."],
          [("unkind", "un + kind"), ("incorrect", "in + cor + rect")]),
+        ("one", "Not one: no meets one",
+         ["Latin built two of its words for not with the word for one. De Vaan (2008, p. 403) takes <i>n&omacr;n</i>, not, from <i>*ne oinom</i>, not one. "
+          "He takes <i>n&umacr;llus</i>, none, from <i>ne</i> + a small form of <i>oinos</i>, the old spelling of <i>&umacr;nus</i> (p. 642). "
+          "English did the same with its own words: <i>none</i> is not one. So this family and <a href=\"oino.html\">*oi-no-</a> meet twice."],
+         [("none", ""), ("null", "")]),
     ],
     "students": ["no", "not", "never", "nothing", "nobody", "unkind"],
     "s_lead": "These words come from an old root that means <i>not</i>.",
@@ -3811,6 +3819,13 @@ for _ks, _e in [("the this that these those then than there thus they them their
 ROOT_SRC.setdefault("kind", W("gena-"))
 PART_SRC.setdefault("sup-", "upo"); PART_SRC.setdefault("cor-", "kom")
 
+
+# De Vaan (2008), read 3 December 2026 from the copy Dante attached: one source line per family, with pages.
+DE_VAAN_SRC = {'leg': 'pp. 332, 337: <i>leg&omacr;</i>, to gather, to read; <i>l&emacr;x</i>, law, perhaps a collection of rules', 'deuk': 'p. 181: <i>d&umacr;c&omacr;</i>, from a root meaning to draw', 'sem': 'p. 564: <i>similis</i> and <i>simul</i>, with Gothic <i>simle</i>, once', 'med': 'pp. 368, 384: <i>medeor</i>, to heal, from to measure; <i>modus</i>', 'leuk': 'p. 355: <i>l&umacr;x</i>, light', 'per': 'p. 446: <i>exper&imacr;r&imacr;</i> and <i>per&imacr;culum</i> with <i>pari&omacr;</i>, under a root meaning to provide', 'steg': 'p. 608: <i>teg&omacr;</i>, to cover, and <i>toga</i>', 'aug': 'p. 61: <i>auge&omacr;</i>, to increase', 'skribh': 'p. 546: <i>scr&imacr;b&omacr;</i>, first to carve', 'spek': 'p. 578: <i>speci&omacr;</i>, to see', 'ghend': 'p. 487: <i>prehend&omacr;</i>, from <i>prae</i> + a root meaning to grab', 'gno': 'pp. 267, 413, 414: <i>gn&amacr;rus</i>, <i>n&omacr;sc&omacr;</i>; <i>nota</i> not from the root', 'skei': 'p. 545: <i>sci&omacr;</i>, to know, from a root meaning to cut, incise', 'ar': 'pp. 55, 56, 434, 519, 524: <i>ars</i>, <i>artus</i>, <i>ord&omacr;</i>, <i>reor</i>, <i>r&imacr;tus</i>', 'sta': 'p. 589: <i>st&omacr;</i>, to stand', 'gene': 'pp. 260, 400: <i>gign&omacr;</i>, <i>n&amacr;scor</i>', 'form': 'p. 233: <i>forma</i>, origin uncertain', 'port': 'p. 482: <i>porta</i>, <i>portus</i>, <i>port&omacr;</i>: crossed, a crossing', 'sker': 'pp. 94, 158: <i>car&omacr;</i>; <i>curtus</i>, cut off, kin to Old High German <i>sceran</i>', 'reg': 'pp. 517, 522: <i>reg&omacr;</i>, to stretch, direct; <i>r&emacr;x</i>, king', 'oino': 'p. 642: <i>&umacr;nus</i>, Old Latin <i>oino</i>; <i>uncia</i>; <i>n&umacr;llus</i>', 'ne': 'pp. 285, 403, 642: <i>n&omacr;n</i> from not one; <i>nihil</i> from not a bit; <i>n&umacr;llus</i>', 'kwo': 'p. 507: <i>qu&imacr;</i>, <i>quae</i>, <i>quod</i>', 'sign': 'p. 555: <i>sequor</i>, to follow'}
+for _R in ROOTS:
+    if _R["slug"] in DE_VAAN_SRC:
+        _t = ('Michiel de Vaan, <i>Etymological Dictionary of Latin and the other Italic Languages</i> (Brill, 2008)' + ", " + DE_VAAN_SRC[_R["slug"]], "")
+        if _t not in _R["sources"]: _R["sources"] = list(_R["sources"]) + [_t]
 
 # The OED's free factsheets (2 December 2026). Dante asked to source the site from the OED; until his account is set up,
 # each family's words were checked against the factsheet every OED entry shows without a subscription: how the word came
