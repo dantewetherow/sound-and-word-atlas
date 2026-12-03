@@ -639,7 +639,7 @@
    "n": 23,
    "title": "More teams with a second sound",
    "band": "More units",
-   "words_md": "ou: *young, touch, country, cousin*; ie: *field, piece, chief, thief, believe*; ei: *either, neither, ceiling, receive*; contrast *sound/young, out/touch, pie/piece, tie/thief*",
+   "words_md": "ou: *young, touch, country, cousin*; ie: *field, piece, chief, thief, believe*; ei: *either, neither, ceiling, receive*; ey at the end: *key, hockey, valley, turkey, money, monkey*; contrast *sound/young, out/touch, pie/piece, tie/thief, they/key*",
    "marks": "none: the cup over the *u* of *young* and *touch*, as over the *e* of *head*",
    "kernel_md": "none",
    "carney": "pages not yet checked",
@@ -656,9 +656,15 @@
     "either",
     "neither",
     "ceiling",
-    "receive"
+    "receive",
+    "key",
+    "hockey",
+    "valley",
+    "turkey",
+    "money",
+    "monkey"
    ],
-   "contrast_md": "*sound/young, out/touch, pie/piece, tie/thief*"
+   "contrast_md": "*sound/young, out/touch, pie/piece, tie/thief, they/key*"
   },
   {
    "n": 24,

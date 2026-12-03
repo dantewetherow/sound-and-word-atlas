@@ -344,15 +344,16 @@ L.append(S(22, "The sound of <b>ouch</b> is spelled <b>ou</b> or <b>ow</b>; the 
     ["<i>Down</i> and <i>town</i> have ow inside a word; the inside-and-end tendency is a help, not a rule (Carney, pp. 169, 202).",
      "The check ends with <i>grow</i>, where ow spells the long o."]))
 
-L.append(S(23, "Some teams spell a second sound. <b>ou</b> spells the u of <i>up</i> in <b>young</b>. <b>ie</b> and <b>ei</b> spell long e in <b>field</b> and <b>either</b>.",
+L.append(S(23, "Some teams spell a second sound. <b>ou</b> spells the u of <i>up</i> in <b>young</b>. <b>ie</b>, <b>ei</b> and a final <b>ey</b> spell long e in <b>field</b>, <b>either</b> and <b>key</b>.",
     [("young", "", "The pup is young."), ("touch", "", "Do not touch the stove."), ("country", "", "Canada is a big country."), ("field", "", "We ran in the field."),
-     ("piece", "", "Have a piece of pie."), ("chief", "", "The fire chief came."), ("either", "", "Pick either one."), ("ceiling", "", "Look up at the ceiling.")],
+     ("piece", "", "Have a piece of pie."), ("chief", "", "The fire chief came."), ("either", "", "Pick either one."), ("ceiling", "", "Look up at the ceiling."), ("key", "", "The key is on the hook."), ("hockey", "", "We play hockey.")],
     ("The same team, two sounds.", [("out", "out", ""), ("touch", "touch", ""), ("pie", "pie", ""), ("piece", "piece", "")]),
-    ["y + ou + ng", "t + ou + ch", "f + ie + ld", "ch + ie + f", "p + ie + ce", "ei + th + er"],
+    ["y + ou + ng", "t + ou + ch", "f + ie + ld", "ch + ie + f", "p + ie + ce", "k + ey"],
     [("The pup is", "young or long", "."), ("We ran in the", "field or filled", "."), ("Have a", "piece or peace", "of pie."), ("Do not", "touch or teach", "it.")],
     [("th + ie + f", "thief"), ("c + ou + s + i + n", "cousin"), ("n + ei + th + er", "neither"), ("v + ie + w", "view")],
     ["Each of these teams has a commoner sound: <i>ou</i> in <i>out</i>, <i>ie</i> in <i>pie</i>. Try the common sound first, then the second.",
      "After c, long e is spelled ei: <i>ceiling</i>, <i>receive</i>.",
+     "At the end of a word ey spells long e: <i>key</i>, <i>hockey</i>, <i>money</i>. In <i>they</i> it spells long a (step 18).",
      "The check ends with <i>view</i>, where ie and w together spell the sound of <i>you</i>. Learn it as a word."],
     more_links=[("Step 20", "steps/20.html", "a team&rsquo;s second sound")]))
 

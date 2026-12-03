@@ -1561,7 +1561,7 @@
 "least": "c.l t.ea c.st",
 "leave": "c.l t.ea c.v e0",
 "lectured": "c.l s.e c.c | g.tu r.re c.d ; seam 3 ; seam 5",
-"lecturers": "c.l s.e c.ct + | r.ur + | r.er + c.s",
+"lecturers": "c.l s.e c.c | g.tu c.r + r.er + c.s ; seam 3",
 "lectures": "c.l s.e c.c | g.tu r.re + c.s ; seam 3",
 "led": "c.l s.e c.d",
 "ledge": "c.l s.e x.dg e0 ; bv 3>2 ; nudge 3>2",

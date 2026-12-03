@@ -94,7 +94,7 @@ CHECKPOINTS = [
 # Words placed on a step by hand (3 December 2026): the four steps added that day teach a second sound or a blend that the
 # unit tables above give to an earlier step (ou, ie, or after w), so their words are listed.
 PLACED = {}
-for _n, _ws in ((23, "young touch country cousin field piece chief thief believe either neither ceiling receive"),
+for _n, _ws in ((23, "young touch country cousin field piece chief thief believe either neither ceiling receive key hockey valley turkey money monkey donkey honey"),
                 (25, "hour honest answer island sword whole"),
                 (27, "work word world worth worm worse war warm ward deer cheer steer board roar soar"),
                 (31, "every different family interest camera several chocolate village message cabbage certain mountain captain"),

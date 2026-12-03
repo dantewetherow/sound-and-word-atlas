@@ -203,7 +203,7 @@ DATA = {
         [(None, "zoy", "oy at the end", "zoy, rhymes with boy"), (None, "ploud", "ou inside", "ploud, rhymes with cloud")]),
     "step-23": ("Is the second sound spelled with its team: ou in <i>young</i>, ie in <i>field</i>, ei after c?", "the team kept",
         ["young", "field", "piece"],
-        [("shield", "Hold up the shield.", "ie"), ("brief", "A brief note.", "ie"), ("couple", "A couple of days.", "ou"), ("receive", "You will receive a card.", "ei after c")],
+        [("shield", "Hold up the shield.", "ie"), ("brief", "A brief note.", "ie"), ("valley", "The valley is green.", "ey at the end"), ("receive", "You will receive a card.", "ei after c")],
         [("soup", "The soup is hot.", "ou for the vowel of <i>moon</i>")],
         MID, []),
     "step-24": ("Are kn, wr and mb spelled with their silent letter, and the g of <i>sign</i> kept in its family?", "the silent letter",
