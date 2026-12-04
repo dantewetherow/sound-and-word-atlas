@@ -21,6 +21,17 @@ import doors
 # root. Data matched from Watkins 2011 for words on the site only (build/data/watkins_roots.json).
 _WR = json.loads((pathlib.Path(__file__).resolve().parent / "data" / "watkins_roots.json").read_text(encoding="utf-8"))["words"]
 AHD_WORD = "https://ahdictionary.com/word/search.html?q="
+def beats_heard(word, ours):
+    """The beat counts a word is said with: ours, and any other count the CMU Pronouncing Dictionary lists for it (every in
+    two beats or three; actual in two or three). Try it accepts a learner's swoops at any of them (3 December 2026)."""
+    out = {ours}
+    try:
+        import auto_mark
+        for pron in auto_mark.CMU.get(word.lower(), []): out.add(sum(1 for ph in pron if ph.rstrip("012") in auto_mark.VOWEL_PH))
+    except Exception: pass
+    return sorted(out)
+
+
 def root_of(w):
     """[{r, m, u, f}] for a word on the site with a known root, else None."""
     rs = _WR.get(w.lower())
@@ -463,7 +474,7 @@ def facts(LW, word):
     if len(out["parts"]) == len(words): out["parts"] = [word]     # no seams: the word is one part (Santa Claus too)
     if len(words) == 1:      # Try it: the marks letter by letter, for a learner's attempt to sit beside
         COL = {"vowel": "v", "team": "t"}
-        out["try"] = {"L": "".join(L), "sy": [a for a, b in p["syllables"]][1:],
+        out["try"] = {"L": "".join(L), "sy": [a for a, b in p["syllables"]][1:], "bt": beats_heard(word, len(p["syllables"])),
                       "d": [[m["cols"][0], m["cols"][-1], 1 if m.get("color") == "vowel" else 0] for m in p["marks"] if m["type"] == "dot"],
                       "b": [[m["from"], m["to"], COL.get(m.get("color"), "c")] for m in p["marks"] if m["type"] == "blendbar"],
                       "sh": [m["col"] for m in p["marks"] if m["type"] == "breve"], "lg": [m["col"] for m in p["marks"] if m["type"] == "macron"],
@@ -1015,7 +1026,25 @@ WALK_JS = r"""<script>(() => {
     if (ks.includes('vault') || ks.includes('box')) ks.splice(Math.max(ks.indexOf('vault'), ks.indexOf('box')) + 1, 0, 'bv');
     ks = ks.filter(k => k !== 'bv' || mine.bv || showing); if (!ks.length) return '';
     const say_ = c => ks.map(k => c[k] + ' ' + NAME[k][c[k] === 1 ? 2 : 3]).join(', ');
-    return 'Yours: ' + say_(mine) + '.' + (showing ? '<br>Ours: ' + say_(site) + '.' : '');
+    return 'Yours: ' + say_(mine) + '.' + (showing ? '<br>Ours: ' + say_(site) + '.' + sylls_ok() : '');
+  }
+  // The learner's syllables against ours (3 December 2026, Dante): the same breaks match; other breaks count too when the
+  // number of beats is one the word is said with, the swoops cover the word, each holds a vowel letter, and no unit is
+  // split (a doubled consonant may be: hap + py). T.bt lists the beat counts heard for the word (every: 2 or 3).
+  function sylls_ok() {
+    const sw = [...Y.swoop].sort((p, q) => p[0] - q[0]), n = T.L.length;
+    if (!sw.length) return '';
+    const ours = [0, ...T.sy].map((a, i, s) => [a, i + 1 < s.length ? s[i + 1] - 1 : n - 1]);
+    if (sw.length === ours.length && sw.every((s, i) => s[0] === ours[i][0] && s[1] === ours[i][1])) return '<br>Your syllables match ours.';
+    let at = 0;
+    for (const [a, b] of sw) { if (a !== at || b < a) return ''; at = b + 1; }
+    if (at !== n) return '';
+    if (!sw.every(([a, b]) => /[aeiouy]/.test(T.L.slice(a, b + 1)))) return '';
+    const whole = ([p, q]) => (q === p + 1 && T.L[p] === T.L[q] && !/[aeiouy]/.test(T.L[p])) || sw.some(([a, b]) => a <= p && q <= b);
+    if (!T.d.every(whole) || !T.b.every(whole)) return '';
+    if (sw.length === ours.length) return '<br>Your syllables work too: the same beats, a vowel in each.';
+    if ((T.bt || []).includes(sw.length)) return '<br>Your syllables work too: some people say it in ' + sw.length + ' beats.';
+    return '';
   }
   // a tap or a swipe on the stage, read for the mark that's picked
   const span = (a, b, list) => list.filter(([p, q]) => !(q < a || p > b));
