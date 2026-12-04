@@ -1619,3 +1619,9 @@ details.ppart .psaid-fig figcaption { font-size: 0.85rem; color: var(--soft); }
 .partcol { display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .parteg { display: flex; flex-wrap: wrap; gap: 2px 14px; justify-content: center; max-width: 30ch; padding-top: 4px; border-top: 1px solid var(--line); }
 .parteg figure.word { margin: 0; }
+
+/* the order switch on each group of the Parts dictionary (3 December 2026) */
+.psort { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 6px 0 2px; font-size: 0.9rem; color: var(--soft); }
+.psort button { font: inherit; padding: 3px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); cursor: pointer; }
+.psort button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.psort button:focus-visible { outline: 2px solid var(--modal); outline-offset: 2px; }

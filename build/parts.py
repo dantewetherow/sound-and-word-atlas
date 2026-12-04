@@ -427,7 +427,7 @@ def write(OUT, door_page, X):
             import matrix
             m = matrix.build(k, [(w, words[w]["parts"]) for w, _ in ws], label=k)
             if m: mtx = '<button type="button" class="mx-open">Show the matrix</button>' + m.replace('<div class="mtx"', '<div class="mtx" hidden', 1)
-        return (f'<details class="ppart" id="{pid(k)}" data-k="{html.escape(bare(k))}" data-words="{html.escape(" ".join(w for w, _ in ws))}">'
+        return (f'<details class="ppart" id="{pid(k)}" data-k="{html.escape(bare(k))}" data-n="{len(ws)}" data-words="{html.escape(" ".join(w for w, _ in ws))}">'
                 f'<summary><b>{html.escape(k)}</b>{f"<span class=pm>{mean}</span>" if mean else ""}<span class="pcnt">{n} {"word" if n == 1 else "words"}</span></summary>{lesson}'
                 f'{mtx}{said(k) if e["kind"] in ("pre", "suf") else ""}<ul class="pwords">{"".join(word_li(w, k) for w, _ in ws)}</ul>{stacks}{src}</details>')
 
@@ -436,11 +436,17 @@ def write(OUT, door_page, X):
               ("base", "Bases", "A word, or a part that carries the main meaning, that other parts join.")]
     secs = []
     for kind, head, sub in groups:
+        # (3 December 2026, Dante) each group can be put in either order with a switch. Prefixes and suffixes start with
+        # the most-used first; roots and bases start A to Z, since most of them have one to three words and the count
+        # says little. The order chosen is kept for the viewer in their browser.
+        az = kind in ("root", "base")
         ks = sorted((k for k, e in index.items() if e["kind"] == kind and not (kind == "base" and len(e["words"]) < 2 and k not in on_steps)),
-                    key=lambda k: (-len(index[k]["words"]), bare(k)))
+                    key=(lambda k: bare(k).lower()) if az else (lambda k: (-len(index[k]["words"]), bare(k))))
         if not ks: continue
+        switch = (f'<p class="psort" data-g="{kind}" hidden>Order: <button type="button" data-o="n" aria-pressed="{"false" if az else "true"}">Most words first</button>'
+                  f'<button type="button" data-o="az" aria-pressed="{"true" if az else "false"}">A to Z</button></p>')
         secs.append(f'<section class="about pgroup" id="g-{kind}" aria-labelledby="g-{kind}-h"><div class="wrap">'
-                    f'<h2 id="g-{kind}-h">{head}</h2><p class="sub t-only">{sub}</p><div class="plist">{"".join(card(k) for k in ks)}</div></div></section>')
+                    f'<h2 id="g-{kind}-h">{head}</h2><p class="sub t-only">{sub}</p>{switch}<div class="plist">{"".join(card(k) for k in ks)}</div></div></section>')
     jcards = []
     for jid, head, what, u, ulabel in JOINS:
         ws = sorted(joined[jid])
@@ -514,6 +520,23 @@ def write(OUT, door_page, X):
 
 
 PARTS_JS = """<script>(() => {
+  // the order switch on each group: most words first, or A to Z. The choice is remembered in this browser.
+  document.querySelectorAll('.psort').forEach(p => {
+    const list = p.parentElement.querySelector('.plist'), key = 'parts-order-' + p.dataset.g; if (!list) return;
+    p.hidden = false;
+    const set = (o, keep) => {
+      const ds = [...list.children];
+      ds.sort((a, b) => (o === 'az' ? 0 : (+b.dataset.n) - (+a.dataset.n)) || a.dataset.k.toLowerCase().localeCompare(b.dataset.k.toLowerCase()));
+      ds.forEach(d => list.appendChild(d));
+      p.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.o === o ? 'true' : 'false'));
+      if (keep) { try { localStorage.setItem(key, o); } catch (e) {} }
+    };
+    p.addEventListener('click', e => { const b = e.target.closest('button'); if (b) set(b.dataset.o, true); });
+    let saved = null; try { saved = localStorage.getItem(key); } catch (e) {}
+    if (saved === 'az' || saved === 'n') set(saved, false);
+  });
+})();</script>
+<script>(() => {
   const f = document.querySelector('.pfilter'); if (!f) return;
   const q = f.querySelector('input'), count = f.querySelector('.pcount'), parts = [...document.querySelectorAll('details.ppart')];
   f.hidden = false; f.addEventListener('submit', e => e.preventDefault());
