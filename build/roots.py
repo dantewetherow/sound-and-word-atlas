@@ -2723,6 +2723,91 @@ HOPE = {
 }
 ROOTS = ROOTS + [HOPE]
 
+# ------------------------------------------------------------------ code
+# Made 4 December 2026, when Dante asked whether there was a flow for code. A base family, as hope is. The history is
+# from Etymonline (code, codicil) and Merriam-Webster (code, decode, encode, codify), all read that day. Etymonline
+# reports de Vaan's Proto-Italic and Indo-European forms; de Vaan himself was not read, and Watkins 2011 has no root for
+# code in our list, so the page says who says what and claims no more. Recode was left out: no entry for it was checked.
+CODE = {
+    "slug": "code", "root": "code", "gloss": "a set of laws; a set of signs", "kind": "a base family",
+    "h1_s": "code: tree trunk, book, laws, signs",
+    "lead": "A set of laws, and later a set of signs that stand for something else. English took <i>code</i> from French about 1300, "
+            "for a book of laws. The French word came from Latin <i>codex</i>, earlier <i>caudex</i>: a tree trunk, then a book made of "
+            "wooden tablets (Etymonline). The sense of a cipher or set of signals is from 1808, and the computer sense from 1946. "
+            "Every word in the family is built on the one base, <b>code</b>. Whether its silent e stays depends on what comes next.",
+    "drawn": ("code", "code, marked: the e reaches back over the d to the o"),
+    "sources": [("Etymonline: <i>code</i> (n.) and (v.)", "https://www.etymonline.com/word/Code"),
+                ("Etymonline: <i>codicil</i>", "https://www.etymonline.com/word/codicil"),
+                ("Merriam-Webster, <i>code</i>: with <i>coder</i>, <i>codable</i> and <i>codeless</i>", "https://www.merriam-webster.com/dictionary/Coder"),
+                ("Merriam-Webster, <i>decode</i>: first known use 1896", "https://www.merriam-webster.com/dictionary/decode"),
+                ("Merriam-Webster, <i>encode</i>: first known use about 1919", "https://www.merriam-webster.com/dictionary/Encoders"),
+                ("Merriam-Webster, <i>codify</i>: code + -ify, 1825", "https://www.merriam-webster.com/dictionary/codify")],
+    "flow_sub": "Every word in the family on one base. Tap parts to build a word, or tap a word to light its path. Before a vowel the e drops, shown as cod(e).",
+    "spell_h": "One base: the e stays or goes",
+    "spell_sub": "The e of <b>code</b> reaches back over the d and makes the o say its name (<a href=\"../steps/09.html\">step 9</a>). "
+                 "Before an ending that starts with a vowel, the e drops and the ending&rsquo;s vowel takes over its job (<a href=\"../steps/15.html\">step 15</a>). "
+                 "Before an ending that starts with a consonant, the e stays. A prefix changes nothing: de + code, en + code.",
+    "spell_drawn": [("coding", "cod(e) + ing: the i reaches back"), ("codes", "code + s: the e stays"),
+                    ("decoder", "de + cod(e) + er")],
+    "fam_sub": "Each word with its parts and what it means, grouped by what is joined to <i>code</i>.",
+    "branches": [
+        ("On its own", "<b>code</b>: the silent e marks the o as long.", [
+            ("code", ["code"], "code", "a set of laws or rules; a set of signs that stand for letters, words or instructions; to put into such signs"),
+        ]),
+        ("Before a vowel", "<b>cod(e)</b>: the e drops, and the vowel of the ending reaches back to the o.", [
+            ("coding", ["cod(e)", "ing"], "code", "putting into code; writing instructions for a computer"),
+            ("coded", ["cod(e)", "ed"], "code", "put into code"),
+            ("coder", ["cod(e)", "er"], "code", "one who codes"),
+            ("codable", ["cod(e)", "able"], "code", "able to be coded (Merriam-Webster)"),
+            ("codify", ["cod(e)", "ify"], "code", "to set rules or laws in order, as one body"),
+        ]),
+        ("Before a consonant", "<b>code</b>: the ending can&rsquo;t reach back, so the e stays and keeps its job.", [
+            ("codes", ["code", "s"], "code", "more than one code; puts into code"),
+            ("codeless", ["code", "less"], "code", "without a code (Merriam-Webster)"),
+        ]),
+        ("After a prefix", "<b>de-</b> undoes it and <b>en-</b> puts into it. The base keeps its spelling.", [
+            ("decode", ["de", "code"], "code", "to turn a coded message back into plain words; to work out what written signs stand for"),
+            ("decodes", ["de", "code", "s"], "code", "turns back from code"),
+            ("decoded", ["de", "cod(e)", "ed"], "code", "turned back from code"),
+            ("decoding", ["de", "cod(e)", "ing"], "code", "turning back from code"),
+            ("decoder", ["de", "cod(e)", "er"], "code", "one who decodes, or a thing that does"),
+            ("encode", ["en", "code"], "code", "to put into code"),
+            ("encoded", ["en", "cod(e)", "ed"], "code", "put into code"),
+            ("encoding", ["en", "cod(e)", "ing"], "code", "putting into code"),
+            ("encoder", ["en", "cod(e)", "er"], "code", "one who encodes, or a thing that does"),
+        ]),
+    ],
+    "extra": [
+        ("codex", "Codex and codicil",
+         ["Two words came straight from the Latin and are not built on the English base. A <i>codex</i> is an old book in "
+          "manuscript. A <i>codicil</i> is a writing added to a will, from Latin <i>codicillus</i>, a small writing tablet "
+          "(Etymonline). They show the older spelling of the family: <b>cod</b> with no e, and in <i>codicil</i> a short o."],
+         []),
+        ("codify", "Codify: the o can be short",
+         ["Merriam-Webster gives <i>codify</i> two ways, first with the short o of <i>cod</i> and then with the long o of "
+          "<i>code</i>. The spelling is the same either way: cod(e) + ify. It is drawn here without marks until one "
+          "way of saying it is chosen."],
+         []),
+        ("pie", "Before Latin",
+         ["Etymonline reports the reconstruction of Michiel de Vaan: Latin <i>caudex</i> from Proto-Italic <i>*kaud-ek-</i>, "
+          "from an Indo-European root <i>*kehu-d-</i>, &ldquo;cleaved, separate&rdquo;. A tree trunk is wood that has been split. "
+          "De Vaan&rsquo;s own dictionary was not read for this page. Watkins 2011 gives no root for <i>code</i> in the list this "
+          "site uses, so the family is drawn on the English base."],
+         []),
+    ],
+    "students": ["code", "coding", "codes", "decode"],
+    "s_lead": "These words come from <b>code</b>. A code is a set of signs.",
+    "s_pair": [("coding", "The e is gone."), ("codes", "The e stays.")],
+    "s_paras": ["<b>cod(e) + ing</b>: the i does the e&rsquo;s job.",
+                "<b>code + s</b>: the s can&rsquo;t do it, so the e stays.",
+                "<b>de + code</b>: to decode is to work out the signs."],
+    "uc": "made 4 December 2026. The history is from Etymonline and Merriam-Webster. The Indo-European root is de Vaan&rsquo;s, "
+          "as Etymonline reports it, and has not been checked in his dictionary or in the Oxford English Dictionary.",
+    "label": "Base family: code",
+    "desc": "The base code and its family: codes, coded, coding, coder, decode, decoder, encode and codify, and why the e stays in some and goes in others.",
+}
+ROOTS = ROOTS + [CODE]
+
 
 # ------------------------------------------------------------------ *sta-: to stand (2 December 2026)
 # Dante asked for a flow for stand under *sta-. Watkins 1985, sta-, read that day, is the source for every group: II.1

@@ -26,7 +26,7 @@ STUDY = {"C": [("studies/voice.html", "Voiced and unvoiced")],
          39: [("studies/form.html", "Form")],
          40: [("studies/leg.html", "Legend")],
          42: [("studies/spek.html", "A special species"), ("studies/per.html", "Experiment")]}
-FAMILY = {9: [("skribh", "scribe, script")], 12: [("ar", "art, arm")], 13: [("steg", "tect")], 15: [("deuk", "duce, duct"), ("med", "mod, med"), ("hope", "hope")],
+FAMILY = {9: [("skribh", "scribe, script")], 12: [("ar", "art, arm")], 13: [("steg", "tect")], 15: [("deuk", "duce, duct"), ("med", "mod, med"), ("hope", "hope"), ("code", "code")],
           19: [("leuk", "lumin, luc")], 21: [("aug", "author")], 24: [("sign", "sign"), ("gno", "know, cogn")], 25: [("skei", "sci")], 29: [("human", "human")],
           33: [("oino", "one, any, uni")], 35: [("to", "the, this, then"), ("kwo", "who, what, where")], 36: [("sker", "share, sharp, short"), ("hap", "hap")], 37: [("ne", "no, not, un-")],
           39: [("form", "form"), ("sta", "stand, stant, sist"), ("gene", "nat, gener, kin")], 40: [("leg", "leg, lect"), ("ghend", "hend, hens"), ("port", "port, fare")],
