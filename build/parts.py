@@ -232,14 +232,35 @@ def collect(X):
                 elif i == 0 and p in PREFIXES and len(pieces) > 1 and key_of(pieces[1]) not in SUFFIXES: out.append(p + "-")
                 else: out.append(p)
             add(w, out, js)
+    # A sum read from a word's marks agrees with the sums written by hand (4 December 2026, Dante: two ex- boxes in the
+    # -ment flow, two -o- in leg's). experimenter read from its marks gave ex + peri, but experiment is written
+    # ex- + peri; legomorphics gave leg + o, but legomorphic is leg + -o. Where a hand-written sum has the same two
+    # neighbours with a hyphen on one, the read sum takes the hyphen, so both words use one box.
+    pairs = {(key_of(a), key_of(b)) for e in words.values() for a, b in zip(e["parts"], e["parts"][1:])}
+    def agree(parts):
+        out = list(parts)
+        for i, p in enumerate(out):
+            if "-" in p or not key_of(p).isalpha(): continue
+            for v in ([p + "-"] if i < len(out) - 1 else []) + (["-" + p] if i > 0 else []):
+                if (i + 1 < len(out) and (key_of(v), key_of(out[i + 1])) in pairs) or (i > 0 and (key_of(out[i - 1]), key_of(v)) in pairs):
+                    out[i] = v; break
+        return out
+    # and a plural, an -ed or an -ing form of a hand-written word takes that word's sum with the ending added
+    # (legislatures is legislature's sum and -s), so it can't be cut a second way
+    import matrix
+    inflected = {}
+    for w0, e0 in list(words.items()):
+        for f, ps in matrix.forms(w0, list(e0["parts"])): inflected.setdefault(f, ps)
     for w in sorted(LW.W):
         if w in words or w in X["SC"].UNMARKED or " " in w or "-" in w or "'" in w: continue
         try: pieces = walk.facts(LW, w)["parts"]
         except Exception: continue
+        if w in inflected: add(w, list(inflected[w])); continue
         if len(pieces) < 2: continue
         ke = known | {x.lower() for x in X.get("auto_codes", {})}
         parts, js = from_seams(w, pieces, known, ke)
         parts = fix_long(w, parts, LW, ke)
+        parts = agree(parts)
         add(w, parts, js)
     return words, means, root_means
 
