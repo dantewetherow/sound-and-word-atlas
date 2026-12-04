@@ -344,11 +344,32 @@ def slot(word):
     """Letter spacing as a share of the letter size: wider where the word has an m or a w, which are wide letters."""
     return 0.76 if any(ch in word for ch in "mw") else 0.67
 
+FOCUS = {}      # word -> (first letter, last letter): draw the marks of that stretch only, the rest in plain letters
+
+
+def _focus(p, a, b):
+    """A copy of a parsed word with only one stretch marked (3 December 2026): an affix stands out from an unmarked base.
+    A unit that straddles the edge comes whole (the ti of act + ion). The seam at the edge of the stretch is kept."""
+    import copy
+    p = copy.deepcopy(p)
+    for u in p["units"]:
+        if u["cols"][0] <= b and u["cols"][-1] >= a: a, b = min(a, u["cols"][0]), max(b, u["cols"][-1])
+    for i, L in enumerate(p["letters"]):
+        if not a <= i <= b: L["type"] = "consonant"
+    def inside(m):
+        if m["type"] == "seam": return m["after"] in (a - 1, b)
+        pos = list(m.get("cols", [])) + [m[k] for k in ("col", "from", "to") if k in m]
+        return bool(pos) and all(a <= c <= b for c in pos)
+    p["marks"] = [m for m in p["marks"] if inside(m)]
+    return p
+
+
 def svg_word(word, F=80.0, x0=0.0, cls=True):
     """(markup, width, height) for one marked word. Layers carry classes nz1..nz9 so a strip can bring them in in order:
     1 circles, 2 circle colours, 3 swoops, 4 bond bars, 5 letters, 6 short and long marks, 7 boxes, 8 cones, vaults and nudges, 9 seams.
     With classes on, the word also carries a band (class wt) that stands in for its letters while only its sounds show."""
     p = parse(word)
+    if word in FOCUS: p = _focus(p, *FOCUS[word])
     S, M, G = slot(word) * F, 0.30 * F, 0.22 * F
     B, H = 1.44 * F, HEIGHT * F
     seams = sorted(m["after"] for m in p["marks"] if m["type"] == "seam")

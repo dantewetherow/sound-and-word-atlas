@@ -46,8 +46,8 @@ PAGES = [
     ("tools.html", None, "The path", "The site as nine chapters, from the first sound to words built from parts, with the teachers' shelf."),
     ("progressions.html", "progressions", "Steps", "The legomorphic path through English spelling: the steps in their bands."),
     ("guide.html", None, "The tools", "An introduction to each tool that runs through the site: the word walk, spelling, matrices, the parts dictionary, the marks and word studies."),
-    ("vowels.html", "progressions", "The vowels", "B of ABC: a, e, i, o, u and y, short against long, and every vowel sound with the step where its spelling arrives."),
-    ("contrasts.html", "progressions", "Consonant contrasts", "C of ABC: voiced against unvoiced, stop against flow, and where each consonant is made in the mouth."),
+    ("vowels.html", "progressions", "The vowels", "Page 2 of ABC: a, e, i, o, u and y, short against long, and every vowel sound with the step where its spelling arrives."),
+    ("contrasts.html", "progressions", "Consonant contrasts", "Page 3 of ABC: voiced against unvoiced, stop against flow, and where each consonant is made in the mouth."),
     ("letters.html", "progressions", "Letters, names and sounds", "Before step 1: the alphabet in the song's units, as tiles to turn over, with a sound circle under each letter."),
     ("teams.html", "progressions", "Letter teams", "The common digraphs and trigraphs in their colours, each with a key word, and a drill."),
     ("word-drill.html", "progressions", "Word drill", "Each step's words and contrasts as a drill, easiest first: marked, plain, or plain with the marks a tap away."),
@@ -539,6 +539,7 @@ CHAPTERS = [(1, "ABC", "before step 1: the alphabet, the vowels, the consonant c
             (8, "Families", "steps 33 to 38", (33, 38)),
             (9, "Words built from parts", "steps 39 to 47", (39, 47))]
 CHAPTER = {n: name for n, name, _, _ in CHAPTERS}
+CH_LETTER = {n: "ABCDEFGHIJKLMNOP"[n - 1] for n, _, _, _ in CHAPTERS}    # chapters are lettered, steps numbered (3 December 2026): no "chapter 3, step 5"
 
 
 def chapter_of(step): return next(n for n, _, _, r in CHAPTERS if r and r[0] <= step <= r[1])
@@ -764,7 +765,7 @@ def chapter_strip(p, pages, up):
         i = PATH.index(p); c = chap(p)
         back = f'<a class="cb" href="{up}{PATH[i - 1]}">&larr; {name(PATH[i - 1])}</a>' if i else '<span class="cb"></span>'
         nxt = f'<a class="cn" href="{up}{PATH[i + 1]}">{name(PATH[i + 1])} &rarr;</a>' if i + 1 < len(PATH) else f'<a class="cn" href="{up}teachers.html">For teachers &rarr;</a>'
-        mid = (f'<a class="cc" href="{up}tools.html#ch-{c}">Chapter {c} &middot; {CHAPTER[c]}</a>' if c
+        mid = (f'<a class="cc" href="{up}tools.html#ch-{c}">Chapter {CH_LETTER[c]} &middot; {CHAPTER[c]}</a>' if c
                else f'<a class="cc" href="{up}tools.html">Start here</a>')
         return f'<nav class="chap" aria-label="Where this page sits"><div class="wrap">{back}{mid}{nxt}</div></nav>'
     j = JUMPS.get(p) or (("derivations.html") if p.startswith("roots/") else None)
@@ -772,9 +773,9 @@ def chapter_strip(p, pages, up):
     if isinstance(j, int):
         c = chapter_of(j)
         return (f'<nav class="chap jump" aria-label="Where this page sits"><div class="wrap"><a class="cb" href="{up}steps/{j:02d}.html">&larr; Back to step {j}</a>'
-                f'<a class="cc" href="{up}tools.html#ch-{c}">A jump-off from chapter {c} &middot; {CHAPTER[c]}</a><span class="cn"></span></div></nav>')
+                f'<a class="cc" href="{up}tools.html#ch-{c}">A jump-off from chapter {CH_LETTER[c]} &middot; {CHAPTER[c]}</a><span class="cn"></span></div></nav>')
     c = chap(j)
-    mid = f'<a class="cc" href="{up}tools.html#ch-{c}">Part of chapter {c} &middot; {CHAPTER[c]}</a>' if c else '<span class="cc"></span>'
+    mid = f'<a class="cc" href="{up}tools.html#ch-{c}">Part of chapter {CH_LETTER[c]} &middot; {CHAPTER[c]}</a>' if c else '<span class="cc"></span>'
     return (f'<nav class="chap jump" aria-label="Where this page sits"><div class="wrap"><a class="cb" href="{up}{j}">&larr; Back to {name(j)}</a>'
             f'{mid}<span class="cn"></span></div></nav>')
 

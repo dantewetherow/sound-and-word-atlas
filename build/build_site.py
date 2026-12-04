@@ -141,6 +141,18 @@ def coloured(word, code=None):
     cls = {"vowel": "v", "team": "g", "consonant": ""}
     return '<span class="cw">' + "".join(f'<span class="{cls[l["type"]]}">{html.escape(l["ch"])}</span>' if cls[l["type"]] else html.escape(l["ch"]) for l in letters) + "</span>"
 
+def sample_cell(w, k, F=30):
+    """A sample word under an affix on a step (3 December 2026): only the affix is marked, so it stands out from a plain
+    base. The word can still be tapped and walked whole."""
+    bare = k.strip("-")
+    span = (0, len(bare) - 1) if k.endswith("-") and w.startswith(bare) else (len(w) - len(bare), len(w) - 1) if k.startswith("-") and w.endswith(bare) else None
+    if span: LW.FOCUS[w] = span
+    try: pic = svg_of(w, F, label=f"{w}, with {k} marked")
+    finally: LW.FOCUS.pop(w, None)
+    return (f'<figure class="word" data-walk="{doors.word_id(w)}" data-w="{html.escape(w)}" tabindex="0" role="button" '
+            f'aria-label="Walk the word {html.escape(w)}">{pic}</figure>')
+
+
 def word_cells(group, F, seen=None):
     """The figures for a group of words. With seen (the page's words so far), a word's first figure on the page gets
     an id, so a search can land on it (doors.word_id)."""
@@ -334,11 +346,11 @@ for i, s in enumerate(STEPS):
             inside = SC.PART_WORD.get(k)
             if inside: mean += f", in {inside}"
             eg = [w for w in SC.PART_SAMPLES.get(k, []) if w in LW.W and w not in SC.UNMARKED]      # sample words, base a word alone
-            egs = f'<div class="parteg">{"".join(word_cells(eg, 30))}</div>' if eg else ""
+            egs = f'<div class="parteg">{"".join(sample_cell(w, k) for w in eg)}</div>' if eg else ""
             figs.append(f'<div class="partcol"><figure class="word partfig">{svg_of(inside or k.strip("-"), 58, SC.PART_CODES[k], f"{k}, marked")}'
                         f'<figcaption><a href="../parts.html#{PT.pid(k)}"><b>{html.escape(k)}</b></a>{" " + html.escape(mean) if mean else ""}</figcaption></figure>{egs}</div>')
         cells.append('<div class="group partset">' + "".join(figs) + "</div>")
-        cells.append(f'<p class="set-why t-only">{md(s["parts_why"])} Each is marked as it&rsquo;s said on its own; inside a word many are said weakly. The small words under a part have a base that is a word alone, or close to one.</p>')
+        cells.append(f'<p class="set-why t-only">{md(s["parts_why"])} Each is marked as it&rsquo;s said on its own; inside a word many are said weakly. In the small words only the part is marked. The base is left plain; it is a word alone, or close to one.</p>')
     notes = []
     marks = s["marks"].strip()
     notes.append(f'<div class="note"><h2>New marks</h2><p>{new_marks(marks)}</p></div>')

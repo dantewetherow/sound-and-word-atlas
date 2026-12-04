@@ -1387,7 +1387,10 @@ html[data-view="student"] .cx .cgroup, html[data-view="student"] .cx .pcard, htm
 .lm-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
 .lm { border-collapse: collapse; width: 100%; min-width: 860px; font-size: 0.93rem; line-height: 1.4; }
 .lm th, .lm td { padding: 9px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
-.lm thead th { font-weight: 500; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--soft); background: var(--card); position: sticky; top: 0; }
+.lm thead th { font-weight: 500; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--soft); background: var(--card); position: sticky; top: 0; z-index: 2; box-shadow: 0 1px 0 var(--line); }
+/* the matrix scrolls inside its own box, so its header row stays in view as the lessons scroll (3 December 2026) */
+.lm-scroll:has(> table.lm) { max-height: calc(100vh - 150px); overflow: auto; }
+.lm thead th:first-child { left: 0; z-index: 3; }
 .lm tbody th[scope="row"] { position: sticky; left: 0; background: var(--card); min-width: 13.5em; max-width: 16em; font-weight: 300; border-right: 1px solid var(--line); z-index: 1; }
 .lm tbody th[scope="row"] a { display: grid; grid-template-columns: 1.9em 1fr; gap: 6px; text-decoration: none; color: var(--ink); min-height: 32px; align-items: start; }
 .lm tbody th[scope="row"] a:hover span { text-decoration: underline; }
