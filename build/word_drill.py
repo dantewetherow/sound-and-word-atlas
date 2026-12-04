@@ -70,8 +70,8 @@ def write(door_page, X):
     D = data()
     chips = "".join(f'<button type="button" class="wd-chip" id="step-{d["n"]}" data-n="{d["n"]}" aria-pressed="false" title="{html.escape(d["t"])}">'
                     f'<b>{d["n"]}</b><span>{html.escape(d["t"])}</span></button>' for d in D)
-    seg = lambda key, label, opts: (f'<div class="seg" role="radiogroup" aria-label="{label}">' + "".join(
-        f'<button type="button" role="radio" aria-checked="false" data-{key}="{v}">{t}</button>' for v, t in opts) + "</div>")
+    seg = lambda key, label, opts: (f'<div class="wd-opt"><span class="wd-lab" aria-hidden="true">{label}</span><div class="seg" role="radiogroup" aria-label="{label}">' + "".join(
+        f'<button type="button" role="radio" aria-checked="false" data-{key}="{v}">{t}</button>' for v, t in opts) + "</div></div>")
     inner = f"""<section class="hero"><div class="wrap">
 <p class="eyebrow t-only"><a href="progressions.html">Steps</a> &middot; Word drill</p>
 <h1>Word drill</h1>

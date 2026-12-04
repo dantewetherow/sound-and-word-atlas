@@ -37,8 +37,8 @@ def write(door_page, X):
     D = data()
     chips = "".join(f'<button type="button" class="ld-chip{" ld-v" if d["v"] else ""}" data-l="{d["l"]}" aria-pressed="false" '
                     f'aria-label="{d["l"].upper()}">{d["l"].upper()}{d["l"]}</button>' for d in D)
-    seg = lambda key, label, opts: (f'<div class="seg" role="radiogroup" aria-label="{label}">' + "".join(
-        f'<button type="button" role="radio" aria-checked="false" data-{key}="{v}">{t}</button>' for v, t in opts) + "</div>")
+    seg = lambda key, label, opts: (f'<div class="wd-opt"><span class="wd-lab" aria-hidden="true">{label}</span><div class="seg" role="radiogroup" aria-label="{label}">' + "".join(
+        f'<button type="button" role="radio" aria-checked="false" data-{key}="{v}">{t}</button>' for v, t in opts) + "</div></div>")
     by_step = {}
     for d in D: by_step.setdefault(d["n"], []).append(d["l"])
     order_list = "".join(f"<li>Step {n}: {', '.join(ls)}</li>" for n, ls in sorted(by_step.items()))
