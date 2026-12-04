@@ -383,6 +383,33 @@ def write(OUT, door_page, X):
                 if k2 != k and kind_of(k2) != "base": c[k2] = c.get(k2, 0) + 1
         return sorted(c, key=lambda x: (-c[x], x))[:6]
 
+    def plain_few(k, sums_k, most=12, at_most=16):
+        """An affix that joins many bases gets a flow of its plainest words only (3 December 2026, Dante): the ones where
+        taking the affix off leaves a word (redo, refill; act + ion), hand-picked samples first, up to a dozen bases.
+        A flow of every base re- joins is 63 nodes tall and teaches nothing. Returns (the sums to draw, a note or '')."""
+        whole = lambda p: re.sub(r"[()]", "", p.split(">")[0].split("+")[0]).strip("-")
+        def beside(parts):
+            i = parts.index(k) if k in parts else None
+            if i is None: return None
+            j = i + 1 if k.endswith("-") else i - 1
+            return parts[j] if 0 <= j < len(parts) else None
+        near = {beside(ps) for _, ps in sums_k} - {None}
+        if len(near) <= 14: return sums_k, ""
+        import site_codes
+        picked = site_codes.PART_SAMPLES.get(k, [])
+        def rank(item):
+            w, ps = item
+            rest = "".join(whole(p) for p in ps if p != k)
+            return (w not in picked, not (rest in LW.W and len(rest) > 1), len(ps), len(w), w)
+        out, bases = [], set()
+        for w, ps in sorted(sums_k, key=rank):
+            b = beside(ps)
+            if b is None or (b not in bases and len(bases) >= most): continue
+            if rank((w, ps))[1] and len(out) >= 6: break               # past the plain ones, and there are enough
+            out.append((w, ps)); bases.add(b)
+            if len(out) >= at_most: break
+        return out, f"This flow shows {len(bases)} of the {len(near)} parts that sit beside {html.escape(k)}: the plainest ones, where taking it off leaves a word."
+
     def said(k):
         """The ways an affix is drawn across its marked words (3 December 2026): the spelling holds, and the marks show
         where the sound moves. Each drawing is cut from a word's own code, so nothing here is a rule of ours."""
@@ -425,12 +452,15 @@ def write(OUT, door_page, X):
         mtx = ""
         if e["kind"] in ("root", "base", "pre", "suf"):               # the matrix for a root or base (24 November 2026)
             import matrix                                             # and for a prefix or suffix (3 December 2026, Dante): the affix is the centre
-            m = matrix.build(bare(k) if e["kind"] in ("pre", "suf") else k, [(w, words[w]["parts"]) for w, _ in ws], label=k)
+            sums_k, note = [(w, words[w]["parts"]) for w, _ in ws], ""
+            if e["kind"] in ("pre", "suf"): sums_k, note = plain_few(k, sums_k)
+            m = matrix.build(bare(k) if e["kind"] in ("pre", "suf") else k, sums_k, label=k)
             # (3 December 2026, Dante) the flow is the centrepiece: an opened entry shows it at once, and the parts with
             # the most words are also set out at the top of the page (flows, below)
             if m:
-                mtx = '<button type="button" class="mx-open">Hide the word flow</button>' + m
-                if n >= 8 and "’" not in k: flows[k] = (n, m, e["kind"])
+                mtx = '<button type="button" class="mx-open">Hide the word flow</button>' + m + (f'<p class="sub t-only pflow-note">{note} All its words are listed below.</p>' if note else "")
+                if n >= 8 and "’" not in k:
+                    flows[k] = (n, m + (f'<p class="sub t-only pflow-note">{note} <a href="#{pid(k)}">All {n} words with {html.escape(k)}</a>.</p>' if note else ""), e["kind"])
         return (f'<details class="ppart" id="{pid(k)}" data-k="{html.escape(bare(k))}" data-n="{len(ws)}" data-words="{html.escape(" ".join(w for w, _ in ws))}">'
                 f'<summary><b>{html.escape(k)}</b>{f"<span class=pm>{mean}</span>" if mean else ""}<span class="pcnt">{n} {"word" if n == 1 else "words"}</span></summary>{lesson}'
                 f'{mtx}{said(k) if e["kind"] in ("pre", "suf") else ""}<ul class="pwords">{"".join(word_li(w, k) for w, _ in ws)}</ul>{stacks}{src}</details>')
