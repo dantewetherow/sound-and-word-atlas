@@ -1645,3 +1645,19 @@ details.ppart .psaid-fig figcaption { font-size: 0.85rem; color: var(--soft); }
 .gp-tools .gp-thick { display: inline-flex; align-items: center; gap: 8px; font-size: 0.9rem; color: var(--soft); padding: 2px 10px; border: 1px solid var(--line); border-radius: 999px; min-height: 36px; background: var(--card); }
 .gp-tools .gp-thick input { width: 110px; accent-color: var(--ink); }
 .gp-tools .gp-dot { display: inline-block; border-radius: 50%; background: var(--ink); flex: 0 0 auto; min-width: 2px; }
+
+/* letter drill (4 December 2026) */
+.ld-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 6px; margin-bottom: 12px; }
+.ld-chip { font: inherit; font-size: 1.05rem; border: 1px solid var(--line); border-radius: 10px; padding: 8px 4px; background: var(--card); color: var(--ink); cursor: pointer; }
+.ld-chip.ld-v { color: var(--verb); }
+.ld-chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.ld-chip:focus-visible { outline: 2px solid var(--modal); outline-offset: 2px; }
+.ld-letter { font-family: var(--body); font-weight: 400; font-size: min(42vh, 40vw); line-height: 1; color: var(--ink); }
+.ld-letter.ld-v { color: var(--verb); }
+.ld-letter span { display: inline-block; width: 0.18em; }
+.ld-key svg { display: block; height: min(18vh, 20vw); width: auto; }
+.ld-key .wd-plain { font-size: clamp(2rem, 7vw, 4.5rem); }
+.ld .wd-set { display: flex; flex-wrap: wrap; gap: 8px 10px; }
+.ld .wd-set .seg { flex: 0 0 auto; }
+.ld .wd-set .seg button { white-space: nowrap; }
+.ld-order { margin: 0 0 12px; padding-left: 1.2em; }

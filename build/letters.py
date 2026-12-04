@@ -44,6 +44,7 @@ def write(door_page, door_head):
 <p class="eyebrow t-only"><a href="progressions.html">Steps</a> &middot; Before step 1</p>
 <h1>Letters, names and sounds</h1>
 <p class="lead">The alphabet as the song sings it, one unit to a line. Tap a tile to show its letter, or the dot at the start of a line to show the whole unit. Tap the circle under a letter for its sound. Write on the graph paper beside it to show how each letter is formed.</p>
+<p class="sub"><a href="letter-drill.html">Letter drill</a> <span class="t-only">one letter at a time: see it, say its sound</span></p>
 </div></section>
 <section class="about letters-board" aria-labelledby="ab-h"><div class="wrap">
 <h2 id="ab-h" class="t-only">The alphabet</h2>
