@@ -36,7 +36,34 @@ def data():
         for g in m.get("pairs", []):
             if g not in sets: sets.append(g)
         out.append({"n": n, "t": re.sub(r"\*", "", s["title"]), "w": words, "c": sets})
+    sentences(out)
     return out
+
+
+def sentences(D):
+    """A question and its answer for each drill word (4 December 2026, Dante): hand-written in data/drill_sentences.json.
+    Each step's words get the pair written for them at that step or the nearest earlier one. Every word in a pair must be
+    the drill word, a word of that step or an earlier one, or a helper; a pair is at most twelve words a sentence. What
+    breaks that is printed, and the build goes on: the pairs are written in batches."""
+    S = json.loads((HERE / "data" / "drill_sentences.json").read_text(encoding="utf-8"))
+    helpers, known, last, bad, have, total = set(S["helpers"]), set(), {}, [], 0, 0
+    norm = lambda t: [x for x in re.sub(r"[^a-z’' ]", " ", t.lower()).replace("’", "'").split() if x]
+    for d in D:
+        known |= {w.lower().replace("’", "'") for w in d["w"]} | {w.lower().replace("’", "'") for s in d["c"] for w in s}
+        for w, qa in S["steps"].get(str(d["n"]), {}).items():
+            last[w] = qa
+            if w.lower().replace("’", "'") not in norm(" ".join(qa)): bad.append((d["n"], w, "the word is in neither sentence"))
+            for line in qa:
+                ws = norm(line)
+                if len(ws) > 12: bad.append((d["n"], w, "more than twelve words"))
+                out = [x for x in ws if x not in helpers and x not in known]
+                if out: bad.append((d["n"], w, "not yet taught: " + ", ".join(out)))
+
+                if re.search(r"\b(in|on) (him|her|me|us|you|them|the (cat|dog|pup|pig|fox|hen|frog|duck|crab|fish|kid|man|men|boy|girl|baby))\b", line.lower()):
+                    bad.append((d["n"], w, "in or on a person or an animal"))
+        d["q"] = {w: last[w] for w in d["w"] if w in last}
+        have += len(d["q"]); total += len(d["w"])
+    print(f"word drill | question-and-answer pairs for {have} of {total} word cards | {len(bad)} to look at" + "".join(f"\n  step {n} {w}: {why}" for n, w, why in bad[:40]))
 
 
 def write(door_page, X):
@@ -59,11 +86,13 @@ def write(door_page, X):
   {seg("order", "Order", [("in", "Easiest first"), ("mix", "Shuffled")])}
   {seg("pair", "Contrasts", [("side", "Side by side"), ("one", "One at a time")])}
   {seg("marks", "Marks", [("on", "Marked"), ("plain", "Plain"), ("check", "Plain, tap for marks")])}
+  {seg("sent", "Sentences", [("off", "Word only"), ("qa", "With a question and answer")])}
   {seg("pace", "Pace", [("0", "By tap"), ("3000", "3 s"), ("5000", "5 s")])}
 </div>
 <div class="wd-go-row"><button type="button" class="tm-go wd-go">Drill</button><button type="button" class="tm-go wd-all">Read through</button><span class="wd-n" aria-live="polite"></span></div>
 <div class="wd-tab" hidden><p class="wd-tsum"></p><div class="wd-tleft wd-left"></div><p><button type="button" class="wd-tgo">Drill the ones still to practise</button> <button type="button" class="wd-tclear">Clear this tab</button></p></div>
 <p class="sub t-only">Choose the steps, then <b>Drill</b> for one card at a time, or <b>Read through</b> for all the words at once, step by step. Contrasts change one thing, the step&rsquo;s new thing: me and met, hop and hope, hoping and hopping. <i>One at a time</i> runs through a contrast word by word and shows the whole set under it, so the learner can alternate.</p>
+<p class="sub t-only"><i>With a question and answer</i> puts a short question under the word; a tap shows its answer. Each pair uses the word and words from that step or earlier. It can also use a few helpers ({", ".join(json.loads((HERE / "data" / "drill_sentences.json").read_text(encoding="utf-8"))["helpers"]).replace(", i,", ", I,")}). The pairs are written by hand. So far they cover steps 1 to 8, and a word with no pair shows alone.</p>
 <p class="sub t-only">Some words were marked by rule, not by hand. The drill says so under the word, and on the read-through they have a dotted line under them.</p>
 <p class="sub t-only"><i>Plain, tap for marks</i>: the learner reads the plain word, then a tap shows it marked, to check. Reading unmarked words is the goal, so it helps to move to it once a step&rsquo;s marks are known. <b>Again</b>, <b>Nearly</b> and <b>Got it</b> are the teacher&rsquo;s call on each card (keys 1, 2, 3). A card marked Again comes back after about three cards, Nearly after about eight, and Got it is done. The end lists what is still to practise. A plain tap goes on without a call. Tap, Space or the right arrow goes on; the left arrow goes back; Esc stops.</p>
 <p class="sub t-only">The ratings are remembered in this tab until it is closed, so one tab can stay open for one learner or one group. They aren&rsquo;t saved anywhere else, and the drill takes no names. <a href="spelling-drill.html">The spelling drill</a> says each word for the learner to spell.</p>
@@ -93,7 +122,7 @@ JS = """<script>(() => {
   const chips = [...page.querySelectorAll('.wd-chip')];
   const get = (k, d) => { try { return localStorage.getItem('wdrill:' + k) || d; } catch (e) { return d; } };
   const put = (k, v) => { try { localStorage.setItem('wdrill:' + k, v); } catch (e) {} };
-  const opt = { what: get('what', 'both'), order: get('order', 'in'), pair: get('pair', 'side'), marks: get('marks', 'on'), pace: get('pace', '0') };
+  const opt = { what: get('what', 'both'), order: get('order', 'in'), pair: get('pair', 'side'), marks: get('marks', 'on'), pace: get('pace', '0'), sent: get('sent', 'off') };
   page.querySelectorAll('.wd-set .seg').forEach(seg => {
     const bs = [...seg.querySelectorAll('button')], key = Object.keys(bs[0].dataset)[0];
     const mark = () => bs.forEach(b => b.setAttribute('aria-checked', b.dataset[key] === opt[key])); mark();
@@ -146,7 +175,10 @@ JS = """<script>(() => {
     return f ? `<svg viewBox="0 0 ${f.W} ${f.H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(w)}, marked${r.auto ? ' by rule' : ''}"${r.auto ? ' class="wd-auto"' : ''}>${f.svg}</svg>` : plain(w); }
   const dr = document.querySelector('.wd-drill'), card = dr.querySelector('.wd-card'), cnt = dr.querySelector('.tm-count'),
         stepl = dr.querySelector('.wd-step'), clock = dr.querySelector('.tm-clock'), bar = dr.querySelector('.tm-prog i'), end = dr.querySelector('.tm-end');
-  let deck = [], i = 0, shown = false, t0 = 0, tick = null, beat = null, paused = false, gen = 0;
+  let deck = [], i = 0, shown = false, ans = false, t0 = 0, tick = null, beat = null, paused = false, gen = 0;
+  // the word's question and answer (4 December 2026, Dante): only for a card of one word, when the setting is on
+  const qa = it => opt.sent === 'qa' && it.words.length === 1 && !it.of && it.step.q && it.step.q[it.words[0]] || null;
+  const inSent = (line, w) => esc(line).replace(new RegExp('(^|[^A-Za-z\\u2019])(' + w + ')(?![A-Za-z\\u2019])', 'gi'), '$1<b>$2</b>');
   const mmss = ms => { const s = Math.round(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
   async function draw() {
     const it = deck[i], g = ++gen, marked = opt.marks === 'on' || (opt.marks === 'check' && shown);
@@ -160,6 +192,9 @@ JS = """<script>(() => {
     let h = '<div class="wd-row' + (it.set ? ' wd-pair' : '') + '">' + parts.map(p => '<div class="wd-w">' + p + '</div>').join('') + '</div>';
     if (it.of) h += '<div class="wd-of">' + it.of.map((x, k) => k === it.at ? '<b>' + esc(x) + '</b>' : esc(x)).join(' <span>/</span> ') + '</div>';
     if (marked && /class="wd-auto"/.test(parts.join(''))) h += '<p class="wd-rule">Marked by rule, not yet checked.</p>';
+    const pairQA = qa(it);
+    if (pairQA) h += '<div class="wd-qa"><p class="wd-q">' + inSent(pairQA[0], it.words[0]) + '</p><p class="wd-a"' + (ans ? '' : ' aria-hidden="true" style="visibility:hidden"') + '>' + inSent(pairQA[1], it.words[0]) + '</p></div>';
+    card.classList.toggle('has-qa', !!pairQA);
     card.innerHTML = h;
     if (!shown) { card.classList.remove('in'); void card.offsetWidth; card.classList.add('in'); }
     const nx = deck[i + 1]; if (nx && opt.marks !== 'plain') nx.words.forEach(rec);       // fetch the next card's marks ahead
@@ -167,8 +202,9 @@ JS = """<script>(() => {
   function next() {
     if (!end.hidden) return;
     if (opt.marks === 'check' && !shown) { shown = true; draw(); return; }
+    if (qa(deck[i]) && !ans) { ans = true; shown = true; draw(); return; }      // a tap shows the answer before moving on
     if (i + 1 >= deck.length) return finish();
-    i++; shown = false; draw();
+    i++; shown = false; ans = false; draw();
   }
   // the teacher's call on a card (1 December 2026, Dante): red comes back after about three cards, yellow after about
   // eight, green is done. Kept only while the drill is open: no names, nothing saved. A plain tap rates nothing.
@@ -194,7 +230,7 @@ JS = """<script>(() => {
     shown = true; next();
   }
   dr.querySelector('.wd-rate').addEventListener('click', e => { const b = e.target.closest('[data-rate]'); if (b) { e.stopPropagation(); rate(b.dataset.rate); } });
-  function back() { if (!end.hidden || i === 0) return; i--; shown = false; draw(); }
+  function back() { if (!end.hidden || i === 0) return; i--; shown = false; ans = false; draw(); }
   function finish() {
     stopBeat(); clearInterval(tick); const ms = Date.now() - t0;
     end.querySelector('.tm-sum').textContent = deck.length + (deck.length === 1 ? ' card' : ' cards') + ' in ' + mmss(ms) + '.';
@@ -208,7 +244,7 @@ JS = """<script>(() => {
   function startBeat() { stopBeat(); const p = +opt.pace; if (p) beat = setInterval(() => { if (!paused) next(); }, opt.marks === 'check' ? p / 2 : p); }
   function start(only) {
     deck = Array.isArray(only) ? only : items(); if (!deck.length) return;
-    i = 0; shown = false; paused = false; marks = {}; dr.classList.remove('ended'); end.hidden = true; dr.hidden = false; document.body.classList.add('tm-on');
+    i = 0; shown = false; ans = false; paused = false; marks = {}; dr.classList.remove('ended'); end.hidden = true; dr.hidden = false; document.body.classList.add('tm-on');
     t0 = Date.now(); clearInterval(tick); tick = setInterval(() => { clock.textContent = mmss(Date.now() - t0); }, 250); clock.textContent = '0:00';
     draw(); startBeat(); dr.focus({ preventScroll: true });
   }
@@ -264,6 +300,12 @@ CSS = """
 .wd-n { color: var(--soft); font-size: 0.9rem; }
 .wd-step { color: var(--soft); font-size: 0.95rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 .wd-card { gap: 3vh; }
+.wd-card.has-qa .wd-w svg { height: min(24vh, 22vw); }
+.wd-card.has-qa .wd-plain { font-size: clamp(2.4rem, 9vw, 6rem); }
+.wd-qa { text-align: center; }
+.wd-qa p { margin: 0.2em 0; font-family: var(--body); font-size: clamp(1.5rem, 4.4vw, 3rem); line-height: 1.25; color: var(--ink); }
+.wd-qa b { font-weight: 700; }
+.wd-qa .wd-a { color: var(--soft); }
 .wd-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4vw; }
 .wd-w svg { display: block; height: min(36vh, 28vw); width: auto; max-width: 90vw; }
 .wd-pair .wd-w svg { height: min(30vh, 20vw); max-width: 44vw; }

@@ -1,0 +1,761 @@
+{
+ "note": "Question-and-answer pairs for the word drill (4 December 2026, Dante). Hand-written. Every word in a pair is the drill word, a word from that step or an earlier one, or a helper. word_drill.py checks this on each build.",
+ "helpers": [
+  "the",
+  "a",
+  "an",
+  "is",
+  "are",
+  "it",
+  "i",
+  "you",
+  "to",
+  "do",
+  "does",
+  "did",
+  "can",
+  "yes",
+  "no",
+  "not",
+  "this",
+  "my"
+ ],
+ "steps": {
+  "1": {
+   "I": [
+    "Can I sit?",
+    "Yes, I can sit."
+   ],
+   "it": [
+    "Is it a pin?",
+    "It is a pin."
+   ],
+   "in": [
+    "Is it in the tin?",
+    "It is in the tin."
+   ],
+   "is": [
+    "Is it a tin?",
+    "It is a tin."
+   ],
+   "if": [
+    "Can I sit if you sit?",
+    "I can sit if you sit."
+   ],
+   "sit": [
+    "Can you sit?",
+    "I can sit."
+   ],
+   "fit": [
+    "Does it fit?",
+    "It does fit."
+   ],
+   "fin": [
+    "Is it a fin?",
+    "It is a fin."
+   ],
+   "tin": [
+    "Is the pin in the tin?",
+    "The pin is in the tin."
+   ],
+   "its": [
+    "Is this its fin?",
+    "This is its fin."
+   ],
+   "pin": [
+    "Is this my pin?",
+    "Yes, this is my pin."
+   ]
+  },
+  "2": {
+   "at": [
+    "Is the pup at the mat?",
+    "The pup is at the mat."
+   ],
+   "an": [
+    "Is “an” in “fan”?",
+    "Yes, “an” is in “fan”."
+   ],
+   "am": [
+    "Am I on the mat?",
+    "I am on the mat."
+   ],
+   "as": [
+    "Is it as fun as a nap?",
+    "It is as fun as a nap."
+   ],
+   "on": [
+    "Is the pan on the mat?",
+    "The pan is on the mat."
+   ],
+   "up": [
+    "Is it up on top?",
+    "It is up on top."
+   ],
+   "us": [
+    "Is it up to us?",
+    "It is up to us."
+   ],
+   "map": [
+    "Is it a map?",
+    "It is a map."
+   ],
+   "top": [
+    "Can I sit at the top?",
+    "I can sit at the top."
+   ],
+   "fun": [
+    "Is it fun?",
+    "It is fun."
+   ],
+   "sun": [
+    "Can I sit in the sun?",
+    "I can sit in the sun."
+   ],
+   "fan": [
+    "Is the fan on?",
+    "The fan is on."
+   ],
+   "pop": [
+    "Can it pop?",
+    "It can pop."
+   ],
+   "fat": [
+    "Is the pup fat?",
+    "The pup is not fat."
+   ],
+   "tap": [
+    "Can I tap it?",
+    "I can tap it."
+   ],
+   "pit": [
+    "Is the nut in the pit?",
+    "The nut is in the pit."
+   ],
+   "pat": [
+    "Can I pat the pup?",
+    "I can pat the pup."
+   ],
+   "nut": [
+    "Is it a nut?",
+    "It is a nut."
+   ],
+   "mat": [
+    "Is the map on the mat?",
+    "The map is on the mat."
+   ],
+   "nap": [
+    "Can the pup nap?",
+    "The pup can nap."
+   ],
+   "sip": [
+    "Can I sip it?",
+    "I can sip it."
+   ],
+   "pup": [
+    "Is the pup up?",
+    "The pup is up."
+   ],
+   "mop": [
+    "Is it a mop?",
+    "It is a mop."
+   ],
+   "tip": [
+    "Can it tip?",
+    "It can tip."
+   ],
+   "pot": [
+    "Is the pot on top?",
+    "The pot is on top."
+   ],
+   "pan": [
+    "Is the pan in the pot?",
+    "The pan is in the pot."
+   ],
+   "sum": [
+    "Is it a sum?",
+    "It is a sum."
+   ],
+   "tan": [
+    "Is the mat tan?",
+    "The mat is tan."
+   ]
+  },
+  "3": {
+   "he": [
+    "Can he sit?",
+    "He can sit."
+   ],
+   "me": [
+    "Is it up to me?",
+    "It is up to me."
+   ],
+   "we": [
+    "Can we go?",
+    "We can go."
+   ],
+   "be": [
+    "Can it be fun?",
+    "It can be fun."
+   ],
+   "my": [
+    "Is it my map?",
+    "It is my map."
+   ],
+   "by": [
+    "Is the mop by the pan?",
+    "The mop is by the pan."
+   ],
+   "so": [
+    "Is it so fun?",
+    "It is so fun."
+   ],
+   "no": [
+    "Is the fan on?",
+    "No, the fan is not on."
+   ],
+   "go": [
+    "Can I go up?",
+    "I can go up."
+   ],
+   "fly": [
+    "Can it fly?",
+    "It can fly."
+   ],
+   "sky": [
+    "Is the sun in the sky?",
+    "The sun is in the sky."
+   ],
+   "dry": [
+    "Is the mat dry?",
+    "The mat is dry."
+   ],
+   "cry": [
+    "Did the pup cry?",
+    "The pup did cry."
+   ],
+   "try": [
+    "Can I try it?",
+    "I can try it."
+   ],
+   "spy": [
+    "Can I spy the sun?",
+    "I can spy the sun."
+   ],
+   "fry": [
+    "Can we fry it in the pan?",
+    "We can fry it in the pan."
+   ],
+   "sly": [
+    "Is he sly?",
+    "He is so sly."
+   ],
+   "hi": [
+    "Do I go “hi” to the pup?",
+    "I do go “hi” to the pup."
+   ],
+   "pro": [
+    "Is he a pro?",
+    "He is a pro."
+   ]
+  },
+  "4": {
+   "bed": [
+    "Is the cat on the bed?",
+    "The cat is on the bed."
+   ],
+   "met": [
+    "Is he the kid I met?",
+    "He is the kid I met."
+   ],
+   "wet": [
+    "Is the dog wet?",
+    "The dog is wet."
+   ],
+   "got": [
+    "Is it the cup I got?",
+    "It is the cup I got."
+   ],
+   "not": [
+    "Is the fox in the box?",
+    "The fox is not in the box."
+   ],
+   "him": [
+    "Can I sit by him?",
+    "I can sit by him."
+   ],
+   "hit": [
+    "Did it hit the net?",
+    "It did hit the net."
+   ],
+   "cat": [
+    "Is it a cat?",
+    "It is a cat."
+   ],
+   "dog": [
+    "Is the dog by the bed?",
+    "The dog is by the bed."
+   ],
+   "pig": [
+    "Is the pig fat?",
+    "The pig is fat."
+   ],
+   "box": [
+    "Is the cup in the box?",
+    "The cup is in the box."
+   ],
+   "fox": [
+    "Is the fox sly?",
+    "The fox is sly."
+   ],
+   "jam": [
+    "Is the jam in the cup?",
+    "The jam is in the cup."
+   ],
+   "men": [
+    "Did the men go?",
+    "The men did go."
+   ],
+   "yes": [
+    "Can we go?",
+    "Yes, we can go."
+   ],
+   "red": [
+    "Is the box red?",
+    "The box is red."
+   ],
+   "cut": [
+    "Can I cut it?",
+    "I can cut it."
+   ],
+   "cup": [
+    "Is it my cup?",
+    "It is my cup."
+   ],
+   "ten": [
+    "Is he ten?",
+    "He is ten."
+   ],
+   "kid": [
+    "Is the kid sad?",
+    "The kid is not sad."
+   ],
+   "dad": [
+    "Is my dad up?",
+    "My dad is up."
+   ],
+   "ran": [
+    "Is it the kid I ran by?",
+    "It is the kid I ran by."
+   ],
+   "sad": [
+    "Is the pup sad?",
+    "The pup is sad."
+   ],
+   "bet": [
+    "Can I bet it is wet?",
+    "I bet it is wet."
+   ],
+   "net": [
+    "Is the net wet?",
+    "The net is wet."
+   ],
+   "fed": [
+    "Is the cat fed?",
+    "The cat is fed."
+   ],
+   "pet": [
+    "Is the cat my pet?",
+    "The cat is my pet."
+   ],
+   "kit": [
+    "Is it in the kit?",
+    "It is in the kit."
+   ],
+   "lid": [
+    "Is the lid on the pot?",
+    "The lid is on the pot."
+   ],
+   "hen": [
+    "Is the hen by the box?",
+    "The hen is by the box."
+   ],
+   "nod": [
+    "Can I nod yes?",
+    "I can nod yes."
+   ]
+  },
+  "5": {
+   "the": [
+    "Is the cat on the mat?",
+    "The cat is on the mat."
+   ],
+   "she": [
+    "Can she go?",
+    "She can go."
+   ],
+   "this": [
+    "Is this my dish?",
+    "This is my dish."
+   ],
+   "that": [
+    "Is that a fish?",
+    "That is a fish."
+   ],
+   "with": [
+    "Can I go with dad?",
+    "I can go with dad."
+   ],
+   "much": [
+    "Is it much fun?",
+    "It is so much fun."
+   ],
+   "such": [
+    "Is it such a wet path?",
+    "It is such a wet path."
+   ],
+   "which": [
+    "Which cup is red?",
+    "This is the cup which is red."
+   ],
+   "fish": [
+    "Is the fish in the dish?",
+    "The fish is in the dish."
+   ],
+   "dish": [
+    "Is the dish wet?",
+    "The dish is wet."
+   ],
+   "wish": [
+    "Is it my wish?",
+    "It is my wish."
+   ],
+   "shed": [
+    "Is the mop in the shed?",
+    "The mop is in the shed."
+   ],
+   "shot": [
+    "Is it a top shot?",
+    "It is a top shot."
+   ],
+   "chin": [
+    "Can I tap my chin?",
+    "I can tap my chin."
+   ],
+   "chip": [
+    "Is it a chip?",
+    "It is a chip."
+   ],
+   "chop": [
+    "Can dad chop it?",
+    "Dad can chop it."
+   ],
+   "rich": [
+    "Is he rich?",
+    "He is not rich."
+   ],
+   "lunch": [
+    "Is it lunch?",
+    "Yes, it is lunch."
+   ],
+   "bench": [
+    "Can we sit on the bench?",
+    "We can sit on the bench."
+   ],
+   "thud": [
+    "Did it go thud?",
+    "It did go thud."
+   ],
+   "ship": [
+    "Is that a ship?",
+    "That is a ship."
+   ],
+   "shop": [
+    "Can we go to the shop?",
+    "We can go to the shop."
+   ],
+   "shut": [
+    "Is the shop shut?",
+    "The shop is shut."
+   ],
+   "rush": [
+    "Is it a rush?",
+    "It is not a rush."
+   ],
+   "cash": [
+    "Is the cash in the box?",
+    "The cash is in the box."
+   ],
+   "math": [
+    "Is math fun?",
+    "Math is fun."
+   ],
+   "path": [
+    "Is this the path?",
+    "This is the path."
+   ],
+   "bath": [
+    "Is the bath wet?",
+    "Yes, the bath is wet."
+   ],
+   "thin": [
+    "Is the cat thin?",
+    "The cat is thin."
+   ],
+   "chat": [
+    "Can we chat?",
+    "We can chat."
+   ],
+   "inch": [
+    "Is it an inch?",
+    "It is an inch."
+   ]
+  },
+  "6": {
+   "has": [
+    "Has she got a cat?",
+    "She has a cat."
+   ],
+   "had": [
+    "Is it the cup I had?",
+    "It is the cup I had."
+   ],
+   "did": [
+    "Did the dog go?",
+    "The dog did go."
+   ],
+   "can": [
+    "Can the frog swim?",
+    "The frog can swim."
+   ],
+   "will": [
+    "Will she go?",
+    "She will go."
+   ],
+   "shall": [
+    "Shall we go?",
+    "We shall go."
+   ],
+   "must": [
+    "Must I stop?",
+    "You must stop."
+   ],
+   "get": [
+    "Can I get a cup?",
+    "You can get a cup."
+   ],
+   "went": [
+    "Is this the path she went up?",
+    "This is the path she went up."
+   ],
+   "spell": [
+    "Can you spell it?",
+    "I can spell it."
+   ],
+   "doll": [
+    "Is the doll on the bed?",
+    "The doll is on the bed."
+   ],
+   "fill": [
+    "Can I fill the cup?",
+    "You can fill the cup."
+   ],
+   "hill": [
+    "Did he go up the hill?",
+    "He did go up the hill."
+   ],
+   "shell": [
+    "Is it a shell?",
+    "It is a shell."
+   ],
+   "smell": [
+    "Can you smell the fish?",
+    "I can smell the fish."
+   ],
+   "spill": [
+    "Did it spill?",
+    "It did not spill."
+   ],
+   "still": [
+    "Is the dog still wet?",
+    "The dog is still wet."
+   ],
+   "well": [
+    "Is she well?",
+    "She is well."
+   ],
+   "yell": [
+    "Did he yell?",
+    "He did not yell."
+   ],
+   "pass": [
+    "Can I pass the dish?",
+    "You can pass the dish."
+   ],
+   "boss": [
+    "Is she the boss?",
+    "She is the boss."
+   ],
+   "dress": [
+    "Is the dress red?",
+    "The dress is red."
+   ],
+   "script": [
+    "Is this the script?",
+    "This is the script."
+   ],
+   "stop": [
+    "Will the truck stop?",
+    "The truck will stop."
+   ],
+   "step": [
+    "Is it the top step?",
+    "It is the top step."
+   ],
+   "spot": [
+    "Is this my spot?",
+    "This is my spot."
+   ],
+   "plan": [
+    "Is that the plan?",
+    "That is the plan."
+   ],
+   "club": [
+    "Is it a math club?",
+    "It is a math club."
+   ],
+   "drop": [
+    "Did the cup drop?",
+    "The cup did drop."
+   ],
+   "trip": [
+    "Is it a fun trip?",
+    "It is a fun trip."
+   ],
+   "flag": [
+    "Is the flag up?",
+    "The flag is up."
+   ],
+   "frog": [
+    "Is the frog wet?",
+    "The frog is wet."
+   ],
+   "grab": [
+    "Can I grab the net?",
+    "You can grab the net."
+   ],
+   "sled": [
+    "Is the sled on the hill?",
+    "The sled is on the hill."
+   ],
+   "slip": [
+    "Did she slip?",
+    "She did not slip."
+   ],
+   "snap": [
+    "Can it snap shut?",
+    "It can snap shut."
+   ],
+   "swim": [
+    "Can the dog swim?",
+    "The dog can swim."
+   ],
+   "spin": [
+    "Can the top spin?",
+    "The top can spin."
+   ],
+   "crab": [
+    "Is the crab in the shell?",
+    "The crab is in the shell."
+   ],
+   "clap": [
+    "Shall we clap?",
+    "We shall clap."
+   ],
+   "skip": [
+    "Can she skip?",
+    "She can skip."
+   ],
+   "sell": [
+    "Will he sell the truck?",
+    "He will sell the truck."
+   ],
+   "miss": [
+    "Did I miss lunch?",
+    "You did not miss lunch."
+   ],
+   "kick": [
+    "Can I kick it?",
+    "You can kick it."
+   ],
+   "pick": [
+    "Can I pick a spot?",
+    "You can pick a spot."
+   ],
+   "back": [
+    "Is dad back?",
+    "Dad is back."
+   ],
+   "black": [
+    "Is the cat black?",
+    "The cat is black."
+   ],
+   "duck": [
+    "Can the duck swim?",
+    "The duck can swim."
+   ],
+   "truck": [
+    "Is the truck red?",
+    "The truck is red."
+   ],
+   "neck": [
+    "Is its neck black?",
+    "Its neck is black."
+   ],
+   "clock": [
+    "Is that the clock?",
+    "That is the clock."
+   ]
+  },
+  "7": {
+   "would": [
+    "Would she go?",
+    "She would go."
+   ],
+   "could": [
+    "Could we stop?",
+    "We could stop."
+   ],
+   "should": [
+    "Should I get it?",
+    "You should get it."
+   ]
+  },
+  "8": {
+   "have": [
+    "Do you have a pet?",
+    "I have a pet."
+   ],
+   "give": [
+    "Can you give me the cup?",
+    "I can give you the cup."
+   ],
+   "live": [
+    "Do you live on a hill?",
+    "I live on a hill."
+   ],
+   "solve": [
+    "Can you solve it?",
+    "I can solve it."
+   ],
+   "twelve": [
+    "Is she twelve?",
+    "She is twelve."
+   ],
+   "valve": [
+    "Is the valve shut?",
+    "The valve is shut."
+   ]
+  }
+ }
+}
