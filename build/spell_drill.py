@@ -46,7 +46,7 @@ def write(door_page, X):
 <section class="about wd sd" aria-labelledby="sd-h"><div class="wrap">
 <p class="sd-novoice" hidden>This browser has no voice to read the words aloud. Try the drill in Chrome, Edge or Safari.</p>
 <h2 id="sd-h">Steps</h2>
-<div class="wd-quick" role="group" aria-label="Choose steps"><button type="button" data-pick="1-4">Steps 1 to 4</button><button type="button" data-pick="1-12">1 to 12</button><button type="button" data-pick="13-15">13 to 15</button><button type="button" data-pick="16-27">16 to 27</button><button type="button" data-pick="28-37">28 to 37</button><button type="button" data-pick="38-46">38 to 46</button><button type="button" data-pick="none">Clear</button></div>
+<div class="wd-quick" role="group" aria-label="Choose steps"><button type="button" data-pick="1-4">Steps 1 to 4</button><button type="button" data-pick="1-12">1 to 12</button><button type="button" data-pick="13-15">13 to 15</button><button type="button" data-pick="16-27">16 to 27</button><button type="button" data-pick="28-38">28 to 38</button><button type="button" data-pick="39-47">39 to 47</button><button type="button" data-pick="none">Clear</button></div>
 <div class="wd-chips" role="group" aria-label="Steps in the drill">{chips}</div>
 <div class="tm-set wd-set" role="group" aria-label="Drill settings">
   {seg("answer", "Answer", [("type", "Typed and checked"), ("paper", "On paper")])}

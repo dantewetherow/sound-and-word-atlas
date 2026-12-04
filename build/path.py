@@ -1,7 +1,7 @@
 """The lesson matrix, the ABC pages and the guide to the site's tools (29 November 2026).
 
 Dante, after the site became a path of seven chapters: chapter 1 is ABC (A the alphabet, B the vowels, C the consonant
-contrasts); contrasts and clusters organize everything; the 46 steps are the rows of one lesson matrix, and the columns
+contrasts); contrasts and clusters organize everything; the 47 steps are the rows of one lesson matrix, and the columns
 are what goes with each step: its contrast, a word study, a spelling list, a family with its matrix, an exploration,
 and teaching notes. A cell with nothing in it yet says so in Details, so the gaps can be seen and filled a few at a
 time. Each tool that runs through the site (the word walk, spelling, matrices, the dictionary of parts, the marks, word
@@ -23,14 +23,14 @@ STUDY = {"C": [("studies/voice.html", "Voiced and unvoiced")],
          13: [("studies/protect.html", "Protect"), ("studies/fv.html", "From f to v")],
          15: [("studies/education.html", "Education")],
          24: [("studies/sign.html", "Sign")],
-         38: [("studies/form.html", "Form")],
-         39: [("studies/leg.html", "Legend")],
-         41: [("studies/spek.html", "A special species"), ("studies/per.html", "Experiment")]}
+         39: [("studies/form.html", "Form")],
+         40: [("studies/leg.html", "Legend")],
+         42: [("studies/spek.html", "A special species"), ("studies/per.html", "Experiment")]}
 FAMILY = {9: [("skribh", "scribe, script")], 12: [("ar", "art, arm")], 13: [("steg", "tect")], 15: [("deuk", "duce, duct"), ("med", "mod, med"), ("hope", "hope")],
           19: [("leuk", "lumin, luc")], 21: [("aug", "author")], 24: [("sign", "sign"), ("gno", "know, cogn")], 25: [("skei", "sci")], 29: [("human", "human")],
           33: [("oino", "one, any, uni")], 35: [("to", "the, this, then"), ("kwo", "who, what, where")], 36: [("sker", "share, sharp, short"), ("hap", "hap")], 37: [("ne", "no, not, un-")],
-          38: [("form", "form"), ("sta", "stand, stant, sist"), ("gene", "nat, gener, kin")], 39: [("leg", "leg, lect"), ("ghend", "hend, hens"), ("port", "port, fare")],
-          41: [("spek", "spec, spect"), ("per", "peri, pert"), ("reg", "rect, reg, rule")], 44: [("sem", "simil, semble")]}
+          39: [("form", "form"), ("sta", "stand, stant, sist"), ("gene", "nat, gener, kin")], 40: [("leg", "leg, lect"), ("ghend", "hend, hens"), ("port", "port, fare")],
+          42: [("spek", "spec, spect"), ("per", "peri, pert"), ("reg", "rect, reg, rule")], 45: [("sem", "simil, semble")]}
 # Collections (1 December 2026, Dante): sets of words that pull together things from several steps: wolf, wolves, knife,
 # knives; this, that, these, those. They stay out of the steps. Each hangs from the step where its last word becomes
 # readable (coverage.route_step), and the earlier steps that teach part of it link forward to it, because a teacher can
@@ -44,8 +44,8 @@ COLLECTIONS = [
     ("people.html", "Wolf, woman, wife and werewolf", "Old English <i>man</i>, <i>wif</i> and <i>wer</i>, and the words they are still in.", 25, [13, 17]),
     ("contractions.html", "Contractions", "Two words join: the vowel is squeezed out and the apostrophe takes its place.", 34, []),
     ("lists/this-that-then.html", "this, that, these, those, then, there", "A closed set of words that point, all starting with th.", 35, [5, 9]),
-    ("surprising.html", "Surprising connections", "Words from one root that no longer look related.", 41, []),
-    ("french.html", "Spellings from French", "<i>chef</i>, <i>machine</i>; <i>unique</i>, <i>antique</i>; <i>ballet</i>, <i>bouquet</i>.", 46, [5]),
+    ("surprising.html", "Surprising connections", "Words from one root that no longer look related.", 42, []),
+    ("french.html", "Spellings from French", "<i>chef</i>, <i>machine</i>; <i>unique</i>, <i>antique</i>; <i>ballet</i>, <i>bouquet</i>.", 47, [5]),
 ]
 TOOLS = {5: [("teams.html", "Letter teams")], 11: [("teams.html", "Letter teams")]}     # not collections, but in the same column
 EXPLORE = {}
@@ -81,7 +81,7 @@ def _contrast(s, MORE, md):
 
 
 def matrix(STEPS, MORE, md, slugs, chapters):
-    """The lesson matrix for the path page: ABC and the 46 steps down the side, what goes with each across."""
+    """The lesson matrix for the path page: ABC and the 47 steps down the side, what goes with each across."""
     gap = '<span class="lm-gap t-only">to build</span>'
     def row(key, href, name, cells):
         tds = "".join(f'<td class="{"t-only" if t else ""}" data-col="{html.escape(c)}">{x or gap}</td>' for (c, t), x in zip(COLS, cells))

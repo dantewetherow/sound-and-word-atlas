@@ -1602,3 +1602,9 @@ table.pl td { font-family: var(--display); font-size: 1.3rem; }
 /* marks to review (1 December 2026) */
 .rv figcaption code { font-size: 0.68rem; color: var(--soft); white-space: normal; display: block; max-width: 22em; }
 .rv-rest { gap: 18px 26px; }
+
+/* the ways an affix is marked, in the Parts dictionary (3 December 2026) */
+details.ppart .psaid { padding: 4px 16px 10px; border-bottom: 1px solid var(--line); }
+details.ppart .psaid .rrow { display: flex; flex-wrap: wrap; gap: 6px 26px; align-items: flex-end; }
+details.ppart .psaid-fig { margin: 0; }
+details.ppart .psaid-fig figcaption { font-size: 0.85rem; color: var(--soft); }

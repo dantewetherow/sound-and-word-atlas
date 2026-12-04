@@ -276,7 +276,7 @@ for item in route["open"]:
 def open_items_for(n):
     return [UC_OPEN[k][n] for k in UC_OPEN if n in UC_OPEN[k] and any(i.startswith(k) for i in route["open"])]
 
-DRAFT_FROM = 16                         # the steps from 16 on were added as a first draft on 15 October 2026 (16 to 32 then; 40 steps since 1 December, 46 since the reorder of 3 December)
+DRAFT_FROM = 16                         # the steps from 16 on were added as a first draft on 15 October 2026 (16 to 32 then; 40 steps since 1 December, 47 since the reorder of 3 December)
 DRAFT_NOTE = f"steps {DRAFT_FROM} to {N} are a first draft. Next: a second look at their order and their words."
 
 def new_marks(m):
@@ -487,7 +487,7 @@ home_body = f"""{header(0, home=True)}
 {footer(0)}""", 0, "Every tool on the site in bands, from the alphabet and letter teams to word families, word studies and the teachers' shelf."), encoding="utf-8")
 if STANDALONE:
     home = page("Sounds and Words, Assembled", home_body, 0,
-                "The legomorphic path through English spelling, for teachers: 46 steps, with every word marked in Legomorphic Notation.")
+                "The legomorphic path through English spelling, for teachers: 47 steps, with every word marked in Legomorphic Notation.")
 else:
     home = home_head + home_body
 (OUT / "index.html").write_text(home, encoding="utf-8")

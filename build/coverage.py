@@ -18,7 +18,7 @@ How a word gets its place:
 The Roll and Read first appearances were collected from UFLI's Roll and Read pages for lessons 13 to 128 (12 November
 2026) and are kept in data/ufli_first.json for the words this page uses.
 
-Pacing: the path has 46 steps and UFLI 128 lessons, and neither says how long a step or a lesson takes, so the two are
+Pacing: the path has 47 steps and UFLI 128 lessons, and neither says how long a step or a lesson takes, so the two are
 compared at checkpoints where they have taught the same thing (CHECKPOINTS), and across the whole sequence as a share
 of its length."""
 import json, pathlib, re
@@ -35,22 +35,22 @@ S_AS_Z = {"is", "as", "has", "his", "was"}        # s for /z/: UFLI lesson 21
 
 # units: text -> (route step, UFLI lesson); None where the sequence teaches it by heart
 UNITS = {
-    "sh": (5, 45), "th": (5, 46), "ch": (5, 48), "wh": (5, 50), "ph": (45, 50), "ng": (13, 51), "nk": (13, 52),
+    "sh": (5, 45), "th": (5, 46), "ch": (5, 48), "wh": (5, 50), "ph": (46, 50), "ng": (13, 51), "nk": (13, 52),
     "tch": (6, 69), "dg": (14, 70), "ck": (6, 44), "ll": (6, 42), "ss": (6, 42), "ff": (6, 42), "zz": (6, 42),
     "kn": (24, 98), "wr": (24, 98), "mb": (24, 98), "tw": (24, None),
     # more silent pairs (step 25, added 1 December 2026). UFLI has no lesson for them.
     "gh": (25, None), "bu": (25, None), "gu": (25, None), "sc": (25, None), "lv": (25, None), "lf": (25, None),
     "gn": (25, None), "lk": (25, None), "lm": (25, None), "st": (25, None), "bt": (25, None), "mn": (25, None),
-    # ti, ci and si for the sh sound (step 41); Greek ps and eu (step 45)
-    "ti": (41, 119), "ci": (41, 119), "si": (41, 119), "ssi": (41, 119), "tu": (42, None), "su": (42, None), "ssu": (42, None), "ps": (45, None), "eu": (45, None),
+    # ti, ci and si for the sh sound (step 42); Greek ps and eu (step 46)
+    "ti": (42, 119), "ci": (42, 119), "si": (42, 119), "ssi": (42, 119), "tu": (43, None), "su": (43, None), "ssu": (43, None), "ps": (46, None), "eu": (46, None),
     "qu": (4, 32),
     # vowel teams
     "ay": (11, 84), "ai": (18, 84), "ee": (11, 85), "ea": (18, 85), "ey": (18, 114), "oa": (18, 86), "oe": (18, 86),
     "ow": (18, 86), "ie": (18, 87), "igh": (11, 87), "oo": (19, 90), "ew": (19, 91), "ue": (19, 91), "ui": (19, 91),
     "ou": (22, 96), "au": (21, 93), "aw": (21, 93), "al": (21, None), "oi": (22, 95), "oy": (22, 95), "eigh": (18, 114),
-    "ough": (46, 116), "augh": (46, 116), "eo": (None, None), "ei": (None, None), "uy": (None, None),
+    "ough": (47, 116), "augh": (47, 116), "eo": (None, None), "ei": (None, None), "uy": (None, None),
     # r-controlled
-    "re": (42, None), "ar": (12, 77), "or": (12, 78), "ore": (26, 78), "er": (12, 80), "ir": (12, 81), "ur": (12, 81), "ear": (26, 113),
+    "re": (43, None), "ar": (12, 77), "or": (12, 78), "ore": (26, 78), "er": (12, 80), "ir": (12, 81), "ur": (12, 81), "ear": (26, 113),
     "air": (26, 112), "are": (26, 112), "ere": (26, 112), "our": (26, None), "eir": (26, None), "oor": (26, None), "our_": (26, None),
 }
 # a team saying a sound that isn't its usual one: the ai of said and again. UFLI teaches these as heart words.
@@ -67,16 +67,16 @@ O_FOR_OO = {"to", "do", "who", "two", "into", "today", "together", "whom", "whos
 BORROWS_OTHER = {"any": 20, "many": 20, "pretty": None}
 A_AFTER_W = {"was", "what", "want", "wash", "water", "watch", "wasp", "swan", "swap", "wand", "warm"}
 
-# Latin parts at a seam (1 December 2026). A prefix that keeps its spelling is step 38. One that has changed its last
-# letter to match the base, or lost it, is step 39: col + lect, e + ject, su + spect, tran + scribe. The suffixes are in
-# three steps, 37 to 39, and -ion is step 41.
+# Latin parts at a seam (1 December 2026). A prefix that keeps its spelling is step 39. One that has changed its last
+# letter to match the base, or lost it, is step 40: col + lect, e + ject, su + spect, tran + scribe. The suffixes are in
+# three steps, 37 to 39, and -ion is step 42.
 PREFIX_KEEPS = {"pro", "de", "in", "con", "ex", "dis", "pre", "sub", "trans", "per", "inter", "ad", "ob", "ab", "se",
                 "super", "contra", "intro", "circum", "omni", "bene", "multi", "semi", "post", "non"}
 PREFIX_CHANGES = {"col", "com", "cor", "co", "il", "im", "ir", "ac", "af", "ag", "al", "an", "ap", "ar", "as", "at",
                   "e", "ef", "su", "suc", "suf", "sug", "sup", "sus", "tran", "tra", "di", "dif", "oc", "of", "op"}
-SUFFIX_STEP = {"ion": 41, "ate": 40, "at": 40, "or": 40, "ive": 40, "iv": 40, "ure": 42, "ur": 42,
-               "al": 43, "ic": 43, "ary": 43, "ent": 43, "ant": 43, "ance": 43, "ence": 43, "anc": 43, "enc": 43,
-               "able": 44, "abl": 44, "ible": 44, "ity": 44, "ous": 44, "ize": 44, "iz": 44, "ibl": 44}
+SUFFIX_STEP = {"ful": 38, "less": 38, "ship": 38, "hood": 38, "ion": 42, "ate": 41, "at": 41, "or": 41, "ive": 41, "iv": 41, "ure": 43, "ur": 43,
+               "al": 44, "ic": 44, "ary": 44, "ent": 44, "ant": 44, "ance": 44, "ence": 44, "anc": 44, "enc": 44,
+               "able": 45, "abl": 45, "ible": 45, "ity": 45, "ous": 45, "ize": 45, "iz": 45, "ibl": 45}
 IN_COMPOUNDS = {"into", "inside", "indoor", "indoors", "income", "input", "inland", "insight", "intake", "inlet", "onto",
                 "upon", "also", "always", "almost", "already", "although", "ago", "away", "alone", "along", "across",
                 "around", "about", "above", "another", "again", "among", "asleep", "awake", "aside", "ahead", "apart", "alive", "aloud"}
@@ -99,7 +99,7 @@ for _n, _ws in ((23, "young touch country cousin field piece chief thief believe
                 (27, "work word world worth worm worse war warm ward deer cheer steer board roar soar"),
                 (31, "every different family interest camera several chocolate village message cabbage certain mountain captain"),
                 (32, "double trouble couple"),
-                (42, "nature picture future actual factual sure sugar measure treasure pleasure pressure usual region religion million opinion onion union")):
+                (43, "nature picture future actual factual sure sugar measure treasure pleasure pressure usual region religion million opinion onion union")):
     for _w in _ws.split(): PLACED[_w] = _n
 
 NOT_COMPOUND = {"human", "because", "before"}       # a seam between two strings that are words, in a word that isn't two words joined
@@ -133,8 +133,8 @@ def _needs(word, p, side):
             if kind == "x" and low not in UNITS:              # a medial double (better, little): two closed syllables
                 out.append(14 if side == "route" else 67)
                 continue
-            if kind == "k" and low == "ch":                   # ch for /k/, a black bond: echo, chemistry (step 45)
-                out.append(45 if side == "route" else 118)
+            if kind == "k" and low == "ch":                   # ch for /k/, a black bond: echo, chemistry (step 46)
+                out.append(46 if side == "route" else 118)
                 continue
             if key not in UNITS and len(low) == 2 and low[0] == low[1]:   # any other double: carry, appear
                 out.append(14 if side == "route" else 67)
@@ -238,13 +238,13 @@ def _needs(word, p, side):
         elif len(seams) == 1 and len(head) > 1 and len(rest) > 1 and head in _words() and rest in _words() and word not in NOT_COMPOUND:
             out.append(33 if side == "route" else 67)                 # two words join whole: into, myself (step 33)
         else: out.append(28 if side == "route" else 67)               # another seam in a longer word: be + cause, hap + p + en
-    # Latin parts at the seams (steps 38 to 44, added 1 December 2026): the first part as a prefix, the others as suffixes
+    # Latin parts at the seams (steps 39 to 45, added 1 December 2026): the first part as a prefix, the others as suffixes
     if seams and side == "route" and word not in IN_COMPOUNDS:
         cuts = [-1] + sorted(seams) + [len(text) - 1]
         segs = [text[a + 1:b + 1].lower() for a, b in zip(cuts, cuts[1:])]
         base_next = segs[1] not in ("s", "es", "ed", "ing", "er", "est", "y", "ly")    # com(e) + ing isn't a prefix
-        if segs[0] in PREFIX_KEEPS and base_next: out.append(38)
-        elif segs[0] in PREFIX_CHANGES and base_next: out.append(39)
+        if segs[0] in PREFIX_KEEPS and base_next: out.append(39)
+        elif segs[0] in PREFIX_CHANGES and base_next: out.append(40)
         for s in segs[1:]:
             if s in SUFFIX_STEP: out.append(SUFFIX_STEP[s])
     elif seams and side == "ufli":

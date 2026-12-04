@@ -536,8 +536,8 @@ CHAPTERS = [(1, "ABC", "before step 1: the alphabet, the vowels, the consonant c
             (5, "Morphemes", "steps 13 to 15", (13, 15)),
             (6, "Teams and units", "steps 16 to 27", (16, 27)),
             (7, "Longer words", "steps 28 to 32", (28, 32)),
-            (8, "Families", "steps 33 to 37", (33, 37)),
-            (9, "Words built from parts", "steps 38 to 46", (38, 46))]
+            (8, "Families", "steps 33 to 38", (33, 38)),
+            (9, "Words built from parts", "steps 39 to 47", (39, 47))]
 CHAPTER = {n: name for n, name, _, _ in CHAPTERS}
 
 
@@ -547,7 +547,7 @@ def chapter_of(step): return next(n for n, _, _, r in CHAPTERS if r and r[0] <= 
 HOME_BANDS = [   # (band, what it holds, [(href, name for teachers, name in Board view or None, one line, for teachers only)])
     ("Start here", "how the site works", [
         ("system.html", "How it fits together", None, "Sound, letter, part, word and sentence as one system.", True),
-        ("progressions.html", "Steps", None, "All 46 steps in teaching order, on one page.", False),
+        ("progressions.html", "Steps", None, "All 47 steps in teaching order, on one page.", False),
         ("guide.html", "The tools", None, "The word walk, spelling, matrices, the parts dictionary, the marks and word studies: what each is and where it lives.", False),
         ("walk.html", "Word walk", None, "Look up any word and step through its marks one at a time, then its parts.", False),
         ("lists/index.html", "Spelling lists", None, "A list for each step and word family, each with a check.", True),
@@ -586,12 +586,12 @@ HOME_BANDS = [   # (band, what it holds, [(href, name for teachers, name in Boar
         ("steps/28.html", "Steps 28 to 32", None, "Open and closed syllables in longer words, weak vowels, vowels that drop out, consonant + le.", False),
         ("syllables.html", "Where a syllable swoop ends", None, "What we do when syllables and morphemes don't line up, and why.", True),
         ("studies.html", "Word studies", None, "Presentations for learners: one word family per deck.", False)]),
-    ("8 Families", "steps 33 to 37", [
-        ("steps/33.html", "Steps 33 to 37", None, "Compounds, contractions, the th and wh words, -y and -ly, un- and re-.", False),
+    ("8 Families", "steps 33 to 38", [
+        ("steps/33.html", "Steps 33 to 38", None, "Compounds, contractions, the th and wh words, -y and -ly, un- and re-, -ful and -less.", False),
         ("contractions.html", "Contractions", None, "From step 34: the vowel squeezed out, the apostrophe in its place.", False),
         ("surprising.html", "Surprising connections", None, "Words from one root that no longer look related.", False)]),
-    ("9 Words built from parts", "steps 38 to 46", [
-        ("steps/38.html", "Steps 38 to 46", None, "Prefixes that keep or change their spelling, the suffixes, ti, ci and si, tu and su, ph, ch and ps, and ough.", False)]),
+    ("9 Words built from parts", "steps 39 to 47", [
+        ("steps/39.html", "Steps 39 to 47", None, "Prefixes that keep or change their spelling, the suffixes, ti, ci and si, tu and su, ph, ch and ps, and ough.", False)]),
     ("Sentences", "words working together", [
         ("gym.html", "Sentence gym", "Gym", "Build sentences from each step&rsquo;s words.", False)]),
     ("For teachers", "to print, present and look up", [
@@ -739,14 +739,14 @@ def door_label(d):
 
 # Where a page sits (29 November 2026): the path in order, and the pages that are jump-offs from a step or a chapter.
 PATH = (["tools.html", "guide.html", "letters.html", "vowels.html", "contrasts.html"]
-        + [f"steps/{n:02d}.html" for n in range(1, 47)] + ["derivations.html"])
+        + [f"steps/{n:02d}.html" for n in range(1, 48)] + ["derivations.html"])
 PATH_NAME = {"tools.html": "The path", "guide.html": "The tools", "progressions.html": "Steps", "derivations.html": "Word families",
              "letters.html": "A: the alphabet", "vowels.html": "B: the vowels", "contrasts.html": "C: consonant contrasts"}
 # a jump-off: the step it comes from (a number), or the page it sits behind
 JUMPS = {"silent-e.html": 9, "syllables.html": 28, "studies/hope.html": 9, "fv.html": 25, "fv-grid.html": "fv.html", "studies/fv.html": 13,
          "studies/voice.html": "contrasts.html", "teams.html": 5, "word-drill.html": "progressions.html", "spelling-drill.html": "progressions.html", "placement.html": "progressions.html", "tracker.html": "progressions.html", "notations.html": "guide.html", "system.html": "tools.html", "progressions.html": "tools.html",
          "walk.html": "guide.html", "lists/index.html": "guide.html", "studies/phonesthemes.html": 6, "studies/protect.html": 13, "studies/education.html": 15,
-         "studies/sign.html": 24, "studies/form.html": 38, "studies/spek.html": 41, "studies/leg.html": 39, "studies/per.html": 41, "ablaut.html": 29, "people.html": 25, "french.html": 46, "parts.html": 13, "contractions.html": 34, "surprising.html": "derivations.html",
+         "studies/sign.html": 24, "studies/form.html": 39, "studies/spek.html": 42, "studies/leg.html": 40, "studies/per.html": 42, "ablaut.html": 29, "people.html": 25, "french.html": 47, "parts.html": 13, "contractions.html": 34, "surprising.html": "derivations.html",
          "studies.html": "guide.html", "explorations.html": "tools.html", "outliers.html": "explorations.html", "about.html": "system.html"}
 
 

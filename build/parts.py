@@ -30,10 +30,11 @@ MEANS = {
     "out-": "out, beyond", "per-": "through", "-es": "<i>-s</i> after a hissing sound, or after <i>o</i> and <i>y</i> turned to <i>i</i>",
     "-ly": "in that way; like", "-est": "most", "-less": "without", "-ness": "the state of being", "-th": "the number in order; or a state",
     "-able": "able to be", "ob-": "against, toward", "im-": "not, or into: Latin <i>in-</i>, written <i>im-</i> before m, b and p",
+    "-ish": "like; somewhat", "-hood": "the state or time of being",
     "hap": "chance, luck", "note": "a mark", "-d": "<i>-ed</i> without its e, in <i>said</i>, <i>paid</i> and <i>laid</i>",
 }
-PREFIXES = {"un", "re", "mis", "be", "a", "out", "per", "dis", "de", "pre"}
-SUFFIXES = {"s", "es", "ed", "ing", "y", "ly", "er", "est", "en", "less", "ness", "ate", "ion", "ic", "ful", "th", "al", "or", "ive", "able"}
+PREFIXES = {"un", "re", "mis", "be", "a", "out", "per", "dis", "de", "pre", "under", "over"}
+SUFFIXES = {"s", "es", "ed", "ing", "y", "ly", "er", "est", "en", "less", "ness", "ate", "ion", "ic", "ful", "th", "al", "or", "ive", "able", "ish", "ship", "hood", "ment"}
 # A prefix written another way before the root's first letter: the spelling, and the prefix it is.
 ASSIM = {"ac-": "ad-", "as-": "ad-", "col-": "com-", "con-": "com-", "e-": "ex-", "intel-": "inter-", "di-": "dis-", "il-": "in-", "pel-": "per-", "tra-": "trans-", "tran-": "trans-", "su-": "sub-", "ap-": "ad-"}
 
@@ -95,6 +96,9 @@ SUMS = {
     "teaching": ["teach", "-ing"], "hoping": ["hop(e)", "-ing"], "diving": ["div(e)", "-ing"],
     "flossing": ["floss", "-ing"], "sniffing": ["sniff", "-ing"], "jazzy": ["jazz", "-y"], "said": ["say>i", "-d"],
     "knives": ["knife>ve", "-s"], "wives": ["wife>ve", "-s"], "wolves": ["wolf>v", "-es"], "leaves": ["leaf>v", "-es"],
+    # the suffix step (3 December 2026): a dropped e, and y turned to i before a consonant suffix
+    "caring": ["car(e)", "-ing"], "argument": ["argu(e)", "-ment"], "truly": ["tru(e)", "-ly"],
+    "plentiful": ["plenty>i", "-ful"], "penniless": ["penny>i", "-less"], "silliness": ["silly>i", "-ness"],
 }
 import fv as _fv                    # every f-to-v plural, and the -fs words beside them (28 November 2026)
 for _w, _p in _fv.SUMS.items(): SUMS.setdefault(_w, _p)
@@ -303,18 +307,55 @@ def sum_html(word, parts, bold=None):
     return " + ".join(bits) + f" &rarr; <i>{html.escape(word)}</i>"
 
 
+def subcode(word, code, a, b):
+    """The marks of one part, cut out of a word's code: the units that cover letters a to b, with the options that sit
+    wholly inside them. A unit that straddles the part's edge comes whole (the ti of act + ion). Returns (letters, code)."""
+    main, *opts = [x.strip() for x in code.split(";")]
+    units, seq, pos = [], [], 0
+    for t in main.split():
+        if t in ("+", "|"): seq.append(t); continue
+        if "." not in t and t not in ("e0", "e>", "le"): return None        # a token this cut doesn't know: leave the word out
+        n = 1 if t in ("e0", "e>") else 2 if t == "le" else len(t.split(".", 1)[1])
+        units.append((t, pos, pos + n - 1)); seq.append(len(units) - 1); pos += n
+    inc = [i for i, (_, s, e) in enumerate(units) if s <= b and e >= a]
+    if not inc or pos != len(word): return None
+    first, last, base = inc[0], inc[-1], units[inc[0]][1]
+    toks = []
+    for x in seq:
+        if x == "|":
+            if toks and toks[-1] != "|": toks.append("|")
+        elif x != "+" and first <= x <= last:
+            t = units[x][0]
+            if t == "e>" and not any(u.startswith("l.") for u in toks): t = "e0"
+            toks.append(t)
+    while toks and toks[-1] == "|": toks.pop()
+    keep = []
+    for o in opts:
+        k, *r = o.split()
+        try:
+            if k in ("schwa", "box") and first <= int(r[0]) <= last: keep.append(f"{k} {int(r[0]) - first}")
+            elif k == "says" and first <= int(r[0]) <= last: keep.append(f"says {int(r[0]) - first} {r[1]}")
+            elif k == "cup" and base <= int(r[0]) <= units[last][2]: keep.append(f"cup {int(r[0]) - base}")
+            elif k in ("vault", "nudge", "bv"):
+                x, y = (int(v) for v in r[0].split(">"))
+                if first <= x <= last and first <= y <= last: keep.append(f"{k} {x - first}>{y - first}")
+        except (ValueError, IndexError): pass
+    return word[base:units[last][2] + 1], " ; ".join([" ".join(toks)] + keep)
+
+
 def write(OUT, door_page, X):
     import roots
     LW = X["LW"]
     words, means, root_means = collect(X)
     root_spells = {s for R in roots.ROOTS for c in R.get("clusters", []) for s in c["spells"]} | {"hap"}
-    index, joined = {}, {j[0]: [] for j in JOINS}
+    index, joined, where = {}, {j[0]: [] for j in JOINS}, {}
     for w, d in words.items():
         for pos, p in enumerate(d["parts"]):
             k, _ = split_part(p)
             e = index.setdefault(k, {"kind": "root" if k in root_spells else kind_of(k), "words": []})
             if w not in [x[0] for x in e["words"]]:
                 e["words"].append((w, "start" if pos == 0 else "end" if pos == len(d["parts"]) - 1 else "middle"))
+                where[(k, w)] = pos
         for j in d["joins"]: joined[j].append(w)
 
     on_steps = X.get("step_parts", {})                    # parts the manual places on the path: each gets a card
@@ -342,6 +383,29 @@ def write(OUT, door_page, X):
                 if k2 != k and kind_of(k2) != "base": c[k2] = c.get(k2, 0) + 1
         return sorted(c, key=lambda x: (-c[x], x))[:6]
 
+    def said(k):
+        """The ways an affix is drawn across its marked words (3 December 2026): the spelling holds, and the marks show
+        where the sound moves. Each drawing is cut from a word's own code, so nothing here is a rule of ours."""
+        groups = {}
+        for w, _ in index[k]["words"]:
+            if not marked(w) or w not in LW.W or (k, w) not in where: continue
+            try: seams = sorted(m["after"] for m in LW.parse(w)["marks"] if m["type"] == "seam")
+            except Exception: continue
+            cuts = [0] + [s + 1 for s in seams] + [len(w)]
+            if len(cuts) - 1 != len(words[w]["parts"]): continue
+            pos = where[(k, w)]
+            sc = subcode(w, LW.W[w], cuts[pos], cuts[pos + 1] - 1)
+            if sc: groups.setdefault(sc, []).append(w)
+        if len(groups) < 2: return ""
+        figs = []
+        for (text, code), ws in sorted(groups.items(), key=lambda g: (-len(g[1]), g[0]))[:4]:
+            try: pic = X["svg_of"](text, 34, code, f"{k}, as it is marked in {ws[0]}")
+            except Exception: continue
+            eg = ", ".join(f"<i>{html.escape(w)}</i>" for w in sorted(ws, key=len)[:3])
+            figs.append(f'<figure class="word psaid-fig">{pic}<figcaption>in {eg}</figcaption></figure>')
+        if len(figs) < 2: return ""
+        return f'<div class="psaid"><p class="pwith">Marked {len(figs)} ways in these words. The spelling stays the same.</p><div class="words rrow">{"".join(figs)}</div></div>'
+
     def card(k):
         e = index[k]
         ws = sorted(e["words"], key=lambda x: (len(words[x[0]]["parts"]), x[0]))
@@ -365,7 +429,7 @@ def write(OUT, door_page, X):
             if m: mtx = '<button type="button" class="mx-open">Show the matrix</button>' + m.replace('<div class="mtx"', '<div class="mtx" hidden', 1)
         return (f'<details class="ppart" id="{pid(k)}" data-k="{html.escape(bare(k))}" data-words="{html.escape(" ".join(w for w, _ in ws))}">'
                 f'<summary><b>{html.escape(k)}</b>{f"<span class=pm>{mean}</span>" if mean else ""}<span class="pcnt">{n} {"word" if n == 1 else "words"}</span></summary>{lesson}'
-                f'{mtx}<ul class="pwords">{"".join(word_li(w, k) for w, _ in ws)}</ul>{stacks}{src}</details>')
+                f'{mtx}{said(k) if e["kind"] in ("pre", "suf") else ""}<ul class="pwords">{"".join(word_li(w, k) for w, _ in ws)}</ul>{stacks}{src}</details>')
 
     groups = [("pre", "Prefixes", "Before the base."), ("suf", "Suffixes", "After the base. One word can stack several."),
               ("root", "Roots", "A root can have several spellings. Its family page gathers them."),

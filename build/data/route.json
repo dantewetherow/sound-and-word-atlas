@@ -1,5 +1,5 @@
 {
- "intro": "The legomorphic path has forty-six steps in eleven bands. Each mark enters with the first word that needs it, and the verb kernel runs through every band. The orientation map shows the same route with each word's letters in colour.",
+ "intro": "The legomorphic path has forty-seven steps in eleven bands. Each mark enters with the first word that needs it, and the verb kernel runs through every band. The orientation map shows the same route with each word's letters in colour.",
  "bands": [
   {
    "name": "Sounds and syllables",
@@ -80,26 +80,27 @@
     34,
     35,
     36,
-    37
+    37,
+    38
    ]
   },
   {
    "name": "Words built from parts",
    "steps": [
-    38,
     39,
     40,
     41,
     42,
     43,
     44,
-    45
+    45,
+    46
    ]
   },
   {
    "name": "One more unit",
    "steps": [
-    46
+    47
    ]
   }
  ],
@@ -229,9 +230,11 @@
    "kernel_md": "none",
    "carney": "*h* as a helper (auxiliary) letter in *ch*, *sh* and *ph*, p. 39; *ch*, p. 226; *th*, p. 232; *sh*, p. 240; *wh*, p. 253",
    "parts": [
-    "-th"
+    "-th",
+    "-ish",
+    "-ship"
    ],
-   "parts_why": "Two letters, one sound, as *with*.",
+   "parts_why": "Two letters, one sound, as *with*. The *sh* of this step is in two suffixes: *-ish* and *-ship*.",
    "words": [
     "the",
     "she",
@@ -400,9 +403,10 @@
     "-er",
     "-or",
     "-ar",
-    "per-"
+    "per-",
+    "under-"
    ],
-   "parts_why": "A vowel and r as one unit, as *her* and *for*.",
+   "parts_why": "A vowel and r as one unit, as *her* and *for*. *under-* has the *er* of this step.",
    "words": [
     "or",
     "for",
@@ -589,7 +593,12 @@
     "again",
     "many"
    ],
-   "contrast_md": "*food/good, bead/bread, heal/health*"
+   "contrast_md": "*food/good, bead/bread, heal/health*",
+   "parts": [
+    "-ful",
+    "-hood"
+   ],
+   "parts_why": "*-ful* has the *u* of *put* and *-hood* the *oo* of *good*."
   },
   {
    "n": 21,
@@ -795,7 +804,11 @@
     "music",
     "basic"
    ],
-   "contrast_md": "*even/seven, diner/dinner, super/supper, later/latter*"
+   "contrast_md": "*even/seven, diner/dinner, super/supper, later/latter*",
+   "parts": [
+    "over-"
+   ],
+   "parts_why": "*over-* opens with a long *o*, as *open* does."
   },
   {
    "n": 29,
@@ -1018,6 +1031,44 @@
   },
   {
    "n": 38,
+   "title": "A suffix that starts with a consonant",
+   "band": "Families",
+   "words_md": "-ful: *hopeful, careful, useful, helpful*; -less: *hopeless, careless, useless*; -ness and -ment: *kindness, sadness, movement, payment*; -ship and -hood: *friendship, childhood*; y turns to i: *happiness, silliness, plentiful, penniless*; contrast *hoping/hopeful, caring/careful, using/useful, moving/movement*",
+   "marks": "none: the seam. The *e* stays, with its vault",
+   "kernel_md": "none",
+   "carney": "The *e* drops before an ending that begins with a vowel, p. 130; *i* before some endings (*happiness*), p. 136",
+   "parts": [
+    "-ful",
+    "-less",
+    "-ness",
+    "-ment",
+    "-ship",
+    "-hood"
+   ],
+   "parts_why": "Back again, now joined to words. Each starts with a consonant, so the base keeps its *e*.",
+   "words": [
+    "hopeful",
+    "careful",
+    "useful",
+    "helpful",
+    "hopeless",
+    "careless",
+    "useless",
+    "kindness",
+    "sadness",
+    "movement",
+    "payment",
+    "friendship",
+    "childhood",
+    "happiness",
+    "silliness",
+    "plentiful",
+    "penniless"
+   ],
+   "contrast_md": "*hoping/hopeful, caring/careful, using/useful, moving/movement*"
+  },
+  {
+   "n": 39,
    "title": "Latin prefixes that keep their spelling",
    "band": "Words built from parts",
    "words_md": "*protect, produce, describe, design, inform, inspect, conduct, extend, disagree, prepaid, subscribe, transform*; contrast *describe/inscribe/subscribe/prescribe, inform/conform/transform, produce/induce/deduce, inspect/prospect*",
@@ -1047,7 +1098,7 @@
    "contrast_md": "*describe/inscribe/subscribe/prescribe, inform/conform/transform, produce/induce/deduce, inspect/prospect*"
   },
   {
-   "n": 39,
+   "n": 40,
    "title": "Latin prefixes that change or lose a letter",
    "band": "Words built from parts",
    "words_md": "the last letter changes to match the base: *collect, connect, command, assign, attend, arrive, approve, announce*; a letter is lost: *elect, suspect, transcribe*; contrast *select/elect/collect, inspect/suspect, describe/transcribe, design/assign, comprehend/apprehend*",
@@ -1076,7 +1127,7 @@
    "contrast_md": "*select/elect/collect, inspect/suspect, describe/transcribe, design/assign, comprehend/apprehend*"
   },
   {
-   "n": 40,
+   "n": 41,
    "title": "-ate, -or and -ive",
    "band": "Words built from parts",
    "words_md": "-ate: *educate, illustrate, narrate*; -or: *collector, conductor, inspector*; -ive: *protective, detective, productive*; contrast *act/actor/active, protect/protector/protective, collect/collector/collective, educate/educator, narrate/narrator/narrative*",
@@ -1097,7 +1148,7 @@
    "contrast_md": "*act/actor/active, protect/protector/protective, collect/collector/collective, educate/educator, narrate/narrator/narrative*"
   },
   {
-   "n": 41,
+   "n": 42,
    "title": "ti, ci and si: action, special, vision",
    "band": "Words built from parts",
    "words_md": "the act family: *act, action, actor, active, react, create, creation, creator*; ti: *nation, station*; ci: *special, social, musician*; si: *vision, decision, extension*; contrast *act/action, create/creation, music/musician, extend/extension*",
@@ -1129,7 +1180,7 @@
    "contrast_md": "*act/action, create/creation, music/musician, extend/extension*"
   },
   {
-   "n": 42,
+   "n": 43,
    "title": "tu, su, gi and i: nature, measure, region, million",
    "band": "Words built from parts",
    "words_md": "tu: *nature, picture, future, lecture, scripture, actual*; su: *sure, measure, treasure, pleasure, usual*; gi: *region, religion*; i for the sound of y: *million, opinion, onion, union*; contrast *act/actual, fact/factual, please/pleasure, press/pressure*",
@@ -1162,7 +1213,7 @@
    "parts_why": "The suffix of *lecture* and *nature*: lect + ure, nat + ure. The t and the u share the bond bar."
   },
   {
-   "n": 43,
+   "n": 44,
    "title": "-al, -ic, -ary, -ent and -ance",
    "band": "Words built from parts",
    "words_md": "-al and -ic: *formal, normal, medical, logical, artistic, harmonic*; -ary: *ordinary, legendary*; -ent, -ant, -ence, -ance: *intelligent, significant, ignorance, experience*; contrast *form/formal, logic/logical, artist/artistic, legend/legendary, ignorant/ignorance, intelligent/intelligence*",
@@ -1193,7 +1244,7 @@
    "contrast_md": "*form/formal, logic/logical, artist/artistic, legend/legendary, ignorant/ignorance, intelligent/intelligence*"
   },
   {
-   "n": 44,
+   "n": 45,
    "title": "-able, -ible, -ity, -ous and -ize",
    "band": "Words built from parts",
    "words_md": "-able: *readable, washable, fixable, teachable, comfortable*; -ible: *legible, eligible, possible, terrible, flexible*; -ity: *authority, simplicity, similarity*; -ous: *enormous, conscious, luminous, perilous*; -ize: *recognize, apologize, harmonize*; contrast *read/readable, wash/washable, legible/illegible, formal/formality, similar/similarity, peril/perilous, harmony/harmonize, apology/apologize, author/authority/authorize*",
@@ -1230,7 +1281,7 @@
    "contrast_md": "*read/readable, wash/washable, legible/illegible, formal/formality, similar/similarity, peril/perilous, harmony/harmonize, apology/apologize, author/authority/authorize*"
   },
   {
-   "n": 45,
+   "n": 46,
    "title": "Greek parts: ph, ch for /k/, ps and y",
    "band": "Words built from parts",
    "words_md": "ph: *photo, phone, graph, telephone, photograph, alphabet*; ch for /k/: *echo, anchor, chemistry, technology*; ps and eu: *psychology, eucalyptus*; two Greek parts: *biology, geology, microscope, telescope*; y inside a word: *myth, gym, type*; contrast *photograph/autograph/paragraph, biology/geology/ecology, microscope/telescope/periscope, telephone/telescope/telegraph*",
@@ -1270,7 +1321,7 @@
    "contrast_md": "*photograph/autograph/paragraph, biology/geology/ecology, microscope/telescope/periscope, telephone/telescope/telegraph*"
   },
   {
-   "n": 46,
+   "n": 47,
    "title": "ough and augh",
    "band": "One more unit",
    "words_md": "the vowel of saw: *thought, bought, brought, fought, caught, taught, daughter*; long o: *though, dough*; the vowel of moon: *through*; two syllables: *thorough*; contrast *though/through/thought, through/thorough, bought/brought, taught/caught*",
@@ -1302,5 +1353,5 @@
   "The black bond bar enters the map's key at step 24, but *qu* (step 4), *wh* (step 5) and *ng* (step 13) already take it on the cards and in the appendix. The key could name it at step 5.",
   "The pointer pill at step 35 is a proposed mark, not a decided one."
  ],
- "note_16_32": "The steps from 16 on were added as a draft on 15 October 2026, and the path grew to forty-one steps on 1 December 2026. On 3 December 2026 the steps were put in a new order, after an audit of how hard each step's words are. The vowel teams and units (steps 16 to 27) now come before longer words (steps 28 to 32). A step for compound words was added at step 33. The suffixes -ate, -or and -ive (step 40) now come before ti, ci and si (step 41). The same day four steps were added for spellings the path didn't teach: more teams with a second sound (step 23); or and ar after w, with eer and oar (step 27); a vowel that drops out, with -age and -ain (step 31); and tu, su, gi and i (step 42), where -ure moved, since tu and su take the green bond bar as ti and si do. The path has forty-six steps, and the step numbers below are the new ones.\nThese counts were made on the thirty-two-step path and haven't been run again. With the same script and assumptions as the table for the Early Literacy Profile (Central Okanagan) (ELP), 144 of the 148 ELP words were readable by step 26. *Of, laugh, pretty* and *people* stayed one-offs; *laugh* now has a place at step 25. In adult text (wordfreq, top 6,000 words), the share of running words readable on the path rose from about 46% at step 15 to about 70% at step 26."
+ "note_16_32": "The steps from 16 on were added as a draft on 15 October 2026, and the path grew to forty-one steps on 1 December 2026. On 3 December 2026 the steps were put in a new order, after an audit of how hard each step's words are. The vowel teams and units (steps 16 to 27) now come before longer words (steps 28 to 32). A step for compound words was added at step 33. The suffixes -ate, -or and -ive (step 41) now come before ti, ci and si (step 42). The same day four steps were added for spellings the path didn't teach: more teams with a second sound (step 23); or and ar after w, with eer and oar (step 27); a vowel that drops out, with -age and -ain (step 31); and tu, su, gi and i (step 43), where -ure moved, since tu and su take the green bond bar as ti and si do. That evening a step was added for suffixes that start with a consonant (step 38: -ful, -less, -ness, -ment, -ship and -hood), where the base keeps the e that step 15 drops. The path has forty-seven steps, and the step numbers below are the new ones.\nThese counts were made on the thirty-two-step path and haven't been run again. With the same script and assumptions as the table for the Early Literacy Profile (Central Okanagan) (ELP), 144 of the 148 ELP words were readable by step 26. *Of, laugh, pretty* and *people* stayed one-offs; *laugh* now has a place at step 25. In adult text (wordfreq, top 6,000 words), the share of running words readable on the path rose from about 46% at step 15 to about 70% at step 26."
 }

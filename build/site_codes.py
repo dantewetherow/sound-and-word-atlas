@@ -89,7 +89,7 @@ SITE_CODES = {
     "unhappy": "s.u c.n + | c.h s.a x.pp + | b.y ; bv 5>4 ; says 5 ee", "unlock": "s.u c.n + | c.l s.o k.ck",
     "redo": "c.r l.e + | c.d b.o ; says 3 oo", "replay": "c.r l.e + | c.pl t.ay",
     "refill": "c.r l.e + | c.f s.i k.ll", "reread": "c.r l.e + | c.r t.ea c.d",
-    # step 45: ph as a black bond bar (as kn); photo as pony
+    # step 46: ph as a black bond bar (as kn); photo as pony
     "photo": "k.ph l.o | c.t l.o", "phone": "k.ph l.o c.n e>", "graph": "c.gr s.a k.ph",
     "alphabet": "s.a c.l | k.ph b.a | c.b s.e c.t ; schwa 3",
     # the steps' contrasts, drawn on the step pages since 10 November 2026, each as the word named beside it
@@ -164,6 +164,9 @@ PART_CODES = {
     "a-": "b.a", "-able": "b.a | c.b le", "-ible": "b.i | c.b le", "ple": "c.p le", "-y": "b.y", "-ly": "c.l b.y",
     "graph": "c.gr s.a k.ph", "phone": "k.ph l.o c.n e>", "morph": "c.m r.or k.ph",
     "-ive": "s.i c.v e0",                                         # as give and live (step 8)
+    # English affixes placed where their spelling arrives (3 December 2026)
+    "-ish": "s.i g.sh", "-ship": "g.sh s.i c.p", "under-": "s.u c.n | c.d r.er", "over-": "l.o | c.v r.er",
+    "-ful": "c.f b.u c.l ; says 1 ʊ", "-hood": "c.h t.oo c.d ; says 1 ʊ",
     "-ion": "s.a c.c | g.ti b.o c.n ; seam 2",                    # drawn inside action, as notation's ti (ruled 8 November 2026)
     # the parts on the eight steps added on 1 December 2026, each marked as it is in the step's own words
     "-ment": "c.m b.e c.nt ; schwa 1",

@@ -296,50 +296,54 @@
    ]
   },
   "38": {
+   "lessons": [],
+   "note": "Not yet lined up with a UFLI lesson."
+  },
+  "39": {
    "lessons": [
     104,
     105
    ],
    "note": "UFLI teaches pre- and dis-. The path adds pro-, de-, in-, con-, ex-, sub- and trans-."
   },
-  "39": {
+  "40": {
    "lessons": [],
    "note": "No UFLI lesson teaches a prefix that changes to match its base, as col + lect."
   },
-  "40": {
+  "41": {
    "lessons": [
     120,
     121
    ],
    "note": "UFLI's -ture is the path's -ure: the t belongs to the base."
   },
-  "41": {
+  "42": {
    "lessons": [
     119
    ]
   },
-  "42": {
+  "43": {
    "lessons": [],
    "note": "Not yet lined up with a UFLI lesson."
   },
-  "43": {
+  "44": {
    "lessons": [],
    "note": "No UFLI lesson is lined up with these suffixes."
   },
-  "44": {
+  "45": {
    "lessons": [
     126
    ],
    "note": "UFLI teaches -able and -ible together. On the path -able comes with consonant + le at step 32."
   },
-  "45": {
+  "46": {
    "lessons": [
     50,
     118
    ],
-   "note": "UFLI teaches ph with the first digraphs and ch for /k/ at lesson 118. The path keeps both for step 45."
+   "note": "UFLI teaches ph with the first digraphs and ch for /k/ at lesson 118. The path keeps both for step 46."
   },
-  "46": {
+  "47": {
    "lessons": [
     116
    ]

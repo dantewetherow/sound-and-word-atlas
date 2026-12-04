@@ -52,7 +52,7 @@ def write(door_page, X):
 </div></section>
 <section class="about wd" aria-labelledby="wd-h"><div class="wrap">
 <h2 id="wd-h">Steps</h2>
-<div class="wd-quick" role="group" aria-label="Choose steps"><button type="button" data-pick="1-4">Steps 1 to 4</button><button type="button" data-pick="1-12">1 to 12</button><button type="button" data-pick="13-15">13 to 15: endings</button><button type="button" data-pick="16-27">16 to 27: teams and units</button><button type="button" data-pick="28-32">28 to 32: longer words</button><button type="button" data-pick="38-46">38 to 46: words from parts</button><button type="button" data-pick="all">All</button><button type="button" data-pick="none">None</button></div>
+<div class="wd-quick" role="group" aria-label="Choose steps"><button type="button" data-pick="1-4">Steps 1 to 4</button><button type="button" data-pick="1-12">1 to 12</button><button type="button" data-pick="13-15">13 to 15: endings</button><button type="button" data-pick="16-27">16 to 27: teams and units</button><button type="button" data-pick="28-32">28 to 32: longer words</button><button type="button" data-pick="39-47">39 to 47: words from parts</button><button type="button" data-pick="all">All</button><button type="button" data-pick="none">None</button></div>
 <div class="wd-chips" role="group" aria-label="Steps in the drill">{chips}</div>
 <div class="tm-set wd-set" role="group" aria-label="Drill settings">
   {seg("what", "Words", [("both", "Words and contrasts"), ("words", "Words"), ("sets", "Contrasts")])}
