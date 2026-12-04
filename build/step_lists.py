@@ -495,7 +495,7 @@ L.append(S(42, "A base from Latin keeps its spelling through its family (Watkins
     ["If <i>-tion</i> is spelled as one suffix, the base cannot be seen. With <i>-ion</i>, <i>action</i> is <i>act</i> + <i>ion</i> and "
      "the t was there all along.",
      "The check ends with <i>actual</i>, where the t of act spells /ch/: the base keeps its spelling, not its sound."],
-    more_links=[("Parts dictionary", "parts.html#lessons", "it&rsquo;s -ion, not -tion"), ("The *deuk- family", "roots/deuk.html", "produce, production")]))
+    more_links=[("Parts dictionary", "parts-lessons.html", "it&rsquo;s -ion, not -tion"), ("The *deuk- family", "roots/deuk.html", "produce, production")]))
 
 L.append(S(41, "Three suffixes join at a seam: <b>narr + ate</b>, <b>collect + or</b>, <b>protect + ive</b>. An e drops before a suffix that starts with a vowel.",
     [("educate", "e + duc + ate", "Schools educate children."), ("narrate", "narr + ate", "She will narrate the film."), ("collector", "col + lect + or", "He is a stamp collector."),

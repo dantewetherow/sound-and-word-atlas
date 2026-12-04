@@ -67,6 +67,7 @@ PAGES = [
     ("fv-grid.html", "walk", "The f and v grid", "Every f word that can turn to v, by plural, verb, adjectives and related words: clusters, gaps and breaks."),
     ("fv.html", "walk", "From f to v", "knife, knives; leaf, leaves; wolf, wolves: every f-to-v plural, half and halve, and th and s doing the same."),
     ("parts.html", "parts", "Parts dictionary", "Prefixes, suffixes, roots and joins, each with every word that has it."),
+    ("parts-lessons.html", "parts", "What the parts teach", "What a part or a family teaches about spelling, each with its words."),
     ("roots/leg.html", "parts", "*leg-: to gather", "The first root family: Greek and Latin words for gathering, choosing, reading and saying."),
     ("roots/deuk.html", "parts", "*deuk-: to lead", "A root family: produce, reduce, conduct, educate, duke and tug, with a lesson on stress."),
     ("roots/sem.html", "parts", "*sem-: one, same", "A root family: similar, simple, assemble and same, with a lesson on doubles at the front of a word."),
@@ -609,7 +610,8 @@ HOME_TILES = [t for _, _, ts in HOME_BANDS for t in ts]   # the All pages menu r
 # collections left to the Collections page, so the menu is short enough to scan.
 _ABC = {"letters.html", "vowels.html", "contrasts.html"}
 _ONE_COLLECTION = {"ablaut.html", "fv.html", "people.html", "french.html", "contractions.html", "surprising.html"}
-MENU_TILES = []
+# The path, with the lesson matrix, comes first: it was reachable only from the home page (3 December 2026).
+MENU_TILES = [("tools.html", "The path", None, "The lesson matrix: every lesson as a row, with its contrasts, lists, families and collections.", False)]
 for _t in HOME_TILES:
     if _t[0] in _ONE_COLLECTION: continue
     if _t[0] in _ABC:

@@ -497,11 +497,7 @@ def write(OUT, door_page, X):
 <p class="psort" data-g="fam" hidden>Order: <button type="button" data-o="az" aria-pressed="true">A to Z</button><button type="button" data-o="n" aria-pressed="false">Most words first</button></p>
 <div class="door-tiles">{fams}</div>
 <p class="t-only"><a href="derivations.html">Where the roots come from, and the sources they cite</a>.</p>
-</div></section>
-<section class="about" id="lessons" aria-labelledby="les-h"><div class="wrap">
-<h2 id="les-h">Lessons</h2>
-<p class="sub t-only">What a part or a family teaches about spelling, each with its words.</p>
-<ul class="plessons">{"".join(f'<li><a href="#{pid(k)}">{LESSONS[k][0]}</a> <span>{html.escape(k)}</span></li>' for k in LESSONS)}{"".join(f'<li><a href="{u}">{t}</a> <span>{html.escape(w)}</span></li>' for t, u, w in FAMILY_LESSONS)}</ul>
+<p class="t-only"><a href="parts-lessons.html">What the parts teach about spelling</a>: {len(LESSONS) + len(FAMILY_LESSONS)} short lessons, each with its words.</p>
 </div></section>
 {"".join(secs)}
 <section class="about t-only"><div class="wrap">
@@ -509,6 +505,18 @@ def write(OUT, door_page, X):
 </div></section>
 {PARTS_JS}{pop_js()}{__import__("matrix").JS}"""
     door_page("parts", "Parts dictionary · Sounds and Words, Assembled", "Every analysed word, gathered by the parts it is built from.", body)
+
+    # What the parts teach (3 December 2026, Dante): the list of spelling lessons has its own page, so the dictionary
+    # goes straight from its families to its parts. Each lesson still sits inside its part's entry or on its family page.
+    items = "".join(f'<li><a href="parts.html#{pid(k)}">{LESSONS[k][0]}</a> <span>{html.escape(k)}</span></li>' for k in LESSONS)
+    items += "".join(f'<li><a href="{u}">{t}</a> <span>{html.escape(w)}</span></li>' for t, u, w in FAMILY_LESSONS)
+    door_page("parts-lessons", "What the parts teach · Sounds and Words, Assembled", "What a part or a family teaches about spelling, each with its words.",
+              f"""<section class="hero"><div class="wrap">
+<p class="eyebrow t-only"><a href="parts.html">Parts dictionary</a></p>
+<h1>What the parts teach</h1>
+<p class="lead">What a part or a family teaches about spelling, each with its words. A part&rsquo;s lesson opens in its entry in the Parts dictionary; a family&rsquo;s opens on its family page.</p>
+</div></section>
+<section class="about"><div class="wrap"><ul class="plessons">{items}</ul></div></section>""")
 
     # for the Words layer: each word's sum, part by part, and for the search: every part
     sums = {}
