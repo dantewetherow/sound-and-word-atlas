@@ -4137,6 +4137,8 @@ def write(OUT, page, header, footer, X):
     for R in ROOTS:
         if R.get("clusters"):
             middle = clusters_html(R)
+            import tree                                                # Dante's word tree, for a family with twin bases (4 December 2026)
+            middle = tree.section(R, cluster_words(R)) + middle
             for c, w, *_ in cluster_words(R):
                 found.append((w, f"roots/{R['slug']}.html#{doors.word_id(w)}", R["label"]))
             spell_of = {w: bold for c, w, p, m, bold in cluster_words(R)}

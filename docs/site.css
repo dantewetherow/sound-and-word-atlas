@@ -1664,3 +1664,27 @@ details.ppart .psaid-fig figcaption { font-size: 0.85rem; color: var(--soft); }
    usual; a part that would glide steps to its place at the same moment. Before this, the e went and the ending moved
    at once, and the strike came later over nothing. */
 @media (prefers-reduced-motion: reduce) { .walk-stage svg .jsl, .pwalk .wstage svg .jsl, .walk-stage svg .jp, .pwalk .wstage svg .jp, .walk-stage svg .jm, .pwalk .wstage svg .jm, .walk-stage svg .jn, .pwalk .wstage svg .jn, .walk-stage svg .jin, .pwalk .wstage svg .jin, .walk-stage svg .jab, .pwalk .wstage svg .jab, .walk-stage svg .jsh, .pwalk .wstage svg .jsh { animation-duration: .01s !important; } }
+
+/* word trees (4 December 2026): Dante's whiteboard drawing, the root at the bottom and a word at each stop */
+.wt-bar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 10px 0; }
+.wt-limbs { display: flex; flex-wrap: wrap; gap: 6px; }
+.wt-limbs button, .wt-fit { font: inherit; font-size: 0.88rem; border: 1px solid var(--line); border-radius: 999px; padding: 5px 13px; background: var(--card); color: var(--ink); cursor: pointer; }
+.wt-limbs button[aria-pressed="true"], .wt-fit[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.wt-limbs button:focus-visible, .wt-fit:focus-visible { outline: 2px solid var(--modal); outline-offset: 2px; }
+.wt-fit { margin-left: auto; }
+.wt-box { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--card); padding: 6px; }
+.wt-svg { display: block; margin: 0 auto; height: auto; font-family: Lexend, system-ui, sans-serif; text-anchor: middle; }
+.wt-line { fill: none; stroke: var(--soft); stroke-width: 1.6; opacity: .7; stroke-linejoin: round; }
+.wt-line.hot { stroke: var(--modal); stroke-width: 2.6; opacity: 1; }
+.wt-pill { fill: var(--card); stroke: var(--line); }
+.wt-pill.hot { stroke: var(--modal); }
+.wt-aff { font-size: 14px; fill: var(--modal); }
+.wt-word { font-size: 19px; fill: var(--ink); cursor: pointer; }
+.wt-word.hot { font-weight: 600; }
+.wt-word:focus-visible { outline: 2px solid var(--modal); outline-offset: 3px; }
+.wt-base { font-size: 26px; font-weight: 500; fill: var(--verb); }
+.wt-root { font-size: 22px; fill: var(--ink); font-style: italic; }
+.wt-gl { font-size: 13px; fill: var(--soft); }
+.wt-sum { margin: 10px 0 4px; min-height: 1.5em; color: var(--soft); }
+.wt-sum b { color: var(--ink); font-weight: 600; }
+.wtree { contain: inline-size; } .wt-box { max-width: 100%; box-sizing: border-box; }
