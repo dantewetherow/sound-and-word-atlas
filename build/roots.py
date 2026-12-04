@@ -2771,6 +2771,7 @@ CODE = {
             ("decoded", ["de", "cod(e)", "ed"], "code", "turned back from code"),
             ("decoding", ["de", "cod(e)", "ing"], "code", "turning back from code"),
             ("decoder", ["de", "cod(e)", "er"], "code", "one who decodes, or a thing that does"),
+            ("decodable", ["de", "cod(e)", "able"], "code", "able to be decoded; of a text, made of words a learner has the letters and sounds to read"),
             ("encode", ["en", "code"], "code", "to put into code"),
             ("encoded", ["en", "cod(e)", "ed"], "code", "put into code"),
             ("encoding", ["en", "cod(e)", "ing"], "code", "putting into code"),
