@@ -1341,7 +1341,6 @@ dialog.pwalk::backdrop { background: color-mix(in srgb, var(--ink) 45%, transpar
 .walk-stage svg .ja, .pwalk .wstage svg .ja { opacity: 0; animation: wja .45s ease 1.3s forwards; }
 @keyframes wjx { to { stroke-dashoffset: 0; } }
 @keyframes wja { to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .walk-stage svg .jx, .pwalk .wstage svg .jx { animation: none; stroke-dashoffset: 0; opacity: 1; } .walk-stage svg .ja, .pwalk .wstage svg .ja, .walk-stage svg .js, .pwalk .wstage svg .js, .walk-stage svg .jr, .pwalk .wstage svg .jr { animation: none; opacity: 1; } .walk-stage svg .jo, .pwalk .wstage svg .jo { animation: none; opacity: 0; } }
 /* Show ours sits just under its button, above the learner's word, so the eye reads down from ours to theirs (28 November 2026) */
 .walk-main > .try-ours { margin: 0 0 10px; }
 .walk-main > .try-open { margin: 0 0 8px; }
@@ -1363,12 +1362,6 @@ html[data-view="student"] .cx .cgroup, html[data-view="student"] .cx .pcard, htm
 @keyframes wjm { from { opacity: 0; transform: translateX(var(--dx)); } to { opacity: 1; transform: translateX(0); } }
 @keyframes wjp { from { transform: translateX(0); } to { transform: translateX(var(--dx)); } }
 @keyframes wjn { from { opacity: 0; transform: translateX(var(--dx)); } to { opacity: 1; transform: translateX(0); } }
-@media (prefers-reduced-motion: reduce) {
-  .walk-stage svg .jm, .pwalk .wstage svg .jm, .walk-stage svg .jn, .pwalk .wstage svg .jn { animation: none; opacity: 1; transform: none; }
-  .walk-stage svg .jp, .pwalk .wstage svg .jp { animation: none; transform: translateX(var(--dx)); }
-  .walk-stage svg .jv, .pwalk .wstage svg .jv, .walk-stage svg .jt, .pwalk .wstage svg .jt { animation: none; opacity: 0; }
-  .walk-stage svg .jb, .pwalk .wstage svg .jb { animation: none; stroke-dashoffset: 0; opacity: 1; } .walk-stage svg .jxx, .pwalk .wstage svg .jxx { animation: none; opacity: 1; }
-}
 
 /* the chapter strip (29 November 2026): where a page sits on the path, with back and next */
 .chap { border-bottom: 1px solid var(--line); background: var(--card); font-size: 0.95rem; }
@@ -1465,8 +1458,6 @@ table.pl td { font-family: var(--display); font-size: 1.3rem; }
 /* the e that drops (30 November 2026, Dante's subscriber): the ending comes in after the struck e; the e fades and the
    seam and the ending slide back over its place */
 .walk-stage svg .jsl, .pwalk .wstage svg .jsl { animation: wjsh .6s ease 2.3s forwards; }
-@media (prefers-reduced-motion: reduce) { .walk-stage svg .jsl, .pwalk .wstage svg .jsl { animation: none; transform: translateX(var(--dx)); } }
-@media (prefers-reduced-motion: reduce) { .walk-stage svg .ja.jab, .pwalk .wstage svg .ja.jab { animation: none; opacity: 0; } .walk-stage svg .ja.jsh, .pwalk .wstage svg .ja.jsh { animation: none; opacity: 1; transform: translateX(var(--dx)); } }
 
 /* the assembly (29 November 2026): on the full screen, the word being built is drawn above the matrix, a join at a time */
 .masm { display: none; }
@@ -1516,7 +1507,6 @@ table.pl td { font-family: var(--display); font-size: 1.3rem; }
 /* a doubling join, in Dante's order (30 November 2026): the ending waits beside the word, then slides in over the e */
 .walk-stage svg .jin, .pwalk .wstage svg .jin { transform: translateX(var(--dx)); animation: wjin .6s ease forwards; }
 @keyframes wjin { from { transform: translateX(var(--dx)); } to { transform: translateX(0); } }
-@media (prefers-reduced-motion: reduce) { .walk-stage svg .jin, .pwalk .wstage svg .jin { animation: none; transform: none; } }
 
 /* word drill (30 November 2026) */
 .wd-quick { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
@@ -1669,3 +1659,8 @@ details.ppart .psaid-fig figcaption { font-size: 0.85rem; color: var(--soft); }
 @media (max-width: 900px) { .wd-set, .wd-set:has(.wd-opt:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .wd-set, .wd-set:has(.wd-opt:nth-child(4):last-child) { grid-template-columns: minmax(0, 1fr); } }
 .wd-opt { grid-template-rows: auto 1fr; }
+
+/* reduced motion (4 December 2026): a join keeps its order, since the order is the lesson. Fades and the strike play as
+   usual; a part that would glide steps to its place at the same moment. Before this, the e went and the ending moved
+   at once, and the strike came later over nothing. */
+@media (prefers-reduced-motion: reduce) { .walk-stage svg .jsl, .pwalk .wstage svg .jsl, .walk-stage svg .jp, .pwalk .wstage svg .jp, .walk-stage svg .jm, .pwalk .wstage svg .jm, .walk-stage svg .jn, .pwalk .wstage svg .jn, .walk-stage svg .jin, .pwalk .wstage svg .jin, .walk-stage svg .jab, .pwalk .wstage svg .jab, .walk-stage svg .jsh, .pwalk .wstage svg .jsh { animation-duration: .01s !important; } }
