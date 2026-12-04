@@ -68,6 +68,7 @@ def write(door_page, door_head):
       <button type="button" role="radio" aria-checked="false" data-pen="subject"><span class="sw-i" style="background:var(--subject)"></span>Green</button>
       <button type="button" role="radio" aria-checked="false" data-pen="erase"><span class="sw-i sw-erase"></span>Eraser</button>
     </div>
+    <label class="gp-thick">Line <input type="range" min="2" max="28" step="1" value="6" aria-label="Line thickness"><span class="gp-dot" aria-hidden="true"></span></label>
     <button type="button" class="gp-lines" aria-pressed="false">Writing lines</button>
     <button type="button" class="gp-undo">Undo</button>
     <button type="button" class="gp-clear">Clear</button>
@@ -76,7 +77,7 @@ def write(door_page, door_head):
   <div class="gp-sheet"><canvas class="gp-grid" aria-hidden="true"></canvas><canvas class="gp-ink" role="img" aria-label="Graph paper: write on it with a finger, a pen or the mouse"></canvas><div class="gp-ring" aria-hidden="true" hidden></div></div>
 </div>
 </div>
-<p class="sub t-only">The graph paper is for showing how a letter is formed: where it starts, which way it goes, and where it sits. <i>Writing lines</i> adds a top line, a dashed middle line and a baseline on the grid. There is room below for the tails of g, j, p, q and y. Red is for the vowels, and green for sh, th and ch. The eraser rubs out part of a stroke; Undo takes back the last thing drawn or erased. The circle under a consonant marks its sound. Under a vowel, the first tap gives the short sound and the cup. The second gives the long sound, which is the letter&rsquo;s name, and the long mark. A third tap clears it. Under y, the first tap is the consonant of <i>yes</i>, the second the vowel of <i>my</i> (<a href="steps/03.html">step 3</a>). X has one circle, though it spells two sounds, /k/ and /s/. The soft sounds of c and g come at <a href="steps/10.html">step 10</a>.</p>
+<p class="sub t-only">The graph paper is for showing how a letter is formed: where it starts, which way it goes, and where it sits. <i>Writing lines</i> adds a top line, a dashed middle line and a baseline on the grid. There is room below for the tails of g, j, p, q and y. Red is for the vowels, and green for sh, th and ch. The <i>Line</i> slider sets how thick the next strokes are. The eraser rubs out part of a stroke; Undo takes back the last thing drawn or erased. The circle under a consonant marks its sound. Under a vowel, the first tap gives the short sound and the cup. The second gives the long sound, which is the letter&rsquo;s name, and the long mark. A third tap clears it. Under y, the first tap is the consonant of <i>yes</i>, the second the vowel of <i>my</i> (<a href="steps/03.html">step 3</a>). X has one circle, though it spells two sounds, /k/ and /s/. The soft sounds of c and g come at <a href="steps/10.html">step 10</a>.</p>
 </div></section>
 
 <section class="about" id="lmnop" aria-labelledby="lm-h"><div class="wrap">
@@ -184,6 +185,16 @@ PAD_JS = """<script>(() => {
   }
   function redraw() { const g = ink.getContext('2d'); g.clearRect(0, 0, W, H); strokes.forEach(s => paint(g, s)); }
   const at = e => { const r = ink.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  // the line's thickness (4 December 2026, Dante): a slider sets it for the strokes drawn next; strokes already on the
+  // paper keep theirs. It starts where it was fixed before, and the choice is remembered in this browser.
+  let PW = Math.max(4, Math.round(CELL / 4.5));
+  const thick = gp.querySelector('.gp-thick input'), dot = gp.querySelector('.gp-dot');
+  if (thick) {
+    try { const v = +localStorage.getItem('gp-line'); if (v >= +thick.min && v <= +thick.max) PW = v; } catch (e) {}
+    const show = () => { thick.value = PW; if (dot) dot.style.width = dot.style.height = PW + 'px'; };
+    thick.addEventListener('input', () => { PW = +thick.value; show(); try { localStorage.setItem('gp-line', PW); } catch (e) {} });
+    show();
+  }
   // the eraser's ring (24 November 2026): the size of the eraser, following the pointer, so its reach shows on a mouse,
   // a pen or a finger on a board; the mouse cursor hides while it shows
   const ring = gp.querySelector('.gp-ring'), EW = Math.round(CELL * 0.75);
@@ -194,7 +205,7 @@ PAD_JS = """<script>(() => {
   ink.addEventListener('pointerleave', () => { ring.hidden = true; });
   ink.addEventListener('pointerup', e => { if (e.pointerType === 'touch') ring.hidden = true; });
   ink.addEventListener('pointerdown', e => { e.preventDefault(); ink.setPointerCapture(e.pointerId);
-    cur = { pen, w: pen === 'erase' ? EW : Math.max(4, Math.round(CELL / 4.5)), pts: [at(e)] }; strokes.push(cur); redraw(); });
+    cur = { pen, w: pen === 'erase' ? EW : PW, pts: [at(e)] }; strokes.push(cur); redraw(); });
   ink.addEventListener('pointermove', e => { if (!cur) return; const ev = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
     ev.forEach(x => cur.pts.push(at(x))); redraw(); });
   const end = () => { cur = null; }; ink.addEventListener('pointerup', end); ink.addEventListener('pointercancel', end);
