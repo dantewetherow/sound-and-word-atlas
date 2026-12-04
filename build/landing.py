@@ -213,5 +213,6 @@ def tools_body(doors_html):
 <h1 id="tools-h">The path</h1>
 <p class="sublead">Nine chapters, from ABC to words built from parts. Each lesson is a row: read across for what goes with it.</p>
 <p class="sub">None of it is levelled by grade. Any learner, at any age, may need any part of it.</p>
+<p class="sub t-only">It is for learners who need to learn to spell, whether or not they read well. It teaches spelling and how words are built. In a review of 34 studies, teaching spelling to learners with dyslexia or a spelling deficit improved their reading too (Galuschka and others, 2020). We read the <a href="https://apps.asha.org/EvidenceMaps/Articles/ArticleSummary/441c03c4-321e-43d6-9bb7-c0e2b6bbfd10">summary at ASHA&rsquo;s Evidence Maps</a>, not the paper. It doesn&rsquo;t build reading speed: that takes reading a lot of connected text.</p>
 {doors_html}
 </div></section>"""

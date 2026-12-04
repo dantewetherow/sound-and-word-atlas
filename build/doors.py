@@ -217,8 +217,8 @@ PIN_JS = """<script>(() => {
   let pinned = false, H = 0;
   const set = on => {
     if (on === pinned) return; pinned = on;
-    if (on) { H = head.offsetHeight; hold.style.height = H + 'px'; head.classList.add('pinned'); }
-    else { head.classList.remove('pinned', 'open'); hold.style.height = '';
+    if (on) { H = head.offsetHeight; hold.style.height = H + 'px'; head.classList.add('pinned'); root.style.setProperty('--pin-h', head.offsetHeight + 'px'); }
+    else { head.classList.remove('pinned', 'open'); hold.style.height = ''; root.style.setProperty('--pin-h', '0px');
       const m = head.querySelector('.menu'); if (m) m.setAttribute('aria-expanded', 'false'); }
   };
   // pin once the header has gone; unpin only once there's room for it again, so it can't flicker at the line

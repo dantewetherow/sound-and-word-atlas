@@ -150,7 +150,7 @@ def write(OUT, door_page, X):
 <p>The learner reads each row aloud from the reading ladder. Tick the box when all three words are read. Stop at the first step where two words are misread. Reading starts at that step.</p>
 <h3>Spelling</h3>
 <p>Say each word, then its sentence, then the word again. The learner writes it. Stop at the first step where both words are misspelled. Spelling starts at that step. <a href="spelling-drill.html">The spelling drill</a> does the same on a screen, with a third word when one is missed.</p>
-<p>Write the two steps in <a href="tracker.html">the tracker</a>. A learner often reads several steps ahead of where they spell.</p>
+<p>Write the two steps in <a href="tracker.html">the tracker</a>. A learner often reads several steps ahead of where they spell. Teach each from its own step: a learner who reads to step 30 and spells to step 12 starts on the spelling list and check for step 12.</p>
 <p class="sub">The ladders are ours, and they haven&rsquo;t been tested with learners. They give a place to start, not a score or a level. Trust what you see in the first week over what the ladder said.</p>
 <p><button type="button" class="btn" onclick="window.print()">Print the ladders</button></p>
 </div></section>
