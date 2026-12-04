@@ -1625,3 +1625,9 @@ details.ppart .psaid-fig figcaption { font-size: 0.85rem; color: var(--soft); }
 .psort button { font: inherit; padding: 3px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); cursor: pointer; }
 .psort button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .psort button:focus-visible { outline: 2px solid var(--modal); outline-offset: 2px; }
+
+/* the letters that jump to a part, in A to Z order (3 December 2026) */
+.pjump { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 8px; }
+.pjump a { min-width: 1.9em; text-align: center; padding: 2px 6px; border: 1px solid var(--line); border-radius: 6px; text-decoration: none; font-weight: 500; background: var(--card); }
+.pjump a:hover { border-color: var(--ink); }
+.pjump[hidden] { display: none; }

@@ -439,12 +439,16 @@ def write(OUT, door_page, X):
         # (3 December 2026, Dante) each group can be put in either order with a switch. Prefixes and suffixes start with
         # the most-used first; roots and bases start A to Z, since most of them have one to three words and the count
         # says little. The order chosen is kept for the viewer in their browser.
-        az = kind in ("root", "base")
+        # Every group starts A to Z, with a row of letters that jump to the first part under each (later the same day).
         ks = sorted((k for k, e in index.items() if e["kind"] == kind and not (kind == "base" and len(e["words"]) < 2 and k not in on_steps)),
-                    key=(lambda k: bare(k).lower()) if az else (lambda k: (-len(index[k]["words"]), bare(k))))
+                    key=lambda k: bare(k).lower())
         if not ks: continue
-        switch = (f'<p class="psort" data-g="{kind}" hidden>Order: <button type="button" data-o="n" aria-pressed="{"false" if az else "true"}">Most words first</button>'
-                  f'<button type="button" data-o="az" aria-pressed="{"true" if az else "false"}">A to Z</button></p>')
+        firsts = {}
+        for k in ks: firsts.setdefault(bare(k)[:1].upper(), k)
+        jump = "".join(f'<a href="#{pid(k)}">{html.escape(c)}</a>' for c, k in firsts.items() if c.isalpha())
+        switch = (f'<p class="psort" data-g="{kind}" hidden>Order: <button type="button" data-o="az" aria-pressed="true">A to Z</button>'
+                  f'<button type="button" data-o="n" aria-pressed="false">Most words first</button></p>'
+                  f'<nav class="pjump" aria-label="{head}, by first letter">{jump}</nav>')
         secs.append(f'<section class="about pgroup" id="g-{kind}" aria-labelledby="g-{kind}-h"><div class="wrap">'
                     f'<h2 id="g-{kind}-h">{head}</h2><p class="sub t-only">{sub}</p>{switch}<div class="plist">{"".join(card(k) for k in ks)}</div></div></section>')
     jcards = []
@@ -459,8 +463,17 @@ def write(OUT, door_page, X):
                 f'<p class="sub t-only">What happens to the spelling where two parts meet.</p><div class="plist">{"".join(jcards)}</div></div></section>')
 
     X["part_sums"] = {w: d["parts"] for w, d in words.items()}
-    fams = "".join(f'<a class="dtile" href="roots/{R["slug"]}.html"><b>{R["root"]}</b><span>{R["gloss"]}</span></a>' for R in roots.ROOTS)
-    fams += '<a class="dtile" href="explorations.html#note-family"><b>note</b><span>note, notate, notation</span></a>'
+    def fam_words(x):
+        """How many words a family holds: every (word, parts, ...) row in its clusters or branches."""
+        if isinstance(x, tuple) and len(x) >= 3 and isinstance(x[0], str) and (x[1] is None or isinstance(x[1], list)): return {x[0]}
+        if isinstance(x, (list, tuple)): return set().union(*[fam_words(y) for y in x]) if x else set()
+        if isinstance(x, dict): return fam_words(list(x.values()))
+        return set()
+    fkey = lambda name: re.sub(r"[^a-z]", "", html.unescape(re.sub(r"<[^>]+>", "", name)).lower())
+    ftiles = [(fkey(R["root"]), len(fam_words(R.get("clusters", [])) | fam_words(R.get("branches", []))),
+               f'<b>{R["root"]}</b><span>{R["gloss"]}</span>', f'roots/{R["slug"]}.html') for R in roots.ROOTS]
+    ftiles.append(("note", 3, '<b>note</b><span>note, notate, notation</span>', "explorations.html#note-family"))
+    fams = "".join(f'<a class="dtile" href="{u}" data-k="{k}" data-n="{n}">{inner}</a>' for k, n, inner, u in sorted(ftiles))
     n_sum = sum(1 for w in words if not marked(w))
     body = f"""<section class="hero door-hero"><div class="wrap">
 <h1>Parts dictionary</h1>
@@ -472,6 +485,7 @@ def write(OUT, door_page, X):
 <section class="about" id="families" aria-labelledby="fam-h"><div class="wrap">
 <h2 id="fam-h">Families</h2>
 <p class="sub t-only">A root or base with all its words gathered, however each is spelled.</p>
+<p class="psort" data-g="fam" hidden>Order: <button type="button" data-o="az" aria-pressed="true">A to Z</button><button type="button" data-o="n" aria-pressed="false">Most words first</button></p>
 <div class="door-tiles">{fams}</div>
 <p class="t-only"><a href="derivations.html">Where the roots come from, and the sources they cite</a>.</p>
 </div></section>
@@ -522,18 +536,19 @@ def write(OUT, door_page, X):
 PARTS_JS = """<script>(() => {
   // the order switch on each group: most words first, or A to Z. The choice is remembered in this browser.
   document.querySelectorAll('.psort').forEach(p => {
-    const list = p.parentElement.querySelector('.plist'), key = 'parts-order-' + p.dataset.g; if (!list) return;
+    const list = p.parentElement.querySelector('.plist, .door-tiles'), key = 'parts-order2-' + p.dataset.g, jump = p.parentElement.querySelector('.pjump'); if (!list) return;
     p.hidden = false;
     const set = (o, keep) => {
       const ds = [...list.children];
       ds.sort((a, b) => (o === 'az' ? 0 : (+b.dataset.n) - (+a.dataset.n)) || a.dataset.k.toLowerCase().localeCompare(b.dataset.k.toLowerCase()));
       ds.forEach(d => list.appendChild(d));
       p.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.o === o ? 'true' : 'false'));
+      if (jump) jump.hidden = o !== 'az';                 // the letters only make sense in A to Z order
       if (keep) { try { localStorage.setItem(key, o); } catch (e) {} }
     };
     p.addEventListener('click', e => { const b = e.target.closest('button'); if (b) set(b.dataset.o, true); });
     let saved = null; try { saved = localStorage.getItem(key); } catch (e) {}
-    if (saved === 'az' || saved === 'n') set(saved, false);
+    if (saved === 'n') set(saved, false);
   });
 })();</script>
 <script>(() => {
