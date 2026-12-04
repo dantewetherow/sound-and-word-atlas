@@ -81,7 +81,7 @@ WORD_SENSE = {
             "in": {"illuminate", "illumination", "illustrate", "illustration", "illustrative", "illustrious"}},
     "im-": {"in": {"imprison"}},
     "re-": {"back": {"respect", "respectful", "disrespect", "reduce", "reducible", "reduction", "resign", "resignation", "rescind"},
-            "again": {"recognize", "recognition", "recollect", "reform", "reformation", "reformer", "reproduce", "reproduction"}},
+            "again": {"recognize", "recognition", "recollect", "recollection", "reform", "reformation", "reformer", "reproduce", "reproduction"}},
     "-en": {"done": {"gotten", "forgotten"}, "make": {"lighten"}},
     "-er": {"a thing that": {"transformer", "transducer"}},
 }

@@ -470,8 +470,17 @@ def write(OUT, door_page, X):
         if isinstance(x, dict): return fam_words(list(x.values()))
         return set()
     fkey = lambda name: re.sub(r"[^a-z]", "", html.unescape(re.sub(r"<[^>]+>", "", name)).lower())
-    ftiles = [(fkey(R["root"]), len(fam_words(R.get("clusters", [])) | fam_words(R.get("branches", []))),
-               f'<b>{R["root"]}</b><span>{R["gloss"]}</span>', f'roots/{R["slug"]}.html') for R in roots.ROOTS]
+    # A family is filed under the spellings a teacher looks for (duce, duct), with the root after them, so A to Z reads
+    # as A to Z: filed under the roots alone, *oi-no- sat at O and *(s)teg- at S (3 December 2026).
+    import path
+    spell = {slug: label for fs in path.FAMILY.values() for slug, label in fs}
+    ftiles = []
+    for R in roots.ROOTS:
+        sp = spell.get(R["slug"])
+        name = sp if sp and fkey(sp) != fkey(R["root"]) else None
+        ftiles.append((fkey(name or R["root"]), len(fam_words(R.get("clusters", [])) | fam_words(R.get("branches", []))),
+                       f'<b>{html.escape(name)}</b><span>{R["root"]}: {R["gloss"]}</span>' if name else f'<b>{R["root"]}</b><span>{R["gloss"]}</span>',
+                       f'roots/{R["slug"]}.html'))
     ftiles.append(("note", 3, '<b>note</b><span>note, notate, notation</span>', "explorations.html#note-family"))
     fams = "".join(f'<a class="dtile" href="{u}" data-k="{k}" data-n="{n}">{inner}</a>' for k, n, inner, u in sorted(ftiles))
     n_sum = sum(1 for w in words if not marked(w))

@@ -52,6 +52,7 @@
 "collective": "c.c b.o c.l + | c.l s.e c.ct + | s.i c.v e0 ; schwa 1",
 "collector": "c.c b.o c.l + | c.l s.e c.ct + | r.or ; schwa 1",
 "recollect": "c.r s.e + | c.c b.o c.l + | c.l s.e c.ct ; schwa 3",
+"recollection": "c.r s.e + | c.c b.o c.l + | c.l s.e c.c | g.ti b.o c.n ; seam 8 ; schwa 3 ; schwa 9",
 "selection": "c.s b.e + | c.l s.e c.c | g.ti b.o c.n ; seam 5 ; schwa 1 ; schwa 6",
 "selective": "c.s b.e + | c.l s.e c.ct + | s.i c.v e0 ; schwa 1",
 "elector": "b.e + | c.l s.e c.ct + | r.or ; schwa 0",

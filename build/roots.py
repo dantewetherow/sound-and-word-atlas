@@ -178,7 +178,8 @@ CLUSTERS = [
      "groups": [
          [("collect", ["col-", "lect"], "gather together"), ("collection", ["col-", "lect", "-ion"], "things gathered together"),
           ("collective", ["col-", "lect", "-ive"], "shared by a group"), ("collector", ["col-", "lect", "-or"], "someone who collects"),
-          ("recollect", ["re-", "col-", "lect"], "gather up again: remember")],
+          ("recollect", ["re-", "col-", "lect"], "gather up again: remember"),
+          ("recollection", ["re-", "col-", "lect", "-ion"], "a gathering up again: a memory")],
          [("select", ["se-", "lect"], "pick out"), ("selection", ["se-", "lect", "-ion"], "what is picked out"),
           ("selective", ["se-", "lect", "-ive"], "careful about what to pick")],
          [("elect", ["e-", "lect"], "choose"), ("election", ["e-", "lect", "-ion"], "a choosing by vote"),
