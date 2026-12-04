@@ -2365,9 +2365,9 @@ ROOTS = [LEG, HAP, DEUK, SEM, MED, LEUK, PER, SIGN, STEG, FORM, AUG, SKRIBH, SPE
 # Dante asked for a family around science, with a matrix that has science in the middle, and thought science came from
 # a root meaning to cut. Watkins 1985, skei-, confirms it: Latin scire, to know, from "to separate one thing from
 # another", "discern". Other sources, read 30 November 2026: Merriam-Webster (nice), Dictionary.com (scissors, esquire).
-# Marking call for Dante: in conscious and conscience, s, c and i spell /sh/. They are marked here as a silent s (z.s)
-# and the green unit ci, with the seam inside ci, as in special. In science and rescind, sc spelling /s/ is a bonded
-# unit (k.sc), as st is in glisten.
+# Ruled by Dante, 4 December 2026: in conscious and conscience, s, c and i spell /sh/ and take one green bond bar
+# (g.sci), with the seam after the unit. Before that they were a silent s and the green unit ci. In science and
+# rescind, sc spelling /s/ is a bonded unit (k.sc), as st is in glisten.
 SKEI_ROADS = [
     ("Latin <i>sc&imacr;re</i>", "to know, from &lsquo;to separate one thing from another&rsquo;", [("sci", "sci"), ("nice", "nice")]),
     ("Latin <i>scindere</i>; Greek <i>skhizein</i>", "to split", [("scind", "scind"), ("schis", "schis")]),

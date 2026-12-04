@@ -42,7 +42,7 @@ UNITS = {
     "gh": (25, None), "bu": (25, None), "gu": (25, None), "sc": (25, None), "lv": (25, None), "lf": (25, None),
     "gn": (25, None), "lk": (25, None), "lm": (25, None), "st": (25, None), "bt": (25, None), "mn": (25, None),
     # ti, ci and si for the sh sound (step 42); Greek ps and eu (step 46)
-    "ti": (42, 119), "ci": (42, 119), "si": (42, 119), "ssi": (42, 119), "tu": (43, None), "su": (43, None), "ssu": (43, None), "ps": (46, None), "eu": (46, None),
+    "ti": (42, 119), "ci": (42, 119), "si": (42, 119), "ssi": (42, 119), "sci": (42, None), "tu": (43, None), "su": (43, None), "ssu": (43, None), "ps": (46, None), "eu": (46, None),
     "qu": (4, 32),
     # vowel teams
     "ay": (11, 84), "ai": (18, 84), "ee": (11, 85), "ea": (18, 85), "ey": (18, 114), "oa": (18, 86), "oe": (18, 86),
