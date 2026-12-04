@@ -366,14 +366,16 @@ def step_stages(LW, parts, can_draw, drawing, part_code, walk_stage, F=80.0):
             rep = "i" if last.endswith(">i") else "v" if last.endswith((">v", ">ve")) else ""
             notes = join_notes(parts, k, k + 1)
         g_all = "".join(out)
-        # the e that drops (30 November 2026, Dante's subscriber): the ending comes in after it, then the e, struck,
-        # fades with what it marked, and the seam and the ending slide back over its place
+        # the e that drops (30 November 2026, Dante's subscriber; order set 4 December 2026 on decoding): the word stays
+        # whole while the seam and the ending come in beside it (code|ing); then the e is struck; the struck e fades;
+        # and only then do the seam and the ending slide back over its place. Times in seconds.
+        T_SEAM, T_END, T_X, T_GO, T_SLIDE = 0.4, 0.7, 1.7, 2.5, 2.95
         slide = bool(strike) and not rep and not (src and k == 1) and "(e)" in parts[k - 1] and not lead(parts[k]) and "[e]" not in parts[k]
         if slide:
             idx = [0]
             def tag_e(m):
                 idx[0] += 1
-                return m.group(0).replace("<text ", '<text class="jo" style="animation-delay:2.2s" ', 1) if idx[0] - 1 in strike else m.group(0)
+                return m.group(0).replace("<text ", '<text class="jo" style="animation-delay:%ss" ' % T_GO, 1) if idx[0] - 1 in strike else m.group(0)
             g_all = re.sub(r'<text x="[\d.]+" y="[\d.]+" fill="[^"]+">', tag_e, g_all)
             # the e's marks stay: the ending's vowel lands where the e was and takes over its job (the vault to i in
             # describing; in scribbler, the vault the box still blocks). Where the e sent no vault (science: it only
@@ -381,10 +383,10 @@ def step_stages(LW, parts, can_draw, drawing, part_code, walk_stage, F=80.0):
             ex_ = allx[strike[0]]
             vaults = [d for d in re.findall(r'<path d="([^"]+)"[^>]*stroke="var\(--modal\)"', g_all) if " C" in d]   # a vault arcs (C); a nudge dips (Q)
             sends = any(abs(float(x) - ex_) < 0.35 * F for d_ in vaults for x in re.findall(r'(?<![\d.])(\d+\.?\d*)(?= [\d.]+)', d_)[:1] + re.findall(r'(\d+\.?\d*) [\d.]+$', d_.strip()))
-            if not sends:
+            if True:                                         # the e's cone goes with the e (4 December 2026): left behind, it circled the ending's vowel
                 def cone(m):
                     cx = float(re.search(r'cx="([\d.]+)"', m.group(0)).group(1))
-                    return m.group(0).replace(m.group(1), m.group(1) + ' class="jo" style="animation-delay:2.2s"', 1) if abs(cx - ex_) < 0.45 * F else m.group(0)
+                    return m.group(0).replace(m.group(1), m.group(1) + ' class="jo" style="animation-delay:%ss"' % T_GO, 1) if abs(cx - ex_) < 0.45 * F else m.group(0)
                 g_all = re.sub(r'(<(?:circle|ellipse))(?![^>]*class=)[^>]*stroke="var\(--soft\)"[^>]*/>', cone, g_all)
         if strike and (rep or (src and k == 1)):             # struck letters that go: they fade out
             idx = [0]
@@ -395,19 +397,20 @@ def step_stages(LW, parts, can_draw, drawing, part_code, walk_stage, F=80.0):
         parts_out = [g_all]
         for si in strike:
             xx = allx[si]
-            parts_out.append(f'<line class="jx{" jo" if (rep or (src and k == 1) or slide) else ""}"{' style="animation-delay:.35s,2.2s"' if slide else ""} pathLength="1" x1="{xx - 0.30 * F:.1f}" y1="{B + 0.08 * F:.1f}" x2="{xx + 0.30 * F:.1f}" y2="{B - 0.70 * F:.1f}" stroke="var(--verb)" stroke-width="{0.07 * F:.1f}" stroke-linecap="round"/>')
+            parts_out.append(f'<line class="jx{" jo" if (rep or (src and k == 1) or slide) else ""}"{(' style="animation-delay:%ss,%ss"' % (T_X, T_GO)) if slide else ""} pathLength="1" x1="{xx - 0.30 * F:.1f}" y1="{B + 0.08 * F:.1f}" x2="{xx + 0.30 * F:.1f}" y2="{B - 0.70 * F:.1f}" stroke="var(--verb)" stroke-width="{0.07 * F:.1f}" stroke-linecap="round"/>')
         if rep and strike:                                   # the replacement, in place of what was struck
             for r, si in zip(rep, strike + [strike[-1]] * len(rep)):
                 parts_out.append(f'<text class="jr" x="{allx[si]:.1f}" y="{B:.1f}" font-family="Lexend, system-ui, sans-serif" font-size="{F:.1f}" text-anchor="middle" fill="var(--ink)">{html.escape(r)}</text>')
         late = rep or (src and k == 1)
         sd = ' class="js" style="animation-delay:1.65s"' if late else ' class="js"'
         ad = ' style="animation-delay:2.05s"' if late else ""
+        if slide: sd, ad = ' class="js" style="animation-delay:%ss"' % T_SEAM, ' style="animation-delay:%ss"' % T_END
         tail = segs[-1][1][-1] + LW.slot(segs[-1][0]) * F / 2
         if parts[k - 1].strip("-").count("+"):                # a doubled letter comes in first: hop + p | ing
             dbl = parts[k - 1].split("+")[1]
             parts_out.append(f'<text class="ja"{ad} x="{tail + LW.slot(segs[-1][0]) * F / 2:.1f}" y="{B:.1f}" font-family="Lexend, system-ui, sans-serif" font-size="{F:.1f}" text-anchor="middle" fill="var(--ink)">{html.escape(dbl)}</text>')
             tail += LW.slot(segs[-1][0]) * F
-        if slide: parts_out.append(f'<g class="jsl" style="--dx:{-LW.slot(segs[-1][0]) * F:.1f}px">')
+        if slide: parts_out.append(f'<g class="jsl" style="--dx:{-LW.slot(segs[-1][0]) * F:.1f}px;animation-delay:{T_SLIDE}s">')
         parts_out.append(seam(tail + G / 2, sd))
         nt = surface(parts[k], True)
         ld = lead(parts[k])
