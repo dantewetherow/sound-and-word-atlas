@@ -423,14 +423,14 @@ def write(OUT, door_page, X):
             lh, lp = LESSONS[k]
             lesson = f'<div class="plesson" id="lesson-{pid(k)[2:]}"><h3>{lh}</h3>{"".join(f"<p>{x}</p>" for x in lp)}</div>'
         mtx = ""
-        if e["kind"] in ("root", "base"):                             # the matrix for a root or base (24 November 2026)
-            import matrix
-            m = matrix.build(k, [(w, words[w]["parts"]) for w, _ in ws], label=k)
+        if e["kind"] in ("root", "base", "pre", "suf"):               # the matrix for a root or base (24 November 2026)
+            import matrix                                             # and for a prefix or suffix (3 December 2026, Dante): the affix is the centre
+            m = matrix.build(bare(k) if e["kind"] in ("pre", "suf") else k, [(w, words[w]["parts"]) for w, _ in ws], label=k)
             # (3 December 2026, Dante) the flow is the centrepiece: an opened entry shows it at once, and the parts with
             # the most words are also set out at the top of the page (flows, below)
             if m:
                 mtx = '<button type="button" class="mx-open">Hide the word flow</button>' + m
-                if n >= 8 and "’" not in k: flows[k] = (n, m)
+                if n >= 8 and "’" not in k: flows[k] = (n, m, e["kind"])
         return (f'<details class="ppart" id="{pid(k)}" data-k="{html.escape(bare(k))}" data-n="{len(ws)}" data-words="{html.escape(" ".join(w for w, _ in ws))}">'
                 f'<summary><b>{html.escape(k)}</b>{f"<span class=pm>{mean}</span>" if mean else ""}<span class="pcnt">{n} {"word" if n == 1 else "words"}</span></summary>{lesson}'
                 f'{mtx}{said(k) if e["kind"] in ("pre", "suf") else ""}<ul class="pwords">{"".join(word_li(w, k) for w, _ in ws)}</ul>{stacks}{src}</details>')
@@ -488,16 +488,20 @@ def write(OUT, door_page, X):
     ftiles.append(("note", 3, '<b>note</b><span>note, notate, notation</span>', "explorations.html#note-family"))
     fams = "".join(f'<a class="dtile" href="{u}" data-k="{k}" data-n="{n}">{inner}</a>' for k, n, inner, u in sorted(ftiles))
     # Word flows at the top of the dictionary: the roots and bases with the most words, one flow on show at a time.
-    first = max(flows, key=lambda k: flows[k][0]) if flows else None
-    picks = "".join(f'<button type="button" data-f="{html.escape(k)}" aria-pressed="{"true" if k == first else "false"}">{html.escape(k)}</button>'
-                    for k in sorted(flows, key=str.lower))
-    shown = "".join(m if k == first else m.replace('<div class="mtx"', '<div class="mtx" hidden', 1) for k, (_, m) in flows.items())
+    for k in ("-s", "-es", "-ed", "-ing"): flows.pop(k, None)        # the endings every word takes: their flows are in their entries
+    first = max((k for k in flows if flows[k][2] in ("root", "base")), key=lambda k: flows[k][0]) if flows else None
+    def row(label, kinds):
+        ks = sorted((k for k in flows if flows[k][2] in kinds), key=lambda k: bare(k).lower())
+        return (f'<p class="pflow-pick"><span>{label}</span>' + "".join(
+            f'<button type="button" data-f="{html.escape(k)}" aria-pressed="{"true" if k == first else "false"}">{html.escape(k)}</button>' for k in ks) + '</p>') if ks else ""
+    picks = row("Roots and bases", ("root", "base")) + row("Prefixes", ("pre",)) + row("Suffixes", ("suf",))
+    shown = "".join(f'<div class="pflow-item" data-f="{html.escape(k)}"{"" if k == first else " hidden"}>{m}</div>' for k, (_, m, _) in flows.items())
     stage = (f"""<section class="about pflows" id="flows" aria-labelledby="flows-h"><div class="wrap">
 <h2 id="flows-h">Word flows</h2>
-<p class="sub t-only">A part with the words built on it. Each part is a node. An arrow joins two parts only where they sit side by side in a word, so every path along the arrows is a word. Tap parts to build one. The word flow is Dante Wetherow&rsquo;s, after the word matrix of Melvyn Ramsden and Pete Bowers; the Matrix button shows their boxes. <a href="art-and-science.html">How flows and matrices work</a>.</p>
-<p class="pflow-pick" role="group" aria-label="Pick a part">{picks}</p>
+<p class="sub t-only">A part with the words built on it. Each part is a node. An arrow joins two parts only where they sit side by side in a word, so every path along the arrows is a word. A prefix or a suffix can be the centre too. Tap parts to build a word. The word flow is Dante Wetherow&rsquo;s, after the word matrix of Melvyn Ramsden and Pete Bowers; the Matrix button shows their boxes. <a href="art-and-science.html">How flows and matrices work</a>.</p>
+<div class="pflow-picks" role="group" aria-label="Pick a part">{picks}</div>
 <div class="pflow-stage">{shown}</div>
-<p class="sub t-only">Every root and base below opens with its own flow.</p>
+<p class="sub t-only">Every part below opens with its own flow.</p>
 </div></section>""" if flows else "")
     n_sum = sum(1 for w in words if not marked(w))
     body = f"""<section class="hero door-hero"><div class="wrap">
@@ -569,11 +573,11 @@ def write(OUT, door_page, X):
 
 PARTS_JS = """<script>(() => {
   // Word flows at the top: one flow on show, picked from the row of parts
-  const pick = document.querySelector('.pflow-pick'), stageEl = document.querySelector('.pflow-stage');
+  const pick = document.querySelector('.pflow-picks'), stageEl = document.querySelector('.pflow-stage');
   if (pick && stageEl) pick.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     pick.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
-    stageEl.querySelectorAll(':scope > .mtx').forEach(m => { m.hidden = m.dataset.base !== b.dataset.f; });
+    stageEl.querySelectorAll(':scope > .pflow-item').forEach(m => { m.hidden = m.dataset.f !== b.dataset.f; });
     window.dispatchEvent(new Event('resize'));           // a flow that was hidden is laid out now it has a width
   });
   // the order switch on each group: most words first, or A to Z. The choice is remembered in this browser.
