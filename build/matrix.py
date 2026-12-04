@@ -597,7 +597,7 @@ JS = """<script>(() => {
         const b = m.querySelector(`.mp[data-pos="${pos}"][data-p="${CSS.escape(k)}"]`); if (b) b.classList.add('on'); });
       say(m); }
     const o = e.target.closest('.mx-open'); if (o) { const m = o.nextElementSibling; m.hidden = !m.hidden;
-      o.textContent = m.hidden ? 'Show the matrix' : 'Hide the matrix'; }
+      o.textContent = m.hidden ? 'Show the word flow' : 'Hide the word flow'; }
   });
   // full screen for the board (24 November 2026): the matrix fills the window, and the browser's own full screen
   // where it allows one (an iPad does, an iPhone doesn't); Escape or the button again comes back

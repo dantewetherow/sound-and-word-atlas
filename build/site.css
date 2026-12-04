@@ -1631,3 +1631,10 @@ details.ppart .psaid-fig figcaption { font-size: 0.85rem; color: var(--soft); }
 .pjump a { min-width: 1.9em; text-align: center; padding: 2px 6px; border: 1px solid var(--line); border-radius: 6px; text-decoration: none; font-weight: 500; background: var(--card); }
 .pjump a:hover { border-color: var(--ink); }
 .pjump[hidden] { display: none; }
+
+/* Word flows at the top of the Parts dictionary (3 December 2026) */
+.pflow-pick { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 10px; }
+.pflow-pick button { font: inherit; font-family: var(--serif, inherit); font-weight: 600; padding: 4px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); cursor: pointer; }
+.pflow-pick button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.pflow-pick button:focus-visible { outline: 2px solid var(--modal); outline-offset: 2px; }
+.pflow-stage { border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: 10px 14px; }
