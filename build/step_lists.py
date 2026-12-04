@@ -236,7 +236,7 @@ L.append(S(30, "A suffix can add a weak vowel to a word. The base keeps its spel
     [("agreement", "agree + ment", "We made an agreement."), ("government", "govern + ment", "The government made a new law."),
      ("management", "manage + ment", "The store has new management."), ("development", "develop + ment", "We read about a new development."),
      ("happiness", "hap + p + (y&rarr;i) + ness", "Her happiness showed."), ("medicine", "", "Take your medicine."),
-     ("harmony", "", "They sang in harmony."), ("remedy", "", "Rest is a good remedy."), ("signature", "sign + ature", "Write your signature here."),
+     ("harmony", "", "They sang in harmony."), ("remedy", "", "Rest is a good remedy."),
      ("similar", "", "The two hats are similar.")],
     ("The suffix -ment has a weak vowel. The base keeps its spelling.", [("govern", "govern", ""), ("government", "govern + ment", ""), ("manage", "manage", ""), ("management", "manage + ment", "")]),
     ["agree + ment", "govern + ment", "manage + ment", "develop + ment", "pay + ment", "ship + ment"],

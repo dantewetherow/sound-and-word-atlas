@@ -270,3 +270,24 @@ CALLS = [
      "As middle. Silly comes from Old English gesælig, happy or fortunate (Etymonline), not from sill + y, so its double l "
      "is inherited, as the tt of pretty is. Happy has a seam and silly doesn't, though both once meant fortunate."),
 ]
+
+
+# Sample words for the affixes on the steps (3 December 2026, Dante): words whose base is a word on its own, or close to
+# one, where there is such a word. An affix with none (ad-, ob-, com-) has no samples. Only marked words are drawn.
+PART_SAMPLES = {
+    "in-": ["inhuman", "informal", "incorrect"], "un-": ["undo", "unzip", "unkind"], "ab-": ["abnormal"], "im-": ["import", "imprison"],
+    "il-": ["illegal", "illogical"], "en-": ["enrich", "enjoy"], "ex-": ["export"], "re-": ["redo", "refill", "reheat"],
+    "de-": ["deform", "deport"], "be-": ["beside", "become", "behind"], "sub-": ["subway", "subscribe"],
+    "dis-": ["dislike", "disagree", "disarm"], "mis-": ["misuse", "mistake", "misinform"], "con-": ["conform", "consign"],
+    "-th": ["tenth", "sixth", "growth", "warmth"], "-ish": ["selfish", "childish", "foolish"], "-ship": ["friendship", "kinship", "authorship"],
+    "trans-": ["transform", "transport"], "-est": ["oldest", "kindest", "hottest"], "-less": ["useless", "hopeless", "careless"],
+    "-ness": ["sadness", "kindness", "goodness"], "-ive": ["active", "productive"], "-ate": ["notate", "designate"],
+    "-ize": ["authorize", "apologize"], "-ance": ["importance"], "-ence": ["existence"], "-er": ["rider", "owner", "ruler"],
+    "-or": ["actor", "conductor", "collector"], "per-": ["perhaps"], "under-": ["understand", "underline", "underwater"],
+    "-s": ["cats", "dogs", "helps"], "-es": ["boxes", "goes"], "-ed": ["armed", "hoped", "wanted"], "-ing": ["going", "being", "crying"],
+    "-ful": ["helpful", "useful", "playful"], "-hood": ["childhood"], "over-": ["overlook", "overdo"], "a-": ["away", "around", "ashore"],
+    "-ment": ["payment", "movement", "agreement"], "-able": ["readable", "washable", "fixable"], "-ible": ["flexible"],
+    "-y": ["sunny", "icy", "funny"], "-ly": ["sadly", "kindly", "badly"], "pre-": ["prepaid"], "inter-": ["international"], "as-": ["assign"],
+    "-ion": ["action", "creation", "notation"], "-ure": ["scripture", "pressure"], "-al": ["formal", "signal", "magical"], "-ic": ["artistic"],
+    "-ent": ["different"], "-ant": ["important", "informant", "assistant"], "-ity": ["authority", "humanity", "formality"], "-ous": ["perilous"],
+}

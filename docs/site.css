@@ -1608,3 +1608,8 @@ details.ppart .psaid { padding: 4px 16px 10px; border-bottom: 1px solid var(--li
 details.ppart .psaid .rrow { display: flex; flex-wrap: wrap; gap: 6px 26px; align-items: flex-end; }
 details.ppart .psaid-fig { margin: 0; }
 details.ppart .psaid-fig figcaption { font-size: 0.85rem; color: var(--soft); }
+
+/* sample words under each affix on a step (3 December 2026) */
+.partcol { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.parteg { display: flex; flex-wrap: wrap; gap: 2px 14px; justify-content: center; max-width: 30ch; padding-top: 4px; border-top: 1px solid var(--line); }
+.parteg figure.word { margin: 0; }

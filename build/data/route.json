@@ -847,7 +847,7 @@
    "n": 30,
    "title": "Weak vowels in longer words",
    "band": "Longer words",
-   "words_md": "*happiness, medicine, harmony, remedy, signature, similar, agreement, government, management, development*; contrast *happy/happiness, agree/agreement, govern/government, manage/management, develop/development*",
+   "words_md": "*happiness, medicine, harmony, remedy, similar, agreement, government, management, development*; contrast *happy/happiness, agree/agreement, govern/government, manage/management, develop/development*",
    "marks": "none: the schwa, now on more than one vowel in a word",
    "kernel_md": "none",
    "carney": "No vowel letter stands for the weak vowel alone, p. 203",
@@ -860,7 +860,6 @@
     "medicine",
     "harmony",
     "remedy",
-    "signature",
     "similar",
     "agreement",
     "government",
@@ -1183,7 +1182,7 @@
    "n": 43,
    "title": "tu, su, gi and i: nature, measure, region, million",
    "band": "Words built from parts",
-   "words_md": "tu: *nature, picture, future, lecture, scripture, actual*; su: *sure, measure, treasure, pleasure, usual*; gi: *region, religion*; i for the sound of y: *million, opinion, onion, union*; contrast *act/actual, fact/factual, please/pleasure, press/pressure*",
+   "words_md": "tu: *nature, picture, future, lecture, scripture, signature, actual*; su: *sure, measure, treasure, pleasure, usual*; gi: *region, religion*; i for the sound of y: *million, opinion, onion, union*; contrast *sign/signature, act/actual, fact/factual, please/pleasure, press/pressure*",
    "marks": "the green bond bar under *tu* and *su*, as under *ti* and *si*, with the seam inside it (ruled 3 December 2026). The black bond bar goes under *gi*",
    "kernel_md": "none",
    "carney": "*-ure*, p. 206. The other pages are not yet checked",
@@ -1193,6 +1192,7 @@
     "future",
     "lecture",
     "scripture",
+    "signature",
     "actual",
     "sure",
     "measure",
@@ -1206,7 +1206,7 @@
     "onion",
     "union"
    ],
-   "contrast_md": "*act/actual, fact/factual, please/pleasure, press/pressure*",
+   "contrast_md": "*sign/signature, act/actual, fact/factual, please/pleasure, press/pressure*",
    "parts": [
     "-ure"
    ],

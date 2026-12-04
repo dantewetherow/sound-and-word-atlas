@@ -333,10 +333,12 @@ for i, s in enumerate(STEPS):
             mean = re.split(r"[:;]", re.sub(r"<[^>]+>", "", html.unescape(mean)))[0].strip()
             inside = SC.PART_WORD.get(k)
             if inside: mean += f", in {inside}"
-            figs.append(f'<figure class="word partfig">{svg_of(inside or k.strip("-"), 58, SC.PART_CODES[k], f"{k}, marked")}'
-                        f'<figcaption><a href="../parts.html#{PT.pid(k)}"><b>{html.escape(k)}</b></a>{" " + html.escape(mean) if mean else ""}</figcaption></figure>')
+            eg = [w for w in SC.PART_SAMPLES.get(k, []) if w in LW.W and w not in SC.UNMARKED]      # sample words, base a word alone
+            egs = f'<div class="parteg">{"".join(word_cells(eg, 30))}</div>' if eg else ""
+            figs.append(f'<div class="partcol"><figure class="word partfig">{svg_of(inside or k.strip("-"), 58, SC.PART_CODES[k], f"{k}, marked")}'
+                        f'<figcaption><a href="../parts.html#{PT.pid(k)}"><b>{html.escape(k)}</b></a>{" " + html.escape(mean) if mean else ""}</figcaption></figure>{egs}</div>')
         cells.append('<div class="group partset">' + "".join(figs) + "</div>")
-        cells.append(f'<p class="set-why t-only">{md(s["parts_why"])} Each is marked as it&rsquo;s said on its own; inside a word many are said weakly.</p>')
+        cells.append(f'<p class="set-why t-only">{md(s["parts_why"])} Each is marked as it&rsquo;s said on its own; inside a word many are said weakly. The small words under a part have a base that is a word alone, or close to one.</p>')
     notes = []
     marks = s["marks"].strip()
     notes.append(f'<div class="note"><h2>New marks</h2><p>{new_marks(marks)}</p></div>')
