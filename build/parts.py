@@ -241,9 +241,15 @@ def collect(X):
         out = list(parts)
         for i, p in enumerate(out):
             if "-" in p or not key_of(p).isalpha(): continue
-            for v in ([p + "-"] if i < len(out) - 1 else []) + (["-" + p] if i > 0 else []):
+            # the part as the hand-written sums have it: with its hyphen, and with a dropped e shown in brackets
+            # (inexperienced read from its marks gave enc; experience is written peri + -ence, so it is -enc(e))
+            if (i > 0 and (key_of(out[i - 1]), p) in pairs) or (i + 1 < len(out) and (p, key_of(out[i + 1])) in pairs): continue   # already as written by hand
+            e = [p + "(e)"] if i > 0 and i < len(out) - 1 and out[i + 1].lstrip("-")[:1] in "aeiouy" else []
+            for v in ([p + "-"] if i < len(out) - 1 else []) + (["-" + x for x in [p] + e] if i > 0 else []) + e:
                 if (i + 1 < len(out) and (key_of(v), key_of(out[i + 1])) in pairs) or (i > 0 and (key_of(out[i - 1]), key_of(v)) in pairs):
                     out[i] = v; break
+        for i in range(len(out) - 2, -1, -1):                 # a prefix before a prefix: in + ex- is in- + ex-
+            if out[i].isalpha() and out[i] in PREFIXES and out[i + 1].endswith("-"): out[i] += "-"
         return out
     # and a plural, an -ed or an -ing form of a hand-written word takes that word's sum with the ending added
     # (legislatures is legislature's sum and -s), so it can't be cut a second way
