@@ -4230,6 +4230,11 @@ def write(OUT, page, header, footer, X):
 # destruction, construe, instrument), Wiktionary (struō) and the Indo-European Lexicon (ster-), which lists construct,
 # instruct, instrument, obstruct, industry, destroy and structure under the root. Our Watkins list has *ster-² with
 # destroy; the Watkins page was not reread for the other words, so they are cited to the sources that were.
+# Pokorny's own entry was read the same day from the scan Dante supplied (Bern: Francke, 1959; University of Toronto
+# copy, Internet Archive, part 3): pp. 1029-1031, ster-, stere- : stre-, steru- : streu-, "ausbreiten, ausstreuen".
+# Under the extension streu- (p. 1030) he gives Latin struo, -ere (struxi, structum "mit analog. Gutt. nach Verben mit
+# v aus gw"), "uebereinander breiten, schichten, aufbauen"; on p. 1031 Gothic straujan and Old English streowian,
+# streaw. He lists no modern English words, so construct and the rest stay with the Lexicon and Merriam-Webster.
 # Twin bases, as scribe and script: strue from struere, struct from its past form structus. The t marks the past form;
 # the c is the stem's own consonant (struxī, structus). Dante agreed, 5 December 2026, to treat struct as one base.
 for _k, _v in {"infra-": "below, under"}.items():
@@ -4289,14 +4294,15 @@ STER_CLUSTERS = [
 STER = {
     "slug": "ster", "root": "*ster-", "gloss": "to spread", "kind": "a root family",
     "h1_s": "*ster- means &lsquo;to spread&rsquo;",
-    "lead": "A Proto-Indo-European root meaning to spread, to strew (Indo-European Lexicon; Watkins 2011 numbers it <i>ster-</i>2). "
-            "Latin built <i>struere</i> on it: to heap up, to build (Merriam-Webster, <i>structure</i>). Things spread in layers, then piled, then built. "
+    "lead": "A Proto-Indo-European root meaning to spread, to strew (Pokorny, pp. 1029&ndash;1031; Watkins 2011 numbers it <i>ster-</i>2). "
+            "Latin built <i>struere</i> on a longer form of it, <i>streu-</i>: to spread one thing over another, to layer, to build up (Pokorny, p. 1030). "
             "English has the verb in two forms. <b>strue</b> is the present form, in <i>construe</i>. <b>struct</b> is the past form, "
             "<i>structus</i>, built, in <i>structure</i>, <i>construct</i> and <i>instruct</i>. A third spelling, <b>stroy</b>, came through French in <i>destroy</i>.",
     "watkins": "ster-2",
     "cite": "Forms and meanings in the headings: Merriam-Webster, except where another source is named.",
     "drawn": ("construction", "construction, marked: con + struct + ion, with the t and the i of -ion spelling sh"),
     "sources": [WSRC("ster-2", ": <i>destroy</i>, in the list this site uses"),
+                ("Pokorny, <i>Indogermanisches etymologisches W&ouml;rterbuch</i> (Bern: Francke, 1959), pp. 1029&ndash;1031: ster-, to spread; streu-, Latin <i>stru&omacr;</i>. Read in the University of Toronto scan", "https://archive.org/details/indogermanisches03pokouoft"),
                 ("Indo-European Lexicon, ster-, after Pokorny: construct, instruct, instrument, obstruct, industry, destroy, structure", "https://lrc.la.utexas.edu/lex/master/1898"),
                 ("Merriam-Webster, <i>structure</i>: Latin <i>struere</i>, to heap up, build", "https://merriam-webster.com/dictionary/structure"),
                 ("Merriam-Webster, <i>destroy</i>: Anglo-French <i>destrure</i>, Latin <i>d&emacr;struere</i>", "https://www.merriam-webster.com/dictionary/Destroy"),
@@ -4310,8 +4316,9 @@ STER = {
          ["Latin made a past form, &lsquo;having been built&rsquo;, by adding a t: <i>structus</i> (Wiktionary, <i>stru&omacr;</i>). The same t is in "
           "<i>ductus</i> beside <i>d&umacr;cere</i> and <i>scr&imacr;ptus</i> beside <i>scr&imacr;bere</i>. That is why "
           "these families have twin bases: duce and duct, scribe and script, strue and struct.",
-          "The c of struct belongs to the verb. It shows in the past form and in <i>str&umacr;x&imacr;</i>, I built, where x is "
-          "c + s (Wiktionary, <i>stru&omacr;</i>). The present form <i>struere</i> doesn&rsquo;t have it. "
+          "The c of struct is not in the root, which is <i>streu-</i>. It shows only in the past form and in "
+          "<i>str&umacr;x&imacr;</i>, I built, where x is c + s (Wiktionary, <i>stru&omacr;</i>). Pokorny says Latin added "
+          "it by analogy, on the pattern of other verbs that had such a consonant (p. 1030). "
           "English has no suffix -ct, so the site treats struct as one base."],
          [("construe", "con + strue: the present form"), ("construct", "con + struct: the past form")]),
         ("stroy", "destroy and destruction",
@@ -4321,8 +4328,9 @@ STER = {
           "The pair is spelled two ways because the two words took two roads."],
          [("destroy", "de + stroy"), ("destruction", "de + struct + ion")]),
         ("spread", "From spreading to building",
-         ["The root meant to spread. English has it from its own Germanic side too, in <i>strew</i>, <i>straw</i> and "
-          "<i>street</i>, a paved way (Indo-European Lexicon). <i>Industry</i> is from the same root, through Latin "
+         ["The root meant to spread. English has it from its own Germanic side too. Pokorny lists Old English "
+          "<i>str&emacr;owian</i>, to strew, and <i>str&emacr;aw</i>, straw (p. 1031). <i>Street</i>, a paved way, is "
+          "from the same root through Latin (Indo-European Lexicon). <i>Industry</i> is from the same root, through Latin "
           "<i>industria</i>, hard work (Indo-European Lexicon); its parts are no longer easy to see."],
          []),
     ],
@@ -4332,7 +4340,7 @@ STER = {
     "s_paras": ["<b>con + struct</b>: build with parts.",
                 "<b>in + struct</b>: build in. To teach is to build in.",
                 "<b>destroy</b> pulls down. <b>destruction</b> is the pulling down."],
-    "uc": "made 5 December 2026 from Merriam-Webster, Wiktionary and the Indo-European Lexicon. Watkins 2011 was not reread "
+    "uc": "made 5 December 2026 from Merriam-Webster, Wiktionary, the Indo-European Lexicon and Pokorny&rsquo;s entry. Watkins 2011 was not reread "
           "for this page beyond the list the site already uses.",
     "label": "Root family: *ster-",
     "desc": "A family of strue, struct and stroy: the root *ster-, to spread, and construe, instrument, structure, construct, construction, instruct, instruction, obstruct, destruction and destroy, with the t of the past form.",
