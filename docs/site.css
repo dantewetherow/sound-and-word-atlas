@@ -1744,3 +1744,6 @@ nav.doors { gap: 4px 0; } nav.doors a.door { padding-inline: 9px; font-size: 0.9
 .wt-key { margin: 8px 0 0; font-size: 0.86rem; color: var(--soft); line-height: 1.5; }
 .wt-key svg { vertical-align: -1px; }
 .wtree.wt-full .wt-box { display: flex; } .wtree.wt-full .wt-svg { margin: auto; flex: none; }
+
+/* the families page in three bands (5 December 2026) */
+.fam-band .fam-g { font-family: var(--body); font-size: 0.8rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); margin: 22px 0 8px; }

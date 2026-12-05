@@ -39,7 +39,7 @@ HEADS = {
     "notations": ("The marks", "The marks, and what each one shows.", "Marks"),
     "explorations": ("Collections", "Sets of words that belong together and sit along the path: f to v, write and wrote, this and that, contractions.", "Words"),
     "constructions": ("Sentences", "How sentences are built: actors, operators and actions, and the flip from claim to question.", "Sentences"),
-    "derivations": ("Word families", "The root families, grouped by kind of action.", "Roots"),
+    "derivations": ("Word families", "The root families, grouped by what each root means.", "Roots"),
     "instructions": ("To print and present", "Presentations, word cards and morpheme cards.", None),
     "connections": ("Programs and word lists", "How the path lines up with UFLI Foundations and with the word lists schools already use.", None),
     "explanations": ("Reasons and sources", "Definitions, the notation and its name, and credits.", None),
@@ -95,7 +95,7 @@ PAGES = [
     ("roots/ar.html", "parts", "*ar-: to fit together", "A root family: art, artist and artificial; arm, army and alarm; harmony and harmonious; with order, reason and read as debated members."),
     ("art-and-science.html", "parts", "The art and science of legomorphics", "How parts, word sums, families, word flows and matrices work: start here before a family page."),
     ("roots/hap.html", "parts", "hap: chance, luck", "A base family: happy, happen, mishap and haphazard, and why happy has two p's and mishap one."),
-    ("derivations.html", "parts", "Word families", "The root families, grouped by kind of action, with sources."),
+    ("derivations.html", "parts", "Word families", "The root families, grouped by what each root means, with sources."),
     ("teachers.html", "teachers", "For teachers", "To print and present, connections to programs, and the reasons and sources."),
     ("constructions.html", "walk", "Sentences", "How sentences are built, and the flip from claim to question."),
     ("gym.html", "walk", "The gymnasium", "A gym for each step: build sentences from the step's words on a balance, a round at a time."),
@@ -452,9 +452,20 @@ def write(OUT, page, header, footer, X):
     system_page.write(door_page, X)
     # Word families, grouped by the kind of action the root names (30 November 2026, Dante). The groups are ours; each
     # root's meaning is from the sources on its own page.
-    ACTIONS = [("Seeing and knowing", ["weid", "spek", "gno"]), ("Taking and gathering", ["ghend", "leg"]), ("Leading and ruling", ["deuk", "reg"]), ("Carrying across", ["port"]),
-               ("Trying", ["per"]), ("Cutting and covering", ["skribh", "skei", "sker", "steg"]), ("Fitting together and building", ["ar", "ster"]), ("Measuring and increasing", ["med", "aug"]),
-               ("Standing and setting", ["sta"]), ("Being born", ["gene"]), ("Wishing and trusting", ["hope"]), ("Not an action: a thing or a quality", ["sem", "leuk", "hap", "sign", "form", "human", "code"]), ("Not an action: pointing, asking, counting, saying no", ["to", "kwo", "oino", "ne"])]
+    # 5 December 2026 (Dante): the two "Not an action" groups get names of their own, so new families can fall into
+    # categories. Three bands: what a root does, what it names, and the small words of grammar.
+    BANDS = [
+        ("Actions", "Roots that name something done.", [
+            ("Seeing and knowing", ["weid", "spek", "gno"]), ("Taking and gathering", ["ghend", "leg"]), ("Leading and ruling", ["deuk", "reg"]),
+            ("Carrying across", ["port"]), ("Trying", ["per"]), ("Cutting and covering", ["skribh", "skei", "sker", "steg"]),
+            ("Fitting together and building", ["ar", "ster"]), ("Measuring and increasing", ["med", "aug"]), ("Standing and setting", ["sta"]),
+            ("Being born", ["gene"]), ("Wishing and trusting", ["hope"])]),
+        ("Things and qualities", "Roots and bases that name a thing, a person or what something is like.", [
+            ("Marks, shapes and codes", ["sign", "form", "code"]), ("Light", ["leuk"]), ("People", ["human"]), ("Chance", ["hap"])]),
+        ("Small words", "Roots of the words that point, ask, count and say no.", [
+            ("One and together", ["oino", "sem"]), ("Saying no", ["ne"]), ("Pointing and asking", ["to", "kwo"])]),
+    ]
+    ACTIONS = [g for _, _, gs in BANDS for g in gs]
     byslug = {r["slug"]: r for r in roots.ROOTS}
     placed = {s for _, ss in ACTIONS for s in ss}
     assert placed == set(byslug), ("families not grouped", set(byslug) - placed)
@@ -462,14 +473,14 @@ def write(OUT, page, header, footer, X):
         ws = ", ".join(f"<i>{w}</i>" for w in r.get("students", [])[:5])
         return (f'<a class="dtile" href="roots/{r["slug"]}.html"><b>{r["root"]}: {html.escape(r["gloss"])}</b>'
                 f'<span>{ws}</span></a>')
-    groups = "".join(f'<section class="about"><div class="wrap"><h2>{name}</h2><div class="door-tiles">{"".join(ftile(byslug[s]) for s in ss)}</div></div></section>'
-                     for name, ss in ACTIONS)
+    groups = "".join(f'<section class="about fam-band"><div class="wrap"><h2>{band}</h2><p class="sub">{what}</p>'
+                     + "".join(f'<h3 class="fam-g">{name}</h3><div class="door-tiles">{"".join(ftile(byslug[s]) for s in ss)}</div>' for name, ss in gs)
+                     + '</div></section>' for band, what, gs in BANDS)
     door_page("derivations", "Word families · Sounds and Words, Assembled",
-              "The root families on this site, grouped by the kind of action each root names: seeing and knowing, taking and gathering, leading, trying, cutting and covering, fitting together, measuring and increasing.",
+              "The root families on this site, grouped by what each root means: actions such as seeing and knowing, things and qualities such as marks and light, and the small words that count, point and say no.",
               f"""<section class="about"><div class="wrap">
 <h1>Word families</h1>
-<p class="lead">Each family is a set of English words that share a root or a base. The families are grouped by what the root means, as a kind of action. The groups are this site&rsquo;s own. The meaning of each root is from the sources on its page.</p>
-<p class="sub t-only">Five roots do not name an action. *sem- means one, *leuk- light, hap chance, sign a mark and form a shape. They are in the last group.</p>
+<p class="lead">Each family is a set of English words that share a root or a base. The families are grouped by what the root means: an action, a thing or a quality, or one of the small words of grammar. The groups are this site&rsquo;s own. The meaning of each root is from the sources on its page.</p>
 </div></section>
 {groups}
 <section class="about t-only"><div class="wrap prose">
@@ -600,7 +611,7 @@ HOME_BANDS = [   # (band, what it holds, [(href, name for teachers, name in Boar
         ("parts.html", "Parts dictionary", "Parts", "Every part: prefixes, suffixes, roots and joins, with the words that use each.", False),
         ("trees.html", "Word trees", None, "Every family as a tree: the root at the bottom, each word growing from the word it is built on.", False),
         ("art-and-science.html", "The art and science of legomorphics", None, "How parts, word sums, families, word flows and matrices work.", False),
-        ("derivations.html", "Word families", None, "The root families, grouped by kind of action, with word sums and a matrix for each.", False),
+        ("derivations.html", "Word families", None, "The root families, grouped by what each root means, with word sums and a matrix for each.", False),
         ("ablaut.html", "What&rsquo;s that ablaut?", None, "A collection, read ahead from step 13: write, wrote, written.", False),
         ("fv.html", "From f to v", None, "A collection, read ahead from step 13: knife, knives; leaf, leaves.", False),
         ("people.html", "Wolf, woman, wife and werewolf", None, "A collection: Old English man, wif and wer.", False),
