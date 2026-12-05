@@ -4390,3 +4390,137 @@ STER = {
     "desc": "A family of strue, struct and stroy: the root *ster-, to spread, and construe, instrument, structure, construct, construction, instruct, instruction, obstruct, destruction and destroy, with the t of the past form.",
 }
 ROOTS = ROOTS + [STER]
+
+
+# ------------------------------------------------------------------ *weid-: to see (5 December 2026)
+# Dante asked which roots would fill out Seeing and knowing, and said yes to this one. Read on 5 December 2026:
+# Pokorny, pp. 1125-1127 (u(e)di-, "erblicken, sehen"; the perfect uoida, "habe gesehen, weiss", from which the sense
+# "wissen" spread to other forms; Latin video, -ere, perfect vidi, participle visus; viso, "besuchen"; Old English
+# witan, wat, witt, wis; Greek oida, eidon, eidos, idea, histor, historia), in the scan Dante supplied; and the
+# Indo-European Lexicon's page for the root, which lists the English words. Our Watkins list has guide, idol and wise.
+for _k, _v in {"tele-": "far, at a distance", "-ian": "a person who works with or belongs to",
+               "-dom": "a state or a realm", "super-": "over, above", "inter-": "between", "pre-": "before"}.items():
+    PARTS.setdefault(_k, _v)
+ROOT_PARTS.update({
+    "vide": "see: Latin <i>vid&emacr;re</i>", "vid": "see: Latin <i>vid&emacr;re</i>",
+    "vise": "seen; look at: Latin <i>v&imacr;sus</i>", "vis": "seen: Latin <i>v&imacr;sus</i>", "visit": "go to see: Latin <i>v&imacr;sit&amacr;re</i>",
+    "view": "a sight: Old French <i>vue</i>",
+    "wit": "know; good sense: Old English <i>witan</i>, <i>witt</i>", "wise": "knowing: Old English <i>w&imacr;s</i>", "wis": "knowing: Old English <i>w&imacr;s</i>",
+    "idea": "a form seen in the mind: Greek <i>id&eacute;a</i>", "ide": "a form seen in the mind: Greek <i>id&eacute;a</i>",
+    "histor": "knowing, a finding out: Greek <i>h&iacute;st&omacr;r</i>, <i>histor&iacute;a</i>",
+})
+_LEXW = "Indo-European Lexicon, <i>u&#815;(e)id-</i>"
+ROOT_SRC.update({k: "Pokorny, p. 1125" for k in ("vide", "vid", "vise", "vis")})
+ROOT_SRC.update({k: "Pokorny, pp. 1126&ndash;1127" for k in ("wit", "wise", "wis", "idea", "ide", "histor")})
+ROOT_SRC.update({k: _LEXW for k in ("view", "visit")})
+WEID_ROADS = [("Latin <i>vid&emacr;re</i>", "to see", [("vide", "vide, vid")]),
+              ("its past form <i>v&imacr;sus</i>", "seen", [("vise", "vise, vis, visit")]),
+              ("Old French <i>vue</i>", "a sight", [("view", "view")]),
+              ("Old English <i>witan</i>, <i>w&imacr;s</i>", "to know; knowing", [("wit", "wit"), ("wise", "wise, wis")]),
+              ("Greek <i>id&eacute;a</i>, <i>histor&iacute;a</i>", "a form seen; a finding out", [("idea", "idea, ide"), ("histor", "histor")])]
+WEID_CLUSTERS = [
+    {"key": "vide", "label": "vide, vid", "spells": ["vide", "vid"], "head": "see",
+     "road": "Latin <i>vide&omacr;</i>, <i>vid&emacr;re</i>, to see (Pokorny, p. 1125)",
+     "note": "The present form of the Latin verb. To provide is to see ahead, and what is evident can be seen plainly.",
+     "groups": [
+         [("provide", ["pro-", "vide"], "see ahead and get ready: give what is needed"), ("provided", ["pro-", "vid(e)", "-ed"], "gave what was needed"),
+          ("provider", ["pro-", "vid(e)", "-er"], "one who provides")],
+         [("evident", ["e-", "vid", "-ent"], "plain to see"), ("evidence", ["e-", "vid", "-ence"], "what shows that something is true")],
+     ]},
+    {"key": "vise", "label": "vise, vis, visit", "spells": ["vise", "vis", "visit"], "head": "seen",
+     "road": "Latin <i>v&imacr;sus</i>, seen, the past form of <i>vid&emacr;re</i>; <i>v&imacr;s&omacr;</i>, to go to see (Pokorny, p. 1125)",
+     "note": "The past form of the verb, with s where the present has d: <i>provide</i> and <i>provision</i>. To revise is to look at again.",
+     "groups": [
+         [("vision", ["vis", "-ion"], "sight; a thing seen in the mind"), ("visible", ["vis", "-ible"], "able to be seen"),
+          ("invisible", ["in-", "vis", "-ible"], "not able to be seen"), ("television", ["tele-", "vis", "-ion"], "pictures sent from far away"),
+          ("provision", ["pro-", "vis", "-ion"], "what is provided; a getting ready")],
+         [("visit", ["visit"], "go to see"), ("visited", ["visit", "-ed"], "went to see"), ("visitor", ["visit", "-or"], "one who visits")],
+         [("revise", ["re-", "vise"], "look at again and change"), ("revision", ["re-", "vis(e)", "-ion"], "a change made on a second look"),
+          ("advise", ["ad-", "vise"], "tell someone how you see it"), ("adviser", ["ad-", "vis(e)", "-er"], "one who advises"),
+          ("supervise", ["super-", "vise"], "watch over the work"), ("supervisor", ["super-", "vis(e)", "-or"], "one who watches over the work"),
+          ("supervision", ["super-", "vis(e)", "-ion"], "the act of watching over"), ("improvise", ["im-", "pro-", "vise"], "make up on the spot, with nothing seen ahead")],
+     ]},
+    {"key": "view", "label": "view", "spells": ["view"], "head": "a sight",
+     "road": "Old French <i>vue</i>, sight; Middle French <i>entrevue</i>, <i>revue</i> (Indo-European Lexicon)",
+     "note": "The same Latin verb, worn down in French.",
+     "groups": [
+         [("view", ["view"], "what can be seen; look at"), ("views", ["view", "-s"], "more than one view; looks at"), ("viewer", ["view", "-er"], "one who looks"),
+          ("review", ["re-", "view"], "look at again"), ("preview", ["pre-", "view"], "a look before"), ("interview", ["inter-", "view"], "a meeting to ask questions, face to face")],
+     ]},
+    {"key": "wit", "label": "wit", "spells": ["wit"], "head": "know",
+     "road": "Old English <i>witan</i>, to know, and <i>witt</i>, understanding (Pokorny, pp. 1126&ndash;1127)",
+     "note": "English&rsquo;s own word from the root. A witness is one who knows because they saw.",
+     "groups": [
+         [("wit", ["wit"], "quick good sense; a clever way with words"), ("wits", ["wit", "-s"], "the power to think"),
+          ("witty", ["wit+t", "-y"], "clever and funny"), ("witness", ["wit", "-ness"], "one who saw it happen")],
+     ]},
+    {"key": "wise", "label": "wise, wis", "spells": ["wise", "wis"], "head": "knowing",
+     "road": "Old English <i>w&imacr;s</i>, wise (Pokorny, p. 1127); Old English <i>w&imacr;sd&omacr;m</i> (Indo-European Lexicon)",
+     "note": "In <i>wisdom</i> the e is gone and the i is short. It was joined in Old English, before the spelling rules of today.",
+     "groups": [
+         [("wise", ["wise"], "knowing what is true and right"), ("wisely", ["wise", "-ly"], "in a wise way"), ("unwise", ["un-", "wise"], "not wise"),
+          ("wisdom", ["wis", "-dom"], "the state of being wise")],
+     ]},
+    {"key": "idea", "label": "idea, ide", "spells": ["idea", "ide"], "head": "a form seen in the mind",
+     "road": "Greek <i>id&eacute;a</i>, outward form, look (Pokorny, p. 1127)",
+     "note": "What the mind sees.",
+     "groups": [
+         [("idea", ["idea"], "a thought; a picture in the mind"), ("ideas", ["idea", "-s"], "more than one idea"), ("ideal", ["ide", "-al"], "the best that can be thought of")],
+     ]},
+    {"key": "histor", "label": "histor", "spells": ["histor"], "head": "knowing; a finding out",
+     "road": "Greek <i>h&iacute;st&omacr;r</i>, knowing, a judge; <i>histor&iacute;a</i> (Pokorny, p. 1127)",
+     "note": "A history is what has been found out. The one who knows is the one who has seen.",
+     "groups": [
+         [("history", ["histor", "-y"], "the story of what happened"), ("historic", ["histor", "-ic"], "important in history"),
+          ("historical", ["histor", "-ic", "-al"], "to do with history"), ("historian", ["histor", "-ian"], "a person who studies history")],
+     ]},
+    {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",
+     "road": "The Indo-European Lexicon lists these under the root",
+     "note": "These have no word sum here: the root is in them, but it is hard to see as a part.",
+     "groups": [
+         [("guide", None, "show the way: through Old French <i>guier</i>", ""),
+          ("advice", None, "how someone sees it, told to help: Old French <i>avis</i>", ""),
+          ("story", None, "a telling of what happened: Old French <i>estorie</i>, from <i>historia</i>", ""),
+          ("envy", None, "wanting what another has: Latin <i>invidia</i>", ""),
+          ("prudent", None, "careful, seeing ahead: Latin <i>pr&umacr;d&emacr;ns</i>", ""),
+          ("wizard", None, "a wise one, a worker of magic: Middle English <i>wysard</i>", ""),
+          ("idol", None, "an image that is worshipped: Greek <i>e&iacute;d&omacr;lon</i>", "")],
+     ]},
+]
+WEID = {
+    "slug": "weid", "root": "*weid-", "gloss": "to see", "kind": "a root family",
+    "h1_s": "*weid- means &lsquo;to see&rsquo;",
+    "lead": "A Proto-Indo-European root meaning to see, to catch sight of (Pokorny, pp. 1125&ndash;1127; Watkins 2011, <i>weid-</i>). "
+            "One of its forms meant &lsquo;I have seen&rsquo;, and so &lsquo;I know&rsquo;. Pokorny says the sense of knowing spread from that form to others (p. 1125). "
+            "So the family holds seeing and knowing together. Latin kept the seeing: <b>vide</b> and its past form <b>vis</b>, in <i>provide</i> and <i>vision</i>. "
+            "English kept the knowing: <b>wit</b> and <b>wise</b>. Greek gave <b>idea</b>, a form seen in the mind, and <b>history</b>, a finding out.",
+    "watkins": "weid-",
+    "cite": "Forms and meanings in the headings: Pokorny, pp. 1125&ndash;1127, except where the Indo-European Lexicon is named.",
+    "drawn": ("vision", "vision, marked: vis + ion, with the s and the i of -ion spelling zh"),
+    "sources": [WSRC("weid-", ": <i>guide</i>, <i>idol</i>, <i>wise</i>, in the list this site uses"),
+                ("Pokorny, <i>Indogermanisches etymologisches W&ouml;rterbuch</i> (Bern: Francke, 1959), pp. 1125&ndash;1127: u&#815;(e)di-, to catch sight of, to see; the perfect, &lsquo;have seen, know&rsquo;. Read in the University of Toronto scan", "https://archive.org/details/indogermanisches03pokouoft"),
+                ("Indo-European Lexicon, u&#815;(e)id-, after Pokorny: advise, evident, guide, history, idea, idol, improvise, prudent, view, vision, visit, wisdom, wit, wise, wizard", "https://lrc.la.utexas.edu/lex/master/2115")],
+    "roads": WEID_ROADS, "clusters": WEID_CLUSTERS, "parts": PARTS, "root_parts": ROOT_PARTS,
+    "extra": [
+        ("know", "I have seen, so I know",
+         ["Pokorny gives the root a form for a finished act: <i>u&#815;oida</i>, &lsquo;I have seen&rsquo;, and so &lsquo;I know&rsquo; (p. 1125). "
+          "Greek <i>o&icirc;da</i>, I know, is that form, beside <i>e&icirc;don</i>, I saw. Old English <i>w&amacr;t</i>, I know, is the same form (p. 1126). "
+          "So <i>wit</i> and <i>wise</i> are about knowing, and <i>vision</i> and <i>view</i> are about seeing, and they are one root."],
+         [("wit", "wit: knowing"), ("vision", "vis + ion: seeing")]),
+        ("ds", "vide and vis: d in the present, s in the past form",
+         ["Latin <i>vid&emacr;re</i>, to see, has the past form <i>v&imacr;sus</i>, seen (Pokorny, p. 1125). English has both as bases. "
+          "The verbs tend to have vide and the nouns vis: <i>provide</i> and <i>provision</i>. "
+          "It is the pattern of scribe and script, and of strue and struct, with s in place of t."],
+         [("provide", "pro + vide"), ("provision", "pro + vis + ion")]),
+    ],
+    "students": ["view", "visit", "vision", "wise", "wit"],
+    "s_lead": "These words come from an old root that means <i>see</i>.",
+    "s_pair": [("vision", "Sight: what you see."), ("wise", "Knowing: you have seen a lot.")],
+    "s_paras": ["<b>re + view</b>: look again.",
+                "<b>in + vis + ible</b>: not able to be seen.",
+                "<b>wit + ness</b>: one who saw it."],
+    "uc": "made 5 December 2026 from Pokorny (pp. 1125&ndash;1127) and the Indo-European Lexicon. Watkins 2011 was not reread for this page beyond the list the site already uses.",
+    "label": "Root family: *weid-",
+    "desc": "A family of seeing and knowing: the root *weid-, to see, and provide, evident, vision, visit, revise, advise, view, review, wit, witness, wise, wisdom, idea and history.",
+}
+ROOTS = ROOTS + [WEID]

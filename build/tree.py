@@ -18,7 +18,9 @@ import html, json
 
 OPEN = {"skribh": ["de-"]}                      # the limbs shown first, where the rule below isn't wanted
 # why a family has two bases, with the source its family page already cites for it
-TWINS_NOTE = {"skribh": "The two bases are two forms of one Latin verb: <i>scr&imacr;bere</i>, to write (Watkins 2011), and its past form "
+TWINS_NOTE = {"weid": "Latin <i>vid&emacr;re</i>, to see, has the past form <i>v&imacr;sus</i>, seen (Pokorny, p. 1125): vide and vis. "
+                      "The other bases came by other roads: view through French, wit and wise from Old English, idea and histor from Greek.",
+              "skribh": "The two bases are two forms of one Latin verb: <i>scr&imacr;bere</i>, to write (Watkins 2011), and its past form "
                         "<i>scr&imacr;ptus</i>, written (Allen and Greenough, &sect;15.6). There is no <i>descript</i>, so <i>description</i> "
                         "grows from <i>script</i> with de- and -ion.",
               "ster": "The two Latin bases are two forms of one verb: <i>struere</i>, to build, and its past form <i>structus</i>, built "
@@ -39,6 +41,10 @@ CROSS = {
 }
 CROSS["ne"] = [("deny", "negate", "<i>deny</i> is Latin <i>d&emacr;neg&amacr;re</i>, with the neg of <i>negate</i> (Indo-European Lexicon). "
                                    "It reached English worn down to ny.")]
+CROSS["weid"] = [("provide", "provision", "<i>provision</i> is the noun of <i>provide</i>. The verb has vide and the noun vis: Latin <i>vid&emacr;re</i>, "
+                                          "past form <i>v&imacr;sus</i> (Pokorny, p. 1125)."),
+                 ("revise", "review", "One Latin verb twice: <i>revise</i> kept the Latin vis, and <i>review</i> came through French "
+                                      "<i>revue</i> (Indo-European Lexicon).")]
 NOTES = {
     "skribh": {"scribble": "Taken whole from Medieval Latin <i>scr&imacr;bill&amacr;re</i> (Merriam-Webster). The sum scrib(e) + b + le is the "
                            "site&rsquo;s reading of its spelling."},
@@ -137,6 +143,13 @@ def model(R, words):
             "cross": cross, "notes": notes}
 
 
+# what the red marks mean, said beside the tree itself (5 December 2026, Dante), so it shows in full screen too
+KEY = ('<p class="wt-key"><svg width="44" height="12" viewBox="0 0 44 12" aria-hidden="true"><path d="M2 9 Q22 -3 42 9" class="wt-cross"/></svg> '
+       'A dotted red line joins two words that history or meaning puts together, though spelling sets them on different branches. '
+       '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="3.5" class="wt-ring"/></svg> '
+       'A ring marks a word with a note on its history. Tap the word for the note.</p>')
+
+
 def has_tree(R, words):
     return bool(model(R, words)["nodes"])
 
@@ -155,12 +168,12 @@ def block(R, words, page_link=True, up="../"):
     return f"""<div class="wtree-in">
 <p class="sub t-only">{"The base is at the bottom" if said == "its base" else "The root is at the bottom, with " + said}. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb{" on every base" if len(names) > 1 else ""}. Tap a word for its word sum.{more}</p>
 <div class="wtree" data-up="{up}" role="group" aria-label="{html.escape(R["root"])}: the word tree">
-<div class="wt-bar"><span class="wt-limbs" role="group" aria-label="Limbs to show"></span><button type="button" class="wt-fit" aria-pressed="false">Fit to the screen</button><button type="button" class="wt-fs" aria-pressed="false">Full screen</button></div>
+<div class="wt-bar"><span class="wt-limbs" role="group" aria-label="Limbs to show"></span><span class="wt-zoom" role="group" aria-label="Zoom"><button type="button" class="wt-zout" aria-label="Zoom out">&minus;</button><span class="wt-zo" aria-live="polite">100%</span><button type="button" class="wt-zin" aria-label="Zoom in">+</button></span><button type="button" class="wt-fit" aria-pressed="false">Fit to the screen</button><button type="button" class="wt-fs" aria-pressed="false">Full screen</button></div>
 <div class="wt-box"><svg class="wt-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The word tree"></svg></div>
-<p class="wt-sum" aria-live="polite">Tap a word for its word sum.</p>
+{KEY if M["cross"] or M["notes"] else ""}<p class="wt-sum" aria-live="polite">Tap a word for its word sum.</p>
 <script type="application/json" class="wt-data">{data}</script>
 </div>
-<p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts.{" A dotted line joins two words that history or meaning puts together though their spelling sets them on different branches. A small ring marks a word with a note on its history. Tap either for the note." if M["cross"] or M["notes"] else ""} Where no word stands between two words, the line carries both parts. {TWINS_NOTE.get(R["slug"], "")}</p>
+<p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. {TWINS_NOTE.get(R["slug"], "")}</p>
 </div>"""
 
 
@@ -243,7 +256,7 @@ JS = r"""<script>(() => {
       const W = x - TW + 20, deep = Math.max(1, ...Object.values(D)), H = (deep + 1 - off) * ROW + 70;
       const Y = d => H - 52 - (d - off) * ROW;
       const rx = (X['@' + M.twins[0].k] + X['@' + M.twins[M.twins.length - 1].k]) / 2;
-      svg.innerHTML = ''; svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.dataset.w = W; fit();
+      svg.innerHTML = ''; svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.dataset.w = W; svg.dataset.h = H; fit();
       const defs = mk('defs', {}); const m = mk('marker', { id: 'wt-arrow', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' });
       m.appendChild(mk('path', { d: 'M1 1 L9 5 L1 9', fill: 'none', stroke: 'context-stroke', 'stroke-width': 1.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })); defs.appendChild(m); svg.appendChild(defs);
       const gE = mk('g', { class: 'wt-edges' }), gN = mk('g', { class: 'wt-nodes' }); svg.appendChild(gE); svg.appendChild(gN);
@@ -281,14 +294,41 @@ JS = r"""<script>(() => {
     const fitB = el.querySelector('.wt-fit');
     // full screen (5 December 2026, Dante): the tree takes the whole screen; Fit then fits it both ways. Esc leaves.
     const fsB = el.querySelector('.wt-fs'), full = () => el.classList.contains('wt-full');
-    function fit() { const f = fitB.getAttribute('aria-pressed') === 'true';
-      svg.style.width = f ? '100%' : svg.dataset.w + 'px'; svg.style.maxWidth = f && !full() ? svg.dataset.w + 'px' : 'none';
-      svg.style.height = f && full() ? Math.max(200, box.clientHeight - 16) + 'px' : ''; }
+    // zoom (5 December 2026, Dante): the tree is drawn at a scale z and the box scrolls both ways. Fit sets z to
+    // what fits; the buttons, ctrl + wheel or a trackpad pinch, and two fingers on a touch screen change it about the
+    // point under the pointer; a drag with the mouse moves the tree. Changing the scale by hand turns Fit off.
+    let z = 1;
+    const zfit = () => { const W = +svg.dataset.w || 1, H = +svg.dataset.h || 1;
+      return Math.max(0.15, Math.min(1.6, (box.clientWidth - 14) / W, full() ? (box.clientHeight - 16) / H : (box.clientWidth - 14) / W, full() ? 1.6 : 1)); };
+    function apply() { svg.style.width = (+svg.dataset.w * z) + 'px'; svg.style.height = (+svg.dataset.h * z) + 'px'; svg.style.maxWidth = 'none';
+      const zo = el.querySelector('.wt-zo'); if (zo) zo.textContent = Math.round(z * 100) + '%'; }
+    function fit() { if (fitB.getAttribute('aria-pressed') === 'true') z = zfit(); apply(); }
+    function zoomTo(nz, px, py) { nz = Math.max(0.15, Math.min(3, nz)); if (nz === z) return;
+      const r = box.getBoundingClientRect(); if (px == null) { px = r.width / 2; py = r.height / 2; } else { px -= r.left; py -= r.top; }
+      const cx = (box.scrollLeft + px) / z, cy = (box.scrollTop + py) / z;
+      z = nz; fitB.setAttribute('aria-pressed', 'false'); apply();
+      box.scrollLeft = cx * z - px; box.scrollTop = cy * z - py; }
+    el.querySelector('.wt-zin').addEventListener('click', () => zoomTo(z * 1.25));
+    el.querySelector('.wt-zout').addEventListener('click', () => zoomTo(z / 1.25));
+    box.addEventListener('wheel', e => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); zoomTo(z * Math.exp(-e.deltaY * 0.01), e.clientX, e.clientY); }, { passive: false });
+    // two fingers: the spread between them sets the scale, about the point between them
+    let pinch = null; const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+    box.addEventListener('touchstart', e => { if (e.touches.length === 2) pinch = { d: dist(e.touches), z }; }, { passive: true });
+    box.addEventListener('touchmove', e => { if (e.touches.length !== 2 || !pinch) return; e.preventDefault();
+      zoomTo(pinch.z * dist(e.touches) / pinch.d, (e.touches[0].clientX + e.touches[1].clientX) / 2, (e.touches[0].clientY + e.touches[1].clientY) / 2); }, { passive: false });
+    box.addEventListener('touchend', e => { if (e.touches.length < 2) pinch = null; }, { passive: true });
+    ['gesturestart', 'gesturechange'].forEach(n => box.addEventListener(n, e => e.preventDefault()));       // Safari's own page pinch stays out of the box
+    // a mouse drag on the tree moves it; a click on a word still picks it
+    let drag = null;
+    box.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button !== 0) return; drag = { x: e.clientX, y: e.clientY, l: box.scrollLeft, t: box.scrollTop, moved: false }; });
+    addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!drag.moved && Math.hypot(dx, dy) < 5) return; drag.moved = true; box.classList.add('wt-drag'); box.scrollLeft = drag.l - dx; box.scrollTop = drag.t - dy; });
+    addEventListener('pointerup', () => { if (drag && drag.moved) { box.dataset.dragged = '1'; setTimeout(() => { delete box.dataset.dragged; }, 0); } drag = null; box.classList.remove('wt-drag'); });
     function setFull(on) { if (on === full()) return;
       el.classList.toggle('wt-full', on); document.documentElement.classList.toggle('wt-lock', on);
       fsB.setAttribute('aria-pressed', on); fsB.textContent = on ? 'Leave full screen' : 'Full screen';
-      if (on) { fitB.dataset.was = fitB.getAttribute('aria-pressed'); fitB.setAttribute('aria-pressed', 'true'); if (el.requestFullscreen) el.requestFullscreen().catch(() => {}); }
-      else { fitB.setAttribute('aria-pressed', fitB.dataset.was || 'false'); if (document.fullscreenElement === el) document.exitFullscreen().catch(() => {}); }
+      if (on) { fitB.dataset.was = fitB.getAttribute('aria-pressed'); fitB.dataset.z = z; fitB.setAttribute('aria-pressed', 'true'); if (el.requestFullscreen) el.requestFullscreen().catch(() => {}); }
+      else { fitB.setAttribute('aria-pressed', fitB.dataset.was || 'false'); z = +fitB.dataset.z || 1; if (document.fullscreenElement === el) document.exitFullscreen().catch(() => {}); }
       requestAnimationFrame(fit); setTimeout(fit, 250); }
     fsB.addEventListener('click', () => setFull(!full()));
     // an iPad draws its own close button over the top left corner of a full-screen page: the switches move clear of it
@@ -296,9 +336,9 @@ JS = r"""<script>(() => {
     document.addEventListener('fullscreenchange', () => { el.classList.toggle('wt-sysx', ios && document.fullscreenElement === el);
       if (!document.fullscreenElement && full()) setFull(false); else fit(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && full()) setFull(false); });
-    addEventListener('resize', () => { if (full()) fit(); });
-    fitB.addEventListener('click', () => { fitB.setAttribute('aria-pressed', fitB.getAttribute('aria-pressed') !== 'true'); fit(); });
-    const pick = e => { const t = e.target.closest('.wt-word'); if (!t) return; picked = picked === t.dataset.w ? null : t.dataset.w; draw(); };
+    addEventListener('resize', () => fit());
+    fitB.addEventListener('click', () => { const on = fitB.getAttribute('aria-pressed') !== 'true'; fitB.setAttribute('aria-pressed', on); if (!on) z = 1; fit(); });
+    const pick = e => { const t = e.target.closest('.wt-word'); if (!t || box.dataset.dragged) return; picked = picked === t.dataset.w ? null : t.dataset.w; draw(); };
     svg.addEventListener('click', pick);
     svg.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(e); } });
     mark(); (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(draw); draw();

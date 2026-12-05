@@ -12,7 +12,7 @@
 <script>try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <script>(() => { const r = document.documentElement; let v = null; try { v = new URLSearchParams(location.search).get('view'); if (v === 'board') v = 'student'; if (v === 'details') v = 'teacher'; } catch (e) {} try { if (v === 'student' || v === 'teacher') localStorage.setItem('view', v); else v = localStorage.getItem('view'); } catch (e) {} if (v === 'student') r.dataset.view = 'student'; try { if (localStorage.getItem('bv') === 'off') r.dataset.bv = 'off'; if (localStorage.getItem('ov') === 'on') r.dataset.ov = 'on'; } catch (e) {} })();</script>
 <link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../site.css?v=ae8f2f2df1">
+<link rel="stylesheet" href="../site.css?v=610fea69c1">
 </head>
 <body>
 <div class="head-hold"><header class="site"><div class="wrap"><div class="masthead"><a class="brand" href="../index.html"><span class="logo"><svg class="lifted" viewBox="33.0 59.6 104.8 100.5" width="56" height="54" aria-hidden="true"><g transform="translate(0 -7.0)"><line x1="40.1" y1="102.7" x2="72.4" y2="102.7" stroke="var(--ink)" stroke-width="4.93" stroke-linecap="round"/></g><g transform="translate(0 36.0)"><line x1="98.4" y1="30.7" x2="130.7" y2="30.7" stroke="var(--verb)" stroke-width="4.93" stroke-linecap="round"/></g><circle cx="56.3" cy="116.0" r="7.14" fill="var(--ink)"/><circle cx="114.6" cy="116.0" r="7.14" fill="var(--ink)"/><circle cx="114.6" cy="116.0" r="7.14" fill="var(--verb)"/><g transform="translate(0 14.5)"><path d="M50.1 132.8 Q85.4 144.4 120.8 132.8" fill="none" stroke="var(--modal)" stroke-width="4.59" stroke-linecap="round"/></g></svg></span><span class="name"><small>Legomorphic Notation</small><span class="nm">Sounds and Words, Assembled</span></span></a><div class="tools"><div class="search" data-up="../" role="search" hidden><label class="sr" for="q">Search the site</label><input id="q" type="search" placeholder="Search words, steps, marks" autocomplete="off" spellcheck="false" aria-describedby="q-count"><span class="sr" id="q-count" aria-live="polite"></span><div class="results" hidden></div></div><a class="smap" href="../sitemap.html">Site map</a><div class="view" role="group" aria-label="View" hidden><button type="button" data-v="teacher">Details</button><button type="button" data-v="student">Board</button></div><div class="theme" role="group" aria-label="Page colours" hidden><button type="button" data-pick="light">Bright</button><button type="button" data-pick="dark">Night</button></div><button type="button" class="ptr-btn" data-ptr aria-pressed="false" title="Pointer for the board (P)" hidden>Pointer</button><button class="menu" type="button" aria-expanded="false" aria-controls="doors" hidden>Menu</button></div></div><nav class="doors" id="doors" aria-label="Doors"><a class="door" href="../progressions.html" data-door="progressions"><span class="dn">Steps</span><span class=sn>Steps</span></a><a class="door" href="../letters.html" data-nav="letters.html"><span class="dn">Alphabet</span><span class=sn>ABC</span></a><a class="door" href="../walk.html" data-door="walk"><span class="dn">Word walk</span><span class=sn>Words</span></a><a class="door t-only" href="../lists/index.html" data-nav="lists/index.html"><span class="dn">Spelling lists</span></a><a class="door" href="../parts.html" data-door="parts"><span class="dn">Parts dictionary</span><span class=sn>Parts</span></a><a class="door" href="../derivations.html" data-nav="derivations.html" aria-current="true"><span class="dn">Families</span><span class=sn>Families</span></a><a class="door" href="../parts.html#flows" data-nav="parts.html#flows"><span class="dn">Word flows</span><span class=sn>Flows</span></a><a class="door" href="../trees.html" data-nav="trees.html"><span class="dn">Word trees</span><span class=sn>Trees</span></a><a class="door" href="../word-drill.html" data-nav="word-drill.html"><span class="dn">Drills</span><span class=sn>Drills</span></a><a class="door t-only" href="../teachers.html" data-door="teachers"><span class="dn">For teachers</span></a><details class="allpages"><summary>All pages</summary><div class="ap-panel ap-groups"><div class="ap-g"><b class="ap-h">Start</b><a class="" href="../tools.html">The path</a><a class="" href="../progressions.html">Steps</a><a class="" href="../placement.html">Finding a starting step</a><a class="" href="../guide.html">The tools</a><a class="t-only" href="../system.html">How it fits together</a></div><div class="ap-g"><b class="ap-h">Letters and sounds</b><a class="" href="../letters.html">The alphabet</a><a class="" href="../vowels.html">Vowels</a><a class="" href="../contrasts.html">Consonant contrasts</a><a class="" href="../teams.html">Letter teams</a><a class="" href="../notations.html">The marks</a></div><div class="ap-g"><b class="ap-h">Words</b><a class="" href="../walk.html">Word walk</a><a class="t-only" href="../lists/index.html">Spelling lists</a><a class="" href="../studies.html">Word studies</a><a class="" href="../explorations.html">Collections</a><a class="" href="../outliers.html">Outliers</a></div><div class="ap-g"><b class="ap-h">Parts</b><a class="" href="../parts.html">Parts dictionary</a><a class="" href="../parts.html#flows">Word flows</a><a class="" href="../derivations.html">Word families</a><a class="" href="../trees.html">Word trees</a></div><div class="ap-g"><b class="ap-h">Drills</b><a class="" href="../letter-drill.html">Letter drill</a><a class="" href="../word-drill.html">Word drill</a><a class="" href="../spelling-drill.html">Spelling drill</a><a class="" href="../tracker.html">Tracker</a></div><div class="ap-g"><b class="ap-h">For teachers</b><a class="t-only" href="../presentations.html">Teacher presentations</a><a class="t-only" href="../instructions.html">To print and present</a><a class="t-only" href="../connections.html">Programs and word lists</a><a class="t-only" href="../explanations.html">Reasons and sources</a><a class="" href="../sitemap.html">Site map</a></div></div></details></nav><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../parts.html">Parts dictionary</a></li><li aria-current="page">hope: to trust, to wish</li></ol></nav></div></header></div><nav class="chap jump" aria-label="Where this page sits"><div class="wrap"><a class="cb" href="../derivations.html">&larr; Back to Word families</a><a class="cc" href="../tools.html#ch-7">Part of chapter G &middot; Longer words</a><span class="cn"></span></div></nav>
@@ -39,7 +39,7 @@
 <div class="wtree-in">
 <p class="sub t-only">The base is at the bottom. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb. Tap a word for its word sum. <a href="../trees.html#hope">All the word trees</a>.</p>
 <div class="wtree" data-up="../" role="group" aria-label="hope: the word tree">
-<div class="wt-bar"><span class="wt-limbs" role="group" aria-label="Limbs to show"></span><button type="button" class="wt-fit" aria-pressed="false">Fit to the screen</button><button type="button" class="wt-fs" aria-pressed="false">Full screen</button></div>
+<div class="wt-bar"><span class="wt-limbs" role="group" aria-label="Limbs to show"></span><span class="wt-zoom" role="group" aria-label="Zoom"><button type="button" class="wt-zout" aria-label="Zoom out">&minus;</button><span class="wt-zo" aria-live="polite">100%</span><button type="button" class="wt-zin" aria-label="Zoom in">+</button></span><button type="button" class="wt-fit" aria-pressed="false">Fit to the screen</button><button type="button" class="wt-fs" aria-pressed="false">Full screen</button></div>
 <div class="wt-box"><svg class="wt-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The word tree"></svg></div>
 <p class="wt-sum" aria-live="polite">Tap a word for its word sum.</p>
 <script type="application/json" class="wt-data">{"root":"hope","gloss":"to trust, to wish","twins":[{"k":"hope","b":"hope","h":"to trust, to wish"}],"nodes":[{"w":"hoping","p":"@hope","a":"-ing","t":"hope","l":"","s":"hop(e) + ing"},{"w":"hoped","p":"@hope","a":"-ed","t":"hope","l":"","s":"hop(e) + ed"},{"w":"hopes","p":"@hope","a":"-s","t":"hope","l":"","s":"hope + s"},{"w":"hopeful","p":"@hope","a":"-ful","t":"hope","l":"","s":"hope + ful"},{"w":"hopefully","p":"hopeful","a":"-ly","t":"hope","l":"","s":"hope + ful + ly"},{"w":"hopefulness","p":"hopeful","a":"-ness","t":"hope","l":"","s":"hope + ful + ness"},{"w":"unhopeful","p":"hopeful","a":"un-","t":"hope","l":"","s":"un + hope + ful"},{"w":"hopeless","p":"@hope","a":"-less","t":"hope","l":"","s":"hope + less"},{"w":"hopelessly","p":"hopeless","a":"-ly","t":"hope","l":"","s":"hope + less + ly"},{"w":"hopelessness","p":"hopeless","a":"-ness","t":"hope","l":"","s":"hope + less + ness"}],"limbs":[],"open":[""],"cross":[],"notes":{}}</script>
@@ -413,7 +413,7 @@
       const W = x - TW + 20, deep = Math.max(1, ...Object.values(D)), H = (deep + 1 - off) * ROW + 70;
       const Y = d => H - 52 - (d - off) * ROW;
       const rx = (X['@' + M.twins[0].k] + X['@' + M.twins[M.twins.length - 1].k]) / 2;
-      svg.innerHTML = ''; svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.dataset.w = W; fit();
+      svg.innerHTML = ''; svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.dataset.w = W; svg.dataset.h = H; fit();
       const defs = mk('defs', {}); const m = mk('marker', { id: 'wt-arrow', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' });
       m.appendChild(mk('path', { d: 'M1 1 L9 5 L1 9', fill: 'none', stroke: 'context-stroke', 'stroke-width': 1.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })); defs.appendChild(m); svg.appendChild(defs);
       const gE = mk('g', { class: 'wt-edges' }), gN = mk('g', { class: 'wt-nodes' }); svg.appendChild(gE); svg.appendChild(gN);
@@ -451,14 +451,41 @@
     const fitB = el.querySelector('.wt-fit');
     // full screen (5 December 2026, Dante): the tree takes the whole screen; Fit then fits it both ways. Esc leaves.
     const fsB = el.querySelector('.wt-fs'), full = () => el.classList.contains('wt-full');
-    function fit() { const f = fitB.getAttribute('aria-pressed') === 'true';
-      svg.style.width = f ? '100%' : svg.dataset.w + 'px'; svg.style.maxWidth = f && !full() ? svg.dataset.w + 'px' : 'none';
-      svg.style.height = f && full() ? Math.max(200, box.clientHeight - 16) + 'px' : ''; }
+    // zoom (5 December 2026, Dante): the tree is drawn at a scale z and the box scrolls both ways. Fit sets z to
+    // what fits; the buttons, ctrl + wheel or a trackpad pinch, and two fingers on a touch screen change it about the
+    // point under the pointer; a drag with the mouse moves the tree. Changing the scale by hand turns Fit off.
+    let z = 1;
+    const zfit = () => { const W = +svg.dataset.w || 1, H = +svg.dataset.h || 1;
+      return Math.max(0.15, Math.min(1.6, (box.clientWidth - 14) / W, full() ? (box.clientHeight - 16) / H : (box.clientWidth - 14) / W, full() ? 1.6 : 1)); };
+    function apply() { svg.style.width = (+svg.dataset.w * z) + 'px'; svg.style.height = (+svg.dataset.h * z) + 'px'; svg.style.maxWidth = 'none';
+      const zo = el.querySelector('.wt-zo'); if (zo) zo.textContent = Math.round(z * 100) + '%'; }
+    function fit() { if (fitB.getAttribute('aria-pressed') === 'true') z = zfit(); apply(); }
+    function zoomTo(nz, px, py) { nz = Math.max(0.15, Math.min(3, nz)); if (nz === z) return;
+      const r = box.getBoundingClientRect(); if (px == null) { px = r.width / 2; py = r.height / 2; } else { px -= r.left; py -= r.top; }
+      const cx = (box.scrollLeft + px) / z, cy = (box.scrollTop + py) / z;
+      z = nz; fitB.setAttribute('aria-pressed', 'false'); apply();
+      box.scrollLeft = cx * z - px; box.scrollTop = cy * z - py; }
+    el.querySelector('.wt-zin').addEventListener('click', () => zoomTo(z * 1.25));
+    el.querySelector('.wt-zout').addEventListener('click', () => zoomTo(z / 1.25));
+    box.addEventListener('wheel', e => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); zoomTo(z * Math.exp(-e.deltaY * 0.01), e.clientX, e.clientY); }, { passive: false });
+    // two fingers: the spread between them sets the scale, about the point between them
+    let pinch = null; const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+    box.addEventListener('touchstart', e => { if (e.touches.length === 2) pinch = { d: dist(e.touches), z }; }, { passive: true });
+    box.addEventListener('touchmove', e => { if (e.touches.length !== 2 || !pinch) return; e.preventDefault();
+      zoomTo(pinch.z * dist(e.touches) / pinch.d, (e.touches[0].clientX + e.touches[1].clientX) / 2, (e.touches[0].clientY + e.touches[1].clientY) / 2); }, { passive: false });
+    box.addEventListener('touchend', e => { if (e.touches.length < 2) pinch = null; }, { passive: true });
+    ['gesturestart', 'gesturechange'].forEach(n => box.addEventListener(n, e => e.preventDefault()));       // Safari's own page pinch stays out of the box
+    // a mouse drag on the tree moves it; a click on a word still picks it
+    let drag = null;
+    box.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button !== 0) return; drag = { x: e.clientX, y: e.clientY, l: box.scrollLeft, t: box.scrollTop, moved: false }; });
+    addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!drag.moved && Math.hypot(dx, dy) < 5) return; drag.moved = true; box.classList.add('wt-drag'); box.scrollLeft = drag.l - dx; box.scrollTop = drag.t - dy; });
+    addEventListener('pointerup', () => { if (drag && drag.moved) { box.dataset.dragged = '1'; setTimeout(() => { delete box.dataset.dragged; }, 0); } drag = null; box.classList.remove('wt-drag'); });
     function setFull(on) { if (on === full()) return;
       el.classList.toggle('wt-full', on); document.documentElement.classList.toggle('wt-lock', on);
       fsB.setAttribute('aria-pressed', on); fsB.textContent = on ? 'Leave full screen' : 'Full screen';
-      if (on) { fitB.dataset.was = fitB.getAttribute('aria-pressed'); fitB.setAttribute('aria-pressed', 'true'); if (el.requestFullscreen) el.requestFullscreen().catch(() => {}); }
-      else { fitB.setAttribute('aria-pressed', fitB.dataset.was || 'false'); if (document.fullscreenElement === el) document.exitFullscreen().catch(() => {}); }
+      if (on) { fitB.dataset.was = fitB.getAttribute('aria-pressed'); fitB.dataset.z = z; fitB.setAttribute('aria-pressed', 'true'); if (el.requestFullscreen) el.requestFullscreen().catch(() => {}); }
+      else { fitB.setAttribute('aria-pressed', fitB.dataset.was || 'false'); z = +fitB.dataset.z || 1; if (document.fullscreenElement === el) document.exitFullscreen().catch(() => {}); }
       requestAnimationFrame(fit); setTimeout(fit, 250); }
     fsB.addEventListener('click', () => setFull(!full()));
     // an iPad draws its own close button over the top left corner of a full-screen page: the switches move clear of it
@@ -466,9 +493,9 @@
     document.addEventListener('fullscreenchange', () => { el.classList.toggle('wt-sysx', ios && document.fullscreenElement === el);
       if (!document.fullscreenElement && full()) setFull(false); else fit(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && full()) setFull(false); });
-    addEventListener('resize', () => { if (full()) fit(); });
-    fitB.addEventListener('click', () => { fitB.setAttribute('aria-pressed', fitB.getAttribute('aria-pressed') !== 'true'); fit(); });
-    const pick = e => { const t = e.target.closest('.wt-word'); if (!t) return; picked = picked === t.dataset.w ? null : t.dataset.w; draw(); };
+    addEventListener('resize', () => fit());
+    fitB.addEventListener('click', () => { const on = fitB.getAttribute('aria-pressed') !== 'true'; fitB.setAttribute('aria-pressed', on); if (!on) z = 1; fit(); });
+    const pick = e => { const t = e.target.closest('.wt-word'); if (!t || box.dataset.dragged) return; picked = picked === t.dataset.w ? null : t.dataset.w; draw(); };
     svg.addEventListener('click', pick);
     svg.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(e); } });
     mark(); (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(draw); draw();

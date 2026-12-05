@@ -88,6 +88,7 @@ PAGES = [
     ("roots/ghend.html", "parts", "*ghend-: to seize, to take", "A root family: comprehend and comprehension, surprise and comprise, prison and prey, get and forget."),
     ("roots/spek.html", "parts", "*spek-: to look", "A root family: special, species and specific; spectacle, inspect and expect; telescope, spy and spice, and the ci that spells sh."),
     ("trees.html", "parts", "Word trees", "Every family as a word tree: the root at the bottom, each word growing from the word it is built on."),
+    ("roots/weid.html", "parts", "*weid-: to see", "A root family of seeing and knowing: provide, vision, view, wit, wise, idea and history."),
     ("roots/ster.html", "parts", "*ster-: to spread", "A root family: construe, structure, construct, instruct and destroy, and the t of the past form."),
     ("roots/skribh.html", "parts", "*skribh-: to cut", "A root family: scribe, scribble, describe and prescribe; script, description and manuscript, and why the b becomes p."),
     ("roots/skei.html", "parts", "*skei-: to cut, to split", "A root family: science, scientist and scientific; conscience and conscious, where s, c and i spell sh; omniscient, nice, rescind, shed and ski."),
@@ -451,7 +452,7 @@ def write(OUT, page, header, footer, X):
     system_page.write(door_page, X)
     # Word families, grouped by the kind of action the root names (30 November 2026, Dante). The groups are ours; each
     # root's meaning is from the sources on its own page.
-    ACTIONS = [("Seeing and knowing", ["spek", "gno"]), ("Taking and gathering", ["ghend", "leg"]), ("Leading and ruling", ["deuk", "reg"]), ("Carrying across", ["port"]),
+    ACTIONS = [("Seeing and knowing", ["weid", "spek", "gno"]), ("Taking and gathering", ["ghend", "leg"]), ("Leading and ruling", ["deuk", "reg"]), ("Carrying across", ["port"]),
                ("Trying", ["per"]), ("Cutting and covering", ["skribh", "skei", "sker", "steg"]), ("Fitting together and building", ["ar", "ster"]), ("Measuring and increasing", ["med", "aug"]),
                ("Standing and setting", ["sta"]), ("Being born", ["gene"]), ("Wishing and trusting", ["hope"]), ("Not an action: a thing or a quality", ["sem", "leuk", "hap", "sign", "form", "human", "code"]), ("Not an action: pointing, asking, counting, saying no", ["to", "kwo", "oino", "ne"])]
     byslug = {r["slug"]: r for r in roots.ROOTS}

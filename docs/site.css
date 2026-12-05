@@ -1729,3 +1729,18 @@ nav.doors { gap: 4px 0; } nav.doors a.door { padding-inline: 9px; font-size: 0.9
 /* iPad full screen: room for the system's close button at the top left */
 .wtree.wt-full.wt-sysx { padding-top: 16px; }
 .wtree.wt-full.wt-sysx .wt-bar { padding-left: 72px; min-height: 44px; }
+
+/* zoom and drag in a word tree, and the key to its red marks (5 December 2026) */
+.wt-zoom { display: inline-flex; align-items: center; gap: 2px; margin-left: auto; border: 1px solid var(--line); border-radius: 999px; background: var(--card); padding: 2px; }
+.wt-zoom button { font: inherit; font-size: 1.05rem; line-height: 1; width: 30px; height: 28px; border: 0; border-radius: 999px; background: transparent; color: var(--ink); cursor: pointer; }
+.wt-zoom button:hover { background: var(--paper); }
+.wt-zoom button:focus-visible { outline: 2px solid var(--modal); outline-offset: 1px; }
+.wt-zo { min-width: 3.2em; text-align: center; font-size: 0.82rem; color: var(--soft); }
+.wt-zoom + .wt-fit { margin-left: 0; }
+.wt-box { overflow: auto; touch-action: pan-x pan-y; cursor: grab; max-height: 78vh; }
+.wt-box.wt-drag { cursor: grabbing; user-select: none; }
+.wtree.wt-full .wt-box { max-height: none; }
+.wt-svg { margin: 0 auto; }
+.wt-key { margin: 8px 0 0; font-size: 0.86rem; color: var(--soft); line-height: 1.5; }
+.wt-key svg { vertical-align: -1px; }
+.wtree.wt-full .wt-box { display: flex; } .wtree.wt-full .wt-svg { margin: auto; flex: none; }
