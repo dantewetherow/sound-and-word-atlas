@@ -587,5 +587,7 @@
 "visit": "c.v s.i c.s | s.i c.t",
 "visitor": "c.v s.i c.s | s.i c.t + | r.or",
 "wise": "c.w l.i c.s e>",
-"wit": "c.w s.i c.t"
+"wit": "c.w s.i c.t",
+"video": "c.v s.i | c.d l.e + | l.o",
+"videos": "c.v s.i | c.d l.e + | l.o + c.s"
 }

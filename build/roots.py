@@ -4398,7 +4398,7 @@ ROOTS = ROOTS + [STER]
 # "wissen" spread to other forms; Latin video, -ere, perfect vidi, participle visus; viso, "besuchen"; Old English
 # witan, wat, witt, wis; Greek oida, eidon, eidos, idea, histor, historia), in the scan Dante supplied; and the
 # Indo-European Lexicon's page for the root, which lists the English words. Our Watkins list has guide, idol and wise.
-for _k, _v in {"tele-": "far, at a distance", "-ian": "a person who works with or belongs to",
+for _k, _v in {"-o": "an ending for a short name, as in <i>audio</i>", "tele-": "far, at a distance", "-ian": "a person who works with or belongs to",
                "-dom": "a state or a realm", "super-": "over, above", "inter-": "between", "pre-": "before"}.items():
     PARTS.setdefault(_k, _v)
 ROOT_PARTS.update({
@@ -4421,11 +4421,15 @@ WEID_ROADS = [("Latin <i>vid&emacr;re</i>", "to see", [("vide", "vide, vid")]),
 WEID_CLUSTERS = [
     {"key": "vide", "label": "vide, vid", "spells": ["vide", "vid"], "head": "see",
      "road": "Latin <i>vide&omacr;</i>, <i>vid&emacr;re</i>, to see (Pokorny, p. 1125)",
-     "note": "The present form of the Latin verb. To provide is to see ahead, and what is evident can be seen plainly.",
+     "note": "The present form of the Latin verb. To provide is to see ahead, and what is evident can be seen plainly. "
+             "<i>Video</i> was made in 1934 from <i>vid&emacr;re</i> and -o, on the pattern of <i>audio</i> (Merriam-Webster). "
+             "Its e is sounded: it is the vowel of the Latin verb, where the e of <i>provide</i> is a silent marker.",
      "groups": [
          [("provide", ["pro-", "vide"], "see ahead and get ready: give what is needed"), ("provided", ["pro-", "vid(e)", "-ed"], "gave what was needed"),
           ("provider", ["pro-", "vid(e)", "-er"], "one who provides")],
          [("evident", ["e-", "vid", "-ent"], "plain to see"), ("evidence", ["e-", "vid", "-ence"], "what shows that something is true")],
+         # video (5 December 2026, Dante: should video be on vide?). Merriam-Webster: Latin videre, to see, + -o, as in audio; 1934.
+         [("video", ["vide", "-o"], "moving pictures, recorded or sent"), ("videos", ["vide", "-o", "-s"], "more than one video")],
      ]},
     {"key": "vise", "label": "vise, vis, visit", "spells": ["vise", "vis", "visit"], "head": "seen",
      "road": "Latin <i>v&imacr;sus</i>, seen, the past form of <i>vid&emacr;re</i>; <i>v&imacr;s&omacr;</i>, to go to see (Pokorny, p. 1125)",
@@ -4499,6 +4503,7 @@ WEID = {
     "drawn": ("vision", "vision, marked: vis + ion, with the s and the i of -ion spelling zh"),
     "sources": [WSRC("weid-", ": <i>guide</i>, <i>idol</i>, <i>wise</i>, in the list this site uses"),
                 ("Pokorny, <i>Indogermanisches etymologisches W&ouml;rterbuch</i> (Bern: Francke, 1959), pp. 1125&ndash;1127: u&#815;(e)di-, to catch sight of, to see; the perfect, &lsquo;have seen, know&rsquo;. Read in the University of Toronto scan", "https://archive.org/details/indogermanisches03pokouoft"),
+                ("Merriam-Webster, <i>video</i>: Latin <i>vid&emacr;re</i>, to see, + -o, as in <i>audio</i>; 1934", "https://www.merriam-webster.com/dictionary/video"),
                 ("Indo-European Lexicon, u&#815;(e)id-, after Pokorny: advise, evident, guide, history, idea, idol, improvise, prudent, view, vision, visit, wisdom, wit, wise, wizard", "https://lrc.la.utexas.edu/lex/master/2115")],
     "roads": WEID_ROADS, "clusters": WEID_CLUSTERS, "parts": PARTS, "root_parts": ROOT_PARTS,
     "extra": [
