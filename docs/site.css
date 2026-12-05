@@ -1715,3 +1715,13 @@ html:not([data-view="student"]) .cx.treeview .mx-note, html:not([data-view="stud
 .wtree.wt-full .wt-box { flex: 1 1 auto; min-height: 0; overflow: auto; }
 .wtree.wt-full .wt-sum { font-size: 1.15rem; }
 html.wt-lock { overflow: hidden; }
+
+/* All pages, simplified (5 December 2026): six short groups of names, opening from the right end of the row */
+nav.doors { position: relative; }
+details.allpages { position: static; }
+details.allpages .ap-panel.ap-groups { left: 10px; right: auto; top: calc(100% + 6px); width: min(720px, 92vw); grid-template-columns: repeat(3, 1fr); gap: 14px 18px; padding: 16px 18px; }
+details.allpages .ap-g { display: grid; align-content: start; gap: 1px; }
+details.allpages .ap-h { font-size: 0.72rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); padding: 0 8px 4px; }
+details.allpages .ap-panel.ap-groups a { display: block; padding: 5px 8px; border-radius: 8px; font-size: 0.95rem; }
+@media (max-width: 760px) { details.allpages .ap-panel.ap-groups { grid-template-columns: 1fr 1fr; width: auto; } }
+nav.doors { gap: 4px 0; } nav.doors a.door { padding-inline: 9px; font-size: 0.93rem; } details.allpages summary { font-size: 0.93rem; padding: 4px 11px; }

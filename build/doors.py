@@ -175,11 +175,10 @@ def header_parts(up):
                 f'<span class="dn">{name}</span>{f"<span class=sn>{sw}</span>" if sw else ""}</a>')
     links = "".join(link(x) for x in NAV)
     # All pages (22 November 2026): the home page's twelve buttons, one click from every page
-    def ap(h, n, board, line, t):
-        name = f'<span class="t-only">{n}</span><span class="s-only">{board}</span>' if board else n
-        return f'<a class="{"t-only" if t else ""}" href="{up}{h}"><b>{name}</b><span class="ap-line t-only">{line}</span></a>'
-    allp = (f'<details class="allpages"><summary>All pages</summary><div class="ap-panel">'
-            + "".join(ap(*x) for x in MENU_TILES) + '</div></details>')
+    allp = ('<details class="allpages"><summary>All pages</summary><div class="ap-panel ap-groups">'
+            + "".join(f'<div class="ap-g{" t-only" if all(t for _, _, t in items) else ""}"><b class="ap-h">{g}</b>'
+                      + "".join(f'<a class="{"t-only" if t else ""}" href="{up}{h}">{n}</a>' for h, n, t in items) + "</div>"
+                      for g, items in MENU_GROUPS) + '</div></details>')
     doors = f'<nav class="doors" id="doors" aria-label="Doors">{links}{allp}</nav>'
     return search, smap, VIEW_SWITCH, menu, doors
 
@@ -641,6 +640,26 @@ for _t in HOME_TILES:
         if _t[0] == "letters.html": MENU_TILES.append(("tools.html#ch-1", "ABC", None, "The alphabet, the vowels and the consonant contrasts.", False))
         continue
     MENU_TILES.append(_t)
+
+
+# The All pages menu, simplified (5 December 2026, Dante): six short groups of names. The steps are one entry, not a
+# line per run of steps; single lessons and essays are reached from their steps, the site map or the search. The
+# header's row already carries the main pages, so this is the fuller list behind it. (href, name, teachers only)
+MENU_GROUPS = [
+    ("Start", [("tools.html", "The path", False), ("progressions.html", "Steps", False), ("placement.html", "Finding a starting step", False),
+               ("guide.html", "The tools", False), ("system.html", "How it fits together", True)]),
+    ("Letters and sounds", [("letters.html", "The alphabet", False), ("vowels.html", "Vowels", False), ("contrasts.html", "Consonant contrasts", False),
+                            ("teams.html", "Letter teams", False), ("notations.html", "The marks", False)]),
+    ("Words", [("walk.html", "Word walk", False), ("lists/index.html", "Spelling lists", True), ("studies.html", "Word studies", False),
+               ("explorations.html", "Collections", False), ("outliers.html", "Outliers", False)]),
+    ("Parts", [("parts.html", "Parts dictionary", False), ("parts.html#flows", "Word flows", False), ("derivations.html", "Word families", False),
+               ("trees.html", "Word trees", False)]),
+    ("Drills", [("letter-drill.html", "Letter drill", False), ("word-drill.html", "Word drill", False), ("spelling-drill.html", "Spelling drill", False),
+                ("tracker.html", "Tracker", False)]),
+    ("For teachers", [("presentations.html", "Teacher presentations", True), ("instructions.html", "To print and present", True),
+                      ("connections.html", "Programs and word lists", True), ("explanations.html", "Reasons and sources", True),
+                      ("sitemap.html", "Site map", False)]),
+]
 
 
 def home_grid(matrix=""):
