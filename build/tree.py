@@ -37,6 +37,8 @@ CROSS = {
     "ster": [("destroy", "destruction", "One Latin verb, two roads: <i>destroy</i> came through Anglo-French, and <i>destruction</i> from Latin "
                                         "<i>d&emacr;structi&omacr;</i> (Merriam-Webster).")],
 }
+CROSS["ne"] = [("deny", "negate", "<i>deny</i> is Latin <i>d&emacr;neg&amacr;re</i>, with the neg of <i>negate</i> (Indo-European Lexicon). "
+                                   "It reached English worn down to ny.")]
 NOTES = {
     "skribh": {"scribble": "Taken whole from Medieval Latin <i>scr&imacr;bill&amacr;re</i> (Merriam-Webster). The sum scrib(e) + b + le is the "
                            "site&rsquo;s reading of its spelling."},
@@ -67,7 +69,7 @@ def bases(R, words):
     out = []
     if R.get("clusters"):
         for c in R["clusters"]:
-            sp = {x for x in c["spells"] if len(x) >= 3}
+            sp = {x for x in c["spells"] if len(x) >= 3 or x == c["key"]}     # ny, no: a short base that names its cluster
             if not sp: continue
             ws = [(w, list(p)) for c2, w, p, m, b in words if c2["key"] == c["key"] and p]
             lab = c["key"] if c["key"] in c["spells"] else c["label"]

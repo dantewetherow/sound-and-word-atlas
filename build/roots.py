@@ -3713,7 +3713,8 @@ ROOTS = ROOTS + [OINO]
 # Greek a-, an-).
 NE_ROADS = [
     ("Old English <i>ne</i>, <i>n&amacr;</i>", "not; no", [("no", "no, not, n")]),
-    ("Latin <i>neg&amacr;re</i>, <i>n&umacr;llus</i>", "to deny; none", [("neg", "neg, null")]),
+    ("Latin <i>neg&amacr;re</i>, <i>n&umacr;llus</i>", "to deny; none", [("neg", "neg, null"), ("ny", "ny")]),
+    ("Latin <i>nihil</i>; <i>ne-uter</i>", "nothing; neither one", [("nihil", "nihil, nil"), ("neuter", "neuter, neutr")]),
     ("Old English <i>un-</i>, Latin <i>in-</i>, Greek <i>a-</i>", "not, as a prefix", [("un", "un-, in-")]),
 ]
 NE_CLUSTERS = [
@@ -3737,11 +3738,42 @@ NE_CLUSTERS = [
      "road": "Latin <i>neg&amacr;re</i>, to deny, the prefix <i>neg-</i>, not, and <i>n&umacr;llus</i>, none (Watkins 2011)",
      "note": "Latin&rsquo;s words with the root. To neglect is not to choose, not to take care of: neg + lect, with the lect of <a href=\"leg.html\">collect</a>.",
      "groups": [
-         [("negative", ["neg", "-at(e)", "-ive"], "saying no; less than zero"),
-          ("neglect", ["neg", "lect"], "fail to take care of"),
-          ("null", ["null"], "having no force; zero")],
+         [("negate", ["neg", "-ate"], "say that something is not so; cancel out"),
+          ("negative", ["neg", "-at(e)", "-ive"], "saying no; less than zero"),
+          ("negation", ["neg", "-at(e)", "-ion"], "a statement that something is not so"),
+          ("neglect", ["neg", "lect"], "fail to take care of")],
+         [("null", ["null"], "having no force; zero"),
+          ("nullify", ["null", "-ify"], "make of no force"),
+          ("annul", ["an-", "nul"], "cancel: make as if it never was")],
      ]},
-    {"key": "un", "label": "un-, in-", "spells": ["un", "in"], "head": "not, as a prefix",
+    # built out 5 December 2026 (Dante: build out negation). deny, nil and neuter get their own bases; non- joins the
+    # prefixes. Latin forms from the Indo-European Lexicon's page for the root and from Pokorny, pp. 756-758, both read
+    # that day: Pokorny has ne-uter, nullus, non, neg[are] and the word-negation n- (Greek a-, Latin in-, Germanic un-).
+    {"key": "ny", "label": "ny", "spells": ["ny"], "head": "say no",
+     "road": "Latin <i>d&emacr;neg&amacr;re</i>, to deny, reject; Middle English <i>denyen</i> (Indo-European Lexicon)",
+     "note": "The neg of <i>negate</i>, worn down to ny on the way into English. Before an ending the y changes to i.",
+     "groups": [
+         [("deny", ["de-", "ny"], "say that something is not true; say no to"),
+          ("denied", ["de-", "ny>i", "-ed"], "said it was not true"),
+          ("denial", ["de-", "ny>i", "-al"], "a statement that something is not true")],
+     ]},
+    {"key": "nihil", "label": "nihil, nil", "spells": ["nihil", "nil"], "head": "nothing",
+     "road": "Latin <i>nihil</i>, <i>n&imacr;l</i>, nothing (Indo-European Lexicon); from <i>ne h&imacr;lum</i>, not a bit (de Vaan 2008, p. 285)",
+     "note": "Latin&rsquo;s word for nothing, long and short.",
+     "groups": [
+         [("nil", ["nil"], "nothing; zero"),
+          ("nihilism", ["nihil", "-ism"], "the belief that nothing has meaning or worth"),
+          ("annihilate", ["an-", "nihil", "-ate"], "destroy completely: bring to nothing")],
+     ]},
+    {"key": "neuter", "label": "neuter, neutr", "spells": ["neuter", "neutr"], "head": "neither one",
+     "road": "Latin <i>ne-uter</i> (Pokorny, p. 756)",
+     "note": "Neither the one nor the other. Before -al the e of neuter is gone: neutr + al.",
+     "groups": [
+         [("neuter", ["neuter"], "neither one nor the other; of a word, neither masculine nor feminine"),
+          ("neutral", ["neutr", "-al"], "not on either side"),
+          ("neutrality", ["neutr", "-al", "-ity"], "the state of being on neither side")],
+     ]},
+    {"key": "un", "label": "un-, in-, non-", "spells": ["un", "in", "non", "il"], "head": "not, as a prefix",
      "road": "Old English <i>un-</i>, Latin <i>in-</i> and Greek <i>a-</i>, <i>an-</i>, all from the root (Watkins 2011)",
      "note": "The prefixes for not are the root too. Watkins (2011) gives Old English <i>un-</i>, Latin <i>in-</i> and Greek <i>a-</i> as one form of it.",
      "groups": [
@@ -3749,22 +3781,32 @@ NE_CLUSTERS = [
           ("untrue", ["un-", "true"], "not true"),
           ("incorrect", ["in-", "cor-", "rect"], "not correct; wrong"),
           ("inhuman", ["in-", "hum", "-an"], "cruel; not human")],
+         [("unhappy", ["un-", "hap+p", "-y"], "not happy"),
+          ("unfair", ["un-", "fair"], "not fair"),
+          ("illegal", ["il-", "leg", "-al"], "against the law: in- is il- before l")],
+         [("nonsense", ["non-", "sense"], "words with no meaning"),
+          ("nonstop", ["non-", "stop"], "without stopping")],
      ]},
     {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",
      "road": "Watkins 2011 lists these under *ne",
      "note": "These have no word sum here: the root is in them, but it is hard to see as a part.",
      "groups": [
          [("nay", None, "no: Old Norse <i>nei</i>", ""),
-          ("deny", None, "say that something is not true: Latin <i>neg&amacr;re</i>", ""),
-          ("nil", None, "nothing, zero: Latin <i>nihil</i>, from <i>ne h&imacr;lum</i>, not a bit (de Vaan 2008, p. 285)", ""),
-          ("annul", None, "cancel, make as if it never was: Latin <i>n&umacr;llus</i>", ""),
           ("nice", None, "pleasant, kind: Latin, from <i>ne-</i>, not", "")],
      ]},
 ]
 for _k, _v in {"no": "not; no: Old English <i>n&amacr;</i>", "nor": "and not: Old English",
                "never": "not ever: Old English", "naught": "nothing: Old English", "n": "not: Old English <i>ne</i>",
-               "neg": "not; deny: Latin <i>neg-</i>, <i>neg&amacr;re</i>", "null": "none: Latin <i>n&umacr;llus</i>"}.items():
+               "neg": "not; deny: Latin <i>neg-</i>, <i>neg&amacr;re</i>", "null": "none: Latin <i>n&umacr;llus</i>",
+               "nul": "none: Latin <i>n&umacr;llus</i>", "ny": "say no: Latin <i>d&emacr;neg&amacr;re</i>, through French",
+               "nihil": "nothing: Latin <i>nihil</i>", "nil": "nothing: Latin <i>n&imacr;l</i>",
+               "neuter": "neither one: Latin <i>ne-uter</i>", "neutr": "neither one: Latin <i>ne-uter</i>"}.items():
     ROOT_PARTS.setdefault(_k, _v)
+ROOT_SRC.update({k: "Indo-European Lexicon, <i>n&ebreve;, n&emacr;, nei</i>" for k in ("ny", "nihil", "nil")})
+ROOT_SRC.update({k: "Pokorny, p. 756" for k in ("neuter", "neutr")})
+for _k, _v in {"an-": "to, toward: ad- before n", "-ism": "a belief or a way of doing", "sense": "meaning; feeling", "stop": "come to an end",
+               "fair": "just, right", "il-": "not: in- before l"}.items():
+    PARTS.setdefault(_k, _v)
 for _k, _v in {"true": "real, correct"}.items():
     PARTS.setdefault(_k, _v)
 NE = {
@@ -3776,7 +3818,9 @@ NE = {
     "watkins": "ne",
     "cite": "Forms and meanings in the headings: Watkins 2011, <i>ne</i>.",
     "drawn": ("nothing", "nothing, marked: no + thing"),
-    "sources": [WSRC("ne")],
+    "sources": [WSRC("ne"),
+                ("Pokorny, <i>Indogermanisches etymologisches W&ouml;rterbuch</i> (Bern: Francke, 1959), pp. 756&ndash;758: n&ebreve;, n&emacr;, nei, the negation of a sentence, and n&#805;-, the negation of a word. Read in the University of Toronto scan", "https://archive.org/details/indogermanisches02pokouoft"),
+                ("Indo-European Lexicon, n&ebreve;, n&emacr;, nei, after Pokorny: deny, negate, annul, null, nil, nihilism, annihilate, non-, un-, in-", "https://lrc.la.utexas.edu/lex/master/1355")],
     "roads": NE_ROADS, "clusters": NE_CLUSTERS, "parts": PARTS, "root_parts": ROOT_PARTS,
     "extra": [
         ("un", "Un- and in-: not, from the same root",
@@ -3796,7 +3840,7 @@ NE = {
     "s_paras": ["<b>no + thing</b>: not a thing.",
                 "<b>no + body</b>: not a person.",
                 "<b>un + kind</b>: not kind. Un- is the same root."],
-    "uc": "made 2 December 2026 from Watkins 2011, <i>ne</i>.",
+    "uc": "made 2 December 2026 from Watkins 2011, <i>ne</i>; built out 5 December 2026 from Pokorny (pp. 756&ndash;758) and the Indo-European Lexicon.",
     "label": "Root family: *ne",
     "desc": "A family of no and not: the root *ne, not, and no, not, nor, never, nothing, nobody, none, naughty, negative, neglect, and the prefixes un- and in-.",
 }

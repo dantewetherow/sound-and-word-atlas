@@ -534,5 +534,16 @@
 "structural": "c.str s.u c.c | g.tu c.r + b.a c.l ; seam 5 ; schwa 5",
 "structure": "c.str s.u c.c | g.tu r.re ; seam 5",
 "structured": "c.str s.u c.c | g.tu r.re c.d ; seam 5 ; seam 7",
-"structures": "c.str s.u c.c | g.tu r.re + c.s ; seam 5"
+"structures": "c.str s.u c.c | g.tu r.re + c.s ; seam 5",
+"negate": "c.n b.e | c.g + l.a c.t e> ; schwa 1",
+"negation": "c.n b.e | c.g + l.a | g.ti b.o c.n ; vault 5>3 ; seam 4 ; schwa 1 ; schwa 5",
+"nullify": "c.n s.u k.ll + | b.i | c.f l.y ; schwa 3",
+"deny": "c.d b.e + | c.n l.y ; schwa 1",
+"denial": "c.d b.e + | c.n l.i + | b.a c.l ; schwa 1 ; schwa 4",
+"nil": "c.n s.i c.l",
+"neuter": "c.n t.eu | c.t r.er",
+"neutral": "c.n t.eu | c.tr + b.a c.l ; schwa 3",
+"neutrality": "c.n t.eu | c.tr + s.a c.l + | b.i | c.t b.y ; schwa 5 ; says 7 ee",
+"nonsense": "c.n s.o c.n + | c.s s.e c.n c.s e0",
+"nonstop": "c.n s.o c.n + | c.st s.o c.p"
 }
