@@ -1725,3 +1725,7 @@ details.allpages .ap-h { font-size: 0.72rem; font-weight: 500; letter-spacing: .
 details.allpages .ap-panel.ap-groups a { display: block; padding: 5px 8px; border-radius: 8px; font-size: 0.95rem; }
 @media (max-width: 760px) { details.allpages .ap-panel.ap-groups { grid-template-columns: 1fr 1fr; width: auto; } }
 nav.doors { gap: 4px 0; } nav.doors a.door { padding-inline: 9px; font-size: 0.93rem; } details.allpages summary { font-size: 0.93rem; padding: 4px 11px; }
+
+/* iPad full screen: room for the system's close button at the top left */
+.wtree.wt-full.wt-sysx { padding-top: 16px; }
+.wtree.wt-full.wt-sysx .wt-bar { padding-left: 72px; min-height: 44px; }

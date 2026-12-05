@@ -289,7 +289,10 @@ JS = r"""<script>(() => {
       else { fitB.setAttribute('aria-pressed', fitB.dataset.was || 'false'); if (document.fullscreenElement === el) document.exitFullscreen().catch(() => {}); }
       requestAnimationFrame(fit); setTimeout(fit, 250); }
     fsB.addEventListener('click', () => setFull(!full()));
-    document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && full()) setFull(false); else fit(); });
+    // an iPad draws its own close button over the top left corner of a full-screen page: the switches move clear of it
+    const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    document.addEventListener('fullscreenchange', () => { el.classList.toggle('wt-sysx', ios && document.fullscreenElement === el);
+      if (!document.fullscreenElement && full()) setFull(false); else fit(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && full()) setFull(false); });
     addEventListener('resize', () => { if (full()) fit(); });
     fitB.addEventListener('click', () => { fitB.setAttribute('aria-pressed', fitB.getAttribute('aria-pressed') !== 'true'); fit(); });
