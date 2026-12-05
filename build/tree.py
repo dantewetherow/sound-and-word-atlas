@@ -25,6 +25,27 @@ TWINS_NOTE = {"skribh": "The two bases are two forms of one Latin verb: <i>scr&i
                       "(Merriam-Webster, <i>structure</i>). <i>destroy</i> came through French as a third spelling."}
 
 
+# Where history cuts across the spelling (5 December 2026, Dante's "middle way"). The tree branches by spelling. A
+# dotted line joins two words that belong together though their spelling puts them on different branches, and a
+# word can carry a note. Each entry says who says so, or that the reading is the site's. Only what was checked goes in.
+_VN = "<i>{b}</i> is the noun of <i>{a}</i>. The verbs have scribe and the nouns script (Watkins 2011)."
+CROSS = {
+    "skribh": [(a, b, _VN.format(a=a, b=b)) for a, b in [("describe", "description"), ("prescribe", "prescription"),
+                                                          ("inscribe", "inscription"), ("transcribe", "transcription")]]
+              + [("subscribe", "subscription", "By meaning <i>subscription</i> is the noun of <i>subscribe</i>, though its spelling puts it on "
+                                               "<i>subscript</i>. This pairing is the site&rsquo;s reading.")],
+    "ster": [("destroy", "destruction", "One Latin verb, two roads: <i>destroy</i> came through Anglo-French, and <i>destruction</i> from Latin "
+                                        "<i>d&emacr;structi&omacr;</i> (Merriam-Webster).")],
+}
+NOTES = {
+    "skribh": {"scribble": "Taken whole from Medieval Latin <i>scr&imacr;bill&amacr;re</i> (Merriam-Webster). The sum scrib(e) + b + le is the "
+                           "site&rsquo;s reading of its spelling."},
+    "ster": {"instrument": "Taken from Latin <i>instr&umacr;mentum</i>, from <i>instruere</i>, to arrange (Merriam-Webster). "
+                           "The sum in + stru + ment reads its spelling.",
+             "construe": "From Late Latin <i>construere</i> (Merriam-Webster)."},
+}
+
+
 def _key(p):
     return p.replace("(", "").replace(")", "").split(">")[0].split("+")[0]
 
@@ -105,7 +126,13 @@ def model(R, words):
     else:                                                                     # a big one on its widest prefix, else its bare words
         count = {l: len({n["t"] for n in nodes if n["l"] == l}) * 100 + sum(n["l"] == l for n in nodes) for l in limbs}
         op = [max(limbs, key=lambda l: count[l])] if limbs else [""]
-    return {"root": R["root"], "gloss": R.get("gloss", ""), "twins": twins, "nodes": nodes, "limbs": limbs, "open": op}
+    have = {n["w"] for n in nodes}
+    cross = [{"a": a, "b": b, "n": n} for a, b, n in CROSS.get(R["slug"], []) if a in have and b in have]
+    notes = {w: n for w, n in NOTES.get(R["slug"], {}).items() if w in have}
+    miss = [x for a, b, _ in CROSS.get(R["slug"], []) for x in (a, b) if x not in have] + [w for w in NOTES.get(R["slug"], {}) if w not in have]
+    if miss: raise SystemExit(f"tree: {R['slug']} has a crossing or a note for a word not in its tree: {', '.join(miss)}")
+    return {"root": R["root"], "gloss": R.get("gloss", ""), "twins": twins, "nodes": nodes, "limbs": limbs, "open": op,
+            "cross": cross, "notes": notes}
 
 
 def has_tree(R, words):
@@ -131,7 +158,7 @@ def block(R, words, page_link=True, up="../"):
 <p class="wt-sum" aria-live="polite">Tap a word for its word sum.</p>
 <script type="application/json" class="wt-data">{data}</script>
 </div>
-<p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. {TWINS_NOTE.get(R["slug"], "")}</p>
+<p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts.{" A dotted line joins two words that history or meaning puts together though their spelling sets them on different branches. A small ring marks a word with a note on its history. Tap either for the note." if M["cross"] or M["notes"] else ""} Where no word stands between two words, the line carries both parts. {TWINS_NOTE.get(R["slug"], "")}</p>
 </div>"""
 
 
@@ -235,11 +262,18 @@ JS = r"""<script>(() => {
         if (!off) edge(rx, Y(0) - 18, X[id], Y(1) + 38, '', hot);
         gN.appendChild(mk('text', { x: X[id], y: Y(1) + 8, class: 'wt-base' }, t.b));
         if (t.h) gN.appendChild(mk('text', { x: X[id], y: Y(1) + 26, class: 'wt-gl' }, t.h)); });
+      // history across the spelling: a dotted arc between two words on different branches, a ring by a word with a note
+      const P = {}; vis.forEach(n => { P[n.w] = n; });
+      (M.cross || []).forEach(c => { if (!P[c.a] || !P[c.b]) return;
+        const x1 = X[c.a], y1 = Y(D[c.a]) - 20, x2 = X[c.b], y2 = Y(D[c.b]) - 20, hot = picked === c.a || picked === c.b;
+        gE.appendChild(mk('path', { d: 'M' + x1 + ' ' + y1 + ' Q' + (x1 + x2) / 2 + ' ' + (Math.min(y1, y2) - 44) + ' ' + x2 + ' ' + y2, class: 'wt-cross' + (hot ? ' hot' : '') })); });
+      vis.forEach(n => { if ((M.notes || {})[n.w]) gN.appendChild(mk('circle', { cx: X[n.w] + width(n.w, FW) / 2 + 8, cy: Y(D[n.w]) - 12, r: 3.5, class: 'wt-ring' })); });
       vis.forEach(n => { const hot = chain.has(n.w), pb = n.p[0] === '@';
         edge(X[n.p], Y(D[n.p]) - (pb ? 22 : 16), X[n.w], Y(D[n.w]) + 12, lab(n), hot);
         const t = mk('text', { x: X[n.w], y: Y(D[n.w]), class: 'wt-word' + (hot ? ' hot' : ''), tabindex: 0, role: 'button' }, n.w); t.dataset.w = n.w; gN.appendChild(t); });
+      const hist = w => [(M.notes || {})[w]].concat((M.cross || []).filter(c => c.a === w || c.b === w).map(c => c.n)).filter(Boolean).map(t => '<span class="wt-hist">' + t + '</span>').join('');
       const sum = el.querySelector('.wt-sum'), pn = M.nodes.find(q => q.w === picked);
-      sum.innerHTML = pn ? '<b>' + pn.s.replace(/[<&]/g, '') + '</b> &rarr; <i>' + pn.w + '</i> &middot; <a href="' + (el.dataset.up == null ? '../' : el.dataset.up) + 'walk.html?w=' + encodeURIComponent(pn.w) + '">walk it</a>'
+      sum.innerHTML = pn ? '<b>' + pn.s.replace(/[<&]/g, '') + '</b> &rarr; <i>' + pn.w + '</i> &middot; <a href="' + (el.dataset.up == null ? '../' : el.dataset.up) + 'walk.html?w=' + encodeURIComponent(pn.w) + '">walk it</a>' + hist(pn.w)
         : (vis.length ? 'Tap a word for its word sum.' : 'Choose a prefix to grow its limb.');
     }
     const fitB = el.querySelector('.wt-fit');

@@ -1700,3 +1700,9 @@ html:not([data-view="student"]) .cx.treeview .mx-note, html:not([data-view="stud
 .tr-pick a[aria-current="true"] i { color: var(--paper); opacity: .8; }
 .tr-one[hidden] { display: none; }
 .tr-one h2 a { text-decoration: none; }
+
+/* history across the spelling tree (5 December 2026): a dotted arc, a ring, a note under the sum */
+.wt-cross { fill: none; stroke: var(--verb); stroke-width: 1.6; stroke-dasharray: 2 5; stroke-linecap: round; opacity: .75; }
+.wt-cross.hot { stroke-width: 2.4; opacity: 1; }
+.wt-ring { fill: none; stroke: var(--verb); stroke-width: 1.6; }
+.wt-hist { display: block; margin-top: 4px; color: var(--ink); }
