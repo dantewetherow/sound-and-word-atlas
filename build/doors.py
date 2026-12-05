@@ -88,6 +88,13 @@ PAGES = [
     ("roots/ghend.html", "parts", "*ghend-: to seize, to take", "A root family: comprehend and comprehension, surprise and comprise, prison and prey, get and forget."),
     ("roots/spek.html", "parts", "*spek-: to look", "A root family: special, species and specific; spectacle, inspect and expect; telescope, spy and spice, and the ci that spells sh."),
     ("trees.html", "parts", "Word trees", "Every family as a word tree: the root at the bottom, each word growing from the word it is built on."),
+    ("roots/men.html", "parts", "*men-: to think", "A root family of thinking: mind, remind, mental, mention, comment and monitor."),
+    ("roots/tong.html", "parts", "*tong-: to think, to feel", "A root family of thinking: think, thought and thank."),
+    ("roots/dei.html", "parts", "*dei-: to shine", "A root family of the bright sky: diary, journal, journey, divine and deity."),
+    ("roots/manu.html", "parts", "*man-: a person", "A root family of people: man, men, mankind, woman and women."),
+    ("roots/bheu.html", "parts", "*bheu-: to be, to grow", "A root family of being and growing: be, build, future and physics."),
+    ("roots/bha.html", "parts", "*bh&amacr;-: to speak", "A root family of speaking: fable, fame, fate, infant, confess, phone and phonics."),
+    ("roots/ei.html", "parts", "*ei-: to go", "A root family of going: exit, transit, initial and ambition."),
     ("roots/bher.html", "parts", "*bher-: to carry", "A root family of carrying: transfer, refer, offer, differ, bear, birth and metaphor."),
     ("roots/dhe.html", "parts", "*dh&emacr;-: to set, to put", "A root family of doing and making: do, deed, fact, face, perfect, effect, efficient and thesis."),
     ("roots/weid.html", "parts", "*weid-: to see", "A root family of seeing and knowing: provide, vision, view, wit, wise, idea and history."),
@@ -459,12 +466,12 @@ def write(OUT, page, header, footer, X):
     # categories. Three bands: what a root does, what it names, and the small words of grammar.
     BANDS = [
         ("Actions", "Roots that name something done.", [
-            ("Seeing and knowing", ["weid", "spek", "gno"]), ("Taking and gathering", ["ghend", "leg"]), ("Leading and ruling", ["deuk", "reg"]),
+            ("Seeing and knowing", ["weid", "spek", "gno"]), ("Thinking", ["men", "tong"]), ("Speaking", ["bha"]), ("Going", ["ei"]), ("Taking and gathering", ["ghend", "leg"]), ("Leading and ruling", ["deuk", "reg"]),
             ("Carrying across", ["port", "bher"]), ("Trying", ["per"]), ("Cutting and covering", ["skribh", "skei", "sker", "steg"]),
-            ("Fitting together and building", ["ar", "ster"]), ("Measuring and increasing", ["med", "aug"]), ("Standing and setting", ["sta", "dhe"]), ("Making and doing", ["dhe"]),
-            ("Being born", ["gene", "bher"]), ("Wishing and trusting", ["hope"])]),
+            ("Fitting together and building", ["ar", "ster", "bheu"]), ("Measuring and increasing", ["med", "aug"]), ("Standing and setting", ["sta", "dhe"]), ("Making and doing", ["dhe"]),
+            ("Being, growing and being born", ["bheu", "gene", "bher"]), ("Wishing and trusting", ["hope"])]),
         ("Things and qualities", "Roots and bases that name a thing, a person or what something is like.", [
-            ("Marks, shapes and codes", ["sign", "form", "code"]), ("Light", ["leuk"]), ("People", ["human"]), ("Chance", ["hap"])]),
+            ("Marks, shapes and codes", ["sign", "form", "code"]), ("Light", ["leuk", "dei"]), ("People", ["human", "manu"]), ("Chance", ["hap"])]),
         ("Small words", "Roots of the words that point, ask, count and say no.", [
             ("One and together", ["oino", "sem"]), ("Saying no", ["ne"]), ("Pointing and asking", ["to", "kwo"])]),
     ]

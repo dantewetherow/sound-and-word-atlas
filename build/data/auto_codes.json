@@ -1143,7 +1143,7 @@
 "furniture": "c.f r.ur | c.n s.i | g.tu r.re",
 "further": "c.f r.ur | g.th r.er",
 "fuse": "c.f l.u c.s e>",
-"future": "c.f l.u | g.tu r.re",
+"future": "c.f l.u | g.tu r.re ; seam 2",
 "fuzz": "c.f s.u k.zz",
 "gab": "c.g s.a c.b",
 "gag": "c.g s.a c.g",

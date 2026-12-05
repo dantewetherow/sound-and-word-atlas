@@ -35,6 +35,7 @@ NOUN_ENDS = ("ence", "ance", "ency", "ancy", "ion", "ment", "ity", "ness", "ism"
 ADJ_ENDS = ("ive", "ous", "ible", "able", "ful", "less")          # endings that only describe; -al, -ent, -ant, -ic, -ary also name (signal, patient, logic)
 NOT_ING = {"thing", "something", "nothing", "anything", "king", "ring", "spring", "string", "wing", "evening", "morning", "meaning"}
 NOUN_HEAD = re.compile(r"^(a|an|the|someone|something|what)\b")
+NOT_ADJ = {"fable"}                                                 # a noun that only looks as if it ends in -able
 ALLOW = {("-ing", "happening now")}                                # the -ing ending itself has the participle's job
 
 
@@ -57,7 +58,7 @@ def check_word(w, g, where, bad):
     if (lw, h) in ALLOW or not h: return
     if lw.endswith(NOUN_ENDS) and ing_head(h):
         bad.append(f"{where}: {w}, a noun, is glossed “{text(g)}”: give it an article or a head noun (rule 2)")
-    if lw.endswith(ADJ_ENDS) and NOUN_HEAD.match(h):
+    if lw.endswith(ADJ_ENDS) and lw not in NOT_ADJ and NOUN_HEAD.match(h):
         bad.append(f"{where}: {w}, a describing word, is glossed as a noun, “{text(g)}” (rule 1)")
 
 

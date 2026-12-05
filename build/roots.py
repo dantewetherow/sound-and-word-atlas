@@ -4782,3 +4782,292 @@ DHE = {
     "desc": "A family of doing and making: the root *dhe-, to set, to put, and do, deed, fact, factory, face, surface, perfect, affect, effect, infect, efficient, difficult, office, thesis and theme.",
 }
 ROOTS = ROOTS + [DHE]
+
+
+# ------------------------------------------------------------------ seven more root families (5 December 2026)
+# Dante: "Can we do the other PIE categories you suggested?" Each root's head and gloss was read on 5 December 2026 in
+# the Pokorny scan he supplied (text layer of the page, checked against the Indo-European Lexicon's index): men-,
+# "denken, geistig erregt sein", pp. 726-728; tong- (*teng-), "denken, fuehlen", p. 1088; dei-, "hell glaenzen,
+# schimmern, scheinen", pp. 183-187; manu-s or monu-s, "Mann, Mensch", p. 700; bheu-, at first "wachsen, gedeihen",
+# then "entstehen, werden, sein" and "wohnen", pp. 146-150; bha-, "sprechen", pp. 105-106; ei-, "gehen", pp. 293-297.
+# The English words and the Latin, Greek and Old English forms are from the Lexicon's page for each root.
+def _POK(vol, pages, what):
+    return ("Pokorny, <i>Indogermanisches etymologisches W&ouml;rterbuch</i> (Bern: Francke, 1959), " + pages + ": " + what
+            + ". Read in the University of Toronto scan", "https://archive.org/details/indogermanisches0%dpokouoft" % vol)
+def _OTHER(items):
+    return {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",
+            "road": "The Indo-European Lexicon lists these under the root",
+            "note": "These have no word sum here: the root is in them, but it is hard to see as a part.", "groups": [items]}
+def _LEX(root):
+    return "Indo-European Lexicon, <i>" + root + "</i>"
+for _k, _v in {"-ey": "an ending for a thing or a doing, as in <i>journey</i>", "-ine": "like, having to do with",
+               "micro-": "small", "sym-": "together: syn- before p", "-eme": "a unit of language", "amb-": "around"}.items():
+    PARTS.setdefault(_k, _v)
+ROOT_PARTS.update({
+    "mind": "thought, memory: Old English <i>gemynd</i>", "ment": "mind: Latin <i>m&emacr;ns</i>, <i>mentis</i>", "monit": "warned: Latin <i>mon&emacr;re</i>, <i>monitus</i>",
+    "think": "have in mind: Old English <i>&thorn;encan</i>", "thought": "what is thought: Old English <i>&thorn;&omacr;ht</i>", "thank": "a kind thought: Old English <i>&thorn;anc</i>",
+    "di": "day: Latin <i>di&emacr;s</i>", "journ": "a day: Old French, from Latin <i>diurnus</i>, of the day", "div": "of a god: Latin <i>d&imacr;vus</i>", "dei": "a god: Latin <i>deus</i>",
+    "man": "a person: Old English <i>mann</i>",
+    "be": "exist: Old English <i>b&emacr;on</i>", "build": "make a dwelling: Old English <i>byldan</i>", "fut": "about to be: Latin <i>fut&umacr;rus</i>", "phys": "nature, growth: Greek <i>ph&yacute;sis</i>",
+    "fab": "a telling: Latin <i>f&amacr;bula</i>", "fame": "talk, report: Latin <i>f&amacr;ma</i>", "fam": "talk, report: Latin <i>f&amacr;ma</i>",
+    "fate": "what was spoken: Latin <i>f&amacr;tum</i>", "fat": "what was spoken: Latin <i>f&amacr;tum</i>", "fant": "speaking: Latin <i>&imacr;nf&amacr;ns</i>, not able to speak",
+    "fess": "admit, say openly: Latin <i>conf&imacr;t&emacr;r&imacr;</i>, <i>profit&emacr;r&imacr;</i>", "phone": "voice, sound: Greek <i>ph&omacr;n&emacr;</i>", "phon": "voice, sound: Greek <i>ph&omacr;n&emacr;</i>",
+    "it": "gone; a going: Latin <i>&imacr;re</i>, <i>itum</i>",
+})
+for _ks, _r in [(("mind", "ment", "monit"), "men-"), (("think", "thought", "thank"), "tong-"), (("di", "journ", "div", "dei"), "dei-"), (("man",), "manu-s"),
+                (("be", "build", "fut", "phys"), "bheu-"), (("fab", "fame", "fam", "fate", "fat", "fant", "fess", "phone", "phon"), "bh&amacr;-"), (("it",), "ei-")]:
+    ROOT_SRC.update({k: _LEX(_r) for k in _ks})
+
+MEN = {
+    "slug": "men", "root": "*men-", "gloss": "to think", "kind": "a root family",
+    "h1_s": "*men- means &lsquo;to think&rsquo;",
+    "lead": "A Proto-Indo-European root meaning to think, to be stirred in mind (Pokorny, pp. 726&ndash;728; Watkins 2011, <i>men-</i>1). "
+            "English kept its own word from it, <b>mind</b>. Latin had <i>m&emacr;ns</i>, mind, in <i>mental</i> and <i>mention</i>, and <i>mon&emacr;re</i>, to warn, to put in mind, in <i>monitor</i> (Indo-European Lexicon).",
+    "watkins": "men-1", "cite": "Forms and meanings in the headings: Indo-European Lexicon, <i>men-</i>.",
+    "drawn": ("remind", "remind, marked: re + mind"),
+    "sources": [WSRC("men-1", ": <i>mind</i>, <i>money</i>, <i>music</i>, in the list this site uses"), _POK(2, "pp. 726&ndash;728", "men-, to think, to be stirred in mind"),
+                ("Indo-European Lexicon, men-, after Pokorny: comment, mental, mention, mind, monitor, monument, premonition, automatic, mania, music", "https://lrc.la.utexas.edu/lex/master/1282")],
+    "roads": [("Old English <i>gemynd</i>", "mind, memory", [("mind", "mind")]), ("Latin <i>m&emacr;ns</i>, <i>mentis</i>", "mind", [("ment", "ment")]),
+              ("Latin <i>mon&emacr;re</i>, <i>monitus</i>", "to warn, to put in mind", [("monit", "monit")])],
+    "clusters": [
+        {"key": "mind", "label": "mind", "spells": ["mind"], "head": "thought, memory",
+         "road": "Old English <i>gemynd</i>, mind, memory (Indo-European Lexicon)", "note": "English&rsquo;s own word from the root. To remind is to bring back to mind.",
+         "groups": [[("mind", ["mind"], "the part of a person that thinks; take care about"), ("minds", ["mind", "-s"], "more than one mind"),
+                     ("mindful", ["mind", "-ful"], "keeping it in mind"), ("mindless", ["mind", "-less"], "done without thought"),
+                     ("remind", ["re-", "mind"], "bring back to mind"), ("reminder", ["re-", "mind", "-er"], "a thing that reminds")]]},
+        {"key": "ment", "label": "ment", "spells": ["ment"], "head": "mind",
+         "road": "Latin <i>m&emacr;ns</i>, <i>mentis</i>, mind; <i>menti&omacr;</i>, a mention; <i>commentus</i>, thought up (Indo-European Lexicon)",
+         "note": "Here ment is the base. The ending -ment of <i>instrument</i> is a different part, a suffix.",
+         "groups": [[("mental", ["ment", "-al"], "of the mind"), ("mentally", ["ment", "-al", "-ly"], "in the mind"),
+                     ("mention", ["ment", "-ion"], "a few words that bring something to mind"), ("comment", ["com-", "ment"], "a thought said about something")]]},
+        {"key": "monit", "label": "monit", "spells": ["monit"], "head": "warned",
+         "road": "Latin <i>mone&omacr;</i>, <i>mon&emacr;re</i>, <i>monitus</i>, to warn (Indo-European Lexicon)", "note": "To warn is to put in mind.",
+         "groups": [[("monitor", ["monit", "-or"], "one who watches and warns; a screen"), ("premonition", ["pre-", "monit", "-ion"], "a warning felt before")]]},
+        _OTHER([("monument", None, "a thing built to keep someone in mind: Latin", ""), ("automatic", None, "working by itself: Greek <i>aut&oacute;matos</i>, self-acting", ""),
+                ("mania", None, "a wild state of mind: Greek <i>man&iacute;a</i>", ""), ("music", None, "the art of the Muses: Greek", ""),
+                ("amnesia", None, "loss of memory: Greek", "")]),
+    ], "parts": PARTS, "root_parts": ROOT_PARTS,
+    "students": ["mind", "remind", "mental", "mention", "comment"],
+    "s_lead": "These words come from an old root that means <i>think</i>.",
+    "s_pair": [("mind", "Where you think."), ("remind", "Bring back to mind.")],
+    "s_paras": ["<b>re + mind</b>: back to mind.", "<b>ment + al</b>: of the mind.", "<b>mind + ful</b>: keeping it in mind."],
+    "uc": "made 5 December 2026 from Pokorny (pp. 726&ndash;728) and the Indo-European Lexicon.",
+    "label": "Root family: *men-", "desc": "A family of thinking: the root *men-, to think, and mind, remind, mindful, mental, mention, comment and monitor.",
+}
+TONG = {
+    "slug": "tong", "root": "*tong-", "gloss": "to think, to feel", "kind": "a root family",
+    "h1_s": "*tong- means &lsquo;to think, to feel&rsquo;",
+    "lead": "A Proto-Indo-European root meaning to think, to feel (Pokorny, p. 1088; Watkins 2011, <i>tong-</i>). It is a Germanic family in English, with three bases. "
+            "<b>think</b> is the verb, <b>thought</b> its past and its noun, and <b>thank</b> was at first a thought, then a kind thought (Indo-European Lexicon: Old English <i>&thorn;anc</i>, thought, thanks).",
+    "watkins": "tong-", "cite": "Forms and meanings in the headings: Indo-European Lexicon, <i>tong-</i>.",
+    "drawn": ("thoughtful", "thoughtful, marked: thought + ful"),
+    "sources": [WSRC("tong-", ": <i>think</i>, <i>thought</i>, in the list this site uses"), _POK(3, "p. 1088", "tong- (*teng-), to think, to feel"),
+                ("Indo-European Lexicon, tong-, after Pokorny: think, thought, thank, bethink, methinks", "https://lrc.la.utexas.edu/lex/master/2025")],
+    "roads": [("Old English <i>&thorn;encan</i>, <i>&thorn;&omacr;ht</i>", "to think; thought", [("think", "think"), ("thought", "thought")]),
+              ("Old English <i>&thorn;anc</i>", "thought; thanks", [("thank", "thank")])],
+    "clusters": [
+        {"key": "think", "label": "think", "spells": ["think"], "head": "have in mind",
+         "road": "Old English <i>&thorn;encan</i>, to think (Indo-European Lexicon)", "note": "The verb.",
+         "groups": [[("think", ["think"], "use the mind; have an idea"), ("thinks", ["think", "-s"], "uses the mind"), ("thinking", ["think", "-ing"], "using the mind"),
+                     ("thinker", ["think", "-er"], "one who thinks"), ("rethink", ["re-", "think"], "think again")]]},
+        {"key": "thought", "label": "thought", "spells": ["thought"], "head": "what is thought",
+         "road": "Old English <i>&thorn;&omacr;hte</i>, thought, and <i>&thorn;&omacr;ht</i>, a thought (Indo-European Lexicon)",
+         "note": "The past of <i>think</i> and its noun, with the vowel changed and gh for a sound English once had.",
+         "groups": [[("thought", ["thought"], "an idea; did think"), ("thoughts", ["thought", "-s"], "ideas"),
+                     ("thoughtful", ["thought", "-ful"], "full of thought; kind"), ("thoughtless", ["thought", "-less"], "without thought for others")]]},
+        {"key": "thank", "label": "thank", "spells": ["thank"], "head": "a kind thought",
+         "road": "Old English <i>&thorn;anc</i>, thought; thanks, gratitude (Indo-European Lexicon)", "note": "To thank is to say the kind thought.",
+         "groups": [[("thank", ["thank"], "say you are glad of what was done"), ("thanks", ["thank", "-s"], "words of gladness for what was done"),
+                     ("thanked", ["thank", "-ed"], "said thanks"), ("thankful", ["thank", "-ful"], "glad of what was done"), ("thankless", ["thank", "-less"], "bringing no thanks")]]},
+    ], "parts": PARTS, "root_parts": ROOT_PARTS,
+    "students": ["think", "thought", "thank", "thankful", "thinking"],
+    "s_lead": "These words come from an old root that means <i>think</i>.",
+    "s_pair": [("think", "Use your mind."), ("thank", "Say a kind thought.")],
+    "s_paras": ["<b>think + ing</b>.", "<b>thought + ful</b>: full of thought.", "<b>thank + ful</b>: full of thanks."],
+    "uc": "made 5 December 2026 from Pokorny (p. 1088) and the Indo-European Lexicon.",
+    "label": "Root family: *tong-", "desc": "A family of thinking: the root *tong-, to think, to feel, and think, thinker, rethink, thought, thoughtful, thank and thankful.",
+}
+DEI = {
+    "slug": "dei", "root": "*dei-", "gloss": "to shine", "kind": "a root family",
+    "h1_s": "*dei- means &lsquo;to shine&rsquo;",
+    "lead": "A Proto-Indo-European root meaning to shine brightly (Pokorny, pp. 183&ndash;187). From the bright sky came words for day and words for a god. "
+            "Latin <i>di&emacr;s</i>, day, is in <i>diary</i> and <i>dial</i>, and through French in <i>journal</i> and <i>journey</i>. "
+            "Latin <i>deus</i>, a god, and <i>d&imacr;vus</i>, godlike, are in <i>deity</i> and <i>divine</i> (Indo-European Lexicon). "
+            "The English word <i>day</i> is not in the Lexicon&rsquo;s list for this root.",
+    "cite": "Forms and meanings in the headings: Indo-European Lexicon, <i>dei-</i>.",
+    "drawn": ("journal", "journal, marked: journ + al"),
+    "sources": [_POK(1, "pp. 183&ndash;187", "dei-, to shine brightly, to gleam"),
+                ("Indo-European Lexicon, dei-, after Pokorny: adjourn, deity, dial, diary, divine, journal, journey, July, meridian, Tuesday, Zeus", "https://lrc.la.utexas.edu/lex/master/0322")],
+    "roads": [("Latin <i>di&emacr;s</i>", "day", [("di", "di")]), ("Old French, from Latin <i>diurnus</i>", "of the day", [("journ", "journ")]),
+              ("Latin <i>deus</i>, <i>d&imacr;vus</i>", "a god; godlike", [("div", "div"), ("dei", "dei")])],
+    "clusters": [
+        {"key": "di", "label": "di", "spells": ["di"], "head": "day",
+         "road": "Latin <i>di&emacr;s</i>, day (Indo-European Lexicon)", "note": "A diary is kept by the day, and a dial at first showed the hour of the day.",
+         "groups": [[("diary", ["di", "-ary"], "a book written in day by day"), ("dial", ["di", "-al"], "a face with marks to read a measure from")]]},
+        {"key": "journ", "label": "journ", "spells": ["journ"], "head": "a day",
+         "road": "Latin <i>diurnus</i>, during the day (Indo-European Lexicon), worn down in French",
+         "note": "French turned di into j. A journey was a day&rsquo;s travel, and a journal a day&rsquo;s record.",
+         "groups": [[("journal", ["journ", "-al"], "a record kept day by day"), ("journalist", ["journ", "-al", "-ist"], "one who writes the news"),
+                     ("journey", ["journ", "-ey"], "a trip from one place to another"), ("adjourn", ["ad-", "journ"], "stop a meeting until another day")]]},
+        {"key": "div", "label": "div", "spells": ["div"], "head": "of a god",
+         "road": "Latin <i>d&imacr;vus</i>, godlike, divine (Indo-European Lexicon)", "note": "The gods were the bright ones.",
+         "groups": [[("divine", ["div", "-ine"], "of a god; very good"), ("divinity", ["div", "-in(e)", "-ity"], "the state of being a god")]]},
+        {"key": "dei", "label": "dei", "spells": ["dei"], "head": "a god",
+         "road": "Latin <i>deus</i>, a god (Indo-European Lexicon)", "note": "The same root as div, in another Latin form.",
+         "groups": [[("deity", ["dei", "-ty"], "a god")]]},
+        _OTHER([("Tuesday", None, "the day of Tiw, an old god: Old English <i>T&imacr;wes-d&aelig;g</i>", ""), ("July", None, "the month named for Julius Caesar", ""),
+                ("meridian", None, "the line of midday", ""), ("Zeus", None, "the chief Greek god", "")]),
+    ], "parts": PARTS, "root_parts": ROOT_PARTS,
+    "students": ["diary", "journal", "journey", "divine"],
+    "s_lead": "These words come from an old root that means <i>shine</i>. It gave words for <i>day</i>.",
+    "s_pair": [("diary", "Written day by day."), ("journey", "At first, a day of travel.")],
+    "s_paras": ["<b>di + ary</b>: of the day.", "<b>journ + al</b>: a day&rsquo;s record.", "<b>journ + ey</b>: a day&rsquo;s travel."],
+    "uc": "made 5 December 2026 from Pokorny (pp. 183&ndash;187) and the Indo-European Lexicon. Watkins 2011 was not read for this page.",
+    "label": "Root family: *dei-", "desc": "A family of the bright sky: the root *dei-, to shine, and diary, dial, journal, journey, adjourn, divine and deity.",
+}
+MANU = {
+    "slug": "manu", "root": "*man-", "gloss": "a person", "kind": "a root family",
+    "h1_s": "*man- means &lsquo;a person&rsquo;",
+    "lead": "A Proto-Indo-European word for a person, a human being (Pokorny, p. 700). Old English <i>mann</i> meant a person of either sex, and <i>woman</i> is "
+            "<i>w&imacr;f-man</i>, wife-person (Indo-European Lexicon). <i>Human</i> is not in this family: it is on the base hum, from another root.",
+    "cite": "Forms and meanings in the headings: Indo-European Lexicon, <i>manu-s</i>.",
+    "drawn": ("mankind", "mankind, marked: man + kind"),
+    "sources": [_POK(2, "p. 700", "manu-s or monu-s, man, person"),
+                ("Indo-European Lexicon, manu-s, after Pokorny: man, men, mankind, woman, women, yeoman, Norman, mannequin", "https://lrc.la.utexas.edu/lex/master/1224")],
+    "roads": [("Old English <i>mann</i>", "a person", [("man", "man")])],
+    "clusters": [
+        {"key": "man", "label": "man", "spells": ["man"], "head": "a person",
+         "road": "Old English <i>mann</i>, <i>monn</i>, man, person; <i>mann-cynn</i>, mankind; <i>w&imacr;f-man</i>, woman (Indo-European Lexicon)",
+         "note": "In <i>woman</i> the first part, wife, has worn down to wo. <i>Men</i> and <i>women</i> change the vowel to show more than one.",
+         "groups": [[("man", ["man"], "a grown male person; at first, any person"), ("men", None, "more than one man", "m"),
+                     ("manly", ["man", "-ly"], "as a man is said to be"), ("manhood", ["man", "-hood"], "the state of being a man"),
+                     ("mankind", ["man", "kind"], "all people")],
+                    [("woman", None, "a grown female person: wife + man", "man"), ("women", None, "more than one woman", "m")]]},
+        _OTHER([("yeoman", None, "a farmer who owned his land; a servant in a great house", ""), ("Norman", None, "a north-man: one of the people of Normandy", ""),
+                ("mannequin", None, "a model of a person: Dutch, little man", "")]),
+    ], "parts": PARTS, "root_parts": ROOT_PARTS,
+    "students": ["man", "men", "woman", "women", "mankind"],
+    "s_lead": "These words come from an old word for <i>a person</i>.",
+    "s_pair": [("man", "One."), ("men", "More than one.")],
+    "s_paras": ["<b>man + kind</b>: all people.", "<b>woman</b> was once <i>wife-man</i>.", "<b>men</b> and <b>women</b> change a vowel."],
+    "uc": "made 5 December 2026 from Pokorny (p. 700) and the Indo-European Lexicon. Watkins 2011 was not read for this page.",
+    "label": "Root family: *man-", "desc": "A family of people: the root *man-, a person, and man, men, manly, manhood, mankind, woman and women.",
+}
+BHEU = {
+    "slug": "bheu", "root": "*bheu-", "gloss": "to be, to grow", "kind": "a root family",
+    "h1_s": "*bheu- means &lsquo;to be, to grow&rsquo;",
+    "lead": "A Proto-Indo-European root. Pokorny gives its first sense as to grow, to thrive, and from that to come into being, to be, and to dwell (pp. 146&ndash;150; Watkins 2011, <i>bheu&#601;-</i>). "
+            "English has all three. <b>be</b> is the being. <b>build</b> is the dwelling: Old English <i>byldan</i>, from <i>bold</i>, a house. "
+            "Latin <i>fut&umacr;rus</i>, about to be, gave <i>future</i>, and Greek <i>ph&yacute;sis</i>, growth, nature, gave <i>physics</i> (Indo-European Lexicon).",
+    "watkins": "bheuə-", "cite": "Forms and meanings in the headings: Indo-European Lexicon, <i>bheu-</i>.",
+    "drawn": ("future", "future, marked: fut + ure, with the t and the u of -ure spelling ch"),
+    "sources": [WSRC("bheuə-", ", in the list this site uses"), _POK(1, "pp. 146&ndash;150", "bheu-, at first to grow, to thrive; then to come to be, to be, to dwell"),
+                ("Indo-European Lexicon, bheu-, after Pokorny: be, been, build, built, future, husband, neighbor, physics, physique, booth, bower", "https://lrc.la.utexas.edu/lex/master/0249")],
+    "roads": [("Old English <i>b&emacr;on</i>", "to be", [("be", "be")]), ("Old English <i>byldan</i>", "to build", [("build", "build")]),
+              ("Latin <i>fut&umacr;rus</i>", "about to be", [("fut", "fut")]), ("Greek <i>ph&yacute;sis</i>", "growth, nature", [("phys", "phys")])],
+    "clusters": [
+        {"key": "be", "label": "be", "spells": ["be"], "head": "exist",
+         "road": "Old English <i>b&emacr;on</i>, to be (Indo-European Lexicon)", "note": "<i>Am</i>, <i>is</i>, <i>are</i> and <i>was</i> are from other roots. Only be, been and being are this one.",
+         "groups": [[("be", ["be"], "exist; live"), ("been", ["be", "-en"], "has existed"), ("being", ["be", "-ing"], "existing; a living thing")]]},
+        {"key": "build", "label": "build", "spells": ["build"], "head": "make a dwelling",
+         "road": "Old English <i>byldan</i>, to build; <i>bold</i>, a house, a dwelling (Indo-European Lexicon)", "note": "To build was to make a place to be.",
+         "groups": [[("build", ["build"], "make by putting parts together"), ("built", None, "made: the past of build", "buil"),
+                     ("builder", ["build", "-er"], "one who builds"), ("building", ["build", "-ing"], "a thing built to be in"), ("rebuild", ["re-", "build"], "build again")]]},
+        {"key": "fut", "label": "fut", "spells": ["fut"], "head": "about to be",
+         "road": "Latin <i>fut&umacr;rus</i>, about to be (Indo-European Lexicon)", "note": "The time that is going to be.",
+         "groups": [[("future", ["fut", "-ure"], "the time to come"), ("futures", ["fut", "-ure", "-s"], "times to come")]]},
+        {"key": "phys", "label": "phys", "spells": ["phys"], "head": "nature, growth",
+         "road": "Greek <i>ph&yacute;sis</i>, growth, nature; Latin <i>physica</i>, natural science (Indo-European Lexicon)", "note": "The Greek spelling, with ph and y. Nature is what grows.",
+         "groups": [[("physics", ["phys", "-ic", "-s"], "the science of matter and force"), ("physical", ["phys", "-ic", "-al"], "of the body; of nature"),
+                     ("physician", ["phys", "-ic", "-ian"], "a doctor")]]},
+        _OTHER([("neighbour", None, "one who dwells near: Old English <i>n&emacr;ahgeb&umacr;r</i>, near-dweller", ""),
+                ("husband", None, "at first, the master of a house: Old English <i>h&umacr;sbonda</i>", ""), ("booth", None, "a small shelter", "")]),
+    ], "parts": PARTS, "root_parts": ROOT_PARTS,
+    "students": ["be", "been", "build", "built", "future"],
+    "s_lead": "These words come from an old root that means <i>be</i> and <i>grow</i>.",
+    "s_pair": [("be", "Exist."), ("build", "Make a place to be.")],
+    "s_paras": ["<b>be + ing</b>.", "<b>build + er</b>: one who builds.", "<b>fut + ure</b>: the time that will be."],
+    "uc": "made 5 December 2026 from Pokorny (pp. 146&ndash;150) and the Indo-European Lexicon.",
+    "label": "Root family: *bheu-", "desc": "A family of being and growing: the root *bheu-, to be, to grow, and be, been, being, build, builder, building, future, physics and physical.",
+}
+BHA = {
+    "slug": "bha", "root": "*bh&amacr;-", "gloss": "to speak", "kind": "a root family",
+    "h1_s": "*bh&amacr;- means &lsquo;to speak&rsquo;",
+    "lead": "A Proto-Indo-European root meaning to speak (Pokorny, pp. 105&ndash;106; Watkins 2011, <i>bh&amacr;-</i>2). Latin had <i>f&amacr;r&imacr;</i>, to speak, with <i>f&amacr;bula</i>, a telling, "
+            "<i>f&amacr;ma</i>, talk, and <i>f&amacr;tum</i>, what was spoken. An <i>infant</i> is one who cannot yet speak. "
+            "Greek had <i>ph&omacr;n&emacr;</i>, voice, which gives <i>phone</i>, <i>phonics</i> and <i>phoneme</i> (Indo-European Lexicon).",
+    "watkins": "bhā-2", "cite": "Forms and meanings in the headings: Indo-European Lexicon, <i>bh&amacr;-</i>.",
+    "drawn": ("phonics", "phonics, marked: phon(e) + ic + s"),
+    "sources": [WSRC("bhā-2", ", in the list this site uses"), _POK(1, "pp. 105&ndash;106", "bh&amacr;-, to speak"),
+                ("Indo-European Lexicon, bh&amacr;-, after Pokorny: confess, fable, fame, famous, fate, infant, phone, phoneme, phonetic, preface, profess, prophet, symphony", "https://lrc.la.utexas.edu/lex/master/0180")],
+    "roads": [("Latin <i>f&amacr;bula</i>, <i>f&amacr;ma</i>, <i>f&amacr;tum</i>", "a telling; talk; what was spoken", [("fab", "fab"), ("fame", "fame, fam"), ("fate", "fate, fat")]),
+              ("Latin <i>&imacr;nf&amacr;ns</i>", "not able to speak", [("fant", "fant")]), ("Latin <i>conf&imacr;t&emacr;r&imacr;</i>, <i>profit&emacr;r&imacr;</i>", "to admit; to say openly", [("fess", "fess")]),
+              ("Greek <i>ph&omacr;n&emacr;</i>", "voice", [("phone", "phone, phon")])],
+    "clusters": [
+        {"key": "fab", "label": "fab", "spells": ["fab"], "head": "a telling",
+         "road": "Latin <i>f&amacr;bula</i>, a play, a fable, talk (Indo-European Lexicon)", "note": "A story that is told.",
+         "groups": [[("fable", None, "a short story with a lesson", "fab"), ("fabulous", None, "as in a fable: too good to be true; very good", "fab")]]},
+        {"key": "fame", "label": "fame, fam", "spells": ["fame", "fam"], "head": "talk, report",
+         "road": "Latin <i>f&amacr;ma</i>, talk, report (Indo-European Lexicon)", "note": "Fame is being talked about.",
+         "groups": [[("fame", ["fame"], "being known and talked about"), ("famous", ["fam(e)", "-ous"], "known by many"), ("infamous", ["in-", "fam(e)", "-ous"], "known for something bad")]]},
+        {"key": "fate", "label": "fate, fat", "spells": ["fate", "fat"], "head": "what was spoken",
+         "road": "Latin <i>f&amacr;tum</i>, fate, a divine utterance (Indo-European Lexicon)", "note": "What the gods have said will be.",
+         "groups": [[("fate", ["fate"], "what is bound to happen"), ("fatal", ["fat(e)", "-al"], "causing death")]]},
+        {"key": "fant", "label": "fant", "spells": ["fant"], "head": "speaking",
+         "road": "Latin <i>&imacr;nf&amacr;ns</i>, <i>&imacr;nfantis</i>, not able to speak; an infant (Indo-European Lexicon)", "note": "In- here is not.",
+         "groups": [[("infant", ["in-", "fant"], "a baby: one who cannot yet speak")]]},
+        {"key": "fess", "label": "fess", "spells": ["fess"], "head": "admit, say openly",
+         "road": "Latin <i>confiteor</i>, to admit, confess; <i>profiteor</i>, <i>professus</i>, to profess (Indo-European Lexicon)",
+         "note": "To say it out. Before -ion the two s and the i spell sh.",
+         "groups": [[("confess", ["con-", "fess"], "admit to a wrong"), ("confession", ["con-", "fess", "-ion"], "an admitting of a wrong"),
+                     ("profess", ["pro-", "fess"], "say openly"), ("profession", ["pro-", "fess", "-ion"], "work that takes long training"),
+                     ("professor", ["pro-", "fess", "-or"], "a teacher at a university")]]},
+        {"key": "phone", "label": "phone, phon", "spells": ["phone", "phon"], "head": "voice, sound",
+         "road": "Greek <i>ph&omacr;n&emacr;</i>, voice (Indo-European Lexicon)",
+         "note": "The Greek spelling, with ph. Phonics is the teaching of the sounds, and a phoneme is one sound of a language.",
+         "groups": [[("phone", ["phone"], "a device for talking at a distance"), ("telephone", ["tele-", "phone"], "a phone: far voice"),
+                     ("microphone", ["micro-", "phone"], "a device that picks up sound"), ("phonics", ["phon(e)", "-ic", "-s"], "teaching reading by the sounds letters spell"),
+                     ("phoneme", ["phon(e)", "-eme"], "one sound of a language"), ("symphony", ["sym-", "phon(e)", "-y"], "a long work for an orchestra: sounds together")]]},
+        _OTHER([("preface", None, "words said before: Latin <i>praef&amacr;r&imacr;</i>, to say beforehand", ""), ("prophet", None, "one who speaks for a god: Greek", ""),
+                ("ban", None, "forbid by a spoken order: Old English <i>bannan</i>", "")]),
+    ], "parts": PARTS, "root_parts": ROOT_PARTS,
+    "students": ["phone", "fable", "fame", "famous", "phonics"],
+    "s_lead": "These words come from an old root that means <i>speak</i>.",
+    "s_pair": [("phone", "Voice."), ("fable", "A story told.")],
+    "s_paras": ["<b>tele + phone</b>: far voice.", "<b>fam(e) + ous</b>: talked about.", "<b>phon(e) + ic + s</b>: the sounds."],
+    "uc": "made 5 December 2026 from Pokorny (pp. 105&ndash;106) and the Indo-European Lexicon.",
+    "label": "Root family: *bh&amacr;-", "desc": "A family of speaking: the root *bha-, to speak, and fable, fame, famous, fate, infant, confess, profess, phone, phonics, phoneme and symphony.",
+}
+EI = {
+    "slug": "ei", "root": "*ei-", "gloss": "to go", "kind": "a root family",
+    "h1_s": "*ei- means &lsquo;to go&rsquo;",
+    "lead": "A Proto-Indo-European root meaning to go (Pokorny, pp. 293&ndash;297; Watkins 2011, <i>ei-</i>). Latin had <i>&imacr;re</i>, to go, with the past form <i>itum</i>. "
+            "English has it as <b>it</b> after a prefix: <i>exit</i>, a going out; <i>transit</i>, a going across; <i>initial</i>, at the going in (Indo-European Lexicon).",
+    "watkins": "ei-", "cite": "Forms and meanings in the headings: Indo-European Lexicon, <i>ei-</i>.",
+    "drawn": ("exit", "exit, marked: ex + it"),
+    "sources": [WSRC("ei-", ", in the list this site uses"), _POK(1, "pp. 293&ndash;297", "ei-, to go"),
+                ("Indo-European Lexicon, ei-, after Pokorny: ambition, circuit, exit, initial, initiate, issue, itinerary, perish, sudden, transit, transitive", "https://lrc.la.utexas.edu/lex/master/0452")],
+    "roads": [("Latin <i>&imacr;re</i>, past form <i>itum</i>", "to go; gone", [("it", "it")])],
+    "clusters": [
+        {"key": "it", "label": "it", "spells": ["it"], "head": "gone; a going",
+         "road": "Latin <i>e&omacr;</i>, <i>&imacr;re</i>, <i>itus</i>, to go; <i>exitus</i>, a going out; <i>initium</i>, a beginning; <i>ambitus</i>, a going round (Indo-European Lexicon)",
+         "note": "Two letters, always after a prefix. Before -ion and -ial the t and the i spell sh.",
+         "groups": [[("exit", ["ex-", "it"], "the way out; go out"), ("exits", ["ex-", "it", "-s"], "ways out; goes out"),
+                     ("transit", ["trans-", "it"], "a going across"), ("transition", ["trans-", "it", "-ion"], "a change from one state to another"),
+                     ("transitive", ["trans-", "it", "-ive"], "of a verb: passing its action over to an object")],
+                    [("initial", ["in-", "it", "-ial"], "at the start; the first letter of a name"), ("initials", ["in-", "it", "-ial", "-s"], "the first letters of a name"),
+                     ("ambition", ["amb-", "it", "-ion"], "a strong wish to get ahead: at first, a going round for votes"),
+                     ("ambitious", ["amb-", "it", "-ious"], "having a strong wish to get ahead")]]},
+        _OTHER([("circuit", None, "a going round: a path that comes back to its start", ""), ("issue", None, "a going out: what comes out", ""),
+                ("perish", None, "go to ruin: die", ""), ("sudden", None, "coming up without warning", ""), ("itinerary", None, "the plan of a journey: Latin <i>iter</i>, a way", "")]),
+    ], "parts": PARTS, "root_parts": ROOT_PARTS,
+    "students": ["exit", "transit", "initial"],
+    "s_lead": "These words come from an old root that means <i>go</i>.",
+    "s_pair": [("exit", "The way out."), ("transit", "A going across.")],
+    "s_paras": ["<b>ex + it</b>: go out.", "<b>trans + it</b>: go across.", "<b>in + it + ial</b>: at the going in."],
+    "uc": "made 5 December 2026 from Pokorny (pp. 293&ndash;297) and the Indo-European Lexicon.",
+    "label": "Root family: *ei-", "desc": "A family of going: the root *ei-, to go, and exit, transit, transition, transitive, initial, ambition and ambitious.",
+}
+for _R in (MEN, TONG, DEI, MANU, BHEU, BHA, EI):
+    _R.setdefault("extra", [])
+ROOTS = ROOTS + [MEN, TONG, DEI, MANU, BHEU, BHA, EI]

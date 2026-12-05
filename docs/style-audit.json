@@ -303,8 +303,8 @@
   [
    "L",
    "page",
-   "Roots and bases author code do duce duct fect fer form gener get hap hens hope hum lect leg lig log nat peri port rect sci scribe script sign sist spec spect struct tect vise",
-   "35 words (25 or fewer)"
+   "Roots and bases author code do duce duct fect fer form gener get hap hens hope hum it lect leg lig log nat peri port rect sci scribe script sign sist spec spect struct tect vise",
+   "36 words (25 or fewer)"
   ],
   [
    "L",
@@ -381,6 +381,42 @@
    "“hidden”: a fact the reader hasn't met: state it"
   ]
  ],
+ "roots/bha.html": [
+  [
+   "W",
+   "page",
+   "A story told.",
+   "“story”: history or etymology: give it"
+  ],
+  [
+   "W",
+   "page",
+   "A story that is told.",
+   "“story”: history or etymology: give it"
+  ]
+ ],
+ "roots/dei.html": [
+  [
+   "W",
+   "page",
+   "A journey was a day’s travel, and a journal a day’s record.",
+   "“journey”: history or etymology: give it"
+  ],
+  [
+   "W",
+   "page",
+   "Indo-European Lexicon, dei-, after Pokorny: adjourn, deity, dial, diary, divine, journal, journey, July, meridian, Tuesday, Zeus",
+   "“journey”: history or etymology: give it"
+  ]
+ ],
+ "roots/tong.html": [
+  [
+   "L",
+   "page",
+   "think is the verb, thought its past and its noun, and thank was at first a thought, then a kind thought (Indo-European Lexicon: Old English þanc , thought, thanks).",
+   "28 words (25 or fewer)"
+  ]
+ ],
  "sitemap.html": [
   [
    "L",
@@ -399,6 +435,12 @@
    "page",
    "The vowels Page 2 of ABC: a, e, i, o, u and y, short against long, and every vowel sound with the step where its spelling arrives.",
    "26 words (25 or fewer)"
+  ],
+  [
+   "W",
+   "page",
+   "*dei-: to shine A root family of the bright sky: diary, journal, journey, divine and deity.",
+   "“journey”: history or etymology: give it"
   ],
   [
    "L",

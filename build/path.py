@@ -28,9 +28,9 @@ STUDY = {"C": [("studies/voice.html", "Voiced and unvoiced")],
          42: [("studies/spek.html", "A special species"), ("studies/per.html", "Experiment")]}
 FAMILY = {9: [("skribh", "scribe, script")], 12: [("ar", "art, arm")], 13: [("steg", "tect")], 15: [("deuk", "duce, duct"), ("med", "mod, med"), ("hope", "hope"), ("code", "code")],
           19: [("leuk", "lumin, luc")], 21: [("aug", "author")], 24: [("sign", "sign"), ("gno", "know, cogn")], 25: [("skei", "sci")], 29: [("human", "human")],
-          33: [("oino", "one, any, uni")], 35: [("to", "the, this, then"), ("kwo", "who, what, where")], 36: [("sker", "share, sharp, short"), ("hap", "hap")], 37: [("ne", "no, not, un-")],
-          39: [("form", "form"), ("sta", "stand, stant, sist"), ("gene", "nat, gener, kin")], 40: [("leg", "leg, lect"), ("ghend", "hend, hens"), ("port", "port, fare")],
-          42: [("bher", "fer, bear, birth"), ("dhe", "fact, fect, fic, do"), ("weid", "vis, vide, view, wit"), ("ster", "struct, strue"), ("spek", "spec, spect"), ("per", "peri, pert"), ("reg", "rect, reg, rule")], 45: [("sem", "simil, semble")]}
+          33: [("oino", "one, any, uni"), ("manu", "man, woman")], 35: [("tong", "think, thought, thank"), ("to", "the, this, then"), ("kwo", "who, what, where")], 36: [("sker", "share, sharp, short"), ("hap", "hap")], 37: [("ne", "no, not, un-")],
+          39: [("form", "form"), ("sta", "stand, stant, sist"), ("gene", "nat, gener, kin")], 40: [("men", "mind, ment"), ("bheu", "be, build, fut"), ("leg", "leg, lect"), ("ghend", "hend, hens"), ("port", "port, fare")],
+          42: [("bher", "fer, bear, birth"), ("dhe", "fact, fect, fic, do"), ("weid", "vis, vide, view, wit"), ("ster", "struct, strue"), ("spek", "spec, spect"), ("per", "peri, pert"), ("reg", "rect, reg, rule")], 45: [("ei", "it"), ("dei", "di, journ, div"), ("sem", "simil, semble")]}
 # Collections (1 December 2026, Dante): sets of words that pull together things from several steps: wolf, wolves, knife,
 # knives; this, that, these, those. They stay out of the steps. Each hangs from the step where its last word becomes
 # readable (coverage.route_step), and the earlier steps that teach part of it link forward to it, because a teacher can
