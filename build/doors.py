@@ -25,6 +25,12 @@ DOORS = [   # slug, name, (unused), in plain words, the short word in student vi
     ("teachers", "For teachers", "", "To print and present, how the path lines up with programs, and the reasons and sources.", None),
 ]
 DOOR = {d[0]: d for d in DOORS}
+# The header's row (5 December 2026, Dante: the main pages on every page, so they can be found). The four doors stay,
+# and the pages people look for by name sit between them: a door's slug, or (href, name, the short word in the board
+# view or None for teachers only, the folder whose pages light it).
+NAV = ["progressions", ("letters.html", "Alphabet", "ABC", None), "walk", ("lists/index.html", "Spelling lists", None, "lists/"),
+       "parts", ("derivations.html", "Families", "Families", "roots/"), ("parts.html#flows", "Word flows", "Flows", None),
+       ("trees.html", "Word trees", "Trees", None), ("word-drill.html", "Drills", "Drills", None), "teachers"]
 
 # The pages that were doors until 10 November 2026, and now sit inside a layer or on the teachers' shelf: slug ->
 # (heading, in plain words, the heading in student view or None).
@@ -158,8 +164,16 @@ def header_parts(up):
               f'aria-describedby="q-count"><span class="sr" id="q-count" aria-live="polite"></span><div class="results" hidden></div></div>')
     smap = f'<a class="smap" href="{up}sitemap.html">Site map</a>'
     menu = '<button class="menu" type="button" aria-expanded="false" aria-controls="doors" hidden>Menu</button>'
-    links = "".join(f'<a class="door{" t-only" if sw is None else ""}" href="{up}{slug}.html" data-door="{slug}">'
-                    f'<span class="dn">{name}</span>{f"<span class=sn>{sw}</span>" if sw else ""}</a>' for slug, name, _, _, sw in DOORS)
+    def link(x):
+        if isinstance(x, str):
+            slug, name, _, _, sw = DOOR[x]
+            name = {"walk": "Word walk"}.get(slug, name)              # the row names the tool; the door's own page keeps its heading
+            return (f'<a class="door{" t-only" if sw is None else ""}" href="{up}{slug}.html" data-door="{slug}">'
+                    f'<span class="dn">{name}</span>{f"<span class=sn>{sw}</span>" if sw else ""}</a>')
+        href, name, sw, _ = x
+        return (f'<a class="door{" t-only" if sw is None else ""}" href="{up}{href}" data-nav="{href}">'
+                f'<span class="dn">{name}</span>{f"<span class=sn>{sw}</span>" if sw else ""}</a>')
+    links = "".join(link(x) for x in NAV)
     # All pages (22 November 2026): the home page's twelve buttons, one click from every page
     def ap(h, n, board, line, t):
         name = f'<span class="t-only">{n}</span><span class="s-only">{board}</span>' if board else n
@@ -845,7 +859,11 @@ def finish(OUT, pages):
         if 'class="mtx' in src and 'dialog class="pwalk"' not in src and "</body>" in src:      # a flow's built word opens the pop-up too (1 December 2026)
             import popwalk
             src = src.replace("</body>", f"{popwalk.DIALOG}\n{popwalk.SCRIPT}\n</body>", 1)
-        if d:
+        # the header lights the page's own link if it has one (a family page lights Families), else its door
+        nav = next((x[0] for x in NAV if not isinstance(x, str) and (p == x[0] or (x[3] and p.startswith(x[3])))), None)
+        if nav:
+            src = src.replace(f'data-nav="{nav}">', f'data-nav="{nav}" aria-current="{"page" if p == nav else "true"}">', 1)
+        elif d:
             src = src.replace(f'data-door="{d}">', f'data-door="{d}" aria-current="{"page" if p == f"{d}.html" else "true"}">', 1)
         f.write_text(src, encoding="utf-8")
         done += 1
