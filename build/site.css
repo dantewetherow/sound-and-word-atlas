@@ -1688,3 +1688,15 @@ details.ppart .psaid-fig figcaption { font-size: 0.85rem; color: var(--soft); }
 .wt-sum { margin: 10px 0 4px; min-height: 1.5em; color: var(--soft); }
 .wt-sum b { color: var(--ink); font-weight: 600; }
 .wtree { contain: inline-size; } .wt-box { max-width: 100%; box-sizing: border-box; }
+/* the tree as a view of a family page (5 December 2026): Word tree beside Word sums and Flow and matrix */
+html:not([data-view="student"]) .cx.treeview .cchips, html:not([data-view="student"]) .cx.treeview .cpanels,
+html:not([data-view="student"]) .cx.treeview .mx-note, html:not([data-view="student"]) .cx.treeview .ft-flow { display: none; }
+.cx:not(.treeview) .wtree-in, html[data-view="student"] .wtree-in { display: none; }
+.wtree-in { margin-top: 6px; }
+.tr-pick { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 14px; }
+.tr-pick a { font-size: 0.9rem; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; background: var(--card); color: var(--ink); text-decoration: none; }
+.tr-pick a[aria-current="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.tr-pick a i { color: var(--soft); font-style: normal; font-size: 0.8rem; }
+.tr-pick a[aria-current="true"] i { color: var(--paper); opacity: .8; }
+.tr-one[hidden] { display: none; }
+.tr-one h2 a { text-decoration: none; }

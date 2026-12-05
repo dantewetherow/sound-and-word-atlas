@@ -16,11 +16,13 @@ A whole family is crowded, so the tree opens on one prefix and the teacher adds 
 same limb on both bases. The drawing is made in the browser from the data built here."""
 import html, json
 
-TREES = {"skribh": ("scribe", "script")}        # family slug: its twin bases, in the order drawn (clusters' keys)
-OPEN = {"skribh": ["de-"]}
-# why the family has two bases, with the source the family page already cites for it
+OPEN = {"skribh": ["de-"]}                      # the limbs shown first, where the rule below isn't wanted
+# why a family has two bases, with the source its family page already cites for it
 TWINS_NOTE = {"skribh": "The two bases are two forms of one Latin verb: <i>scr&imacr;bere</i>, to write (Watkins 2011), and its past form "
-                        "<i>scr&imacr;ptus</i>, written (Allen and Greenough, &sect;15.6)."}                      # the limbs shown first
+                        "<i>scr&imacr;ptus</i>, written (Allen and Greenough, &sect;15.6). There is no <i>descript</i>, so <i>description</i> "
+                        "grows from <i>script</i> with de- and -ion.",
+              "ster": "The two Latin bases are two forms of one verb: <i>struere</i>, to build, and its past form <i>structus</i>, built "
+                      "(Merriam-Webster, <i>structure</i>). <i>destroy</i> came through French as a third spelling."}
 
 
 def _key(p):
@@ -38,24 +40,46 @@ def _show(k):
     return core + "-" if k.endswith("-") else "-" + core if k.startswith("-") else core + " +"
 
 
+def bases(R, words):
+    """The family's bases, in its own order, each as (key, label, gloss, spellings, [(word, parts)]). A cluster is a
+    base when it names spellings of at least three letters; a family without clusters (hope, code) has one base."""
+    out = []
+    if R.get("clusters"):
+        for c in R["clusters"]:
+            sp = {x for x in c["spells"] if len(x) >= 3}
+            if not sp: continue
+            ws = [(w, list(p)) for c2, w, p, m, b in words if c2["key"] == c["key"] and p]
+            lab = c["key"] if c["key"] in c["spells"] else c["label"]
+            if lab.count(",") > 1: lab = ", ".join(lab.split(", ")[:2]) + "\u2026"      # duke, duch, duit, due: duke, duch...
+            out.append((c["key"], lab, c.get("head", ""), sp, ws))
+    else:
+        sp, ws = set(), []
+        for _, _, items in R.get("branches", []):
+            for w, parts, base, mean in items:
+                if not parts: continue
+                sp.add(_key(base))
+                b = next((i for i, p in enumerate(parts) if _key(p) == _key(base)), 0)
+                ws.append((w, [p if i == b or "-" in p else (p + "-" if i < b else "-" + p) for i, p in enumerate(parts)]))
+        if ws: out.append((R["root"], R["root"], R.get("gloss", ""), sp, ws))
+    return out
+
+
 def model(R, words):
-    """words: roots.cluster_words(R). Returns the tree's data: twins, and every word with its parent, the affixes on
-    the line to it, and its limb (the prefix nearest the base on the first word of its chain)."""
-    twins = TREES[R["slug"]]
-    heads = {c["key"]: c.get("head", "") for c in R["clusters"]}
-    spells = {c["key"]: set(c["spells"]) for c in R["clusters"]}
-    nodes = []
-    for t in twins:
+    """The tree's data: the bases, and every word with its parent, the parts on the line to it, and its limb (the prefix
+    nearest the base on the first word of its chain)."""
+    nodes, twins = [], []
+    for key, lab, head, spells, ws in bases(R, words):
         fam = []
-        for c, w, parts, mean, bold in words:
-            if c["key"] != t or not parts: continue
+        for w, parts in ws:
             ks = [_key(p) for p in parts]
-            b = next((i for i, k in enumerate(ks) if k in spells[t]), None)
+            b = next((i for i, k in enumerate(ks) if k in spells), None)
             if b is None: continue
             fam.append({"w": w, "pre": ks[:b], "suf": ks[b + 1:], "sum": " + ".join(p.strip("-") for p in parts)})
+        if not fam: continue
+        twins.append({"k": key, "b": lab, "h": head})
         by = {(tuple(f["pre"]), tuple(f["suf"])): f for f in fam}
         for f in fam:
-            if not f["pre"] and not f["suf"]: continue                       # the base itself: the twin's own node
+            if not f["pre"] and not f["suf"]: continue                       # the base itself: the base's own node
             best = None
             for i in range(len(f["pre"]) + 1):                               # keep the prefixes nearest the base
                 for j in range(len(f["suf"]) + 1):                           # and the suffixes nearest the base
@@ -66,39 +90,89 @@ def model(R, words):
             if best and best[0] > 0:
                 par, i, j = by[best[1]]["w"], best[2], best[3]
             else:
-                par, i, j = "@" + t, len(f["pre"]), 0
+                par, i, j = "@" + key, len(f["pre"]), 0
             f["par"] = par
             pre_, suf_ = [_show(p) for p in f["pre"][:i]], [_show(p) for p in f["suf"][j:]]
-            f["add"] = " ".join(pre_) + (" \u2026 " if pre_ and suf_ else "") + " ".join(suf_)
+            f["add"] = " ".join(pre_) + (" … " if pre_ and suf_ else "") + " ".join(suf_)
         for f in fam:
             if "par" not in f: continue
             top = f
             while not top["par"].startswith("@"): top = next(x for x in fam if x["w"] == top["par"])
-            limb = top["pre"][-1] if top["pre"] else ""
-            nodes.append({"w": f["w"], "p": f["par"], "a": f["add"], "t": t, "l": limb, "s": f["sum"]})
+            nodes.append({"w": f["w"], "p": f["par"], "a": f["add"], "t": key, "l": top["pre"][-1] if top["pre"] else "", "s": f["sum"]})
     limbs = sorted({n["l"] for n in nodes if n["l"]})
-    return {"root": R["root"], "gloss": R.get("gloss", ""), "twins": [{"k": t, "h": heads.get(t, "")} for t in twins],
-            "nodes": nodes, "limbs": limbs, "open": OPEN.get(R["slug"], limbs[:1])}
+    if R["slug"] in OPEN: op = OPEN[R["slug"]]
+    elif len(nodes) <= 24: op = limbs + [""]                                  # a small family opens whole
+    else:                                                                     # a big one on its widest prefix, else its bare words
+        count = {l: len({n["t"] for n in nodes if n["l"] == l}) * 100 + sum(n["l"] == l for n in nodes) for l in limbs}
+        op = [max(limbs, key=lambda l: count[l])] if limbs else [""]
+    return {"root": R["root"], "gloss": R.get("gloss", ""), "twins": twins, "nodes": nodes, "limbs": limbs, "open": op}
 
 
-def section(R, words):
-    if R["slug"] not in TREES: return ""
+def has_tree(R, words):
+    return bool(model(R, words)["nodes"])
+
+
+def block(R, words, page_link=True, up="../"):
+    """The tree, its switches and its note, for a family page or the trees page."""
     M = model(R, words)
-    a, b = (t["k"] for t in M["twins"])
+    if not M["nodes"]: return ""
+    names = [t["b"] for t in M["twins"]]
+    said = ("its base" if len(names) == 1 and names[0] == R["root"] else
+            f"a branch up to its base, <b>{html.escape(names[0])}</b>" if len(names) == 1 else
+            f"a branch to each of its {len(names)} bases" if len(names) > 4 else
+            "a branch to each of its bases, " + ", ".join(f"<b>{html.escape(n)}</b>" for n in names[:-1]) + f" and <b>{html.escape(names[-1])}</b>")
     data = json.dumps(M, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    return f"""<section class="about wtree-sec" aria-labelledby="tree-h"><div class="wrap">
-<h2 id="tree-h">The word tree</h2>
-<p class="sub t-only">The root is at the bottom, with a branch to each of its two bases, <b>{html.escape(a)}</b> and <b>{html.escape(b)}</b>. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb on both bases. Tap a word for its word sum.</p>
-<div class="wtree" role="group" aria-label="{html.escape(R["root"])}: the word tree">
+    more = f' <a href="../trees.html#{R["slug"]}">All the word trees</a>.' if page_link else ""
+    return f"""<div class="wtree-in">
+<p class="sub t-only">{"The base is at the bottom" if said == "its base" else "The root is at the bottom, with " + said}. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb{" on every base" if len(names) > 1 else ""}. Tap a word for its word sum.{more}</p>
+<div class="wtree" data-up="{up}" role="group" aria-label="{html.escape(R["root"])}: the word tree">
 <div class="wt-bar"><span class="wt-limbs" role="group" aria-label="Limbs to show"></span><button type="button" class="wt-fit" aria-pressed="false">Fit to the screen</button></div>
 <div class="wt-box"><svg class="wt-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The word tree"></svg></div>
 <p class="wt-sum" aria-live="polite">Tap a word for its word sum.</p>
 <script type="application/json" class="wt-data">{data}</script>
 </div>
-<p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. Where no word stands between two words, the line carries both parts: there is no <i>descript</i>, so <i>description</i> grows from <i>script</i> with de- and -ion. {TWINS_NOTE.get(R["slug"], "")}</p>
-{JS}
+<p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. {TWINS_NOTE.get(R["slug"], "")}</p>
+</div>"""
+
+
+def write(door_page, X):
+    """trees.html: every family's word tree on one page, picked by its bases, A to Z (5 December 2026, Dante)."""
+    import roots, doors
+    fams = []
+    for R in roots.ROOTS:
+        words = roots.cluster_words(R) if R.get("clusters") else []
+        M = model(R, words)
+        if not M["nodes"]: continue
+        names = [t["b"] for t in M["twins"]]
+        fams.append((names[0].lower().lstrip("*"), R, names, len(M["nodes"]), block(R, words, page_link=False, up="")))
+    fams.sort(key=lambda f: f[0])
+    chips = "".join(f'<a href="#{R["slug"]}" data-s="{R["slug"]}">{html.escape(", ".join(n[:3]))}{"&hellip;" if len(n) > 3 else ""} <i>{html.escape(R["root"])}</i></a>'
+                    for _, R, n, k, b in fams)
+    secs = "".join(f"""<section class="tr-one" id="{R['slug']}" data-s="{R['slug']}" hidden aria-labelledby="h-{R['slug']}">
+<h2 id="h-{R['slug']}">{html.escape(R["root"])} <span class="sub">{R.get("gloss", "")}</span></h2>
+<p class="sub"><a href="roots/{R['slug']}.html">The family page</a>: its word sums, word flows, sources and history. {k} words in the tree.</p>
+{b}
+</section>""" for _, R, n, k, b in fams)
+    inner = f"""<section class="hero"><div class="wrap">
+<p class="eyebrow t-only"><a href="parts.html">Parts</a> &middot; Word trees</p>
+<h1>Word trees</h1>
+<p class="lead">Each family drawn as a tree. The root is at the bottom, its bases branch from it, and each word grows from the word it is built on.</p>
 </div></section>
-"""
+<section class="about tr-page"><div class="wrap">
+<p class="sub t-only">Choose a family by its bases. The trees branch by spelling, so a word sits on the word that holds the most of its parts. The same tree is a view on each family page, beside the word sums and the word flows.</p>
+<nav class="tr-pick" aria-label="Families">{chips}</nav>
+{secs}
+</div></section>
+{JS}
+<script>(() => {{
+  const secs = [...document.querySelectorAll('.tr-one')], chips = [...document.querySelectorAll('.tr-pick a')];
+  const show = s => {{ if (!secs.some(x => x.dataset.s === s)) s = secs[0].dataset.s;
+    secs.forEach(x => x.hidden = x.dataset.s !== s); chips.forEach(c => c.setAttribute('aria-current', c.dataset.s === s)); }};
+  addEventListener('hashchange', () => show(location.hash.slice(1)));
+  show(location.hash.slice(1));
+}})();</script>"""
+    door_page("trees", "Word trees · Sounds and Words, Assembled",
+              "Every family as a word tree: the root at the bottom, its bases branching from it, each word growing from the word it is built on.", inner)
 
 
 JS = r"""<script>(() => {
@@ -129,14 +203,16 @@ JS = r"""<script>(() => {
       const lab = n => n.a;
       const own = n => Math.max(width(n.w, FW), width(lab(n), FL) + 18) + GAP;
       const span = {}, X = {}, D = {};
-      const size = (id, n) => { const ks = kids[id] || []; const s = ks.reduce((t, k) => t + size(k.w, k), 0); return span[id] = Math.max(n ? own(n) : width(id.slice(1), FB, 500) + 60, s); };
+      const size = (id, n) => { const ks = kids[id] || []; const s = ks.reduce((t, k) => t + size(k.w, k), 0); return span[id] = Math.max(n ? own(n) : width((M.twins.find(t => '@' + t.k === id) || {}).b || id.slice(1), FB, 500) + 60, s); };
       const place = (id, x0, d) => { const ks = kids[id] || []; D[id] = d; let x = x0 + (span[id] - ks.reduce((t, k) => t + span[k.w], 0)) / 2;
         ks.forEach(k => { place(k.w, x, d + 1); x += span[k.w]; });
         X[id] = ks.length ? (X[ks[0].w] + X[ks[ks.length - 1].w]) / 2 : x0 + span[id] / 2; };
       let x = 20; const TW = 70;
       M.twins.forEach(t => { size('@' + t.k, null); place('@' + t.k, x, 1); x += span['@' + t.k] + TW; });
-      const W = x - TW + 20, deep = Math.max(1, ...Object.values(D)), H = (deep + 1) * ROW + 70;
-      const Y = d => H - 52 - d * ROW;
+      // a family whose root is its one base (hope, code) draws the base at the foot, with no root below it
+      const off = M.twins.length === 1 && M.twins[0].b === M.root ? 1 : 0;
+      const W = x - TW + 20, deep = Math.max(1, ...Object.values(D)), H = (deep + 1 - off) * ROW + 70;
+      const Y = d => H - 52 - (d - off) * ROW;
       const rx = (X['@' + M.twins[0].k] + X['@' + M.twins[M.twins.length - 1].k]) / 2;
       svg.innerHTML = ''; svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.dataset.w = W; fit();
       const defs = mk('defs', {}); const m = mk('marker', { id: 'wt-arrow', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' });
@@ -153,17 +229,17 @@ JS = r"""<script>(() => {
         gE.appendChild(mk('rect', { x: x2 - w / 2, y: my - 12, width: w, height: 24, rx: 12, class: 'wt-pill' + (hot ? ' hot' : '') }));
         gE.appendChild(mk('text', { x: x2, y: my + 5, class: 'wt-aff' + (hot ? ' hot' : '') }, label));
       };
-      gN.appendChild(mk('text', { x: rx, y: Y(0) + 8, class: 'wt-root' }, M.root));
-      if (M.gloss) gN.appendChild(mk('text', { x: rx, y: Y(0) + 30, class: 'wt-gl' }, M.gloss));
+      if (!off) { gN.appendChild(mk('text', { x: rx, y: Y(0) + 8, class: 'wt-root' }, M.root));
+        if (M.gloss) gN.appendChild(mk('text', { x: rx, y: Y(0) + 30, class: 'wt-gl' }, M.gloss)); }
       M.twins.forEach(t => { const id = '@' + t.k, hot = chain.has(id);
-        edge(rx, Y(0) - 18, X[id], Y(1) + 38, '', hot);
-        gN.appendChild(mk('text', { x: X[id], y: Y(1) + 8, class: 'wt-base' }, t.k));
+        if (!off) edge(rx, Y(0) - 18, X[id], Y(1) + 38, '', hot);
+        gN.appendChild(mk('text', { x: X[id], y: Y(1) + 8, class: 'wt-base' }, t.b));
         if (t.h) gN.appendChild(mk('text', { x: X[id], y: Y(1) + 26, class: 'wt-gl' }, t.h)); });
       vis.forEach(n => { const hot = chain.has(n.w), pb = n.p[0] === '@';
         edge(X[n.p], Y(D[n.p]) - (pb ? 22 : 16), X[n.w], Y(D[n.w]) + 12, lab(n), hot);
         const t = mk('text', { x: X[n.w], y: Y(D[n.w]), class: 'wt-word' + (hot ? ' hot' : ''), tabindex: 0, role: 'button' }, n.w); t.dataset.w = n.w; gN.appendChild(t); });
       const sum = el.querySelector('.wt-sum'), pn = M.nodes.find(q => q.w === picked);
-      sum.innerHTML = pn ? '<b>' + pn.s.replace(/[<&]/g, '') + '</b> &rarr; <i>' + pn.w + '</i> &middot; <a href="../walk.html?w=' + encodeURIComponent(pn.w) + '">walk it</a>'
+      sum.innerHTML = pn ? '<b>' + pn.s.replace(/[<&]/g, '') + '</b> &rarr; <i>' + pn.w + '</i> &middot; <a href="' + (el.dataset.up == null ? '../' : el.dataset.up) + 'walk.html?w=' + encodeURIComponent(pn.w) + '">walk it</a>'
         : (vis.length ? 'Tap a word for its word sum.' : 'Choose a prefix to grow its limb.');
     }
     const fitB = el.querySelector('.wt-fit');
@@ -177,6 +253,11 @@ JS = r"""<script>(() => {
 })();</script>"""
 
 CSS = """
+/* the tree as a view of a family page (5 December 2026): Word tree beside Word sums and Flow and matrix */
+html:not([data-view="student"]) .cx.treeview .cchips, html:not([data-view="student"]) .cx.treeview .cpanels,
+html:not([data-view="student"]) .cx.treeview .mx-note, html:not([data-view="student"]) .cx.treeview .ft-flow { display: none; }
+.cx:not(.treeview) .wtree-in, html[data-view="student"] .wtree-in { display: none; }
+.wtree-in { margin-top: 6px; }
 /* word trees (4 December 2026): Dante's whiteboard drawing, the root at the bottom and a word at each stop */
 .wt-bar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 10px 0; }
 .wt-limbs { display: flex; flex-wrap: wrap; gap: 6px; }

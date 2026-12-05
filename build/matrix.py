@@ -620,7 +620,8 @@ JS = """<script>(() => {
   // the family pages' switch: word sums or matrices, remembered in this browser
   document.querySelectorAll('.mx-switch').forEach(sw => {
     const cx = sw.closest('.cx'), bs = [...sw.querySelectorAll('button')];
-    const set = v => { cx.classList.toggle('mtxview', v === 'matrix'); bs.forEach(b => b.setAttribute('aria-checked', b.dataset.v === v));
+    const set = v => { if (!bs.some(b => b.dataset.v === v)) v = bs.some(b => b.dataset.v === 'matrix') ? 'matrix' : bs[0].dataset.v;
+      cx.classList.toggle('mtxview', v === 'matrix'); cx.classList.toggle('treeview', v === 'tree'); bs.forEach(b => b.setAttribute('aria-checked', b.dataset.v === v));
       try { localStorage.setItem('familyview', v); } catch (e) {} };
     bs.forEach(b => b.addEventListener('click', () => set(b.dataset.v)));
     let v = 'matrix'; try { v = localStorage.getItem('familyview') || 'matrix'; } catch (e) {}   // the matrix first (28 November 2026)

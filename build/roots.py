@@ -3957,6 +3957,9 @@ def old_note(R):
 
 
 def clusters_html(R):
+    import tree                                                   # Dante's word tree, one of the views (5 December 2026)
+    tree_blk = tree.block(R, cluster_words(R))
+    tree_btn = '<button type="button" role="radio" aria-checked="false" data-v="tree">Word tree</button>' if tree_blk else ""
     """The roads in, the drill-down by spelling, and the glossary of parts, with the data the script reads."""
     words = cluster_words(R)
     carriers = {}                                                      # part -> the words that carry it
@@ -4044,9 +4047,9 @@ def clusters_html(R):
 <h2 id="fam-h">The words, by spelling of the root</h2>
 <p class="sub t-only">Each word is shown as a <a href="../definitions.html#def-word-sum">word sum</a>. The root&rsquo;s spelling is in red. Tap a part to see its meaning and the other words that have it. Each word links to its entry in Etymonline, the source for its history.</p>
 {f'<p class="srcnote t-only">{R["cite"]}</p>' if R.get("cite") else ""}
-<div class="mx-switch t-only" role="radiogroup" aria-label="View"><button type="button" role="radio" aria-checked="true" data-v="sums">Word sums</button><button type="button" role="radio" aria-checked="false" data-v="matrix">Flow and matrix</button></div>
+<div class="mx-switch t-only" role="radiogroup" aria-label="View"><button type="button" role="radio" aria-checked="true" data-v="sums">Word sums</button><button type="button" role="radio" aria-checked="false" data-v="matrix">Flow and matrix</button>{tree_btn}</div>
 <p class="sub mx-note t-only">The word flow is Dante Wetherow&rsquo;s, after the word matrix of Melvyn Ramsden and Pete Bowers. The base is in the middle; an arrow joins two parts only where they sit side by side in a word of the family. The Matrix button shows the same words in Ramsden&rsquo;s boxes, where any part can be tried with any other. Right to left gives a literal gloss, read from the last part back. <a href="../art-and-science.html">How sums, flows and matrices work</a>.</p>
-<nav class="cchips" role="tablist" aria-label="The root&rsquo;s spellings">{chips}</nav>
+{tree_blk}<nav class="cchips" role="tablist" aria-label="The root&rsquo;s spellings">{chips}</nav>
 <div class="cpanels">{"".join(panels)}</div>
 <div class="pcard" hidden aria-live="polite"></div>
 <script type="application/json" id="cx-data">{script_data}</script>
@@ -4057,7 +4060,7 @@ def clusters_html(R):
 <div class="pgcols">{gloss(roots, "The root&rsquo;s spellings")}{gloss(pre, "Before the root")}{gloss(suf, "After the root")}{gloss(base, "Other roots") if base else ""}</div>
 </div></section>
 <script>{CX_JS}</script>
-{matrix.JS}
+{matrix.JS}{tree.JS if tree_blk else ""}
 """
 
 
@@ -4137,8 +4140,6 @@ def write(OUT, page, header, footer, X):
     for R in ROOTS:
         if R.get("clusters"):
             middle = clusters_html(R)
-            import tree                                                # Dante's word tree, for a family with twin bases (4 December 2026)
-            middle = tree.section(R, cluster_words(R)) + middle
             for c, w, *_ in cluster_words(R):
                 found.append((w, f"roots/{R['slug']}.html#{doors.word_id(w)}", R["label"]))
             spell_of = {w: bold for c, w, p, m, bold in cluster_words(R)}
@@ -4156,10 +4157,14 @@ def write(OUT, page, header, footer, X):
             import matrix                                              # a word flow for a base family too (1 December 2026, Dante: hap)
             fsums = matrix.branch_sums(R)
             flow = matrix.build(R["root"], fsums, label=R["root"], up="../")
-            flow = f"""<section class="about" aria-labelledby="flow-h"><div class="wrap">
+            import tree                                                # the word tree beside the flow (5 December 2026)
+            tb = tree.block(R, [])
+            sw = ('<div class="mx-switch ft-switch t-only" role="radiogroup" aria-label="View"><button type="button" role="radio" aria-checked="true" data-v="matrix">Word flow</button>'
+                  '<button type="button" role="radio" aria-checked="false" data-v="tree">Word tree</button></div>') if tb else ""
+            flow = f"""<section class="about cx ftx" aria-labelledby="flow-h"><div class="wrap">
 <h2 id="flow-h">The word flow</h2>
-<p class="sub t-only">{R.get("flow_sub", "")}</p>
-{flow}{matrix.JS}
+{sw}<p class="sub t-only mx-note">{R.get("flow_sub", "")}</p>
+{tb}<div class="ft-flow">{flow}</div>{matrix.JS}{tree.JS if tb else ""}
 </div></section>
 """ if flow else ""
             middle = f"""<section class="about t-only" aria-labelledby="sp-h"><div class="wrap">
@@ -4218,3 +4223,118 @@ def write(OUT, page, header, footer, X):
 {footer(1)}"""
         (OUT / "roots" / f"{R['slug']}.html").write_text(page(f"{R['root']}: {R['gloss']} · Sounds and Words, Assembled", body, 1, R["desc"]), encoding="utf-8")
     return found
+
+
+# ------------------------------------------------------------------ *ster-: to spread (5 December 2026)
+# Dante asked for a flow for struct and its root. Read on 5 December 2026: Merriam-Webster (structure, destroy,
+# destruction, construe, instrument), Wiktionary (struō) and the Indo-European Lexicon (ster-), which lists construct,
+# instruct, instrument, obstruct, industry, destroy and structure under the root. Our Watkins list has *ster-² with
+# destroy; the Watkins page was not reread for the other words, so they are cited to the sources that were.
+# Twin bases, as scribe and script: strue from struere, struct from its past form structus. The t marks the past form;
+# the c is the stem's own consonant (struxī, structus). Dante agreed, 5 December 2026, to treat struct as one base.
+for _k, _v in {"infra-": "below, under"}.items():
+    PARTS.setdefault(_k, _v)
+ROOT_PARTS.update({
+    "strue": "build, heap up: Latin <i>struere</i>",
+    "stru": "build, arrange: Latin <i>struere</i>",
+    "struct": "built: Latin <i>structus</i>",
+    "stroy": "pull down: Old French <i>destruire</i>, from Latin <i>d&emacr;struere</i>",
+})
+STER_ROADS = [("Latin <i>struere</i>", "to heap up, to build", [("strue", "strue")]),
+              ("its past form <i>structus</i>", "built", [("struct", "struct")]),
+              ("Old French <i>destruire</i>, from Latin <i>d&emacr;struere</i>", "to pull down", [("stroy", "stroy")])]
+STER_CLUSTERS = [
+    {"key": "strue", "label": "strue", "spells": ["strue", "stru"], "head": "build, arrange",
+     "road": "Latin <i>struere</i>, to heap up, to build (Merriam-Webster, <i>structure</i>); <i>construere</i>, to construct (Merriam-Webster, <i>construe</i>); <i>instruere</i>, to arrange (Merriam-Webster, <i>instrument</i>)",
+     "note": "The present form of the verb. To construe a sentence is to see how it is built. "
+             "In <i>instrument</i> the base is stru, with no e: Latin <i>instr&umacr;mentum</i>, a thing made ready.",
+     "groups": [
+         [("construe", ["con-", "strue"], "work out how words are built into a meaning; take something a certain way"),
+          ("construed", ["con-", "stru(e)", "-ed"], "taken a certain way"), ("construing", ["con-", "stru(e)", "-ing"], "taking it a certain way"),
+          ("construable", ["con-", "stru(e)", "-able"], "able to be taken a certain way (Merriam-Webster)")],
+         [("misconstrue", ["mis-", "con-", "strue"], "take the wrong meaning from"), ("misconstrued", ["mis-", "con-", "stru(e)", "-ed"], "taken the wrong way")],
+         [("instrument", ["in-", "stru", "-ment"], "a tool; a thing made to play music"), ("instruments", ["in-", "stru", "-ment", "-s"], "more than one instrument"),
+          ("instrumental", ["in-", "stru", "-ment", "-al"], "played on instruments; helping to make something happen")],
+     ]},
+    {"key": "struct", "label": "struct", "spells": ["struct"], "head": "built",
+     "road": "Latin <i>structus</i>, built, the past form of <i>struere</i>; <i>structura</i>, a building (Merriam-Webster, <i>structure</i>)",
+     "note": "The past form of the verb, with a t, as <i>script</i> has a t beside <i>scribe</i>. Most of the nouns and describing words "
+             "are built on struct: <i>construe</i> and <i>construction</i>.",
+     "groups": [
+         [("structure", ["struct", "-ure"], "something built; the way the parts fit together"), ("structures", ["struct", "-ure", "-s"], "more than one structure"),
+          ("structural", ["struct", "-ur(e)", "-al"], "to do with how something is built"), ("structured", ["struct", "-ur(e)", "-ed"], "built in a planned way"),
+          ("restructure", ["re-", "struct", "-ure"], "build again in a new way"), ("infrastructure", ["infra-", "struct", "-ure"], "the roads, pipes and wires a place runs on")],
+         [("construct", ["con-", "struct"], "build: put parts together"), ("constructed", ["con-", "struct", "-ed"], "built"),
+          ("construction", ["con-", "struct", "-ion"], "the work of building; a thing built"), ("constructive", ["con-", "struct", "-ive"], "helping to build, not to tear down"),
+          ("reconstruct", ["re-", "con-", "struct"], "build again"), ("reconstruction", ["re-", "con-", "struct", "-ion"], "the work of building again"),
+          ("deconstruct", ["de-", "con-", "struct"], "take apart to see how it was built")],
+         [("instruct", ["in-", "struct"], "teach; tell how to do something"), ("instructed", ["in-", "struct", "-ed"], "taught; told what to do"),
+          ("instruction", ["in-", "struct", "-ion"], "a lesson; a step to follow"), ("instructions", ["in-", "struct", "-ion", "-s"], "the steps to follow"),
+          ("instructor", ["in-", "struct", "-or"], "a teacher"), ("instructive", ["in-", "struct", "-ive"], "that teaches something")],
+         [("obstruct", ["ob-", "struct"], "build something in the way: block"), ("obstruction", ["ob-", "struct", "-ion"], "something in the way"),
+          ("obstructive", ["ob-", "struct", "-ive"], "getting in the way")],
+         [("destruction", ["de-", "struct", "-ion"], "the act of pulling down; ruin"), ("destructive", ["de-", "struct", "-ive"], "that pulls down or ruins"),
+          ("indestructible", ["in-", "de-", "struct", "-ible"], "too strong to be destroyed")],
+     ]},
+    {"key": "stroy", "label": "stroy", "spells": ["stroy"], "head": "pull down",
+     "road": "Old French <i>destruire</i>, from Latin <i>d&emacr;struere</i>, <i>d&emacr;-</i> + <i>struere</i>, to build (Merriam-Webster, <i>destroy</i>)",
+     "note": "The verb came through French and lost the u; its noun, <i>destruction</i>, came from Latin and kept struct. "
+             "So the verb is spelled one way and the noun another.",
+     "groups": [
+         [("destroy", ["de-", "stroy"], "pull down; ruin completely"), ("destroys", ["de-", "stroy", "-s"], "ruins completely"),
+          ("destroyed", ["de-", "stroy", "-ed"], "ruined completely"), ("destroying", ["de-", "stroy", "-ing"], "ruining completely"),
+          ("destroyer", ["de-", "stroy", "-er"], "one who destroys; a fast warship")],
+     ]},
+]
+STER = {
+    "slug": "ster", "root": "*ster-", "gloss": "to spread", "kind": "a root family",
+    "h1_s": "*ster- means &lsquo;to spread&rsquo;",
+    "lead": "A Proto-Indo-European root meaning to spread, to strew (Indo-European Lexicon; Watkins 2011 numbers it <i>ster-</i>2). "
+            "Latin built <i>struere</i> on it: to heap up, to build (Merriam-Webster, <i>structure</i>). Things spread in layers, then piled, then built. "
+            "English has the verb in two forms. <b>strue</b> is the present form, in <i>construe</i>. <b>struct</b> is the past form, "
+            "<i>structus</i>, built, in <i>structure</i>, <i>construct</i> and <i>instruct</i>. A third spelling, <b>stroy</b>, came through French in <i>destroy</i>.",
+    "watkins": "ster-2",
+    "cite": "Forms and meanings in the headings: Merriam-Webster, except where another source is named.",
+    "drawn": ("construction", "construction, marked: con + struct + ion, with the t and the i of -ion spelling sh"),
+    "sources": [WSRC("ster-2", ": <i>destroy</i>, in the list this site uses"),
+                ("Indo-European Lexicon, ster-, after Pokorny: construct, instruct, instrument, obstruct, industry, destroy, structure", "https://lrc.la.utexas.edu/lex/master/1898"),
+                ("Merriam-Webster, <i>structure</i>: Latin <i>struere</i>, to heap up, build", "https://merriam-webster.com/dictionary/structure"),
+                ("Merriam-Webster, <i>destroy</i>: Anglo-French <i>destrure</i>, Latin <i>d&emacr;struere</i>", "https://www.merriam-webster.com/dictionary/Destroy"),
+                ("Merriam-Webster, <i>destruction</i>: Latin <i>d&emacr;structi&omacr;</i>", "https://merriam-webster.com/dictionary/destruction"),
+                ("Merriam-Webster, <i>construe</i>: Late Latin <i>construere</i>", "https://merriam-webster.com/dictionary/construe"),
+                ("Merriam-Webster, <i>instrument</i>: Latin <i>instr&umacr;mentum</i>, from <i>instruere</i>", "https://merriam-webster.com/dictionary/instrument"),
+                ("Wiktionary, <i>stru&omacr;</i>: stru&omacr;, struere, str&umacr;x&imacr;, str&umacr;ctum", "https://en.wiktionary.org/wiki/struo")],
+    "roads": STER_ROADS, "clusters": STER_CLUSTERS, "parts": PARTS, "root_parts": ROOT_PARTS,
+    "extra": [
+        ("t", "strue and struct: the t of the past form",
+         ["Latin made a past form, &lsquo;having been built&rsquo;, by adding a t: <i>structus</i> (Wiktionary, <i>stru&omacr;</i>). The same t is in "
+          "<i>ductus</i> beside <i>d&umacr;cere</i> and <i>scr&imacr;ptus</i> beside <i>scr&imacr;bere</i>. That is why "
+          "these families have twin bases: duce and duct, scribe and script, strue and struct.",
+          "The c of struct belongs to the verb. It shows in the past form and in <i>str&umacr;x&imacr;</i>, I built, where x is "
+          "c + s (Wiktionary, <i>stru&omacr;</i>). The present form <i>struere</i> doesn&rsquo;t have it. "
+          "English has no suffix -ct, so the site treats struct as one base."],
+         [("construe", "con + strue: the present form"), ("construct", "con + struct: the past form")]),
+        ("stroy", "destroy and destruction",
+         ["<i>Destroy</i> came into English in the 1200s through Anglo-French, from a Latin verb altered in later speech "
+          "(Merriam-Webster). French had worn struct down to stroy. "
+          "<i>Destruction</i> came from Latin <i>d&emacr;structi&omacr;</i>, and kept struct (Merriam-Webster). "
+          "The pair is spelled two ways because the two words took two roads."],
+         [("destroy", "de + stroy"), ("destruction", "de + struct + ion")]),
+        ("spread", "From spreading to building",
+         ["The root meant to spread. English has it from its own Germanic side too, in <i>strew</i>, <i>straw</i> and "
+          "<i>street</i>, a paved way (Indo-European Lexicon). <i>Industry</i> is from the same root, through Latin "
+          "<i>industria</i>, hard work (Indo-European Lexicon); its parts are no longer easy to see."],
+         []),
+    ],
+    "students": ["construct", "structure", "instruct", "destroy", "destruction"],
+    "s_lead": "These words are built on <b>struct</b>. It means <i>built</i>.",
+    "s_pair": [("construct", "Build: put parts together."), ("structure", "A thing that is built.")],
+    "s_paras": ["<b>con + struct</b>: build with parts.",
+                "<b>in + struct</b>: build in. To teach is to build in.",
+                "<b>destroy</b> pulls down. <b>destruction</b> is the pulling down."],
+    "uc": "made 5 December 2026 from Merriam-Webster, Wiktionary and the Indo-European Lexicon. Watkins 2011 was not reread "
+          "for this page beyond the list the site already uses.",
+    "label": "Root family: *ster-",
+    "desc": "A family of strue, struct and stroy: the root *ster-, to spread, and construe, instrument, structure, construct, construction, instruct, instruction, obstruct, destruction and destroy, with the t of the past form.",
+}
+ROOTS = ROOTS + [STER]

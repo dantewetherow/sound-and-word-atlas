@@ -81,6 +81,8 @@ PAGES = [
     ("roots/gno.html", "parts", "*gno-: to know", "A root family: know and knowledge, can and could, cognition and recognize, note and noble, narrate and ignore, diagnosis."),
     ("roots/ghend.html", "parts", "*ghend-: to seize, to take", "A root family: comprehend and comprehension, surprise and comprise, prison and prey, get and forget."),
     ("roots/spek.html", "parts", "*spek-: to look", "A root family: special, species and specific; spectacle, inspect and expect; telescope, spy and spice, and the ci that spells sh."),
+    ("trees.html", "parts", "Word trees", "Every family as a word tree: the root at the bottom, each word growing from the word it is built on."),
+    ("roots/ster.html", "parts", "*ster-: to spread", "A root family: construe, structure, construct, instruct and destroy, and the t of the past form."),
     ("roots/skribh.html", "parts", "*skribh-: to cut", "A root family: scribe, scribble, describe and prescribe; script, description and manuscript, and why the b becomes p."),
     ("roots/skei.html", "parts", "*skei-: to cut, to split", "A root family: science, scientist and scientific; conscience and conscious, where s, c and i spell sh; omniscient, nice, rescind, shed and ski."),
     ("roots/ar.html", "parts", "*ar-: to fit together", "A root family: art, artist and artificial; arm, army and alarm; harmony and harmonious; with order, reason and read as debated members."),
@@ -345,6 +347,8 @@ def write(OUT, page, header, footer, X):
     letters.write(door_page, door_head)
     import teams                                          # digraphs and trigraphs, with a drill (24 November 2026)
     X["team_words"] = teams.write(door_page, X)
+    import tree                                           # every family's word tree (5 December 2026)
+    tree.write(door_page, X)
     import letter_drill                                   # the alphabet as a drill (4 December 2026)
     letter_drill.write(door_page, X)
     import word_drill                                     # each step's words and contrasts as a drill (30 November 2026)
@@ -435,7 +439,7 @@ def write(OUT, page, header, footer, X):
     # Word families, grouped by the kind of action the root names (30 November 2026, Dante). The groups are ours; each
     # root's meaning is from the sources on its own page.
     ACTIONS = [("Seeing and knowing", ["spek", "gno"]), ("Taking and gathering", ["ghend", "leg"]), ("Leading and ruling", ["deuk", "reg"]), ("Carrying across", ["port"]),
-               ("Trying", ["per"]), ("Cutting and covering", ["skribh", "skei", "sker", "steg"]), ("Fitting together", ["ar"]), ("Measuring and increasing", ["med", "aug"]),
+               ("Trying", ["per"]), ("Cutting and covering", ["skribh", "skei", "sker", "steg"]), ("Fitting together and building", ["ar", "ster"]), ("Measuring and increasing", ["med", "aug"]),
                ("Standing and setting", ["sta"]), ("Being born", ["gene"]), ("Wishing and trusting", ["hope"]), ("Not an action: a thing or a quality", ["sem", "leuk", "hap", "sign", "form", "human", "code"]), ("Not an action: pointing, asking, counting, saying no", ["to", "kwo", "oino", "ne"])]
     byslug = {r["slug"]: r for r in roots.ROOTS}
     placed = {s for _, ss in ACTIONS for s in ss}
@@ -580,6 +584,7 @@ HOME_BANDS = [   # (band, what it holds, [(href, name for teachers, name in Boar
     ("5 Morphemes", "steps 13 to 15", [
         ("steps/13.html", "Steps 13 to 15", None, "The seam, the box, and the e that drops.", False),
         ("parts.html", "Parts dictionary", "Parts", "Every part: prefixes, suffixes, roots and joins, with the words that use each.", False),
+        ("trees.html", "Word trees", None, "Every family as a tree: the root at the bottom, each word growing from the word it is built on.", False),
         ("art-and-science.html", "The art and science of legomorphics", None, "How parts, word sums, families, word flows and matrices work.", False),
         ("derivations.html", "Word families", None, "The root families, grouped by kind of action, with word sums and a matrix for each.", False),
         ("ablaut.html", "What&rsquo;s that ablaut?", None, "A collection, read ahead from step 13: write, wrote, written.", False),
@@ -751,7 +756,7 @@ PATH_NAME = {"tools.html": "The path", "guide.html": "The tools", "progressions.
              "letters.html": "A: the alphabet", "vowels.html": "B: the vowels", "contrasts.html": "C: consonant contrasts"}
 # a jump-off: the step it comes from (a number), or the page it sits behind
 JUMPS = {"silent-e.html": 9, "syllables.html": 28, "studies/hope.html": 9, "fv.html": 25, "fv-grid.html": "fv.html", "studies/fv.html": 13,
-         "studies/voice.html": "contrasts.html", "teams.html": 5, "letter-drill.html": "letters.html", "word-drill.html": "progressions.html", "spelling-drill.html": "progressions.html", "placement.html": "progressions.html", "tracker.html": "progressions.html", "notations.html": "guide.html", "system.html": "tools.html", "progressions.html": "tools.html",
+         "studies/voice.html": "contrasts.html", "teams.html": 5, "letter-drill.html": "letters.html", "trees.html": "parts.html", "word-drill.html": "progressions.html", "spelling-drill.html": "progressions.html", "placement.html": "progressions.html", "tracker.html": "progressions.html", "notations.html": "guide.html", "system.html": "tools.html", "progressions.html": "tools.html",
          "walk.html": "guide.html", "lists/index.html": "guide.html", "studies/phonesthemes.html": 6, "studies/protect.html": 13, "studies/education.html": 15,
          "studies/sign.html": 24, "studies/form.html": 39, "studies/spek.html": 42, "studies/leg.html": 40, "studies/per.html": 42, "ablaut.html": 29, "people.html": 25, "french.html": 47, "parts.html": 13, "contractions.html": 34, "surprising.html": "derivations.html",
          "studies.html": "guide.html", "explorations.html": "tools.html", "outliers.html": "explorations.html", "about.html": "system.html"}
