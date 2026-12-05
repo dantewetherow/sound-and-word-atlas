@@ -243,7 +243,7 @@
 "experimenter": "b.e c.x + | c.p s.e c.r | b.i + | c.m s.e c.n | c.t + r.er ; schwa 0 ; schwa 5",
 "export": "s.e c.x + | c.p r.or c.t",
 "fable": "c.f l.a | c.b le ; vault 3>1",
-"facial": "c.f l.a | g.ci b.a c.l ; vault 2>1 ; schwa 3",
+"facial": "c.f l.a | g.ci b.a c.l ; vault 2>1 ; seam 2 ; schwa 3",
 "fact": "c.f s.a c.ct",
 "factual": "c.f s.a c.c | g.tu b.a c.l ; schwa 4",
 "fair": "c.f r.air",

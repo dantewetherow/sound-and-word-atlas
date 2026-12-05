@@ -4529,3 +4529,256 @@ WEID = {
     "desc": "A family of seeing and knowing: the root *weid-, to see, and provide, evident, vision, visit, revise, advise, view, review, wit, witness, wise, wisdom, idea and history.",
 }
 ROOTS = ROOTS + [WEID]
+
+
+# ------------------------------------------------------------------ *bher-: to carry (5 December 2026)
+# Dante asked for this one and *dhe- together. Read on 5 December 2026 in the scan he supplied: Pokorny, pp. 128-132,
+# bher-, "tragen, bringen"; p. 130, Latin fero, ferre, "tragen" ("wie gr. phero nur Praesenssystem": the present
+# forms only), fertilis, -fer, fur, fors, fortuna. English words from the Indo-European Lexicon's page for the root.
+# Our Watkins list has bear, birth, burden and euphoria. The doubling note is the site's own reading of the spelling.
+for _k, _v in {"dif-": "apart: dis- before f", "of-": "toward, against: ob- before f", "suf-": "under, up from under: sub- before f",
+               "meta-": "across, beyond", "day": "a day"}.items():
+    PARTS.setdefault(_k, _v)
+ROOT_PARTS.update({
+    "fer": "carry, bring: Latin <i>ferre</i>", "fert": "bearing fruit: Latin <i>fertilis</i>",
+    "bear": "carry; give birth: Old English <i>beran</i>", "birth": "a being born: Old English <i>gebyrd</i>",
+    "phor": "carry: Greek <i>ph&eacute;rein</i>",
+})
+_LEXB = "Indo-European Lexicon, <i>bher-</i>"
+ROOT_SRC.update({k: "Pokorny, p. 130" for k in ("fer", "fert")})
+ROOT_SRC.update({k: _LEXB for k in ("bear", "birth", "phor")})
+BHER_ROADS = [("Latin <i>ferre</i>", "to carry", [("fer", "fer"), ("fert", "fert")]),
+              ("Old English <i>beran</i>", "to carry; to give birth", [("bear", "bear"), ("birth", "birth")]),
+              ("Greek <i>ph&eacute;rein</i>", "to carry", [("phor", "phor")])]
+BHER_CLUSTERS = [
+    {"key": "fer", "label": "fer", "spells": ["fer"], "head": "carry, bring",
+     "road": "Latin <i>fer&omacr;</i>, <i>ferre</i>, to carry (Pokorny, p. 130)",
+     "note": "Each prefix says where the carrying goes: across, back, before, together, apart. "
+             "The r doubles before -ed where the stress is on fer: <i>referred</i>, <i>preferred</i>. It stays single where the stress is "
+             "earlier: <i>offered</i>, <i>suffered</i>, <i>reference</i>. That is the site&rsquo;s reading of the spelling.",
+     "groups": [
+         [("transfer", ["trans-", "fer"], "carry across: move from one place to another"), ("refer", ["re-", "fer"], "carry back: send to, point to"),
+          ("prefer", ["pre-", "fer"], "carry before: like better"), ("defer", ["de-", "fer"], "put off till later"),
+          ("confer", ["con-", "fer"], "bring together: talk it over"), ("infer", ["in-", "fer"], "work out from what is known"),
+          ("differ", ["dif-", "fer"], "be unlike"), ("offer", ["of-", "fer"], "hold out for someone to take"),
+          ("suffer", ["suf-", "fer"], "bear pain or loss")],
+         [("reference", ["re-", "fer", "-ence"], "a pointing to; a note of where to look"), ("preference", ["pre-", "fer", "-ence"], "what one likes better"),
+          ("difference", ["dif-", "fer", "-ence"], "the way things are unlike"), ("different", ["dif-", "fer", "-ent"], "unlike"),
+          ("conference", ["con-", "fer", "-ence"], "a meeting to talk things over")],
+         [("referred", ["re-", "fer+r", "-ed"], "sent to; pointed to"), ("preferred", ["pre-", "fer+r", "-ed"], "liked better"),
+          ("transferred", ["trans-", "fer+r", "-ed"], "moved across"), ("offered", ["of-", "fer", "-ed"], "held out to take"),
+          ("suffered", ["suf-", "fer", "-ed"], "bore pain or loss")],
+     ]},
+    {"key": "fert", "label": "fert", "spells": ["fert"], "head": "bearing fruit",
+     "road": "Latin <i>fertilis</i>, fruitful (Pokorny, p. 130)",
+     "note": "What bears. Fertile ground bears a crop.",
+     "groups": [
+         [("fertile", ["fert", "-ile"], "able to bear crops or young"), ("fertilize", ["fert", "-il(e)", "-ize"], "make fertile"),
+          ("fertilizer", ["fert", "-il(e)", "-iz(e)", "-er"], "what is added to soil to make it fertile")],
+     ]},
+    {"key": "bear", "label": "bear", "spells": ["bear"], "head": "carry; give birth",
+     "road": "Old English <i>beran</i>, to bear, to give birth (Indo-European Lexicon)",
+     "note": "English&rsquo;s own verb from the root. It means both to carry and to give birth, and so does the family.",
+     "groups": [
+         [("bear", ["bear"], "carry; put up with; give birth to"), ("bears", ["bear", "-s"], "carries; puts up with"),
+          ("bearing", ["bear", "-ing"], "carrying"), ("bearer", ["bear", "-er"], "one who carries"),
+          ("unbearable", ["un-", "bear", "-able"], "too hard to put up with")],
+     ]},
+    {"key": "birth", "label": "birth", "spells": ["birth"], "head": "a being born",
+     "road": "Old English <i>gebyrd</i>, birth (Indo-European Lexicon)",
+     "note": "The carrying of a child, ended. <i>Born</i> and <i>burden</i> are the same Old English verb in other shapes.",
+     "groups": [
+         [("birth", ["birth"], "the start of a life"), ("births", ["birth", "-s"], "more than one birth"),
+          ("birthday", ["birth", "day"], "the day of the year one was born"), ("rebirth", ["re-", "birth"], "a new start")],
+     ]},
+    {"key": "phor", "label": "phor", "spells": ["phor"], "head": "carry",
+     "road": "Greek <i>ph&eacute;rein</i>, to carry; <i>metaph&eacute;rein</i>, to transfer (Indo-European Lexicon)",
+     "note": "The Greek spelling, with ph. A metaphor carries a meaning across from one thing to another: it is <i>transfer</i> in Greek parts.",
+     "groups": [
+         [("metaphor", ["meta-", "phor"], "a way of speaking of one thing as if it were another")],
+     ]},
+    {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",
+     "road": "The Indo-European Lexicon lists these under the root",
+     "note": "These have no word sum here: the root is in them, but it is hard to see as a part.",
+     "groups": [
+         [("born", None, "brought into life: Old English <i>boren</i>, carried", ""),
+          ("burden", None, "a load to carry: Old English <i>byr&eth;en</i>", ""),
+          ("fortune", None, "luck; what chance brings: Latin <i>fort&umacr;na</i> (Pokorny, p. 130)", ""),
+          ("euphoria", None, "a feeling of great happiness: Greek, bearing well", "")],
+     ]},
+]
+BHER = {
+    "slug": "bher", "root": "*bher-", "gloss": "to carry", "kind": "a root family",
+    "h1_s": "*bher- means &lsquo;to carry&rsquo;",
+    "lead": "A Proto-Indo-European root meaning to carry, to bring (Pokorny, pp. 128&ndash;132; Watkins 2011, <i>bher-</i>1). "
+            "It also meant to bear a child, and English keeps both senses in one verb, <b>bear</b>, with <i>birth</i>, <i>born</i> and <i>burden</i>. "
+            "Latin had <i>ferre</i>, to carry (Pokorny, p. 130). English has it as <b>fer</b> after a prefix: <i>transfer</i>, <i>refer</i>, <i>prefer</i>, <i>offer</i>, <i>differ</i>. "
+            "Greek had the same verb, spelled with ph: <i>metaphor</i>.",
+    "watkins": "bher-1",
+    "cite": "Forms and meanings in the headings: Pokorny, p. 130, and the Indo-European Lexicon.",
+    "drawn": ("transfer", "transfer, marked: trans + fer"),
+    "sources": [WSRC("bher-1", ": <i>bear</i>, <i>birth</i>, <i>burden</i>, <i>euphoria</i>, in the list this site uses"),
+                ("Pokorny, <i>Indogermanisches etymologisches W&ouml;rterbuch</i> (Bern: Francke, 1959), pp. 128&ndash;132: bher-, to carry, to bring; p. 130, Latin <i>fer&omacr;</i>. Read in the University of Toronto scan", "https://archive.org/details/indogermanisches01pokouoft"),
+                ("Indo-European Lexicon, bher-, after Pokorny: bear, birth, born, burden, confer, defer, differ, fertile, fortune, infer, metaphor, offer, prefer, refer, suffer, transfer", "https://lrc.la.utexas.edu/lex/master/0229")],
+    "roads": BHER_ROADS, "clusters": BHER_CLUSTERS, "parts": PARTS, "root_parts": ROOT_PARTS,
+    "extra": [
+        ("past", "fer has no past form of its own",
+         ["Pokorny notes that Latin <i>fer&omacr;</i>, like its Greek twin, had only its present forms (p. 130). "
+          "So this family has no second base beside fer, where <i>scribe</i> has <i>script</i> and <i>vide</i> has <i>vis</i>. "
+          "The nouns are made with -ence on fer itself: <i>reference</i>, <i>difference</i>, <i>conference</i>."],
+         [("refer", "re + fer"), ("reference", "re + fer + ence")]),
+        ("two", "Carrying and giving birth",
+         ["The root holds two senses, and so the family sits in two groups on the families page. "
+          "<i>Bear</i> is to carry and to give birth. <i>Birth</i> and <i>born</i> are on the second sense, and <i>burden</i> on the first (Indo-European Lexicon)."],
+         []),
+    ],
+    "students": ["bear", "birth", "offer", "differ", "transfer"],
+    "s_lead": "These words come from an old root that means <i>carry</i>.",
+    "s_pair": [("transfer", "Carry across."), ("offer", "Hold out to take.")],
+    "s_paras": ["<b>trans + fer</b>: carry across.",
+                "<b>re + fer</b>: carry back.",
+                "<b>bear</b> and <b>birth</b> are the root in English."],
+    "uc": "made 5 December 2026 from Pokorny (pp. 128&ndash;132) and the Indo-European Lexicon. Watkins 2011 was not reread for this page beyond the list the site already uses.",
+    "label": "Root family: *bher-",
+    "desc": "A family of carrying: the root *bher-, to carry, and transfer, refer, prefer, offer, differ, suffer, reference, difference, fertile, bear, birth, born and metaphor.",
+}
+ROOTS = ROOTS + [BHER]
+
+
+# ------------------------------------------------------------------ *dhe-: to set, to put (5 December 2026)
+# Read on 5 December 2026 in the scan: Pokorny, pp. 235-239, dhe-, "setzen, stellen, legen"; p. 236, "mit einer
+# k-Erweiterung" Latin facio, -ere, feci, factum, "tun, machen", with facilis and facies, and Old English don. He adds
+# that the ending of the weak past tense in Germanic is usually sought in this root. English words from the
+# Indo-European Lexicon's page, which also gives the compound verbs efficio, perficio, deficio, inficio. Our Watkins
+# list has deed, doom, face and theme.
+for _k, _v in {"af-": "to, toward: ad- before f", "ef-": "out: ex- before f", "hypo-": "under", "syn-": "together, with",
+               "-ient": "describes what something does: -ent after i", "-ult": "an ending found in <i>difficult</i>"}.items():
+    PARTS.setdefault(_k, _v)
+ROOT_PARTS.update({
+    "do": "act, make: Old English <i>d&omacr;n</i>", "deed": "a thing done: Old English <i>d&aemacr;d</i>",
+    "fact": "done, made: Latin <i>factum</i>", "face": "form, look: Latin <i>faci&emacr;s</i>",
+    "fect": "done, made: Latin <i>-fectus</i>, the form of <i>factus</i> after a prefix",
+    "fic": "do, make: Latin <i>-ficere</i>, the form of <i>facere</i> after a prefix", "fice": "do, make: Latin <i>-ficium</i>",
+    "thes": "a putting, a setting down: Greek <i>th&eacute;sis</i>", "theme": "what is set down: Greek <i>th&eacute;ma</i>",
+})
+_LEXD = "Indo-European Lexicon, <i>dh&emacr;-</i>"
+ROOT_SRC.update({k: "Pokorny, p. 236" for k in ("do", "fact", "face")})
+ROOT_SRC.update({k: _LEXD for k in ("deed", "fect", "fic", "fice", "thes", "theme")})
+DHE_ROADS = [("Old English <i>d&omacr;n</i>, <i>d&aemacr;d</i>", "to do; a deed", [("do", "do"), ("deed", "deed")]),
+             ("Latin <i>facere</i>, past form <i>factum</i>", "to do, to make; made", [("fact", "fact"), ("face", "face")]),
+             ("the same verb after a prefix: <i>-ficere</i>, <i>-fectus</i>", "to do, to make; made", [("fic", "fic, fice"), ("fect", "fect")]),
+             ("Greek <i>th&eacute;sis</i>, <i>th&eacute;ma</i>", "a setting down", [("thes", "thes"), ("theme", "theme")])]
+DHE_CLUSTERS = [
+    {"key": "do", "label": "do", "spells": ["do"], "head": "act, make",
+     "road": "Old English <i>d&omacr;n</i>, to do (Pokorny, p. 236)",
+     "note": "English&rsquo;s own verb from the root. <i>Does</i> and <i>done</i> keep the spelling do and change the sound.",
+     "groups": [
+         [("do", ["do"], "act; carry out"), ("does", ["do", "-es"], "acts; carries out"), ("doing", ["do", "-ing"], "acting; carrying out"),
+          ("done", None, "finished: do with the old ending -ne", "do"), ("undo", ["un-", "do"], "take back what was done"), ("redo", ["re-", "do"], "do again")],
+     ]},
+    {"key": "deed", "label": "deed", "spells": ["deed"], "head": "a thing done",
+     "road": "Old English <i>d&aemacr;d</i>, a deed, an act (Indo-European Lexicon)",
+     "note": "What has been done.",
+     "groups": [
+         [("deed", ["deed"], "a thing done"), ("deeds", ["deed", "-s"], "things done"), ("indeed", None, "in fact, truly: in + deed", "deed")],
+     ]},
+    {"key": "fact", "label": "fact", "spells": ["fact"], "head": "done, made",
+     "road": "Latin <i>factum</i>, done, made, the past form of <i>facere</i> (Pokorny, p. 236)",
+     "note": "A fact is a thing done, and so a thing that is so. A factory is where things are made.",
+     "groups": [
+         [("fact", ["fact"], "a thing that is true"), ("facts", ["fact", "-s"], "things that are true"),
+          ("factor", ["fact", "-or"], "one of the things that brings a result about"), ("factory", ["fact", "-ory"], "a place where things are made"),
+          ("manufacture", ["manu", "fact", "-ure"], "make in large numbers: at first, make by hand")],
+     ]},
+    {"key": "face", "label": "face", "spells": ["face"], "head": "form, look",
+     "road": "Latin <i>faci&emacr;s</i>, look, appearance (Pokorny, p. 236)",
+     "note": "The form a thing is made in, and so the front of the head.",
+     "groups": [
+         [("face", ["face"], "the front of the head; the front of a thing"), ("facial", ["fac(e)", "-ial"], "of the face"),
+          ("surface", ["sur-", "face"], "the outside or top of a thing"), ("deface", ["de-", "face"], "spoil the look of")],
+     ]},
+    {"key": "fect", "label": "fect", "spells": ["fect"], "head": "done, made",
+     "road": "Latin <i>-fectus</i>, as in <i>perfici&omacr;</i>, to carry out, and <i>&imacr;nfici&omacr;</i>, to work in (Indo-European Lexicon)",
+     "note": "The past form after a prefix: fact turns to fect. What is perfect is done all the way through.",
+     "groups": [
+         [("perfect", ["per-", "fect"], "done all the way: with nothing wrong"), ("perfectly", ["per-", "fect", "-ly"], "in a perfect way"),
+          ("perfection", ["per-", "fect", "-ion"], "the state of being perfect")],
+         [("affect", ["af-", "fect"], "act on; make a change in"), ("affection", ["af-", "fect", "-ion"], "a fond feeling"),
+          ("effect", ["ef-", "fect"], "what is brought about: a result"), ("effective", ["ef-", "fect", "-ive"], "bringing about what was wanted")],
+         [("infect", ["in-", "fect"], "pass an illness into"), ("infection", ["in-", "fect", "-ion"], "an illness passed in"),
+          ("defect", ["de-", "fect"], "a fault: something not done right"), ("defective", ["de-", "fect", "-ive"], "having a fault")],
+     ]},
+    {"key": "fic", "label": "fic, fice", "spells": ["fic", "fice"], "head": "do, make",
+     "road": "Latin <i>-ficere</i>, as in <i>effici&omacr;</i>, to bring about, and <i>d&emacr;fici&omacr;</i>, to fail (Indo-European Lexicon)",
+     "note": "The present form after a prefix: fac turns to fic. Before -ient the c and the i spell sh.",
+     "groups": [
+         [("efficient", ["ef-", "fic", "-ient"], "getting it done with little waste"), ("sufficient", ["suf-", "fic", "-ient"], "enough"),
+          ("deficient", ["de-", "fic", "-ient"], "not having enough"), ("difficult", ["dif-", "fic", "-ult"], "hard to do")],
+         [("office", ["of-", "fice"], "a place of work; a duty"), ("officer", ["of-", "fic(e)", "-er"], "one who holds an office")],
+     ]},
+    {"key": "thes", "label": "thes", "spells": ["thes"], "head": "a setting down",
+     "road": "Greek <i>t&iacute;th&emacr;mi</i>, to put, and <i>th&eacute;sis</i>, a laying down, a proposition (Indo-European Lexicon)",
+     "note": "The Greek side of the root keeps the first sense, to put. A thesis is what someone sets down to argue for.",
+     "groups": [
+         [("thesis", ["thes", "-is"], "an idea set down to be argued for"), ("hypothesis", ["hypo-", "thes", "-is"], "an idea set under a test: a guess to be checked"),
+          ("synthesis", ["syn-", "thes", "-is"], "a putting together")],
+     ]},
+    {"key": "theme", "label": "theme", "spells": ["theme"], "head": "what is set down",
+     "road": "Greek <i>th&eacute;ma</i> (Watkins 2011; Indo-European Lexicon)",
+     "note": "The subject set down to speak or write on.",
+     "groups": [
+         [("theme", ["theme"], "the main subject or idea"), ("themes", ["theme", "-s"], "main subjects or ideas")],
+     ]},
+    {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",
+     "road": "The Indo-European Lexicon lists these under the root",
+     "note": "These have no word sum here: the root is in them, but it is hard to see as a part.",
+     "groups": [
+         [("doom", None, "a fate set down: Old English <i>d&omacr;m</i>, judgment", ""),
+          ("feat", None, "a thing done that took skill: through French", ""),
+          ("feature", None, "a part of the face; a thing that stands out: through French", ""),
+          ("defeat", None, "beat; an undoing: through French", ""),
+          ("benefit", None, "a good done: something that helps", ""),
+          ("profit", None, "gain: what is made over the cost", ""),
+          ("fashion", None, "the way a thing is made; the style of the day: through French", ""),
+          ("affair", None, "a thing to be done; a matter: through French", "")],
+     ]},
+]
+DHE = {
+    "slug": "dhe", "root": "*dh&emacr;-", "gloss": "to set, to put", "kind": "a root family",
+    "h1_s": "*dh&emacr;- means &lsquo;to set, to put&rsquo;",
+    "lead": "A Proto-Indo-European root meaning to set, to put, to lay (Pokorny, pp. 235&ndash;239; Watkins 2011, <i>dh&emacr;-</i>). "
+            "English has it as <b>do</b>, with <i>deed</i>, a thing done. Latin made a verb from it with a k added, <i>facere</i>, to do, to make (Pokorny, p. 236). "
+            "That verb gave English four bases: <b>fact</b> and <b>face</b>, and after a prefix <b>fect</b> and <b>fic</b>, in <i>perfect</i> and <i>efficient</i>. "
+            "Greek kept the sense of putting: a <i>thesis</i> and a <i>theme</i> are things set down.",
+    "watkins": "dhē-",
+    "cite": "Forms and meanings in the headings: Pokorny, p. 236, and the Indo-European Lexicon.",
+    "drawn": ("perfect", "perfect, marked: per + fect"),
+    "sources": [WSRC("dhē-", ": <i>deed</i>, <i>doom</i>, <i>face</i>, <i>theme</i>, in the list this site uses"),
+                ("Pokorny, <i>Indogermanisches etymologisches W&ouml;rterbuch</i> (Bern: Francke, 1959), pp. 235&ndash;239: dh&emacr;-, to set, to put, to lay; p. 236, Latin <i>faci&omacr;</i>, Old English <i>d&omacr;n</i>. Read in the University of Toronto scan", "https://archive.org/details/indogermanisches01pokouoft"),
+                ("Indo-European Lexicon, dh&emacr;-, after Pokorny: affect, deed, difficult, do, effect, efficient, face, fact, factory, infect, office, perfect, surface, theme, thesis; -fy, -dom", "https://lrc.la.utexas.edu/lex/master/0376")],
+    "roads": DHE_ROADS, "clusters": DHE_CLUSTERS, "parts": PARTS, "root_parts": ROOT_PARTS,
+    "extra": [
+        ("fic", "fact and fect, fac and fic",
+         ["After a prefix the Latin verb changes its vowel. The plain verb is <i>facere</i>, <i>factum</i>. With a prefix it is "
+          "<i>perficere</i>, <i>perfectum</i>; <i>efficere</i>; <i>d&emacr;ficere</i> (Indo-European Lexicon). "
+          "So English has fact beside fect, and fic where one might look for fac: <i>fact</i> and <i>perfect</i>, <i>efficient</i> and <i>effect</i>."],
+         [("fact", "fact: the plain past form"), ("perfect", "per + fect: after a prefix")]),
+        ("endings", "Three endings from the same root",
+         ["The Indo-European Lexicon lists three English endings under this root. <b>-fy</b>, to make, is the Latin verb again, through French: "
+          "<i>simplify</i>, <i>notify</i>. <b>-fic</b> is in <i>terrific</i> and <i>specific</i>. <b>-dom</b>, a state, is the Old English "
+          "<i>d&omacr;m</i> of <i>doom</i>: <i>freedom</i>, <i>kingdom</i>, <i>wisdom</i>.",
+          "Pokorny adds that the past tense ending of the Germanic languages is usually traced to this root (p. 236). "
+          "If so, the -ed of <i>jumped</i> began as a form of <i>did</i>. He gives it as the usual view, not as settled."],
+         [("wisdom", "wis + dom")]),
+    ],
+    "students": ["do", "deed", "fact", "face", "perfect"],
+    "s_lead": "These words come from an old root that means <i>put</i> or <i>do</i>.",
+    "s_pair": [("fact", "A thing done: a thing that is true."), ("perfect", "Done all the way.")],
+    "s_paras": ["<b>per + fect</b>: done right through.",
+                "<b>in + fect</b>: an illness put in.",
+                "<b>do</b> and <b>deed</b> are the root in English."],
+    "uc": "made 5 December 2026 from Pokorny (pp. 235&ndash;239) and the Indo-European Lexicon. Watkins 2011 was not reread for this page beyond the list the site already uses.",
+    "label": "Root family: *dh&emacr;-",
+    "desc": "A family of doing and making: the root *dhe-, to set, to put, and do, deed, fact, factory, face, surface, perfect, affect, effect, infect, efficient, difficult, office, thesis and theme.",
+}
+ROOTS = ROOTS + [DHE]

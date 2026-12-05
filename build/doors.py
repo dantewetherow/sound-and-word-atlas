@@ -88,6 +88,8 @@ PAGES = [
     ("roots/ghend.html", "parts", "*ghend-: to seize, to take", "A root family: comprehend and comprehension, surprise and comprise, prison and prey, get and forget."),
     ("roots/spek.html", "parts", "*spek-: to look", "A root family: special, species and specific; spectacle, inspect and expect; telescope, spy and spice, and the ci that spells sh."),
     ("trees.html", "parts", "Word trees", "Every family as a word tree: the root at the bottom, each word growing from the word it is built on."),
+    ("roots/bher.html", "parts", "*bher-: to carry", "A root family of carrying: transfer, refer, offer, differ, bear, birth and metaphor."),
+    ("roots/dhe.html", "parts", "*dh&emacr;-: to set, to put", "A root family of doing and making: do, deed, fact, face, perfect, effect, efficient and thesis."),
     ("roots/weid.html", "parts", "*weid-: to see", "A root family of seeing and knowing: provide, vision, view, wit, wise, idea and history."),
     ("roots/ster.html", "parts", "*ster-: to spread", "A root family: construe, structure, construct, instruct and destroy, and the t of the past form."),
     ("roots/skribh.html", "parts", "*skribh-: to cut", "A root family: scribe, scribble, describe and prescribe; script, description and manuscript, and why the b becomes p."),
@@ -452,14 +454,15 @@ def write(OUT, page, header, footer, X):
     system_page.write(door_page, X)
     # Word families, grouped by the kind of action the root names (30 November 2026, Dante). The groups are ours; each
     # root's meaning is from the sources on its own page.
+    # A family whose root crosses two groups is listed in both (5 December 2026, Dante): *bher- carries and gives birth.
     # 5 December 2026 (Dante): the two "Not an action" groups get names of their own, so new families can fall into
     # categories. Three bands: what a root does, what it names, and the small words of grammar.
     BANDS = [
         ("Actions", "Roots that name something done.", [
             ("Seeing and knowing", ["weid", "spek", "gno"]), ("Taking and gathering", ["ghend", "leg"]), ("Leading and ruling", ["deuk", "reg"]),
-            ("Carrying across", ["port"]), ("Trying", ["per"]), ("Cutting and covering", ["skribh", "skei", "sker", "steg"]),
-            ("Fitting together and building", ["ar", "ster"]), ("Measuring and increasing", ["med", "aug"]), ("Standing and setting", ["sta"]),
-            ("Being born", ["gene"]), ("Wishing and trusting", ["hope"])]),
+            ("Carrying across", ["port", "bher"]), ("Trying", ["per"]), ("Cutting and covering", ["skribh", "skei", "sker", "steg"]),
+            ("Fitting together and building", ["ar", "ster"]), ("Measuring and increasing", ["med", "aug"]), ("Standing and setting", ["sta", "dhe"]), ("Making and doing", ["dhe"]),
+            ("Being born", ["gene", "bher"]), ("Wishing and trusting", ["hope"])]),
         ("Things and qualities", "Roots and bases that name a thing, a person or what something is like.", [
             ("Marks, shapes and codes", ["sign", "form", "code"]), ("Light", ["leuk"]), ("People", ["human"]), ("Chance", ["hap"])]),
         ("Small words", "Roots of the words that point, ask, count and say no.", [
