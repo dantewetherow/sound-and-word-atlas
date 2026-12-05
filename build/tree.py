@@ -153,7 +153,7 @@ def block(R, words, page_link=True, up="../"):
     return f"""<div class="wtree-in">
 <p class="sub t-only">{"The base is at the bottom" if said == "its base" else "The root is at the bottom, with " + said}. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb{" on every base" if len(names) > 1 else ""}. Tap a word for its word sum.{more}</p>
 <div class="wtree" data-up="{up}" role="group" aria-label="{html.escape(R["root"])}: the word tree">
-<div class="wt-bar"><span class="wt-limbs" role="group" aria-label="Limbs to show"></span><button type="button" class="wt-fit" aria-pressed="false">Fit to the screen</button></div>
+<div class="wt-bar"><span class="wt-limbs" role="group" aria-label="Limbs to show"></span><button type="button" class="wt-fit" aria-pressed="false">Fit to the screen</button><button type="button" class="wt-fs" aria-pressed="false">Full screen</button></div>
 <div class="wt-box"><svg class="wt-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The word tree"></svg></div>
 <p class="wt-sum" aria-live="polite">Tap a word for its word sum.</p>
 <script type="application/json" class="wt-data">{data}</script>
@@ -277,7 +277,21 @@ JS = r"""<script>(() => {
         : (vis.length ? 'Tap a word for its word sum.' : 'Choose a prefix to grow its limb.');
     }
     const fitB = el.querySelector('.wt-fit');
-    function fit() { const f = fitB.getAttribute('aria-pressed') === 'true'; svg.style.width = f ? '100%' : svg.dataset.w + 'px'; svg.style.maxWidth = f ? svg.dataset.w + 'px' : 'none'; }
+    // full screen (5 December 2026, Dante): the tree takes the whole screen; Fit then fits it both ways. Esc leaves.
+    const fsB = el.querySelector('.wt-fs'), full = () => el.classList.contains('wt-full');
+    function fit() { const f = fitB.getAttribute('aria-pressed') === 'true';
+      svg.style.width = f ? '100%' : svg.dataset.w + 'px'; svg.style.maxWidth = f && !full() ? svg.dataset.w + 'px' : 'none';
+      svg.style.height = f && full() ? Math.max(200, box.clientHeight - 16) + 'px' : ''; }
+    function setFull(on) { if (on === full()) return;
+      el.classList.toggle('wt-full', on); document.documentElement.classList.toggle('wt-lock', on);
+      fsB.setAttribute('aria-pressed', on); fsB.textContent = on ? 'Leave full screen' : 'Full screen';
+      if (on) { fitB.dataset.was = fitB.getAttribute('aria-pressed'); fitB.setAttribute('aria-pressed', 'true'); if (el.requestFullscreen) el.requestFullscreen().catch(() => {}); }
+      else { fitB.setAttribute('aria-pressed', fitB.dataset.was || 'false'); if (document.fullscreenElement === el) document.exitFullscreen().catch(() => {}); }
+      requestAnimationFrame(fit); setTimeout(fit, 250); }
+    fsB.addEventListener('click', () => setFull(!full()));
+    document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && full()) setFull(false); else fit(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && full()) setFull(false); });
+    addEventListener('resize', () => { if (full()) fit(); });
     fitB.addEventListener('click', () => { fitB.setAttribute('aria-pressed', fitB.getAttribute('aria-pressed') !== 'true'); fit(); });
     const pick = e => { const t = e.target.closest('.wt-word'); if (!t) return; picked = picked === t.dataset.w ? null : t.dataset.w; draw(); };
     svg.addEventListener('click', pick);

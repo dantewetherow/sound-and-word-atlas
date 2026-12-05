@@ -1706,3 +1706,12 @@ html:not([data-view="student"]) .cx.treeview .mx-note, html:not([data-view="stud
 .wt-cross.hot { stroke-width: 2.4; opacity: 1; }
 .wt-ring { fill: none; stroke: var(--verb); stroke-width: 1.6; }
 .wt-hist { display: block; margin-top: 4px; color: var(--ink); }
+
+/* a word tree on the whole screen (5 December 2026) */
+.wt-fs { font: inherit; font-size: 0.88rem; border: 1px solid var(--line); border-radius: 999px; padding: 5px 13px; background: var(--card); color: var(--ink); cursor: pointer; }
+.wt-fs[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.wt-fs:focus-visible { outline: 2px solid var(--modal); outline-offset: 2px; }
+.wtree.wt-full { position: fixed; inset: 0; z-index: 900; background: var(--paper); padding: 12px 18px; display: flex; flex-direction: column; contain: none; }
+.wtree.wt-full .wt-box { flex: 1 1 auto; min-height: 0; overflow: auto; }
+.wtree.wt-full .wt-sum { font-size: 1.15rem; }
+html.wt-lock { overflow: hidden; }
