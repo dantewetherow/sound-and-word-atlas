@@ -95,6 +95,7 @@ PAGES = [
     ("roots/bheu.html", "parts", "*bheu-: to be, to grow", "A root family of being and growing: be, build, future and physics."),
     ("roots/bha.html", "parts", "*bh&amacr;-: to speak", "A root family of speaking: fable, fame, fate, infant, confess, phone and phonics."),
     ("roots/ei.html", "parts", "*ei-: to go", "A root family of going: exit, transit, initial and ambition."),
+    ("roots/kent.html", "parts", "*kent-: to prick", "A root family of pricking: centre, center, central, eccentric, concentric, concentrate and concentration."),
     ("roots/bher.html", "parts", "*bher-: to carry", "A root family of carrying: transfer, refer, offer, differ, bear, birth and metaphor."),
     ("roots/dhe.html", "parts", "*dh&emacr;-: to set, to put", "A root family of doing and making: do, deed, fact, face, perfect, effect, efficient and thesis."),
     ("roots/weid.html", "parts", "*weid-: to see", "A root family of seeing and knowing: provide, vision, view, wit, wise, idea and history."),
@@ -467,7 +468,7 @@ def write(OUT, page, header, footer, X):
     BANDS = [
         ("Actions", "Roots that name something done.", [
             ("Seeing and knowing", ["weid", "spek", "gno"]), ("Thinking", ["men", "tong"]), ("Speaking", ["bha"]), ("Going", ["ei"]), ("Taking and gathering", ["ghend", "leg"]), ("Leading and ruling", ["deuk", "reg"]),
-            ("Carrying across", ["port", "bher"]), ("Trying", ["per"]), ("Cutting and covering", ["skribh", "skei", "sker", "steg"]),
+            ("Carrying across", ["port", "bher"]), ("Trying", ["per"]), ("Cutting and covering", ["skribh", "skei", "sker", "steg"]), ("Pricking", ["kent"]),
             ("Fitting together and building", ["ar", "ster", "bheu"]), ("Measuring and increasing", ["med", "aug"]), ("Standing and setting", ["sta", "dhe"]), ("Making and doing", ["dhe"]),
             ("Being, growing and being born", ["bheu", "gene", "bher"]), ("Wishing and trusting", ["hope"])]),
         ("Things and qualities", "Roots and bases that name a thing, a person or what something is like.", [

@@ -5071,3 +5071,54 @@ EI = {
 for _R in (MEN, TONG, DEI, MANU, BHEU, BHA, EI):
     _R.setdefault("extra", [])
 ROOTS = ROOTS + [MEN, TONG, DEI, MANU, BHEU, BHA, EI]
+
+# ------------------------------------------------------------------ *kent-, to prick (8 December 2026)
+# Dante: "Can you add the word concentrate to the word families built around the PIE for concentrate, which I think is
+# related to center or centre?" No family held centre yet, so this one was made for it. The root's head and meaning, and
+# its Greek and Latin forms, were read on 8 December 2026 on the Indo-European Lexicon's page for k̑ent- (after
+# Pokorny): Greek kentein, to prick, and kentron, a sharp point, the centre of a circle; Latin centrum. Watkins's and
+# Pokorny's own entries are still to be checked.
+ROOT_PARTS.update({
+    "centre": "the middle point: Latin <i>centrum</i>, from Greek <i>k&eacute;ntron</i>, a sharp point, the fixed point of a compass",
+    "center": "the middle point: the American spelling of <i>centre</i>",
+})
+ROOT_SRC.update({k: _LEX("kent-") for k in ("centre", "center")})
+KENT = {
+    "slug": "kent", "root": "*kent-", "gloss": "to prick", "kind": "a root family",
+    "h1_s": "*kent- means &lsquo;to prick&rsquo;",
+    "lead": "A Proto-Indo-European root meaning to prick, to stab (Indo-European Lexicon, <i>k&#785;ent-</i>). Greek had <i>kente&icirc;n</i>, to prick, "
+            "and <i>k&eacute;ntron</i>, a sharp point. That was the goad that pricks an ox, and the point of a compass, which pricks the middle of the circle it draws. "
+            "Latin took <i>k&eacute;ntron</i> as <i>centrum</i>, and English has it as <b>centre</b>, spelled <b>center</b> in the United States. "
+            "To <i>concentrate</i> is to bring things together at one centre.",
+    "cite": "Forms and meanings in the headings: Indo-European Lexicon, <i>k&#785;ent-</i>.",
+    "drawn": ("concentrate", "concentrate, marked: con + centr + ate"),
+    "sources": [("Indo-European Lexicon, k&#785;ent-, to stab, to stick, after Pokorny: Greek <i>kente&omacr;</i>, <i>k&eacute;ntron</i>, <i>ekkentros</i>; Latin <i>centrum</i>; "
+                 "English centre, center, eccentric, amniocentesis", "https://lrc.la.utexas.edu/lex/master/0921")],
+    "roads": [("Greek <i>k&eacute;ntron</i>, through Latin <i>centrum</i>", "a sharp point; the centre of a circle", [("centre", "centre, center")])],
+    "clusters": [
+        {"key": "centre", "label": "centre", "spells": ["centre", "center", "centr"], "head": "the middle point",
+         "road": "Latin <i>centrum</i>, the centre of a circle, from Greek <i>k&eacute;ntron</i>, a sharp point (Indo-European Lexicon)",
+         "note": "Centre is the spelling of Britain and Canada, center of the United States. Before a vowel suffix the base is centr: the e drops, and the r stays with the t.",
+         "groups": [[("centre", ["centre"], "the middle point of something; a place for one purpose", "centre"),
+                     ("center", ["center"], "centre, in the American spelling", "center"),
+                     ("centres", ["centre", "-s"], "more than one centre", "centre"),
+                     ("central", ["centr(e)", "-al"], "in the middle; most important", "centr"),
+                     ("centralize", ["centr(e)", "-al", "-ize"], "bring under control from one centre", "centr")],
+                    [("concentric", ["con-", "centr(e)", "-ic"], "having the same centre", "centr"),
+                     ("eccentric", ["ec-", "centr(e)", "-ic"], "odd, unusual: at first, out of centre", "centr")],
+                    [("concentrate", ["con-", "centr(e)", "-ate"], "bring together at one centre; give all your attention to one thing", "centr"),
+                     ("concentrates", ["con-", "centr(e)", "-ate", "-s"], "brings together at one centre", "centr"),
+                     ("concentrated", ["con-", "centr(e)", "-at(e)", "-ed"], "brought together in one place; made stronger with the water taken out", "centr"),
+                     ("concentrating", ["con-", "centr(e)", "-at(e)", "-ing"], "giving all your attention to one thing", "centr"),
+                     ("concentration", ["con-", "centr(e)", "-at(e)", "-ion"], "close attention; how much of one thing is in a mixture", "centr")]]},
+        _OTHER([("amniocentesis", None, "a test that draws fluid with a needle: Greek <i>k&eacute;nt&emacr;sis</i>, a pricking", "")]),
+    ], "parts": PARTS, "root_parts": ROOT_PARTS,
+    "students": ["centre", "central", "concentrate", "concentration"],
+    "s_lead": "These words come from an old root that means <i>prick</i>. The point of a compass pricks the centre of a circle.",
+    "s_pair": [("centre", "The middle."), ("concentrate", "Bring together at one centre.")],
+    "s_paras": ["<b>centr + al</b>: in the middle.", "<b>con + centr + ate</b>: bring to one centre.", "<b>con + centr + at + ion</b>: close attention."],
+    "uc": "made 8 December 2026 from the Indo-European Lexicon. Watkins (2011) and Pokorny are not yet checked for this root.",
+    "label": "Root family: *kent-", "desc": "A family of pricking: the root *kent-, to prick, and centre, center, central, concentric, eccentric, concentrate and concentration.",
+    "extra": [],
+}
+ROOTS = ROOTS + [KENT]

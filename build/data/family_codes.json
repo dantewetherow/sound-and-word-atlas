@@ -706,5 +706,16 @@
 "initial": "s.i c.n + | s.i | g.ti b.a c.l ; seam 3 ; schwa 4",
 "initials": "s.i c.n + | s.i | g.ti b.a c.l + c.s ; seam 3 ; schwa 4",
 "ambition": "s.a c.m c.b + | s.i | g.ti b.o c.n ; seam 4 ; schwa 5",
-"ambitious": "s.a c.m c.b + | s.i | g.ti t.ou c.s ; seam 4 ; schwa 5"
+"ambitious": "s.a c.m c.b + | s.i | g.ti t.ou c.s ; seam 4 ; schwa 5",
+"center": "c.c s.e c.n | c.t r.er ; nudge 1>0",
+"centres": "c.c s.e c.n | c.t r.re + c.s ; nudge 1>0",
+"central": "c.c s.e c.n | c.tr + b.a c.l ; nudge 1>0 ; schwa 4",
+"centralize": "c.c s.e c.n | c.tr + b.a c.l + | l.i c.z e> ; nudge 1>0 ; schwa 4",
+"concentric": "c.c b.o c.n + | c.c s.e c.n | c.tr + s.i c.c ; nudge 4>3 ; schwa 1",
+"eccentric": "b.e c.c + | c.c s.e c.n | c.tr + s.i c.c ; nudge 3>2 ; schwa 0",
+"concentrate": "c.c s.o c.n + | c.c b.e c.n | c.tr + l.a c.t e> ; nudge 4>3 ; schwa 4",
+"concentrates": "c.c s.o c.n + | c.c b.e c.n | c.tr + l.a c.t e> + c.s ; nudge 4>3 ; schwa 4",
+"concentrated": "c.c s.o c.n + | c.c b.e c.n | c.tr + l.a | c.t + b.e c.d ; vault 9>7 ; nudge 4>3 ; schwa 4 ; schwa 9",
+"concentrating": "c.c s.o c.n + | c.c b.e c.n | c.tr + l.a | c.t + s.i k.ng ; vault 9>7 ; nudge 4>3 ; schwa 4",
+"concentration": "c.c s.o c.n + | c.c b.e c.n | c.tr + l.a | g.ti b.o c.n ; vault 8>7 ; seam 9 ; nudge 4>3 ; schwa 4 ; schwa 9"
 }
