@@ -14,7 +14,7 @@ GROUPS = [
     ("weak1", "A weak vowel in the first syllable", "ago", "The a is bare with a schwa, alone in its syllable."),
     ("long", "Weak vowels in longer words", "company", "Each weak vowel has its schwa. In company the o is marked as saying u, as in come."),
     ("suffix", "A suffix with a seam: -al, -ous, -ible", "famous", "The e of fame drops and -ous sends the vault, with the seam before it: fam(e) + ous. The ou of -ous is one weak unit."),
-    ("tisi", "ti and si before -ion", "nation", "ti is one green unit with the seam inside it: nat + ion. In vision and decision, si is green too, though it is said as in measure."),
+    ("tisi", "ti and si before -ion", "nation", "ti is one green unit with the seam inside it: nat + ion. In vision and decision, si is green too, though it is ‘zh’ said as in measure."),
     ("silent", "Units with a silent letter", "guard", "gu, sc and gh are black-bonded units, as kn is."),
     ("chk", "ch for /k/", "echo", "ch is black-bonded when it spells /k/, and green when it spells the sound of chin."),
     ("ough", "ough and augh", "thought", "ough and augh are each one vowel unit, with no mark for which sound it is. In thorough the first o is marked as saying u."),

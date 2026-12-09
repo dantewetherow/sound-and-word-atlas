@@ -1587,7 +1587,7 @@ def one_deck():
 
     D.slide("Say it", f"""<h2 class="head">Say this word</h2>
 <div class="pair">{word("one", 150)}</div>
-<p class="q" data-s="1">It starts with a <b>w</b> sound.</p>
+<p class="q" data-s="1">It starts with &lsquo;w&rsquo; said as in <b>wet</b>.</p>
 <p class="lede" data-s="2">Look at the spelling. There is no w.</p>
 <p class="lede" data-s="3">Here the o does not spell its name.</p>""",
             "<i>One</i> can&rsquo;t be sounded out. Ask what the class would write if they had only heard it: <i>wun</i>. "
@@ -1601,7 +1601,7 @@ def one_deck():
 
     D.slide("The same spelling and sound", f"""<h2 class="head">The same spelling, the same sound</h2>
 <div class="fam">{rows([("stone", "not in the family"), ("cone", "not in the family"), ("lone", "in the family"), ("alone", "in the family")])}</div>
-<p class="q" data-s="5">Long ago, <b>one</b> was said like these: long o, then n.</p>
+<p class="q" data-s="5">Long ago, <b>one</b> had &lsquo;o&rsquo; said as in stone.</p>
 <p class="lede" data-s="6">Stone and cone are here for the sound. They do not mean one.</p>""",
             "<i>Stone</i> and <i>cone</i> are spelling and sound matches only. Watkins (2011) does not list them under <i>oi-no-</i>: "
             "it sends <i>stone</i> to <i>stei-</i> and has <i>cone</i>, with a &ldquo;possibly&rdquo;, under <i>k&omacr;-</i>, to sharpen. "
@@ -1609,11 +1609,11 @@ def one_deck():
             "<i>alone</i>, <i>lone</i> and <i>atone</i> kept it.", steps=6)
 
     D.slide("The sound changed", f"""<h2 class="head">Then the sound changed</h2>
-<p class="lede" data-s="1">Some people began to put a w sound in front.</p>
+<p class="lede" data-s="1">Some people began to put &lsquo;w&rsquo; said as in wet in front.</p>
 <p class="lede" data-s="2">For a long time, people said it both ways.</p>
 <p class="q" data-s="3">The w way stayed. The spelling did not change.</p>
 <div class="pair" data-s="4">{word("one", 110)}{word("won", 110)}</div>
-<p class="lede" data-s="5">Now <b>one</b> sounds the same as <b>won</b>. They are still two words.</p>
+<p class="lede" data-s="5">Now <b>one</b> is said as <b>won</b> is. They are still two words.</p>
 <p class="lede" data-s="6">one: the number 1. &nbsp; won: She won the race.</p>""",
             "Only the sound of <i>one</i> changed. The word did not turn into <i>won</i>, which is the past of <i>win</i> and has its own spelling. "
             "Upward and Davidson (2011, p. 187): a w was added to <i>one</i> and <i>once</i> in popular speech in late Middle English. "
@@ -1638,14 +1638,14 @@ def one_deck():
 <div class="pair">{word("once", 130)}</div>
 <p class="q" data-s="1">once: <b>one</b> time</p>
 <p class="lede" data-s="2">twice: two times</p>
-<p class="lede" data-s="3">The <b class="r">ce</b> at the end spells the s sound in both.</p>""",
+<p class="lede" data-s="3">Both end in &lsquo;s&rsquo; said as in sun, spelled c-e.</p>""",
             "Upward and Davidson (2011, p. 55): <i>once</i> was <i>ones</i> and <i>twice</i> was <i>twies</i>. "
             "They were respelled with -ce to show that the last sound is /s/. <i>Once</i> has the same w sound as <i>one</i>.", steps=3)
 
     D.slide("None", f"""<h2 class="head">Not one</h2>
 <div class="pair">{word("none", 130)}</div>
 <p class="q" data-s="1">none: <b>not one</b></p>
-<p class="lede" data-s="2">None has the vowel sound of one.</p>
+<p class="lede" data-s="2">Its o is &lsquo;u&rsquo; said as in sun.</p>
 <p class="lede" data-s="3">There were ten plums. Now there are none.</p>""",
             "Watkins (2011) lists <i>none</i> under <i>oi-no-</i>, one, and under <i>ne</i>, not. The site has it on "
             "<a href=\"../roots/ne.html\">*ne</a> too. It keeps the vowel of <i>one</i> without the w.", steps=3)
@@ -1655,7 +1655,7 @@ def one_deck():
 <p class="lede" data-s="3"><b>a</b> comes from the same word: a pear, one pear.</p>
 <p class="q" data-s="4">some + one &rarr; someone &nbsp; any + one &rarr; anyone</p>""",
             "Watkins (2011), <i>oi-no-</i>: <i>a</i>, <i>an</i>, <i>one</i> and <i>once</i> are all from Old English <i>&amacr;n</i>, one. "
-            "<i>Any</i> is from Old English <i>&aelig;nig</i>. Its a spells a short e sound.", steps=4)
+            "<i>Any</i> is from Old English <i>&aelig;nig</i>. Its a spells &lsquo;e&rsquo; said as in <i>bed</i>.", steps=4)
 
     D.slide("Uni", f"""<h2 class="head">Latin had the word too: <b class="r">uni</b></h2>
 <div class="fam ladder">{rows([("uniform", "uni + form: one form for all"), ("unicorn", "a horse in stories, with one horn"), ("union", "many joined as one")])}</div>

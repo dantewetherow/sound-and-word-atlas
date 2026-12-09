@@ -3585,10 +3585,10 @@ KWO = {
          ["The asking words of this family pair up with the pointing words of <a href=\"to.html\">*to-</a>. Where goes with there, when with then, what with that. "
           "Watkins (2011) gives the Germanic forms of each pair side by side. Ask with wh, answer with th. The pairing is ours."],
          [("where", ""), ("there", "")]),
-        ("who", "Who, whose and whom: wh said as h",
-         ["In <i>who</i>, <i>whose</i> and <i>whom</i> the wh is said as h, and in <i>how</i> no w is written at all. "
+        ("who", "Who, whose and whom: w-h for &lsquo;h&rsquo; said as in hat",
+         ["In <i>who</i>, <i>whose</i> and <i>whom</i> w-h spells &lsquo;h&rsquo; said as in <i>hat</i>, and in <i>how</i> no w is written at all. "
           "Old English had <i>hw&amacr;</i> and <i>h&umacr;</i> (Watkins 2011). The spelling keeps the family together: every asking word but one starts with wh."],
-         [("who", "wh said as h"), ("how", "")]),
+         [("who", "w-h for &lsquo;h&rsquo; said as in hat"), ("how", "")]),
     ],
     "students": ["who", "what", "why", "when", "where", "how"],
     "s_lead": "These words ask. Most of them start with <b>wh</b>.",
@@ -3616,7 +3616,7 @@ OINO_ROADS = [
 OINO_CLUSTERS = [
     {"key": "one", "label": "one, an", "spells": ["one", "on", "an"], "head": "one",
      "road": "Old English <i>&amacr;n</i>, one (Watkins 2011)",
-     "note": "<i>One</i> and <i>once</i> are spelled with o and said with a w sound that has no letter. In <i>alone</i> and <i>lone</i> the o spells its name. "
+     "note": "<i>One</i> and <i>once</i> start with &lsquo;w&rsquo; said as in <i>wet</i>, and no letter spells it. In <i>alone</i> and <i>lone</i> the o spells its name. "
              "<i>A</i> and <i>an</i> are the same Old English word, one.",
      "groups": [
          [("one", ["one"], "the number 1; a single thing"),
@@ -3632,7 +3632,7 @@ OINO_CLUSTERS = [
      ]},
     {"key": "any", "label": "any", "spells": ["any"], "head": "any one",
      "road": "Old English <i>&aelig;nig</i>, one, anyone (Watkins 2011)",
-     "note": "<i>Any</i> was first one, anyone. Its a is said like a short e.",
+     "note": "<i>Any</i> was first one, anyone. Its a spells &lsquo;e&rsquo; said as in <i>bed</i>.",
      "groups": [
          [("any", ["any"], "one or some, no matter which"),
           ("anybody", ["any", "body"], "any person"),
@@ -3681,12 +3681,12 @@ OINO = {
             "<i>unity</i> and <i>uniform</i>, and Latin <i>uncia</i>, a twelfth, gives both <i>inch</i> and <i>ounce</i>.",
     "watkins": "oi-no-",
     "cite": "Forms and meanings in the headings: Watkins 2011, <i>oi-no-</i>.",
-    "drawn": ("one", "one: a w sound with no letter, and o said as u"),
+    "drawn": ("one", "one: &lsquo;w&rsquo; said as in wet with no letter, and o for &lsquo;u&rsquo; said as in sun"),
     "sources": [WSRC("oi-no-")],
     "roads": OINO_ROADS, "clusters": OINO_CLUSTERS, "parts": PARTS, "root_parts": ROOT_PARTS,
     "extra": [
         ("one", "One and once: a spelling to learn, a family to see",
-         ["<i>One</i> and <i>once</i> can&rsquo;t be sounded out: the w sound has no letter, and the o is said like a short u. "
+         ["<i>One</i> and <i>once</i> can&rsquo;t be sounded out: &lsquo;w&rsquo; said as in <i>wet</i> has no letter, and the o spells &lsquo;u&rsquo; said as in <i>sun</i>. "
           "The spelling keeps the family visible: <i>one</i>, <i>once</i>, <i>alone</i>, <i>lone</i>, <i>none</i>, <i>atone</i>. "
           "Watkins (2011) lists every one of them under Old English <i>&amacr;n</i>, one. In <i>alone</i>, <i>lone</i> and <i>atone</i> the o spells its name, as the silent e would lead a reader to expect."],
          [("one", ""), ("once", ""), ("alone", "")]),
