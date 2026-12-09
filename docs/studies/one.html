@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>One: a word study</title>
+<meta name="description" content="A word study for learners: a word you can&amp;rsquo;t sound out, and its family, built a piece at a time.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#ede5d3;--panel:#f4eddd;--line:#dacdb5;--ink:#2b2b2b;--soft:#6b6256;--subject:#3a7d44;--verb:#b5402f;--modal:#3f6488;
+  --serif:"Fraunces",Georgia,serif;--sans:"Lexend",system-ui,sans-serif;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#1d1b18;--panel:#26231f;--line:#3b362f;--ink:#ece5d8;--soft:#a89e8f;--subject:#7dbb87;--verb:#e2836e;--modal:#95b6db;}}
+:root[data-theme="dark"]{--paper:#1d1b18;--panel:#26231f;--line:#3b362f;--ink:#ece5d8;--soft:#a89e8f;--subject:#7dbb87;--verb:#e2836e;--modal:#95b6db;}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased}
+#viewport{position:relative;width:100%;height:100%;overflow:hidden}
+#stage{position:absolute;top:0;left:0;width:1600px;height:900px;transform-origin:0 0;background:var(--paper)}
+.slide{position:absolute;inset:0;padding:84px 132px 110px;display:flex;flex-direction:column;visibility:hidden}
+.slide.on{visibility:visible}
+.slide.mid{justify-content:center}
+.num{position:absolute;left:132px;bottom:34px;font-size:20px;color:var(--soft);font-variant-numeric:tabular-nums}
+.progress{position:absolute;left:0;bottom:0;height:4px;background:var(--soft);opacity:.28;transition:width .35s ease}
+.kicker{font-size:24px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:0 0 18px}
+.display{font-family:var(--serif);font-weight:600;font-size:132px;line-height:1;letter-spacing:-.018em;margin:0}
+.subtitle{font-family:var(--serif);font-style:italic;font-size:48px;margin:18px 0 0}
+.head{font-family:var(--serif);font-weight:500;font-size:68px;line-height:1.1;letter-spacing:-.012em;margin:0 0 34px}
+.head i,.q i,.lede i{font-family:var(--serif);font-style:italic}
+.lede{font-size:38px;line-height:1.35;color:var(--soft);margin:22px 0 0;max-width:1250px}
+.q{font-family:var(--serif);font-style:italic;font-size:52px;line-height:1.2;margin:34px 0 0;max-width:1300px}
+.q.end{font-size:46px;margin-top:30px;padding-top:24px;border-top:1.5px solid var(--line);font-style:normal}
+.q b{color:var(--verb);font-weight:600}
+.r{color:var(--verb)}
+.pair{display:flex;align-items:flex-end;gap:60px;margin-top:56px;flex-wrap:wrap}
+.stack{display:grid;gap:26px;margin:6px 0 0}
+.mw{display:block;width:auto;max-width:100%}
+.tw{font-family:var(--sans);line-height:1;display:block}
+.typed{font-size:96px;line-height:1.1;letter-spacing:.01em;margin:0}
+.same{color:var(--modal)}
+.diff{color:var(--verb);text-decoration:underline;text-decoration-thickness:6px;text-underline-offset:14px}
+.felt{display:grid;grid-template-columns:repeat(2,1fr);gap:26px 70px;margin:4px 0 0}
+.felt > div{display:flex;align-items:baseline;gap:22px;border-bottom:1.5px solid var(--line);padding-bottom:16px}
+.felt .w{font-size:64px;line-height:1}
+.felt .w b{color:var(--verb);font-weight:500}
+.felt .g{font-family:var(--serif);font-style:italic;font-size:36px;color:var(--soft)}
+.fam{display:grid;grid-template-columns:repeat(2,1fr);gap:26px 70px}
+.wrow{display:flex;flex-wrap:wrap;gap:18px 44px;align-items:flex-end;margin-top:20px}
+.wrow.dim{opacity:.5}
+.wrow .aside{font-family:var(--serif);font-style:italic;font-size:34px;color:var(--soft);margin:0 0 12px}
+.wrow .aside.old{font-family:var(--sans);font-style:normal;font-size:64px;color:var(--ink);margin:0 0 4px}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:40px 80px;margin-top:10px}
+.cols2 .lede{margin-top:0}
+.sorted{display:grid;gap:8px;margin-top:6px}
+.sorted > div{display:flex;align-items:flex-end;gap:30px}
+.sorted > div > b{font-size:40px;min-width:120px;color:var(--verb)}
+.sorted .wrow{margin-top:0}
+.fam > div{display:flex;align-items:flex-end;gap:28px}
+.fam .g{font-family:var(--serif);font-style:italic;font-size:34px;color:var(--soft);padding-bottom:12px}
+.ishas{display:grid;grid-template-columns:1fr 1fr;gap:10px 80px;margin-top:4px}
+.ishas h3{margin:0 0 8px;font-family:var(--sans);font-weight:400;font-size:28px;color:var(--soft);border-bottom:1.5px solid var(--line);padding-bottom:10px}
+.ishas h3 b{color:var(--verb);font-weight:500}
+.ishas p{margin:0;font-size:50px;line-height:1.25}
+.ishas p b{color:var(--verb);font-weight:inherit}
+.ishas.tight p{font-size:38px;line-height:1.15}
+.tri{grid-template-columns:repeat(3,1fr);gap:10px 50px}
+.tri p{font-size:46px}
+.ladder{grid-template-columns:1fr;gap:22px}
+.edgrid{gap:4px 50px}
+/* the cognate on a slide (25 November 2026) */
+.cog-slide .cog{display:grid;gap:12px;margin:0 0 14px}
+.cog-slide .cog-row{display:grid;grid-template-columns:240px repeat(4,auto) 1fr;align-items:center;gap:0 14px;justify-content:start}
+.cog-slide .cog-lab{font-size:30px;color:var(--soft)}
+.cog-slide .cg{display:inline-block;text-align:center;font-size:62px;line-height:1.1;padding:4px 20px;border:3px solid var(--kc);border-radius:14px;color:var(--kc)}
+.cog-slide .cg-pre{--kc:var(--modal)} .cog-slide .cg-base{--kc:var(--ink)} .cog-slide .cg-suf{--kc:var(--verb)} .cog-slide .cg-end{--kc:var(--soft);border-style:dashed}
+.cog-slide .cg-none{border-color:transparent}
+.cog-slide .cog-say{font-size:30px;color:var(--soft);padding-left:18px}
+.cog-slide .cog-say i{display:block;font-size:26px}
+.cog-slide .cog-g{font-size:24px;color:var(--soft);text-align:center;line-height:1.2;max-width:9em}
+.edgrid > div{min-height:96px}
+/* one word turning into the next (grow): stacked in one cell; a later word fading in fades the earlier ones out */
+.ovr{display:none}   /* weak and borrowed sounds stay hidden in the decks too, while they are checked (23 November 2026) */
+.grow{display:grid;justify-items:start;margin-top:6px}
+.grow > *{grid-area:1/1;transition:opacity .5s ease}
+.grow > .gw:has(~ .in),.grow > .gc:has(~ .in){opacity:0}
+.gcaps{margin-top:18px}
+.gcaps .gc{font-family:var(--serif);font-style:italic;font-size:42px;color:var(--soft)}
+.gcaps .gc b{font-style:normal;color:var(--verb);font-weight:500}
+.cloud{display:flex;flex-wrap:wrap;gap:26px 56px;font-size:60px;line-height:1.1;max-width:1300px;margin-top:6px}
+.cloud span:nth-child(3n+2){transform:translateY(18px)}
+.duo{display:flex;gap:120px;align-items:flex-end;margin-top:40px}
+.duo figure{margin:0;display:grid;justify-items:start;gap:14px}
+.duo figcaption{font-family:var(--serif);font-style:italic;font-size:38px;color:var(--soft)}
+.matrix{display:flex;align-items:center;gap:0;margin:10px 0 0;font-family:var(--sans)}
+.matrix .mbox{border:3px solid var(--ink);padding:12px 26px;display:grid;gap:0;font-size:31px;line-height:1.12;background:var(--panel)}
+.matrix .mbase{font-size:80px;line-height:1;font-family:var(--serif);color:var(--verb);padding:20px 40px;border-width:4px;margin:0 -3px}
+.matrix .mcols{display:flex;border:3px solid var(--ink);background:var(--panel)}
+.matrix .mcols .mbox{border:0;border-left:3px solid var(--line)}
+.matrix .mcols .mbox:first-child{border-left:0}
+.paths{display:flex;gap:40px;flex-wrap:wrap;margin-top:18px;font-size:30px;color:var(--soft)}
+.paths b{color:var(--ink);font-weight:500}
+.fork{display:grid;grid-template-columns:1fr 1fr;gap:0 90px;margin:0 60px}
+.fork .top{grid-column:1/-1;text-align:center;padding-bottom:14px;margin-bottom:16px;border-bottom:4px solid var(--line)}
+.fork .lw{font-family:var(--serif);font-size:84px;line-height:1}
+.fork .lw b{color:var(--verb);font-weight:inherit}
+.fork .g{display:block;font-family:var(--serif);font-style:italic;font-size:34px;color:var(--soft);margin-top:4px}
+.fork .g b{font-style:normal;color:var(--verb);font-weight:inherit}
+.fork h3{font-family:var(--serif);font-weight:500;font-size:40px;margin:0 0 8px}
+.fork h3 small{font-family:var(--serif);font-size:36px;color:var(--soft);font-weight:400;margin-left:14px}
+.fork p{font-family:var(--serif);font-size:44px;line-height:1.05;margin:0 0 12px;padding-left:34px;position:relative}
+.fork p::before{content:"↓";position:absolute;left:0;top:2px;font-size:30px;color:var(--soft)}
+.fork p small{display:block;font-family:var(--sans);font-size:23px;color:var(--soft);margin-top:4px}
+.roads3{display:grid;grid-template-columns:repeat(3,1fr);gap:0 46px;margin-top:4px}
+.roads3 > div{border-top:4px solid var(--line);padding-top:16px;display:grid;gap:12px;align-content:start}
+.roads3 h3{font-family:var(--serif);font-weight:500;font-size:46px;margin:0 0 4px}
+.roads3 h3 small{display:block;font-family:var(--sans);font-size:22px;color:var(--soft);font-weight:400;margin-top:4px}
+.roads3 .tw2{font-size:44px;line-height:1.1}
+.roads3 .tw2 b{color:var(--verb);font-weight:500}
+.chain{display:grid;gap:22px;margin-top:6px}
+.chain p{margin:0;font-size:72px;line-height:1}
+.chain p small{font-family:var(--serif);font-style:italic;font-size:36px;color:var(--soft);margin-left:24px}
+.fam6{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 50px;align-items:end;margin-top:10px}
+.syl{display:flex;gap:16px;font-size:96px;line-height:1.1;margin:0 0 10px}
+.syl span{color:var(--soft)}
+.syl .hit{color:var(--verb);font-weight:500}
+.syl .dot{color:var(--line)}
+.blanks{list-style:none;margin:0;padding:0;display:grid;gap:34px;font-size:52px}
+.blanks .gap{display:inline-block;min-width:330px;border-bottom:3px solid var(--soft);text-align:center;margin:0 10px}
+.blanks .ans{font-family:var(--serif);font-style:italic;color:var(--verb)}
+/* parts joining: the tiles, what each means, then they close up, then the word */
+.pieces{display:flex;align-items:flex-start;gap:26px;padding-bottom:72px;transition:gap .6s ease}
+.pc{position:relative;display:block}
+.pc b{display:inline-block;font-weight:500;font-size:110px;line-height:1;padding:10px 26px 18px;border:2px solid var(--line);border-radius:22px;background:var(--panel);transition:border-color .6s ease,background .6s ease,padding .6s ease,border-radius .6s ease}
+.pc em{position:absolute;top:calc(100% + 16px);left:-240px;right:-240px;text-align:center;white-space:nowrap;font-family:var(--serif);font-size:36px;color:var(--soft)}
+.trig.in ~ .pieces .pc em{opacity:0}   /* the parts have joined: their meanings come back in the line read from the end */
+.plus{font-size:80px;line-height:1;color:var(--soft);padding-top:20px;max-width:80px;overflow:hidden;transition:max-width .6s ease,opacity .4s ease}
+.trig{display:none}
+.trig.in ~ .pieces{gap:0}
+.trig.in ~ .pieces .plus{max-width:0;opacity:0}
+.xx{display:inline-block;max-width:1.2em;overflow:hidden;vertical-align:bottom;color:var(--verb);transition:max-width .7s ease .2s,opacity .5s ease .2s}
+.trig.in ~ .pieces .xx{max-width:0;opacity:0}
+.trig.in ~ .pieces .pc b{border-color:transparent;background:transparent;padding-left:0;padding-right:0}
+.joined{margin-top:26px}
+/* the teacher's notes: a strip along the bottom, hidden until N or the Notes button */
+.tnote{position:absolute;left:132px;right:132px;bottom:76px;font-size:22px;line-height:1.45;color:var(--soft);border-top:1.5px solid var(--line);padding-top:14px;display:none}
+.tnote i{font-family:var(--serif)}
+.tnote a{color:var(--modal)}
+body.notes .tnote{display:block}
+body.notes .slide{padding-bottom:230px}
+/* builds: a click brings the next part in */
+[data-s]{opacity:0;transition:opacity .45s ease,transform .45s ease;transform:translateY(10px)}
+[data-s].in{opacity:1;transform:none}
+.trig[data-s]{opacity:1;transform:none}
+svg [data-s]{transform:none}
+@media (prefers-reduced-motion: reduce){[data-s],.pieces,.plus,.pc b{transition:none}}
+#controls{position:fixed;right:18px;bottom:16px;display:flex;gap:8px;opacity:0;transition:opacity .3s ease}
+body.awake #controls,#controls:focus-within{opacity:1}
+#controls a,#controls button{font:inherit;font-size:22px;min-width:44px;height:44px;padding:0 10px;display:grid;place-items:center;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);text-decoration:none;cursor:pointer}
+#controls #notes{font-size:17px}
+#controls button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+#controls a:focus-visible,#controls button:focus-visible{outline:3px solid var(--modal);outline-offset:3px}
+</style>
+</head>
+<body data-slug="one">
+<div id="viewport"><div id="stage">
+<section class="slide mid" aria-label="Title">
+<p class="kicker">A word study &middot; a family</p>
+<h1 class="display">One</h1>
+<p class="subtitle">a word you can&rsquo;t sound out, and its family</p>
+<div class="pair"><svg class="mw" viewBox="0 0 261 248" style="height:120px" role="img" aria-label="one, marked"><circle cx="197.5" cy="118.0" r="37.0" fill="none" stroke="var(--soft)" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="1.2 7.8"/><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--verb)">o</text><text x="130.5" y="144.0" fill="var(--ink)">n</text><text x="197.5" y="144.0" fill="var(--verb)">e</text></g><circle cx="50.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="76.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="76.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M39.8 229.0 Q90.5 249.0 141.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg><svg class="mw" viewBox="0 0 395 248" style="height:120px" role="img" aria-label="alone, marked"><circle cx="331.5" cy="118.0" r="37.0" fill="none" stroke="var(--soft)" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="1.2 7.8"/><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--verb)">a</text><text x="130.5" y="144.0" fill="var(--ink)">l</text><text x="197.5" y="144.0" fill="var(--verb)">o</text><text x="264.5" y="144.0" fill="var(--ink)">n</text><text x="331.5" y="144.0" fill="var(--verb)">e</text></g><line x1="169.6" y1="53.0" x2="225.4" y2="53.0" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><path d="M331.5 81.0 C327.5 4.0 243.5 4.0 202.5 32.0" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round"/><path d="M214.4 30.8 L202.5 32.0 L208.0 21.3" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="264.5" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M42.8 229.0 Q63.5 249.0 84.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/><path d="M119.8 229.0 Q197.5 249.0 275.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg></div>
+<aside class="tnote" aria-label="Teacher&rsquo;s note">A word study for learners. Click, tap, or press the right arrow for each next piece; N shows and hides these notes. The page for teachers is <a href="../roots/oino.html">*oi-no-</a>, with every word in the family and its sources.</aside>
+</section>
+<section class="slide " aria-label="Say it" data-max="3">
+<h2 class="head">Say this word</h2>
+<div class="pair"><svg class="mw" viewBox="0 0 261 248" style="height:150px" role="img" aria-label="one, marked"><circle cx="197.5" cy="118.0" r="37.0" fill="none" stroke="var(--soft)" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="1.2 7.8"/><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--verb)">o</text><text x="130.5" y="144.0" fill="var(--ink)">n</text><text x="197.5" y="144.0" fill="var(--verb)">e</text></g><circle cx="50.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="76.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="76.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M39.8 229.0 Q90.5 249.0 141.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg></div>
+<p class="q" data-s="1">It starts with a <b>w</b> sound.</p>
+<p class="lede" data-s="2">Look at the spelling. There is no w.</p>
+<p class="lede" data-s="3">Here the o does not spell its name.</p>
+<aside class="tnote" aria-label="Teacher&rsquo;s note"><i>One</i> can&rsquo;t be sounded out. Ask what the class would write if they had only heard it: <i>wun</i>. The next slides show where the spelling comes from.</aside>
+</section>
+<section class="slide " aria-label="One inside other words" data-max="5">
+<h2 class="head">Find <b class="r">one</b> in each word</h2>
+<div class="fam"><div data-s="1"><svg class="mw" viewBox="0 0 395 248" style="height:104px" role="img" aria-label="alone, marked"><circle cx="331.5" cy="118.0" r="37.0" fill="none" stroke="var(--soft)" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="1.2 7.8"/><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--verb)">a</text><text x="130.5" y="144.0" fill="var(--ink)">l</text><text x="197.5" y="144.0" fill="var(--verb)">o</text><text x="264.5" y="144.0" fill="var(--ink)">n</text><text x="331.5" y="144.0" fill="var(--verb)">e</text></g><line x1="169.6" y1="53.0" x2="225.4" y2="53.0" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><path d="M331.5 81.0 C327.5 4.0 243.5 4.0 202.5 32.0" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round"/><path d="M214.4 30.8 L202.5 32.0 L208.0 21.3" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="264.5" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M42.8 229.0 Q63.5 249.0 84.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/><path d="M119.8 229.0 Q197.5 249.0 275.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg><span class="g">by yourself</span></div><div data-s="2"><svg class="mw" viewBox="0 0 328 248" style="height:104px" role="img" aria-label="lone, marked"><circle cx="264.5" cy="118.0" r="37.0" fill="none" stroke="var(--soft)" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="1.2 7.8"/><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--ink)">l</text><text x="130.5" y="144.0" fill="var(--verb)">o</text><text x="197.5" y="144.0" fill="var(--ink)">n</text><text x="264.5" y="144.0" fill="var(--verb)">e</text></g><line x1="102.6" y1="53.0" x2="158.4" y2="53.0" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><path d="M264.5 81.0 C260.5 4.0 176.5 4.0 135.5 32.0" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round"/><path d="M147.4 30.8 L135.5 32.0 L141.0 21.3" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M52.8 229.0 Q130.5 249.0 208.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg><span class="g">the single one</span></div><div data-s="3"><svg class="mw" viewBox="0 0 328 248" style="height:104px" role="img" aria-label="only, marked"><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--verb)">o</text><text x="130.5" y="144.0" fill="var(--ink)">n</text><text x="197.5" y="144.0" fill="var(--ink)">l</text><text x="264.5" y="144.0" fill="var(--verb)">y</text></g><line x1="35.6" y1="53.0" x2="91.4" y2="53.0" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="264.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="264.5" cy="200.0" r="7.2" fill="var(--verb)"/><path d="M52.8 229.0 Q97.0 249.0 141.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/><path d="M186.8 229.0 Q231.0 249.0 275.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg><span class="g">just this one</span></div><div data-s="4"><svg class="mw" viewBox="0 0 395 248" style="height:104px" role="img" aria-label="atone, marked"><circle cx="331.5" cy="118.0" r="37.0" fill="none" stroke="var(--soft)" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="1.2 7.8"/><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--verb)">a</text><text x="130.5" y="144.0" fill="var(--ink)">t</text><text x="197.5" y="144.0" fill="var(--verb)">o</text><text x="264.5" y="144.0" fill="var(--ink)">n</text><text x="331.5" y="144.0" fill="var(--verb)">e</text></g><line x1="169.6" y1="53.0" x2="225.4" y2="53.0" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><path d="M331.5 81.0 C327.5 4.0 243.5 4.0 202.5 32.0" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round"/><path d="M214.4 30.8 L202.5 32.0 L208.0 21.3" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="264.5" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M42.8 229.0 Q63.5 249.0 84.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/><path d="M119.8 229.0 Q197.5 249.0 275.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg><span class="g">make up for a wrong</span></div></div>
+<p class="q" data-s="5">In these words the o spells its name.</p>
+<aside class="tnote" aria-label="Teacher&rsquo;s note">Say each word and listen for the o. <i>Only</i> has o and n without the e. Upward and Davidson (2011, p. 187): the expected pronunciation of <i>one</i> is the one heard in <i>alone</i> and <i>atone</i>.</aside>
+</section>
+<section class="slide " aria-label="It rhymed with stone" data-max="5">
+<h2 class="head">o, n, e</h2>
+<div class="fam"><div data-s="1"><svg class="mw" viewBox="0 0 395 248" style="height:104px" role="img" aria-label="stone, marked"><circle cx="331.5" cy="118.0" r="37.0" fill="none" stroke="var(--soft)" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="1.2 7.8"/><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--ink)">s</text><text x="130.5" y="144.0" fill="var(--ink)">t</text><text x="197.5" y="144.0" fill="var(--verb)">o</text><text x="264.5" y="144.0" fill="var(--ink)">n</text><text x="331.5" y="144.0" fill="var(--verb)">e</text></g><line x1="169.6" y1="53.0" x2="225.4" y2="53.0" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><path d="M331.5 81.0 C327.5 4.0 243.5 4.0 202.5 32.0" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round"/><path d="M214.4 30.8 L202.5 32.0 L208.0 21.3" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="264.5" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M52.8 229.0 Q164.0 249.0 275.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg><span class="g"></span></div><div data-s="2"><svg class="mw" viewBox="0 0 328 248" style="height:104px" role="img" aria-label="cone, marked"><circle cx="264.5" cy="118.0" r="37.0" fill="none" stroke="var(--soft)" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="1.2 7.8"/><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--ink)">c</text><text x="130.5" y="144.0" fill="var(--verb)">o</text><text x="197.5" y="144.0" fill="var(--ink)">n</text><text x="264.5" y="144.0" fill="var(--verb)">e</text></g><line x1="102.6" y1="53.0" x2="158.4" y2="53.0" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><path d="M264.5 81.0 C260.5 4.0 176.5 4.0 135.5 32.0" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round"/><path d="M147.4 30.8 L135.5 32.0 L141.0 21.3" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M52.8 229.0 Q130.5 249.0 208.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg><span class="g"></span></div><div data-s="3"><svg class="mw" viewBox="0 0 328 248" style="height:104px" role="img" aria-label="lone, marked"><circle cx="264.5" cy="118.0" r="37.0" fill="none" stroke="var(--soft)" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="1.2 7.8"/><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--ink)">l</text><text x="130.5" y="144.0" fill="var(--verb)">o</text><text x="197.5" y="144.0" fill="var(--ink)">n</text><text x="264.5" y="144.0" fill="var(--verb)">e</text></g><line x1="102.6" y1="53.0" x2="158.4" y2="53.0" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><path d="M264.5 81.0 C260.5 4.0 176.5 4.0 135.5 32.0" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round"/><path d="M147.4 30.8 L135.5 32.0 L141.0 21.3" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M52.8 229.0 Q130.5 249.0 208.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg><span class="g"></span></div><div data-s="4"><svg class="mw" viewBox="0 0 395 248" style="height:104px" role="img" aria-label="alone, marked"><circle cx="331.5" cy="118.0" r="37.0" fill="none" stroke="var(--soft)" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="1.2 7.8"/><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--verb)">a</text><text x="130.5" y="144.0" fill="var(--ink)">l</text><text x="197.5" y="144.0" fill="var(--verb)">o</text><text x="264.5" y="144.0" fill="var(--ink)">n</text><text x="331.5" y="144.0" fill="var(--verb)">e</text></g><line x1="169.6" y1="53.0" x2="225.4" y2="53.0" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><path d="M331.5 81.0 C327.5 4.0 243.5 4.0 202.5 32.0" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round"/><path d="M214.4 30.8 L202.5 32.0 L208.0 21.3" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="264.5" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M42.8 229.0 Q63.5 249.0 84.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/><path d="M119.8 229.0 Q197.5 249.0 275.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg><span class="g"></span></div></div>
+<p class="q" data-s="5">Long ago, <b>one</b> was said like these: long o, then n.</p>
+<aside class="tnote" aria-label="Teacher&rsquo;s note">Read the four words, then say <i>one</i> with the long o of <i>stone</i>. That is the older pronunciation, and <i>alone</i>, <i>lone</i> and <i>atone</i> kept it.</aside>
+</section>
+<section class="slide " aria-label="The sound changed" data-max="4">
+<h2 class="head">Then the sound changed</h2>
+<p class="lede" data-s="1">Some people began to put a w sound in front.</p>
+<p class="lede" data-s="2">For a long time, people said it both ways.</p>
+<p class="q" data-s="3">The new way won. The spelling stayed the same.</p>
+<div class="pair" data-s="4"><svg class="mw" viewBox="0 0 261 248" style="height:110px" role="img" aria-label="one, marked"><circle cx="197.5" cy="118.0" r="37.0" fill="none" stroke="var(--soft)" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="1.2 7.8"/><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--verb)">o</text><text x="130.5" y="144.0" fill="var(--ink)">n</text><text x="197.5" y="144.0" fill="var(--verb)">e</text></g><circle cx="50.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="76.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="76.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M39.8 229.0 Q90.5 249.0 141.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg><svg class="mw" viewBox="0 0 328 248" style="height:110px" role="img" aria-label="once, marked"><circle cx="264.5" cy="118.0" r="37.0" fill="none" stroke="var(--soft)" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="1.2 7.8"/><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--verb)">o</text><text x="130.5" y="144.0" fill="var(--ink)">n</text><text x="197.5" y="144.0" fill="var(--ink)">c</text><text x="264.5" y="144.0" fill="var(--verb)">e</text></g><path d="M257.5 161.0 Q231.5 189.0 205.5 161.0" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round"/><path d="M208.2 171.7 L205.5 161.0 L215.9 164.5" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="76.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="76.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M39.8 229.0 Q124.0 249.0 208.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg></div>
+<aside class="tnote" aria-label="Teacher&rsquo;s note">Upward and Davidson (2011, p. 187): a w was added to <i>one</i> and <i>once</i> in popular speech in late Middle English. Both forms were in use in early modern English, and the w forms became regular in the 17th century. In 1685 the schoolmaster Christopher Cooper still called the w pronunciation &ldquo;barbarous&rdquo;.</aside>
+</section>
+<section class="slide " aria-label="Alone, lone, lonely" data-max="4">
+<h2 class="head">Words built on <b class="r">one</b></h2>
+<div class="fam ladder"><div data-s="1"><svg class="mw" viewBox="0 0 395 248" style="height:104px" role="img" aria-label="alone, marked"><circle cx="331.5" cy="118.0" r="37.0" fill="none" stroke="var(--soft)" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="1.2 7.8"/><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--verb)">a</text><text x="130.5" y="144.0" fill="var(--ink)">l</text><text x="197.5" y="144.0" fill="var(--verb)">o</text><text x="264.5" y="144.0" fill="var(--ink)">n</text><text x="331.5" y="144.0" fill="var(--verb)">e</text></g><line x1="169.6" y1="53.0" x2="225.4" y2="53.0" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><path d="M331.5 81.0 C327.5 4.0 243.5 4.0 202.5 32.0" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round"/><path d="M214.4 30.8 L202.5 32.0 L208.0 21.3" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="264.5" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M42.8 229.0 Q63.5 249.0 84.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/><path d="M119.8 229.0 Q197.5 249.0 275.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg><span class="g">all + one</span></div><div data-s="2"><svg class="mw" viewBox="0 0 328 248" style="height:104px" role="img" aria-label="lone, marked"><circle cx="264.5" cy="118.0" r="37.0" fill="none" stroke="var(--soft)" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="1.2 7.8"/><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--ink)">l</text><text x="130.5" y="144.0" fill="var(--verb)">o</text><text x="197.5" y="144.0" fill="var(--ink)">n</text><text x="264.5" y="144.0" fill="var(--verb)">e</text></g><line x1="102.6" y1="53.0" x2="158.4" y2="53.0" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><path d="M264.5 81.0 C260.5 4.0 176.5 4.0 135.5 32.0" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round"/><path d="M147.4 30.8 L135.5 32.0 L141.0 21.3" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M52.8 229.0 Q130.5 249.0 208.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg><span class="g">alone, without the a</span></div><div data-s="3"><svg class="mw" viewBox="0 0 484 248" style="height:104px" role="img" aria-label="lonely, marked"><circle cx="264.5" cy="118.0" r="37.0" fill="none" stroke="var(--soft)" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="1.2 7.8"/><line x1="309.0" y1="49.0" x2="309.0" y2="190.0" stroke="var(--modal)" stroke-width="3.0" stroke-dasharray="5.7 5.7"/><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--ink)">l</text><text x="130.5" y="144.0" fill="var(--verb)">o</text><text x="197.5" y="144.0" fill="var(--ink)">n</text><text x="264.5" y="144.0" fill="var(--verb)">e</text><text x="353.5" y="144.0" fill="var(--ink)">l</text><text x="420.5" y="144.0" fill="var(--verb)">y</text></g><line x1="102.6" y1="53.0" x2="158.4" y2="53.0" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><path d="M264.5 81.0 C260.5 4.0 176.5 4.0 135.5 32.0" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round"/><path d="M147.4 30.8 L135.5 32.0 L141.0 21.3" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="353.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="420.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="420.5" cy="200.0" r="7.2" fill="var(--verb)"/><path d="M52.8 229.0 Q130.5 249.0 208.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/><path d="M342.8 229.0 Q387.0 249.0 431.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg><span class="g">lone + ly</span></div></div>
+<p class="q" data-s="4">If you are alone, you are all one: just you.</p>
+<aside class="tnote" aria-label="Teacher&rsquo;s note">Merriam-Webster: <i>alone</i> is Middle English <i>al</i>, all, + <i>one</i>; <i>lone</i> is short for <i>alone</i>. <i>Lonely</i> is lone + ly: the e of <i>lone</i> stays before a suffix that starts with a consonant.</aside>
+</section>
+<section class="slide " aria-label="Only and atone" data-max="4">
+<h2 class="head">Two more</h2>
+<div class="fam ladder"><div data-s="1"><svg class="mw" viewBox="0 0 328 248" style="height:104px" role="img" aria-label="only, marked"><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--verb)">o</text><text x="130.5" y="144.0" fill="var(--ink)">n</text><text x="197.5" y="144.0" fill="var(--ink)">l</text><text x="264.5" y="144.0" fill="var(--verb)">y</text></g><line x1="35.6" y1="53.0" x2="91.4" y2="53.0" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="264.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="264.5" cy="200.0" r="7.2" fill="var(--verb)"/><path d="M52.8 229.0 Q97.0 249.0 141.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/><path d="M186.8 229.0 Q231.0 249.0 275.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg><span class="g">one, with -ly</span></div><div data-s="2"><svg class="mw" viewBox="0 0 395 248" style="height:104px" role="img" aria-label="atone, marked"><circle cx="331.5" cy="118.0" r="37.0" fill="none" stroke="var(--soft)" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="1.2 7.8"/><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--verb)">a</text><text x="130.5" y="144.0" fill="var(--ink)">t</text><text x="197.5" y="144.0" fill="var(--verb)">o</text><text x="264.5" y="144.0" fill="var(--ink)">n</text><text x="331.5" y="144.0" fill="var(--verb)">e</text></g><line x1="169.6" y1="53.0" x2="225.4" y2="53.0" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><path d="M331.5 81.0 C327.5 4.0 243.5 4.0 202.5 32.0" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round"/><path d="M214.4 30.8 L202.5 32.0 L208.0 21.3" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="264.5" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M42.8 229.0 Q63.5 249.0 84.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/><path d="M119.8 229.0 Q197.5 249.0 275.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg><span class="g">at + one</span></div></div>
+<p class="lede" data-s="3">The only cat on the mat is the one cat there.</p>
+<p class="lede" data-s="4">To atone is to make things right: to be at one again.</p>
+<aside class="tnote" aria-label="Teacher&rsquo;s note"><i>Only</i> is Old English <i>&amacr;n-l&imacr;c</i> (Bosworth-Toller). Reading it as <i>one</i> with -ly is ours; the e of <i>one</i> is not in it. Merriam-Webster: <i>atone</i> is from <i>at on</i>, in harmony, at + one.</aside>
+</section>
+<section class="slide " aria-label="Once" data-max="3">
+<h2 class="head">One time</h2>
+<div class="pair"><svg class="mw" viewBox="0 0 328 248" style="height:130px" role="img" aria-label="once, marked"><circle cx="264.5" cy="118.0" r="37.0" fill="none" stroke="var(--soft)" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="1.2 7.8"/><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--verb)">o</text><text x="130.5" y="144.0" fill="var(--ink)">n</text><text x="197.5" y="144.0" fill="var(--ink)">c</text><text x="264.5" y="144.0" fill="var(--verb)">e</text></g><path d="M257.5 161.0 Q231.5 189.0 205.5 161.0" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round"/><path d="M208.2 171.7 L205.5 161.0 L215.9 164.5" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="76.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="76.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M39.8 229.0 Q124.0 249.0 208.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg></div>
+<p class="q" data-s="1">once: <b>one</b> time</p>
+<p class="lede" data-s="2">twice: two times</p>
+<p class="lede" data-s="3">The <b class="r">ce</b> at the end spells the s sound in both.</p>
+<aside class="tnote" aria-label="Teacher&rsquo;s note">Upward and Davidson (2011, p. 55): <i>once</i> was <i>ones</i> and <i>twice</i> was <i>twies</i>. They were respelled with -ce to show that the last sound is /s/. <i>Once</i> has the same w sound as <i>one</i>.</aside>
+</section>
+<section class="slide " aria-label="None" data-max="3">
+<h2 class="head">Not one</h2>
+<div class="pair"><svg class="mw" viewBox="0 0 328 248" style="height:130px" role="img" aria-label="none, marked"><circle cx="264.5" cy="118.0" r="37.0" fill="none" stroke="var(--soft)" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="1.2 7.8"/><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--ink)">n</text><text x="130.5" y="144.0" fill="var(--verb)">o</text><text x="197.5" y="144.0" fill="var(--ink)">n</text><text x="264.5" y="144.0" fill="var(--verb)">e</text></g><circle cx="63.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M52.8 229.0 Q130.5 249.0 208.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg></div>
+<p class="q" data-s="1">none: <b>not one</b></p>
+<p class="lede" data-s="2">None has the vowel sound of one.</p>
+<p class="lede" data-s="3">There were ten plums. Now there are none.</p>
+<aside class="tnote" aria-label="Teacher&rsquo;s note">Watkins (2011) lists <i>none</i> under <i>oi-no-</i>, one, and under <i>ne</i>, not. The site has it on <a href="../roots/ne.html">*ne</a> too. It keeps the vowel of <i>one</i> without the w.</aside>
+</section>
+<section class="slide " aria-label="An and any" data-max="4">
+<h2 class="head">Small words from the same old word</h2>
+<div class="fam ladder"><div data-s="1"><svg class="mw" viewBox="0 0 194 248" style="height:104px" role="img" aria-label="an, marked"><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--verb)">a</text><text x="130.5" y="144.0" fill="var(--ink)">n</text></g><path d="M37.8 46.5 Q63.5 66.5 89.2 46.5" fill="none" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M52.8 229.0 Q97.0 249.0 141.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg><span class="g">an apple: one apple</span></div><div data-s="2"><svg class="mw" viewBox="0 0 261 248" style="height:104px" role="img" aria-label="any, marked"><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--verb)">a</text><text x="130.5" y="144.0" fill="var(--ink)">n</text><text x="197.5" y="144.0" fill="var(--verb)">y</text></g><circle cx="63.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--verb)"/><path d="M52.8 229.0 Q97.0 249.0 141.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/><path d="M176.8 229.0 Q197.5 249.0 218.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg><span class="g">one, no matter which</span></div></div>
+<p class="lede" data-s="3"><b>a</b> comes from the same word: a pear, one pear.</p>
+<p class="q" data-s="4">some + one &rarr; someone &nbsp; any + one &rarr; anyone</p>
+<aside class="tnote" aria-label="Teacher&rsquo;s note">Watkins (2011), <i>oi-no-</i>: <i>a</i>, <i>an</i>, <i>one</i> and <i>once</i> are all from Old English <i>&amacr;n</i>, one. <i>Any</i> is from Old English <i>&aelig;nig</i>. Its a spells a short e sound.</aside>
+</section>
+<section class="slide " aria-label="Uni" data-max="4">
+<h2 class="head">Latin had the word too: <b class="r">uni</b></h2>
+<div class="fam ladder"><div data-s="1"><svg class="mw" viewBox="0 0 614 248" style="height:104px" role="img" aria-label="uniform, marked"><line x1="269.0" y1="49.0" x2="269.0" y2="190.0" stroke="var(--modal)" stroke-width="3.0" stroke-dasharray="5.7 5.7"/><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="68.0" y="144.0" fill="var(--verb)">u</text><text x="144.0" y="144.0" fill="var(--ink)">n</text><text x="220.0" y="144.0" fill="var(--verb)">i</text><text x="318.0" y="144.0" fill="var(--ink)">f</text><text x="394.0" y="144.0" fill="var(--verb)">o</text><text x="470.0" y="144.0" fill="var(--ink)">r</text><text x="546.0" y="144.0" fill="var(--ink)">m</text></g><line x1="40.1" y1="53.0" x2="95.9" y2="53.0" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><path d="M194.3 46.5 Q220.0 66.5 245.7 46.5" fill="none" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><line x1="368.3" y1="177.0" x2="495.7" y2="177.0" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><circle cx="68.0" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="68.0" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="144.0" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="220.0" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="220.0" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="318.0" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="432.0" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="432.0" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="546.0" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M47.3 229.0 Q68.0 249.0 88.7 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/><path d="M133.3 229.0 Q182.0 249.0 230.7 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/><path d="M307.3 229.0 Q432.0 249.0 556.7 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg><span class="g">uni + form: one form for all</span></div><div data-s="2"><svg class="mw" viewBox="0 0 551 248" style="height:104px" role="img" aria-label="unicorn, marked"><line x1="242.0" y1="49.0" x2="242.0" y2="190.0" stroke="var(--modal)" stroke-width="3.0" stroke-dasharray="5.7 5.7"/><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--verb)">u</text><text x="130.5" y="144.0" fill="var(--ink)">n</text><text x="197.5" y="144.0" fill="var(--verb)">i</text><text x="286.5" y="144.0" fill="var(--ink)">c</text><text x="353.5" y="144.0" fill="var(--verb)">o</text><text x="420.5" y="144.0" fill="var(--ink)">r</text><text x="487.5" y="144.0" fill="var(--ink)">n</text></g><line x1="35.6" y1="53.0" x2="91.4" y2="53.0" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><path d="M171.8 46.5 Q197.5 66.5 223.2 46.5" fill="none" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><line x1="327.8" y1="177.0" x2="446.2" y2="177.0" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="286.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="387.0" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="387.0" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="487.5" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M42.8 229.0 Q63.5 249.0 84.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/><path d="M119.8 229.0 Q164.0 249.0 208.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/><path d="M275.8 229.0 Q387.0 249.0 498.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg><span class="g">a horse in stories, with one horn</span></div><div data-s="3"><svg class="mw" viewBox="0 0 417 248" style="height:104px" role="img" aria-label="union, marked"><line x1="175.0" y1="49.0" x2="175.0" y2="190.0" stroke="var(--modal)" stroke-width="3.0" stroke-dasharray="5.7 5.7"/><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--verb)">u</text><text x="130.5" y="144.0" fill="var(--ink)">n</text><text x="219.5" y="144.0" fill="var(--verb)">i</text><text x="286.5" y="144.0" fill="var(--verb)">o</text><text x="353.5" y="144.0" fill="var(--ink)">n</text></g><line x1="35.6" y1="53.0" x2="91.4" y2="53.0" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="219.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="219.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="286.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="286.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="353.5" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M42.8 229.0 Q63.5 249.0 84.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/><path d="M119.8 229.0 Q242.0 249.0 364.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg><span class="g">many joined as one</span></div></div>
+<p class="q" data-s="4">When you see uni, think one.</p>
+<aside class="tnote" aria-label="Teacher&rsquo;s note">Watkins (2011): Latin <i>&umacr;nus</i>, one, is from the same root as Old English <i>&amacr;n</i>. It gives <i>union</i>, <i>unite</i>, <i>unity</i>, <i>uniform</i>, <i>unicorn</i> and <i>universe</i>. The word sum for <i>union</i> on the site is un + ion.</aside>
+</section>
+<section class="slide " aria-label="Inch and ounce" data-max="3">
+<h2 class="head">Two that hide it</h2>
+<div class="pair"><svg class="mw" viewBox="0 0 328 248" style="height:120px" role="img" aria-label="inch, marked"><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--verb)">i</text><text x="130.5" y="144.0" fill="var(--ink)">n</text><text x="197.5" y="144.0" fill="var(--subject)">c</text><text x="264.5" y="144.0" fill="var(--subject)">h</text></g><path d="M37.8 46.5 Q63.5 66.5 89.2 46.5" fill="none" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><line x1="171.8" y1="177.0" x2="290.2" y2="177.0" stroke="var(--subject)" stroke-width="5.0" stroke-linecap="round"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="63.5" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="130.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="231.0" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="231.0" cy="200.0" r="7.2" fill="var(--subject)"/><path d="M52.8 229.0 Q147.2 249.0 241.7 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg><svg class="mw" viewBox="0 0 395 248" style="height:120px" role="img" aria-label="ounce, marked"><circle cx="331.5" cy="118.0" r="37.0" fill="none" stroke="var(--soft)" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="1.2 7.8"/><g font-family="Lexend, system-ui, sans-serif" font-size="100.0" font-weight="400" text-anchor="middle"><text x="63.5" y="144.0" fill="var(--verb)">o</text><text x="130.5" y="144.0" fill="var(--verb)">u</text><text x="197.5" y="144.0" fill="var(--ink)">n</text><text x="264.5" y="144.0" fill="var(--ink)">c</text><text x="331.5" y="144.0" fill="var(--verb)">e</text></g><line x1="37.8" y1="177.0" x2="156.2" y2="177.0" stroke="var(--verb)" stroke-width="5.0" stroke-linecap="round"/><path d="M324.5 161.0 Q298.5 189.0 272.5 161.0" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round"/><path d="M275.2 171.7 L272.5 161.0 L282.9 164.5" fill="none" stroke="var(--modal)" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="97.0" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="97.0" cy="200.0" r="7.2" fill="var(--verb)"/><circle cx="197.5" cy="200.0" r="7.2" fill="var(--ink)"/><circle cx="264.5" cy="200.0" r="7.2" fill="var(--ink)"/><path d="M86.3 229.0 Q180.8 249.0 275.2 229.0" fill="none" stroke="var(--modal)" stroke-width="4.6" stroke-linecap="round"/></svg></div>
+<p class="lede" data-s="1">An inch is one twelfth of a foot.</p>
+<p class="q" data-s="2">Inch and ounce were the same Latin word.</p>
+<p class="lede" data-s="3">It meant one part out of twelve.</p>
+<aside class="tnote" aria-label="Teacher&rsquo;s note">Watkins (2011): Latin <i>uncia</i>, one twelfth of a unit, gives both <i>inch</i> and <i>ounce</i>. <i>Uncia</i> is built on <i>&umacr;nus</i>, one. Twelve inches make a foot.</aside>
+</section>
+<section class="slide " aria-label="Your turn" data-max="6">
+<h2 class="head">Name the word</h2>
+<ol class="blanks" style="gap:22px;font-size:48px;grid-template-columns:1fr 1fr"><li>all + one <span class="gap"><span class="ans" data-s="1">alone</span></span></li><li>one, with -ly <span class="gap"><span class="ans" data-s="2">only</span></span></li><li>at + one <span class="gap"><span class="ans" data-s="3">atone</span></span></li><li>not one <span class="gap"><span class="ans" data-s="4">none</span></span></li><li>one time <span class="gap"><span class="ans" data-s="5">once</span></span></li><li>one horn <span class="gap"><span class="ans" data-s="6">unicorn</span></span></li></ol>
+<aside class="tnote" aria-label="Teacher&rsquo;s note">Let the class say or write each word before the click. Then ask which of the six have the w sound (only <i>once</i>) and which have o spelling its name (<i>alone</i>, <i>only</i>, <i>atone</i>).</aside>
+</section>
+<section class="slide mid" aria-label="For teachers">
+<h2 class="head">For teachers</h2>
+<p class="lede"><i>One</i> and <i>once</i> have to be learned whole. The spelling is worth it: it is the older pronunciation written down, and it keeps <i>one</i> visible in <i>alone</i>, <i>lone</i>, <i>lonely</i>, <i>only</i>, <i>atone</i> and <i>none</i>.</p>
+<p class="lede">Sources: the family is Watkins 2011, <i>oi-no-</i>. The w sound and <i>once</i>, <i>twice</i>: Upward and Davidson, <i>The History of English Spelling</i> (2011), pp. 55 and 187. <i>Alone</i>, <i>lone</i>, <i>atone</i>: <a href="https://www.merriam-webster.com/dictionary/alone">Merriam-Webster</a>. <i>Only</i>: <a href="https://bosworthtoller.com/search?q=anlic">Bosworth-Toller</a>, <i>&amacr;n-l&imacr;c</i>.</p>
+<p class="lede">The teacher&rsquo;s page is <a href="../roots/oino.html">*oi-no-</a>, with the word flow, the word tree and <i>eleven</i>.</p>
+
+</section>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="num" id="num" aria-live="polite"></div>
+</div>
+<div id="controls">
+  <a id="home" href="../studies.html" title="All word studies" aria-label="All word studies on legomorphics.ca" onclick="event.stopPropagation()">&#8962;</a>
+  <button id="notes" aria-pressed="false" title="Teacher&rsquo;s notes (N)">Notes</button>
+  <button id="prev" aria-label="Previous slide">&lsaquo;</button>
+  <button id="next" aria-label="Next slide">&rsaquo;</button>
+  <button data-ptr aria-pressed="false" title="Pointer for the board (P)" aria-label="Pointer for the board">&#9678;</button>
+  <button id="full" aria-label="Full screen">&#10530;</button>
+</div>
+</div>
+<script>
+(function(){
+  var vp = document.getElementById("viewport"), stage = document.getElementById("stage");
+  var slides = [].slice.call(document.querySelectorAll(".slide")), N = slides.length, cur = 0, KEY = "study:" + document.body.dataset.slug;
+  var num = document.getElementById("num"), prog = document.getElementById("progress"), nb = document.getElementById("notes");
+  function fit(){ var s = Math.min(vp.clientWidth / 1600, vp.clientHeight / 900);
+    stage.style.transform = "translate(" + (vp.clientWidth - 1600 * s) / 2 + "px," + (vp.clientHeight - 900 * s) / 2 + "px) scale(" + s + ")"; }
+  window.addEventListener("resize", fit); fit();
+  function max(sl){ return parseInt(sl.getAttribute("data-max") || "0", 10); }
+  function step(sl, k){ sl._k = k; sl.querySelectorAll("[data-s]").forEach(function(el){
+    var on = parseInt(el.getAttribute("data-s"), 10) <= k;
+    if (el.classList.contains("in") !== on) el.classList.toggle("in", on); }); }
+  function show(n, back){
+    n = Math.max(0, Math.min(N - 1, n));
+    slides.forEach(function(sl, i){ var on = i === n; sl.classList.toggle("on", on); sl.setAttribute("aria-hidden", on ? "false" : "true"); });
+    cur = n; step(slides[n], back ? max(slides[n]) : 0);
+    num.textContent = (n + 1) + " / " + N; prog.style.width = ((n + 1) / N * 100) + "%";
+    try { history.replaceState(null, "", "#" + (n + 1)); } catch (e) {}
+    try { localStorage.setItem(KEY, String(n)); } catch (e) {}
+  }
+  function next(){ var sl = slides[cur]; if ((sl._k || 0) < max(sl)) { step(sl, (sl._k || 0) + 1); return; } if (cur < N - 1) show(cur + 1); }
+  function prev(){ var sl = slides[cur]; if ((sl._k || 0) > 0) { step(sl, sl._k - 1); return; } if (cur > 0) show(cur - 1, true); }
+  function full(){ try { if (!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen(); } catch (e) {} }
+  function notes(on){ document.body.classList.toggle("notes", on); nb.setAttribute("aria-pressed", String(on)); try { localStorage.setItem("study:notes", on ? "1" : ""); } catch (e) {} }
+  document.getElementById("prev").addEventListener("click", function(e){ e.stopPropagation(); prev(); });
+  document.getElementById("next").addEventListener("click", function(e){ e.stopPropagation(); next(); });
+  document.getElementById("full").addEventListener("click", function(e){ e.stopPropagation(); full(); });
+  nb.addEventListener("click", function(e){ e.stopPropagation(); notes(!document.body.classList.contains("notes")); });
+  document.addEventListener("keydown", function(e){
+    if (e.target && e.target.closest && e.target.closest("button,a") && (e.key === " " || e.key === "Enter")) return;
+    if (["ArrowRight", "ArrowDown", "PageDown", " "].indexOf(e.key) > -1){ e.preventDefault(); next(); }
+    else if (["ArrowLeft", "ArrowUp", "PageUp"].indexOf(e.key) > -1){ e.preventDefault(); prev(); }
+    else if (e.key === "Home") show(0); else if (e.key === "End") show(N - 1);
+    else if (e.key === "f" || e.key === "F") full();
+    else if (e.key === "n" || e.key === "N") notes(!document.body.classList.contains("notes"));
+  });
+  stage.addEventListener("click", function(e){ if (e.target.closest("a,button,.tnote")) return;
+    var r = stage.getBoundingClientRect(); if (e.clientX - r.left < r.width / 3) prev(); else next(); });
+  var tx = null, ty = null;
+  vp.addEventListener("touchstart", function(e){ tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, {passive: true});
+  vp.addEventListener("touchend", function(e){ if (tx === null) return; var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) { if (dx < 0) next(); else prev(); } tx = null; }, {passive: true});
+  var idle; function wake(){ document.body.classList.add("awake"); clearTimeout(idle); idle = setTimeout(function(){ document.body.classList.remove("awake"); }, 2600); }
+  ["mousemove", "touchstart", "keydown"].forEach(function(ev){ document.addEventListener(ev, wake, {passive: true}); });
+  window.addEventListener("hashchange", function(){ var h = parseInt((location.hash || "").replace("#", ""), 10); if (h >= 1 && h <= N && h - 1 !== cur) show(h - 1); });
+  try { notes(localStorage.getItem("study:notes") === "1"); } catch (e) { notes(false); }
+  var h = parseInt((location.hash || "").replace("#", ""), 10), s0 = 0;
+  if (h >= 1 && h <= N) s0 = h - 1; else { try { var v = parseInt(localStorage.getItem(KEY), 10); if (v >= 0 && v < N) s0 = v; } catch (e) {} }
+  show(s0);
+})();
+</script>
+<style>
+#lm-ptr{position:fixed;left:0;top:0;width:66px;height:66px;margin:-33px 0 0 -33px;border-radius:50%;box-sizing:border-box;
+ border:6px solid #ff4d1a;background:rgba(255,77,26,.16);box-shadow:0 0 0 3px rgba(255,255,255,.95),0 0 22px 4px rgba(255,77,26,.55);
+ pointer-events:none;z-index:2147483647;opacity:0;transition:opacity .3s ease}
+#lm-ptr.on{opacity:1}
+#lm-ptr.press{animation:lm-ptr-press .35s ease-out}
+@keyframes lm-ptr-press{0%{scale:1}40%{scale:1.35}100%{scale:1}}
+@media (prefers-reduced-motion:reduce){#lm-ptr.press{animation:none}}
+html.ptr-on [data-ptr]{background:#ff4d1a!important;color:#fff!important;border-color:#ff4d1a!important}
+@media (hover:none){html.ptr-on body *:not(input):not(textarea):not(select):not([contenteditable]){-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}}
+html.ptr-hold,html.ptr-hold *{-webkit-touch-callout:none!important;-webkit-user-select:none!important;user-select:none!important}
+</style>
+<script>(() => {
+  const root = document.documentElement, KEY = 'lm-pointer', HOLD = 350, SLOP = 10;
+  let on = false; try { on = localStorage.getItem(KEY) === 'on'; } catch (e) {}
+  const ring = document.createElement('div'); ring.id = 'lm-ptr'; ring.setAttribute('aria-hidden', 'true');
+  let fade = null, timer = null, start = null, holding = false, swallow = false;
+  const place = (x, y) => { ring.style.transform = 'translate(' + x + 'px,' + y + 'px)'; };
+  const show = () => { clearTimeout(fade); ring.classList.add('on'); };
+  const pulse = () => { ring.classList.remove('press'); void ring.offsetWidth; ring.classList.add('press'); };
+  const hideSoon = ms => { clearTimeout(fade); fade = setTimeout(() => ring.classList.remove('on'), ms); };
+  function set(v) {
+    on = v; root.classList.toggle('ptr-on', on);
+    document.querySelectorAll('[data-ptr]').forEach(b => { b.hidden = false; b.setAttribute('aria-pressed', on); });
+    if (!on) { ring.classList.remove('on'); endHold(); }
+    try { localStorage.setItem(KEY, on ? 'on' : 'off'); } catch (e) {}
+  }
+  function ready() {
+    document.body.appendChild(ring); set(on);
+    document.addEventListener('click', e => { const b = e.target.closest('[data-ptr]'); if (b) { e.stopPropagation(); set(!on); } }, true);
+  }
+  // a mouse: the ring follows it all the time
+  addEventListener('pointermove', e => { if (on && e.pointerType === 'mouse') { place(e.clientX, e.clientY); show(); } }, { passive: true });
+  addEventListener('pointerdown', e => { if (on && e.pointerType === 'mouse') { place(e.clientX, e.clientY); show(); pulse(); } }, { passive: true });
+  document.addEventListener('mouseleave', () => { if (on) ring.classList.remove('on'); });
+  // a finger or pen: light touches scroll and tap as usual; press and hold to point, and the page holds still
+  function endHold() {
+    clearTimeout(timer); timer = null; start = null;
+    if (holding) { holding = false; root.classList.remove('ptr-hold'); hideSoon(1500); setTimeout(() => { swallow = false; }, 700); }
+  }
+  addEventListener('touchstart', e => {
+    if (!on) return;
+    if (e.touches.length !== 1) { endHold(); return; }
+    const t = e.touches[0]; start = { x: t.clientX, y: t.clientY }; swallow = false;
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      timer = null; holding = true; swallow = true; root.classList.add('ptr-hold');
+      place(start.x, start.y); show(); pulse();
+      try { navigator.vibrate && navigator.vibrate(12); } catch (err) {}
+    }, HOLD);
+  }, { passive: true });
+  addEventListener('touchmove', e => {
+    if (!on) return;
+    const t = e.touches[0]; if (!t) return;
+    if (holding) { e.preventDefault(); e.stopPropagation(); place(t.clientX, t.clientY); return; }
+    if (timer && start && Math.hypot(t.clientX - start.x, t.clientY - start.y) > SLOP) { clearTimeout(timer); timer = null; }
+  }, { capture: true, passive: false });
+  // a hold that ends is not a swipe: a deck doesn't move on
+  addEventListener('touchend', e => { if (!on) return; if (holding) e.stopPropagation(); if (!e.touches.length) endHold(); }, { capture: true, passive: true });
+  addEventListener('touchcancel', () => { if (on) endHold(); }, { passive: true });
+  // a hold points; it never taps what is under it or opens the long-press menu
+  addEventListener('click', e => { if (swallow) { swallow = false; e.preventDefault(); e.stopPropagation(); } }, true);
+  addEventListener('contextmenu', e => { if (on && (holding || swallow)) e.preventDefault(); }, true);
+  addEventListener('keydown', e => {
+    if ((e.key === 'p' || e.key === 'P') && !e.metaKey && !e.ctrlKey && !e.altKey && !e.target.closest('input, textarea, select, [contenteditable]')) set(!on);
+  });
+  // last, so everything above exists before set() runs (28 November 2026: endHold ran before timer was declared, and
+  // the error stopped the whole script, so the Pointer button did nothing)
+  if (document.body) ready(); else document.addEventListener('DOMContentLoaded', ready);
+})();</script>
+</body>
+</html>

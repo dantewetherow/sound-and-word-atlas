@@ -23,6 +23,7 @@ STUDY = {"C": [("studies/voice.html", "Voiced and unvoiced")],
          13: [("studies/protect.html", "Protect"), ("studies/fv.html", "From f to v")],
          15: [("studies/education.html", "Education")],
          24: [("studies/sign.html", "Sign")],
+         33: [("studies/one.html", "One")],
          39: [("studies/form.html", "Form")],
          40: [("studies/leg.html", "Legend")],
          42: [("studies/spek.html", "A special species"), ("studies/per.html", "Experiment")]}

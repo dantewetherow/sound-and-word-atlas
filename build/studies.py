@@ -112,6 +112,17 @@ STUDIES = [{
              "They meet eight consonant pairs and the sounds with no pair. Then they find the pattern in plural s and past "
              "-ed: each ending takes the voicing of the sound before it.",
 }, {
+    "slug": "one",
+    "title": "One",
+    "sub": "a word you can&rsquo;t sound out, and its family",
+    "root": "*oi-no-", "root_page": "roots/oino.html", "list": "roots/oino.html",
+    "words": ["one", "once", "only", "alone", "lone", "lonely", "atone", "none", "an", "any", "anyone", "someone",
+              "union", "uniform", "unicorn", "inch", "ounce"],
+    "blurb": "<i>One</i> starts with a w sound and has no w. Learners find <i>one</i> inside <i>alone</i>, <i>lone</i> and "
+             "<i>only</i>, where the o still spells its name, and hear how <i>one</i> used to sound. Then the family, "
+             "as Watkins (2011) lists it: <i>once</i>, <i>none</i>, <i>an</i>, <i>any</i>, Latin <i>uni</i> in <i>uniform</i> "
+             "and <i>unicorn</i>, and <i>inch</i> and <i>ounce</i>.",
+}, {
     "slug": "fv",
     "title": "Knife, knives",
     "sub": "why some f words change to v",
@@ -1556,6 +1567,123 @@ def voice_deck_marked():
     return with_codes(voice_deck, ["cats", "dogs", "dishes", "jumped", "rained", "wanted", "knife", "knives"], strict=False)
 
 
+# ------------------------------------------------------------------ one and its family (9 December 2026)
+ONE_DRAWN = ["one", "once", "only", "alone", "lone", "lonely", "atone", "none", "an", "any", "stone", "cone", "union", "uniform", "unicorn",
+             "inch", "ounce"]
+
+
+def one_deck():
+    """For learners: one is said with a w that has no letter. The o spells its name in alone, lone, only and atone, which is
+    how one was once said. Then the family: once, none, an and a, any, Latin uni, inch and ounce. Dante asked for a
+    presentation on one with lone, only, once and ounce (9 December 2026). Sources are in the notes and on the last slide."""
+    D = Deck()
+    rows = lambda items, h=104: "".join(f'<div data-s="{k + 1}">{word(w, h)}<span class="g">{g}</span></div>' for k, (w, g) in enumerate(items))
+    D.slide("Title", f"""<p class="kicker">A word study &middot; a family</p>
+<h1 class="display">One</h1>
+<p class="subtitle">a word you can&rsquo;t sound out, and its family</p>
+<div class="pair">{word("one", 120)}{word("alone", 120)}</div>""",
+            "A word study for learners. Click, tap, or press the right arrow for each next piece; N shows and hides these notes. "
+            "The page for teachers is <a href=\"../roots/oino.html\">*oi-no-</a>, with every word in the family and its sources.", "mid")
+
+    D.slide("Say it", f"""<h2 class="head">Say this word</h2>
+<div class="pair">{word("one", 150)}</div>
+<p class="q" data-s="1">It starts with a <b>w</b> sound.</p>
+<p class="lede" data-s="2">Look at the spelling. There is no w.</p>
+<p class="lede" data-s="3">Here the o does not spell its name.</p>""",
+            "<i>One</i> can&rsquo;t be sounded out. Ask what the class would write if they had only heard it: <i>wun</i>. "
+            "The next slides show where the spelling comes from.", steps=3)
+
+    D.slide("One inside other words", f"""<h2 class="head">Find <b class="r">one</b> in each word</h2>
+<div class="fam">{rows([("alone", "by yourself"), ("lone", "the single one"), ("only", "just this one"), ("atone", "make up for a wrong")])}</div>
+<p class="q" data-s="5">In these words the o spells its name.</p>""",
+            "Say each word and listen for the o. <i>Only</i> has o and n without the e. Upward and Davidson (2011, p. 187): "
+            "the expected pronunciation of <i>one</i> is the one heard in <i>alone</i> and <i>atone</i>.", steps=5)
+
+    D.slide("It rhymed with stone", f"""<h2 class="head">o, n, e</h2>
+<div class="fam">{rows([("stone", ""), ("cone", ""), ("lone", ""), ("alone", "")])}</div>
+<p class="q" data-s="5">Long ago, <b>one</b> was said like these: long o, then n.</p>""",
+            "Read the four words, then say <i>one</i> with the long o of <i>stone</i>. That is the older pronunciation, and "
+            "<i>alone</i>, <i>lone</i> and <i>atone</i> kept it.", steps=5)
+
+    D.slide("The sound changed", f"""<h2 class="head">Then the sound changed</h2>
+<p class="lede" data-s="1">Some people began to put a w sound in front.</p>
+<p class="lede" data-s="2">For a long time, people said it both ways.</p>
+<p class="q" data-s="3">The new way won. The spelling stayed the same.</p>
+<div class="pair" data-s="4">{word("one", 110)}{word("once", 110)}</div>""",
+            "Upward and Davidson (2011, p. 187): a w was added to <i>one</i> and <i>once</i> in popular speech in late Middle English. "
+            "Both forms were in use in early modern English, and the w forms became regular in the 17th century. "
+            "In 1685 the schoolmaster Christopher Cooper still called the w pronunciation &ldquo;barbarous&rdquo;.", steps=4)
+
+    D.slide("Alone, lone, lonely", f"""<h2 class="head">Words built on <b class="r">one</b></h2>
+<div class="fam ladder">{rows([("alone", "all + one"), ("lone", "alone, without the a"), ("lonely", "lone + ly")])}</div>
+<p class="q" data-s="4">If you are alone, you are all one: just you.</p>""",
+            "Merriam-Webster: <i>alone</i> is Middle English <i>al</i>, all, + <i>one</i>; <i>lone</i> is short for <i>alone</i>. "
+            "<i>Lonely</i> is lone + ly: the e of <i>lone</i> stays before a suffix that starts with a consonant.", steps=4)
+
+    D.slide("Only and atone", f"""<h2 class="head">Two more</h2>
+<div class="fam ladder">{rows([("only", "one, with -ly"), ("atone", "at + one")])}</div>
+<p class="lede" data-s="3">The only cat on the mat is the one cat there.</p>
+<p class="lede" data-s="4">To atone is to make things right: to be at one again.</p>""",
+            "<i>Only</i> is Old English <i>&amacr;n-l&imacr;c</i> (Bosworth-Toller). Reading it as <i>one</i> with -ly is ours; "
+            "the e of <i>one</i> is not in it. Merriam-Webster: <i>atone</i> is from <i>at on</i>, in harmony, at + one.", steps=4)
+
+    D.slide("Once", f"""<h2 class="head">One time</h2>
+<div class="pair">{word("once", 130)}</div>
+<p class="q" data-s="1">once: <b>one</b> time</p>
+<p class="lede" data-s="2">twice: two times</p>
+<p class="lede" data-s="3">The <b class="r">ce</b> at the end spells the s sound in both.</p>""",
+            "Upward and Davidson (2011, p. 55): <i>once</i> was <i>ones</i> and <i>twice</i> was <i>twies</i>. "
+            "They were respelled with -ce to show that the last sound is /s/. <i>Once</i> has the same w sound as <i>one</i>.", steps=3)
+
+    D.slide("None", f"""<h2 class="head">Not one</h2>
+<div class="pair">{word("none", 130)}</div>
+<p class="q" data-s="1">none: <b>not one</b></p>
+<p class="lede" data-s="2">None has the vowel sound of one.</p>
+<p class="lede" data-s="3">There were ten plums. Now there are none.</p>""",
+            "Watkins (2011) lists <i>none</i> under <i>oi-no-</i>, one, and under <i>ne</i>, not. The site has it on "
+            "<a href=\"../roots/ne.html\">*ne</a> too. It keeps the vowel of <i>one</i> without the w.", steps=3)
+
+    D.slide("An and any", f"""<h2 class="head">Small words from the same old word</h2>
+<div class="fam ladder">{rows([("an", "an apple: one apple"), ("any", "one, no matter which")])}</div>
+<p class="lede" data-s="3"><b>a</b> comes from the same word: a pear, one pear.</p>
+<p class="q" data-s="4">some + one &rarr; someone &nbsp; any + one &rarr; anyone</p>""",
+            "Watkins (2011), <i>oi-no-</i>: <i>a</i>, <i>an</i>, <i>one</i> and <i>once</i> are all from Old English <i>&amacr;n</i>, one. "
+            "<i>Any</i> is from Old English <i>&aelig;nig</i>. Its a spells a short e sound.", steps=4)
+
+    D.slide("Uni", f"""<h2 class="head">Latin had the word too: <b class="r">uni</b></h2>
+<div class="fam ladder">{rows([("uniform", "uni + form: one form for all"), ("unicorn", "a horse in stories, with one horn"), ("union", "many joined as one")])}</div>
+<p class="q" data-s="4">When you see uni, think one.</p>""",
+            "Watkins (2011): Latin <i>&umacr;nus</i>, one, is from the same root as Old English <i>&amacr;n</i>. "
+            "It gives <i>union</i>, <i>unite</i>, <i>unity</i>, <i>uniform</i>, <i>unicorn</i> and <i>universe</i>. "
+            "The word sum for <i>union</i> on the site is un + ion.", steps=4)
+
+    D.slide("Inch and ounce", f"""<h2 class="head">Two that hide it</h2>
+<div class="pair">{word("inch", 120)}{word("ounce", 120)}</div>
+<p class="lede" data-s="1">An inch is one twelfth of a foot.</p>
+<p class="q" data-s="2">Inch and ounce were the same Latin word.</p>
+<p class="lede" data-s="3">It meant one part out of twelve.</p>""",
+            "Watkins (2011): Latin <i>uncia</i>, one twelfth of a unit, gives both <i>inch</i> and <i>ounce</i>. "
+            "<i>Uncia</i> is built on <i>&umacr;nus</i>, one. Twelve inches make a foot.", steps=3)
+
+    qs = [("all + one", "alone"), ("one, with -ly", "only"), ("at + one", "atone"), ("not one", "none"), ("one time", "once"),
+          ("one horn", "unicorn")]
+    items = "".join(f'<li>{q} <span class="gap"><span class="ans" data-s="{k + 1}">{a}</span></span></li>' for k, (q, a) in enumerate(qs))
+    D.slide("Your turn", f"""<h2 class="head">Name the word</h2>
+<ol class="blanks" style="gap:22px;font-size:48px;grid-template-columns:1fr 1fr">{items}</ol>""",
+            "Let the class say or write each word before the click. Then ask which of the six have the w sound (only <i>once</i>) "
+            "and which have o spelling its name (<i>alone</i>, <i>only</i>, <i>atone</i>).", steps=len(qs))
+
+    D.slide("For teachers", """<h2 class="head">For teachers</h2>
+<p class="lede"><i>One</i> and <i>once</i> have to be learned whole. The spelling is worth it: it is the older pronunciation written down, and it keeps <i>one</i> visible in <i>alone</i>, <i>lone</i>, <i>lonely</i>, <i>only</i>, <i>atone</i> and <i>none</i>.</p>
+<p class="lede">Sources: the family is Watkins 2011, <i>oi-no-</i>. The w sound and <i>once</i>, <i>twice</i>: Upward and Davidson, <i>The History of English Spelling</i> (2011), pp. 55 and 187. <i>Alone</i>, <i>lone</i>, <i>atone</i>: <a href="https://www.merriam-webster.com/dictionary/alone">Merriam-Webster</a>. <i>Only</i>: <a href="https://bosworthtoller.com/search?q=anlic">Bosworth-Toller</a>, <i>&amacr;n-l&imacr;c</i>.</p>
+<p class="lede">The teacher&rsquo;s page is <a href="../roots/oino.html">*oi-no-</a>, with the word flow, the word tree and <i>eleven</i>.</p>""", cls="mid")
+    return D
+
+
+def one_deck_marked():
+    return with_codes(one_deck, ONE_DRAWN)
+
+
 # ------------------------------------------------------------------ f and v: Knife, knives (28 November 2026)
 def fv_deck():
     """For learners: the f-to-v pattern, stated first (some f words change f to v in the plural or as a verb); which
@@ -1941,7 +2069,7 @@ def hope_deck_marked():
                                   "tube", "pin", "pine", "have", "give", "love", "lace", "page", "blue"], strict=False)
 
 
-DECKS = {"hope": hope_deck_marked, "spek": spek_deck_marked, "per": per_deck_marked, "education": educ_deck, "leg": leg_deck, "sign": sign_deck, "phonesthemes": phon_deck_marked, "protect": protect_deck_marked, "form": form_deck_marked, "voice": voice_deck_marked, "fv": fv_deck_marked}
+DECKS = {"one": one_deck_marked, "hope": hope_deck_marked, "spek": spek_deck_marked, "per": per_deck_marked, "education": educ_deck, "leg": leg_deck, "sign": sign_deck, "phonesthemes": phon_deck_marked, "protect": protect_deck_marked, "form": form_deck_marked, "voice": voice_deck_marked, "fv": fv_deck_marked}
 
 
 def write(OUT, door_page):

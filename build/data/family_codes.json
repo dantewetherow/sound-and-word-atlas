@@ -706,5 +706,8 @@
 "initial": "s.i c.n + | s.i | g.ti b.a c.l ; seam 3 ; schwa 4",
 "initials": "s.i c.n + | s.i | g.ti b.a c.l + c.s ; seam 3 ; schwa 4",
 "ambition": "s.a c.m c.b + | s.i | g.ti b.o c.n ; seam 4 ; schwa 5",
-"ambitious": "s.a c.m c.b + | s.i | g.ti t.ou c.s ; seam 4 ; schwa 5"
+"ambitious": "s.a c.m c.b + | s.i | g.ti t.ou c.s ; seam 4 ; schwa 5",
+"lonely": "c.l l.o c.n e> + | c.l b.y ; says 5 ee",
+"atone": "b.a | c.t l.o c.n e> ; schwa 0",
+"an": "s.a c.n"
 }
