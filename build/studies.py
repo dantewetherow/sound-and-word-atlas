@@ -1599,11 +1599,14 @@ def one_deck():
             "Say each word and listen for the o. <i>Only</i> has o and n without the e. Upward and Davidson (2011, p. 187): "
             "the expected pronunciation of <i>one</i> is the one heard in <i>alone</i> and <i>atone</i>.", steps=5)
 
-    D.slide("It rhymed with stone", f"""<h2 class="head">o, n, e</h2>
-<div class="fam">{rows([("stone", ""), ("cone", ""), ("lone", ""), ("alone", "")])}</div>
-<p class="q" data-s="5">Long ago, <b>one</b> was said like these: long o, then n.</p>""",
+    D.slide("The same spelling and sound", f"""<h2 class="head">The same spelling, the same sound</h2>
+<div class="fam">{rows([("stone", "not in the family"), ("cone", "not in the family"), ("lone", "in the family"), ("alone", "in the family")])}</div>
+<p class="q" data-s="5">Long ago, <b>one</b> was said like these: long o, then n.</p>
+<p class="lede" data-s="6">Stone and cone are here for the sound. They do not mean one.</p>""",
+            "<i>Stone</i> and <i>cone</i> are spelling and sound matches only. Watkins (2011) does not list them under <i>oi-no-</i>: "
+            "it sends <i>stone</i> to <i>stei-</i> and has <i>cone</i>, with a &ldquo;possibly&rdquo;, under <i>k&omacr;-</i>, to sharpen. "
             "Read the four words, then say <i>one</i> with the long o of <i>stone</i>. That is the older pronunciation, and "
-            "<i>alone</i>, <i>lone</i> and <i>atone</i> kept it.", steps=5)
+            "<i>alone</i>, <i>lone</i> and <i>atone</i> kept it.", steps=6)
 
     D.slide("The sound changed", f"""<h2 class="head">Then the sound changed</h2>
 <p class="lede" data-s="1">Some people began to put a w sound in front.</p>
