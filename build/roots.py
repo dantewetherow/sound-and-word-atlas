@@ -3625,10 +3625,10 @@ OINO_CLUSTERS = [
           ("anyone", ["any", "one"], "any person"),
           ("everyone", ["every", "one"], "every person")],
          [("an", ["an"], "one; a word before a noun that starts with a vowel sound"),
-          ("alone", None, "with no one else", "one"),
+          ("alone", ["al", "one"], "with no one else"),
           ("lone", None, "the only one; by itself", "one"),
           ("lonely", None, "sad from being alone", "one"),
-          ("atone", None, "make up for a wrong", "one")],
+          ("atone", ["at", "one"], "make up for a wrong")],
      ]},
     {"key": "any", "label": "any", "spells": ["any"], "head": "any one",
      "road": "Old English <i>&aelig;nig</i>, one, anyone (Watkins 2011)",
@@ -3670,7 +3670,8 @@ for _k, _v in {"one": "one: Old English <i>&amacr;n</i>", "on": "one: Old Englis
                "any": "one, any: Old English <i>&aelig;nig</i>", "once": "one time: Old English <i>&amacr;n</i>", "un": "one: Latin <i>&umacr;nus</i>", "uni": "one: Latin <i>&umacr;nus</i>",
                "inch": "a twelfth: Latin <i>uncia</i>", "ounce": "a twelfth: Latin <i>uncia</i>"}.items():
     ROOT_PARTS.setdefault(_k, _v)
-for _k, _v in {"every": "each one of a group", "body": "a person", "thing": "an object or idea", "where": "in what place"}.items():
+for _k, _v in {"every": "each one of a group", "body": "a person", "thing": "an object or idea", "where": "in what place",
+               "al": "all: <i>all</i> written with one l, as in <i>also</i> and <i>always</i>", "at": "in or near a place; in a state"}.items():
     PARTS.setdefault(_k, _v)
 OINO = {
     "slug": "oino", "root": "*oi-no-", "gloss": "one", "kind": "a root family",

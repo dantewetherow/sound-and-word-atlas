@@ -1568,7 +1568,7 @@ def voice_deck_marked():
 
 
 # ------------------------------------------------------------------ one and its family (9 December 2026)
-ONE_DRAWN = ["one", "once", "only", "alone", "lone", "lonely", "atone", "none", "an", "any", "stone", "cone", "union", "uniform", "unicorn",
+ONE_DRAWN = ["one", "won", "once", "only", "alone", "lone", "lonely", "atone", "none", "an", "any", "stone", "cone", "union", "uniform", "unicorn",
              "inch", "ounce"]
 
 
@@ -1611,16 +1611,20 @@ def one_deck():
     D.slide("The sound changed", f"""<h2 class="head">Then the sound changed</h2>
 <p class="lede" data-s="1">Some people began to put a w sound in front.</p>
 <p class="lede" data-s="2">For a long time, people said it both ways.</p>
-<p class="q" data-s="3">The new way won. The spelling stayed the same.</p>
-<div class="pair" data-s="4">{word("one", 110)}{word("once", 110)}</div>""",
+<p class="q" data-s="3">The w way stayed. The spelling did not change.</p>
+<div class="pair" data-s="4">{word("one", 110)}{word("won", 110)}</div>
+<p class="lede" data-s="5">Now <b>one</b> sounds the same as <b>won</b>. They are still two words.</p>
+<p class="lede" data-s="6">one: the number 1. &nbsp; won: She won the race.</p>""",
+            "Only the sound of <i>one</i> changed. The word did not turn into <i>won</i>, which is the past of <i>win</i> and has its own spelling. "
             "Upward and Davidson (2011, p. 187): a w was added to <i>one</i> and <i>once</i> in popular speech in late Middle English. "
             "Both forms were in use in early modern English, and the w forms became regular in the 17th century. "
-            "In 1685 the schoolmaster Christopher Cooper still called the w pronunciation &ldquo;barbarous&rdquo;.", steps=4)
+            "In 1685 the schoolmaster Christopher Cooper still called the w pronunciation &ldquo;barbarous&rdquo;.", steps=6)
 
     D.slide("Alone, lone, lonely", f"""<h2 class="head">Words built on <b class="r">one</b></h2>
-<div class="fam ladder">{rows([("alone", "all + one"), ("lone", "alone, without the a"), ("lonely", "lone + ly")])}</div>
+<div class="fam ladder">{rows([("alone", "al + one: all one"), ("lone", "alone, without the a"), ("lonely", "lone + ly")])}</div>
 <p class="q" data-s="4">If you are alone, you are all one: just you.</p>""",
             "Merriam-Webster: <i>alone</i> is Middle English <i>al</i>, all, + <i>one</i>; <i>lone</i> is short for <i>alone</i>. "
+            "<i>All</i> is written with one l here, as in <i>also</i> and <i>always</i>, and the seam comes after it. "
             "<i>Lonely</i> is lone + ly: the e of <i>lone</i> stays before a suffix that starts with a consonant.", steps=4)
 
     D.slide("Only and atone", f"""<h2 class="head">Two more</h2>
@@ -1668,7 +1672,7 @@ def one_deck():
             "Watkins (2011): Latin <i>uncia</i>, one twelfth of a unit, gives both <i>inch</i> and <i>ounce</i>. "
             "<i>Uncia</i> is built on <i>&umacr;nus</i>, one. Twelve inches make a foot.", steps=3)
 
-    qs = [("all + one", "alone"), ("one, with -ly", "only"), ("at + one", "atone"), ("not one", "none"), ("one time", "once"),
+    qs = [("al + one", "alone"), ("one, with -ly", "only"), ("at + one", "atone"), ("not one", "none"), ("one time", "once"),
           ("one horn", "unicorn")]
     items = "".join(f'<li>{q} <span class="gap"><span class="ans" data-s="{k + 1}">{a}</span></span></li>' for k, (q, a) in enumerate(qs))
     D.slide("Your turn", f"""<h2 class="head">Name the word</h2>

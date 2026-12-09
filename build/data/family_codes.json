@@ -708,6 +708,7 @@
 "ambition": "s.a c.m c.b + | s.i | g.ti b.o c.n ; seam 4 ; schwa 5",
 "ambitious": "s.a c.m c.b + | s.i | g.ti t.ou c.s ; seam 4 ; schwa 5",
 "lonely": "c.l l.o c.n e> + | c.l b.y ; says 5 ee",
-"atone": "b.a | c.t l.o c.n e> ; schwa 0",
-"an": "s.a c.n"
+"atone": "b.a c.t + | l.o c.n e> ; schwa 0",
+"an": "s.a c.n",
+"won": "c.w b.o c.n ; says 1 u"
 }

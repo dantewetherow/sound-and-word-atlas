@@ -227,7 +227,7 @@ L.append(S(29, "In many two-syllable words one vowel is said weakly. Its sound d
     ("One sound, two letters: the o of <i>lesson</i> and the e of <i>lessen</i> are said alike.", [("lesson", "lesson", ""), ("lessen", "lessen", "")]),
     ["hu + man", "ba + con", "mo + ment", "mod + el", "plan + et", "a + way"],
     [("Earth is a", "planet or plant", "."), ("Wait a", "moment or model", "."), ("Put your coat", "away or way", "."), ("The room went", "silent or salad", ".")],
-    [("o + pen", "open"), ("bas + ket", "basket"), ("a + lone", "alone"), ("les + son", "lesson")],
+    [("o + pen", "open"), ("bas + ket", "basket"), ("a + go", "ago"), ("les + son", "lesson")],
     ["Carney notes that no vowel letter stands for the weak vowel alone (p. 203). So the sound can&rsquo;t tell a speller which letter to write.",
      "The check ends with <i>lesson</i>: ask which letter the weak vowel takes, and what the other word is."],
     build_h="Say it in syllables", more_links=[("Step 28", "steps/28.html", "open and closed in longer words")]))
