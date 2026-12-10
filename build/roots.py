@@ -3671,7 +3671,8 @@ for _k, _v in {"one": "one: Old English <i>&amacr;n</i>", "on": "one: Old Englis
                "inch": "a twelfth: Latin <i>uncia</i>", "ounce": "a twelfth: Latin <i>uncia</i>"}.items():
     ROOT_PARTS.setdefault(_k, _v)
 for _k, _v in {"every": "each one of a group", "body": "a person", "thing": "an object or idea", "where": "in what place",
-               "al": "all: <i>all</i> written with one l, as in <i>also</i> and <i>always</i>", "at": "in or near a place; in a state"}.items():
+               "al": "all: <i>all</i> written with one l, as in <i>also</i> and <i>always</i>", "at": "in or near a place; in a state",
+               "-eum": "a place for: <i>museum</i>, at first a place of the Muses"}.items():
     PARTS.setdefault(_k, _v)
 OINO = {
     "slug": "oino", "root": "*oi-no-", "gloss": "one", "kind": "a root family",
@@ -4805,7 +4806,7 @@ for _k, _v in {"-ey": "an ending for a thing or a doing, as in <i>journey</i>", 
                "micro-": "small", "sym-": "together: syn- before p", "-eme": "a unit of language", "amb-": "around"}.items():
     PARTS.setdefault(_k, _v)
 ROOT_PARTS.update({
-    "mind": "thought, memory: Old English <i>gemynd</i>", "ment": "mind: Latin <i>m&emacr;ns</i>, <i>mentis</i>", "monit": "warned: Latin <i>mon&emacr;re</i>, <i>monitus</i>",
+    "mind": "thought, memory: Old English <i>gemynd</i>", "ment": "mind: Latin <i>m&emacr;ns</i>, <i>mentis</i>", "monit": "warned: Latin <i>mon&emacr;re</i>, <i>monitus</i>", "mus": "a Muse, a Greek goddess of song and the arts: Greek <i>Mousa</i>",
     "think": "have in mind: Old English <i>&thorn;encan</i>", "thought": "what is thought: Old English <i>&thorn;&omacr;ht</i>", "thank": "a kind thought: Old English <i>&thorn;anc</i>",
     "di": "day: Latin <i>di&emacr;s</i>", "journ": "a day: Old French, from Latin <i>diurnus</i>, of the day", "div": "of a god: Latin <i>d&imacr;vus</i>", "dei": "a god: Latin <i>deus</i>",
     "man": "a person: Old English <i>mann</i>",
@@ -4823,13 +4824,20 @@ MEN = {
     "slug": "men", "root": "*men-", "gloss": "to think", "kind": "a root family",
     "h1_s": "*men- means &lsquo;to think&rsquo;",
     "lead": "A Proto-Indo-European root meaning to think, to be stirred in mind (Pokorny, pp. 726&ndash;728; Watkins 2011, <i>men-</i>1). "
-            "English kept its own word from it, <b>mind</b>. Latin had <i>m&emacr;ns</i>, mind, in <i>mental</i> and <i>mention</i>, and <i>mon&emacr;re</i>, to warn, to put in mind, in <i>monitor</i> (Indo-European Lexicon).",
+            "English kept its own word from it, <b>mind</b>. Latin had <i>m&emacr;ns</i>, mind, in <i>mental</i> and <i>mention</i>, and <i>mon&emacr;re</i>, to warn, to put in mind, in <i>monitor</i> (Indo-European Lexicon). "
+            "Watkins also puts Greek <i>Mousa</i>, a Muse, here, and with it <b>music</b> and <b>museum</b>. That step is disputed. The note under <i>mus</i> gives the views.",
     "watkins": "men-1", "cite": "Forms and meanings in the headings: Indo-European Lexicon, <i>men-</i>.",
     "drawn": ("remind", "remind, marked: re + mind"),
     "sources": [WSRC("men-1", ": <i>mind</i>, <i>money</i>, <i>music</i>, in the list this site uses"), _POK(2, "pp. 726&ndash;728", "men-, to think, to be stirred in mind"),
-                ("Indo-European Lexicon, men-, after Pokorny: comment, mental, mention, mind, monitor, monument, premonition, automatic, mania, music", "https://lrc.la.utexas.edu/lex/master/1282")],
+                ("Indo-European Lexicon, men-, after Pokorny: comment, mental, mention, mind, monitor, monument, premonition, automatic, mania, music", "https://lrc.la.utexas.edu/lex/master/1282"),
+                ("Merriam-Webster, <i>music</i>: Greek <i>mousik&emacr;</i>, an art of the Muses, from <i>Mousa</i>", "https://www.merriam-webster.com/dictionary/music"),
+                ("Merriam-Webster, <i>museum</i>: Latin <i>Museum</i>, a place for learned occupation, from Greek <i>Mouseion</i>, of the Muses", "https://merriam-webster.com/dictionary/museum"),
+                ("Merriam-Webster, <i>mosaic</i>: through Medieval Latin <i>musaicum</i>, from Latin <i>museum</i>", "https://www.merriam-webster.com/dictionary/Mosaic"),
+                ("Merriam-Webster, <i>muse</i>: the verb is from French <i>muser</i> and has no link to the goddess; <i>amuse</i> is a- + <i>muser</i>", "https://www.merriam-webster.com/dictionary/muse"),
+                ("Wiktionary, <i>&Mu;&omicron;&#8166;&sigma;&alpha;</i>: the origin is disputed; five proposals, with Beekes&rsquo;s views", "https://en.wiktionary.org/wiki/%CE%9C%CE%BF%E1%BF%A6%CF%83%CE%B1")],
     "roads": [("Old English <i>gemynd</i>", "mind, memory", [("mind", "mind")]), ("Latin <i>m&emacr;ns</i>, <i>mentis</i>", "mind", [("ment", "ment")]),
-              ("Latin <i>mon&emacr;re</i>, <i>monitus</i>", "to warn, to put in mind", [("monit", "monit")])],
+              ("Latin <i>mon&emacr;re</i>, <i>monitus</i>", "to warn, to put in mind", [("monit", "monit")]),
+              ("Greek <i>Mousa</i>", "a Muse", [("mus", "mus")])],
     "clusters": [
         {"key": "mind", "label": "mind", "spells": ["mind"], "head": "thought, memory",
          "road": "Old English <i>gemynd</i>, mind, memory (Indo-European Lexicon)", "note": "English&rsquo;s own word from the root. To remind is to bring back to mind.",
@@ -4844,16 +4852,29 @@ MEN = {
         {"key": "monit", "label": "monit", "spells": ["monit"], "head": "warned",
          "road": "Latin <i>mone&omacr;</i>, <i>mon&emacr;re</i>, <i>monitus</i>, to warn (Indo-European Lexicon)", "note": "To warn is to put in mind.",
          "groups": [[("monitor", ["monit", "-or"], "one who watches and warns; a screen"), ("premonition", ["pre-", "monit", "-ion"], "a warning felt before")]]},
+        {"key": "mus", "label": "mus", "spells": ["mus"], "head": "a Muse",
+         "road": "Greek <i>Mousa</i>, a Muse; <i>mousik&emacr;</i>, an art of the Muses; <i>Mouseion</i>, a place of the Muses (Watkins 2011; Merriam-Webster)",
+         "note": "The Muses were nine Greek goddesses of song, poetry and the arts and sciences (Merriam-Webster). <i>Music</i> was at first any art of theirs, "
+                 "and a <i>museum</i> was a place given to them. Watkins (2011) derives <i>Mousa</i> from this root. Wiktionary&rsquo;s entry calls the origin disputed "
+                 "and lists five proposals. It reports that Beekes finds a link to &lsquo;think&rsquo; the most appealing of them. He also allows a word borrowed from an older language. "
+                 "Two look-alikes are not in the family. The verb <i>muse</i>, to think deeply, and <i>amuse</i> come from French <i>muser</i>, "
+                 "and Merriam-Webster says the verb has no link to the goddess.",
+         "groups": [[("music", ["mus", "-ic"], "sounds put together in time; at first, any art of the Muses"), ("musical", ["mus", "-ic", "-al"], "of music; a play with songs"),
+                     ("musically", ["mus", "-ic", "-al", "-ly"], "in a musical way"), ("musician", ["mus", "-ic", "-ian"], "a person who plays or writes music"),
+                     ("musicians", ["mus", "-ic", "-ian", "-s"], "more than one musician")],
+                    [("museum", ["mus", "-eum"], "a place where things worth seeing are kept and shown; at first, a place of the Muses"),
+                     ("museums", ["mus", "-eum", "-s"], "more than one museum")]]},
         _OTHER([("monument", None, "a thing built to keep someone in mind: Latin", ""), ("automatic", None, "working by itself: Greek <i>aut&oacute;matos</i>, self-acting", ""),
-                ("mania", None, "a wild state of mind: Greek <i>man&iacute;a</i>", ""), ("music", None, "the art of the Muses: Greek", ""),
+                ("mania", None, "a wild state of mind: Greek <i>man&iacute;a</i>", ""),
+                ("mosaic", None, "a picture made of many small pieces: through Latin <i>museum</i> (Merriam-Webster)", ""),
                 ("amnesia", None, "loss of memory: Greek", "")]),
     ], "parts": PARTS, "root_parts": ROOT_PARTS,
     "students": ["mind", "remind", "mental", "mention", "comment"],
     "s_lead": "These words come from an old root that means <i>think</i>.",
     "s_pair": [("mind", "Where you think."), ("remind", "Bring back to mind.")],
     "s_paras": ["<b>re + mind</b>: back to mind.", "<b>ment + al</b>: of the mind.", "<b>mind + ful</b>: keeping it in mind."],
-    "uc": "made 5 December 2026 from Pokorny (pp. 726&ndash;728) and the Indo-European Lexicon.",
-    "label": "Root family: *men-", "desc": "A family of thinking: the root *men-, to think, and mind, remind, mindful, mental, mention, comment and monitor.",
+    "uc": "made 5 December 2026 from Pokorny (pp. 726&ndash;728) and the Indo-European Lexicon. The music words were added 9 December 2026 from Watkins and Merriam-Webster.",
+    "label": "Root family: *men-", "desc": "A family of thinking: the root *men-, to think, and mind, remind, mindful, mental, mention, comment, monitor, music, musician and museum.",
 }
 TONG = {
     "slug": "tong", "root": "*tong-", "gloss": "to think, to feel", "kind": "a root family",

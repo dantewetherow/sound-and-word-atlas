@@ -710,5 +710,12 @@
 "lonely": "c.l l.o c.n e> + | c.l b.y ; says 5 ee",
 "atone": "b.a c.t + | l.o c.n e> ; schwa 0",
 "an": "s.a c.n",
-"won": "c.w b.o c.n ; says 1 u"
+"won": "c.w b.o c.n ; says 1 u",
+"music": "c.m l.u | c.s + s.i c.c ; vault 3>1",
+"musical": "c.m l.u | c.s + b.i c.c + | b.a c.l ; vault 3>1 ; schwa 3 ; schwa 5",
+"musically": "c.m l.u | c.s + b.i c.c + | b.a c.l + | c.l b.y ; vault 3>1 ; schwa 3 ; schwa 5 ; says 8 ee",
+"musician": "c.m l.u | c.s + s.i g.ci | b.a c.n ; vault 3>1 ; seam 4 ; schwa 5",
+"musicians": "c.m l.u | c.s + s.i g.ci | b.a c.n + c.s ; vault 3>1 ; seam 4 ; schwa 5",
+"museum": "c.m l.u | c.s + l.e | b.u c.m ; vault 3>1 ; schwa 4",
+"museums": "c.m l.u | c.s + l.e | b.u c.m + c.s ; vault 3>1 ; schwa 4"
 }
