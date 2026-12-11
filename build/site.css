@@ -1747,3 +1747,11 @@ nav.doors { gap: 4px 0; } nav.doors a.door { padding-inline: 9px; font-size: 0.9
 
 /* the families page in three bands (5 December 2026) */
 .fam-band .fam-g { font-family: var(--body); font-size: 0.8rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); margin: 22px 0 8px; }
+
+/* word drill: question and answer sentences (11 December 2026; these rules were written 4 December and never reached this file) */
+.wd-card.has-qa .wd-w svg { height: min(22vh, 22vw); }
+.wd-card.has-qa .wd-plain { font-size: clamp(2.4rem, 9vw, 6rem); }
+.wd-qa { text-align: center; }
+.wd-qa p { margin: 0.25em auto; max-width: 94vw; font-family: var(--body); font-size: clamp(1.8rem, min(5.4vw, 9.5vh), 5.75rem); line-height: 1.2; color: var(--ink); text-wrap: balance; }
+.wd-qa b { font-weight: 700; }
+.wd-qa .wd-a { color: var(--soft); }

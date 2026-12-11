@@ -300,10 +300,10 @@ CSS = """
 .wd-n { color: var(--soft); font-size: 0.9rem; }
 .wd-step { color: var(--soft); font-size: 0.95rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 .wd-card { gap: 3vh; }
-.wd-card.has-qa .wd-w svg { height: min(24vh, 22vw); }
+.wd-card.has-qa .wd-w svg { height: min(22vh, 22vw); }
 .wd-card.has-qa .wd-plain { font-size: clamp(2.4rem, 9vw, 6rem); }
 .wd-qa { text-align: center; }
-.wd-qa p { margin: 0.2em 0; font-family: var(--body); font-size: clamp(1.5rem, 4.4vw, 3rem); line-height: 1.25; color: var(--ink); }
+.wd-qa p { margin: 0.25em auto; max-width: 94vw; font-family: var(--body); font-size: clamp(1.8rem, min(5.4vw, 9.5vh), 5.75rem); line-height: 1.2; color: var(--ink); text-wrap: balance; }
 .wd-qa b { font-weight: 700; }
 .wd-qa .wd-a { color: var(--soft); }
 .wd-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4vw; }
