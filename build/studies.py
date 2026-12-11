@@ -123,6 +123,15 @@ STUDIES = [{
              "as Watkins (2011) lists it: <i>once</i>, <i>none</i>, <i>an</i>, <i>any</i>, Latin <i>uni</i> in <i>uniform</i> "
              "and <i>unicorn</i>, and <i>inch</i> and <i>ounce</i>.",
 }, {
+    "slug": "music",
+    "title": "Music",
+    "sub": "a word from the Muses",
+    "root": "*men-", "root_page": "roots/men.html", "list": "roots/men.html",
+    "words": ["music", "musical", "musically", "musician", "museum", "mosaic"],
+    "blurb": "The Greeks told of nine sisters, the Muses, who looked after song, poems and the other arts. <i>Music</i> is "
+             "mus + ic, an art of the Muses, and a <i>museum</i> was a place of theirs (Merriam-Webster). Learners build "
+             "<i>musical</i> and <i>musician</i>, and meet two look-alikes that are not family: <i>muse</i> and <i>amuse</i>.",
+}, {
     "slug": "fv",
     "title": "Knife, knives",
     "sub": "why some f words change to v",
@@ -1691,6 +1700,113 @@ def one_deck_marked():
     return with_codes(one_deck, ONE_DRAWN)
 
 
+# ------------------------------------------------------------------ music and the Muses (10 December 2026)
+MUSIC_DRAWN = ["music", "musical", "musically", "musician", "museum"]
+
+
+def music_deck():
+    """For learners: music is mus + ic, an art of the Muses; musical, musician and museum are built on the same base.
+    Muse (to think) and amuse look like family and are not. Whether Muse goes back to the root for think is disputed,
+    and the deck says so. Dante asked for it on 10 December 2026 after the music words went onto the *men- page."""
+    D = Deck()
+    rows = lambda items, h=104: "".join(f'<div data-s="{k + 1}">{word(w, h)}<span class="g">{g}</span></div>' for k, (w, g) in enumerate(items))
+    D.slide("Title", f"""<p class="kicker">A word study &middot; a family</p>
+<h1 class="display">Music</h1>
+<p class="subtitle">a word from the Muses</p>
+<div class="pair">{word("music", 120)}{word("museum", 120)}</div>""",
+            "A word study for learners. Click, tap, or press the right arrow for each next piece; N shows and hides these notes. "
+            "The page for teachers is <a href=\"../roots/men.html\">*men-</a>, with the word flow, the word tree and the sources.", "mid")
+
+    D.slide("The Muses", """<h2 class="head">The Muses</h2>
+<p class="lede" data-s="1">Long ago, the Greeks told of nine sisters.</p>
+<p class="lede" data-s="2">They were called the <b>Muses</b>.</p>
+<p class="lede" data-s="3">They looked after song, poems and the other arts.</p>
+<p class="q" data-s="4">Their name is inside some words you know.</p>""",
+            "Merriam-Webster, <i>Muse</i>: any of the nine sister goddesses in Greek mythology presiding over song, poetry and the arts and sciences. "
+            "Ask what the arts are: singing, dancing, telling tales, making pictures.", steps=4)
+
+    D.slide("Music", f"""<h2 class="head">An art of the Muses</h2>
+<div class="pair">{word("music", 150)}</div>
+<p class="q" data-s="1">music: <b class="r">mus</b> + ic</p>
+<p class="lede" data-s="2">At first, music meant any art of the Muses.</p>
+<p class="lede" data-s="3">Now it means the art made of sound.</p>""",
+            "Merriam-Webster: <i>music</i> is from Greek <i>mousik&emacr;</i>, any art presided over by the Muses, from <i>Mousa</i>, Muse. "
+            "The base is <i>mus</i> and the suffix is -ic, as in <i>comic</i> and <i>topic</i>.", steps=3)
+
+    D.slide("Say it", f"""<h2 class="head">Say it, then look</h2>
+<div class="pair">{word("music", 150)}</div>
+<p class="lede" data-s="1">The u spells its name.</p>
+<p class="lede" data-s="2">The s is &lsquo;z&rsquo; said as in zip.</p>
+<p class="q" data-s="3">Two beats: mu, sic. The seam comes after the s.</p>""",
+            "The swoop and the seam do not fall in the same place here. The beats are mu and sic; the parts are mus and ic. "
+            "The i reaches back over one consonant, which is why the u spells its name.", steps=3)
+
+    D.slide("Build on music", f"""<h2 class="head">Build on <b class="r">music</b></h2>
+<div class="fam ladder">{rows([("music", "mus + ic"), ("musical", "mus + ic + al"), ("musically", "mus + ic + al + ly")])}</div>
+<p class="q" data-s="4">Each new part goes on the end. The base stays the same.</p>""",
+            "Say each word and clap the beats: two, three, four. In <i>musical</i> and <i>musically</i> the a is weak. "
+            "Ask for a sentence with each: a musical family, she plays musically.", steps=4)
+
+    D.slide("Musician", f"""<h2 class="head">A person who makes music</h2>
+<div class="pair">{word("musician", 140)}</div>
+<p class="q" data-s="1">musician: <b class="r">mus</b> + ic + ian</p>
+<p class="lede" data-s="2">c-i spells &lsquo;sh&rsquo; said as in ship.</p>
+<p class="lede" data-s="3">music &rarr; musician</p>
+<p class="lede" data-s="4">electric &rarr; electrician: the same ending, not family.</p>""",
+            "The c of <i>music</i> and the i of -ian work as one green unit. <i>Electrician</i> is here for the ending only. "
+            "It shows the same change: the c of -ic joins the i of -ian and spells &lsquo;sh&rsquo; said as in <i>ship</i>.", steps=4)
+
+    D.slide("Museum", f"""<h2 class="head">A place of the Muses</h2>
+<div class="pair">{word("museum", 140)}</div>
+<p class="q" data-s="1">museum: <b class="r">mus</b> + eum</p>
+<p class="lede" data-s="2">Long ago, a museum was a place for the Muses.</p>
+<p class="lede" data-s="3">Now it is a place to see old and rare things.</p>""",
+            "Merriam-Webster: Latin <i>Museum</i>, a place for learned occupation, from Greek <i>Mouseion</i>, of the Muses. "
+            "Three beats: mu, se, um. The e spells its name.", steps=3)
+
+    D.slide("Mosaic", """<h2 class="head">One more, by a long road</h2>
+<p class="q" data-s="1"><b>mosaic</b></p>
+<p class="lede" data-s="2">A mosaic is a picture made of many small pieces.</p>
+<p class="lede" data-s="3">The word started as <b>museum</b> and changed on the way.</p>
+<p class="lede" data-s="4">You can&rsquo;t see <b class="r">mus</b> in it any more.</p>""",
+            "Merriam-Webster: <i>mosaic</i> is from Medieval Latin <i>musaicum</i>, an alteration of Late Latin <i>musivum</i>, from Latin <i>museum</i>. "
+            "It is a relative by history only, so it has no word sum here.", steps=4)
+
+    D.slide("Not in the family", """<h2 class="head">They look like family. They are not.</h2>
+<div class="fam ladder"><div data-s="1"><b style="font-size:64px">muse</b><span class="g">to think for a long time: not in the family</span></div>
+<div data-s="2"><b style="font-size:64px">amuse</b><span class="g">to make someone smile: not in the family</span></div></div>
+<p class="lede" data-s="3">Both came from a French word, <i>muser</i>.</p>
+<p class="q" data-s="4">The same letters do not always mean the same family.</p>""",
+            "Merriam-Webster: the verb <i>muse</i> is from French <i>muser</i> and has no link to the goddess; <i>amuse</i> is a- + <i>muser</i>. "
+            "The test is meaning and history together. <i>Music</i> has a Muse in its history, and <i>amuse</i> does not.", steps=4)
+
+    D.slide("Where Muse came from", """<h2 class="head">Where <b>Muse</b> came from</h2>
+<p class="lede" data-s="1">Some people who study words say it meant <b>think</b>.</p>
+<p class="lede" data-s="2">Then music and <b>mind</b> would be far-off cousins.</p>
+<p class="lede" data-s="3">Other people are not sure.</p>
+<p class="q" data-s="4">Nobody knows for certain. That is allowed.</p>""",
+            "Watkins (2011) puts Greek <i>Mousa</i> under the root <i>men-</i>, to think, with <i>mind</i> and <i>mental</i>. "
+            "Wiktionary&rsquo;s entry calls the origin disputed and lists five proposals. "
+            "The <a href=\"../roots/men.html\">*men-</a> page gives both.", steps=4)
+
+    qs = [("mus + ic", "music"), ("mus + ic + al", "musical"), ("mus + ic + ian", "musician"), ("mus + eum", "museum"),
+          ("a picture made of small pieces", "mosaic"), ("not family: to make someone smile", "amuse")]
+    items = "".join(f'<li>{q} <span class="gap"><span class="ans" data-s="{k + 1}">{a}</span></span></li>' for k, (q, a) in enumerate(qs))
+    D.slide("Your turn", f"""<h2 class="head">Name the word</h2>
+<ol class="blanks" style="gap:22px;font-size:40px;grid-template-columns:1fr 1fr">{items}</ol>""",
+            "Let the class say or write each word before the click. Then ask which words have <i>mus</i> in them, and which one only looks as if it does.", steps=len(qs))
+
+    D.slide("For teachers", """<h2 class="head">For teachers</h2>
+<p class="lede"><i>Music</i>, <i>musical</i>, <i>musician</i> and <i>museum</i> share the base <i>mus</i>, from Greek <i>Mousa</i>, a Muse (Merriam-Webster). <i>Mosaic</i> is a relative by history. <i>Muse</i>, to think, and <i>amuse</i> are look-alikes from French <i>muser</i>.</p>
+<p class="lede">Sources: <a href="https://www.merriam-webster.com/dictionary/music">Merriam-Webster</a> for <i>music</i>, <i>museum</i>, <i>mosaic</i>, <i>muse</i> and <i>amuse</i>. Watkins 2011, <i>men-</i>, for the root. <a href="https://en.wiktionary.org/wiki/%CE%9C%CE%BF%E1%BF%A6%CF%83%CE%B1">Wiktionary</a> for the dispute.</p>
+<p class="lede">The teacher&rsquo;s page is <a href="../roots/men.html">*men-</a>, where the music words sit beside <i>mind</i>, <i>mental</i> and <i>monitor</i>.</p>""", cls="mid")
+    return D
+
+
+def music_deck_marked():
+    return with_codes(music_deck, MUSIC_DRAWN)
+
+
 # ------------------------------------------------------------------ f and v: Knife, knives (28 November 2026)
 def fv_deck():
     """For learners: the f-to-v pattern, stated first (some f words change f to v in the plural or as a verb); which
@@ -2076,7 +2192,7 @@ def hope_deck_marked():
                                   "tube", "pin", "pine", "have", "give", "love", "lace", "page", "blue"], strict=False)
 
 
-DECKS = {"one": one_deck_marked, "hope": hope_deck_marked, "spek": spek_deck_marked, "per": per_deck_marked, "education": educ_deck, "leg": leg_deck, "sign": sign_deck, "phonesthemes": phon_deck_marked, "protect": protect_deck_marked, "form": form_deck_marked, "voice": voice_deck_marked, "fv": fv_deck_marked}
+DECKS = {"one": one_deck_marked, "music": music_deck_marked, "hope": hope_deck_marked, "spek": spek_deck_marked, "per": per_deck_marked, "education": educ_deck, "leg": leg_deck, "sign": sign_deck, "phonesthemes": phon_deck_marked, "protect": protect_deck_marked, "form": form_deck_marked, "voice": voice_deck_marked, "fv": fv_deck_marked}
 
 
 def write(OUT, door_page):
