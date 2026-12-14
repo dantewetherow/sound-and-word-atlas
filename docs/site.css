@@ -1512,6 +1512,8 @@ table.pl td { font-family: var(--display); font-size: 1.3rem; }
 .wd-quick { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
 .wd-quick button { font: inherit; font-size: 0.85rem; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; background: var(--card); color: var(--ink); cursor: pointer; }
 .wd-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+.wd-rh { margin: 1.4em 0 0.3em; font-size: 1.15rem; }
+.wd-chip[id^="rime-"] b { white-space: nowrap; min-width: 3.2em; }
 .wd-chip { font: inherit; font-size: 0.8rem; line-height: 1.25; text-align: left; display: flex; gap: 8px; align-items: baseline; border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; background: var(--card); color: var(--soft); cursor: pointer; min-width: 0; }
 .wd-chip b { font-size: 1rem; font-weight: 600; color: var(--ink); min-width: 1.4em; }
 .wd-chip span { overflow: hidden; text-overflow: ellipsis; }

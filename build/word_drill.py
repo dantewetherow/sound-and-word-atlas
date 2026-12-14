@@ -37,7 +37,34 @@ def data():
             if g not in sets: sets.append(g)
         out.append({"n": n, "t": re.sub(r"\*", "", s["title"]), "w": words, "c": sets})
     sentences(out)
+    for i, (k, step, t, words, sets) in enumerate(RIMES):
+        out.append({"n": 101 + i, "k": k, "from": step, "t": t, "w": words, "c": sets, "q": {}})
     return out
+
+
+# Rime sets (14 December 2026, Dante): words the steps already teach, regrouped by rime for practice after the step.
+# A rime is the vowel of a syllable and what follows it. Only rimes where the consonants after the vowel settle its
+# sound are here, since that is where the research found rimes help (Steacy et al. 2016; the review of 13 December).
+# Each set: the spelling letter by letter, its step, what the rime does, the words from one beat to longer ones, and
+# contrasts that keep the vowel letter and change what follows. Every word has a walk file.
+RIMES = [
+    ("i-n-d", 16, "i spells its name before n-d", ["find", "kind", "mind", "blind", "grind", "behind", "remind", "unkind", "kindness"],
+     [["find", "fin"], ["mind", "mint"], ["kind", "kid"]]),
+    ("i-l-d", 16, "i spells its name before l-d", ["child", "wild", "mild"],
+     [["child", "chill"], ["wild", "will"], ["mild", "milk"], ["child", "children"]]),
+    ("o-l-d", 16, "o spells its name before l-d", ["old", "cold", "gold", "hold", "told", "sold", "bold", "fold", "scold", "older", "unfold"],
+     [["cold", "cod"], ["bold", "bond"], ["hold", "held"]]),
+    ("o-s-t", 16, "o spells its name before s-t in these words", ["most", "post", "host", "ghost", "almost"],
+     [["most", "cost"], ["host", "lost"], ["most", "moss"]]),
+    ("e-a-d", 20, "e-a is short before d in these words", ["head", "bread", "dead", "thread", "spread", "instead", "ready"],
+     [["bead", "bread"], ["dead", "deal"]]),
+    ("o-o-k", 20, "o-o is short before k", ["look", "book", "cook", "hook", "took", "brook"],
+     [["book", "boot"], ["cook", "cool"], ["food", "good"]]),
+    ("a-l-l", 21, "a before l-l, as in ball", ["all", "ball", "call", "fall", "hall", "tall", "wall", "small"],
+     [["bat", "ball"], ["cat", "call"], ["hat", "hall"], ["call", "shall"]]),
+    ("a-l-k", 21, "a before l-k, with a silent l", ["talk", "walk"],
+     [["tack", "talk"], ["walk", "wall"]]),
+]
 
 
 def sentences(D):
@@ -69,7 +96,9 @@ def sentences(D):
 def write(door_page, X):
     D = data()
     chips = "".join(f'<button type="button" class="wd-chip" id="step-{d["n"]}" data-n="{d["n"]}" aria-pressed="false" title="{html.escape(d["t"])}">'
-                    f'<b>{d["n"]}</b><span>{html.escape(d["t"])}</span></button>' for d in D)
+                    f'<b>{d["n"]}</b><span>{html.escape(d["t"])}</span></button>' for d in D if "k" not in d)
+    rchips = "".join(f'<button type="button" class="wd-chip" id="rime-{d["k"]}" data-n="{d["n"]}" aria-pressed="false" title="{html.escape(d["t"])}, from step {d["from"]}">'
+                     f'<b>{d["k"]}</b><span>{html.escape(", ".join(d["w"][:3]))}</span></button>' for d in D if "k" in d)
     seg = lambda key, label, opts: (f'<div class="wd-opt"><span class="wd-lab" aria-hidden="true">{label}</span><div class="seg" role="radiogroup" aria-label="{label}">' + "".join(
         f'<button type="button" role="radio" aria-checked="false" data-{key}="{v}">{t}</button>' for v, t in opts) + "</div></div>")
     inner = f"""<section class="hero"><div class="wrap">
@@ -81,6 +110,11 @@ def write(door_page, X):
 <h2 id="wd-h">Steps</h2>
 <div class="wd-quick" role="group" aria-label="Choose steps"><button type="button" data-pick="1-4">Steps 1 to 4</button><button type="button" data-pick="1-12">1 to 12</button><button type="button" data-pick="13-15">13 to 15: endings</button><button type="button" data-pick="16-27">16 to 27: teams and units</button><button type="button" data-pick="28-32">28 to 32: longer words</button><button type="button" data-pick="39-47">39 to 47: words from parts</button><button type="button" data-pick="all">All</button><button type="button" data-pick="none">None</button></div>
 <div class="wd-chips" role="group" aria-label="Steps in the drill">{chips}</div>
+<h3 id="rimes" class="wd-rh">Rime sets</h3>
+<p class="sub t-only">A rime is the vowel of a syllable and what follows it. These eight sets regroup words from steps 16, 20 and 21 by rime, for practice after the step is taught. In each set, the consonants after the vowel settle its sound: i spells its name before n-d, and e-a is short before d in <i>head</i>.</p>
+<div class="wd-chips" role="group" aria-label="Rime sets in the drill">{rchips}</div>
+<p class="sub t-only">Each set runs from one-syllable words to longer ones, then to its contrasts. A contrast keeps the vowel letter and changes what follows: <i>find</i> and <i>fin</i>, <i>most</i> and <i>cost</i>. Have the learner spell some of the words as well as read them.</p>
+<p class="sub t-only">The expected gain is small. In trials, practice by rime has not beaten teaching each spelling and its sound. It was weaker on spelling new words (<a href="https://doi.org/10.1207/s1532799xssr0904_1">Christensen and Bowey 2005</a>, read as an abstract). Rimes did help older struggling readers on words whose vowel can spell more than one sound (<a href="https://doi.org/10.1080/10888438.2016.1178267">Steacy, Elleman, Lovett and Compton 2016</a>). That is why only such rimes are here.</p>
 <div class="tm-set wd-set" role="group" aria-label="Drill settings">
   {seg("what", "Words", [("both", "Words and contrasts"), ("words", "Words"), ("sets", "Contrasts")])}
   {seg("order", "Order", [("in", "Easiest first"), ("mix", "Shuffled")])}
@@ -120,6 +154,7 @@ JS = """<script>(() => {
   const page = document.querySelector('.wd'); if (!page) return;
   const D = JSON.parse(document.querySelector('.wd-data').textContent);
   const chips = [...page.querySelectorAll('.wd-chip')];
+  const lab = n => { const d = D.find(x => x.n == n); return d && d.k ? 'The ' + d.k + ' words' : 'Step ' + n; };
   const get = (k, d) => { try { return localStorage.getItem('wdrill:' + k) || d; } catch (e) { return d; } };
   const put = (k, v) => { try { localStorage.setItem('wdrill:' + k, v); } catch (e) {} };
   const opt = { what: get('what', 'both'), order: get('order', 'in'), pair: get('pair', 'side'), marks: get('marks', 'on'), pace: get('pace', '0'), sent: get('sent', 'off') };
@@ -183,7 +218,7 @@ JS = """<script>(() => {
   async function draw() {
     const it = deck[i], g = ++gen, marked = opt.marks === 'on' || (opt.marks === 'check' && shown);
     cnt.textContent = (i + 1) + ' of ' + deck.length; bar.style.width = ((i + 1) / deck.length * 100) + '%';
-    stepl.textContent = 'Step ' + it.step.n + ': ' + it.step.t;
+    stepl.textContent = lab(it.step.n) + ': ' + it.step.t;
     const ab = dr.querySelector('.wd-about'), w0 = it.words[it.words.length === 1 ? 0 : 0];      // the pop-up: this word's steps, lists, family and parts
     ab.dataset.walk = 'w-' + w0.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); ab.dataset.w = w0;
     ab.textContent = it.words.length > 1 ? 'About ' + w0 : 'About this word';
@@ -219,7 +254,7 @@ JS = """<script>(() => {
     left.forEach(m => { (by[m.it.step.n] = by[m.it.step.n] || []).push('<span class="wd-' + m.r + '">' + esc(m.it.words.join(' / ')) + '</span>'); });
     box.hidden = false;
     box.querySelector('.wd-tsum').textContent = 'In this tab so far. Got it: ' + all.filter(m => m.r === 'g').length + '. Nearly: ' + all.filter(m => m.r === 'y').length + '. Again: ' + all.filter(m => m.r === 'r').length + '.';
-    box.querySelector('.wd-tleft').innerHTML = left.length ? Object.keys(by).sort((a, b) => a - b).map(n => '<p><b>Step ' + n + '</b> ' + by[n].join(' ') + '</p>').join('') : '';
+    box.querySelector('.wd-tleft').innerHTML = left.length ? Object.keys(by).sort((a, b) => a - b).map(n => '<p><b>' + lab(n) + '</b> ' + by[n].join(' ') + '</p>').join('') : '';
     box.querySelector('.wd-tgo').hidden = !left.length;
   }
   function rate(r) {
@@ -237,7 +272,7 @@ JS = """<script>(() => {
     const all = Object.values(marks), left = all.filter(m => m.r !== 'g'), by = {};
     if (all.length) end.querySelector('.tm-sum').textContent += ' Got it: ' + all.filter(m => m.r === 'g').length + '. Nearly: ' + all.filter(m => m.r === 'y').length + '. Again: ' + all.filter(m => m.r === 'r').length + '.';
     left.forEach(m => { (by[m.it.step.n] = by[m.it.step.n] || []).push('<span class="wd-' + m.r + '">' + esc(m.it.words.join(' / ')) + '</span>'); });
-    end.querySelector('.wd-left').innerHTML = left.length ? '<p>Still to practise:</p>' + Object.keys(by).map(n => '<p><b>Step ' + n + '</b> ' + by[n].join(' ') + '</p>').join('') : '';
+    end.querySelector('.wd-left').innerHTML = left.length ? '<p>Still to practise:</p>' + Object.keys(by).map(n => '<p><b>' + lab(n) + '</b> ' + by[n].join(' ') + '</p>').join('') : '';
     card.innerHTML = ''; dr.classList.add('ended'); end.hidden = false; end.querySelector('.tm-again').focus();
   }
   const stopBeat = () => { clearInterval(beat); beat = null; };
@@ -265,7 +300,7 @@ JS = """<script>(() => {
     const cell = async w => '<span class="wd-bw">' + (marked ? await drawn(w) : plain(w)) + '</span>';
     let h = '';
     for (const d of st) {
-      h += '<section><h3>Step ' + d.n + ': ' + esc(d.t) + '</h3>';
+      h += '<section><h3>' + lab(d.n) + ': ' + esc(d.t) + '</h3>';
       if (opt.what !== 'sets') h += '<div class="wd-bwords">' + (await Promise.all(d.w.map(cell))).join('') + '</div>';
       if (opt.what !== 'words' && d.c.length) h += '<div class="wd-bsets">' + (await Promise.all(d.c.map(async s => '<div class="wd-bset">' + (await Promise.all(s.map(cell))).join('') + '</div>'))).join('') + '</div>';
       h += '</section>';
@@ -290,6 +325,8 @@ CSS = """
 .wd-quick { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
 .wd-quick button { font: inherit; font-size: 0.85rem; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; background: var(--card); color: var(--ink); cursor: pointer; }
 .wd-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+.wd-rh { margin: 1.4em 0 0.3em; font-size: 1.15rem; }
+.wd-chip[id^="rime-"] b { white-space: nowrap; min-width: 3.2em; }
 .wd-chip { font: inherit; font-size: 0.8rem; line-height: 1.25; text-align: left; display: flex; gap: 8px; align-items: baseline; border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; background: var(--card); color: var(--soft); cursor: pointer; min-width: 0; }
 .wd-chip b { font-size: 1rem; font-weight: 600; color: var(--ink); min-width: 1.4em; }
 .wd-chip span { overflow: hidden; text-overflow: ellipsis; }
