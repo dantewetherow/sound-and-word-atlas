@@ -113,6 +113,7 @@ PAGES = [
     ("tents.html", "teachers", "Morpheme cards", "Prefixes, roots and suffixes on cards that stand up, eight to a page, with a set for each word matrix."),
     ("cards.html", "teachers", "Word cards", "Printable cards: the Early Literacy Profile (Central Okanagan) and Dolch words, and grade 3 word sums."),
     ("connections.html", "teachers", "Programs and word lists", "How the path lines up with the word lists and programs schools already use."),
+    ("invented-spelling.html", "teachers", "Invented spelling: what the studies tested", "What the kindergarten studies of invented spelling tested, and a board routine that keeps the feedback step."),
     ("word-lists.html", "teachers", "Early Literacy Profile and Dolch", "Where the Early Literacy Profile (Central Okanagan) words come from in Dolch's lists."),
     ("ufli.html", "teachers", "UFLI Foundations", "For schools that run UFLI: where its lessons meet the path, the mark to draw alongside each part of UFLI, and why the two orders differ."),
     ("explanations.html", "teachers", "Reasons and sources", "Definitions, the notation and its name, and credits."),
@@ -131,7 +132,7 @@ PAGES[-1:-1] = _lists.PAGES                 # the spelling lists, on the teacher
 SHELF_PARENT = {"gym.html": "constructions.html", "ufli.html": "connections.html", "word-lists.html": "connections.html",
                 "presentations.html": "instructions.html", "cards.html": "instructions.html", "tents.html": "instructions.html",
                 "definitions.html": "explanations.html", "system.html": "explanations.html", "silent-e.html": "explanations.html", "syllables.html": "explanations.html", "about.html": "explanations.html", "credits.html": "explanations.html",
-                "calls.html": "explanations.html"}
+                "calls.html": "explanations.html", "invented-spelling.html": "explanations.html"}
 # Pages built and kept at their address, but linked from nowhere: no site map, search, door or step-page link (18 November 2026:
 # the gym, while it needs work). Take a page out of this set to list it again.
 UNLISTED = {"gym.html"}
@@ -457,6 +458,8 @@ def write(OUT, page, header, footer, X):
     X["surprising_words"] = surprising.write(OUT, door_page, X)
     import art_science                                    # the art and science of legomorphics (30 November 2026)
     art_science.write(OUT, door_page, X)
+    import invented_spelling                              # a teacher-facing article (14 December 2026)
+    invented_spelling.write(OUT, door_page, X)
     import system_page                                    # the system definitions as rings (27 November 2026)
     system_page.write(door_page, X)
     # Word families, grouped by the kind of action the root names (30 November 2026, Dante). The groups are ours; each
@@ -510,7 +513,7 @@ def write(OUT, page, header, footer, X):
 </div></section>""")
     door_page("explanations", "Reasons and sources · Sounds and Words, Assembled", "Definitions, the notation and its name, and credits.", f"""{door_head("explanations")}
 <section class="about"><div class="wrap">
-{tiles([x for x in pick("teachers") if x[0] in ("system.html", "silent-e.html", "syllables.html", "definitions.html", "about.html", "credits.html", "calls.html")])}
+{tiles([x for x in pick("teachers") if x[0] in ("system.html", "silent-e.html", "syllables.html", "definitions.html", "about.html", "credits.html", "calls.html", "invented-spelling.html")])}
 {uc("next, pages of ideas: why English spells the way it does, and what the name claims.")}
 </div></section>""")
 
