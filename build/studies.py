@@ -125,13 +125,13 @@ STUDIES = [{
 }, {
     "slug": "music",
     "title": "Music and magic",
-    "sub": "two words with -ic, and the people who make them",
-    "root": "*men-", "root_page": "roots/men.html", "list": "roots/men.html",
-    "words": ["music", "musical", "musically", "musician", "museum", "mosaic", "magic", "magical", "magically", "magician"],
-    "blurb": "The Greeks told of nine sisters, the Muses, who looked after song, poems and the other arts. <i>Music</i> is "
-             "mus + ic, an art of the Muses, and a <i>museum</i> was a place of theirs (Merriam-Webster). <i>Magic</i> is "
-             "mag + ic, the art of a <i>magos</i>, a Persian priest (Merriam-Webster). The two words are not family. They "
-             "are built the same way, and -ian turns each into a person: <i>musician</i>, <i>magician</i>.",
+    "sub": "what -ic and -ian mean, and what they do to a word",
+    "root": "-ic and -ian", "root_page": "parts.html", "list": "parts.html",
+    "words": ["athletic", "heroic", "music", "musical", "musician", "magic", "magical", "magician", "electrician", "librarian"],
+    "blurb": "Learners find what -ic means on words such as <i>athletic</i> and <i>heroic</i>, where the base is a word. "
+             "<i>Music</i> and <i>magic</i> are kept whole, and -ian turns each into a person: <i>musician</i>, <i>magician</i>. "
+             "Each suffix moves the strong beat, and a c before -ian joins its i to spell &lsquo;sh&rsquo; said as in <i>ship</i>. "
+             "The meanings of the suffixes are from Merriam-Webster.",
 }, {
     "slug": "fv",
     "title": "Knife, knives",
@@ -1702,204 +1702,164 @@ def one_deck_marked():
 
 
 # ------------------------------------------------------------------ music and the Muses (10 December 2026)
-MUSIC_DRAWN = ["music", "musical", "musically", "musician", "museum", "magic", "magician", "magical", "magically", "mind", "remind", "mental", "may", "might", "main"]
+MUSIC_DRAWN = ["music", "musical", "musically", "musician", "museum", "magic", "magician", "magical", "magically"]
 
 
 def music_deck():
-    """For learners: music is mus + ic, an art of the Muses; musical, musician and museum are built on the same base.
-    Magic (mag + ic, the art of a magos) was folded in on 14 December 2026 at Dante's request: the two words are not
-    family and share -ic and -ian, with the c of -ic joining the i of -ian to spell 'sh' (musician, magician).
-    Muse (to think) and amuse look like family and are not. Whether Muse goes back to the root for think is disputed,
-    and the deck says so. Dante asked for it on 10 December 2026 after the music words went onto the *men- page."""
+    """For learners: -ic and -ian, on music and magic. Rebuilt on 14 December 2026 at Dante's request as a synchronic,
+    morphophonemic study: what the two suffixes mean now, and what they do to the sound of a word (the strong beat
+    moves, the c joins the i of -ian to spell 'sh'). -ic is taught on words where the base is a word (athlete,
+    athletic); music and magic are kept whole, since taking off their -ic leaves no word (Dante, the same day). The
+    history of the two words stays on the *men- and *magh- pages. The first version (10 December) was built around
+    the Muses."""
     D = Deck()
-    rows = lambda items, h=104: "".join(f'<div data-s="{k + 1}">{word(w, h)}<span class="g">{g}</span></div>' for k, (w, g) in enumerate(items))
-    D.slide("Title", f"""<p class="kicker">A word study &middot; a family</p>
+    two = lambda pairs: "".join(f'<p data-s="{k + 1}">{x}</p><p data-s="{k + 1}">{y}</p>' for k, (x, y) in enumerate(pairs))
+    D.slide("Title", f"""<p class="kicker">A word study &middot; two suffixes</p>
 <h1 class="display">Music and magic</h1>
-<p class="subtitle">two words with -ic, and the people who make them</p>
-<div class="pair">{word("music", 120)}{word("magic", 120)}</div>""",
+<p class="subtitle">what -ic and -ian mean, and what they do to a word</p>
+<div class="pair">{word("musician", 120)}{word("magician", 120)}</div>""",
             "A word study for learners. Click, tap, or press the right arrow for each next piece; N shows and hides these notes. "
-            "The page for teachers is <a href=\"../roots/men.html\">*men-</a>, with the word flow, the word tree and the sources.", "mid")
+            "It looks at the words as they are now: their parts, what the parts mean, and how the sound changes when a part is added.", "mid")
 
-    D.slide("The Muses", """<h2 class="head">The Muses</h2>
-<p class="lede" data-s="1">Long ago, the Greeks told of nine sisters.</p>
-<p class="lede" data-s="2">They were called the <b>Muses</b>.</p>
-<p class="lede" data-s="3">They looked after song, poems and the other arts.</p>
-<p class="q" data-s="4">Their name is inside some words you know.</p>""",
-            "Merriam-Webster, <i>Muse</i>: any of the nine sister goddesses in Greek mythology presiding over song, poetry and the arts and sciences. "
-            "Ask what the arts are: singing, dancing, telling tales, making pictures.", steps=4)
+    D.slide("What -ic means", f"""<h2 class="head">-ic means <b>to do with</b></h2>
+<div class="ishas" style="max-width:1000px"><h3>the word</h3><h3>with -ic</h3>
+{two([("athlete", "athletic"), ("hero", "heroic"), ("poet", "poetic"), ("artist", "artistic")])}</div>
+<p class="q" data-s="5">athletic: to do with an athlete, or like one.</p>""",
+            "Merriam-Webster gives -ic as having the character or form of, and of or relating to. "
+            "Each base here is a word, so learners can see the suffix go on. The e of <i>athlete</i> drops: athlet(e) + ic. "
+            "Ask what each -ic word means before the last click.", steps=5)
 
-    D.slide("Music", f"""<h2 class="head">An art of the Muses</h2>
-<div class="pair">{word("music", 150)}</div>
-<p class="q" data-s="1">music: <b class="r">mus</b> + ic</p>
-<p class="lede" data-s="2">At first, music meant any art of the Muses.</p>
-<p class="lede" data-s="3">Now it means the art made of sound.</p>""",
-            "Merriam-Webster: <i>music</i> is from Greek <i>mousik&emacr;</i>, any art presided over by the Muses, from <i>Mousa</i>, Muse. "
-            "The base is <i>mus</i> and the suffix is -ic, as in <i>comic</i> and <i>topic</i>.", steps=3)
+    D.slide("-ic moves the beat", """<h2 class="head">-ic moves the strong beat</h2>
+<div class="ishas" style="max-width:1000px"><h3>the word</h3><h3>with -ic</h3>
+<p data-s="1"><b>ath</b>lete</p><p data-s="1">ath<b>let</b>ic</p>
+<p data-s="2"><b>he</b>ro</p><p data-s="2">he<b>ro</b>ic</p>
+<p data-s="3"><b>po</b>et</p><p data-s="3">po<b>et</b>ic</p>
+<p data-s="4"><b>art</b>ist</p><p data-s="4">art<b>ist</b>ic</p></div>
+<p class="q" data-s="5">The strong beat lands just before -ic.</p>""",
+            "Say each pair and tap the strong beat. In a word with -ic the strong beat falls on the syllable before the suffix. "
+            "The vowel there can change too: the second e of <i>athlete</i> spells its name, and in <i>athletic</i> it is short. "
+            "The statement of the pattern is ours.", steps=5)
 
-    D.slide("Say it", f"""<h2 class="head">Say it, then look</h2>
-<div class="pair">{word("music", 150)}</div>
-<p class="lede" data-s="1">The u spells its name.</p>
-<p class="lede" data-s="2">The s is &lsquo;z&rsquo; said as in zip.</p>
-<p class="q" data-s="3">Two beats: mu, sic. The seam comes after the s.</p>""",
-            "The swoop and the seam do not fall in the same place here. The beats are mu and sic; the parts are mus and ic. "
-            "The i reaches back over one consonant, which is why the u spells its name.", steps=3)
+    D.slide("Music and magic", f"""<h2 class="head">Two words that end in i-c</h2>
+<div class="pair">{word("music", 130)}{word("magic", 130)}</div>
+<p class="lede" data-s="1">Take i-c off athletic and a word is left.</p>
+<p class="lede" data-s="2">Take i-c off music or magic and no word is left.</p>
+<p class="q" data-s="3">So we keep music and magic whole, and build on them.</p>""",
+            "<i>Music</i> and <i>magic</i> behave like -ic words: the strong beat is just before the i-c, and they take -al and -ian as <i>electric</i> does. "
+            "For a learner today there is no <i>mus</i> or <i>mag</i> to find, so this study treats each as one base. "
+            "The root pages show the older parts.", steps=3)
 
-    D.slide("Build on music", f"""<h2 class="head">Build on <b class="r">music</b></h2>
-<div class="fam ladder">{rows([("music", "mus + ic"), ("musical", "mus + ic + al"), ("musically", "mus + ic + al + ly")])}</div>
-<p class="q" data-s="4">Each new part goes on the end. The base stays the same.</p>""",
-            "Say each word and clap the beats: two, three, four. In <i>musical</i> and <i>musically</i> the a is weak. "
-            "Ask for a sentence with each: a musical family, she plays musically.", steps=4)
-
-    D.slide("Magic", f"""<h2 class="head">The art of a magos</h2>
-<p class="lede" data-s="1">Long ago, Persia had a group of wise priests.</p>
-<p class="lede" data-s="2">The Greeks called one of them a <b>magos</b>.</p>
-<div class="pair" data-s="3">{word("magic", 150)}</div>
-<p class="q" data-s="4">magic: <b class="r">mag</b> + ic</p>
-<p class="lede" data-s="5">At first, magic meant the art of a magos.</p>""",
-            "Merriam-Webster: <i>magic</i> is from Greek <i>magik&emacr;</i>, from <i>magos</i>, a magus or sorcerer, a word of Iranian origin. "
-            "Its entry for <i>magus</i> gives a member of a priestly class among the ancient Medes and Persians. "
-            "The plural is <i>magi</i>, the word used for the wise men from the East.", steps=5)
-
-    D.slide("Two words, one shape", f"""<h2 class="head">Two words built the same way</h2>
-<div class="fam ladder">{rows([("music", "mus + ic"), ("magic", "mag + ic")], 120)}</div>
-<p class="lede" data-s="3">The Muses and the magi are not the same people.</p>
-<p class="q" data-s="4">The two words are not family. They share an ending.</p>""",
-            "Each word is a base and -ic. Merriam-Webster gives -ic as of or relating to. "
-            "The bases differ in history and meaning, so the shared -ic does not make a family.", steps=4)
-
-    D.slide("Say magic", f"""<h2 class="head">Say them, then look</h2>
+    D.slide("Say them", f"""<h2 class="head">Say them, then look</h2>
 <div class="pair">{word("music", 130)}{word("magic", 130)}</div>
 <p class="lede" data-s="1">In music, the u spells its name.</p>
 <p class="lede" data-s="2">In magic, the a is short, as in <b>map</b>.</p>
 <p class="lede" data-s="3">The g is &lsquo;j&rsquo; said as in jam.</p>
 <p class="q" data-s="4">The i after it makes the g soft.</p>""",
-            "The vowel before -ic is short in most words: <i>magic</i>, <i>comic</i>, <i>topic</i>, <i>panic</i>, <i>logic</i>. "
-            "A u keeps its name: <i>music</i>, <i>cubic</i>, <i>tunic</i>. That reading of the pattern is ours. "
-            "In <i>magic</i> the beats are mag and ic, so the swoop and the seam fall together.", steps=4)
+            "The vowel before i-c is short in most words: <i>magic</i>, <i>comic</i>, <i>topic</i>, <i>panic</i>, <i>logic</i>. "
+            "A u keeps its name: <i>music</i>, <i>cubic</i>, <i>tunic</i>. That reading of the pattern is ours.", steps=4)
 
-    D.slide("Build on magic", f"""<h2 class="head">Build on <b class="r">magic</b></h2>
-<div class="fam ladder">{rows([("magic", "mag + ic"), ("magical", "mag + ic + al"), ("magically", "mag + ic + al + ly")])}</div>
-<p class="q" data-s="4">The same parts went on music: musical, musically.</p>""",
-            "Put the two ladders side by side on the board: <i>music, musical, musically</i> and <i>magic, magical, magically</i>. "
-            "In both, the i of -ic and the a of -al are weak. Ask for a sentence with each: a magical night, the coin magically came back.", steps=4)
+    D.slide("Add -al", f"""<h2 class="head">Add <b>-al</b>, then <b>-ly</b></h2>
+<div class="fam" style="gap:10px 70px;max-width:1100px">
+<div data-s="1">{word("musical", 96)}</div><div data-s="1">{word("magical", 96)}</div>
+<div data-s="2">{word("musically", 96)}</div><div data-s="2">{word("magically", 96)}</div></div>
+<p class="lede" data-s="3">music + al, magic + al. The strong beat stays put.</p>
+<p class="q" data-s="4">The i and the a go weak.</p>""",
+            "Say <i>musical</i> slowly, then at speed: the i before the c and the a of -al are weak. "
+            "Ask for a sentence with each: a musical family, a magical night.", steps=4)
 
-    D.slide("Musician", f"""<h2 class="head">A person who makes music</h2>
-<div class="pair">{word("musician", 140)}</div>
-<p class="q" data-s="1">musician: <b class="r">mus</b> + ic + ian</p>
-<p class="lede" data-s="2">-ian on the end makes the word a person.</p>
-<p class="lede" data-s="3">music &rarr; musician</p>""",
-            "Merriam-Webster lists -ician as a suffix for a specialist or practitioner, from French <i>-icien</i>: the -ic of words such as <i>rhetoric</i> with -ian. "
-            "On this slide the two parts are shown apart, because learners already know <i>music</i>.", steps=3)
+    D.slide("What -ian means", f"""<h2 class="head">-ian makes a <b>person</b></h2>
+<div class="fam" style="gap:10px 70px;max-width:1100px">
+<div data-s="1">{word("musician", 120)}</div><div data-s="2">{word("magician", 120)}</div></div>
+<p class="lede" data-s="3">music + ian, magic + ian.</p>
+<p class="q" data-s="4">A musician makes music. A magician does magic.</p>""",
+            "Merriam-Webster lists -ician as a suffix for a specialist or practitioner, made of -ic and -ian. "
+            "Here the i-c is already in the base, so the sum is the word and -ian.", steps=4)
 
-    D.slide("Magician", f"""<h2 class="head">A person who does magic</h2>
-<div class="pair">{word("magician", 140)}</div>
-<p class="q" data-s="1">magician: <b class="r">mag</b> + ic + ian</p>
-<p class="lede" data-s="2">magic &rarr; magician</p>
-<p class="q" data-s="3">The same two parts go on the end of both bases.</p>""",
-            "Ask the class to build it before the click: say <i>magic</i>, then add the part that makes a person. "
-            "The first a is weak in <i>magician</i>, and the beat moves to the second part: ma, GI, cian.", steps=3)
-
-    D.slide("Hear the c change", f"""<h2 class="head">The c changes its sound</h2>
+    D.slide("The c changes", f"""<h2 class="head">The c changes its sound</h2>
 <div class="pair">{word("music", 110)}{word("musician", 110)}</div>
 <p class="lede" data-s="1">In music, the c is &lsquo;k&rsquo; said as in kit.</p>
 <p class="lede" data-s="2">In musician, c-i spells &lsquo;sh&rsquo; said as in ship.</p>
 <p class="lede" data-s="3">magic and magician do the same.</p>
 <p class="q" data-s="4">The c stays, so you can still see <b>music</b> inside.</p>""",
-            "The c of -ic and the i of -ian work as one green unit. The seam falls inside it, between the c and the i. "
-            "Spelling the sound with s-h would hide the word <i>music</i>. Keeping the c shows the parts.", steps=4)
+            "The c of the base and the i of -ian work as one green unit, and the seam falls inside it. "
+            "The sound changes and the spelling of the base does not. That is why <i>musician</i> has no s-h.", steps=4)
+
+    D.slide("-ian moves the beat", """<h2 class="head">-ian moves the strong beat too</h2>
+<div class="ishas" style="max-width:1000px"><h3>the word</h3><h3>with -ian</h3>
+<p data-s="1"><b>mu</b>sic</p><p data-s="1">mu<b>si</b>cian</p>
+<p data-s="2"><b>ma</b>gic</p><p data-s="2">ma<b>gi</b>cian</p>
+<p data-s="3">e<b>lec</b>tric</p><p data-s="3">elec<b>tri</b>cian</p></div>
+<p class="lede" data-s="4">The strong beat lands just before -ian.</p>
+<p class="q" data-s="5">In magician, the first a goes weak.</p>""",
+            "Say each pair and tap the strong beat. The i before the c was weak or short, and now it carries the beat. "
+            "In <i>magician</i> the a loses the beat and goes weak. In <i>musician</i> the u keeps its name. The statement of the pattern is ours.", steps=5)
 
     pp = [("electric", "electrician"), ("politics", "politician"), ("mathematics", "mathematician"), ("optics", "optician")]
-    cells = "".join(f'<p data-s="{k + 1}">{a2}</p><p data-s="{k + 1}">{b2}</p>' for k, (a2, b2) in enumerate(pp))
     D.slide("More people", f"""<h2 class="head">More words that do this</h2>
-<div class="ishas" style="max-width:1000px"><h3>ends in <b>-ic</b></h3><h3>the person</h3>
-{cells}</div>
-<p class="q" data-s="{len(pp) + 1}">Not family. The same ending, and the same change in the c.</p>""",
+<div class="ishas" style="max-width:1000px"><h3>ends in <b>i-c</b></h3><h3>the person</h3>
+{two(pp)}</div>
+<p class="q" data-s="{len(pp) + 1}">The same ending, and the same change in the c.</p>""",
             "Say the first word and ask for the person before each click. More pairs: <i>clinic, clinician</i>; <i>logic, logician</i>; "
             "<i>tactic, tactician</i>; <i>statistic, statistician</i>; <i>technical, technician</i>. "
             "<i>Beautician</i> has no -ic word inside it: Merriam-Webster treats -ician there as one suffix.", steps=len(pp) + 1)
 
-    ia = [("library", "librarian"), ("history", "historian"), ("comedy", "comedian"), ("Canada", "Canadian")]
-    cells = "".join(f'<p data-s="{k + 1}">{a2}</p><p data-s="{k + 1}">{b2}</p>' for k, (a2, b2) in enumerate(ia))
-    D.slide("-ian by itself", f"""<h2 class="head">-ian without -ic</h2>
+    D.slide("-ian by itself", """<h2 class="head">-ian without i-c</h2>
 <div class="ishas" style="max-width:1000px"><h3>the word</h3><h3>the person</h3>
-{cells}</div>
-<p class="q" data-s="{len(ia) + 1}">No c here, so no &lsquo;sh&rsquo;. You hear the i and the a.</p>""",
-            "These show that -ian is a part in its own right. In <i>librarian</i> and <i>historian</i> the y of the base and the i of the ending are one letter. "
-            "The <a href=\"../ytoi.html\">y to i</a> page has the convention. The grouping on this slide is ours.", steps=len(ia) + 1)
+<p data-s="1"><b>li</b>brary</p><p data-s="1">li<b>brar</b>ian</p>
+<p data-s="2"><b>his</b>tory</p><p data-s="2">his<b>tor</b>ian</p>
+<p data-s="3"><b>com</b>edy</p><p data-s="3">co<b>me</b>dian</p>
+<p data-s="4"><b>Can</b>ada</p><p data-s="4">Ca<b>na</b>dian</p></div>
+<p class="q" data-s="5">No c, so no &lsquo;sh&rsquo;. The beat still moves.</p>""",
+            "These show that -ian is a part in its own right, and that it moves the beat with or without a c before it. "
+            "In <i>librarian</i> and <i>historian</i> the y of the base and the i of the ending are one letter. "
+            "The <a href=\"../ytoi.html\">y to i</a> page has the convention. The grouping on this slide is ours.", steps=5)
 
-    D.slide("Museum", f"""<h2 class="head">A place of the Muses</h2>
-<div class="pair">{word("museum", 140)}</div>
-<p class="q" data-s="1">museum: <b class="r">mus</b> + eum</p>
-<p class="lede" data-s="2">Long ago, a museum was a place for the Muses.</p>
-<p class="lede" data-s="3">Now it is a place to see old and rare things.</p>""",
-            "Merriam-Webster: Latin <i>Museum</i>, a place for learned occupation, from Greek <i>Mouseion</i>, of the Muses. "
-            "Three beats: mu, se, um. The e spells its name.", steps=3)
+    D.slide("-ic for a person", """<h2 class="head">Sometimes the -ic word is the person</h2>
+<div class="fam ladder"><div data-s="1"><b style="font-size:60px">mechanic</b><span class="g">a person who fixes machines</span></div>
+<div data-s="2"><b style="font-size:60px">critic</b><span class="g">a person who judges work</span></div>
+<div data-s="3"><b style="font-size:60px">comic</b><span class="g">a person who tells jokes</span></div></div>
+<p class="q" data-s="4">These take no -ian. The word names the person.</p>""",
+            "Merriam-Webster gives -ic a second job, as a noun suffix: someone belonging to or connected with, as in <i>academic</i>. "
+            "So English has <i>mechanic</i> for the person and <i>musician</i> for the person. Which one a word takes has to be learned.", steps=4)
 
-    D.slide("Mosaic", """<h2 class="head">One more, by a long road</h2>
-<p class="q" data-s="1"><b>mosaic</b></p>
-<p class="lede" data-s="2">A mosaic is a picture made of many small pieces.</p>
-<p class="lede" data-s="3">The word started as <b>museum</b> and changed on the way.</p>
-<p class="lede" data-s="4">You can&rsquo;t see <b class="r">mus</b> in it any more.</p>""",
-            "Merriam-Webster: <i>mosaic</i> is from Medieval Latin <i>musaicum</i>, an alteration of Late Latin <i>musivum</i>, from Latin <i>museum</i>. "
-            "It is a relative by history only, so it has no word sum here.", steps=4)
-
-    D.slide("Not in the family", """<h2 class="head">They look like family. They are not.</h2>
-<div class="fam ladder"><div data-s="1"><b style="font-size:64px">muse</b><span class="g">to think for a long time: not in the family</span></div>
-<div data-s="2"><b style="font-size:64px">amuse</b><span class="g">to make someone smile: not in the family</span></div></div>
-<p class="lede" data-s="3">Both came from a French word, <i>muser</i>.</p>
-<p class="q" data-s="4">The same letters do not always mean the same family.</p>""",
-            "Merriam-Webster: the verb <i>muse</i> is from French <i>muser</i> and has no link to the goddess; <i>amuse</i> is a- + <i>muser</i>. "
-            "The test is meaning and history together. <i>Music</i> has a Muse in its history, and <i>amuse</i> does not.", steps=4)
-
-    D.slide("Where Muse came from", """<h2 class="head">Where <b>Muse</b> came from</h2>
-<p class="lede" data-s="1">Some people who study words say it meant <b>think</b>.</p>
-<p class="lede" data-s="2">Then music and <b>mind</b> would be far-off cousins.</p>
-<p class="lede" data-s="3">Other people are not sure.</p>
-<p class="q" data-s="4">Nobody knows for certain. That is allowed.</p>""",
-            "Watkins (2011) puts Greek <i>Mousa</i> under the root <i>men-</i>, to think, with <i>mind</i> and <i>mental</i>. "
-            "Wiktionary&rsquo;s entry calls the origin disputed and lists five proposals. "
-            "The <a href=\"../roots/men.html\">*men-</a> page gives both.", steps=4)
-
-    D.slide("The think family", f"""<h2 class="head">If Muse meant <b>think</b></h2>
-<div class="fam ladder">{rows([("mind", "the part of you that thinks"), ("remind", "bring back to mind"), ("mental", "of the mind")], 96)}</div>
-<p class="q" data-s="4">These would be cousins of music, far back.</p>""",
-            "These three are on the <a href=\"../roots/men.html\">*men-</a> page, from the Indo-European Lexicon. Watkins (2011) puts <i>Mousa</i> with them. "
-            "None of them has <i>mus</i> in it, so the link is by history and not by spelling.", steps=4)
-
-    D.slide("Where mag came from", """<h2 class="head">Where <b>magos</b> came from</h2>
-<p class="lede" data-s="1">The word came to Greek from Old Persian.</p>
-<p class="lede" data-s="2">It may be from a root that meant <b>to have power</b>.</p>
-<p class="q" data-s="3">That one is a maybe too.</p>""",
-            "Watkins (2011) lists <i>magic</i> and <i>magus</i> under the root <i>magh-</i>, to be able or have power, and marks the link as possible. "
-            "The same entry has <i>may</i>, <i>might</i>, <i>main</i>, <i>machine</i> and <i>mechanic</i>. "
-            "Merriam-Webster traces <i>magic</i> to Old Persian <i>magu&scaron;</i> and stops there.", steps=3)
-
-    D.slide("The power family", f"""<h2 class="head">If magos meant <b>mighty one</b></h2>
-<div class="fam ladder">{rows([("may", "at first: be able to"), ("might", "power"), ("main", "at first: power")], 96)}</div>
-<p class="lede" data-s="4"><b>machine</b> and <b>mechanic</b> are in this family too.</p>
-<p class="q" data-s="5">A machine gives you the power to do a job.</p>""",
-            "Watkins (2011), <i>magh-</i>: Old English <i>magan</i>, to be able, gives <i>may</i>; <i>miht</i>, power, gives <i>might</i>; <i>m&aelig;gen</i>, power, gives <i>main</i>. "
-            "Greek <i>m&emacr;khan&emacr;</i>, a device, gives <i>machine</i> and <i>mechanic</i>. The page for teachers is <a href=\"../roots/magh.html\">*magh-</a>. "
-            "<i>Mechanic</i> is mechan + ic: one more word built with -ic.", steps=5)
-
-    qs = [("mus + ic", "music"), ("mag + ic", "magic"), ("mus + ic + ian", "musician"), ("mag + ic + ian", "magician"),
-          ("mus + ic + al", "musical"), ("mus + eum", "museum"), ("electric + ian", "electrician"),
-          ("not family: to make someone smile", "amuse")]
+    qs = [("athlete + ic", "athletic"), ("hero + ic", "heroic"), ("music + al", "musical"), ("magic + al", "magical"),
+          ("music + ian", "musician"), ("magic + ian", "magician"), ("electric + ian", "electrician"), ("library + ian", "librarian")]
     items = "".join(f'<li>{q} <span class="gap"><span class="ans" data-s="{k + 1}">{a}</span></span></li>' for k, (q, a) in enumerate(qs))
     D.slide("Your turn", f"""<h2 class="head">Name the word</h2>
 <ol class="blanks" style="gap:22px;font-size:40px;grid-template-columns:1fr 1fr">{items}</ol>""",
-            "Let the class say or write each word before the click. Then ask which words have <i>mus</i> in them, which have <i>mag</i>, and which one only looks like family.", steps=len(qs))
+            "Let the class say or write each word before the click. Then ask two things of each: where is the strong beat, and what sound does the c spell. "
+            "Two joins to talk through: the e of <i>athlete</i> drops, and the y of <i>library</i> turns to i.", steps=len(qs))
 
     D.slide("For teachers", """<h2 class="head">For teachers</h2>
-<p class="lede"><i>Music</i>, <i>musical</i>, <i>musician</i> and <i>museum</i> share the base <i>mus</i>, from Greek <i>Mousa</i>, a Muse (Merriam-Webster). <i>Magic</i> and <i>magician</i> share <i>mag</i>, from Greek <i>magos</i> (Merriam-Webster). The two sets are not related. They share -ic and -ian.</p>
-<p class="lede"><i>Mosaic</i> is a relative of <i>music</i> by history. <i>Muse</i>, to think, and <i>amuse</i> are look-alikes from French <i>muser</i>.</p>
-<p class="lede">Sources: <a href="https://www.merriam-webster.com/dictionary/music">Merriam-Webster</a> for <i>music</i>, <i>museum</i>, <i>mosaic</i>, <i>muse</i>, <i>amuse</i>, <a href="https://www.merriam-webster.com/dictionary/magic"><i>magic</i></a>, <i>magus</i>, -ic and <a href="https://www.merriam-webster.com/dictionary/-ician">-ician</a>. Watkins 2011, <i>men-</i> and <i>magh-</i>, for the roots. <a href="https://en.wiktionary.org/wiki/%CE%9C%CE%BF%E1%BF%A6%CF%83%CE%B1">Wiktionary</a> for the dispute over <i>Mousa</i>.</p>
-<p class="lede">The teacher&rsquo;s page is <a href="../roots/men.html">*men-</a>, where the music words sit beside <i>mind</i>, <i>mental</i> and <i>monitor</i>. The magic words sit on <a href="../roots/magh.html">*magh-</a> beside <i>may</i>, <i>might</i>, <i>main</i> and <i>mechanic</i>.</p>""", cls="mid")
+<p class="lede">This study treats the words as they are now. -ic means to do with, and -ian names a person (Merriam-Webster, -ic and -ician). Each suffix pulls the strong beat to the syllable before it. A c before -ian joins its i to spell &lsquo;sh&rsquo; said as in <i>ship</i>.</p>
+<p class="lede"><i>Music</i> and <i>magic</i> are kept whole here, because a learner finds no word under their i-c. The two statements about the strong beat are ours. So is the grouping of the -ian words.</p>
+<p class="lede">Sources: <a href="https://www.merriam-webster.com/dictionary/-ic">Merriam-Webster</a> for -ic and <a href="https://www.merriam-webster.com/dictionary/-ician">-ician</a>.</p>
+<p class="lede">The history of the two words is on the root pages, with the points still in dispute: <a href="../roots/men.html">*men-</a> for <i>music</i> and <a href="../roots/magh.html">*magh-</a> for <i>magic</i>. Those pages show the older parts, mus + ic and mag + ic.</p>""", cls="mid")
     return D
 
 
+# In this study music and magic are whole bases, so their marks carry no seam before the i-c (14 December 2026).
+MUSIC_WHOLE = {
+    "music": "c.m l.u | c.s s.i c.c ; vault 3>1",
+    "musical": "c.m l.u | c.s b.i c.c + | b.a c.l ; vault 3>1 ; schwa 3 ; schwa 5",
+    "musically": "c.m l.u | c.s b.i c.c + | b.a c.l + | c.l b.y ; vault 3>1 ; schwa 3 ; schwa 5 ; says 8 ee",
+    "musician": "c.m l.u | c.s s.i g.ci | b.a c.n ; vault 3>1 ; seam 4 ; schwa 5",
+    "magic": "c.m s.a c.g | s.i c.c ; nudge 3>2",
+    "magical": "c.m s.a c.g | b.i c.c + | b.a c.l ; nudge 3>2 ; schwa 3 ; schwa 5",
+    "magically": "c.m s.a c.g | b.i c.c + | b.a c.l + | c.l b.y ; nudge 3>2 ; schwa 3 ; schwa 5 ; says 8 ee",
+    "magician": "c.m b.a | c.g s.i g.ci | b.a c.n ; nudge 3>2 ; schwa 1 ; schwa 5 ; seam 4",
+}
+
+
 def music_deck_marked():
-    return with_codes(music_deck, MUSIC_DRAWN)
+    had = {w: LW.W.get(w) for w in MUSIC_WHOLE}
+    LW.W.update(MUSIC_WHOLE)
+    try: return music_deck()
+    finally:
+        for w, c0 in had.items():
+            if c0 is None: LW.W.pop(w, None)
+            else: LW.W[w] = c0
+
 
 
 # ------------------------------------------------------------------ f and v: Knife, knives (28 November 2026)
