@@ -469,7 +469,7 @@ def write(OUT, page, header, footer, X):
             ("Seeing and knowing", ["weid", "spek", "gno"]), ("Thinking", ["men", "tong"]), ("Speaking", ["bha"]), ("Going", ["ei"]), ("Taking and gathering", ["ghend", "leg"]), ("Leading and ruling", ["deuk", "reg"]),
             ("Carrying across", ["port", "bher"]), ("Trying", ["per"]), ("Cutting and covering", ["skribh", "skei", "sker", "steg"]),
             ("Fitting together and building", ["ar", "ster", "bheu"]), ("Measuring and increasing", ["med", "aug"]), ("Standing and setting", ["sta", "dhe"]), ("Making and doing", ["dhe"]),
-            ("Being, growing and being born", ["bheu", "gene", "bher"]), ("Wishing and trusting", ["hope"])]),
+            ("Being, growing and being born", ["bheu", "gene", "bher"]), ("Wishing and trusting", ["hope"]), ("Being able", ["magh"])]),
         ("Things and qualities", "Roots and bases that name a thing, a person or what something is like.", [
             ("Marks, shapes and codes", ["sign", "form", "code"]), ("Light", ["leuk", "dei"]), ("People", ["human", "manu"]), ("Chance", ["hap"])]),
         ("Small words", "Roots of the words that point, ask, count and say no.", [

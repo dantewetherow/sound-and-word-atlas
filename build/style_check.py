@@ -108,10 +108,17 @@ def check_page(path):
             if re.match(r"(Sources?|Read on|Forms and meanings)\b", txt) or set(el.get("class") or []) & {"src", "srcnote", "psrc", "lhome"} \
                or str(path).endswith("credits.html"): continue   # a citation or a list of step links is not prose
             check_text(el.get_text(" ", strip=True), "page", False, out, masked(el))
+    subj = next((rx for k, rx in SUBJECT.items() if str(path).replace("\\", "/").endswith(k)), None)
+    if subj: out = [r for r in out if not (r[0] in "WH" and re.search(subj, r[2], re.I) and not re.search(subj, re.sub(subj, "", r[3], flags=re.I) if r[0] == "H" else "", re.I)
+                                           and all(not re.search(p2, re.sub(subj, "", r[2], flags=re.I), re.I) for p2 in WORDS))]
     seen, uniq = set(), []
     for r in out:
         if r not in seen: seen.add(r); uniq.append(r)
     return uniq
+
+
+# Pages whose subject is a flagged word: the word is being studied, so its own flag is dropped there (14 December 2026).
+SUBJECT = {k: r"\bmagic\w*" for k in ("studies/music.html", "/studies.html", "/tools.html", "roots/men.html", "roots/magh.html", "/parts.html", "/sitemap.html")}
 
 
 def run(OUT, paths=None):

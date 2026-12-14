@@ -27,6 +27,9 @@ def _key(p):
 
 _DICT = None
 INFL = ("-s", "-es", "-ed", "-ing")
+# Words that take no inflected form here: the dictionary lists the spelling as a name, not as a form of the word
+# (14 December 2026: mays, the surname, is not a form of may).
+NO_FORMS = {"may"}
 
 # Checked 30 November 2026, when Dante found knowed in the know matrix. The CMU Pronouncing Dictionary lists dialect,
 # slang and rare forms beside standard ones, so a spelling being in it isn't enough.
@@ -171,7 +174,7 @@ def forms(w, parts):
     drops (pro + duc(e) + ing), y turns to i (sign + i + fy>i + es), or the last consonant doubles. Only spellings
     the CMU Pronouncing Dictionary lists are kept, so a noun gets its plural and a verb its -ed and -ing."""
     import re
-    if parts[-1] in INFL or not re.fullmatch(r"[a-z]+", w): return []
+    if parts[-1] in INFL or not re.fullmatch(r"[a-z]+", w) or w in NO_FORMS: return []
     last, head, out = parts[-1], parts[:-1], []
     drop = lambda p: p[:-1] + "(e)" if p.endswith("e") else p
     cy = re.search(r"[^aeiou]y$", w)

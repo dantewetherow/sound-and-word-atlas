@@ -3709,6 +3709,93 @@ OINO = {
 ROOTS = ROOTS + [OINO]
 
 
+# *magh-, to be able, have power. Watkins 2011, magh-: 1 (Germanic *magan, to be able: may; dismay through Old French),
+# 2 (Old English miht, power: might), 3 (Old English maegen, power: main), 4 (Greek mekhane, Doric makhana, device, "that
+# which enables": machine, mechanic, mechanism), 5 (possibly, Old Persian magus, member of a priestly caste: magic,
+# magus). Made 14 December 2026 when magic joined the Music presentation (Dante: go deep on the muse and mag- roots).
+MAGH_ROADS = [
+    ("Old English <i>magan</i>", "to be able", [("may", "may")]),
+    ("Old English <i>miht</i>", "power", [("might", "might")]),
+    ("Old English <i>m&aelig;gen</i>", "power", [("main", "main")]),
+    ("Greek <i>m&emacr;khan&emacr;</i>", "a device: that which enables", [("mechan", "mechan")]),
+    ("Old Persian <i>magu&scaron;</i>", "a priest; possibly &lsquo;mighty one&rsquo;", [("mag", "mag")]),
+]
+MAGH_CLUSTERS = [
+    {"key": "may", "label": "may", "spells": ["may"], "head": "to be able",
+     "road": "Old English <i>magan</i>, to be able (Watkins 2011)",
+     "note": "<i>May</i> first meant to be able, to have the power to. <i>Dismay</i> came back into English through Old French <i>esmaier</i>, to frighten (Watkins 2011), so it has no word sum here.",
+     "groups": [[("may", ["may"], "be allowed to; be possible"), ("maybe", ["may", "be"], "it may be so; perhaps"),
+                 ("dismay", None, "a sudden loss of courage", "may")]]},
+    {"key": "might", "label": "might", "spells": ["might"], "head": "power",
+     "road": "Old English <i>miht</i>, power (Watkins 2011)",
+     "note": "<i>Might</i> is the noun: power, strength. The i-g-h spells the name of i, as in <i>night</i> and <i>light</i>.",
+     "groups": [[("might", ["might"], "power, strength"), ("mighty", ["might", "-y"], "having great power"),
+                 ("almighty", ["al", "might", "-y"], "having all power")]]},
+    {"key": "main", "label": "main", "spells": ["main"], "head": "power",
+     "road": "Old English <i>m&aelig;gen</i>, power (Watkins 2011)",
+     "note": "<i>Main</i> began as a noun meaning power. The Old English g is gone from the sound, and a-i spells the name of a.",
+     "groups": [[("main", ["main"], "chief; the most important"), ("mainly", ["main", "-ly"], "for the most part"),
+                 ("mainland", ["main", "land"], "the chief body of land, not its islands")]]},
+    {"key": "mechan", "label": "mechan", "spells": ["mechan"], "head": "a device",
+     "road": "Greek <i>m&emacr;khan&emacr;</i>, in Doric <i>m&amacr;khan&amacr;</i>, a device: &lsquo;that which enables&rsquo; (Watkins 2011)",
+     "note": "A machine is a thing that gives the power to do a job. <i>Mechanic</i> kept the Greek spelling: c-h spells &lsquo;k&rsquo; said as in <i>kit</i>. "
+             "<i>Machine</i> is the same Greek word by way of French. Its c-h spells &lsquo;sh&rsquo; said as in <i>ship</i>, and its i spells the name of e. "
+             "It is listed below without marks, because the site has not yet settled how to mark that French spelling.",
+     "groups": [[("mechanic", ["mechan", "-ic"], "a person who fixes machines"), ("mechanical", ["mechan", "-ic", "-al"], "worked by a machine; of machines")]]},
+    {"key": "mag", "label": "mag", "spells": ["mag"], "head": "a magos, a Persian priest",
+     "road": "Greek <i>magos</i>, from Old Persian <i>magu&scaron;</i>, a member of a priestly caste (Watkins 2011; Merriam-Webster)",
+     "note": "Watkins (2011) puts <i>magic</i> and <i>magus</i> under this root with the word &lsquo;possibly&rsquo;: Old Persian <i>magu&scaron;</i> may have meant &lsquo;mighty one&rsquo;. "
+             "Merriam-Webster traces <i>magic</i> to Greek <i>magik&emacr;</i>, from <i>magos</i>, a word of Iranian origin, and goes no further. "
+             "So the link from <i>magic</i> to <i>might</i> is a maybe. The -ic and -ian of <i>magician</i> are the same parts as in <a href=\"men.html\">musician</a>, and the two bases are not related.",
+     "groups": [[("magic", ["mag", "-ic"], "tricks that seem impossible; at first, the art of a magos"), ("magical", ["mag", "-ic", "-al"], "of magic; like magic"),
+                 ("magically", ["mag", "-ic", "-al", "-ly"], "in a magical way"), ("magician", ["mag", "-ic", "-ian"], "a person who does magic"),
+                 ("magicians", ["mag", "-ic", "-ian", "-s"], "more than one magician")]]},
+    {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",
+     "road": "Watkins (2011) lists <i>machine</i>, <i>mechanism</i> and <i>magus</i> under the root",
+     "note": "These have no word sum and no marks here.",
+     "groups": [[("machine", None, "a thing with moving parts that does a job: Greek, through French", ""),
+                 ("machinery", None, "machines as a group; the working parts", ""),
+                 ("mechanism", None, "the working parts of a machine", ""),
+                 ("magus", None, "a Persian priest; the plural is <i>magi</i> (Merriam-Webster)", "")]]},
+]
+ROOT_PARTS.update({
+    "may": "be able: Old English <i>magan</i>", "might": "power: Old English <i>miht</i>", "main": "power: Old English <i>m&aelig;gen</i>",
+    "mechan": "a device: Greek <i>m&emacr;khan&emacr;</i>",
+    "mag": "a magos, a Persian priest: Greek <i>magos</i>, from Old Persian <i>magu&scaron;</i>"})
+for _k, _v in {"land": "ground; a country"}.items():
+    PARTS.setdefault(_k, _v)
+MAGH = {
+    "slug": "magh", "root": "*magh-", "gloss": "to be able, to have power", "kind": "a root family",
+    "h1_s": "*magh- means &lsquo;to be able, to have power&rsquo;",
+    "lead": "*magh- is a reconstructed root meaning to be able, to have power (Watkins 2011). English kept three words of its own from it: "
+            "<i>may</i>, <i>might</i> and <i>main</i>. Greek <i>m&emacr;khan&emacr;</i>, a device, gives <i>machine</i> and <i>mechanic</i>. "
+            "Watkins adds <i>magic</i>, with the word &lsquo;possibly&rsquo;.",
+    "watkins": "magh-",
+    "cite": "Forms and meanings in the headings: Watkins 2011, <i>magh-</i>.",
+    "drawn": ("might", "might: i-g-h spells the name of i"),
+    "sources": [WSRC("magh-"),
+                ("Merriam-Webster, <i>magic</i> and <i>magus</i>, for the Greek and Old Persian forms", "https://www.merriam-webster.com/dictionary/magic")],
+    "roads": MAGH_ROADS, "clusters": MAGH_CLUSTERS, "parts": PARTS, "root_parts": ROOT_PARTS,
+    "extra": [
+        ("magician", "Magic and music: two bases, the same two endings",
+         ["<i>Magic</i> is mag + ic and <i>music</i> is mus + ic. The bases are not related: one names a Persian priest and the other a Greek goddess (Merriam-Webster). "
+          "Both take -ian for the person, and in both the c of -ic and the i of -ian spell &lsquo;sh&rsquo; said as in <i>ship</i>. "
+          "The <a href=\"../studies/music.html\">Music and magic</a> presentation takes learners through it."],
+         [("magician", ""), ("musician", "")]),
+    ],
+    "students": ["may", "maybe", "might", "mighty", "main", "mechanic", "magic"],
+    "s_lead": "These words come from an old root that means <i>to have power</i>.",
+    "s_pair": [("might", "Say it: mite."), ("magic", "Say it: maj-ik.")],
+    "s_paras": ["<b>may + be</b>: it may be so.",
+                "<b>might + y</b>: full of power.",
+                "<b>mag + ic</b>: at first, the art of a magos."],
+    "uc": "made 14 December 2026 from Watkins 2011, <i>magh-</i>.",
+    "label": "Root family: *magh-",
+    "desc": "A family of power: the root *magh-, to be able, and may, maybe, might, mighty, main, machine, mechanic, and possibly magic and magician.",
+}
+ROOTS = ROOTS + [MAGH]
+
+
 # *ne, not. Watkins 2011, ne: 1a (Old English ne, not, and na, no: naught, naughty, neither, never, no, none, nor, not,
 # nothing), 1b (Old Norse nei: nay), 2 (Latin ne-, nullus: annul, null, nice), 4 (Latin nihil: nil, annihilate), 7a
 # (Latin neg-: neglect), 7b (Latin negare, to deny: deny, negate), 9 (the zero-grade *n-: Old English un-, Latin in-,
