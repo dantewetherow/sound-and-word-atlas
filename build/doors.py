@@ -28,7 +28,9 @@ DOOR = {d[0]: d for d in DOORS}
 # The header's row (5 December 2026, Dante: the main pages on every page, so they can be found). The four doors stay,
 # and the pages people look for by name sit between them: a door's slug, or (href, name, the short word in the board
 # view or None for teachers only, the folder whose pages light it).
-NAV = ["progressions", ("letters.html", "Alphabet", "ABC", None), "walk", ("lists/index.html", "Spelling lists", None, "lists/"),
+# The lesson matrix leads the row (15 December 2026, Dante: it "seems to have been dropped again"). It was still on
+# the path page, but the row of 5 December left that page out, and the matrix sat a screen and a half down it.
+NAV = [("tools.html", "Lesson matrix", "Lessons", None), "progressions", ("letters.html", "Alphabet", "ABC", None), "walk", ("lists/index.html", "Spelling lists", None, "lists/"),
        "parts", ("derivations.html", "Families", "Families", "roots/"), ("parts.html#flows", "Word flows", "Flows", None),
        ("trees.html", "Word trees", "Trees", None), ("word-drill.html", "Drills", "Drills", None), "teachers"]
 
@@ -698,7 +700,8 @@ def home_grid(matrix=""):
         f'<div class="hb-tiles">{"".join(tile(*x) for x in ts)}</div></section>' for band, what, ts in HOME_BANDS
         if not band[0].isdigit() and band != "Start here")
     import path as _path                      # 29 November 2026: the chapters are the lesson matrix now
-    return f'<nav class="home-grid" aria-label="The site">{_path.start_band()}</nav>{matrix}<nav class="home-grid" aria-label="For teachers">{bands}</nav>'
+    # the matrix comes first on the path page, above the Start here tiles (15 December 2026)
+    return f'{matrix}<nav class="home-grid" aria-label="The site">{_path.start_band()}</nav><nav class="home-grid" aria-label="For teachers">{bands}</nav>'
 
 
 def door_grid(order=None):
