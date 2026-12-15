@@ -115,6 +115,7 @@ PAGES = [
     ("tents.html", "teachers", "Morpheme cards", "Prefixes, roots and suffixes on cards that stand up, eight to a page, with a set for each word matrix."),
     ("cards.html", "teachers", "Word cards", "Printable cards: the Early Literacy Profile (Central Okanagan) and Dolch words, and grade 3 word sums."),
     ("connections.html", "teachers", "Programs and word lists", "How the path lines up with the word lists and programs schools already use."),
+    ("spiral.html", "progressions", "The legomorphic spiral", "A map of the site as a spiral: sounds in the middle, then letters, marks, steps, words, parts and families."),
     ("invented-spelling.html", "teachers", "Invented spelling: what the studies tested", "What the kindergarten studies of invented spelling tested, and a board routine that keeps the feedback step."),
     ("word-lists.html", "teachers", "Early Literacy Profile and Dolch", "Where the Early Literacy Profile (Central Okanagan) words come from in Dolch's lists."),
     ("ufli.html", "teachers", "UFLI Foundations", "For schools that run UFLI: where its lessons meet the path, the mark to draw alongside each part of UFLI, and why the two orders differ."),
@@ -137,7 +138,7 @@ SHELF_PARENT = {"gym.html": "constructions.html", "ufli.html": "connections.html
                 "calls.html": "explanations.html", "invented-spelling.html": "explanations.html"}
 # Pages built and kept at their address, but linked from nowhere: no site map, search, door or step-page link (18 November 2026:
 # the gym, while it needs work). Take a page out of this set to list it again.
-UNLISTED = {"gym.html"}
+UNLISTED = {"gym.html", "spiral.html"}
 WORDS_PARENT = {"outliers.html": "explorations.html", "people.html": "explorations.html", "french.html": "explorations.html", "contractions.html": "explorations.html", "ablaut.html": "explorations.html", "fv.html": "explorations.html", "fv-grid.html": "explorations.html"}
 # Pages on the teachers' shelf that the board view still shows.
 BOARD_OK = {"constructions.html"}
@@ -462,6 +463,8 @@ def write(OUT, page, header, footer, X):
     art_science.write(OUT, door_page, X)
     import invented_spelling                              # a teacher-facing article (14 December 2026)
     invented_spelling.write(OUT, door_page, X)
+    import spiral                                         # a draft landing page, unlisted (15 December 2026)
+    spiral.write(OUT, door_page, X)
     import system_page                                    # the system definitions as rings (27 November 2026)
     system_page.write(door_page, X)
     # Word families, grouped by the kind of action the root names (30 November 2026, Dante). The groups are ours; each
