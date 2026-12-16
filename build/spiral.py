@@ -1,56 +1,67 @@
 """The legomorphic spiral (15 December 2026): spiral.html, a draft landing page, unlisted until Dante rules on it.
 
 Dante asked for a spiral on the Fibonacci sequence that sets out the major movements of the model, starting with
-sounds in the middle and working outward, each one leading to the place on the site that provides it. The seven
-movements and their order are our first reading of his model, drawn from the nine chapters of the path and the
-All pages groups: sounds, letters, marks, steps, words, parts, families. He has not yet confirmed them.
+sounds in the middle and working outward, each one leading to the place on the site that provides it. His rulings
+the same day:
 
-Scale buttons at the side zoom the drawing to the first k squares (Dante, the same day: "the landing page scales
-with some buttons on the side that pick the scale"), so Sounds can fill the view as Families does.
+  * the movements are the linguistic levels (phone, phoneme, morpheme, word, sentence, meaning), not the parts of
+    the site. The first draft used the parts of the site (sounds, letters, marks, steps, words, parts, families);
+  * scale buttons at the side zoom the drawing, and the side bar may come to replace the top bar;
+  * lessons, trainings and articles can be built in at higher scales, the largest square at one scale becoming
+    the centre of the next;
+  * each level may break into seven blocks of its own, shown when the level is chosen.
 
-The squares are sides 1, 1, 2, 3, 5, 8, 13, laid as the usual Fibonacci tiling: wide (21 by 13) on a wide screen and
-tall (13 by 21) on a narrow one. A quarter circle in each square joins up as the spiral. The sizes draw the order and
-claim nothing about how much there is to learn at each turn; the page says so."""
+Two things here are ours and not yet his. Grapheme is drawn as the third square so that the spelling pages have a
+place; on the How it fits together page, and in his own account, spelling is a system beside the levels and not a
+level. And only Phoneme has its seven blocks so far, as a test with real pages; the seven are our guess.
+
+The squares are sides 1, 1, 2, 3, 5, 8, 13 and on, laid as the usual Fibonacci tiling: wide on a wide screen, tall on
+a narrow one. A quarter circle in each square joins up as the spiral. Every square is drawn the same way at its own
+size, and a level's seven blocks are the same tiling again inside its square. The sizes draw the order and claim
+nothing about how much there is to learn at each turn; the page says so."""
 import html
 
-# (name, the line under it, the main page, more places)
+# (name, the line under it, the main page, more places, its seven blocks or None)
 MOVES = [
-    ("Sounds", "Say each sound and feel how the mouth makes it.", "vowels.html",
-     [("Vowels", "vowels.html"), ("Consonant contrasts", "contrasts.html")]),
-    ("Letters", "The alphabet: each letter&rsquo;s name and its sounds.", "letters.html",
-     [("The alphabet", "letters.html"), ("Letter drill", "letter-drill.html"), ("Letter teams", "teams.html")]),
-    ("Marks", "Marks drawn on a word show what each letter is doing.", "notations.html",
-     [("The marks", "notations.html"), ("How it fits together", "system.html")]),
-    ("Steps", "47 lessons in order, one spelling at a time.", "tools.html",
-     [("Lesson matrix", "tools.html"), ("All the steps", "progressions.html"), ("Finding a starting step", "placement.html")]),
-    ("Words", "Walk through a word, then read it and spell it.", "walk.html",
+    ("Phone", "A speech sound, as the mouth makes it.", "contrasts.html",
+     [("Voice on, voice off", "contrasts.html#voice"), ("Stop or flow", "contrasts.html#stop"), ("Where in the mouth", "contrasts.html#where")], None),
+    ("Phoneme", "A sound that tells one word from another.", "vowels.html",
+     [("Vowels", "vowels.html"), ("Consonant contrasts", "contrasts.html")],
+     [("Short and long", "vowels.html"), ("Every vowel sound", "vowels.html#sounds"), ("Voice on, voice off", "contrasts.html#voice"),
+      ("Stop or flow", "contrasts.html#stop"), ("Where in the mouth", "contrasts.html#where"),
+      ("One sound changes the word", "word-drill.html"), ("Sounds in beats", "syllables.html")]),
+    ("Grapheme", "The letter or letters that spell a sound.", "letters.html",
+     [("The alphabet", "letters.html"), ("Letter teams", "teams.html"), ("The marks", "notations.html"), ("The steps", "tools.html"), ("Letter drill", "letter-drill.html")], None),
+    ("Morpheme", "A part of a word that carries meaning.", "parts.html",
+     [("Parts dictionary", "parts.html"), ("Word flows", "parts.html#flows"), ("Parts in the lessons", "parts-lessons.html")], None),
+    ("Word", "A whole word: walk through it, read it, spell it.", "walk.html",
      [("Word walk", "walk.html"), ("Spelling lists", "lists/index.html"), ("Word drill", "word-drill.html"),
-      ("Spelling drill", "spelling-drill.html"), ("Collections", "explorations.html")]),
-    ("Parts", "Prefixes, suffixes and bases, and the sums that join them.", "parts.html",
-     [("Parts dictionary", "parts.html"), ("Word flows", "parts.html#flows"), ("Word studies", "studies.html")]),
-    ("Families", "Words that share a root, with their history.", "derivations.html",
-     [("Word families", "derivations.html"), ("Word trees", "trees.html"), ("Word flows", "parts.html#flows")]),
-    # Three further turns for teachers (Dante, 15 December 2026: lessons, trainings and articles can be built in at
-    # higher scales, and the largest square at one scale becomes the centre of the next). What goes in each is our
-    # first guess at his meaning.
+      ("Spelling drill", "spelling-drill.html"), ("Word trees", "trees.html")], None),
+    ("Sentence", "Words in order, saying something.", "constructions.html",
+     [("Build a sentence", "constructions.html#build"), ("From a claim to a question", "constructions.html#flip")], None),
+    ("Meaning", "What the words are about.", "derivations.html",
+     [("Families by meaning", "derivations.html"), ("Word studies", "studies.html"), ("Collections", "explorations.html")], None),
+    # Three further turns for teachers. What goes in each is our first guess at his meaning.
     ("Lessons", "Each lesson as a row, with what to teach beside it.", "tools.html",
-     [("Lesson matrix", "tools.html"), ("Word studies", "studies.html"), ("To print and present", "instructions.html")]),
+     [("Lesson matrix", "tools.html"), ("All the steps", "progressions.html"), ("To print and present", "instructions.html")], None),
     ("Training", "Presentations for staff, and how the path meets other programs.", "presentations.html",
-     [("Teacher presentations", "presentations.html"), ("Programs and word lists", "connections.html"), ("UFLI Foundations", "ufli.html")]),
+     [("Teacher presentations", "presentations.html"), ("Programs and word lists", "connections.html"), ("UFLI Foundations", "ufli.html")], None),
     ("Articles", "The reasons behind the site, with their sources.", "explanations.html",
-     [("Reasons and sources", "explanations.html"), ("Invented spelling", "invented-spelling.html"), ("How it fits together", "system.html")]),
+     [("Reasons and sources", "explanations.html"), ("Invented spelling", "invented-spelling.html"), ("How it fits together", "system.html")], None),
 ]
 FIB = [1, 1, 2, 3, 5, 8, 13, 21, 34, 55]
 LEARN = 7                                                     # the first seven are the model; the page opens at this scale
+U = 60                                                        # px per unit in the drawing's own coordinates
+MARGIN = 0.04                                                 # round a zoomed view, as a share of its longer side
 
 
-def tiling(wide=True):
-    """Squares as (x, y, side) in units, the bounding box, and the box around the first k squares for each k.
+def tiling(n, wide=True):
+    """The first n squares as (x, y, side) in units, the size of the whole, and the box round the first k for each k.
     Each new square goes on the next side of what is there."""
     order = ["up", "left", "down", "right"] if wide else ["left", "down", "right", "up"]
     sq, boxes = [(0, 0, 1)], [(0, 0, 1, 1)]
     x0, y0, x1, y1 = 0, 0, 1, 1
-    for i, s in enumerate(FIB[1:]):
+    for i, s in enumerate(FIB[1:n]):
         d = order[i % 4]
         if d == "up": q = (x0, y0 - s, s)
         elif d == "left": q = (x0 - s, y0, s)
@@ -83,69 +94,112 @@ def arcs(sq):
     return ""
 
 
+def view(a, b, c, d):
+    """A viewBox round the box (a, b)-(c, d), given in px, with a margin."""
+    g = MARGIN * max(c - a, d - b)
+    return f"{a - g:.2f} {b - g:.2f} {c - a + 2 * g:.2f} {d - b + 2 * g:.2f}"
+
+
+def wrap(name, n=11):
+    """A name broken into lines of about n letters, for a block too narrow to hold it on one."""
+    lines, cur = [], ""
+    for w in name.split():
+        if cur and len(cur) + 1 + len(w) > n: lines.append(cur); cur = w
+        else: cur = (cur + " " + w).strip()
+    return lines + [cur]
+
+
+def blocks(X, Y, S, k, subs, up):
+    """A level's seven blocks: the same tiling again, laid inside the level's square under its name.
+    Returns the drawing and the zoom view for each block."""
+    sq, W, H, boxes = tiling(len(subs), True)
+    u = S * 0.86 / W                                          # px per unit of the small tiling
+    ox, oy = X + S * 0.07, Y + S * 0.40
+    out, views = [], []
+    for j, ((x, y, s), (name, href)) in enumerate(zip(sq, subs), 1):
+        bx, by, bs = ox + x * u, oy + y * u, s * u
+        lines = wrap(name)
+        fs = bs * min(0.15, 0.80 / max(len(l) for l in lines) / 0.56)
+        out.append(f'<g class="sp-b sp-b{j}"><a href="{up}{href}" class="sp-sq"><title>{k}.{j} {name}</title>'
+                   f'<rect x="{bx:.2f}" y="{by:.2f}" width="{bs:.2f}" height="{bs:.2f}" rx="{bs * 0.03:.2f}" vector-effect="non-scaling-stroke"/>'
+                   f'<text class="sp-k" x="{bx + bs * 0.08:.2f}" y="{by + bs * 0.15:.2f}" font-size="{bs * 0.07:.2f}">{k}.{j}</text>'
+                   + "".join(f'<text class="sp-n" x="{bx + bs * 0.08:.2f}" y="{by + bs * 0.33 + i * fs * 1.15:.2f}" font-size="{fs:.2f}">{l}</text>'
+                             for i, l in enumerate(lines)) + "</a></g>")
+    out.append(f'<path class="sp-arc sp-arc2" d="{arcs(sq)}" transform="translate({ox:.2f} {oy:.2f}) scale({u:.4f})" vector-effect="non-scaling-stroke"/>')
+    for a, b, c, d in boxes:
+        views.append(view(ox + a * u, oy + b * u, ox + c * u, oy + d * u))
+    return "".join(out), views
+
+
 def svg(wide, up=""):
     """Every square is drawn the same way at its own size, so zooming in on a small one shows what a large one shows."""
-    sq, W, H, boxes = tiling(wide)
-    U = 60                                                   # px per unit in the drawing's own coordinates
-    m = 0.04                                                 # margin round a zoomed view, as a share of its longer side
-    views = []
-    for a, b, c, d in boxes:
-        g = m * max(c - a, d - b) * U
-        views.append(f"{a * U - g:.1f} {b * U - g:.1f} {(c - a) * U + 2 * g:.1f} {(d - b) * U + 2 * g:.1f}")
-    out = [f'<svg class="sp-svg {"sp-wide" if wide else "sp-tall"}" viewBox="{views[-1]}" data-views="{"|".join(views)}" role="img" '
-           f'aria-label="A spiral of ten squares, from Sounds in the middle out to Families, then three more for teachers">']
-    for i, ((x, y, s), (name, line, href, more)) in enumerate(zip(sq, MOVES)):
+    sq, W, H, boxes = tiling(len(MOVES), wide)
+    views = [view(a * U, b * U, c * U, d * U) for a, b, c, d in boxes]
+    body, sub = [], []
+    for i, ((x, y, s), (name, line, href, more, subs)) in enumerate(zip(sq, MOVES), 1):
         X, Y, S = x * U, y * U, s * U
         f = lambda k: f"{S * k:.2f}"
-        out.append(f'<g class="sp-g sp-{i + 1}"><a href="{up}{href}" class="sp-sq"><title>{name}: {html.unescape(line)}</title>'
-                   f'<rect x="{X}" y="{Y}" width="{S}" height="{S}" rx="{f(0.02)}" vector-effect="non-scaling-stroke"/>'
-                   f'<text class="sp-k" x="{X + S * 0.07:.2f}" y="{Y + S * 0.13:.2f}" font-size="{f(0.06)}">{i + 1}</text>'
-                   f'<text class="sp-n" x="{X + S * 0.07:.2f}" y="{Y + S * 0.31:.2f}" font-size="{f(0.15)}">{name}</text></a>')
-        yy = Y + S * 0.43
-        for label, h2 in more:
-            out.append(f'<a href="{up}{h2}" class="sp-more"><text x="{X + S * 0.07:.2f}" y="{yy:.2f}" font-size="{f(0.062)}">{label} &rarr;</text></a>')
-            yy += S * 0.105
-        out.append("</g>")
-    out.append(f'<path class="sp-arc" d="{arcs(sq)}" transform="scale({U})" vector-effect="non-scaling-stroke"/>')
-    out.append("</svg>")
-    return "".join(out)
+        body.append(f'<g class="sp-g sp-{i}"><a href="{up}{href}" class="sp-sq"><title>{name}: {html.unescape(line)}</title>'
+                    f'<rect x="{X}" y="{Y}" width="{S}" height="{S}" rx="{f(0.02)}" vector-effect="non-scaling-stroke"/>'
+                    f'<text class="sp-k" x="{X + S * 0.07:.2f}" y="{Y + S * 0.13:.2f}" font-size="{f(0.06)}">{i}</text>'
+                    f'<text class="sp-n" x="{X + S * 0.07:.2f}" y="{Y + S * 0.31:.2f}" font-size="{f(0.15)}">{name}</text></a>')
+        if subs:
+            drawn, vs = blocks(X, Y, S, i, subs, up)
+            body.append(drawn)
+            sub.append(f"{i}:" + "|".join(vs))
+        else:
+            yy = Y + S * 0.43
+            for label, h2 in more:
+                body.append(f'<a href="{up}{h2}" class="sp-more"><text x="{X + S * 0.07:.2f}" y="{yy:.2f}" font-size="{f(0.062)}">{label} &rarr;</text></a>')
+                yy += S * 0.105
+        body.append("</g>")
+    return (f'<svg class="sp-svg {"sp-wide" if wide else "sp-tall"}" viewBox="{views[LEARN - 1]}" data-views="{"|".join(views)}" '
+            f'data-sub="{";".join(sub)}" role="img" aria-label="A spiral of squares, from Phone in the middle out to Meaning, then three more for teachers">'
+            + "".join(body) + f'<path class="sp-arc" d="{arcs(sq)}" transform="scale({U})" vector-effect="non-scaling-stroke"/></svg>')
 
 
 CSS = """<style>
-.sp-stage { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 18px; margin: 22px 0 8px; align-items: start; }
+.sp-stage { display: grid; grid-template-columns: 11.5em minmax(0, 1fr); gap: 18px; margin: 22px 0 8px; align-items: start; }
 .sp-scale { display: grid; gap: 6px; position: sticky; top: 12px; }
 .sp-scale b { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft); font-weight: 500; margin-bottom: 2px; }
+.sp-scale .sp-t { margin-top: 8px; }
 .sp-scale button { font: inherit; text-align: left; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; display: flex; gap: 8px; }
 .sp-scale button i { font-style: normal; color: var(--soft); min-width: 1em; }
 .sp-scale button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .sp-scale button[aria-pressed="true"] i { color: var(--paper); }
+.sp-subs { display: grid; gap: 4px; margin: 0 0 4px 14px; padding-left: 10px; border-left: 2px solid var(--line); }
+.sp-subs[hidden] { display: none; }
+.sp-subs button { padding: 5px 9px; font-size: 0.86rem; border-radius: 8px; }
+.sp-subs button i { min-width: 1.9em; }
 .sp-fig { margin: 0; border: 1px solid var(--line); border-radius: 12px; background: color-mix(in srgb, var(--card) 45%, var(--paper)); overflow: hidden; }
 .sp-svg { width: 100%; height: min(72vh, 660px); display: block; }
 .sp-tall { display: none; }
 @media (max-width: 700px) {
   .sp-stage { grid-template-columns: minmax(0, 1fr); }
-  .sp-scale { position: static; grid-template-columns: repeat(4, minmax(0, 1fr)); } .sp-scale .sp-t { margin-top: 2px; }
-  .sp-scale b { grid-column: 1 / -1; } .sp-scale button { padding: 7px 8px; font-size: 0.85rem; gap: 5px; }
+  .sp-scale { position: static; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sp-scale b, .sp-subs { grid-column: 1 / -1; } .sp-scale .sp-t { margin-top: 2px; }
+  .sp-scale button { padding: 7px 8px; font-size: 0.85rem; gap: 5px; }
+  .sp-subs { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-left: 0; }
   .sp-wide { display: none; } .sp-tall { display: block; height: min(70vh, 560px); }
 }
 .sp-sq rect { fill: var(--card); stroke: var(--line); stroke-width: 2; transition: fill 0.15s; }
-.sp-1 rect, .sp-2 rect { fill: color-mix(in srgb, var(--verb) 22%, var(--card)); }
-.sp-3 rect { fill: color-mix(in srgb, var(--verb) 12%, var(--card)); }
-.sp-4 rect { fill: color-mix(in srgb, var(--subject) 13%, var(--card)); }
-.sp-5 rect { fill: color-mix(in srgb, var(--subject) 7%, var(--card)); }
-.sp-6 rect { fill: color-mix(in srgb, var(--modal) 9%, var(--card)); }
-.sp-7 rect { fill: color-mix(in srgb, var(--modal) 4%, var(--card)); }
-.sp-8 rect { fill: color-mix(in srgb, var(--ink) 5%, var(--card)); }
-.sp-9 rect { fill: color-mix(in srgb, var(--ink) 3%, var(--card)); }
-.sp-10 rect { fill: var(--card); }
-.sp-scale .sp-t { margin-top: 8px; }
-.sp-sq:hover rect, .sp-sq:focus-visible rect { fill: color-mix(in srgb, var(--modal) 20%, var(--card)); }
+.sp-1 > .sp-sq rect, .sp-2 > .sp-sq rect { fill: color-mix(in srgb, var(--verb) 20%, var(--card)); }
+.sp-3 > .sp-sq rect { fill: color-mix(in srgb, var(--subject) 22%, var(--card)); }
+.sp-4 > .sp-sq rect { fill: color-mix(in srgb, var(--modal) 14%, var(--card)); }
+.sp-5 > .sp-sq rect { fill: color-mix(in srgb, var(--modal) 9%, var(--card)); }
+.sp-6 > .sp-sq rect { fill: color-mix(in srgb, var(--modal) 5%, var(--card)); }
+.sp-7 > .sp-sq rect { fill: color-mix(in srgb, var(--modal) 2%, var(--card)); }
+.sp-8 > .sp-sq rect { fill: color-mix(in srgb, var(--ink) 5%, var(--card)); }
+.sp-9 > .sp-sq rect { fill: color-mix(in srgb, var(--ink) 3%, var(--card)); }
+.sp-b .sp-sq rect { fill: color-mix(in srgb, var(--paper) 55%, var(--card)); stroke-width: 1.5; }
+.sp-sq:hover rect, .sp-sq:focus-visible rect, .sp-b .sp-sq:hover rect { fill: color-mix(in srgb, var(--modal) 20%, var(--card)); }
 .sp-svg a { text-decoration: none; }
 .sp-n { font-family: var(--display); font-weight: 600; fill: var(--ink); }
 .sp-k { font-family: var(--body); fill: var(--soft); }
 .sp-more text { font-family: var(--body); fill: var(--soft); }
 .sp-more:hover text, .sp-more:focus-visible text { fill: var(--modal); text-decoration: underline; }
 .sp-arc { fill: none; stroke: var(--verb); stroke-width: 2.5; stroke-linecap: round; opacity: 0.75; pointer-events: none; }
+.sp-arc2 { stroke-width: 1.5; opacity: 0.55; }
 .sp-list { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 10px; }
 .sp-list li { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; display: grid; grid-template-columns: 2.2em minmax(0, 1fr); gap: 2px 8px; }
 .sp-list .k { grid-row: span 3; font-family: var(--display); font-size: 1.5rem; color: var(--soft); }
@@ -155,55 +209,75 @@ CSS = """<style>
 .sp-list .m a { margin-right: 14px; display: inline-block; }
 </style>"""
 
-# The scale buttons zoom the drawing to the first k squares. Without the script the whole spiral shows and the
-# buttons stay hidden. The last scale chosen is kept for the visit only.
+# A scale button zooms the drawing to the first k squares; a block button zooms to the first j blocks of its level.
+# Without the script the picture stays at its opening scale and the buttons stay hidden. The choice is kept for
+# the visit only.
 JS = """<script>(() => {
   const bar = document.querySelector('.sp-scale'); if (!bar) return;
   const svgs = [...document.querySelectorAll('.sp-svg')], btns = [...bar.querySelectorAll('button')];
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const cur = new Map();
-  const go = (k, jump) => {
-    btns.forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.k === k)));
-    try { sessionStorage.setItem('spiral-scale', k); } catch (e) {}
+  const target = (s, k, j) => {
+    if (j) { const m = s.dataset.sub.split(';').map(x => x.split(':')).find(x => +x[0] === k); if (m) return m[1].split('|')[j - 1]; }
+    return s.dataset.views.split('|')[k - 1];
+  };
+  const go = (k, j, jump) => {
+    btns.forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.k === k && (+b.dataset.j || 0) === (j || 0))));
+    bar.querySelectorAll('.sp-subs').forEach(g => { g.hidden = +g.dataset.k !== k; });
+    try { sessionStorage.setItem('spiral-scale', k + '.' + (j || 0)); } catch (e) {}
     svgs.forEach(s => {
-      const to = s.dataset.views.split('|')[k - 1].split(' ').map(Number);
+      const to = target(s, k, j).split(' ').map(Number);
       const from = (s.getAttribute('viewBox') || '').split(' ').map(Number);
       cancelAnimationFrame(cur.get(s));
       if (jump || still || from.length !== 4) { s.setAttribute('viewBox', to.join(' ')); return; }
-      const t0 = performance.now(), ms = 550;
+      const t0 = performance.now(), ms = 600;
       const step = now => {
         let t = Math.min(1, (now - t0) / ms); t = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
         // sizes move on a log scale so the zoom feels even from the smallest square to the largest
-        const w = Math.exp(Math.log(from[2]) + (Math.log(to[2]) - Math.log(from[2])) * t), r = (w - from[2]) / ((to[2] - from[2]) || 1);
-        const u = to[2] === from[2] ? t : r;
+        const w = Math.exp(Math.log(from[2]) + (Math.log(to[2]) - Math.log(from[2])) * t);
+        const u = to[2] === from[2] ? t : (w - from[2]) / (to[2] - from[2]);
         s.setAttribute('viewBox', from.map((v, i) => (v + (to[i] - v) * u).toFixed(2)).join(' '));
         if (t < 1) cur.set(s, requestAnimationFrame(step));
       };
       cur.set(s, requestAnimationFrame(step));
     });
   };
-  btns.forEach(b => b.addEventListener('click', () => go(+b.dataset.k)));
+  btns.forEach(b => b.addEventListener('click', () => go(+b.dataset.k, +b.dataset.j || 0)));
   bar.hidden = false;
-  let k = +bar.dataset.open; try { k = +sessionStorage.getItem('spiral-scale') || k; } catch (e) {}
-  go(Math.min(Math.max(k, 1), btns.length), true);
+  let k = +bar.dataset.open, j = 0;
+  try { const v = (sessionStorage.getItem('spiral-scale') || '').split('.').map(Number); if (v[0]) { k = v[0]; j = v[1] || 0; } } catch (e) {}
+  if (!btns.some(b => +b.dataset.k === k && (+b.dataset.j || 0) === j)) { k = +bar.dataset.open; j = 0; }
+  go(k, j, true);
 })();</script>"""
 
 
 def write(OUT, door_page, X):
-    items = "".join(
-        f'<li><span class="k">{i}</span><b><a href="{href}">{name}</a></b><span>{line}</span>'
-        f'<span class="m">{"".join(f"<a href={chr(34)}{h2}{chr(34)}>{label}</a>" for label, h2 in more)}</span></li>'
-        for i, (name, line, href, more) in enumerate(MOVES, 1))
-    btn = lambda i, name: f'<button type="button" data-k="{i}" aria-pressed="{"true" if i == LEARN else "false"}"><i>{i}</i>{name}</button>'
-    scale = ("".join(btn(i, m[0]) for i, m in enumerate(MOVES[:LEARN], 1)) + '<b class="sp-t">For teachers</b>'
-             + "".join(btn(i, m[0]) for i, m in enumerate(MOVES[LEARN:], LEARN + 1)))
+    def btn(i, m):
+        name, subs = m[0], m[4]
+        b = f'<button type="button" data-k="{i}" aria-pressed="{"true" if i == LEARN else "false"}"><i>{i}</i>{name}</button>'
+        if subs:
+            b += (f'<div class="sp-subs" data-k="{i}" role="group" aria-label="The seven blocks of {name}" hidden>'
+                  + "".join(f'<button type="button" data-k="{i}" data-j="{j}" aria-pressed="false"><i>{i}.{j}</i>{n}</button>' for j, (n, _) in enumerate(subs, 1))
+                  + "</div>")
+        return b
+    scale = ("".join(btn(i, m) for i, m in enumerate(MOVES[:LEARN], 1)) + '<b class="sp-t">For teachers</b>'
+             + "".join(btn(i, m) for i, m in enumerate(MOVES[LEARN:], LEARN + 1)))
+
+    def item(i, m):
+        name, line, href, more, subs = m
+        links = subs if subs else more
+        lab = (lambda j, n: f"{i}.{j} {n}") if subs else (lambda j, n: n)
+        return (f'<li><span class="k">{i}</span><b><a href="{href}">{name}</a></b><span>{line}</span>'
+                f'<span class="m">{"".join(f"<a href={chr(34)}{h2}{chr(34)}>{lab(j, n)}</a>" for j, (n, h2) in enumerate(links, 1))}</span></li>')
+    items = "".join(item(i, m) for i, m in enumerate(MOVES, 1))
     body = f"""{CSS}<section class="hero"><div class="wrap">
 <h1>The legomorphic spiral</h1>
-<p class="lead">Start in the middle with sounds and work outward. Each square is one part of the site, and each is built on the ones inside it. Pick a scale to zoom in or out, then choose a square to go there.</p>
+<p class="lead">Start in the middle with a speech sound and work outward to meaning. Each square is a level of language, and each is built from the ones inside it. Pick a scale to zoom in or out, then choose a square to go there.</p>
 <div class="sp-stage"><div class="sp-scale" role="group" aria-label="Scale: how far out the picture shows" data-open="{LEARN}" hidden><b>Scale</b>{scale}</div>
 <figure class="sp-fig">{svg(True)}{svg(False)}</figure></div>
 <p class="sub t-only">The squares grow as the Fibonacci numbers do: each side is the sum of the two before it. Every square is drawn the same way at its own size, so each scale shows the same kind of picture. The sizes draw the order. They make no claim about how much there is to learn at each turn.</p>
-<p class="sub t-only">The first seven squares are the model. Three more lie outside them for teachers: lessons, training and articles. At each scale the largest square is the way in, and at the next scale it sits nearer the middle.</p>
+<p class="sub t-only">Grapheme is drawn as the third square so that the spelling pages have a place. On the <a href="system.html">How it fits together</a> page, spelling is a system beside the levels and not one of them.</p>
+<p class="sub t-only">Phoneme opens into seven blocks of its own, as a test. The other levels list their pages. Three more squares lie outside the model for teachers: lessons, training and articles.</p>
 </div></section>
 
 <section class="about" id="turns"><div class="wrap">
@@ -212,4 +286,4 @@ def write(OUT, door_page, X):
 <p class="sub t-only">A learner does not have to finish one turn to look at the next. A teacher can read a family&rsquo;s word flow aloud long before the learner can spell its words.</p>
 </div></section>{JS}"""
     door_page("spiral", "The legomorphic spiral · Sounds and Words, Assembled",
-              "A map of the site as a spiral: sounds in the middle, then letters, marks, steps, words, parts and families.", body)
+              "A map of the site as a spiral of the levels of language: phone in the middle, then phoneme, grapheme, morpheme, word, sentence and meaning.", body)
