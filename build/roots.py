@@ -3830,11 +3830,13 @@ WERG_CLUSTERS = [
     {"key": "organ", "label": "organ", "spells": ["organ"], "head": "a tool",
      "road": "Greek <i>organon</i>, a tool, an instrument (Watkins 2011; Merriam-Webster)",
      "note": "An organ was first a tool: a thing that does a job. The pipe organ is an instrument, and a heart or a lung is a part that does one job for the whole. "
-             "To <i>organize</i> is to arrange parts so that each does its job. Merriam-Webster calls Greek <i>organon</i> akin to <i>ergon</i>, work.",
+             "To <i>organize</i> is to arrange parts so that each does its job. Merriam-Webster calls Greek <i>organon</i> akin to <i>ergon</i>, work. "
+             "Before a vowel suffix the e of -ize drops: organiz(e) + er, organiz(e) + ation. In <i>organizer</i> the e of -er keeps the i saying its name.",
      "groups": [[("organ", ["organ"], "an instrument with pipes; a part that does one job"), ("organs", ["organ", "-s"], "more than one organ"),
                  ("organic", ["organ", "-ic"], "to do with living things"), ("organist", ["organ", "-ist"], "a person who plays the organ")],
                 [("organize", ["organ", "-ize"], "to put in order"), ("organized", ["organ", "-ize", "-ed"], "put in order"),
-                 ("organization", ["organ", "-ize", "-ation"], "a group set up to do a job; the way parts are arranged"),
+                 ("organizer", ["organ", "-iz(e)", "-er"], "a person who puts things in order"),
+                 ("organization", ["organ", "-iz(e)", "-ation"], "a group set up to do a job; the way parts are arranged"),
                  ("reorganize", ["re-", "organ", "-ize"], "to put in order again"),
                  ("disorganized", ["dis-", "organ", "-ize", "-ed"], "not in order")]]},
     {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",

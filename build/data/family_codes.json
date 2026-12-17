@@ -764,5 +764,6 @@
 "concentrates": "c.c s.o c.n + | c.c b.e c.n | c.tr + l.a c.t e> + c.s ; nudge 4>3 ; schwa 4",
 "concentrated": "c.c s.o c.n + | c.c b.e c.n | c.tr + l.a | c.t + b.e c.d ; vault 9>7 ; nudge 4>3 ; schwa 4 ; schwa 9",
 "concentrating": "c.c s.o c.n + | c.c b.e c.n | c.tr + l.a | c.t + s.i k.ng ; vault 9>7 ; nudge 4>3 ; schwa 4",
-"concentration": "c.c s.o c.n + | c.c b.e c.n | c.tr + l.a | g.ti b.o c.n ; vault 8>7 ; seam 9 ; nudge 4>3 ; schwa 4 ; schwa 9"
+"concentration": "c.c s.o c.n + | c.c b.e c.n | c.tr + l.a | g.ti b.o c.n ; vault 8>7 ; seam 9 ; nudge 4>3 ; schwa 4 ; schwa 9",
+"organizer": "r.or | c.g b.a c.n + | l.i | c.z + r.er ; vault 6>4 ; schwa 2"
 }
