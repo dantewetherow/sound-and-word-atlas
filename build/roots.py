@@ -3796,6 +3796,91 @@ MAGH = {
 ROOTS = ROOTS + [MAGH]
 
 
+# *werg-, to do. Watkins 2011, werg-: I (Germanic *werkam, work: work, handiwork; bulwark, boulevard), I.2 (Greek
+# ergon, work, action: erg, -urgy, allergy, energy, ergonomics, lethargy, liturgy, metallurgy, surgery, synergism),
+# II (zero grade: wrought, from Old English wyrcan, to work; irk; wright, from Old English wryhta, maker), III (o-grade:
+# organ, organon, from Greek organon, tool; orgy). Made 17 December 2026 (Dante: a family around the root of organ).
+# Orgy is left off the page: learners read it.
+WERG_ROADS = [
+    ("Old English <i>weorc</i>", "work", [("work", "work")]),
+    ("Old English <i>wryhta</i>", "a maker", [("wright", "wright")]),
+    ("Greek <i>ergon</i>", "work, action", [("erg", "erg")]),
+    ("Greek <i>organon</i>", "a tool", [("organ", "organ")]),
+]
+WERG_CLUSTERS = [
+    {"key": "work", "label": "work", "spells": ["work"], "head": "to do; what is done",
+     "road": "Old English <i>weorc</i>, work (Watkins 2011)",
+     "note": "After w, o-r spells the sound it has in <i>word</i> and <i>world</i>. The base keeps its spelling in every word built on it.",
+     "groups": [[("work", ["work"], "to do a job; the job that is done"), ("works", ["work", "-s"], "does a job; things that were made"),
+                 ("worker", ["work", "-er"], "a person who works"), ("working", ["work", "-ing"], "doing a job"),
+                 ("rework", ["re-", "work"], "to work on a thing again"), ("homework", ["home", "work"], "school work done at home")]]},
+    {"key": "wright", "label": "wright", "spells": ["wright"], "head": "a maker",
+     "road": "Old English <i>wryhta</i>, a maker (Watkins 2011)",
+     "note": "A wright is a person who makes things. A <i>playwright</i> makes plays, which is why the word is not spelled with <i>write</i>. "
+             "<i>Wrought</i> is the old past form of <i>work</i> (Watkins 2011): wrought iron is iron that has been worked into shape.",
+     "groups": [[("wright", ["wright"], "a maker, a builder"), ("playwright", ["play", "wright"], "a person who makes plays"),
+                 ("shipwright", ["ship", "wright"], "a person who builds ships"), ("wrought", None, "worked into shape", "")]]},
+    {"key": "erg", "label": "erg", "spells": ["erg"], "head": "work, action",
+     "road": "Greek <i>ergon</i>, work, action (Watkins 2011)",
+     "note": "Merriam-Webster gives <i>energy</i> as Greek <i>en</i>, in, and <i>ergon</i>, work. It lists -ergy as a combining form meaning work or effect, "
+             "as in <i>synergy</i> and <i>allergy</i>. These words came whole from Greek and Latin, so they are shown here without a word sum.",
+     "groups": [[("energy", None, "the power to do work", "erg"), ("energetic", None, "full of energy", "erg"),
+                 ("allergy", None, "a strong effect of a food or a plant", "erg"), ("allergic", None, "having an allergy", "erg"),
+                 ("synergy", None, "working together", "erg")]]},
+    {"key": "organ", "label": "organ", "spells": ["organ"], "head": "a tool",
+     "road": "Greek <i>organon</i>, a tool, an instrument (Watkins 2011; Merriam-Webster)",
+     "note": "An organ was first a tool: a thing that does a job. The pipe organ is an instrument, and a heart or a lung is a part that does one job for the whole. "
+             "To <i>organize</i> is to arrange parts so that each does its job. Merriam-Webster calls Greek <i>organon</i> akin to <i>ergon</i>, work.",
+     "groups": [[("organ", ["organ"], "an instrument with pipes; a part that does one job"), ("organs", ["organ", "-s"], "more than one organ"),
+                 ("organic", ["organ", "-ic"], "to do with living things"), ("organist", ["organ", "-ist"], "a person who plays the organ")],
+                [("organize", ["organ", "-ize"], "to put in order"), ("organized", ["organ", "-ize", "-ed"], "put in order"),
+                 ("organization", ["organ", "-ize", "-ation"], "a group set up to do a job; the way parts are arranged"),
+                 ("reorganize", ["re-", "organ", "-ize"], "to put in order again"),
+                 ("disorganized", ["dis-", "organ", "-ize", "-ed"], "not in order")]]},
+    {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",
+     "road": "Watkins (2011) lists these under the root",
+     "note": "These have no word sum and no marks here. In <i>surgery</i> and <i>metallurgy</i> the Greek <i>ergon</i> shows as u-r-g.",
+     "groups": [[("handiwork", None, "a thing made by hand", ""), ("surgery", None, "work done by a surgeon", ""),
+                 ("metallurgy", None, "the working of metals", ""), ("bulwark", None, "a strong wall built for defence", ""),
+                 ("irk", None, "to annoy", ""), ("organism", None, "a living thing", "")]]},
+]
+ROOT_PARTS.update({
+    "work": "to do; what is done: Old English <i>weorc</i>", "wright": "a maker: Old English <i>wryhta</i>",
+    "erg": "work, action: Greek <i>ergon</i>", "organ": "a tool, an instrument: Greek <i>organon</i>"})
+for _k, _v in {"play": "a show acted on a stage; a game", "ship": "a large boat", "home": "the place where you live"}.items():
+    PARTS.setdefault(_k, _v)
+WERG = {
+    "slug": "werg", "root": "*werg-", "gloss": "to do", "kind": "a root family",
+    "h1_s": "*werg- means &lsquo;to do&rsquo;",
+    "lead": "*werg- is a reconstructed root meaning to do (Watkins 2011). English kept <i>work</i> and <i>wright</i> from it. "
+            "Greek <i>ergon</i>, work, gives <i>energy</i> and <i>allergy</i>, and Greek <i>organon</i>, a tool, gives <i>organ</i> and <i>organize</i>.",
+    "watkins": "werg-",
+    "cite": "Forms and meanings in the headings: Watkins 2011, <i>werg-</i>.",
+    "drawn": ("organize", "organize: organ + ize, with a silent e that gives the i its name"),
+    "sources": [WSRC("werg-"),
+                ("Merriam-Webster, <i>organ</i>, for the Greek form and its tie to <i>ergon</i>", "https://www.merriam-webster.com/dictionary/organ"),
+                ("Merriam-Webster, <i>-ergy</i> and <i>energy</i>, for the Greek parts", "https://www.merriam-webster.com/dictionary/-ergy"),
+                ("Indo-European Lexicon, Pokorny <i>u&#815;erg&#785;-</i>, which lists <i>playwright</i> among the English words", "https://lrc.la.utexas.edu/lex/master/2178")],
+    "roads": WERG_ROADS, "clusters": WERG_CLUSTERS, "parts": PARTS, "root_parts": ROOT_PARTS,
+    "extra": [
+        ("playwright", "Playwright is spelled with wright",
+         ["The second part of <i>playwright</i> is <i>wright</i>, a maker, as in <i>shipwright</i> (Watkins 2011, Old English <i>wryhta</i>). "
+          "It sounds the same as <i>write</i> and has a different spelling because it is a different word. The w-r and the i-g-h are the old spelling of <i>wright</i>."],
+         [("playwright", ""), ("write", "")]),
+    ],
+    "students": ["work", "worker", "homework", "playwright", "energy", "organ", "organize"],
+    "s_lead": "These words come from an old root that means <i>to do</i>.",
+    "s_pair": [("work", "Say it: werk."), ("organ", "Say it: or-gun.")],
+    "s_paras": ["<b>work + er</b>: a person who works.",
+                "<b>play + wright</b>: a maker of plays.",
+                "<b>organ + ize</b>: to put in order."],
+    "uc": "made 17 December 2026 from Watkins 2011, <i>werg-</i>.",
+    "label": "Root family: *werg-",
+    "desc": "A family of doing: the root *werg-, to do, and work, worker, homework, wright, playwright, energy, allergy, organ, organize and organization.",
+}
+ROOTS = ROOTS + [WERG]
+
+
 # *ne, not. Watkins 2011, ne: 1a (Old English ne, not, and na, no: naught, naughty, neither, never, no, none, nor, not,
 # nothing), 1b (Old Norse nei: nay), 2 (Latin ne-, nullus: annul, null, nice), 4 (Latin nihil: nil, annihilate), 7a
 # (Latin neg-: neglect), 7b (Latin negare, to deny: deny, negate), 9 (the zero-grade *n-: Old English un-, Latin in-,
