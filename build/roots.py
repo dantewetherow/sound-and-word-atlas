@@ -3801,6 +3801,8 @@ ROOTS = ROOTS + [MAGH]
 # II (zero grade: wrought, from Old English wyrcan, to work; irk; wright, from Old English wryhta, maker), III (o-grade:
 # organ, organon, from Greek organon, tool; orgy). Made 17 December 2026 (Dante: a family around the root of organ).
 # Orgy is left off the page: learners read it.
+# Dante, 17 December 2026: when -ed goes on a word that ends in e, the e drops and -ed is added: organiz(e) + ed, as
+# with organiz(e) + er. The marks already put the seam before that e (l.i c.z + e> c.d), so the e belongs to -ed.
 WERG_ROADS = [
     ("Old English <i>weorc</i>", "work", [("work", "work")]),
     ("Old English <i>wryhta</i>", "a maker", [("wright", "wright")]),
@@ -3831,14 +3833,14 @@ WERG_CLUSTERS = [
      "road": "Greek <i>organon</i>, a tool, an instrument (Watkins 2011; Merriam-Webster)",
      "note": "An organ was first a tool: a thing that does a job. The pipe organ is an instrument, and a heart or a lung is a part that does one job for the whole. "
              "To <i>organize</i> is to arrange parts so that each does its job. Merriam-Webster calls Greek <i>organon</i> akin to <i>ergon</i>, work. "
-             "Before a vowel suffix the e of -ize drops: organiz(e) + er, organiz(e) + ation. In <i>organizer</i> the e of -er keeps the i saying its name.",
+             "Before a vowel suffix the e of -ize drops: organiz(e) + ed, organiz(e) + er, organiz(e) + ation. In <i>organizer</i> the e of -er keeps the i saying its name.",
      "groups": [[("organ", ["organ"], "an instrument with pipes; a part that does one job"), ("organs", ["organ", "-s"], "more than one organ"),
                  ("organic", ["organ", "-ic"], "to do with living things"), ("organist", ["organ", "-ist"], "a person who plays the organ")],
-                [("organize", ["organ", "-ize"], "to put in order"), ("organized", ["organ", "-ize", "-ed"], "put in order"),
+                [("organize", ["organ", "-ize"], "to put in order"), ("organized", ["organ", "-iz(e)", "-ed"], "put in order"),
                  ("organizer", ["organ", "-iz(e)", "-er"], "a person who puts things in order"),
                  ("organization", ["organ", "-iz(e)", "-ation"], "a group set up to do a job; the way parts are arranged"),
                  ("reorganize", ["re-", "organ", "-ize"], "to put in order again"),
-                 ("disorganized", ["dis-", "organ", "-ize", "-ed"], "not in order")]]},
+                 ("disorganized", ["dis-", "organ", "-iz(e)", "-ed"], "not in order")]]},
     {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",
      "road": "Watkins (2011) lists these under the root",
      "note": "These have no word sum and no marks here. In <i>surgery</i> and <i>metallurgy</i> the Greek <i>ergon</i> shows as u-r-g.",
