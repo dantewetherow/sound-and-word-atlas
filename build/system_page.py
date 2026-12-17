@@ -175,6 +175,28 @@ def slug(t): return "sys-" + t.replace(" ", "-")
 def radius(i): return R0 + STEP_R * i      # outer radius of ring i
 
 
+def spiral_fig():
+    """The six levels as a Fibonacci spiral (17 December 2026, Dante: the spiral goes on this page "as an illustration,
+    maybe"). Squares of side 1, 1, 2, 3, 5, 8, one per ring and in the rings' order, each a link to its definition.
+    Spelling has no square, as it has no ring. The drawing is ours; the page says so."""
+    import spiral
+    U = 60
+    for flag in (True, False):
+        sq, W, H, _ = spiral.tiling(len(RINGS), flag)
+        wide, out = W > H, []            # with six squares the tiling's own wide and tall swap, so go by the shape
+        for (x, y, s), (unit, field, sysm) in zip(sq, RINGS):
+            X, Y, S = x * U, y * U, s * U
+            fs = min(S * 0.2, 40, S * 0.86 / (len(unit) * 0.6))
+            out.append(f'<a href="#{slug(unit)}" class="sq r-{sysm}" data-sp="{unit}" aria-label="{unit}{", studied in " + field if field else ""}">'
+                       f'<rect x="{X}" y="{Y}" width="{S}" height="{S}"/>'
+                       f'<text class="t-unit" x="{X + S / 2}" y="{Y + S / 2 + (fs * 0.1 if field and s > 1 else fs * 0.35):.1f}" font-size="{fs:.1f}">{unit}</text>'
+                       + (f'<text class="t-field" x="{X + S / 2}" y="{Y + S / 2 + fs * 1.05:.1f}" font-size="{fs * 0.62:.1f}">{field}</text>' if field and s > 1 else "")
+                       + '</a>')
+        yield (f'<svg class="sys-sp {"sp-wide" if wide else "sp-tall"}" viewBox="-3 -3 {W * U + 6} {H * U + 6}" role="group" '
+               f'aria-label="The six levels as a spiral of squares, phone in the smallest and meaning in the largest">'
+               + "".join(out) + f'<path class="arc" d="{spiral.arcs(sq)}" transform="scale({U})" vector-effect="non-scaling-stroke"/></svg>')
+
+
 def target():
     out = []
     for i in range(len(RINGS) - 1, -1, -1):              # largest first, so each ring's visible band is its own
@@ -240,6 +262,18 @@ CSS = """
 @media (max-width: 860px) { .sys-grid { grid-template-columns: 1fr; } }
 .sys-svg { width: 100%; height: auto; display: block; font-family: var(--body); }
 .sys-svg .ring circle { stroke: var(--line); stroke-width: 1.5; cursor: pointer; transition: fill .2s; }
+.sys-spfig { max-width: 760px; }
+.sys-sp { display: block; width: 100%; height: auto; }
+.sys-sp.sp-tall { display: none; }
+@media (max-width: 620px) { .sys-sp.sp-wide { display: none; } .sys-sp.sp-tall { display: block; max-width: 420px; } }
+.sys-sp rect { stroke: var(--ink); stroke-width: 1.5; }
+.sys-sp .r-sound rect { fill: color-mix(in srgb, var(--verb) 13%, var(--card)); }
+.sys-sp .r-mean rect { fill: color-mix(in srgb, var(--modal) 11%, var(--card)); }
+.sys-sp a:hover rect, .sys-sp a:focus-visible rect { stroke-width: 3.5; }
+.sys-sp text { text-anchor: middle; fill: var(--ink); pointer-events: none; }
+.sys-sp .t-unit { font-weight: 600; }
+.sys-sp .t-field { fill: var(--soft); font-style: italic; font-family: var(--display); }
+.sys-sp .arc { fill: none; stroke: var(--ink); stroke-width: 2.5; opacity: .55; pointer-events: none; }
 .sys-svg .r-sound circle { fill: color-mix(in srgb, var(--verb) 13%, var(--card)); }
 .sys-svg .r-spell circle { fill: color-mix(in srgb, var(--subject) 15%, var(--card)); }
 .sys-svg .r-mean circle { fill: color-mix(in srgb, var(--modal) 11%, var(--card)); }
@@ -298,6 +332,8 @@ JS = """<script>(() => {
     if (push && matchMedia('(max-width: 860px)').matches) document.getElementById(id).scrollIntoView({behavior: 'smooth', block: 'start'});
   }
   marks.forEach(m => m.addEventListener('click', ev => { ev.preventDefault(); show(m.dataset.k, true); }));
+  document.querySelectorAll('[data-sp]').forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); show(a.dataset.sp, true);
+    document.getElementById('levels').scrollIntoView({behavior: 'smooth', block: 'start'}); }));
   document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => show(b.dataset.go, true)));
   const h = decodeURIComponent(location.hash.replace(/^#sys-/, '')).replace(/-/g, ' ');
   show(order.includes(h) || h === 'orthographic mapping' || h === 'morphophonemics' || h === 'grapheme' ? h : 'phone', false);
@@ -436,11 +472,18 @@ def write(door_page, X):
 </div>
 <div class="sys-panel" aria-live="polite">{"".join(arts)}</div>
 </div></section>
+<section class="about" id="spiral"><div class="wrap">
+<h2>The levels as a spiral</h2>
+<p class="sub">The same six levels in the same order, drawn as squares. Each new square sits along the whole of what came before it, as each level is built from the ones inside it. Choose a square to read its definition.</p>
+<div class="sys-spfig">{"".join(spiral_fig())}</div>
+<p class="sub">The sides run 1, 1, 2, 3, 5, 8, the Fibonacci numbers. They show the order. They don&rsquo;t measure how much there is to learn at a level.</p>
+</div></section>
 <section class="about"><div class="wrap prose">
 <h2>Where the pictures come from</h2>
 <p>The triangle follows Mark Seidenberg and James McClelland&rsquo;s model of word reading. In it, spelling, sound and meaning are each connected to the other two (<a href="https://doi.org/10.1037/0033-295X.96.4.523"><i>Psychological Review</i> 96, 1989</a>). Linnea Ehri&rsquo;s orthographic mapping describes the same bonds forming as a word is learned (<a href="{EHRI}">2014</a>).</p>
 <p>Linguists often draw the levels of language as rings: speech sounds at the centre, meaning in context at the edge. One public-domain version is <a href="{COMMONS}">on Wikimedia Commons</a>, after a figure by the US National Visualization and Analytics Center.</p>
 <p>That picture has no graphemes and no orthography, since it shows a language as it is spoken. Here spelling is set beside the rings as a band. The same terms are listed on <a href="definitions.html#system">Definitions</a>.</p>
+<p>The spiral is our own drawing of those levels. It adds no claim to the rings.</p>
 </div></section>
 {JS % json.dumps(order)}"""
     door_page("system", "How it fits together · Sounds and Words, Assembled",

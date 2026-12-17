@@ -25,14 +25,39 @@ DOORS = [   # slug, name, (unused), in plain words, the short word in student vi
     ("teachers", "For teachers", "", "To print and present, how the path lines up with programs, and the reasons and sources.", None),
 ]
 DOOR = {d[0]: d for d in DOORS}
-# The header's row (5 December 2026, Dante: the main pages on every page, so they can be found). The four doors stay,
-# and the pages people look for by name sit between them: a door's slug, or (href, name, the short word in the board
-# view or None for teachers only, the folder whose pages light it).
-# The lesson matrix leads the row (15 December 2026, Dante: it "seems to have been dropped again"). It was still on
-# the path page, but the row of 5 December left that page out, and the matrix sat a screen and a half down it.
-NAV = [("tools.html", "Lesson matrix", "Lessons", None), "progressions", ("letters.html", "Alphabet", "ABC", None), "walk", ("lists/index.html", "Spelling lists", None, "lists/"),
-       "parts", ("derivations.html", "Families", "Families", "roots/"), ("parts.html#flows", "Word flows", "Flows", None),
-       ("trees.html", "Word trees", "Trees", None), ("word-drill.html", "Drills", "Drills", None), "teachers"]
+# The header's row (17 December 2026, Dante: "the word studies for example are unfindable and the other header labels
+# have sprawl"). The row of 5 December had eleven links and an All pages menu that grouped the same pages another way.
+# Now the row is seven names, the same on every page, and each opens a short list. Between them the lists hold what
+# All pages held, so that menu is gone. The lesson matrix leads the first list (15 December: it had been dropped twice).
+# (key, name, teachers only, [(href, name, teachers only)], the folders whose pages light the group)
+NAV_GROUPS = [
+    ("lessons", "Lessons", False, [("tools.html", "Lesson matrix", False), ("progressions.html", "Steps", False),
+                                   ("placement.html", "Finding a starting step", False), ("guide.html", "The tools", False)], ("steps/",)),
+    ("sounds", "Sounds and letters", False, [("letters.html", "The alphabet", False), ("vowels.html", "Vowels", False),
+                                             ("contrasts.html", "Consonant contrasts", False), ("teams.html", "Letter teams", False),
+                                             ("notations.html", "The marks", False)], ()),
+    ("words", "Words", False, [("walk.html", "Word walk", False), ("lists/index.html", "Spelling lists", True),
+                               ("explorations.html", "Collections", False), ("outliers.html", "Outliers", False),
+                               ("constructions.html", "Sentences", False)], ("lists/",)),
+    ("parts", "Parts", False, [("parts.html", "Parts dictionary", False), ("parts.html#flows", "Word flows", False),
+                               ("derivations.html", "Word families", False), ("trees.html", "Word trees", False)], ("roots/",)),
+    ("shows", "Presentations", False, [("studies.html", "Word studies", False), ("presentations.html", "Teacher presentations", True),
+                                       ("instructions.html", "To print and present", True)], ("studies/",)),
+    ("drills", "Drills", False, [("letter-drill.html", "Letter drill", False), ("word-drill.html", "Word drill", False),
+                                 ("spelling-drill.html", "Spelling drill", False), ("tracker.html", "Tracker", False)], ()),
+    ("teachers", "For teachers", True, [("connections.html", "Programs and word lists", True), ("explanations.html", "Reasons and sources", True),
+                                        ("system.html", "How it fits together", True)], ()),
+]
+DOOR_GROUP = {"progressions": "lessons", "walk": "words", "parts": "parts", "teachers": "teachers"}   # a page in no list lights its door's group
+
+
+def nav_group(p, d):
+    """The header group a page lights: the one that lists it, else the one that owns its folder, else its door's."""
+    for k, _, _, items, _ in NAV_GROUPS:
+        if any(h == p for h, _, _ in items): return k
+    for k, _, _, _, folders in NAV_GROUPS:
+        if folders and p.startswith(folders): return k
+    return DOOR_GROUP.get(d)
 
 # The pages that were doors until 10 November 2026, and now sit inside a layer or on the teachers' shelf: slug ->
 # (heading, in plain words, the heading in student view or None).
@@ -178,32 +203,21 @@ def header_parts(up):
               f'aria-describedby="q-count"><span class="sr" id="q-count" aria-live="polite"></span><div class="results" hidden></div></div>')
     smap = f'<a class="smap" href="{up}sitemap.html">Site map</a>'
     menu = '<button class="menu" type="button" aria-expanded="false" aria-controls="doors" hidden>Menu</button>'
-    def link(x):
-        if isinstance(x, str):
-            slug, name, _, _, sw = DOOR[x]
-            name = {"walk": "Word walk"}.get(slug, name)              # the row names the tool; the door's own page keeps its heading
-            return (f'<a class="door{" t-only" if sw is None else ""}" href="{up}{slug}.html" data-door="{slug}">'
-                    f'<span class="dn">{name}</span>{f"<span class=sn>{sw}</span>" if sw else ""}</a>')
-        href, name, sw, _ = x
-        return (f'<a class="door{" t-only" if sw is None else ""}" href="{up}{href}" data-nav="{href}">'
-                f'<span class="dn">{name}</span>{f"<span class=sn>{sw}</span>" if sw else ""}</a>')
-    links = "".join(link(x) for x in NAV)
-    # All pages (22 November 2026): the home page's twelve buttons, one click from every page
-    allp = ('<details class="allpages"><summary>All pages</summary><div class="ap-panel ap-groups">'
-            + "".join(f'<div class="ap-g{" t-only" if all(t for _, _, t in items) else ""}"><b class="ap-h">{g}</b>'
-                      + "".join(f'<a class="{"t-only" if t else ""}" href="{up}{h}">{n}</a>' for h, n, t in items) + "</div>"
-                      for g, items in MENU_GROUPS) + '</div></details>')
-    doors = f'<nav class="doors" id="doors" aria-label="Doors">{links}{allp}</nav>'
+    def group(k, name, t, items, _):
+        links = "".join(f'<a class="{"t-only" if tt else ""}" href="{up}{h}" data-ni="{h}">{n}</a>' for h, n, tt in items)
+        return (f'<details class="navg{" t-only" if t else ""}" name="navg" data-g="{k}"><summary>{name}</summary>'
+                f'<div class="ng-panel">{links}</div></details>')
+    links = "".join(group(*g) for g in NAV_GROUPS)
+    doors = f'<nav class="doors" id="doors" aria-label="Site">{links}</nav>'
     return search, smap, VIEW_SWITCH, menu, doors
 
 
 VIEW_JS = """<script>(() => {
   const root = document.documentElement, sw = document.querySelector('.view');
-  const ap = document.querySelector('details.allpages');              // All pages closes on Escape or a click outside
-  if (ap) {
-    document.addEventListener('click', e => { if (ap.open && !ap.contains(e.target)) ap.open = false; });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && ap.open) { ap.open = false; ap.querySelector('summary').focus(); } });
-  }
+  const gs = [...document.querySelectorAll('details.navg')];          // a header list closes on Escape or a click outside
+  document.addEventListener('click', e => gs.forEach(g => { if (g.open && !g.contains(e.target)) g.open = false; }));
+  document.addEventListener('keydown', e => { const g = e.key === 'Escape' && gs.find(g => g.open); if (g) { g.open = false; g.querySelector('summary').focus(); } });
+  gs.forEach(g => g.addEventListener('toggle', () => { if (g.open) gs.forEach(o => { if (o !== g) o.open = false; }); }));
   document.querySelectorAll('.ov-switch input').forEach(i => {        // weak and borrowed sounds: hidden unless switched on
     i.checked = root.dataset.ov === 'on';
     i.addEventListener('change', () => {
@@ -253,11 +267,11 @@ PIN_JS = """<script>(() => {
       const m = head.querySelector('.menu'); if (m) m.setAttribute('aria-expanded', 'false'); }
   };
   // pin once the header has gone; unpin only once there's room for it again, so it can't flicker at the line
-  // All pages open (1 December 2026, Dante): the header doesn't pin while it is open, so the list scrolls with the page
-  // to its end instead of vanishing with the doors when the header goes compact
-  const ap = head.querySelector('details.allpages');
-  const check = () => { if (ap && ap.open && !pinned) return; set(pinned ? scrollY > H - head.offsetHeight : scrollY > head.offsetHeight); };
-  if (ap) ap.addEventListener('toggle', () => { if (!ap.open) check(); });
+  // a header list open (1 December 2026, Dante): the header doesn't pin while one is open, so the list scrolls with
+  // the page to its end instead of vanishing with the row when the header goes compact
+  const gs = [...head.querySelectorAll('details.navg')], anyOpen = () => gs.some(g => g.open);
+  const check = () => { if (anyOpen() && !pinned) return; set(pinned ? scrollY > H - head.offsetHeight : scrollY > head.offsetHeight); };
+  gs.forEach(g => g.addEventListener('toggle', () => { if (!anyOpen()) check(); }));
   let ticking = false;
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; check(); }); } }, {passive: true});
   // a phone's address bar showing and hiding is a resize too: only a change of width means the header needs measuring
@@ -672,26 +686,6 @@ for _t in HOME_TILES:
     MENU_TILES.append(_t)
 
 
-# The All pages menu, simplified (5 December 2026, Dante): six short groups of names. The steps are one entry, not a
-# line per run of steps; single lessons and essays are reached from their steps, the site map or the search. The
-# header's row already carries the main pages, so this is the fuller list behind it. (href, name, teachers only)
-MENU_GROUPS = [
-    ("Start", [("tools.html", "The path", False), ("progressions.html", "Steps", False), ("placement.html", "Finding a starting step", False),
-               ("guide.html", "The tools", False), ("system.html", "How it fits together", True)]),
-    ("Letters and sounds", [("letters.html", "The alphabet", False), ("vowels.html", "Vowels", False), ("contrasts.html", "Consonant contrasts", False),
-                            ("teams.html", "Letter teams", False), ("notations.html", "The marks", False)]),
-    ("Words", [("walk.html", "Word walk", False), ("lists/index.html", "Spelling lists", True), ("studies.html", "Word studies", False),
-               ("explorations.html", "Collections", False), ("outliers.html", "Outliers", False)]),
-    ("Parts", [("parts.html", "Parts dictionary", False), ("parts.html#flows", "Word flows", False), ("derivations.html", "Word families", False),
-               ("trees.html", "Word trees", False)]),
-    ("Drills", [("letter-drill.html", "Letter drill", False), ("word-drill.html", "Word drill", False), ("spelling-drill.html", "Spelling drill", False),
-                ("tracker.html", "Tracker", False)]),
-    ("For teachers", [("presentations.html", "Teacher presentations", True), ("instructions.html", "To print and present", True),
-                      ("connections.html", "Programs and word lists", True), ("explanations.html", "Reasons and sources", True),
-                      ("sitemap.html", "Site map", False)]),
-]
-
-
 def home_grid(matrix=""):
     """The home page's buttons in bands, least complex to most, each band's theme on its left (25 November 2026)."""
     def tile(h, n, board, line, t):
@@ -909,12 +903,10 @@ def finish(OUT, pages):
         if 'class="mtx' in src and 'dialog class="pwalk"' not in src and "</body>" in src:      # a flow's built word opens the pop-up too (1 December 2026)
             import popwalk
             src = src.replace("</body>", f"{popwalk.DIALOG}\n{popwalk.SCRIPT}\n</body>", 1)
-        # the header lights the page's own link if it has one (a family page lights Families), else its door
-        nav = next((x[0] for x in NAV if not isinstance(x, str) and (p == x[0] or (x[3] and p.startswith(x[3])))), None)
-        if nav:
-            src = src.replace(f'data-nav="{nav}">', f'data-nav="{nav}" aria-current="{"page" if p == nav else "true"}">', 1)
-        elif d:
-            src = src.replace(f'data-door="{d}">', f'data-door="{d}" aria-current="{"page" if p == f"{d}.html" else "true"}">', 1)
+        # the header lights the group the page belongs to, and the page's own line in that group's list
+        g = nav_group(p, d)
+        if g: src = src.replace(f'data-g="{g}">', f'data-g="{g}" data-here>', 1)
+        src = src.replace(f'data-ni="{p}">', f'data-ni="{p}" aria-current="page">', 1)
         f.write_text(src, encoding="utf-8")
         done += 1
     return done

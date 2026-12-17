@@ -1757,3 +1757,26 @@ nav.doors { gap: 4px 0; } nav.doors a.door { padding-inline: 7px; font-size: 0.9
 .wd-qa p { margin: 0.25em auto; max-width: 94vw; font-family: var(--body); font-size: clamp(1.8rem, min(5.4vw, 9.5vh), 5.75rem); line-height: 1.2; color: var(--ink); text-wrap: balance; }
 .wd-qa b { font-weight: 700; }
 .wd-qa .wd-a { color: var(--soft); }
+
+/* the header's seven groups (17 December 2026): each name opens a short list; the All pages menu is gone */
+nav.doors { gap: 4px 4px; }
+details.navg { position: relative; }
+details.navg summary { list-style: none; cursor: pointer; padding: 5px 12px; border-radius: 999px; font-size: 0.95rem; color: var(--ink); white-space: nowrap; }
+details.navg summary::-webkit-details-marker { display: none; }
+details.navg summary::after { content: " \25BE"; font-size: 0.8em; color: var(--soft); }
+details.navg summary:hover { background: var(--card); }
+details.navg[data-here] summary { background: var(--card); font-weight: 500; }
+details.navg[open] summary { background: var(--ink); color: var(--paper); }
+details.navg[open] summary::after { color: inherit; }
+details.navg .ng-panel { position: absolute; z-index: 50; top: calc(100% + 6px); left: 0; min-width: 220px; display: grid; gap: 1px; padding: 8px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 30px rgba(0,0,0,.12); }
+details.navg:nth-last-child(-n+2) .ng-panel { left: auto; right: 0; }
+nav.doors .ng-panel a { display: block; padding: 7px 10px; border-radius: 8px; font-size: 0.95rem; white-space: nowrap; }
+nav.doors .ng-panel a:hover { text-decoration: none; }
+html[data-view="student"] details.navg summary { font-size: 1.05rem; }
+header.site.pinned details.navg .ng-panel { max-height: calc(100dvh - 150px); overflow-y: auto; overscroll-behavior: contain; }
+@media (max-width: 760px) {
+  details.navg summary { padding: 10px 12px; border-radius: 10px; }
+  details.navg .ng-panel, details.navg:nth-last-child(-n+2) .ng-panel { position: static; min-width: 0; box-shadow: none; border: 0; padding: 0 0 6px 14px; }
+  header.site.pinned details.navg .ng-panel { max-height: none; overflow: visible; }
+  nav.doors .ng-panel a { white-space: normal; }
+}
