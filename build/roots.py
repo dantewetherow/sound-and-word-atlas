@@ -82,6 +82,9 @@ PART_SRC = {
     "en-": "en",
     "ple": "plek-",
     "plic": "plek-",
+    "ply": "plek-",
+    "ploy": "plek-",
+    "plex": "plek-",
     "phone": "bha-2",
     "graph": "gerbh-",
     "nym": "no-men-",
@@ -794,7 +797,6 @@ PARTS.update({
     "-ar": "like, having to do with",
     "-ance": "names it: makes a noun, often from a describing word in -ant, as <i>importance</i> from <i>important</i>",
     "ple": "-fold: Latin <i>-plus</i>, in <i>simplus</i>, simple",
-    "plic": "fold: Latin <i>plic&amacr;re</i>, to fold, another root",
     "phone": "voice, sound: Greek <i>ph&omacr;n&emacr;</i>",
     "graph": "scratch, draw, write: Greek <i>graphein</i>",
     "nym": "name: Greek <i>onuma</i>",
@@ -5389,3 +5391,81 @@ AKWA = {
     "extra": [],
 }
 ROOTS = ROOTS + [AKWA]
+
+
+# *plek-, to plait. Watkins 2011, plek- (the list was read in the 1985 edition where the scan of 2011 is broken): 2
+# (Latin -plex, -fold: duplex, multiplex), 3 (Latin plicare, to fold: ply, pliant, plait; apply, complicate, complice,
+# deploy, display, employ, explicate, explicit, implicate, replicate, supplicate), 4 (Latin plectere, to plait: plexus,
+# complex, perplex), 1 (Germanic: flax). Duplicate is under dwo- in 2011. Made 17 December 2026 (Dante asked which
+# words have plic, then for the family). Merriam-Webster was read that day for ply, reply, imply and multiply.
+# Simple and simplicity stay on the *sem- page. The -ple words (triple, multiple) are left off: where Watkins puts
+# Latin -plus was not confirmed.
+ROOT_PARTS.update({"plic": "fold: Latin <i>plic&amacr;re</i>, to fold", "ply": "fold: Latin <i>plic&amacr;re</i>, through French",
+                   "ploy": "fold: Latin <i>plic&amacr;re</i>, through French", "plex": "plaited, folded: Latin <i>plectere</i> and <i>-plex</i>"})
+for _k, _v in {"multi-": "many", "du": "two", "-it": "done or made so: <i>explicit</i>, <i>implicit</i>", "em-": "in: en- before p, b and m"}.items():
+    PARTS.setdefault(_k, _v)
+PLEK = {
+    "slug": "plek", "root": "*plek-", "gloss": "to plait", "kind": "a root family",
+    "h1_s": "*plek- means &lsquo;to plait&rsquo;",
+    "lead": "*plek- is a reconstructed root meaning to plait, to fold strands over each other (Watkins 2011). Latin had <i>plic&amacr;re</i>, to fold, and <i>plectere</i>, to plait. "
+            "English spells the first as <b>plic</b>, <b>ply</b> and <b>ploy</b>, and the second as <b>plex</b>. "
+            "A thing that is <i>complicated</i> is folded together, and a thing that is <i>explicit</i> is folded out for all to see.",
+    "watkins": "plek-",
+    "cite": "Forms and meanings in the headings: Watkins 2011, <i>plek-</i>.",
+    "drawn": ("complicate", "complicate, marked: com + plic + ate"),
+    "sources": [WSRC("plek-"),
+                ("Merriam-Webster, <i>ply</i>: Latin <i>plicare</i>, to fold, bend, with a stem related to <i>plectere</i>, to plait", "https://www.merriam-webster.com/dictionary/ply"),
+                ("Merriam-Webster, <i>reply</i>: Middle English <i>replien</i>, to fold back, to answer, from Latin <i>replic&amacr;re</i>", "https://www.merriam-webster.com/dictionary/reply"),
+                ("Merriam-Webster, <i>imply</i>: Middle English <i>implien</i>, to enfold, matched to Medieval Latin <i>implic&amacr;re</i>", "https://www.merriam-webster.com/dictionary/imply"),
+                ("Merriam-Webster, <i>multiply</i>: Latin <i>multiplicare</i>, from <i>multiplex</i>, multiple", "https://www.merriam-webster.com/dictionary/multiply")],
+    "roads": [("Latin <i>plic&amacr;re</i>", "to fold", [("plic", "plic"), ("ply", "ply"), ("ploy", "ploy")]),
+              ("Latin <i>plectere</i>, <i>-plex</i>", "to plait; -fold", [("plex", "plex")])],
+    "clusters": [
+        {"key": "plic", "label": "plic", "spells": ["plic"], "head": "fold",
+         "road": "Latin <i>plic&amacr;re</i>, to fold (Watkins 2011)",
+         "note": "Plic is the spelling that came straight from Latin. Before a, the c is said as in <i>cat</i>: complicate, application. Before i, it is said as in <i>city</i>: explicit, implicit. "
+                 "Each ply word has a plic word beside it: apply and application, imply and implication, multiply and multiplication, reply and replicate. "
+                 "Watkins lists <i>duplicate</i> under the root for two. <i>Simplicity</i> is on the page for <a href=\"sem.html\">*sem-</a>, one.",
+         "groups": [[("complicate", ["com-", "plic", "-ate"], "make hard to follow: fold together"),
+                     ("complicated", ["com-", "plic", "-at(e)", "-ed"], "hard to follow, with many parts"),
+                     ("complication", ["com-", "plic", "-at(e)", "-ion"], "a thing that makes a matter harder")],
+                    [("explicit", ["ex-", "plic", "-it"], "said in full and clearly: folded out"),
+                     ("implicit", ["im-", "plic", "-it"], "meant but not said: folded in"),
+                     ("implication", ["im-", "plic", "-at(e)", "-ion"], "a thing that is meant but not said")],
+                    [("application", ["ap-", "plic", "-at(e)", "-ion"], "a form that asks for something; a putting to use"),
+                     ("applicant", ["ap-", "plic", "-ant"], "a person who applies"),
+                     ("multiplication", ["multi-", "plic", "-at(e)", "-ion"], "the adding of a number to itself many times"),
+                     ("replicate", ["re-", "plic", "-ate"], "do or make again in the same way"),
+                     ("duplicate", ["du", "plic", "-ate"], "make a second copy: fold in two")]]},
+        {"key": "ply", "label": "ply", "spells": ["ply"], "head": "fold",
+         "road": "Latin <i>plic&amacr;re</i>, through French (Merriam-Webster, <i>ply</i>)",
+         "note": "In French the c of <i>plic&amacr;re</i> was lost, and English spells what is left as ply. <i>Reply</i> first meant to fold back (Merriam-Webster). "
+                 "<i>Plywood</i> is wood in folds, or layers.",
+         "groups": [[("ply", ["ply"], "a layer or fold, as in two-ply"), ("apply", ["ap-", "ply"], "put on; put to use; ask for"),
+                     ("reply", ["re-", "ply"], "answer"), ("imply", ["im-", "ply"], "mean without saying"),
+                     ("multiply", ["multi-", "ply"], "add a number to itself many times; grow in number")]]},
+        {"key": "ploy", "label": "ploy", "spells": ["ploy"], "head": "fold",
+         "road": "Latin <i>plic&amacr;re</i>, through French (Watkins 2011 lists <i>employ</i> and <i>deploy</i>)",
+         "note": "Ploy is a second French spelling of the same Latin verb. To <i>deploy</i> is to unfold, to spread out.",
+         "groups": [[("employ", ["em-", "ploy"], "give work to; use"), ("employer", ["em-", "ploy", "-er"], "a person or company that gives work"),
+                     ("employment", ["em-", "ploy", "-ment"], "paid work"), ("deploy", ["de-", "ploy"], "spread out, ready for use")]]},
+        {"key": "plex", "label": "plex", "spells": ["plex"], "head": "plaited; -fold",
+         "road": "Latin <i>plectere</i>, to plait, and <i>-plex</i>, -fold (Watkins 2011)",
+         "note": "A <i>complex</i> thing is plaited together. A <i>duplex</i> is twofold: a house for two homes.",
+         "groups": [[("complex", ["com-", "plex"], "made of many parts that connect"), ("complexity", ["com-", "plex", "-ity"], "the state of being complex"),
+                     ("perplex", ["per-", "plex"], "puzzle, mix up"), ("duplex", ["du", "plex"], "a house built as two homes")]]},
+        {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",
+         "road": "Watkins lists these under the root",
+         "note": "These have no word sum and no marks here. <i>Display</i> is the same Latin verb again: to unfold. Its last part is spelled like the word <i>play</i>, which is not in this family.",
+         "groups": [[("display", None, "show; a show of things", ""), ("accomplice", None, "a partner in a crime", ""), ("pliant", None, "easy to bend", ""),
+                     ("plait", None, "a braid; to braid", ""), ("flax", None, "a plant whose threads are woven into linen", "")]]},
+    ], "parts": PARTS, "root_parts": ROOT_PARTS,
+    "students": ["apply", "reply", "multiply", "complicated", "complex"],
+    "s_lead": "These words come from an old root that means <i>fold</i> or <i>braid</i>.",
+    "s_pair": [("reply", "Fold back: answer."), ("complicated", "Folded together: hard to follow.")],
+    "s_paras": ["<b>re + ply</b>: fold back, answer.", "<b>multi + ply</b>: many folds.", "<b>com + plic + at + ed</b>: folded together.", "<b>com + plex</b>: braided together."],
+    "uc": "made 17 December 2026 from Watkins, <i>plek-</i>, in the 2011 and 1985 editions, and Merriam-Webster.",
+    "label": "Root family: *plek-", "desc": "A family of folding: the root *plek-, to plait, and apply, reply, imply, multiply, complicate, explicit, application, employ, deploy, complex and perplex.",
+    "extra": [],
+}
+ROOTS = ROOTS + [PLEK]
