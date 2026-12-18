@@ -82,6 +82,8 @@ PART_SRC = {
     "en-": "en",
     "ple": "plek-",
     "plic": "plek-",
+    "ag-": "ad-",
+    "greg": "ger-",
     "pare": "pera-1",
     "parent": "pera-1",
     "se-": "s(w)e-",
@@ -5719,3 +5721,59 @@ PERA = {
     "extra": [],
 }
 ROOTS = ROOTS + [PERA]
+
+
+# *ger-, to gather. Watkins 2011, ger- (ger-1 in the 1985 edition, where the list was read): 1 (cram), 2 (Latin grex,
+# stem greg-, herd, flock: gregarious; aggregate, congregate, egregious, segregate), 3 (Greek agora, marketplace:
+# agora, agoraphobia, allegory, category, panegyric). Made 17 December 2026: Dante asked "is greg really a morpheme?"
+# and then for the family. With one word on the site it could not be tested; with five it can. Merriam-Webster was
+# read that day for segregate, congregate, aggregate, gregarious and egregious.
+ROOT_PARTS.update({"greg": "a herd, a flock: Latin <i>grex</i>, <i>greg-</i>"})
+PARTS.setdefault("ag-", "to, toward: Latin <i>ad-</i>, its d changed to g before g")
+GER = {
+    "slug": "ger", "root": "*ger-", "gloss": "to gather", "kind": "a root family",
+    "h1_s": "*ger- means &lsquo;to gather&rsquo;",
+    "lead": "*ger- is a reconstructed root meaning to gather (Watkins 2011). Latin had <i>grex</i>, a herd or flock, with the stem <i>greg-</i>. "
+            "English has no word <i>greg</i>. The part shows only inside longer words, and each is about a group. To <b>congregate</b> is to flock together. "
+            "To <b>segregate</b> is to set apart from the flock (Merriam-Webster).",
+    "watkins": "ger-",
+    "cite": "Forms and meanings in the headings: Watkins 2011, <i>ger-</i>.",
+    "drawn": ("congregate", "congregate, marked: con + greg + ate"),
+    "sources": [WSRC("ger-"),
+                ("Merriam-Webster, <i>congregate</i>: Latin <i>congregare</i>, from <i>com-</i> and <i>greg-</i>, <i>grex</i>, flock", "https://www.merriam-webster.com/dictionary/congregate"),
+                ("Merriam-Webster, <i>segregate</i>: Latin <i>segregare</i>, from <i>se-</i>, apart, and <i>greg-</i>, <i>grex</i>, herd", "https://www.merriam-webster.com/dictionary/segregate"),
+                ("Merriam-Webster, <i>aggregate</i>: Latin <i>aggreg&amacr;re</i>, from <i>ad-</i>, to, and a base meaning flock, herd, group", "https://www.merriam-webster.com/dictionary/aggregate"),
+                ("Merriam-Webster, <i>gregarious</i>: Latin <i>gregarius</i>, of a flock or herd, from <i>greg-</i>, <i>grex</i>", "https://www.merriam-webster.com/dictionary/gregarious"),
+                ("Merriam-Webster, <i>egregious</i>: Latin <i>egregius</i>, from <i>e-</i> and <i>greg-</i>, <i>grex</i>, herd; at first it meant outstanding", "https://www.merriam-webster.com/dictionary/egregious")],
+    "roads": [("Latin <i>grex</i>, <i>greg-</i>", "a herd, a flock", [("greg", "greg")])],
+    "clusters": [
+        {"key": "greg", "label": "greg", "spells": ["greg"], "head": "a herd, a flock",
+         "road": "Latin <i>grex</i>, stem <i>greg-</i>, a herd, a flock (Watkins 2011; Merriam-Webster)",
+         "note": "Greg is a bound base: it never stands alone, and English makes no new words with it. It is counted as a part because it keeps one spelling and one sense across these words. "
+                 "A learner can test that. Take the prefix off each word and ask what is left and what it adds. "
+                 "The sense has drifted in <i>egregious</i>. It first meant standing out from the flock, outstanding, and now means very bad (Merriam-Webster). "
+                 "<i>Gregarious</i> is greg with the endings of <i>-ary</i> and <i>-ous</i> run together, so it is shown without a word sum.",
+         "groups": [[("congregate", ["con-", "greg", "-ate"], "come together in a group: flock together"),
+                     ("congregation", ["con-", "greg", "-at(e)", "-ion"], "a group gathered, often for worship")],
+                    [("segregate", ["se-", "greg", "-ate"], "set apart from the rest of a group"),
+                     ("segregated", ["se-", "greg", "-at(e)", "-ed"], "set apart from the rest"),
+                     ("segregation", ["se-", "greg", "-at(e)", "-ion"], "the setting apart of one group from another"),
+                     ("desegregate", ["de-", "se-", "greg", "-ate"], "end the setting apart of groups")],
+                    [("aggregate", ["ag-", "greg", "-ate"], "gather into one whole; a total"),
+                     ("gregarious", None, "liking to be with others: of the flock", "greg"),
+                     ("egregious", ["e-", "greg", "-ious"], "very bad in a way that stands out", "greg")]]},
+        {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",
+         "road": "Watkins lists these under the root",
+         "note": "These have no word sum and no marks here. The Greek ones come from <i>agora</i>, the marketplace, where people gathered.",
+         "groups": [[("category", None, "a class or group of things", ""), ("allegory", None, "a tale whose people and events stand for other things", ""),
+                     ("cram", None, "stuff a space full", "")]]},
+    ], "parts": PARTS, "root_parts": ROOT_PARTS,
+    "students": ["congregate", "segregate", "aggregate"],
+    "s_lead": "These words come from an old root that means <i>gather</i>. Greg means a flock.",
+    "s_pair": [("congregate", "Flock together."), ("segregate", "Set apart from the flock.")],
+    "s_paras": ["<b>con + greg + ate</b>: flock together.", "<b>se + greg + ate</b>: set apart from the flock.", "<b>ag + greg + ate</b>: gather into one."],
+    "uc": "made 17 December 2026 from Watkins, <i>ger-</i>, in the 2011 and 1985 editions, and Merriam-Webster.",
+    "label": "Root family: *ger-", "desc": "A family of gathering: the root *ger-, to gather, and congregate, segregate, aggregate, gregarious and egregious.",
+    "extra": [],
+}
+ROOTS = ROOTS + [GER]

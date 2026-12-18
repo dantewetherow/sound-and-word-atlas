@@ -860,5 +860,14 @@
 "parent": "c.p r.ar | b.e c.nt ; schwa 2",
 "parents": "c.p r.ar | b.e c.nt + c.s ; schwa 2",
 "parental": "c.p b.a | c.r s.e c.nt + | b.a c.l ; schwa 1 ; schwa 5",
-"grandparent": "c.gr s.a c.nd + | c.p r.ar | b.e c.nt ; schwa 5"
+"grandparent": "c.gr s.a c.nd + | c.p r.ar | b.e c.nt ; schwa 5",
+"congregate": "c.c s.o c.n + | c.gr b.e c.g + | l.a c.t e> ; schwa 4",
+"congregation": "c.c s.o c.n + | c.gr b.e c.g + | l.a | g.ti b.o c.n ; vault 7>6 ; seam 8 ; schwa 4 ; schwa 8",
+"segregate": "c.s s.e + c.g | c.r b.e c.g + | l.a c.t e> ; schwa 4",
+"segregated": "c.s s.e + c.g | c.r b.e c.g + | l.a | c.t + b.e c.d ; vault 8>6 ; schwa 4 ; schwa 8",
+"segregation": "c.s s.e + c.g | c.r b.e c.g + | l.a | g.ti b.o c.n ; vault 7>6 ; seam 7 ; schwa 4 ; schwa 8",
+"desegregate": "c.d l.e + | c.s s.e + c.g | c.r b.e c.g + | l.a c.t e> ; schwa 6",
+"aggregate": "s.a c.g + | c.gr b.e c.g + | l.a c.t e> ; schwa 3",
+"gregarious": "c.gr b.e | c.g r.ar | b.i | t.ou c.s ; schwa 1 ; says 4 ee ; schwa 5",
+"egregious": "b.e + | c.gr l.e | k.gi t.ou c.s ; vault 3>2 ; seam 4 ; schwa 0 ; schwa 4"
 }

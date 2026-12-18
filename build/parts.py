@@ -26,7 +26,7 @@ VOWELS = set("aeiouy")
 # English affixes the families' glossary (roots.PARTS) doesn't have, in our own words. One gloss per part (20 November
 # 2026): a part the families gloss is glossed there and only there; gloss_check.py stops the build if one turns up here too.
 MEANS = {
-    "cure": "care", "cret": "sifted, set apart", "clude": "close, shut", "greg": "a herd, a flock", "cede": "go",
+    "cure": "care", "cret": "sifted, set apart", "clude": "close, shut", "cede": "go",
     "-ula": "a small one: <i>formula</i>", "-cule": "a small one: <i>molecule</i>", "caps": "a box", "gran": "a grain", "mole": "a mass",
     "globe": "a ball, a round thing", "node": "a knot; a point where lines meet",
     "un-": "not, or the reverse of an action", "be-": "by, about, around: Old English <i>be-</i>", "a-": "on, in, as in <i>asleep</i>: Old English <i>an</i>, on; or not, as in <i>agnostic</i>: Greek <i>a-</i>",
@@ -119,7 +119,7 @@ SUMS = {
     # se-, apart (17 December 2026)
     "secure": ["se-", "cure"], "security": ["se-", "cur(e)", "-ity"],
     "insecure": ["in-", "se-", "cure"], "secret": ["se-", "cret"], "secretly": ["se-", "cret", "-ly"], "seclude": ["se-", "clude"],
-    "secluded": ["se-", "clud(e)", "-ed"], "segregate": ["se-", "greg", "-ate"], "segregation": ["se-", "greg", "-at(e)", "-ion"], "secede": ["se-", "cede"],
+    "secluded": ["se-", "clud(e)", "-ed"], "secede": ["se-", "cede"],
     # the suffix that names a small one (17 December 2026): -ule, -ula, and u-l before -ar and -ate
     "formula": ["form", "-ula"], "formulas": ["form", "-ula", "-s"], "formulate": ["form", "-ul(a)", "-ate"], "formulation": ["form", "-ul(a)", "-at(e)", "-ion"],
     "capsule": ["caps", "-ule"], "granule": ["gran", "-ule"], "granular": ["gran", "-ul(e)", "-ar"],
