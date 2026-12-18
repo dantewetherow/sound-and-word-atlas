@@ -26,6 +26,8 @@ VOWELS = set("aeiouy")
 # English affixes the families' glossary (roots.PARTS) doesn't have, in our own words. One gloss per part (20 November
 # 2026): a part the families gloss is glossed there and only there; gloss_check.py stops the build if one turns up here too.
 MEANS = {
+    "-ula": "a small one: <i>formula</i>", "-cule": "a small one: <i>molecule</i>", "caps": "a box", "gran": "a grain", "mole": "a mass",
+    "globe": "a ball, a round thing", "node": "a knot; a point where lines meet",
     "un-": "not, or the reverse of an action", "be-": "by, about, around: Old English <i>be-</i>", "a-": "on, in, as in <i>asleep</i>: Old English <i>an</i>, on; or not, as in <i>agnostic</i>: Greek <i>a-</i>",
     "out-": "out, beyond", "per-": "through", "-es": "<i>-s</i> after a hissing sound, or after <i>o</i> and <i>y</i> turned to <i>i</i>",
     "-ly": "in that way; like", "-est": "most", "-less": "without", "-ness": "the state of being", "-th": "the number in order; or a state",
@@ -69,6 +71,16 @@ LESSONS = {
         "notat(e) + ion. Where there is no such verb, as in inform + ation, English uses <i>-ation</i> whole.",
         "And <i>-ion</i> moves the stress to the syllable just before it: <b>ED</b>ucate, edu<b>CA</b>tion. More on that is "
         "with <a href=\"roots/deuk.html#shift-h\">produce and production</a>."]),
+    # (17 December 2026, Dante: "the -ula family", as the suffix that means small, with its entry here) Merriam-Webster
+    # was read that day for -ule, formula, capsule, granule, globule, nodule and molecule.
+    "-ule": ("-ule and -ula name a small one", [
+        "Latin added <i>-ulus</i>, <i>-ula</i> or <i>-ulum</i> to a noun to name a little one (<a href=\"https://www.merriam-webster.com/dictionary/-ule\">Merriam-Webster, <i>-ule</i></a>). "
+        "English spells it <b>-ule</b>, and <b>-ula</b> in words taken whole from Latin. "
+        "A <i>capsule</i> is a small box and a <i>granule</i> is a small grain. A <i>globule</i> is a small globe and a <i>nodule</i> is a small knot. "
+        "A <i>formula</i> is a small form. Merriam-Webster gives each as a Latin word for a small one.",
+        "Before -ar and -ate the last letter drops and u-l stays: granul(e) + ar, mod + ul(e) + ar, form + ul(a) + ate. That u-l is the same suffix. "
+        "In <i>molecule</i> the ending is -cule. Merriam-Webster gives the word as a Latin name for a small mass.",
+    ]),
 }
 # The lessons the families carry, for the Parts page's list: (title, link, where).
 FAMILY_LESSONS = [
@@ -86,10 +98,17 @@ FAMILY_LESSONS = [
 ]
 
 # Sums the seams can't give, or give wrongly: word -> parts as the sum writes them ("(e)" a dropped letter).
+LESSONS["-ula"] = LESSONS["-ule"]
+
 SUMS = {
     "being": ["be", "-ing"], "into": ["in", "to"], "today": ["to", "day"], "myself": ["my", "self"],
     "notate": ["not(e)", "-ate"], "notation": ["not(e)", "-at(e)", "-ion"], "legomorphic": ["leg", "-o", "morph", "-ic"],
     "music": ["mus(e)", "-ic"], "basic": ["bas(e)", "-ic"],
+    # the suffix that names a small one (17 December 2026): -ule, -ula, and u-l before -ar and -ate
+    "formula": ["form", "-ula"], "formulas": ["form", "-ula", "-s"], "formulate": ["form", "-ul(a)", "-ate"], "formulation": ["form", "-ul(a)", "-at(e)", "-ion"],
+    "capsule": ["caps", "-ule"], "granule": ["gran", "-ule"], "granular": ["gran", "-ul(e)", "-ar"],
+    "globule": ["glob(e)", "-ule"], "globular": ["glob(e)", "-ul(e)", "-ar"], "nodule": ["nod(e)", "-ule"],
+    "modular": ["mod", "-ul(e)", "-ar"], "molecule": ["mole", "-cule"], "molecular": ["mole", "-cul(e)", "-ar"],
     "signal": ["sign", "-al"], "design": ["de-", "sign"],     # the g of sign: in a cone in sign and design, said in signal (12 November 2026)
     "action": ["act", "-ion"], "actor": ["act", "-or"], "active": ["act", "-ive"], "react": ["re-", "act"],
     "creation": ["creat(e)", "-ion"], "creator": ["creat(e)", "-or"],
