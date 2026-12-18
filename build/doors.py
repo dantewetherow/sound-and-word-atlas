@@ -43,7 +43,7 @@ NAV_GROUPS = [
                                ("derivations.html", "Word families", False), ("trees.html", "Word trees", False)], ("roots/",)),
     ("shows", "Presentations", False, [("studies.html", "Word studies", False), ("presentations.html", "Teacher presentations", True),
                                        ("instructions.html", "To print and present", True)], ("studies/",)),
-    ("drills", "Drills", False, [("letter-drill.html", "Letter drill", False), ("word-drill.html", "Word drill", False),
+    ("drills", "Drills", False, [("letter-drill.html", "Letter drill", False), ("word-drill.html", "Word drill", False), ("sentence-drill.html", "Sentence drill", False),
                                  ("spelling-drill.html", "Spelling drill", False), ("tracker.html", "Tracker", False)], ()),
     ("teachers", "For teachers", True, [("connections.html", "Programs and word lists", True), ("explanations.html", "Reasons and sources", True),
                                         ("system.html", "How it fits together", True)], ()),
@@ -85,6 +85,7 @@ PAGES = [
     ("teams.html", "progressions", "Letter teams", "The common digraphs and trigraphs in their colours, each with a key word, and a drill."),
     ("letter-drill.html", "progressions", "Letter drill", "The alphabet as a drill: see a letter, say its sound, in A to Z order, the steps' order, or shuffled."),
     ("word-drill.html", "progressions", "Word drill", "Each step's words and contrasts as a drill, easiest first: marked, plain, or plain with the marks a tap away."),
+    ("sentence-drill.html", "progressions", "Sentence drill", "Sentences to read aloud in eight levels, from the simple sentence to two kinds of embedding, with easy words throughout."),
     ("spelling-drill.html", "progressions", "Spelling drill", "Hear a word and a sentence, then spell it: each step's list as a drill, with a finder for the step to start at."),
     ("placement.html", "progressions", "Finding a starting step", "A reading ladder and a spelling ladder to print, to find where a learner should start."),
     ("tracker.html", "progressions", "Tracker", "A spreadsheet to download and keep: each learner's reading step and spelling step."),
@@ -394,6 +395,8 @@ def write(OUT, page, header, footer, X):
     letter_drill.write(door_page, X)
     import word_drill                                     # each step's words and contrasts as a drill (30 November 2026)
     word_drill.write(door_page, X)
+    import sentence_drill                                 # sentences to read aloud, in eight levels of structure (18 December 2026)
+    sentence_drill.write(door_page, X)
     import spell_drill, tracker                           # the spelling drill, the tracker and the starting-step ladders (1 December 2026)
     spell_drill.write(door_page, X)
     tracker.write(OUT, door_page, X)
@@ -626,6 +629,7 @@ HOME_BANDS = [   # (band, what it holds, [(href, name for teachers, name in Boar
         ("letter-drill.html", "Letter drill", None, "See a letter, say its sound: A to Z, the steps' order, or shuffled.", False),
         ("teams.html", "Letter teams", None, "Digraphs and trigraphs in their colours, each with a key word, and a drill.", False),
         ("word-drill.html", "Word drill", None, "Each step's words and contrasts as a drill, easiest first.", False),
+        ("sentence-drill.html", "Sentence drill", None, "Sentences to read aloud, from the simplest kind to the most built-up.", False),
         ("spelling-drill.html", "Spelling drill", None, "Hear a word and a sentence, then spell it.", False),
         ("placement.html", "Finding a starting step", None, "A reading ladder and a spelling ladder to print.", False),
         ("tracker.html", "Tracker", None, "A spreadsheet to keep: each learner's reading step and spelling step.", False),
@@ -817,7 +821,7 @@ PATH_NAME = {"tools.html": "The path", "guide.html": "The tools", "progressions.
              "letters.html": "A: the alphabet", "vowels.html": "B: the vowels", "contrasts.html": "C: consonant contrasts"}
 # a jump-off: the step it comes from (a number), or the page it sits behind
 JUMPS = {"silent-e.html": 9, "syllables.html": 28, "studies/hope.html": 9, "fv.html": 25, "fv-grid.html": "fv.html", "studies/fv.html": 13,
-         "studies/voice.html": "contrasts.html", "studies/one.html": 33, "studies/music.html": 44, "teams.html": 5, "letter-drill.html": "letters.html", "trees.html": "parts.html", "word-drill.html": "progressions.html", "spelling-drill.html": "progressions.html", "placement.html": "progressions.html", "tracker.html": "progressions.html", "notations.html": "guide.html", "system.html": "tools.html", "progressions.html": "tools.html",
+         "studies/voice.html": "contrasts.html", "studies/one.html": 33, "studies/music.html": 44, "teams.html": 5, "letter-drill.html": "letters.html", "trees.html": "parts.html", "sentence-drill.html": "word-drill.html", "word-drill.html": "progressions.html", "spelling-drill.html": "progressions.html", "placement.html": "progressions.html", "tracker.html": "progressions.html", "notations.html": "guide.html", "system.html": "tools.html", "progressions.html": "tools.html",
          "walk.html": "guide.html", "lists/index.html": "guide.html", "studies/phonesthemes.html": 6, "studies/protect.html": 13, "studies/education.html": 15,
          "studies/sign.html": 24, "studies/form.html": 39, "studies/spek.html": 42, "studies/leg.html": 40, "studies/per.html": 42, "ablaut.html": 29, "people.html": 25, "french.html": 47, "parts.html": 13, "contractions.html": 34, "surprising.html": "derivations.html",
          "studies.html": "guide.html", "explorations.html": "tools.html", "outliers.html": "explorations.html", "about.html": "system.html"}

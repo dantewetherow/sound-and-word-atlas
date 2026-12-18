@@ -1794,3 +1794,11 @@ header.site.pinned details.navg .ng-panel { max-height: calc(100dvh - 150px); ov
 .mpulled-h b { color: var(--ink); font-size: 1.1rem; }
 .mpulled-x { font: inherit; font-size: 0.85rem; margin-left: 8px; border: 1px solid var(--line); border-radius: 999px; padding: 1px 10px; background: transparent; color: var(--ink); cursor: pointer; }
 .mpulled .mflow { overflow-x: auto; }
+
+/* the sentence drill (18 December 2026) */
+.sd-card .sd-s { margin: 0 auto; max-width: 92vw; text-align: center; font-family: var(--body); font-size: clamp(2rem, min(6vw, 11vh), 6rem); line-height: 1.2; color: var(--ink); text-wrap: balance; }
+.sd .wd-chips { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.sd-tbl { overflow-x: auto; }
+.sd-tbl table { border-collapse: collapse; width: 100%; max-width: 980px; font-size: 0.95rem; }
+.sd-tbl th, .sd-tbl td { text-align: left; vertical-align: top; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); }
+.sd-tbl thead th { font-weight: 500; color: var(--soft); }
