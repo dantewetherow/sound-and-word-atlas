@@ -1805,3 +1805,9 @@ header.site.pinned details.navg .ng-panel { max-height: calc(100dvh - 150px); ov
 .sd-tbl .sd-br td { color: var(--soft); font-style: italic; padding-top: 14px; }
 .sdl .wd-chips { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
 .sd-drill .wd-step { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.sd-card { gap: 2vh; }
+.sd-card .sd-a { color: var(--soft); }
+.sd-drill { grid-template-columns: minmax(0, 1fr); }
+.sd-drill .wd-step { flex: 1 1 0; }
+.sd-drill .tm-count { white-space: nowrap; }
+@media (max-width: 560px) { .sd-drill .wd-rate { gap: 6px; padding-inline: 8px; } .sd-drill .wd-rate button { min-width: 0; flex: 1 1 0; padding: 12px 6px; } .sd-drill .wd-rate kbd { display: none; } }
