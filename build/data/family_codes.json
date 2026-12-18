@@ -796,5 +796,22 @@
 "complex": "c.c s.o c.m + | c.pl s.e c.x",
 "complexity": "c.c b.o c.m + | c.pl s.e c.x + | b.i | c.t b.y ; schwa 1 ; schwa 6 ; says 8 ee",
 "perplex": "c.p r.er + | c.pl s.e c.x",
-"duplex": "c.d l.u + | c.pl s.e c.x"
+"duplex": "c.d l.u + | c.pl s.e c.x",
+"believe": "c.b l.e + | c.l t.ie c.v e0",
+"believes": "c.b l.e + | c.l t.ie c.v e0 + c.s",
+"believed": "c.b l.e + | c.l t.ie c.v + e0 c.d",
+"believing": "c.b l.e + | c.l t.ie | c.v + s.i k.ng",
+"believer": "c.b l.e + | c.l t.ie | c.v + r.er",
+"believable": "c.b l.e + | c.l t.ie c.v + | b.a | c.b le ; schwa 5",
+"unbelievable": "s.u c.n + | c.b l.e + | c.l t.ie c.v + | b.a | c.b le ; schwa 7",
+"belief": "c.b l.e + | c.l t.ie c.f",
+"beliefs": "c.b l.e + | c.l t.ie c.f + c.s",
+"disbelief": "c.d s.i c.s + | c.b l.e + | c.l t.ie c.f",
+"love": "c.l b.o c.v e0 ; says 1 u",
+"loves": "c.l b.o c.v e0 + c.s ; says 1 u",
+"loved": "c.l b.o c.v + e0 c.d ; says 1 u",
+"loving": "c.l b.o c.v + | s.i k.ng ; says 1 u",
+"lovely": "c.l b.o c.v e0 + | c.l b.y ; says 1 u ; says 5 ee",
+"beloved": "c.b l.e + | c.l b.o c.v + e0 c.d ; says 3 u",
+"unloved": "s.u c.n + | c.l b.o c.v + e0 c.d ; says 3 u"
 }

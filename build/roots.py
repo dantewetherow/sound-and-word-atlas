@@ -82,6 +82,9 @@ PART_SRC = {
     "en-": "en",
     "ple": "plek-",
     "plic": "plek-",
+    "lieve": "leubh-",
+    "lief": "leubh-",
+    "love": "leubh-",
     "ply": "plek-",
     "ploy": "plek-",
     "plex": "plek-",
@@ -5469,3 +5472,64 @@ PLEK = {
     "extra": [],
 }
 ROOTS = ROOTS + [PLEK]
+
+
+# *leubh-, to care, desire; love. Watkins 2011, leubh-: I (Old English leof, dear: lief, livelong), II.1 (Germanic
+# *laubo: leave, permission, from Old English leaf; furlough; belief, from Old English geleafa), II.2 (believe, from
+# Old English gelefan, belefan, "to hold dear", with be-, about), III (love, from Old English lufu; quodlibet;
+# libido). Made 17 December 2026 (Dante: "family believe"). Libido is left off the page: learners read it.
+ROOT_PARTS.update({"lieve": "hold dear, trust: Old English <i>bel&emacr;fan</i>", "lief": "trust, faith: Old English <i>gel&emacr;afa</i>",
+                   "love": "love: Old English <i>lufu</i>"})
+LEUBH = {
+    "slug": "leubh", "root": "*leubh-", "gloss": "to care, to love", "kind": "a root family",
+    "h1_s": "*leubh- means &lsquo;to care, to love&rsquo;",
+    "lead": "*leubh- is a reconstructed root meaning to care, to desire, to love (Watkins 2011). Old English had it three ways: <i>lufu</i>, love; "
+            "<i>gel&emacr;afa</i>, faith; and <i>bel&emacr;fan</i>, to hold dear, to trust. Those are <b>love</b>, <b>belief</b> and <b>believe</b>. "
+            "To believe a person was first to hold that person dear.",
+    "watkins": "leubh-",
+    "cite": "Forms and meanings in the headings: Watkins 2011, <i>leubh-</i>.",
+    "drawn": ("believe", "believe, marked: be + lieve"),
+    "sources": [WSRC("leubh-")],
+    "roads": [("Old English <i>bel&emacr;fan</i>, <i>gel&emacr;afa</i>", "to hold dear, to trust; faith", [("lieve", "lieve, lief")]),
+              ("Old English <i>lufu</i>", "love", [("love", "love")])],
+    "clusters": [
+        {"key": "lieve", "label": "lieve, lief", "spells": ["lieve", "lief"], "head": "hold dear, trust",
+         "road": "Old English <i>bel&emacr;fan</i>, to believe, and <i>gel&emacr;afa</i>, belief (Watkins 2011)",
+         "note": "The doing word ends in v-e and the naming word ends in f: believe, belief. The same switch is in <i>prove</i> and <i>proof</i>, <i>grieve</i> and <i>grief</i>. "
+                 "The letters i-e spell the name of e, as in <i>field</i>. English words don&rsquo;t end in v, so <i>believe</i> has an e after it. "
+                 "Before a vowel suffix that e drops: believ(e) + ed, believ(e) + er, believ(e) + able. Watkins gives the be- of <i>believe</i> as &lsquo;about&rsquo;.",
+         "groups": [[("believe", ["be-", "lieve"], "think that something is true; trust", "lieve"),
+                     ("believes", ["be-", "lieve", "-s"], "thinks that something is true", "lieve"),
+                     ("believed", ["be-", "liev(e)", "-ed"], "thought that something was true", "liev"),
+                     ("believing", ["be-", "liev(e)", "-ing"], "thinking that something is true", "liev"),
+                     ("believer", ["be-", "liev(e)", "-er"], "a person who believes", "liev")],
+                    [("believable", ["be-", "liev(e)", "-able"], "easy to believe", "liev"),
+                     ("unbelievable", ["un-", "be-", "liev(e)", "-able"], "too strange or too good to believe", "liev")],
+                    [("belief", ["be-", "lief"], "a thing that a person holds to be true", "lief"),
+                     ("beliefs", ["be-", "lief", "-s"], "more than one belief", "lief"),
+                     ("disbelief", ["dis-", "be-", "lief"], "the feeling that a thing can&rsquo;t be true", "lief")]]},
+        {"key": "love", "label": "love", "spells": ["love", "lov"], "head": "love",
+         "road": "Old English <i>lufu</i>, love (Watkins 2011)",
+         "note": "In <i>love</i> the o spells the sound of u in <i>cup</i>, as it does in <i>glove</i> and <i>above</i>. The e is there because English words don&rsquo;t end in v. "
+                 "It drops before a vowel suffix: lov(e) + ed, lov(e) + ing. It stays before -ly, which starts with a consonant.",
+         "groups": [[("love", ["love"], "care for very much; that feeling", "love"), ("loves", ["love", "-s"], "cares for very much", "love"),
+                     ("loved", ["lov(e)", "-ed"], "cared for very much", "lov"), ("loving", ["lov(e)", "-ing"], "full of love", "lov"),
+                     ("lovely", ["love", "-ly"], "very nice to see or to have", "love")],
+                    [("lovable", ["lov(e)", "-able"], "easy to love", "lov"), ("beloved", ["be-", "lov(e)", "-ed"], "loved very much", "lov"),
+                     ("unloved", ["un-", "lov(e)", "-ed"], "not loved", "lov")]]},
+        {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",
+         "road": "Watkins (2011) lists these under the root",
+         "note": "These have no word sum and no marks here. The <i>leave</i> that means permission, as in <i>on leave</i>, is from Old English <i>l&emacr;af</i>, permission. "
+                 "It is a different word from the <i>leave</i> that means to go away, which Watkins lists under another root.",
+         "groups": [[("leave", None, "permission to be away, as in on leave", ""), ("furlough", None, "time away from a job or from the army", ""),
+                     ("livelong", None, "whole, as in all the livelong day", "")]]},
+    ], "parts": PARTS, "root_parts": ROOT_PARTS,
+    "students": ["believe", "belief", "love", "lovely"],
+    "s_lead": "These words come from an old root that means <i>care</i> and <i>love</i>.",
+    "s_pair": [("believe", "Hold a thing to be true."), ("love", "Care for very much.")],
+    "s_paras": ["<b>be + lieve</b>: trust that it is true.", "<b>be + lief</b>: a thing you hold to be true.", "<b>love + ly</b>: very nice."],
+    "uc": "made 17 December 2026 from Watkins 2011, <i>leubh-</i>.",
+    "label": "Root family: *leubh-", "desc": "A family of caring: the root *leubh-, to care, to love, and believe, belief, love and lovely.",
+    "extra": [],
+}
+ROOTS = ROOTS + [LEUBH]
