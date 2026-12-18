@@ -38,7 +38,7 @@ WATKINS = "Watkins 2011"
 # 2 December 2026: the citations moved to the third edition (2011), as printed in the online appendix of the American
 # Heritage Dictionary, checked entry by entry that day. REN gives the entries whose names changed; OLD_ONLY are
 # entries the online appendix doesn't have, which stay cited to the 1985 edition.
-W_REN = {"leg-1": "leg-", "aug-1": "aug-", "per-4": "per-3", "gena-": "gen&schwa;-", "gno-": "gn&omacr;-", "kae-id-": "ka&schwa;-id-",
+W_REN = {"pera-1": "per&#601;-1", "leg-1": "leg-", "aug-1": "aug-", "per-4": "per-3", "gena-": "gen&#601;-", "gno-": "gn&omacr;-", "kae-id-": "ka&#601;-id-",
          "pel-3": "pel-2", "dhe-1": "dh&emacr;-", "op-1": "op-", "wi-ro-": "w&imacr;-ro-", "ghel-": "ghel-2", "sta-": "st&amacr;-"}
 W_OLD_ONLY = {"merph-", "kormo-", "sme-", "stak-"}
 AHD_URL = "https://ahdictionary.com/word/indoeurop.html"
@@ -82,6 +82,8 @@ PART_SRC = {
     "en-": "en",
     "ple": "plek-",
     "plic": "plek-",
+    "pare": "pera-1",
+    "parent": "pera-1",
     "se-": "s(w)e-",
     "work": "werg-",
     "place": "plat-",
@@ -2625,7 +2627,7 @@ AR = {
     "extra": [
         ("arm", "Two arms, one root",
          ["The arm you raise is Old English <i>earm</i>. The arm in <i>arms</i>, <i>army</i> and <i>disarm</i> is Latin <i>arma</i>, "
-          "tools, weapons. Watkins (2011) traces both to one form of the root, *ar(&schwa;)-mo-.",
+          "tools, weapons. Watkins (2011) traces both to one form of the root, *ar(&#601;)-mo-.",
           "<i>Alarm</i> came from Italian <i>all&rsquo;arme</i>, to arms! (Merriam-Webster, <i>alarm</i>)."],
          [("arm", "the arm; to give weapons to"), ("disarm", "dis + arm"), ("alarm", "to arms!")]),
         ("inert", "inert: without art",
@@ -3074,7 +3076,7 @@ GENE = {
             "Latin built <i>n&amacr;tus</i>, born, which gives <i>nature</i>, <i>nation</i> and <i>native</i>, and <i>genus</i>, a kind, "
             "which gives <i>general</i> and <i>generate</i>. English kept its own words from the root: <i>kin</i>, <i>kind</i> and <i>king</i>.",
     "watkins": "gena-",
-    "cite": "Forms and meanings in the headings: Watkins 2011, <i>gen&schwa;-</i>.",
+    "cite": "Forms and meanings in the headings: Watkins 2011, <i>gen&#601;-</i>.",
     "drawn": ("nature", "nature, marked: nat + ure"),
     "sources": [WSRC("gena-")],
     "roads": GENE_ROADS, "clusters": GENE_CLUSTERS, "parts": PARTS, "root_parts": ROOT_PARTS,
@@ -3093,7 +3095,7 @@ GENE = {
                 "<b>nat + ur(e) + al</b>: the e drops before -al.",
                 "<b>nat + ion</b>: a people born of one stock.",
                 "<b>kind</b> is from the same root, with a k sound."],
-    "uc": "made 2 December 2026 from Watkins 2011, <i>gen&schwa;-</i>.",
+    "uc": "made 2 December 2026 from Watkins 2011, <i>gen&#601;-</i>.",
     "label": "Root family: *gena-",
     "desc": "A family of nature: the root *gena-, to give birth, and nature, natural, nation, native, innate, generate, general, generous, kin, kind and king.",
 }
@@ -5662,3 +5664,58 @@ PLAT = {
     "extra": [],
 }
 ROOTS = ROOTS + [PLAT]
+
+
+# *pera-, to produce, procure. Watkins 2011, pera-1 (the list was read in the 1985 edition): a (Latin parare, to try to
+# get, prepare, equip: parade, pare, parry; apparatus, apparel, emperor, imperative, imperial, parachute, parasol,
+# prepare, rampart, repair, separate, sever, several), b (Latin parere, to get, beget, give birth: parent, repertory).
+# The par of compare, pair and peer is Latin par, equal, which Watkins lists under pera-2. Made 17 December 2026
+# (Dante: "par family", after the note on se- named par in separate and prepare). Merriam-Webster was read that day
+# for separate.
+ROOT_PARTS.update({"pare": "make ready: Latin <i>par&amacr;re</i>", "parent": "one who gives birth: Latin <i>par&emacr;ns</i>, from <i>parere</i>"})
+PARTS.setdefault("grand", "one step further back in a family; great")
+PERA = {
+    "slug": "pera", "root": "*pera-", "gloss": "to produce, to get", "kind": "a root family",
+    "h1_s": "*pera- means &lsquo;to produce, to get&rsquo;",
+    "lead": "*pera- is a reconstructed root meaning to produce, to procure (Watkins 2011). Latin had <i>par&amacr;re</i>, to get ready, and <i>parere</i>, to give birth. "
+            "English has the first as <b>pare</b>, in <i>prepare</i> and <i>separate</i>, and the second in <b>parent</b>. "
+            "To <i>prepare</i> is to make ready before. To <i>separate</i> is to make ready apart (Merriam-Webster).",
+    "watkins": "pera-1",
+    "cite": "Forms and meanings in the headings: Watkins 2011, <i>per&#601;-</i><sup>1</sup>.",
+    "drawn": ("prepare", "prepare, marked: pre + pare"),
+    "sources": [WSRC("pera-1"),
+                ("Merriam-Webster, <i>separate</i>: Latin <i>separare</i>, from <i>se-</i>, apart, and <i>parare</i>, to prepare, procure", "https://www.merriam-webster.com/dictionary/separate")],
+    "roads": [("Latin <i>par&amacr;re</i>", "to get ready", [("pare", "pare, par")]), ("Latin <i>parere</i>", "to give birth", [("parent", "parent")])],
+    "clusters": [
+        {"key": "pare", "label": "pare, par", "spells": ["pare", "par"], "head": "make ready",
+         "road": "Latin <i>par&amacr;re</i>, to try to get, to prepare (Watkins 2011)",
+         "note": "The e of pare drops before a vowel suffix: prepar(e) + ed, prepar(e) + ation, se + par(e) + ate. "
+                 "In <i>prepare</i> the letters a-r-e spell the sound in <i>care</i>. In <i>separate</i> and <i>preparation</i> the beat moves and the a is weak. "
+                 "The par of <i>compare</i> and <i>pair</i> is not in this family. It is Latin <i>p&amacr;r</i>, equal, which Watkins lists under another root.",
+         "groups": [[("prepare", ["pre-", "pare"], "make ready ahead of time", "pare"), ("prepares", ["pre-", "pare", "-s"], "makes ready", "pare"),
+                     ("prepared", ["pre-", "par(e)", "-ed"], "made ready", "par"), ("preparing", ["pre-", "par(e)", "-ing"], "making ready", "par"),
+                     ("preparation", ["pre-", "par(e)", "-at(e)", "-ion"], "the work of making ready", "par")],
+                    [("separate", ["se-", "par(e)", "-ate"], "set apart; apart", "par"), ("separated", ["se-", "par(e)", "-at(e)", "-ed"], "set apart", "par"),
+                     ("separation", ["se-", "par(e)", "-at(e)", "-ion"], "a setting apart", "par")]]},
+        {"key": "parent", "label": "parent", "spells": ["parent"], "head": "one who gives birth",
+         "road": "Latin <i>par&emacr;ns</i>, a parent, from <i>parere</i>, to give birth (Watkins 2011)",
+         "note": "In <i>parent</i> the beat is on the first part. In <i>parental</i> it moves to the second and the first a is weak.",
+         "groups": [[("parent", ["parent"], "a mother or a father", "parent"), ("parents", ["parent", "-s"], "mothers and fathers", "parent"),
+                     ("parental", ["parent", "-al"], "of a parent", "parent"), ("grandparent", ["grand", "parent"], "a parent of a parent", "parent")]]},
+        {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",
+         "road": "Watkins lists these under the root",
+         "note": "These have no word sum and no marks here. In <i>repair</i> the Latin verb is spelled p-a-i-r, like the word <i>pair</i>, which is not in this family. "
+                 "A <i>parachute</i> and a <i>parasol</i> make ready against a fall and against the sun.",
+         "groups": [[("repair", None, "fix; make ready again", ""), ("parade", None, "a march put on for show", ""), ("apparatus", None, "the tools made ready for a job", ""),
+                     ("parachute", None, "a cloth that slows a fall", ""), ("parasol", None, "a light umbrella for the sun", ""),
+                     ("emperor", None, "a ruler of many lands", ""), ("several", None, "more than two, each apart from the others", "")]]},
+    ], "parts": PARTS, "root_parts": ROOT_PARTS,
+    "students": ["prepare", "separate", "parent", "repair"],
+    "s_lead": "These words come from an old root that means <i>make</i> or <i>get ready</i>.",
+    "s_pair": [("prepare", "Make ready before."), ("separate", "Make ready apart.")],
+    "s_paras": ["<b>pre + pare</b>: make ready before.", "<b>pre + par + at + ion</b>: the work of making ready.", "<b>se + par + ate</b>: set apart."],
+    "uc": "made 17 December 2026 from Watkins, <i>per&#601;-</i><sup>1</sup>, in the 2011 and 1985 editions, and Merriam-Webster.",
+    "label": "Root family: *pera-", "desc": "A family of making ready: the root *pera-, to produce, and prepare, preparation, separate, separation and parent.",
+    "extra": [],
+}
+ROOTS = ROOTS + [PERA]

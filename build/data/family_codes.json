@@ -848,5 +848,17 @@
 "faceless": "c.f l.a c.c e> + | c.l b.e k.ss ; nudge 3>2 ; schwa 5",
 "facet": "c.f s.a c.c + | b.e c.t ; nudge 3>2 ; schwa 3",
 "resurface": "c.r l.e + | c.s r.ur + | c.f b.a c.c e0 ; schwa 5 ; nudge 7>6",
-"interface": "s.i c.n | c.t r.er + | c.f l.a c.c e> ; nudge 7>6"
+"interface": "s.i c.n | c.t r.er + | c.f l.a c.c e> ; nudge 7>6",
+"prepare": "c.pr b.e + | c.p r.ar e0 ; schwa 1",
+"prepares": "c.pr b.e + | c.p r.ar e0 + c.s ; schwa 1",
+"prepared": "c.pr b.e + | c.p r.ar + e0 c.d ; schwa 1",
+"preparing": "c.pr b.e + | c.p r.ar + | s.i k.ng ; schwa 1",
+"preparation": "c.pr s.e + c.p | b.a | c.r + l.a | g.ti b.o c.n ; vault 6>5 ; seam 7 ; schwa 3 ; schwa 7",
+"separate": "c.s s.e + c.p | b.a | c.r + l.a c.t e> ; schwa 3",
+"separated": "c.s s.e + c.p | b.a | c.r + l.a | c.t + b.e c.d ; vault 7>5 ; schwa 3 ; schwa 7",
+"separation": "c.s s.e + c.p | b.a | c.r + l.a | g.ti b.o c.n ; vault 6>5 ; seam 6 ; schwa 3 ; schwa 7",
+"parent": "c.p r.ar | b.e c.nt ; schwa 2",
+"parents": "c.p r.ar | b.e c.nt + c.s ; schwa 2",
+"parental": "c.p b.a | c.r s.e c.nt + | b.a c.l ; schwa 1 ; schwa 5",
+"grandparent": "c.gr s.a c.nd + | c.p r.ar | b.e c.nt ; schwa 5"
 }
