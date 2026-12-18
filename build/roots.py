@@ -40,7 +40,7 @@ WATKINS = "Watkins 2011"
 # entries the online appendix doesn't have, which stay cited to the 1985 edition.
 W_REN = {"pera-1": "per&#601;-1", "leg-1": "leg-", "aug-1": "aug-", "per-4": "per-3", "gena-": "gen&#601;-", "gno-": "gn&omacr;-", "kae-id-": "ka&#601;-id-",
          "pel-3": "pel-2", "dhe-1": "dh&emacr;-", "op-1": "op-", "wi-ro-": "w&imacr;-ro-", "ghel-": "ghel-2", "sta-": "st&amacr;-"}
-W_OLD_ONLY = {"merph-", "kormo-", "sme-", "stak-"}
+W_OLD_ONLY = {"rep-", "kleu-3", "merph-", "kormo-", "sme-", "stak-"}
 AHD_URL = "https://ahdictionary.com/word/indoeurop.html"
 def W(entries):
     """'leg-1' or 'ne; en' as a citation: Watkins 2011, *leg-*; *ne*, *en*. An entry not in the 2011 appendix: Watkins 1985."""
@@ -82,6 +82,17 @@ PART_SRC = {
     "en-": "en",
     "ple": "plek-",
     "plic": "plek-",
+    "rap": "rep-",
+    "rapt": "rep-",
+    "rept": "rep-",
+    "clude": "kleu-3",
+    "clus": "kleu-3",
+    "close": "kleu-3",
+    "cede": "ked-",
+    "ceed": "ked-",
+    "cess": "ked-",
+    "cret": "krei-",
+    "cern": "krei-",
     "ag-": "ad-",
     "greg": "ger-",
     "pare": "pera-1",
@@ -5583,13 +5594,18 @@ WEL = {
                      ("involved", ["in-", "volv(e)", "-ed"], "taking part; having many parts", "volv"),
                      ("involvement", ["in-", "volve", "-ment"], "the fact of taking part", "volve"),
                      ("devolve", ["de-", "volve"], "pass down to someone else", "volve")]]},
-        {"key": "volute", "label": "volut", "spells": ["volut"], "head": "rolled",
+        {"key": "volute", "label": "volute, volut", "spells": ["volute", "volut"], "head": "rolled",
          "road": "Latin <i>vol&umacr;tus</i>, rolled, the form of <i>volvere</i> that takes endings such as -ion",
          "note": "The verbs end in volve and their nouns are built on volut: evolve and evolution, revolve and revolution. <i>Solve</i> and <i>solution</i> change the same way. "
                  "The e of volute drops before -ion and -ed. Before -ion the t spells the first sound of <i>ship</i>.",
-         "groups": [[("evolution", ["e-", "volut(e)", "-ion"], "slow change over a long time", "volut"),
-                     ("revolution", ["re-", "volut(e)", "-ion"], "one full turn; a sudden change of rulers or of ways", "volut"),
-                     ("convoluted", ["con-", "volut(e)", "-ed"], "twisted and hard to follow: rolled together", "volut")]]},
+         "groups": [[("volute", ["volute"], "a spiral, as on a shell or the top of a column", "volute")],
+                    [("evolution", ["e-", "volut(e)", "-ion"], "slow change over a long time", "volut"),
+                     ("evolutionary", ["e-", "volut(e)", "-ion", "-ary"], "having to do with slow change over time", "volut")],
+                    [("revolution", ["re-", "volut(e)", "-ion"], "one full turn; a sudden change of rulers or of ways", "volut"),
+                     ("revolutions", ["re-", "volut(e)", "-ion", "-s"], "full turns; sudden changes of rulers", "volut"),
+                     ("revolutionary", ["re-", "volut(e)", "-ion", "-ary"], "bringing a great change", "volut")],
+                    [("convoluted", ["con-", "volut(e)", "-ed"], "twisted and hard to follow: rolled together", "volut"),
+                     ("convolution", ["con-", "volut(e)", "-ion"], "a twist or a fold", "volut")]]},
         {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",
          "road": "Watkins lists these under the root",
          "note": "These have no word sum and no marks here. A <i>volume</i> was first a roll of writing, a scroll (Merriam-Webster). A <i>revolt</i> is a turning over (Merriam-Webster). "
@@ -5777,3 +5793,210 @@ GER = {
     "extra": [],
 }
 ROOTS = ROOTS + [GER]
+
+
+# Three families built 17 December 2026 after the question "is greg really a morpheme?": the bound bases clude, cede
+# and cret each had one word on the site (seclude, secede, secret), so none could be tested. Dante: "let's build those".
+# *kleu-, possibly hook, peg. Watkins 1985, kleu-3, II (Latin claudere, to close, "to lock with a hook, bolt": clause,
+# cloister, close, closure; conclude, exclude, include, occlude, preclude, recluse, seclude). The scan of the 2011
+# edition is broken at this entry, so the page cites 1985.
+ROOT_PARTS.update({"clude": "close, shut: Latin <i>claudere</i>", "clus": "closed, shut: Latin <i>clausus</i>, from <i>claudere</i>",
+                   "close": "shut: Latin <i>clausus</i>, through French"})
+KLEU = {
+    "slug": "kleu", "root": "*kleu-", "gloss": "a hook, a peg", "kind": "a root family",
+    "h1_s": "*kleu- may mean &lsquo;a hook, a peg&rsquo;",
+    "lead": "*kleu- is a reconstructed root that may have meant a hook or a peg (Watkins 1985). Latin had <i>claudere</i>, to close, at first to lock with a hook or bolt. "
+            "English has it as <b>clude</b> and <b>clus</b> after a prefix, and as <b>close</b> by way of French. To <i>include</i> is to shut in, and to <i>exclude</i> is to shut out.",
+    "watkins": "kleu-3",
+    "cite": "Forms and meanings in the headings: Watkins 1985, <i>kleu-</i><sup>3</sup>.",
+    "drawn": ("include", "include, marked: in + clude"),
+    "sources": [("Calvert Watkins, ed., <i>The American Heritage Dictionary of Indo-European Roots</i> (Houghton Mifflin, 1985), <i>kleu-</i><sup>3</sup>. The entry was read in this edition only", "../credits.html"),
+                ("Merriam-Webster, <i>seclude</i>: Latin <i>secludere</i>, from <i>se-</i>, apart, and <i>claudere</i>, to close", "https://www.merriam-webster.com/dictionary/seclude")],
+    "roads": [("Latin <i>claudere</i>, past form <i>clausus</i>", "to close; closed", [("clude", "clude"), ("clus", "clus"), ("close", "close")])],
+    "clusters": [
+        {"key": "clude", "label": "clude", "spells": ["clude", "clud"], "head": "close, shut",
+         "road": "Latin <i>claudere</i>, to close, after a prefix (Watkins 1985)",
+         "note": "Clude is a bound base: it never stands alone. It keeps one spelling and one sense after each prefix, so a learner can test it. The words read as shut in, shut out, shut together, shut apart and shut before. "
+                 "The e drops before a vowel suffix: includ(e) + ed, includ(e) + ing.",
+         "groups": [[("include", ["in-", "clude"], "have as a part: shut in", "clude"), ("includes", ["in-", "clude", "-s"], "has as a part", "clude"),
+                     ("included", ["in-", "clud(e)", "-ed"], "had as a part", "clud"), ("including", ["in-", "clud(e)", "-ing"], "having as a part", "clud")],
+                    [("exclude", ["ex-", "clude"], "keep out: shut out", "clude"), ("excluded", ["ex-", "clud(e)", "-ed"], "kept out", "clud"),
+                     ("conclude", ["con-", "clude"], "bring to an end; decide: shut together", "clude"), ("concluded", ["con-", "clud(e)", "-ed"], "brought to an end", "clud")],
+                    [("seclude", ["se-", "clude"], "keep away from others: shut apart", "clude"), ("secluded", ["se-", "clud(e)", "-ed"], "away from others and hard to reach", "clud"),
+                     ("preclude", ["pre-", "clude"], "make impossible ahead of time: shut before", "clude")]]},
+        {"key": "clus", "label": "clus", "spells": ["clus"], "head": "closed, shut",
+         "road": "Latin <i>clausus</i>, closed, the form of <i>claudere</i> that takes -ion",
+         "note": "The verbs end in clude and their nouns are built on clus: include and inclusion, exclude and exclusion, conclude and conclusion. "
+                 "Before -ion the s spells the sound in the middle of <i>vision</i>.",
+         "groups": [[("inclusion", ["in-", "clus", "-ion"], "the act of taking in as a part", "clus"), ("exclusion", ["ex-", "clus", "-ion"], "the act of keeping out", "clus"),
+                     ("conclusion", ["con-", "clus", "-ion"], "an end; what is decided", "clus")]]},
+        {"key": "close", "label": "close", "spells": ["close", "clos"], "head": "shut",
+         "road": "Latin <i>clausus</i>, closed, through French (Watkins 1985)",
+         "note": "Close is the same Latin verb as a free word. The e drops before -ed: clos(e) + ed.",
+         "groups": [[("close", ["close"], "shut", "close"), ("closed", ["clos(e)", "-ed"], "shut", "clos"),
+                     ("enclose", ["en-", "close"], "shut in on all sides", "close"), ("disclose", ["dis-", "close"], "make known: un-shut", "close")]]},
+        {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",
+         "road": "Watkins (1985) lists these under the root",
+         "note": "These have no word sum and no marks here.",
+         "groups": [[("clause", None, "a part of a sentence; a part of a contract", ""), ("closet", None, "a small closed room for clothes", ""),
+                     ("cloister", None, "a closed walk in a monastery", ""), ("recluse", None, "a person who lives shut away", "")]]},
+    ], "parts": PARTS, "root_parts": ROOT_PARTS,
+    "students": ["include", "exclude", "conclude", "close"],
+    "s_lead": "These words come from an old root for a hook. Clude means <i>shut</i>.",
+    "s_pair": [("include", "Shut in."), ("exclude", "Shut out.")],
+    "s_paras": ["<b>in + clude</b>: shut in.", "<b>ex + clude</b>: shut out.", "<b>con + clus + ion</b>: an end."],
+    "uc": "made 17 December 2026 from Watkins 1985, <i>kleu-</i><sup>3</sup>. The 2011 edition&rsquo;s entry was not read.",
+    "label": "Root family: *kleu-", "desc": "A family of closing: the root *kleu-, a hook, and include, exclude, conclude, seclude, inclusion and close.",
+    "extra": [],
+}
+ROOTS = ROOTS + [KLEU]
+
+# *ked-, to go, yield. Watkins 2011, ked- (the list was read in the 1985 edition): 1 (Latin cedere, to go, withdraw,
+# yield: cease, cede, cession; abscess, accede, access, ancestor, antecede, concede, concession, decease, exceed,
+# intercede, precede, predecessor, proceed, recede, retrocede, secede, succeed), 2 (necessary).
+ROOT_PARTS.update({"cede": "go, yield: Latin <i>c&emacr;dere</i>", "ceed": "go: Latin <i>c&emacr;dere</i>, through French",
+                   "cess": "gone, a going: Latin <i>cessus</i>, from <i>c&emacr;dere</i>"})
+PARTS.setdefault("suc-", "under, up from under: sub- before c")
+KED = {
+    "slug": "ked", "root": "*ked-", "gloss": "to go, to yield", "kind": "a root family",
+    "h1_s": "*ked- means &lsquo;to go, to yield&rsquo;",
+    "lead": "*ked- is a reconstructed root meaning to go, to yield (Watkins 2011). Latin had <i>c&emacr;dere</i>, to go, to withdraw, to give way. "
+            "English spells it three ways: <b>cede</b>, <b>ceed</b> and <b>cess</b>. To <i>recede</i> is to go back, and to <i>precede</i> is to go before.",
+    "watkins": "ked-",
+    "cite": "Forms and meanings in the headings: Watkins 2011, <i>ked-</i>.",
+    "drawn": ("recede", "recede, marked: re + cede"),
+    "sources": [WSRC("ked-"),
+                ("Merriam-Webster, <i>secede</i>: Latin <i>secedere</i>, from <i>se-</i>, apart, and <i>cedere</i>, to go", "https://www.merriam-webster.com/dictionary/secede")],
+    "roads": [("Latin <i>c&emacr;dere</i>, past form <i>cessus</i>", "to go, to yield; gone", [("cede", "cede"), ("ceed", "ceed"), ("cess", "cess")])],
+    "clusters": [
+        {"key": "cede", "label": "cede", "spells": ["cede"], "head": "go, yield",
+         "road": "Latin <i>c&emacr;dere</i>, to go, to yield (Watkins 2011)",
+         "note": "Cede is a word, to give up land or a claim. After a prefix it keeps its spelling and its sense: go back, go before, go apart, go between. "
+                 "The first c is nudged by the e after it and spells the first sound of <i>city</i>.",
+         "groups": [[("cede", ["cede"], "give up to another", "cede"), ("recede", ["re-", "cede"], "go back", "cede"), ("precede", ["pre-", "cede"], "go before", "cede")],
+                    [("concede", ["con-", "cede"], "give way; admit", "cede"), ("secede", ["se-", "cede"], "leave a union: go apart", "cede"),
+                     ("intercede", ["inter-", "cede"], "step in to help: go between", "cede")]]},
+        {"key": "ceed", "label": "ceed", "spells": ["ceed"], "head": "go",
+         "road": "Latin <i>c&emacr;dere</i>, through French (Watkins 2011 lists <i>proceed</i>, <i>succeed</i> and <i>exceed</i>)",
+         "note": "Three words spell the base c-e-e-d: proceed, succeed and exceed. The rest spell it c-e-d-e. Both spell the same sounds, so these three are learned as a set.",
+         "groups": [[("proceed", ["pro-", "ceed"], "go forward", "ceed"), ("succeed", ["suc-", "ceed"], "do well; come next: go up from under", "ceed"),
+                     ("exceed", ["ex-", "ceed"], "go past a limit: go out", "ceed")]]},
+        {"key": "cess", "label": "cess", "spells": ["cess"], "head": "gone; a going",
+         "road": "Latin <i>cessus</i>, the form of <i>c&emacr;dere</i> that makes nouns",
+         "note": "The verbs have cede or ceed and their nouns have cess: proceed and process, succeed and success, exceed and excess, recede and recess.",
+         "groups": [[("access", ["ac-", "cess"], "a way in: a going to", "cess"), ("process", ["pro-", "cess"], "a set of steps: a going forward", "cess"),
+                     ("success", ["suc-", "cess"], "a good result", "cess")],
+                    [("excess", ["ex-", "cess"], "more than is needed: a going out", "cess"), ("recess", ["re-", "cess"], "a break; a space set back", "cess")]]},
+        {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",
+         "road": "Watkins lists these under the root",
+         "note": "These have no word sum and no marks here. An <i>ancestor</i> is one who went before.",
+         "groups": [[("cease", None, "stop", ""), ("ancestor", None, "a person in your family who lived long ago", ""),
+                     ("necessary", None, "needed", ""), ("predecessor", None, "the person who had a job before", "")]]},
+    ], "parts": PARTS, "root_parts": ROOT_PARTS,
+    "students": ["recede", "proceed", "succeed", "process", "success"],
+    "s_lead": "These words come from an old root that means <i>go</i>.",
+    "s_pair": [("recede", "Go back."), ("proceed", "Go forward.")],
+    "s_paras": ["<b>re + cede</b>: go back.", "<b>pre + cede</b>: go before.", "<b>pro + ceed</b>: go forward.", "<b>pro + cess</b>: a going forward."],
+    "uc": "made 17 December 2026 from Watkins, <i>ked-</i>, in the 2011 and 1985 editions.",
+    "label": "Root family: *ked-", "desc": "A family of going: the root *ked-, to go, and recede, precede, proceed, succeed, exceed, process and success.",
+    "extra": [],
+}
+ROOTS = ROOTS + [KED]
+
+# *krei-, to sieve, discriminate, distinguish. Watkins 2011, krei- (the list was read in the 1985 edition): 1 (riddle,
+# a sieve; garble), 2 (crime; discriminate), 3 (Latin cernere, past form certus, to sift, separate, decide: certain;
+# concern, decree, discern, secern, secret), 4 (Greek krinein, to separate, decide, judge: crisis, critic, criterion).
+ROOT_PARTS.update({"cret": "sifted, set apart: Latin <i>cr&emacr;tus</i>, from <i>cernere</i>", "cern": "sift, tell apart: Latin <i>cernere</i>"})
+KREI = {
+    "slug": "krei", "root": "*krei-", "gloss": "to sieve, to tell apart", "kind": "a root family",
+    "h1_s": "*krei- means &lsquo;to sieve, to tell apart&rsquo;",
+    "lead": "*krei- is a reconstructed root meaning to sieve, to tell one thing from another (Watkins 2011). Latin had <i>cernere</i>, to sift, to separate, to decide. "
+            "English has it as <b>cern</b> and <b>cret</b>. A <i>secret</i> is a thing sifted apart from the rest (Merriam-Webster). To <i>discern</i> is to tell things apart.",
+    "watkins": "krei-",
+    "cite": "Forms and meanings in the headings: Watkins 2011, <i>krei-</i>.",
+    "drawn": ("secret", "secret, marked: se + cret"),
+    "sources": [WSRC("krei-"),
+                ("Merriam-Webster, <i>secret</i>: Latin <i>secretus</i>, from <i>secernere</i>, to separate, from <i>se-</i>, apart, and <i>cernere</i>, to sift", "https://www.merriam-webster.com/dictionary/secret")],
+    "roads": [("Latin <i>cernere</i>, past form <i>cr&emacr;tus</i>", "to sift; sifted", [("cern", "cern"), ("cret", "cret")])],
+    "clusters": [
+        {"key": "cret", "label": "cret", "spells": ["cret"], "head": "sifted, set apart",
+         "road": "Latin <i>s&emacr;cr&emacr;tus</i>, set apart (Merriam-Webster; Watkins 2011)",
+         "note": "Cret is a bound base, and on this page it is in one word and the words built on it. That is thin: a learner has little to test it against. "
+                 "It is shown as a part because <i>secret</i> is se- and a form of the same verb as <i>concern</i> and <i>discern</i>. A <i>secretary</i> was first a person trusted with secrets.",
+         "groups": [[("secret", ["se-", "cret"], "a thing kept from others: sifted apart", "cret"), ("secrets", ["se-", "cret", "-s"], "things kept from others", "cret"),
+                     ("secretly", ["se-", "cret", "-ly"], "without others knowing", "cret"), ("secretary", ["se-", "cret", "-ary"], "a person who keeps records and letters", "cret")]]},
+        {"key": "cern", "label": "cern", "spells": ["cern"], "head": "sift, tell apart",
+         "road": "Latin <i>cernere</i>, to sift, to separate, to decide (Watkins 2011)",
+         "note": "Cern is a bound base. To <i>concern</i> was to sift together, and so to have to do with. To <i>discern</i> is to tell apart.",
+         "groups": [[("concern", ["con-", "cern"], "have to do with; a worry", "cern"), ("concerned", ["con-", "cern", "-ed"], "worried; having to do with", "cern"),
+                     ("discern", ["dis-", "cern"], "see or tell apart", "cern")]]},
+        {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",
+         "road": "Watkins lists these under the root",
+         "note": "These have no word sum and no marks here. What is <i>certain</i> has been sifted and decided. The Greek words are from <i>kr&imacr;nein</i>, to separate, to judge.",
+         "groups": [[("certain", None, "sure", ""), ("crisis", None, "a time when things must be decided", ""), ("critic", None, "a person who judges", ""),
+                     ("crime", None, "an act against the law", ""), ("riddle", None, "a large sieve", "")]]},
+    ], "parts": PARTS, "root_parts": ROOT_PARTS,
+    "students": ["secret", "concern", "discern"],
+    "s_lead": "These words come from an old root that means <i>sift</i>.",
+    "s_pair": [("secret", "Sifted apart from the rest."), ("discern", "Tell apart.")],
+    "s_paras": ["<b>se + cret</b>: set apart.", "<b>con + cern</b>: have to do with.", "<b>dis + cern</b>: tell apart."],
+    "uc": "made 17 December 2026 from Watkins, <i>krei-</i>, in the 2011 and 1985 editions, and Merriam-Webster.",
+    "label": "Root family: *krei-", "desc": "A family of sifting: the root *krei-, to sieve, and secret, secretary, concern and discern.",
+    "extra": [],
+}
+ROOTS = ROOTS + [KREI]
+
+
+# *rep-, to snatch. Watkins 1985, rep- (the 2011 entry was not read): Latin rapere, to seize: rapacious, rapid, rapt,
+# raven, ravin, ravish; erepsin, surreptitious. One more word in his list is left off the page: learners read it.
+# Made 17 December 2026 (Dante: "Build in subreption", then "build around rept"). Merriam-Webster was read that day for
+# subreption, surreptitious and rapid. Watkins does not list subreption; Merriam-Webster sends it to surreptitious.
+ROOT_PARTS.update({"rap": "seize: Latin <i>rapere</i>", "rapt": "seized: Latin <i>raptus</i>, from <i>rapere</i>",
+                   "rept": "seized: Latin <i>-reptus</i>, the form of <i>raptus</i> after a prefix"})
+REP = {
+    "slug": "rep", "root": "*rep-", "gloss": "to snatch", "kind": "a root family",
+    "h1_s": "*rep- means &lsquo;to snatch&rsquo;",
+    "lead": "*rep- is a reconstructed root meaning to snatch (Watkins 1985). Latin had <i>rapere</i>, to seize and carry off. "
+            "English has it as <b>rap</b> in <i>rapid</i>, as <b>rapt</b>, and after a prefix as <b>rept</b>. "
+            "A <i>subreption</i> was at first an act of stealing: a taking away unseen (Merriam-Webster).",
+    "watkins": "rep-",
+    "cite": "Forms and meanings in the headings: Watkins 1985, <i>rep-</i>.",
+    "drawn": ("subreption", "subreption, marked: sub + rept + ion"),
+    "sources": [("Calvert Watkins, ed., <i>The American Heritage Dictionary of Indo-European Roots</i> (Houghton Mifflin, 1985), <i>rep-</i>. The entry was read in this edition only", "../credits.html"),
+                ("Merriam-Webster, <i>subreption</i>: Late Latin <i>subreptio</i>, from Latin, an act of stealing, from <i>subripere</i>, <i>surripere</i>, to take away secretly", "https://www.merriam-webster.com/dictionary/subreption"),
+                ("Merriam-Webster, <i>surreptitious</i>: Latin <i>surripere</i>, to snatch secretly, from <i>sub-</i> and <i>rapere</i>, to seize", "https://www.merriam-webster.com/dictionary/surreptitious"),
+                ("Merriam-Webster, <i>rapid</i>: Latin <i>rapidus</i>, swiftly moving, from <i>rapere</i>, to seize and carry off", "https://www.merriam-webster.com/dictionary/rapid")],
+    "roads": [("Latin <i>rapere</i>, past form <i>raptus</i>", "to seize; seized", [("rap", "rap"), ("rapt", "rapt"), ("rept", "rept")])],
+    "clusters": [
+        {"key": "rept", "label": "rept", "spells": ["rept"], "head": "seized",
+         "road": "Latin <i>subripere</i>, <i>surripere</i>, to take away unseen, past form <i>surreptus</i> (Merriam-Webster)",
+         "note": "After a prefix the a of the Latin verb changed to e, so rapt shows as rept. <i>Subreption</i> is sub + rept + ion: a seizing from under. "
+                 "Today it means a deliberate misstatement, or a conclusion drawn from one (Merriam-Webster). "
+                 "In <i>surreptitious</i> the same sub- is written sur before r. That word is shown without a sum, since sur- on this site is the prefix for over. "
+                 "Rept is a bound base with two words here, which is thin evidence for a part.",
+         "groups": [[("subreption", ["sub-", "rept", "-ion"], "a deliberate misstatement; a conclusion drawn from one", "rept"),
+                     ("surreptitious", None, "done so that no one sees: snatched from under", "rept")]]},
+        {"key": "rap", "label": "rap", "spells": ["rap"], "head": "seize",
+         "road": "Latin <i>rapidus</i>, swiftly moving, from <i>rapere</i> (Merriam-Webster)",
+         "note": "Water that is rapid seizes and carries off what is in it.",
+         "groups": [[("rapid", ["rap", "-id"], "very fast", "rap"), ("rapidly", ["rap", "-id", "-ly"], "very fast", "rap"),
+                     ("rapids", ["rap", "-id", "-s"], "a stretch of fast, rough water", "rap")]]},
+        {"key": "rapt", "label": "rapt", "spells": ["rapt"], "head": "seized",
+         "road": "Latin <i>raptus</i>, seized (Watkins 1985 lists <i>rapt</i>)",
+         "note": "To be rapt is to be seized by what you see or hear. The sum rapt + ure is our reading.",
+         "groups": [[("rapt", ["rapt"], "so taken up with a thing that nothing else is noticed", "rapt"),
+                     ("rapture", ["rapt", "-ure"], "great joy that carries a person away", "rapt")]]},
+        {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",
+         "road": "Watkins (1985) lists these under the root",
+         "note": "These have no word sum and no marks here.",
+         "groups": [[("ravish", None, "seize and carry off; fill with delight", ""), ("rapacious", None, "greedy, taking by force", "")]]},
+    ], "parts": PARTS, "root_parts": ROOT_PARTS,
+    "students": ["rapid", "rapidly"],
+    "s_lead": "These words come from an old root that means <i>snatch</i>.",
+    "s_pair": [("rapid", "Very fast."), ("rapt", "Seized by what you see.")],
+    "s_paras": ["<b>rap + id</b>: fast.", "<b>rap + id + ly</b>: in a fast way."],
+    "uc": "made 17 December 2026 from Watkins 1985, <i>rep-</i>, and Merriam-Webster. The 2011 edition&rsquo;s entry was not read.",
+    "label": "Root family: *rep-", "desc": "A family of seizing: the root *rep-, to snatch, and rapid, rapt, rapture, subreption and surreptitious.",
+    "extra": [],
+}
+ROOTS = ROOTS + [REP]

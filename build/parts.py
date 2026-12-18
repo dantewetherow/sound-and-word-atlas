@@ -26,7 +26,7 @@ VOWELS = set("aeiouy")
 # English affixes the families' glossary (roots.PARTS) doesn't have, in our own words. One gloss per part (20 November
 # 2026): a part the families gloss is glossed there and only there; gloss_check.py stops the build if one turns up here too.
 MEANS = {
-    "cure": "care", "cret": "sifted, set apart", "clude": "close, shut", "cede": "go",
+    "cure": "care", 
     "-ula": "a small one: <i>formula</i>", "-cule": "a small one: <i>molecule</i>", "caps": "a box", "gran": "a grain", "mole": "a mass",
     "globe": "a ball, a round thing", "node": "a knot; a point where lines meet",
     "un-": "not, or the reverse of an action", "be-": "by, about, around: Old English <i>be-</i>", "a-": "on, in, as in <i>asleep</i>: Old English <i>an</i>, on; or not, as in <i>agnostic</i>: Greek <i>a-</i>",
@@ -103,6 +103,17 @@ LESSONS["-ula"] = LESSONS["-ule"]
 
 # (17 December 2026, Dante: "se- family") The prefix, as an entry here, like -ule. Watkins 1985, s(w)e-, 6b, was read
 # that day, and Merriam-Webster for separate, seclude, segregate, secret and secede.
+# (17 December 2026, Dante: "how about the be- family? before, belong") The prefix, as an entry here. Watkins 1985,
+# ambhi, 1b, was read that day, and Merriam-Webster for before and belong.
+LESSONS["be-"] = ("be- is by, on all sides", [
+    "Old English <i>be-</i> meant on all sides, and it also made a word stronger. Watkins (1985) lists it beside <i>by</i>, under the root for around. "
+    "<a href=\"https://www.merriam-webster.com/dictionary/before\">Merriam-Webster</a> gives <i>before</i> as be- and Old English <i>foran</i>, from <i>fore</i>.",
+    "In words of place, be- is by or at: before, behind, beside, below, beneath, beyond, between. "
+    "On a naming or describing word it makes a doing word: befriend, belittle. On a doing word it adds little that can be heard now: become, behave, beware. These three groups are our sorting.",
+    "The base is not always a word today. <a href=\"https://www.merriam-webster.com/dictionary/belong\">Merriam-Webster</a> gives <i>belong</i> as be- and an old verb that meant to be suitable. "
+    "It is a different <i>long</i> from the one that means not short. In <i>believe</i> the base is lieve, which stands in no other word.",
+])
+
 LESSONS["se-"] = ("se- means apart", [
     "Latin <i>s&emacr;-</i> meant apart, on one&rsquo;s own. Watkins (1985) lists it under *s(w)e-, the root of <i>self</i>. "
     "He gives <i>select</i>, <i>separate</i>, <i>secret</i>, <i>secure</i>, <i>seclude</i>, <i>segregate</i> and <i>secede</i> as words built with it.",
@@ -116,10 +127,13 @@ SUMS = {
     "being": ["be", "-ing"], "into": ["in", "to"], "today": ["to", "day"], "myself": ["my", "self"],
     "notate": ["not(e)", "-ate"], "notation": ["not(e)", "-at(e)", "-ion"], "legomorphic": ["leg", "-o", "morph", "-ic"],
     "music": ["mus(e)", "-ic"], "basic": ["bas(e)", "-ic"],
+    # be-, by, on all sides (17 December 2026)
+    "belong": ["be-", "long"], "belongs": ["be-", "long", "-s"], "below": ["be-", "low"], "beyond": ["be-", "yond"], "beneath": ["be-", "neath"],
+    "behave": ["be-", "have"], "beware": ["be-", "ware"], "befriend": ["be-", "friend"], "belittle": ["be-", "little"],
+    # subreption is in the family of *rep- (roots.py)
     # se-, apart (17 December 2026)
     "secure": ["se-", "cure"], "security": ["se-", "cur(e)", "-ity"],
-    "insecure": ["in-", "se-", "cure"], "secret": ["se-", "cret"], "secretly": ["se-", "cret", "-ly"], "seclude": ["se-", "clude"],
-    "secluded": ["se-", "clud(e)", "-ed"], "secede": ["se-", "cede"],
+    "insecure": ["in-", "se-", "cure"], 
     # the suffix that names a small one (17 December 2026): -ule, -ula, and u-l before -ar and -ate
     "formula": ["form", "-ula"], "formulas": ["form", "-ula", "-s"], "formulate": ["form", "-ul(a)", "-ate"], "formulation": ["form", "-ul(a)", "-at(e)", "-ion"],
     "capsule": ["caps", "-ule"], "granule": ["gran", "-ule"], "granular": ["gran", "-ul(e)", "-ar"],
