@@ -89,7 +89,7 @@
   // family plays its own build from the Word walk's drawings: the first part marked, each join with what it changes,
   // then the whole word with every mark and its seams. A path that isn't in the family shows its parts with seams.
   const css = document.querySelector('link[rel="stylesheet"][href*="site.css"]'), up = css ? css.getAttribute('href').replace(/site\.css.*$/, '') : '', wcache = {};
-  const wid = w => 'w-' + w.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const wid = w => 'w-' + w.toLowerCase().replace(/[’']/g, '_').replace(/[^a-z0-9_]+/g, '-').replace(/^-|-$/g, '');
   const svgOf = d => `<svg viewBox="0 0 ${d.W} ${d.H}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${d.svg}</svg>`;
   async function assemble(m, path, w) {
     const st = m.querySelector('.masm-stage'), cap = m.querySelector('.masm-cap'); if (!st) return;
@@ -268,7 +268,7 @@
     const w = words[path.join('|')];
     const defs = JSON.parse((m.querySelector('.mdef') || {}).textContent || '{}');
     const written = w && (JSON.parse((m.querySelector('.mgl') || {}).textContent || '{}').s || {})[path.join('|')];   // hap + p + y: the join as the sum writes it
-    const fin = '<b>' + (written || join(path, m)) + '</b> ' + (w ? '&rarr; <span class="yes" data-walk="w-' + w.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '" data-w="' + w + '" tabindex="0" role="button" title="More about this word">' + w + '</span>' + (defs[w] ? ': <span class="mdf">' + defs[w] + '</span>' : '')
+    const fin = '<b>' + (written || join(path, m)) + '</b> ' + (w ? '&rarr; <span class="yes" data-walk="w-' + w.toLowerCase().replace(/[’']/g, '_').replace(/[^a-z0-9_]+/g, '-').replace(/^-|-$/g, '') + '" data-w="' + w + '" tabindex="0" role="button" title="More about this word">' + w + '</span>' + (defs[w] ? ': <span class="mdf">' + defs[w] + '</span>' : '')
       : '<span class="test">is not a word in this family.' + (m.dataset.mv === 'boxes' ? ' Is it a word somewhere else? Say it, use it in a sentence, check a dictionary.' : '') + '</span>');
     // on the full screen the sum builds here a part at a time with the marked word above, then gives the definition
     if (m.classList.contains('mfs') && w) { m._fin = fin; out.innerHTML = '<b>' + join(path.slice(0, 1), m) + '</b>'; } else { m._fin = null; out.innerHTML = fin; }

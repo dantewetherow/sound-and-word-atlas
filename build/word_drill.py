@@ -197,7 +197,7 @@ JS = """<script>(() => {
   const hs = (location.hash.match(/^#step-(\\d+)$/) || [])[1];
   pick(hs ? [+hs] : saved);
   // the marks: each word's walk file
-  const wid = w => 'w-' + w.toLowerCase().replace(/[\\u2019']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const wid = w => 'w-' + w.toLowerCase().replace(/[\\u2019']/g, '_').replace(/[^a-z0-9_]+/g, '-').replace(/^-|-$/g, '');
   const cache = {};
   // a word's walk file, once; a fetch that fails (a dropped connection on a busy network) is tried again, and isn't
   // remembered as missing, so the word is marked the next time it comes up (1 December 2026: no showed unmarked)
@@ -220,7 +220,7 @@ JS = """<script>(() => {
     cnt.textContent = (i + 1) + ' of ' + deck.length; bar.style.width = ((i + 1) / deck.length * 100) + '%';
     stepl.textContent = lab(it.step.n) + ': ' + it.step.t;
     const ab = dr.querySelector('.wd-about'), w0 = it.words[it.words.length === 1 ? 0 : 0];      // the pop-up: this word's steps, lists, family and parts
-    ab.dataset.walk = 'w-' + w0.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); ab.dataset.w = w0;
+    ab.dataset.walk = 'w-' + w0.toLowerCase().replace(/[’']/g, '_').replace(/[^a-z0-9_]+/g, '-').replace(/^-|-$/g, ''); ab.dataset.w = w0;
     ab.textContent = it.words.length > 1 ? 'About ' + w0 : 'About this word';
     const parts = await Promise.all(it.words.map(w => marked ? drawn(w) : plain(w)));
     if (g !== gen) return;

@@ -87,7 +87,7 @@
         bar = dr.querySelector('.tm-prog i'), end = dr.querySelector('.sd-end'), card = dr.querySelector('.sd-card'), inp = dr.querySelector('.sd-in'),
         form = dr.querySelector('.sd-form'), out = dr.querySelector('.sd-out'), nextB = dr.querySelector('.sd-next'), showB = dr.querySelector('.sd-show'), rateB = dr.querySelector('.sd-rate');
   const css = document.querySelector('link[rel="stylesheet"][href*="site.css"]'), up = css ? css.getAttribute('href').replace(/site\.css.*$/, '') : '';
-  const wid = w => 'w-' + w.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const wid = w => 'w-' + w.toLowerCase().replace(/[’']/g, '_').replace(/[^a-z0-9_]+/g, '-').replace(/^-|-$/g, '');
   async function drawn(w) { try { const r = await (await fetch(up + 'walk/' + wid(w) + '.json')).json(), f = r.forms && r.forms[0];
       if (f) return `<svg viewBox="0 0 ${f.W} ${f.H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(w)}, marked">${f.svg}</svg>`; } catch (e) {}
     return '<span class="sd-plain">' + esc(w) + '</span>'; }

@@ -797,8 +797,11 @@ def mark_id(name): return "mark-" + re.sub(r"[^a-z]+", "-", name.lower()).strip(
 
 
 def word_id(w):
-    """The id a word's figure or entry carries, so a search lands on the word itself: w-dont for don't, w-i for I."""
-    return "w-" + re.sub(r"[^a-z0-9]+", "-", w.lower().replace("’", "").replace("'", "")).strip("-")
+    """The id a word's figure or entry carries, so a search lands on the word itself: w-don_t for don't, w-i for I.
+    The apostrophe is kept as an underscore (18 December 2026, Dante: the word drill showed it's, marked, over a
+    sentence about its). With the apostrophe dropped, its and it's shared one id and one walk file, and the later
+    word overwrote the earlier. The same held for were and we're, well and we'll, shell and she'll, ill and I'll."""
+    return "w-" + re.sub(r"[^a-z0-9_]+", "-", w.lower().replace("’", "_").replace("'", "_")).strip("-")
 
 
 # ------------------------------------------------------------------ breadcrumbs, the current door, and teachers' pages
