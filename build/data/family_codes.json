@@ -813,5 +813,19 @@
 "loving": "c.l b.o c.v + | s.i k.ng ; says 1 u",
 "lovely": "c.l b.o c.v e0 + | c.l b.y ; says 1 u ; says 5 ee",
 "beloved": "c.b l.e + | c.l b.o c.v + e0 c.d ; says 3 u",
-"unloved": "s.u c.n + | c.l b.o c.v + e0 c.d ; says 3 u"
+"unloved": "s.u c.n + | c.l b.o c.v + e0 c.d ; says 3 u",
+"evolve": "l.e + | c.v s.o c.lv e0",
+"evolves": "l.e + | c.v s.o c.lv e0 + c.s",
+"evolved": "l.e + | c.v s.o c.lv + e0 c.d",
+"evolving": "l.e + | c.v s.o c.lv + | s.i k.ng",
+"revolve": "c.r b.e + | c.v s.o c.lv e0 ; schwa 1",
+"revolves": "c.r b.e + | c.v s.o c.lv e0 + c.s ; schwa 1",
+"revolving": "c.r b.e + | c.v s.o c.lv + | s.i k.ng ; schwa 1",
+"involve": "s.i c.n + | c.v s.o c.lv e0",
+"involved": "s.i c.n + | c.v s.o c.lv + e0 c.d",
+"involvement": "s.i c.n + | c.v s.o c.lv e0 + | c.m b.e c.nt ; schwa 7",
+"devolve": "c.d b.e + | c.v s.o c.lv e0 ; schwa 1",
+"evolution": "s.e + c.v | b.o | c.l l.u | g.ti b.o c.n ; vault 5>4 ; seam 5 ; schwa 2 ; schwa 6",
+"revolution": "c.r s.e + c.v | b.o | c.l l.u | g.ti b.o c.n ; vault 6>5 ; seam 6 ; schwa 3 ; schwa 7",
+"convoluted": "c.c s.o c.n + | c.v b.o | c.l l.u | c.t + b.e c.d ; vault 8>6 ; schwa 4 ; schwa 8"
 }

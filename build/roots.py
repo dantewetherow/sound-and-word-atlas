@@ -82,6 +82,8 @@ PART_SRC = {
     "en-": "en",
     "ple": "plek-",
     "plic": "plek-",
+    "volve": "wel-2",
+    "volute": "wel-2",
     "lieve": "leubh-",
     "lief": "leubh-",
     "love": "leubh-",
@@ -5533,3 +5535,63 @@ LEUBH = {
     "extra": [],
 }
 ROOTS = ROOTS + [LEUBH]
+
+
+# *wel-, to turn, roll. Watkins 2011, wel-2 (wel-3 in the 1985 edition, where the list was read because the scan of
+# 2011 is broken): 1 (waltz, welter), 3 (willow), 4 (walk), 5 (well, a spring), 7a (wallow), 7b (Latin volvere, to
+# roll: vault, voluble, volume, volute; convolve, devolve, evolve, involve, revolve), 7d (valve), 9 (vale, valley), 11
+# (helix). Made 17 December 2026 (Dante: "evolution family from its pie"). Merriam-Webster was read that day for
+# evolve, revolution, volume and revolt.
+ROOT_PARTS.update({"volve": "roll, turn: Latin <i>volvere</i>", "volute": "rolled: Latin <i>vol&umacr;tus</i>, from <i>volvere</i>"})
+WEL = {
+    "slug": "wel", "root": "*wel-", "gloss": "to turn, to roll", "kind": "a root family",
+    "h1_s": "*wel- means &lsquo;to turn, to roll&rsquo;",
+    "lead": "*wel- is a reconstructed root meaning to turn, to roll (Watkins 2011). Latin had <i>volvere</i>, to roll, and English has it as <b>volve</b> and <b>volut</b>. "
+            "To <i>evolve</i> was to roll out, as a scroll is unrolled (Merriam-Webster). A <i>revolution</i> was a rolling back round to the start: the path of a planet, before it was a change of rulers (Merriam-Webster).",
+    "watkins": "wel-2",
+    "cite": "Forms and meanings in the headings: Watkins 2011, <i>wel-</i><sup>2</sup>.",
+    "drawn": ("evolution", "evolution, marked: e + volut + ion"),
+    "sources": [WSRC("wel-2"),
+                ("Merriam-Webster, <i>evolve</i>: Latin <i>&emacr;volvere</i>, to roll out, unwind, from <i>&emacr;-</i> and <i>volvere</i>, to roll", "https://www.merriam-webster.com/dictionary/evolve"),
+                ("Merriam-Webster, <i>revolution</i>: from Latin <i>revolvere</i>, to roll back to a starting point, to travel in a circle", "https://www.merriam-webster.com/dictionary/revolution"),
+                ("Merriam-Webster, <i>volume</i>: Latin <i>volumen</i>, a roll, a scroll, from <i>volvere</i>, to roll", "https://www.merriam-webster.com/dictionary/volume"),
+                ("Merriam-Webster, <i>revolt</i>: Italian <i>revoltare</i>, to turn over, going back to Latin <i>volvere</i>", "https://www.merriam-webster.com/dictionary/revolt")],
+    "roads": [("Latin <i>volvere</i>", "to roll", [("volve", "volve")]), ("Latin <i>vol&umacr;tus</i>", "rolled", [("volute", "volut")])],
+    "clusters": [
+        {"key": "volve", "label": "volve", "spells": ["volve", "volv"], "head": "roll, turn",
+         "road": "Latin <i>volvere</i>, to roll (Watkins 2011)",
+         "note": "English words don&rsquo;t end in v, so volve ends in e. That e drops before a vowel suffix: evolv(e) + ed, revolv(e) + ing. It stays before -ment. "
+                 "To <i>involve</i> is to roll a thing in with others. To <i>revolve</i> is to roll round again.",
+         "groups": [[("evolve", ["e-", "volve"], "change slowly over a long time: roll out", "volve"), ("evolves", ["e-", "volve", "-s"], "changes slowly over a long time", "volve"),
+                     ("evolved", ["e-", "volv(e)", "-ed"], "changed slowly over a long time", "volv"), ("evolving", ["e-", "volv(e)", "-ing"], "changing slowly", "volv")],
+                    [("revolve", ["re-", "volve"], "turn in a circle", "volve"), ("revolves", ["re-", "volve", "-s"], "turns in a circle", "volve"),
+                     ("revolving", ["re-", "volv(e)", "-ing"], "turning in a circle", "volv")],
+                    [("involve", ["in-", "volve"], "have as a part; bring a person into something", "volve"),
+                     ("involved", ["in-", "volv(e)", "-ed"], "taking part; having many parts", "volv"),
+                     ("involvement", ["in-", "volve", "-ment"], "the fact of taking part", "volve"),
+                     ("devolve", ["de-", "volve"], "pass down to someone else", "volve")]]},
+        {"key": "volute", "label": "volut", "spells": ["volut"], "head": "rolled",
+         "road": "Latin <i>vol&umacr;tus</i>, rolled, the form of <i>volvere</i> that takes endings such as -ion",
+         "note": "The verbs end in volve and their nouns are built on volut: evolve and evolution, revolve and revolution. <i>Solve</i> and <i>solution</i> change the same way. "
+                 "The e of volute drops before -ion and -ed. Before -ion the t spells the first sound of <i>ship</i>.",
+         "groups": [[("evolution", ["e-", "volut(e)", "-ion"], "slow change over a long time", "volut"),
+                     ("revolution", ["re-", "volut(e)", "-ion"], "one full turn; a sudden change of rulers or of ways", "volut"),
+                     ("convoluted", ["con-", "volut(e)", "-ed"], "twisted and hard to follow: rolled together", "volut")]]},
+        {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",
+         "road": "Watkins lists these under the root",
+         "note": "These have no word sum and no marks here. A <i>volume</i> was first a roll of writing, a scroll (Merriam-Webster). A <i>revolt</i> is a turning over (Merriam-Webster). "
+                 "The Old English words came down without Latin. To <i>walk</i> was to roll about, and a <i>well</i> is water that rolls up from the ground (Watkins). <i>Helix</i> is the Greek word for a spiral.",
+         "groups": [[("volume", None, "a book; how loud a sound is; how much space a thing fills", ""), ("revolt", None, "rise up against rulers", ""),
+                     ("vault", None, "an arched roof; to leap over", ""), ("valve", None, "a part that opens and shuts a pipe", "")],
+                    [("walk", None, "go on foot", ""), ("wallow", None, "roll about in mud or water", ""), ("waltz", None, "a dance that turns", ""),
+                     ("well", None, "a hole dug for water", ""), ("willow", None, "a tree with twigs that bend", ""), ("helix", None, "a spiral", "")]]},
+    ], "parts": PARTS, "root_parts": ROOT_PARTS,
+    "students": ["evolve", "evolution", "revolve", "revolution", "involve"],
+    "s_lead": "These words come from an old root that means <i>roll</i> and <i>turn</i>.",
+    "s_pair": [("revolve", "Roll round again."), ("evolve", "Roll out: change slowly.")],
+    "s_paras": ["<b>re + volve</b>: turn in a circle.", "<b>e + volve</b>: roll out.", "<b>e + volut + ion</b>: slow change.", "<b>re + volut + ion</b>: one full turn."],
+    "uc": "made 17 December 2026 from Watkins, <i>wel-</i>, in the 2011 and 1985 editions, and Merriam-Webster.",
+    "label": "Root family: *wel-", "desc": "A family of rolling: the root *wel-, to turn, to roll, and evolve, evolution, revolve, revolution and involve.",
+    "extra": [],
+}
+ROOTS = ROOTS + [WEL]
