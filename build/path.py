@@ -27,7 +27,7 @@ STUDY = {"C": [("studies/voice.html", "Voiced and unvoiced")],
          39: [("studies/form.html", "Form")],
          40: [("studies/leg.html", "Legend")], 44: [("studies/music.html", "Music and magic")],
          42: [("studies/spek.html", "A special species"), ("studies/per.html", "Experiment")]}
-FAMILY = {9: [("skribh", "scribe, script")], 12: [("ar", "art, arm")], 13: [("steg", "tect")], 15: [("deuk", "duce, duct"), ("med", "mod, med"), ("hope", "hope"), ("code", "code")],
+FAMILY = {9: [("skribh", "scribe, script")], 10: [("plat", "place, plate")], 12: [("ar", "art, arm")], 13: [("steg", "tect")], 15: [("deuk", "duce, duct"), ("med", "mod, med"), ("hope", "hope"), ("code", "code")],
           19: [("leuk", "lumin, luc")], 21: [("aug", "author")], 23: [("leubh", "believe, belief, love")], 24: [("sign", "sign"), ("gno", "know, cogn")], 25: [("skei", "sci")], 29: [("human", "human")],
           33: [("oino", "one, any, uni"), ("manu", "man, woman")], 35: [("tong", "think, thought, thank"), ("to", "the, this, then"), ("kwo", "who, what, where")], 36: [("sker", "share, sharp, short"), ("hap", "hap")], 37: [("ne", "no, not, un-")],
           39: [("form", "form"), ("sta", "stand, stant, sist"), ("gene", "nat, gener, kin")], 40: [("men", "mind, ment, music"), ("magh", "may, might, magic"), ("werg", "work, wright, organ"), ("kent", "centre, concentrate"), ("bheu", "be, build, fut"), ("leg", "leg, lect"), ("ghend", "hend, hens"), ("port", "port, fare")],

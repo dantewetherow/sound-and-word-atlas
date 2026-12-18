@@ -82,6 +82,10 @@ PART_SRC = {
     "en-": "en",
     "ple": "plek-",
     "plic": "plek-",
+    "work": "werg-",
+    "place": "plat-",
+    "plate": "plat-",
+    "plat": "plat-",
     "volve": "wel-2",
     "volute": "wel-2",
     "lieve": "leubh-",
@@ -1594,7 +1598,6 @@ PARTS.update({
 })
 ROOT_PARTS.update({
     "form": "form, shape: Latin <i>forma</i>, possibly from Greek <i>morph&emacr;</i> through Etruscan",
-    "plat": "flat",
 })
 FORM = {
     "slug": "form", "root": "form", "gloss": "a shape", "kind": "a base family: a word study",
@@ -4880,10 +4883,15 @@ DHE_CLUSTERS = [
      ]},
     {"key": "face", "label": "face", "spells": ["face"], "head": "form, look",
      "road": "Latin <i>faci&emacr;s</i>, look, appearance (Pokorny, p. 236)",
-     "note": "The form a thing is made in, and so the front of the head.",
+     "note": "The form a thing is made in, and so the front of the head. Watkins (2011) lists <i>face</i>, <i>facet</i>, <i>facial</i>, <i>deface</i> and <i>surface</i> under the root. "
+             "The e of face keeps the c spelling the first sound of <i>city</i>. It drops before -ed, -ing and -et, where the suffix&rsquo;s own vowel does that job.",
      "groups": [
-         [("face", ["face"], "the front of the head; the front of a thing"), ("facial", ["fac(e)", "-ial"], "of the face"),
-          ("surface", ["sur-", "face"], "the outside or top of a thing"), ("deface", ["de-", "face"], "spoil the look of")],
+         [("face", ["face"], "the front of the head; the front of a thing"), ("faces", ["face", "-s"], "more than one face; turns toward"),
+          ("faced", ["fac(e)", "-ed"], "turned toward; met"), ("facing", ["fac(e)", "-ing"], "turned toward"),
+          ("faceless", ["face", "-less"], "with no face; not known by name"), ("facial", ["fac(e)", "-ial"], "of the face"),
+          ("facet", ["fac(e)", "-et"], "one small flat side of a cut gem; one side of a matter")],
+         [("surface", ["sur-", "face"], "the outside or top of a thing"), ("resurface", ["re-", "sur-", "face"], "come up again; put a new top on"),
+          ("deface", ["de-", "face"], "spoil the look of"), ("interface", ["inter-", "face"], "the place where two things meet and work together")],
      ]},
     {"key": "fect", "label": "fect", "spells": ["fect"], "head": "done, made",
      "road": "Latin <i>-fectus</i>, as in <i>perfici&omacr;</i>, to carry out, and <i>&imacr;nfici&omacr;</i>, to work in (Indo-European Lexicon)",
@@ -5595,3 +5603,61 @@ WEL = {
     "extra": [],
 }
 ROOTS = ROOTS + [WEL]
+
+
+# *plat-, to spread. Watkins 2011, plat-: 1 (Old Norse flatr: flat; flatter), 6 (Greek platus, flat, broad: piazza,
+# place, plaice, plane tree, plate, plateau, platinum, platitude, platy-, plaza). Made 17 December 2026 (Dante: "place
+# family"). Merriam-Webster was read that day for place, plate and platform. Platform is also on the *merph- page.
+ROOT_PARTS.update({"place": "an open space: Latin <i>platea</i>, a broad street", "plate": "a flat thing: French <i>plate</i>, flat",
+                   "plat": "flat: French <i>plat</i>"})
+for _k, _v in {"fire": "what burns, with flame and heat", "inter-": "between, among"}.items():
+    PARTS.setdefault(_k, _v)
+PLAT = {
+    "slug": "plat", "root": "*plat-", "gloss": "to spread", "kind": "a root family",
+    "h1_s": "*plat- means &lsquo;to spread&rsquo;",
+    "lead": "*plat- is a reconstructed root meaning to spread (Watkins 2011). Greek had <i>platus</i>, flat and broad. A broad street was a <i>plateia</i>, "
+            "which Latin took as <i>platea</i> and French as <b>place</b>, an open space (Merriam-Webster). A <b>plate</b> is a flat thing, and <i>flat</i> itself is the same root by way of Old Norse.",
+    "watkins": "plat-",
+    "cite": "Forms and meanings in the headings: Watkins 2011, <i>plat-</i>.",
+    "drawn": ("replace", "replace, marked: re + place"),
+    "sources": [WSRC("plat-"),
+                ("Merriam-Webster, <i>place</i>: Anglo-French, an open space, from Latin <i>platea</i>, a broad street, from a Greek word for broad, flat", "https://www.merriam-webster.com/dictionary/place"),
+                ("Merriam-Webster, <i>plate</i>: Anglo-French, from an adjective meaning flat, probably from the Greek word for broad, flat", "https://www.merriam-webster.com/dictionary/plate"),
+                ("Merriam-Webster, <i>platform</i>: Middle French <i>plate-forme</i>, literally flat form", "https://www.merriam-webster.com/dictionary/platform")],
+    "roads": [("Greek <i>plateia</i>, Latin <i>platea</i>", "a broad street", [("place", "place")]),
+              ("French <i>plat</i>, <i>plate</i>", "flat", [("plate", "plate, plat")])],
+    "clusters": [
+        {"key": "place", "label": "place", "spells": ["place", "plac"], "head": "an open space",
+         "road": "Latin <i>platea</i>, a broad street, through French (Merriam-Webster; Watkins 2011)",
+         "note": "The e of place does two jobs. It lets the a spell its name, and it keeps the c before it spelling the first sound of <i>city</i>. "
+                 "Before -ed and -ing the e drops and the suffix&rsquo;s own e or i does both jobs: plac(e) + ed, plac(e) + ing. Before -ment it stays.",
+         "groups": [[("place", ["place"], "a spot, a space; to put", "place"), ("places", ["place", "-s"], "spots; puts", "place"),
+                     ("placed", ["plac(e)", "-ed"], "put", "plac"), ("placing", ["plac(e)", "-ing"], "putting", "plac"),
+                     ("placement", ["place", "-ment"], "the putting of a thing where it goes", "place")],
+                    [("replace", ["re-", "place"], "put back; put a new one where the old one was", "place"),
+                     ("replaced", ["re-", "plac(e)", "-ed"], "put a new one where the old one was", "plac"),
+                     ("replacement", ["re-", "place", "-ment"], "a new one that takes the place of the old", "place"),
+                     ("misplace", ["mis-", "place"], "put in the wrong spot and lose", "place"),
+                     ("displace", ["dis-", "place"], "push out of its place", "place")],
+                    [("fireplace", ["fire", "place"], "the place for a fire, with a chimney above", "place"),
+                     ("workplace", ["work", "place"], "the place where people work", "place")]]},
+        {"key": "plate", "label": "plate, plat", "spells": ["plate", "plat"], "head": "flat",
+         "road": "French <i>plat</i>, <i>plate</i>, flat (Merriam-Webster; Watkins 2011)",
+         "note": "A plate is a flat thing. Merriam-Webster gives <i>platform</i> as French for a flat form.",
+         "groups": [[("plate", ["plate"], "a flat dish; a flat sheet of metal", "plate"), ("plates", ["plate", "-s"], "more than one plate", "plate"),
+                     ("platform", ["plat", "form"], "a flat form: a raised, level floor", "plat")]]},
+        {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",
+         "road": "Watkins (2011) lists these under the root",
+         "note": "These have no word sum and no marks here. <i>Flat</i> came from Old Norse. <i>Plaza</i> is the Spanish form of <i>place</i> and <i>piazza</i> the Italian.",
+         "groups": [[("flat", None, "level, with no bumps", ""), ("plaza", None, "an open square in a town", ""), ("piazza", None, "an open square in an Italian town", ""),
+                     ("plateau", None, "high, flat land", ""), ("platinum", None, "a silver-white metal", "")]]},
+    ], "parts": PARTS, "root_parts": ROOT_PARTS,
+    "students": ["place", "replace", "plate", "platform"],
+    "s_lead": "These words come from an old root that means <i>spread out flat</i>.",
+    "s_pair": [("place", "A spot, an open space."), ("plate", "A flat dish.")],
+    "s_paras": ["<b>re + place</b>: put back.", "<b>mis + place</b>: put in the wrong spot.", "<b>plat + form</b>: a flat form."],
+    "uc": "made 17 December 2026 from Watkins 2011, <i>plat-</i>, and Merriam-Webster.",
+    "label": "Root family: *plat-", "desc": "A family of flat things: the root *plat-, to spread, and place, replace, misplace, plate and platform.",
+    "extra": [],
+}
+ROOTS = ROOTS + [PLAT]
