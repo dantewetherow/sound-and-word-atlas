@@ -40,7 +40,7 @@ WATKINS = "Watkins 2011"
 # entries the online appendix doesn't have, which stay cited to the 1985 edition.
 W_REN = {"pera-1": "per&#601;-1", "leg-1": "leg-", "aug-1": "aug-", "per-4": "per-3", "gena-": "gen&#601;-", "gno-": "gn&omacr;-", "kae-id-": "ka&#601;-id-",
          "pel-3": "pel-2", "dhe-1": "dh&emacr;-", "op-1": "op-", "wi-ro-": "w&imacr;-ro-", "ghel-": "ghel-2", "sta-": "st&amacr;-"}
-W_OLD_ONLY = {"rep-", "kleu-3", "merph-", "kormo-", "sme-", "stak-"}
+W_OLD_ONLY = {"rep-1", "rep-", "kleu-3", "merph-", "kormo-", "sme-", "stak-"}
 AHD_URL = "https://ahdictionary.com/word/indoeurop.html"
 def W(entries):
     """'leg-1' or 'ne; en' as a citation: Watkins 2011, *leg-*; *ne*, *en*. An entry not in the 2011 appendix: Watkins 1985."""
@@ -82,6 +82,7 @@ PART_SRC = {
     "en-": "en",
     "ple": "plek-",
     "plic": "plek-",
+    "reptile": "rep-1",
     "rap": "rep-",
     "rapt": "rep-",
     "rept": "rep-",
@@ -5950,7 +5951,8 @@ ROOTS = ROOTS + [KREI]
 # *rep-, to snatch. Watkins 1985, rep- (the 2011 entry was not read): Latin rapere, to seize: rapacious, rapid, rapt,
 # raven, ravin, ravish; erepsin, surreptitious. One more word in his list is left off the page: learners read it.
 # Made 17 December 2026 (Dante: "Build in subreption", then "build around rept"). Merriam-Webster was read that day for
-# subreption, surreptitious and rapid. Watkins does not list subreption; Merriam-Webster sends it to surreptitious.
+# subreption, surreptitious and rapid. Corrected the same evening: Watkins 1985 does list subreption, under rep-1, to
+# creep, with reptile. Merriam-Webster gives it from subripere, to take away. The page shows both and follows Merriam-Webster.
 ROOT_PARTS.update({"rap": "seize: Latin <i>rapere</i>", "rapt": "seized: Latin <i>raptus</i>, from <i>rapere</i>",
                    "rept": "seized: Latin <i>-reptus</i>, the form of <i>raptus</i> after a prefix"})
 REP = {
@@ -5972,6 +5974,8 @@ REP = {
          "road": "Latin <i>subripere</i>, <i>surripere</i>, to take away unseen, past form <i>surreptus</i> (Merriam-Webster)",
          "note": "After a prefix the a of the Latin verb changed to e, so rapt shows as rept. <i>Subreption</i> is sub + rept + ion: a seizing from under. "
                  "Today it means a deliberate misstatement, or a conclusion drawn from one (Merriam-Webster). "
+                 "The sources disagree about this word. Watkins (1985) lists <i>subreption</i> with <i>reptile</i>, under the root for creeping: a creeping under. "
+                 "Merriam-Webster gives it from <i>subripere</i>, to take away. It is shown here after Merriam-Webster, and it is named on the <a href=\"repc.html\">reptile page</a> too. "
                  "In <i>surreptitious</i> the same sub- is written sur before r. That word is shown without a sum, since sur- on this site is the prefix for over. "
                  "Rept is a bound base with two words here, which is thin evidence for a part.",
          "groups": [[("subreption", ["sub-", "rept", "-ion"], "a deliberate misstatement; a conclusion drawn from one", "rept"),
@@ -6000,3 +6004,40 @@ REP = {
     "extra": [],
 }
 ROOTS = ROOTS + [REP]
+
+
+# *rep-, to creep, slink. Watkins 1985, rep-1: Latin repere, to creep: repent (the botany word), reptile; subreption.
+# Made 17 December 2026 (Dante: "reptile, reptilian"). Merriam-Webster was read that day for reptile. The base is the
+# whole word reptile: a part rept would clash with the rept of the snatch family, which has another meaning.
+ROOT_PARTS.update({"reptile": "a creeping animal: Latin <i>r&emacr;pere</i>, to creep"})
+REPC = {
+    "slug": "repc", "root": "*rep-", "gloss": "to creep", "kind": "a root family",
+    "h1_s": "*rep- means &lsquo;to creep&rsquo;",
+    "lead": "This *rep- is a reconstructed root meaning to creep, to slink (Watkins 1985). Latin had <i>r&emacr;pere</i>, to crawl, and a <b>reptile</b> is a crawling animal (Merriam-Webster). "
+            "It is a different root from the *rep- that means to snatch, which gives <i>rapid</i>.",
+    "watkins": "rep-1",
+    "cite": "Forms and meanings in the headings: Watkins 1985, <i>rep-</i><sup>1</sup>.",
+    "drawn": ("reptile", "reptile, marked"),
+    "sources": [("Calvert Watkins, ed., <i>The American Heritage Dictionary of Indo-European Roots</i> (Houghton Mifflin, 1985), <i>rep-</i><sup>1</sup>. The entry was read in this edition only", "../credits.html"),
+                ("Merriam-Webster, <i>reptile</i>: from Latin <i>repere</i>, to crawl", "https://www.merriam-webster.com/dictionary/reptile"),
+                ("Merriam-Webster, <i>subreption</i>: from Latin <i>subripere</i>, <i>surripere</i>, to take away secretly", "https://www.merriam-webster.com/dictionary/subreption")],
+    "roads": [("Latin <i>r&emacr;pere</i>", "to creep, to crawl", [("reptile", "reptile, reptil")])],
+    "clusters": [
+        {"key": "reptile", "label": "reptile, reptil", "spells": ["reptile", "reptil"], "head": "a creeping animal",
+         "road": "Latin <i>r&emacr;pere</i>, to crawl (Merriam-Webster; Watkins 1985)",
+         "note": "The e of reptile drops before -ian: reptil(e) + ian. In <i>reptile</i> the i spells its name. In <i>reptilian</i> the beat moves onto it and it is short. "
+                 "Watkins lists <i>subreption</i> under this root, as a creeping under. Merriam-Webster gives that word from a different verb, to take away, so it is on the <a href=\"rep.html\">page for snatching</a>. "
+                 "The letters r-e-p-t are in both words, with two meanings.",
+         "groups": [[("reptile", ["reptile"], "an animal with scales that lays eggs on land, such as a snake or a lizard", "reptile"),
+                     ("reptiles", ["reptile", "-s"], "snakes, lizards, turtles and their kin", "reptile"),
+                     ("reptilian", ["reptil(e)", "-ian"], "of reptiles; like a reptile", "reptil")]]},
+    ], "parts": PARTS, "root_parts": ROOT_PARTS,
+    "students": ["reptile", "reptiles", "reptilian"],
+    "s_lead": "These words come from an old root that means <i>creep</i>.",
+    "s_pair": [("reptile", "A creeping animal with scales."), ("reptilian", "Like a reptile.")],
+    "s_paras": ["<b>reptile + s</b>: more than one reptile.", "<b>reptil + ian</b>: like a reptile."],
+    "uc": "made 17 December 2026 from Watkins 1985, <i>rep-</i><sup>1</sup>, and Merriam-Webster. The 2011 edition&rsquo;s entry was not read.",
+    "label": "Root family: *rep-, to creep", "desc": "A family of creeping: the root *rep-, to creep, and reptile, reptiles and reptilian.",
+    "extra": [],
+}
+ROOTS = ROOTS + [REPC]

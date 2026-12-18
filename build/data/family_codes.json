@@ -920,5 +920,8 @@
 "rapidly": "c.r s.a c.p + | s.i c.d + | c.l b.y ; says 6 ee",
 "rapids": "c.r s.a c.p + | s.i c.d + c.s",
 "rapt": "c.r s.a c.pt",
-"rapture": "c.r s.a c.p | g.tu r.re ; seam 3"
+"rapture": "c.r s.a c.p | g.tu r.re ; seam 3",
+"reptile": "c.r s.e c.p | c.t l.i c.l e>",
+"reptiles": "c.r s.e c.p | c.t l.i c.l e> + c.s",
+"reptilian": "c.r s.e c.p | c.t s.i c.l + | b.i | b.a c.n ; says 6 ee ; schwa 7"
 }
