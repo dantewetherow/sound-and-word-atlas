@@ -89,6 +89,25 @@ def _be(sg, pl, base, ing, rest=""):
     return r
 
 
+def _do(S, base, rest, ing, third, past_first=False):
+    """Does and did standing in front of the verb (Dante, 18 December 2026: "Can we also add do support and do
+    emphatics and not versions?"): for weight, to carry not, and to ask in doubt. Then not after is and has, which
+    need no does. A kernel in the past runs the did set first."""
+    low = S if S.startswith(("Dad", "I ")) else S[0].lower() + S[1:]
+    def block(d, dnt, first):
+        return [(f"{S} {d} {base}{rest}.", first),
+                (f"{S} {d} not {base}{rest}.", f"not comes after {d}"),
+                (f"{S} {dnt} {base}{rest}.", f"{d} + not, squeezed into {dnt}"),
+                ((f"{dnt.capitalize()} {low} {base}{rest}?", f"{S} {d} {base}{rest}."), f"{dnt} asks in doubt, and {d} answers with weight")]
+    does = lambda lead: block("does", "doesn’t", lead)
+    did = lambda lead: block("did", "didn’t", lead)
+    if past_first:
+        r = did(f"did stands in front, for weight, and the verb goes back to {base}") + does("did becomes does: now")
+    else:
+        r = does("does stands in front, for weight, and takes the s") + did(f"does becomes did: time gone by, and the verb stays {base}")
+    return r + [(f"{S} is not {ing}{rest}.", "with is, not needs no does"), (f"{S} has not {third}{rest}.", "with has, not needs no does")]
+
+
 LADDERS = [
     {"k": "The dog ran.",
      "main": [("The dog ran.", "the kernel"),
@@ -107,6 +126,7 @@ LADDERS = [
                             ("The dogs have run.", "has becomes have, with dogs"),
                             ("The dog had run.", "has becomes had: before then")]),
                ("be", 0, _be('The dog', 'The dogs', 'run', 'running')),
+               ("do", 0, _do('The dog', 'run', '', 'running', 'run', True)),
                ("ask", 0, _ask("Did", "the dog", "run", "", "The dog ran.", [
                    (("Which dog ran?", "That dog ran."), "which asks, that points"),
                    (("Where did the dog run?", "The dog ran there."), "where asks, there points"),
@@ -127,6 +147,7 @@ LADDERS = [
                             ("The birds have sung.", "has becomes have, with birds"),
                             ("The bird had sung.", "has becomes had: before then")]),
                ("be", 0, _be('The bird', 'The birds', 'sing', 'singing')),
+               ("do", 0, _do('The bird', 'sing', '', 'singing', 'sung')),
                ("ask", 0, _ask("Does", "the bird", "sing", "", "The bird sings.", [
                    (("Which bird sings?", "This bird sings."), "which asks, this points"),
                    (("Where does the bird sing?", "The bird sings there."), "where asks, there points"),
@@ -148,6 +169,7 @@ LADDERS = [
                             ("The girls have helped.", "has becomes have, with girls"),
                             ("The girl had helped.", "has becomes had: before then")]),
                ("be", 0, _be('The girl', 'The girls', 'help', 'helping')),
+               ("do", 0, _do('The girl', 'help', '', 'helping', 'helped')),
                ("ask", 0, _ask("Does", "the girl", "help", "", "The girl helps.", [
                    (("Who helps?", "The girl helps."), "who asks for the doer"),
                    (("Which girl helps?", "That girl helps."), "which asks, that points"),
@@ -169,6 +191,7 @@ LADDERS = [
                             ("Dad has locked the gate.", "the same form, locked, with has"),
                             ("Dad had locked the gate.", "has becomes had: before then")]),
                ("be", 0, _be('Dad', None, 'lock', 'locking', ' the gate')),
+               ("do", 0, _do('Dad', 'lock', ' the gate', 'locking', 'locked')),
                ("ask", 0, _ask("Does", "Dad", "lock", " the gate", "Dad locks the gate.", [
                    (("Who locks the gate?", "Dad locks the gate."), "who asks for the doer"),
                    (("What does Dad lock?", "Dad locks that gate."), "what asks, that points"),
@@ -184,6 +207,7 @@ LADDERS = [
                             ("They have written a note.", "has becomes have, with they"),
                             ("She had written a note.", "has becomes had: before then")]),
                ("be", 0, _be('She', 'They', 'write', 'writing', ' a note')),
+               ("do", 0, _do('She', 'write', ' a note', 'writing', 'written')),
                ("ask", 0, _ask("Does", "she", "write", " a note", "She writes a note.", [
                    (("Who writes a note?", "She writes a note."), "who asks for the doer"),
                    (("What does she write?", "She writes that note."), "what asks, that points"),
@@ -198,6 +222,7 @@ LADDERS = [
                             ("The men have spoken.", "has becomes have, with men"),
                             ("The man had spoken.", "has becomes had: before then")]),
                ("be", 0, _be('The man', 'The men', 'speak', 'speaking')),
+               ("do", 0, _do('The man', 'speak', '', 'speaking', 'spoken')),
                ("ask", 0, _ask("Does", "the man", "speak", "", "The man speaks.", [
                    (("Who speaks?", "That man speaks."), "who asks, that points"),
                    (("Where does the man speak?", "The man speaks there."), "where asks, there points"),
@@ -212,6 +237,7 @@ LADDERS = [
                             ("The trees have grown.", "has becomes have, with trees"),
                             ("The tree had grown.", "has becomes had: before then")]),
                ("be", 0, _be('The tree', 'The trees', 'grow', 'growing')),
+               ("do", 0, _do('The tree', 'grow', '', 'growing', 'grown')),
                ("ask", 0, _ask("Does", "the tree", "grow", "", "The tree grows.", [
                    (("Which tree grows?", "This tree grows."), "which asks, this points"),
                    (("Where does the tree grow?", "The tree grows there."), "where asks, there points")]))]},
@@ -225,6 +251,7 @@ LADDERS = [
                             ("They have taken the path.", "has becomes have, with they"),
                             ("He had taken the path.", "has becomes had: before then")]),
                ("be", 0, _be('He', 'They', 'take', 'taking', ' the path')),
+               ("do", 0, _do('He', 'take', ' the path', 'taking', 'taken')),
                ("ask", 0, _ask("Does", "he", "take", " the path", "He takes the path.", [
                    (("What does he take?", "He takes that path."), "what asks, that points"),
                    (("Which path does he take?", "He takes this path."), "which asks, this points"),
@@ -239,14 +266,65 @@ LADDERS = [
                             ("The cats have eaten the fish.", "has becomes have, with cats"),
                             ("The cat had eaten the fish.", "has becomes had: before then")]),
                ("be", 0, _be('The cat', 'The cats', 'eat', 'eating', ' the fish')),
+               ("do", 0, _do('The cat', 'eat', ' the fish', 'eating', 'eaten')),
                ("ask", 0, _ask("Does", "the cat", "eat", " the fish", "The cat eats the fish.", [
                    (("What does the cat eat?", "The cat eats that fish."), "what asks, that points"),
                    (("Which cat eats the fish?", "This cat eats the fish."), "which asks, this points"),
                    (("When does the cat eat the fish?", "The cat eats the fish then."), "when asks, then points")]))]},
 ]
+# A question for every clause of every Structure rung (18 December 2026, Dante: "Can we build a question and response
+# for every clause or sentence?"; his answers: the Structure rungs, one question per clause, the question shown over
+# its answer). The first question of a rung is answered by the whole rung, so the sentence is still read whole. Each
+# further clause has its own question, answered by that clause alone. A rung's newest part is what its newest question
+# asks for: a frame answers when or where, a because clause answers why, a that clause answers which.
+# A moved frame or clause keeps its question: the answer is the same words in another order.
+# kernel -> for each rung, [(question, answer or None for the whole rung)]
+_w = lambda q: (q, None)
+QA = {
+    "The dog ran.": [
+        [_w("What did the dog do?")], [_w("When did the dog run?")], [_w("When did the dog run?")],
+        [_w("Did the dog run yesterday?"), ("Why did the dog run?", "Because it got off its leash.")],
+        [_w("Did the dog run yesterday?"), ("Why did the dog run?", "Because it got off its leash.")],
+        [_w("Did the dog run yesterday?"), ("Which dog ran?", "The dog that got off its leash.")],
+        [_w("Did the dog run yesterday?"), ("Which dog ran?", "The dog that got off its leash."), ("Why did the dog run?", "Because the gate was open.")]],
+    "The bird sings.": [
+        [_w("What does the bird do?")], [_w("When does the bird sing?")], [_w("When does the bird sing?")],
+        [_w("Does the bird sing every day?"), ("When does the bird sing?", "When the sun is up.")],
+        [_w("Does the bird sing every day?"), ("When does the bird sing?", "When the sun is up.")],
+        [_w("Does the bird sing every day?"), ("When does the bird sing?", "When the sun is up."), ("Which bird sings?", "The bird that sits by the gate.")]],
+    "The girl helps.": [
+        [_w("What does the girl do?")], [_w("Where does the girl help?")], [_w("Where does the girl help?")],
+        [_w("Does the girl help at home?"), ("When does the girl help?", "If she has time.")],
+        [_w("Does the girl help at home?"), ("When does the girl help?", "If she has time.")],
+        [_w("Does the girl help at home?"), ("When does the girl help?", "If she has time."), ("What does the girl help to do?", "To feed the cat.")],
+        [_w("Does the girl help at home?"), ("When does the girl help?", "If she has time and she is not sleepy."), ("What does the girl help to do?", "To feed the cat.")]],
+    "Dad locks the gate.": [
+        [_w("What does Dad do?")], [_w("When does Dad lock the gate?")], [_w("When does Dad lock the gate?")],
+        [_w("Does Dad lock the gate at night?"), ("When does Dad lock the gate?", "Before he goes to bed.")],
+        [_w("Does Dad lock the gate at night?"), ("When does Dad lock the gate?", "Before he goes to bed.")],
+        [_w("Does Dad lock the gate at night?"), ("When does Dad lock the gate?", "Before he goes to bed."), ("Which gate does Dad lock?", "The gate that the dog can open.")],
+        [_w("Does Dad lock the gate at night?"), ("When does Dad lock the gate?", "Before he goes to bed."), ("Which gate does Dad lock?", "The gate that the dog can open."),
+         ("When can the dog open the gate?", "If it is not shut tight.")]],
+    "She writes a note.": [
+        [_w("What does she do?")], [_w("When does she write a note?")], [_w("When does she write a note?")],
+        [_w("Does she write a note every day?"), ("When does she write a note?", "When she gets home.")]],
+    "The man speaks.": [
+        [_w("What does the man do?")], [_w("When does the man speak?")], [_w("When does the man speak?")],
+        [_w("Does the man speak at lunch?"), ("Why does the man speak?", "So we can plan the trip.")]],
+    "The tree grows.": [
+        [_w("What does the tree do?")], [_w("Where does the tree grow?")], [_w("Where does the tree grow?")],
+        [_w("Does the tree grow by the lake?"), ("Why does the tree grow?", "Since it gets sun.")]],
+    "He takes the path.": [
+        [_w("What does he do?")], [_w("When does he take the path?")], [_w("When does he take the path?")],
+        [_w("Does he take the path at night?"), ("Which path does he take?", "The path that runs by the lake.")]],
+    "The cat eats the fish.": [
+        [_w("What does the cat do?")], [_w("When does the cat eat the fish?")], [_w("When does the cat eat the fish?")],
+        [_w("Does the cat eat the fish at night?"), ("Which fish does the cat eat?", "The fish that sat by the dish.")]],
+}
 SIDES = {"parts": ("Word parts", "the structure stays and the words gain parts", ""),
          "time": ("Time", "the sentence stays and the verb moves through its forms", "T"),
          "be": ("Is, are, was, were", "the verb takes -ing and a form of be", "B"),
+         "do": ("Do and not", "does and did stand in front of the verb, for weight and to carry not", "D"),
          "ask": ("Ask and answer", "a question and its answer, read as a pair", "Q")}
 LADDER_HELPERS = {"a", "of", "off", "his", "were", "who", "why", "where", "there", "then", "those", "these"}       # small words the path doesn't list
 
@@ -284,7 +362,7 @@ def ladder_words():
     out = []
     for lad in LADDERS:
         need, off = 0, []
-        for sent, _ in lad["main"] + [r for _, _, rs in lad["sides"] for r in rs]:
+        for sent, _ in lad["main"] + [r for _, _, rs in lad["sides"] for r in rs] + [((q, a or ""), "") for qs in QA[lad["k"]] for q, a in qs]:
             for w in re.findall(r"[a-z’']+", (" ".join(sent) if isinstance(sent, tuple) else sent).lower()):
                 n = step(w)
                 if n is None: off.append(w) if w not in off else None
@@ -322,13 +400,16 @@ def write(door_page, X):
     LW = ladder_words()
     for lad in LADDERS:
         assert lad["main"][0][0] == lad["k"] and all(0 <= at < len(lad["main"]) and k in SIDES and all(c for _, c in rs) for k, at, rs in lad["sides"]), lad["k"]
-    L = [{"k": lad["k"], "m": lad["main"], "sides": [{"key": k, "name": SIDES[k][0], "tag": SIDES[k][2], "at": at, "r": rs} for k, at, rs in lad["sides"]]} for lad in LADDERS]
+    for lad in LADDERS:
+        assert len(QA[lad["k"]]) == len(lad["main"]) and all(qs and qs[0][1] is None and all(a for _, a in qs[1:]) for qs in QA[lad["k"]]), lad["k"]
+    L = [{"k": lad["k"], "m": [[sent, ch, [[q, a or sent] for q, a in qs]] for (sent, ch), qs in zip(lad["main"], QA[lad["k"]])], "sides": [{"key": k, "name": SIDES[k][0], "tag": SIDES[k][2], "at": at, "r": rs} for k, at, rs in lad["sides"]]} for lad in LADDERS]
     lchips = "".join(f'<button type="button" class="wd-chip" data-l="{i}" aria-pressed="false" title="Words up to step {need}"><b>{i + 1}</b><span>{html.escape(lad["k"])}</span></button>'
                      for i, (lad, (need, off)) in enumerate(zip(LADDERS, LW)))
     show = lambda sent: " &nbsp; ".join(html.escape(x) for x in sent) if isinstance(sent, tuple) else html.escape(sent)
     def ltable(i, lad, need, off):
         row = lambda lab, sent, ch: f'<tr><th scope="row">{lab}</th><td>{show(sent)}</td><td>{html.escape(ch)}</td></tr>'
-        body = "".join(row(j, sent, ch) for j, (sent, ch) in enumerate(lad["main"]))
+        asks = lambda qs: "".join(f'<span class="sd-q">{html.escape(q)}' + (f' <i>{html.escape(a)}</i>' if a else "") + '</span>' for q, a in qs)
+        body = "".join(f'<tr><th scope="row">{j}</th><td>{show(sent)}{asks(qs)}</td><td>{html.escape(ch)}</td></tr>' for j, ((sent, ch), qs) in enumerate(zip(lad["main"], QA[lad["k"]])))
         for k, at, rs in lad["sides"]:
             name, what, tag = SIDES[k]
             body += f'<tr class="sd-br"><td colspan="3">{name}, from rung {at}: {what}</td></tr>'
@@ -367,10 +448,10 @@ def write(door_page, X):
 <p class="sub">One short sentence grows a rung at a time. Each rung is the one before it with one change.</p>
 <div class="wd-chips" role="group" aria-label="Ladders in the drill">{lchips}</div>
 <div class="tm-set wd-set" role="group" aria-label="Ladder settings">
-  {seg("rungs", "Rungs", [("main", "Structure"), ("parts", "Word parts"), ("time", "Time"), ("be", "Is, was, were"), ("ask", "Ask and answer"), ("all", "All")])}
+  {seg("rungs", "Rungs", [("main", "Structure"), ("parts", "Word parts"), ("time", "Time"), ("be", "Is, was, were"), ("do", "Do and not"), ("ask", "Ask and answer"), ("all", "All")])}
 </div>
 <div class="wd-go-row"><button type="button" class="tm-go sdl-go">Climb</button><span class="sdl-n" aria-live="polite"></span></div>
-<p class="sub t-only"><i>Structure</i> climbs the main ladder: the words stay and the sentence is built up, with a frame, then a clause, then the clause moved. The other three are side ladders that hold the structure still. <i>Word parts</i> adds endings and prefixes. <i>Time</i> moves the verb through its forms, then adds has, have and had. <i>Is, was, were</i> gives the verb -ing and runs through is, are, was and were. <i>Ask and answer</i> shows a question over its answer, to read as a pair. The top bar names the change at each rung. Ladders run in order and the pace is by tap.</p>
+<p class="sub t-only"><i>Structure</i> climbs the main ladder: the words stay and the sentence is built up, with a frame, then a clause, then the clause moved. Each rung is shown under the question it answers, and a rung with two clauses has a question for each. The other three are side ladders that hold the structure still. <i>Word parts</i> adds endings and prefixes. <i>Time</i> moves the verb through its forms, then adds has, have and had. <i>Is, was, were</i> gives the verb -ing and runs through is, are, was and were. <i>Do and not</i> puts does and did in front of the verb, then adds not. <i>Ask and answer</i> shows a question over its answer, to read as a pair. The top bar names the change at each rung. Ladders run in order and the pace is by tap.</p>
 </div></section>
 <section class="about t-only" aria-labelledby="sd-l"><div class="wrap">
 <h2 id="sd-l">The eight levels</h2>
@@ -379,8 +460,10 @@ def write(door_page, X):
 <p class="sub">The report says that only part of the order rests on what children have been seen to do. The rest was filled in by reasoning about grammar. So the order is a fair guide and has not been tested level by level.</p>
 <h2 id="sd-lad">The ladders, rung by rung</h2>
 <p class="sub">The {nrung} rungs are ours. A frame at the front takes a comma and a frame at the end doesn&rsquo;t, so the comma shows that something was moved forward. Each pair of rungs with the same words in two places, such as rungs 1 and 2, lets a teacher hear which order reads more smoothly. The scale above rates both the same.</p>
+<p class="sub">Every Structure rung has a question for each of its clauses, shown in grey under the rung in the tables. The first question is answered by the whole sentence. Each further question is answered by one clause alone: <i>Why did the dog run?</i> <i>Because it got off its leash.</i> The part a rung adds is the part its new question asks for. A frame answers when or where, a because clause answers why, and a that clause answers which. When a frame or a clause moves, its question stays the same.</p>
 <p class="sub">On a Time ladder the verb changes for time in one of two ways. In ladders 3 and 4 it takes -ed: <i>helps</i>, <i>helped</i>. In the others the vowel inside it changes: <i>sings</i>, <i>sang</i>, <i>sung</i>. Ladders 5 to 9 take one verb from each set on the page <a href="ablaut.html">What&rsquo;s that ablaut?</a> After has, have and had the verb is in its third form. After does and did it goes back to its first form: <i>The dog ran</i>, <i>Did the dog run?</i></p>
 <p class="sub">The small verbs come in sets, and each ladder runs through them in the same order: has, have, had; is, are, was, were; does, did. <i>Is</i> can move to the front to ask a question. Other verbs need <i>does</i> or <i>did</i> to do it: <i>Is the bird singing?</i> and <i>Does the bird sing?</i></p>
+<p class="sub">On a Do and not ladder, does or did stands in front of the verb and the verb goes back to its first form. It does three jobs. It gives the sentence weight: <i>The bird does sing</i>. It carries not: <i>The bird does not sing</i>, squeezed into <i>doesn&rsquo;t</i>. And it asks: <i>Doesn&rsquo;t the bird sing?</i> That question shows doubt, and the answer with weight settles it. The last two rungs show that is and has carry not themselves: <i>The bird is not singing</i>.</p>
 <p class="sub">On an Ask and answer ladder each question word is answered by a pointing word that starts with t-h. <i>What</i> and <i>which</i> are answered by <i>that</i> and <i>this</i>, <i>where</i> by <i>there</i>, and <i>when</i> by <i>then</i>. <i>Who</i> is answered by the doer, and <i>why</i> by <i>because</i>. The pairing is an old one in English, and matching the words this way is our teaching choice.</p>
 <p class="sub">The ladders use words from later steps than the levels do, since words with more parts come late in the path. Each ladder says the highest step it needs and lists any word the path doesn&rsquo;t teach yet.</p>
 <p class="sub">A learner reads the kernel again on every rung, so a smooth reading near the top owes something to that practice. For a cold reading of one kind of sentence, use the levels.</p>
@@ -456,7 +539,7 @@ JS = """<script>(() => {
   function next() { if (!end.hidden) return; if (!deck[i].again) words += txt(deck[i].s).split(/\\s+/).length; if (i + 1 >= deck.length) return finish(); i++; draw(); }
   function rate(r) {
     if (!end.hidden) return; const it = deck[i];
-    marks[txt(it.s)] = { r, g: it.g, o: it.o, h: it.h, s: it.s }; mem[txt(it.s)] = marks[txt(it.s)]; keep();
+    const key = it.h + ' | ' + txt(it.s); marks[key] = { r, g: it.g, o: it.o, h: it.h, s: it.s }; mem[key] = marks[key]; keep();
     if (r !== 'g') deck.splice(Math.min(deck.length, i + (r === 'r' ? 4 : 9)), 0, Object.assign({}, it, { again: true }));
     next();
   }
@@ -487,13 +570,13 @@ JS = """<script>(() => {
     const out = [];
     lchosen().forEach(i => { const l = L[i], g = l.k.replace(/[.]$/, ''), o = 100 + i * 1000;
       const row = (lab, r, k) => out.push({ lad: true, g, o: o + k, h: g + ' \u00b7 ' + lab + ': ' + r[1], s: r[0] });
-      if (opt.rungs === 'main' || opt.rungs === 'all') l.m.forEach((r, j) => row('rung ' + j, r, j));
+      if (opt.rungs === 'main' || opt.rungs === 'all') l.m.forEach((r, j) => r[2].forEach((qa, k) => row('rung ' + j, [qa, k ? 'a question for the next clause' : r[1]], j + k / 10)));
       l.sides.forEach((sd, n) => { if (opt.rungs !== sd.key && opt.rungs !== 'all') return;
         if (opt.rungs !== 'all') row('rung ' + sd.at, l.m[sd.at], 100 * (n + 1) - 1);
         sd.r.forEach((r, j) => row(sd.tag ? sd.name.charAt(0).toLowerCase() + sd.name.slice(1) + ' ' + (j + 1) : 'rung ' + sd.at + String.fromCharCode(97 + j), r, 100 * (n + 1) + j)); }); });
     return out;
   }
-  const lcount = () => { const n = rungs().length; lp.querySelector('.sdl-n').textContent = n ? n + ' rungs' : 'Choose a ladder'; };
+  const lcount = () => { const n = rungs().length; lp.querySelector('.sdl-n').textContent = n ? n + ' cards' : 'Choose a ladder'; };
   opt.rungs = get('rungs', 'main'); if (opt.rungs === 'both') opt.rungs = 'all';
   lp.querySelectorAll('.seg button').forEach(b => { const set = v => { opt.rungs = v; put('rungs', v); lp.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-checked', x.dataset.rungs === v)); lcount(); };
     b.addEventListener('click', () => set(b.dataset.rungs)); if (b.dataset.rungs === opt.rungs) set(opt.rungs); });
@@ -529,6 +612,7 @@ CSS = """
 .sd-tbl th, .sd-tbl td { text-align: left; vertical-align: top; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); }
 .sd-tbl thead th { font-weight: 500; color: var(--soft); }
 .sd-card { gap: 2vh; }
+.sd-tbl .sd-q { display: block; color: var(--soft); font-size: 0.9rem; margin-top: 2px; }
 /* the Rungs toggle has six choices: it takes the whole row, each button as wide as its label, and wraps on a phone (18 December 2026) */
 .sdl .wd-set { grid-template-columns: minmax(0, 1fr); }
 .sdl .wd-set .seg { flex-wrap: wrap; width: fit-content; max-width: 100%; }

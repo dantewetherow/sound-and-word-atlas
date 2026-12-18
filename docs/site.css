@@ -1815,3 +1815,4 @@ header.site.pinned details.navg .ng-panel { max-height: calc(100dvh - 150px); ov
 .sdl .wd-set { grid-template-columns: minmax(0, 1fr); }
 .sdl .wd-set .seg { flex-wrap: wrap; width: fit-content; max-width: 100%; }
 .sdl .wd-set .seg button { flex: 1 1 auto; white-space: nowrap; padding: 8px 16px; }
+.sd-tbl .sd-q { display: block; color: var(--soft); font-size: 0.9rem; margin-top: 2px; }
