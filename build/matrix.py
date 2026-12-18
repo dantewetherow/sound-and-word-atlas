@@ -169,6 +169,19 @@ def _known(w):
     return w in _DICT
 
 
+_PRON = None
+def _end_stress(w):
+    """True where a pronunciation of the word has its main stress on the last syllable, False where none has, None
+    where the dictionary doesn't list the word."""
+    global _PRON
+    if _PRON is None:
+        import cmudict
+        _PRON = cmudict.dict()
+    ps = _PRON.get(w)
+    if not ps: return None
+    return any([x for x in p if x[-1].isdigit()][-1].endswith("1") for p in ps if any(x[-1].isdigit() for x in p))
+
+
 def forms(w, parts):
     """A word's inflected forms (24 November 2026): -s or -es, -ed, -ing, with the joins written into the sum: the e
     drops (pro + duc(e) + ing), y turns to i (sign + i + fy>i + es), or the last consonant doubles. Only spellings
@@ -187,9 +200,16 @@ def forms(w, parts):
     elif cy:
         out += [(w[:-1] + "ied", head + [last + ">i", "-ed"]), (w + "ing", parts + ["-ing"])]
     else:
-        out += [(w + "ed", parts + ["-ed"]), (w + "ing", parts + ["-ing"])]
+        plain = [(w + "ed", parts + ["-ed"]), (w + "ing", parts + ["-ing"])]
         if re.search(r"[^aeiou][aeiou][bdgklmnprt]$", w):
-            out += [(w + w[-1] + "ed", head + [last + "+" + w[-1], "-ed"]), (w + w[-1] + "ing", head + [last + "+" + w[-1], "-ing"])]
+            # The last consonant doubles where the stress is on the last syllable (prefer, preferred) and stays single
+            # where it isn't (offer, offered). The dictionary also lists misspellings such as prefered, so the stress
+            # decides which spelling is kept (18 December 2026). A final l may double either way (travelled).
+            twice = [(w + w[-1] + "ed", head + [last + "+" + w[-1], "-ed"]), (w + w[-1] + "ing", head + [last + "+" + w[-1], "-ing"])]
+            end = _end_stress(w)
+            out += twice if end else plain + (twice if end is None or w.endswith("l") else [])
+        else:
+            out += plain
     return [(f, ps) for f, ps in out if _known(f) and f not in NOT_STANDARD
             and not (ps[-1] == "-ed" and _key(ps[-2]) in IRREGULAR)]
 

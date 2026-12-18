@@ -880,6 +880,7 @@ header.site.pinned details.allpages .ap-panel { max-height: calc(100dvh - 150px)
   .tent.t-proc[data-l="l"] .tpanel.flip .tpart { font-size: 30pt; }
   .tent.t-proc[data-l="xl"] .tpanel.flip .tpart { font-size: 22pt; }
   .tent .tpanel:not(.flip) .tpart { font-size: 20pt; }
+  .tent.t-long .tpanel:not(.flip) .tpart { font-size: 15pt; } .tent.t-long .tmean { font-size: 9pt; } .tent.t-long .trule, .tent.t-long .tex { font-size: 7pt; line-height: 1.2; }
   .tmean { font-size: 10pt; } .trule, .tex { font-size: 8pt; line-height: 1.25; color: #333; } .tlink { display: none; }
   .tents.six .tmean { font-size: 11pt; } .tents.six .trule, .tents.six .tex { font-size: 9pt; }
   .tset { page-break-before: always; }

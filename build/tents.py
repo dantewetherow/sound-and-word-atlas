@@ -1,6 +1,6 @@
 """Morpheme cards (12 November 2026; renamed from affix tent cards, 24 November 2026): tents.html, for the families'
 extension work, and a set for each word matrix (tents/<base>.html), linked both ways with the matrix on its family page.
-In print they are eight to a page (two across, four down), or six where the teacher's side runs long.
+In print they are eight to a page (two across, four down), all the same size.
 
 A tent card is a half sheet folded along its middle so it stands up. Both sides show the part, so the learners and the
 teacher can read it; the teacher's side also carries what the part means and how it joins. Learners stand a prefix, a
@@ -141,7 +141,9 @@ def size(part):
 def card(kind, part, mean, rule, ex, link=None):
     """One tent: the top panel upside down for when it stands, then the teacher's panel."""
     more = f'<span class="tlink"><a href="{link}">{"the family" if kind == "root" else "more"}</a></span>' if link else ""
-    return (f'<div class="tent t-{kind}" data-l="{size(part)}">'
+    import re
+    long_side = len(re.sub(r"<[^>]+>", "", f"{mean}{rule or ''}{ex}")) > 170
+    return (f'<div class="tent t-{kind}{" t-long" if long_side else ""}" data-l="{size(part)}">'
             f'<div class="tpanel flip"><span class="tpart">{part}</span></div>'
             f'<div class="tpanel"><span class="tpart">{part}</span><span class="tmean">{mean}</span>'
             f'{f"<span class=trule>{rule}</span>" if rule else ""}<span class="tex">{ex}</span>{more}</div></div>')
@@ -157,7 +159,7 @@ def write(OUT, page, header, footer, X):
 <p class="eyebrow t-only">For teachers &middot; Extension</p>
 <h1>Morpheme cards</h1>
 <p class="lead">Cards that stand up on a desk: prefixes, roots, suffixes, and cards for the joins that change something. Stand a prefix, a root and a suffix in a row and read the word. Then keep the affixes and swap the root. The affixes are few and come back again and again; the roots change.</p>
-<p class="board">{pdf_link(OUT, "morpheme-cards.pdf", "")}: eight to a page, or six where the teacher&rsquo;s side runs long. <a href="#swap">Which rows make words</a> is below them, and <a href="#sets">a set for each word matrix</a> after that. Cut along the solid lines, fold each card along the dotted line, and stand it up. Both sides show the part; the side that faces you also says what it means and how it joins.</p>
+<p class="board">{pdf_link(OUT, "morpheme-cards.pdf", "")}: eight to a page, every card the same size with the part in the same large type. <a href="#swap">Which rows make words</a> is below them, and <a href="#sets">a set for each word matrix</a> after that. Cut along the solid lines, fold each card along the dotted line, and stand it up. Both sides show the part; the side that faces you also says what it means and how it joins.</p>
 </div></section>
 {sec("Prefixes", "pre", [card("pre", p, m, r, e) for p, m, r, e in PREFIXES], "Some prefixes change their last letter to match the root they join. The card shows when.")}
 {sec("Roots", "root", [card("root", p, m, None, e, l) for p, m, l, e in ROOTS], "The first ten are the bases of the word families, extension work for intermediate and middle school. The last eight are common roots with no family page yet.")}
@@ -204,10 +206,10 @@ def paged(cards):
 
 
 def six(cards):
-    """Six to a page where any card's teacher side runs long, eight otherwise."""
-    import re
-    longest = max((len(re.sub(r"<[^>]+>", "", c.split('class="tpanel">', 1)[-1])) for c in cards), default=0)
-    return " six" if longest > 190 else ""
+    """Always eight to a page since 18 December 2026 (Dante: yes to the fer set at eight), so every card in every set
+    is the same height and cards from different sets stand level. Before, a set whose teacher's side ran long printed
+    six to a page. A long teacher's side now gets smaller print (long_side)."""
+    return ""
 
 
 def _first(text):
@@ -255,7 +257,7 @@ def write_sets(OUT, page, header, footer, X):
 <p class="eyebrow t-only"><a href="../tents.html">Morpheme cards</a> &middot; {H.escape(label)}</p>
 <h1>Morpheme cards: {H.escape(base)}</h1>
 <p class="lead">The parts of the <a href="{back}">{H.escape(base)} matrix</a> on the {H.escape(label.split(": ")[-1])} page, as cards that stand up. The base comes first, then the prefixes and suffixes found with it. Stand them in a row to build a word from the matrix, then try a path the matrix doesn&rsquo;t list and test it.</p>
-<p class="board">{pdf_link(OUT, f"morpheme-cards-{base}.pdf", "../")}: {"six" if six(uniq) else "eight"} to a page. Cut along the solid lines, fold along the dotted line, and stand each card up.</p>
+<p class="board">{pdf_link(OUT, f"morpheme-cards-{base}.pdf", "../")}: eight to a page. Cut along the solid lines, fold along the dotted line, and stand each card up.</p>
 {mtx}
 </div></section>
 <section class="about tset"><div class="wrap"><h2 class="noprint">{len(uniq)} cards</h2><div class="tents{six(uniq)}">{paged(uniq)}</div></div></section>
