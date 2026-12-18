@@ -119,6 +119,8 @@ def check_page(path):
 
 # Pages whose subject is a flagged word: the word is being studied, so its own flag is dropped there (14 December 2026).
 SUBJECT = {k: r"\bmagic\w*" for k in ("studies/music.html", "/studies.html", "/tools.html", "roots/men.html", "roots/magh.html", "/parts.html", "/sitemap.html")}
+# unlocked is a word on a ladder of the sentence drill, lock + ed then un + lock + ed (18 December 2026)
+SUBJECT.update({"/sentence-drill.html": r"\bunlock\w*"})
 # secret is the subject of the *krei- family (17 December 2026): its own page and the pages that list it
 SUBJECT.update({k: r"\bsecret\w*" for k in ("roots/krei.html", "/derivations.html", "/sitemap.html")})
 

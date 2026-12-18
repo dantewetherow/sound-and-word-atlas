@@ -1802,3 +1802,6 @@ header.site.pinned details.navg .ng-panel { max-height: calc(100dvh - 150px); ov
 .sd-tbl table { border-collapse: collapse; width: 100%; max-width: 980px; font-size: 0.95rem; }
 .sd-tbl th, .sd-tbl td { text-align: left; vertical-align: top; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); }
 .sd-tbl thead th { font-weight: 500; color: var(--soft); }
+.sd-tbl .sd-br td { color: var(--soft); font-style: italic; padding-top: 14px; }
+.sdl .wd-chips { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.sd-drill .wd-step { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
