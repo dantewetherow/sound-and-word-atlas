@@ -493,7 +493,7 @@ def write(OUT, page, header, footer, X):
             ("Fitting together and building", ["ar", "ster", "bheu"]), ("Measuring and increasing", ["med", "aug"]), ("Standing and setting", ["sta", "dhe"]), ("Making and doing", ["dhe", "werg"]),
             ("Being, growing and being born", ["bheu", "gene", "bher"]), ("Wishing and trusting", ["hope"]), ("Being able", ["magh"])]),
         ("Things and qualities", "Roots and bases that name a thing, a person or what something is like.", [
-            ("Marks, shapes and codes", ["sign", "form", "code"]), ("Light", ["leuk", "dei"]), ("People", ["human", "manu"]), ("Chance", ["hap"])]),
+            ("Marks, shapes and codes", ["sign", "form", "code"]), ("Light", ["leuk", "dei"]), ("People", ["human", "manu"]), ("Water", ["akwa"]), ("Chance", ["hap"])]),
         ("Small words", "Roots of the words that point, ask, count and say no.", [
             ("One and together", ["oino", "sem"]), ("Saying no", ["ne"]), ("Pointing and asking", ["to", "kwo"])]),
     ]

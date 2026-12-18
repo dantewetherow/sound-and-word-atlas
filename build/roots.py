@@ -75,6 +75,9 @@ PART_SRC = {
     "con-": "kom",
     "tra-": "tera-2",
     "aque": "akwā-",
+    "aqua": "akwā-",
+    "aqu": "akwā-",
+    "aqui": "akwā-",
     "as-": "ad-",
     "en-": "en",
     "ple": "plek-",
@@ -5325,3 +5328,64 @@ KENT = {
     "extra": [],
 }
 ROOTS = ROOTS + [KENT]
+
+
+# *akw-a-, water. Watkins 2011, akw-a-: 1 (Germanic: ait; island, from Old English ig, ieg, island, "thing on the
+# water"), 2 (Latin aqua, water: aqua, aquarelle, aquarium, aquatic, aqui-, ewer, gouache, aquamarine, aquatint,
+# aquavit, aqueduct, sewer). Made 17 December 2026 (Dante: "family of aqua- aquarium, etc"). Merriam-Webster was read
+# that day for island, aquarium, aquatic, aquifer, sewer and ewer. Aquamarine has no marks yet: the i of marine is
+# said as in machine, which waits for a ruling, so it sits with the other spellings.
+ROOT_PARTS.update({"aqua": "water: Latin <i>aqua</i>", "aqu": "water: Latin <i>aqua</i>", "aqui": "water: Latin <i>aqua</i>"})
+for _k, _v in {"-arium": "a place for: <i>aquarium</i>, <i>planetarium</i>", "-atic": "having to do with: <i>aquatic</i>",
+               "culture": "the growing or raising of something"}.items():
+    PARTS.setdefault(_k, _v)
+AKWA = {
+    "slug": "akwa", "root": "*akw-&amacr;-", "gloss": "water", "kind": "a root family",
+    "h1_s": "*akw-&amacr;- means &lsquo;water&rsquo;",
+    "lead": "*akw-&amacr;- is a reconstructed root meaning water (Watkins 2011). Latin had it as <i>aqua</i>, water, and English built <b>aquarium</b>, <b>aquatic</b> and <b>aqueduct</b> on that. "
+            "Old English had it as <i>&imacr;g</i>, a thing on the water, which is the first part of <i>island</i>.",
+    "watkins": "akw-&amacr;-",
+    "cite": "Forms and meanings in the headings: Watkins 2011, <i>akw-&amacr;-</i>.",
+    "drawn": ("aquatic", "aquatic, marked: aqu + atic"),
+    "sources": [WSRC("akw-&amacr;-"),
+                ("Merriam-Webster, <i>aquatic</i>: Latin <i>aqu&amacr;ticus</i>, from <i>aqua</i>, water, and <i>-&amacr;ticus</i>", "https://www.merriam-webster.com/dictionary/aquatic"),
+                ("Merriam-Webster, <i>aquarium</i>: probably an alteration of <i>aquatic vivarium</i>", "https://www.merriam-webster.com/dictionary/aquarium"),
+                ("Merriam-Webster, <i>aquifer</i>: French <i>aquif&egrave;re</i>, water-bearing, from <i>aqui-</i> and <i>-f&egrave;re</i>, bearing", "https://www.merriam-webster.com/dictionary/aquifer"),
+                ("Merriam-Webster, <i>island</i>: Old English <i>&imacr;gland</i>; the s was added in the 1500s under the influence of <i>isle</i>", "https://www.merriam-webster.com/dictionary/island"),
+                ("Merriam-Webster, <i>sewer</i>: Vulgar Latin <i>exaquare</i>, from Latin <i>ex-</i> and <i>aqua</i>", "https://www.merriam-webster.com/dictionary/sewer"),
+                ("Merriam-Webster, <i>ewer</i>: Latin <i>aquarium</i>, a water source, from <i>aqua</i>", "https://www.merriam-webster.com/dictionary/ewer")],
+    "roads": [("Latin <i>aqua</i>", "water", [("aqua", "aqua, aqu, aque, aqui")])],
+    "clusters": [
+        {"key": "aqua", "label": "aqua", "spells": ["aqua", "aque", "aqui", "aqu"], "head": "water",
+         "road": "Latin <i>aqua</i>, water (Watkins 2011)",
+         "note": "The base is aqua. Before a vowel suffix the last a drops: aqu(a) + atic, aqu(a) + arium. In a compound the a may stay or change to e or i: aquaculture, aqueduct, aquifer. "
+                 "Merriam-Webster gives <i>aquatic</i> as Latin <i>aqua</i> and <i>-&amacr;ticus</i>. It gives <i>aquarium</i> as probably a reshaping of <i>aquatic vivarium</i>. "
+                 "The word sum aqu(a) + arium is our reading of the spelling.",
+         "groups": [[("aqua", ["aqua"], "a light blue-green colour; water, in science and on labels", "aqua"),
+                     ("aquatic", ["aqu(a)", "-atic"], "living in water or done in water", "aqu"),
+                     ("aquatics", ["aqu(a)", "-atic", "-s"], "sports done in water", "aqu"),
+                     ("aquarium", ["aqu(a)", "-arium"], "a tank of water for fish; a building with many such tanks", "aqu"),
+                     ("aquariums", ["aqu(a)", "-arium", "-s"], "more than one aquarium", "aqu")],
+                    [("aquaculture", ["aqua", "culture"], "the raising of fish and water plants for food", "aqua"),
+                     ("aqueduct", ["aque", "duct"], "a channel that leads water", "aque"),
+                     ("aqueducts", ["aque", "duct", "-s"], "more than one aqueduct", "aque"),
+                     ("aquifer", ["aqui", "fer"], "a layer of rock under the ground that holds water", "aqui"),
+                     ("aquifers", ["aqui", "fer", "-s"], "more than one aquifer", "aqui")]]},
+        {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",
+         "road": "Watkins (2011) lists these under the root",
+         "note": "These have no word sum and no marks here. <i>Island</i> is Old English <i>&imacr;gland</i>, and its first part is the root. "
+                 "The s was added in the 1500s by people who linked the word to <i>isle</i>, which comes from Latin <i>insula</i> (Merriam-Webster). "
+                 "<i>Sewer</i> goes back to Latin <i>ex-</i> and <i>aqua</i>: a drain takes water out (Merriam-Webster). "
+                 "<i>Ewer</i> is Latin <i>aquarium</i>, a water source, worn down in French (Merriam-Webster). <i>Aquamarine</i> is aqua and marine, sea water.",
+         "groups": [[("island", None, "land with water all around it", ""), ("sewer", None, "a pipe under the ground that carries waste water away", ""),
+                     ("ewer", None, "a large jug for water", ""), ("aquamarine", None, "a blue-green gem; its colour", "")]]},
+    ], "parts": PARTS, "root_parts": ROOT_PARTS,
+    "students": ["aqua", "aquatic", "aquarium", "aqueduct"],
+    "s_lead": "These words come from an old root that means <i>water</i>.",
+    "s_pair": [("aquatic", "Living in water."), ("aquarium", "A tank of water for fish.")],
+    "s_paras": ["<b>aqu + atic</b>: to do with water.", "<b>aqu + arium</b>: a place for water.", "<b>aque + duct</b>: a channel that leads water."],
+    "uc": "made 17 December 2026 from Watkins 2011, <i>akw-&amacr;-</i>, and Merriam-Webster.",
+    "label": "Root family: *akw-&amacr;-", "desc": "A family of water: the root *akw-a-, water, and aqua, aquatic, aquarium, aquaculture, aqueduct and aquifer, with island, sewer and ewer.",
+    "extra": [],
+}
+ROOTS = ROOTS + [AKWA]
