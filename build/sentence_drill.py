@@ -529,6 +529,10 @@ CSS = """
 .sd-tbl th, .sd-tbl td { text-align: left; vertical-align: top; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); }
 .sd-tbl thead th { font-weight: 500; color: var(--soft); }
 .sd-card { gap: 2vh; }
+/* the Rungs toggle has six choices: it takes the whole row, each button as wide as its label, and wraps on a phone (18 December 2026) */
+.sdl .wd-set { grid-template-columns: minmax(0, 1fr); }
+.sdl .wd-set .seg { flex-wrap: wrap; width: fit-content; max-width: 100%; }
+.sdl .wd-set .seg button { flex: 1 1 auto; white-space: nowrap; padding: 8px 16px; }
 .sd-drill { grid-template-columns: minmax(0, 1fr); }
 .sd-drill .wd-step { flex: 1 1 0; }
 .sd-drill .tm-count { white-space: nowrap; }

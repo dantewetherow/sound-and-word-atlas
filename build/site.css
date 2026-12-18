@@ -1811,3 +1811,7 @@ header.site.pinned details.navg .ng-panel { max-height: calc(100dvh - 150px); ov
 .sd-drill .wd-step { flex: 1 1 0; }
 .sd-drill .tm-count { white-space: nowrap; }
 @media (max-width: 560px) { .sd-drill .wd-rate { gap: 6px; padding-inline: 8px; } .sd-drill .wd-rate button { min-width: 0; flex: 1 1 0; padding: 12px 6px; } .sd-drill .wd-rate kbd { display: none; } }
+/* the Rungs toggle has six choices: it takes the whole row, each button as wide as its label, and wraps on a phone (18 December 2026) */
+.sdl .wd-set { grid-template-columns: minmax(0, 1fr); }
+.sdl .wd-set .seg { flex-wrap: wrap; width: fit-content; max-width: 100%; }
+.sdl .wd-set .seg button { flex: 1 1 auto; white-space: nowrap; padding: 8px 16px; }
