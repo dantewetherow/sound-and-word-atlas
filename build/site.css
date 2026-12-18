@@ -874,14 +874,13 @@ header.site.pinned details.allpages .ap-panel { max-height: calc(100dvh - 150px)
   .tpanel { place-content: center; text-align: center; padding: 0.06in 0.18in; gap: 2px; overflow: hidden; }
   .tpanel.flip { display: grid; transform: rotate(180deg); border-bottom: 1.5px dotted #888; }
   .tent .tpart { color: #000; line-height: 1; }
-  .tent .tpanel.flip .tpart { font-size: 46pt; }
-  .tent[data-l="m"] .tpanel.flip .tpart { font-size: 40pt; }
-  .tent[data-l="l"] .tpanel.flip .tpart { font-size: 30pt; }
-  .tent[data-l="xl"] .tpanel.flip .tpart { font-size: 22pt; }
+  /* one size for the big side of every prefix, root and suffix card, in every set, so cards stood in a row line up
+     (18 December 2026). The longest part is seven letters and fits. Only the two long join cards are smaller. */
+  .tent .tpanel.flip .tpart { font-size: 46pt; white-space: nowrap; }
+  .tent.t-proc[data-l="l"] .tpanel.flip .tpart { font-size: 30pt; }
+  .tent.t-proc[data-l="xl"] .tpanel.flip .tpart { font-size: 22pt; }
   .tent .tpanel:not(.flip) .tpart { font-size: 20pt; }
   .tmean { font-size: 10pt; } .trule, .tex { font-size: 8pt; line-height: 1.25; color: #333; } .tlink { display: none; }
-  .tents.six .tpanel.flip .tpart { font-size: 56pt; } .tents.six .tent[data-l="l"] .tpanel.flip .tpart { font-size: 38pt; }
-  .tents.six .tent[data-l="xl"] .tpanel.flip .tpart { font-size: 26pt; }
   .tents.six .tmean { font-size: 11pt; } .tents.six .trule, .tents.six .tex { font-size: 9pt; }
   .tset { page-break-before: always; }
   .tents-page .hero + .tset { page-break-before: auto; }
