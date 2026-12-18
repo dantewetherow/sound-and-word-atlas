@@ -1780,3 +1780,17 @@ header.site.pinned details.navg .ng-panel { max-height: calc(100dvh - 150px); ov
   header.site.pinned details.navg .ng-panel { max-height: none; overflow: visible; }
   nav.doors .ng-panel a { white-space: normal; }
 }
+
+/* pulling another part's flow into a flow (17 December 2026) */
+.mpull-bar { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: baseline; font-size: 0.9rem; color: var(--soft); margin: 8px 0 0; }
+.mpull-bar[hidden] { display: none; }
+.mpull { font: inherit; border: 1px solid var(--ink); border-radius: 999px; padding: 2px 11px; background: transparent; color: var(--ink); cursor: pointer; }
+.mpull:hover { background: var(--card); }
+.mpull small { color: var(--soft); }
+.mtx.mfs .mpull-bar { display: none; }
+.mpulls { margin: 14px 0 0 14px; padding-left: 14px; border-left: 2px solid var(--line); }
+.mpulled { margin: 0 0 18px; }
+.mpulled-h { margin: 0 0 8px; color: var(--soft); font-size: 0.95rem; }
+.mpulled-h b { color: var(--ink); font-size: 1.1rem; }
+.mpulled-x { font: inherit; font-size: 0.85rem; margin-left: 8px; border: 1px solid var(--line); border-radius: 999px; padding: 1px 10px; background: transparent; color: var(--ink); cursor: pointer; }
+.mpulled .mflow { overflow-x: auto; }

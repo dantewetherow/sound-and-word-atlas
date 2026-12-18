@@ -571,10 +571,42 @@ JS = """<script>(() => {
     if (d) { const m = d.closest('.mtx'), r = m.dataset.dir !== 'rtl'; m.dataset.dir = r ? 'rtl' : 'ltr'; d.setAttribute('aria-pressed', r);
       drawFlow(m); gloss(m, state(m)); }
   });
+  // Pulling in (17 December 2026, Dante): with a path chosen, each part on it other than the flow's own centre can
+  // draw in its own flow, every word here that has that part, under this one. Those flows are files in flows/,
+  // fetched when asked for. A pulled-in flow is a flow like any other, so a part chosen in it can pull in another.
+  let pullIdx = null;
+  const pidOf = p => 'p-' + (p.endsWith('-') ? 'pre-' : p.startsWith('-') ? 'suf-' : '') + p.replace(/^-|-$/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  async function pullBar(m, path) {
+    let bar = m.querySelector(':scope > .mpull-bar');
+    if (!bar) { bar = document.createElement('p'); bar.className = 'mpull-bar'; const l = m.querySelector(':scope > .mlist'); if (!l) return; l.after(bar); }
+    const base = m.dataset.base, own = pidOf(base), wanted = path.join('|');
+    bar.dataset.for = wanted; bar.hidden = true;
+    if (path.length < 2) return;
+    if (pullIdx === null) { try { const r = await fetch(up + 'flows/index.json'); pullIdx = r.ok ? await r.json() : {}; } catch (e) { pullIdx = {}; } }
+    if (bar.dataset.for !== wanted) return;
+    const ps = path.filter(p => p !== base).map(p => [p, pidOf(p)]).filter(([p, id]) => pullIdx[id] && id.replace(/^p-(pre-|suf-)/, 'p-') !== own);
+    if (!ps.length) return;
+    bar.innerHTML = '<span>Pull in every word with:</span> ' + ps.map(([p, id]) => '<button type="button" class="mpull" data-pid="' + id + '">' + lab(m, p) + ' <small>' + pullIdx[id] + '</small></button>').join(' ');
+    bar.hidden = false;
+  }
+  document.addEventListener('click', async e => {
+    const x = e.target.closest('.mpulled-x'); if (x) { x.closest('.mpulled').remove(); return; }
+    const b = e.target.closest('.mpull'); if (!b) return;
+    const m = b.closest('.mtx'), id = b.dataset.pid;
+    let host = m.nextElementSibling; if (!host || !host.classList.contains('mpulls')) { host = document.createElement('div'); host.className = 'mpulls'; m.after(host); }
+    const had = host.querySelector(':scope > .mpulled[data-pid="' + id + '"]'); if (had) { had.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
+    let d = null; try { const r = await fetch(up + 'flows/' + id + '.json'); d = r.ok ? await r.json() : null; } catch (err) {}
+    if (!d) return;
+    const box = document.createElement('div'); box.className = 'mpulled'; box.dataset.pid = id;
+    box.innerHTML = '<p class="mpulled-h"><b></b>: every word here that has it, ' + d.n + ' words <button type="button" class="mpulled-x">Remove</button></p>' + d.h;
+    box.querySelector('.mpulled-h b').textContent = d.k;
+    host.prepend(box); box.querySelectorAll('.mtx').forEach(reset);
+    box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  });
   function say(m) {
     const words = JSON.parse(m.querySelector('.mdata').textContent), path = state(m), out = m.querySelector('.mpath');
     m.querySelectorAll('.mw').forEach(b => b.classList.toggle('on', b.dataset.path === path.join('|')));
-    drawFlow(m); gloss(m, path);
+    drawFlow(m); gloss(m, path); pullBar(m, path);
     if (path.length === 1) { assemble(m, path, words[path[0]] || null); out.textContent = 'Tap the parts to build a path. Any place can be skipped.'; return; }
     const w = words[path.join('|')];
     const defs = JSON.parse((m.querySelector('.mdef') || {}).textContent || '{}');

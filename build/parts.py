@@ -376,6 +376,7 @@ def write(OUT, door_page, X):
     words, means, root_means = collect(X)
     root_spells = {s for R in roots.ROOTS for c in R.get("clusters", []) for s in c["spells"]} | {"hap"}
     index, joined, where, flows = {}, {j[0]: [] for j in JOINS}, {}, {}
+    pulls = {}        # pid -> (the part, how many words, its whole flow): what another flow pulls in (17 December 2026)
     for w, d in words.items():
         for pos, p in enumerate(d["parts"]):
             k, _ = split_part(p)
@@ -482,6 +483,11 @@ def write(OUT, door_page, X):
             sums_k, note = [(w, words[w]["parts"]) for w, _ in ws], ""
             if e["kind"] in ("pre", "suf"): sums_k, note = plain_few(k, sums_k)
             m = matrix.build(bare(k) if e["kind"] in ("pre", "suf") else k, sums_k, label=k)
+            # (17 December 2026, Dante) a part chosen in any flow can pull in every word that has it. That flow is drawn
+            # whole here, with no trimming to the plainest words, and saved as a file a page fetches when it is asked for.
+            if n >= 2:
+                whole = m if e["kind"] not in ("pre", "suf") else matrix.build(bare(k), [(w, words[w]["parts"]) for w, _ in ws], label=k)
+                if whole: pulls[pid(k)] = (k, n, re.sub(r'<p class="mcards">.*?</p>', "", whole))
             # (3 December 2026, Dante) the flow is the centrepiece: an opened entry shows it at once, and the parts with
             # the most words are also set out at the top of the page (flows, below)
             if m:
@@ -544,6 +550,12 @@ def write(OUT, door_page, X):
                        f'roots/{R["slug"]}.html'))
     ftiles.append(("note", 3, '<b>note</b><span>note, notate, notation</span>', "explorations.html#note-family"))
     fams = "".join(f'<a class="dtile" href="{u}" data-k="{k}" data-n="{n}">{inner}</a>' for k, n, inner, u in sorted(ftiles))
+    import json as _json
+    (OUT / "flows").mkdir(exist_ok=True)
+    for _p, (_k, _n, _h) in pulls.items():
+        (OUT / "flows" / f"{_p}.json").write_text(_json.dumps({"k": _k, "n": _n, "h": _h}, ensure_ascii=False), encoding="utf-8")
+    (OUT / "flows" / "index.json").write_text(_json.dumps({_p: _n for _p, (_k, _n, _h) in pulls.items()}, separators=(",", ":")), encoding="utf-8")
+    print(f"wrote flows/ | {len(pulls)} parts whose words another flow can pull in")
     # Word flows at the top of the dictionary: the roots and bases with the most words, one flow on show at a time.
     for k in ("-s", "-es", "-ed", "-ing"): flows.pop(k, None)        # the endings every word takes: their flows are in their entries
     first = max((k for k in flows if flows[k][2] in ("root", "base")), key=lambda k: flows[k][0]) if flows else None
