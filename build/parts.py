@@ -26,6 +26,7 @@ VOWELS = set("aeiouy")
 # English affixes the families' glossary (roots.PARTS) doesn't have, in our own words. One gloss per part (20 November
 # 2026): a part the families gloss is glossed there and only there; gloss_check.py stops the build if one turns up here too.
 MEANS = {
+    "par": "make ready", "cure": "care", "cret": "sifted, set apart", "clude": "close, shut", "greg": "a herd, a flock", "cede": "go",
     "-ula": "a small one: <i>formula</i>", "-cule": "a small one: <i>molecule</i>", "caps": "a box", "gran": "a grain", "mole": "a mass",
     "globe": "a ball, a round thing", "node": "a knot; a point where lines meet",
     "un-": "not, or the reverse of an action", "be-": "by, about, around: Old English <i>be-</i>", "a-": "on, in, as in <i>asleep</i>: Old English <i>an</i>, on; or not, as in <i>agnostic</i>: Greek <i>a-</i>",
@@ -100,10 +101,25 @@ FAMILY_LESSONS = [
 # Sums the seams can't give, or give wrongly: word -> parts as the sum writes them ("(e)" a dropped letter).
 LESSONS["-ula"] = LESSONS["-ule"]
 
+# (17 December 2026, Dante: "se- family") The prefix, as an entry here, like -ule. Watkins 1985, s(w)e-, 6b, was read
+# that day, and Merriam-Webster for separate, seclude, segregate, secret and secede.
+LESSONS["se-"] = ("se- means apart", [
+    "Latin <i>s&emacr;-</i> meant apart, on one&rsquo;s own. Watkins (1985) lists it under *s(w)e-, the root of <i>self</i>. "
+    "He gives <i>select</i>, <i>separate</i>, <i>secret</i>, <i>secure</i>, <i>seclude</i>, <i>segregate</i> and <i>secede</i> as words built with it.",
+    "Merriam-Webster gives each as se- and a Latin base. To <a href=\"https://www.merriam-webster.com/dictionary/separate\"><i>separate</i></a> is to make ready apart, and to <a href=\"https://www.merriam-webster.com/dictionary/seclude\"><i>seclude</i></a> is to close apart. "
+    "To <a href=\"https://www.merriam-webster.com/dictionary/segregate\"><i>segregate</i></a> is to set apart from the herd, and to <a href=\"https://www.merriam-webster.com/dictionary/secede\"><i>secede</i></a> is to go apart. "
+    "A <a href=\"https://www.merriam-webster.com/dictionary/secret\"><i>secret</i></a> is a thing sifted apart from the rest.",
+    "The bases are bound: par, clude, greg, cede and cret don&rsquo;t stand alone as words. Each one turns up after other prefixes: prepare, include, congregate, recede.",
+])
+
 SUMS = {
     "being": ["be", "-ing"], "into": ["in", "to"], "today": ["to", "day"], "myself": ["my", "self"],
     "notate": ["not(e)", "-ate"], "notation": ["not(e)", "-at(e)", "-ion"], "legomorphic": ["leg", "-o", "morph", "-ic"],
     "music": ["mus(e)", "-ic"], "basic": ["bas(e)", "-ic"],
+    # se-, apart (17 December 2026)
+    "separate": ["se-", "par", "-ate"], "separation": ["se-", "par", "-at(e)", "-ion"], "secure": ["se-", "cure"], "security": ["se-", "cur(e)", "-ity"],
+    "insecure": ["in-", "se-", "cure"], "secret": ["se-", "cret"], "secretly": ["se-", "cret", "-ly"], "seclude": ["se-", "clude"],
+    "secluded": ["se-", "clud(e)", "-ed"], "segregate": ["se-", "greg", "-ate"], "segregation": ["se-", "greg", "-at(e)", "-ion"], "secede": ["se-", "cede"],
     # the suffix that names a small one (17 December 2026): -ule, -ula, and u-l before -ar and -ate
     "formula": ["form", "-ula"], "formulas": ["form", "-ula", "-s"], "formulate": ["form", "-ul(a)", "-ate"], "formulation": ["form", "-ul(a)", "-at(e)", "-ion"],
     "capsule": ["caps", "-ule"], "granule": ["gran", "-ule"], "granular": ["gran", "-ul(e)", "-ar"],

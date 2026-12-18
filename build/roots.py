@@ -82,6 +82,7 @@ PART_SRC = {
     "en-": "en",
     "ple": "plek-",
     "plic": "plek-",
+    "se-": "s(w)e-",
     "work": "werg-",
     "place": "plat-",
     "plate": "plat-",
