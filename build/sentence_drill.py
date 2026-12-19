@@ -342,7 +342,7 @@ def write(door_page, X):
     import seed_dog_man as SD
     sbad = SD.check()
     assert not sbad, "sentence drill, the dog and the man: " + "; ".join(sbad[:12])
-    G = [{"n": n, "t": title, "c": [{"k": c["k"], "s": list(c["s"]) if isinstance(c["s"], tuple) else c["s"], "n": c["n"]} for c in cards]}
+    G = [{"n": n, "t": title, "c": [dict({"k": c["k"], "s": list(c["s"]) if isinstance(c["s"], tuple) else c["s"], "n": c["n"]}, **({"sum": c["sum"], "of": c["of"]} if c["k"] == "w" else {})) for c in cards]}
          for n, (title, _, cards) in enumerate(SD.PASSES, 1)]
     gcnt = SD.counts()
     gchips = "".join(f'<button type="button" class="wd-chip" data-g="{n}" aria-pressed="false" title="{html.escape(d)}"><b>{n}</b><span>{html.escape(title)}</span></button>'
@@ -402,7 +402,7 @@ def write(door_page, X):
 </div>
 <div class="wd-go-row"><button type="button" class="tm-go sdg-go">Drill</button><span class="sdg-n" aria-live="polite"></span></div>
 <p class="sub t-only">There are {len(SD.PASSES)} passes, in order from the easiest sentences to the hardest. Pick one pass or several. A learner who is still decoding <i>dog</i> and <i>man</i> can stay in the first passes and come round them again. The later passes are there for the teacher to read aloud, trace and talk about. The learner takes over more of the reading on each visit.</p>
-<p class="sub t-only">A new word shows the letters that spell its sounds, or its parts, over the word in its marks. A question sits over its answer. A <i>Talk</i> card asks about the meaning. A <i>Copy</i> card gives a sentence and its other form to copy. The <i>Write</i> card after it asks for one like it with a new actor. <i>Again</i> brings a card back later in the run.</p>
+<p class="sub t-only">A new word comes up as its marks alone. Tap, or press Space, and the letters come in one sound at a time. A silent <i>e</i> comes in with the vowel it makes long. A word built from parts has its word sum in grey above. A squeezed word shows the two words it is made from, then itself. A question sits over its answer. A <i>Talk</i> card asks about the meaning. A <i>Copy</i> card gives a sentence and its other form to copy. The <i>Write</i> card after it asks for one like it with a new actor. <i>Again</i> brings a card back later in the run.</p>
 </div></section>
 <section class="about sd" aria-labelledby="sd-h"><div class="wrap">
 <h2 id="sd-h">Levels</h2>
@@ -525,25 +525,52 @@ JS = """<script>(() => {
     if (opt.order === 'mix') for (let k = out.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [out[k], out[j]] = [out[j], out[k]]; }
     return out;
   }
-  // a new word's marks: its Word walk file, fetched once (19 December 2026, Dante: "When we sound out, let's use the legomorphic coding")
-  const wcache = {}; let drawn = 0;
-  const mark = w => wcache[w] || (wcache[w] = fetch('walk/w-' + w.toLowerCase().replace(/[\u2019']/g, '_').replace(/[^a-z0-9_]+/g, '-').replace(/^-|-$/g, '') + '.json')
-    .then(r => r.ok ? r.json() : null).then(r => { const f = r && r.forms && r.forms[0]; return f ? '<svg viewBox="0 0 ' + f.W + ' ' + f.H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc(w) + ', marked">' + f.svg + '</svg>' : null; })
-    .catch(() => { delete wcache[w]; return null; }));
+  // A new word in its marks, from its Word walk file (19 December 2026, Dante: "let the legomorphic notation carry
+  // it ... maybe all the dots and swoops and vaults are there first, and then the first letter"). The marks show at
+  // once and the letters come in one sound at a time, on a tap, Space or the right arrow. A silent e that sends a
+  // vault comes in with the vowel it makes long. A squeezed word shows the words it is made from, then itself.
+  const wcache = {}; let drawn = 0, more = null;
+  const form = w => wcache[w] || (wcache[w] = fetch('walk/w-' + w.toLowerCase().replace(/[\u2019']/g, '_').replace(/[^a-z0-9_]+/g, '-').replace(/^-|-$/g, '') + '.json')
+    .then(r => r.ok ? r.json() : null).then(r => r && r.forms && r.forms[0] || null).catch(() => { delete wcache[w]; return null; }));
+  const svgOf = (f, w) => '<svg viewBox="0 0 ' + f.W + ' ' + f.H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc(w) + ', marked">' + f.svg + '</svg>';
+  function sounds(f, n) {                    // the letters of each sound, by their place in the word
+    const d = (f.try && f.try.d) || [], g = d.map(([a, z]) => { const o = []; for (let k = a; k <= z; k++) o.push(k); return o; }), at = k => g.findIndex(x => x.includes(k));
+    ((f.try && f.try.v) || []).forEach(([e, v]) => { if (at(e) < 0 && at(v) >= 0) g[at(v)].push(e); });
+    for (let k = 0; k < n; k++) if (at(k) < 0) { let j = k - 1; while (j >= 0 && at(j) < 0) j--; (g[j >= 0 ? at(j) : 0] || (g[0] = [])).push(k); }
+    return g.filter(x => x.length);
+  }
+  async function word(it, gen) {
+    const box = card.querySelector('.sd-w'), w = it.s[1], plain = () => { box.textContent = w; box.classList.add('sd-plain'); };
+    const [f, ...of] = await Promise.all([form(w)].concat((it.of || []).map(form)));
+    if (gen !== drawn) return;
+    if (!f) return plain();
+    const whole = () => { box.innerHTML = svgOf(f, w); box.classList.remove('sd-pair'); };
+    if (it.of && of.every(Boolean)) {         // the words it is squeezed from, then the squeezed word
+      box.classList.add('sd-pair'); box.innerHTML = of.map((x, k) => svgOf(x, it.of[k])).join('');
+      more = () => { whole(); box.classList.remove('in'); void box.offsetWidth; box.classList.add('in'); more = null; };
+      return;
+    }
+    whole();
+    const ts = [...box.querySelectorAll('g.nz5 > text')], g = sounds(f, ts.length); let k = 0;
+    if (g.length < 2) return;
+    ts.forEach(x => x.classList.add('sd-hid'));
+    more = () => { g[k].forEach(j => ts[j] && ts[j].classList.remove('sd-hid')); if (++k >= g.length) more = null; };
+  }
   function draw() {
-    const it = deck[i];
+    const it = deck[i], gen = ++drawn; more = null;
     dr.querySelector('.tm-count').textContent = (i + 1) + ' of ' + deck.length;
     dr.querySelector('.wd-step').textContent = opt.labels === 'on' ? it.h : (it.b || it.h);
     dr.querySelector('.tm-prog i').style.width = (100 * i / deck.length) + '%';
-    const lines = Array.isArray(it.s) ? it.s : [it.s], gen = ++drawn;
-    card.innerHTML = (it.tag ? '<p class="sd-tag">' + it.tag + '</p>' : '') + lines.map((x, k) => '<p class="sd-s' + (it.w && !k ? ' sd-u' : it.w ? ' sd-w' : it.tag && !it.two ? ' sd-t' : k && !it.two ? ' sd-a' : '') + '">' + esc(x) + '</p>').join('');
-    if (it.w) mark(it.s[1]).then(svg => { if (svg && gen === drawn) card.querySelector('.sd-w').innerHTML = svg; });       // the new word in its marks, from its Word walk
+    const lines = Array.isArray(it.s) ? it.s : [it.s];
+    card.innerHTML = it.w ? (it.sum ? '<p class="sd-s sd-u">' + esc(it.sum) + '</p>' : '') + '<div class="sd-s sd-w"></div>'
+      : (it.tag ? '<p class="sd-tag">' + it.tag + '</p>' : '') + lines.map((x, k) => '<p class="sd-s' + (it.tag && !it.two ? ' sd-t' : k && !it.two ? ' sd-a' : '') + '">' + esc(x) + '</p>').join('');
+    if (it.w) word(it, gen);
     card.classList.remove('in'); void card.offsetWidth; card.classList.add('in');
   }
   function next() { if (!end.hidden) return; if (!deck[i].again) words += txt(deck[i].s).split(/\\s+/).length; if (i + 1 >= deck.length) return finish(); i++; draw(); }
   function rate(r) {
     if (!end.hidden) return; const it = deck[i];
-    const key = it.h + ' | ' + txt(it.s); marks[key] = { r, g: it.g, o: it.o, h: it.h, b: it.b, s: it.s, tag: it.tag, w: it.w, two: it.two }; mem[key] = marks[key]; keep();
+    const key = it.h + ' | ' + txt(it.s); marks[key] = { r, g: it.g, o: it.o, h: it.h, b: it.b, s: it.s, tag: it.tag, w: it.w, two: it.two, sum: it.sum, of: it.of }; mem[key] = marks[key]; keep();
     if (r !== 'g') deck.splice(Math.min(deck.length, i + (r === 'r' ? 4 : 9)), 0, Object.assign({}, it, { again: true }));
     next();
   }
@@ -599,7 +626,7 @@ JS = """<script>(() => {
     const out = [], ls = gchosen();
     G.forEach(p => { if (!ls.includes(p.n)) return;
       p.c.forEach((c, j) => { if (opt.cards !== 'all' && opt.cards !== GK[c.k]) return;
-        out.push({ lad: true, g: 'Pass ' + p.n, o: 50000 + p.n * 100 + j, h: 'Pass ' + p.n + ' \u00b7 ' + p.t + ' \u00b7 ' + c.n, b: 'Pass ' + p.n + ' \u00b7 ' + p.t, s: c.s, tag: GT[c.k], w: c.k === 'w', two: c.k === 'c' }); }); });
+        out.push({ lad: true, g: 'Pass ' + p.n, o: 50000 + p.n * 100 + j, h: 'Pass ' + p.n + ' \u00b7 ' + p.t + ' \u00b7 ' + c.n, b: 'Pass ' + p.n + ' \u00b7 ' + p.t, s: c.s, tag: GT[c.k], w: c.k === 'w', two: c.k === 'c', sum: c.sum, of: c.of }); }); });
     return out;
   }
   const gcount = () => { const n = grown().length; gp.querySelector('.sdg-n').textContent = n ? n + ' cards' : 'Choose a pass'; };
@@ -610,20 +637,20 @@ JS = """<script>(() => {
   gchips.forEach(c => c.addEventListener('click', () => { c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') !== 'true'); put('passes', gchosen().join(',')); gcount(); }));
   const gsaved = get('passes', '1,2').split(',').filter(Boolean).map(Number); gchips.forEach(c => c.setAttribute('aria-pressed', gsaved.includes(+c.dataset.g))); gcount();
   gp.querySelector('.sdg-go').addEventListener('click', e => { from = e.currentTarget; last = grown; start(grown()); });
-  page.querySelector('.wd-tgo').addEventListener('click', () => start(Object.values(mem).filter(x => x.r !== 'g').sort((a, b) => a.o - b.o).map(x => ({ g: x.g, o: x.o, h: x.h, b: x.b, s: x.s, tag: x.tag, w: x.w, two: x.two }))));
+  page.querySelector('.wd-tgo').addEventListener('click', () => start(Object.values(mem).filter(x => x.r !== 'g').sort((a, b) => a.o - b.o).map(x => ({ g: x.g, o: x.o, h: x.h, b: x.b, s: x.s, tag: x.tag, w: x.w, two: x.two, sum: x.sum, of: x.of }))));
   page.querySelector('.wd-tclear').addEventListener('click', () => { mem = {}; keep(); });
   tab();
   dr.querySelector('.wd-rate').addEventListener('click', e => { const b = e.target.closest('[data-rate]'); if (b) { e.stopPropagation(); rate(b.dataset.rate); } });
   dr.querySelector('.tm-close').addEventListener('click', e => { e.stopPropagation(); stop(); });
   dr.querySelector('.tm-done').addEventListener('click', e => { e.stopPropagation(); stop(); });
   dr.querySelector('.tm-again').addEventListener('click', e => { e.stopPropagation(); start(last ? last() : undefined); });
-  dr.addEventListener('click', e => { if (e.target.closest('button')) return; if (beat) { paused = !paused; dr.classList.toggle('paused', paused); } else next(); });
+  dr.addEventListener('click', e => { if (e.target.closest('button')) return; if (more) more(); else if (beat) { paused = !paused; dr.classList.toggle('paused', paused); } else next(); });
   document.addEventListener('keydown', e => {
     if (dr.hidden) return;
     if (e.key === 'Escape') { stop(); return; }
     if (!end.hidden) return;
     if (e.key === '1') rate('r'); else if (e.key === '2') rate('y'); else if (e.key === '3') rate('g');
-    else if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') { e.preventDefault(); next(); }
+    else if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (more) more(); else next(); }
     else if (e.key === 'ArrowLeft') back();
   });
 })();</script>"""
@@ -646,7 +673,15 @@ CSS = """
 .sdg .wd-chips { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
 .sd-gtbl th[scope="row"] { white-space: nowrap; font-weight: 400; color: var(--soft); }
 .sd-card .sd-u { color: var(--soft); letter-spacing: .04em; }
+.sd-card .sd-w { min-height: min(30vh, 42vw); }
 .sd-card .sd-w svg { display: block; margin: 0 auto; height: min(30vh, 42vw); width: auto; max-width: 90vw; }
+.sd-card .sd-w g.nz5 > text { transition: opacity .3s ease; }
+.sd-card .sd-w text.sd-hid { opacity: 0; }
+.sd-card .sd-w.sd-pair { display: flex; justify-content: center; align-items: center; gap: 3vw; flex-wrap: wrap; }
+.sd-card .sd-w.sd-pair svg { height: min(24vh, 30vw); max-width: 44vw; margin: 0; }
+.sd-card .sd-w.in { animation: sdw .35s ease; }
+@keyframes sdw { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .sd-card .sd-w g.nz5 > text { transition: none; } .sd-card .sd-w.in { animation: none; } }
 .sd-card .sd-t { font-size: clamp(1.5rem, min(4.2vw, 8vh), 3.6rem); }
 .sd-card .sd-tag { margin: 0; font: 600 clamp(.9rem, 1.6vw, 1.3rem)/1 var(--ui, var(--body)); letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }
 .sdl .wd-set { grid-template-columns: minmax(0, 1fr); }

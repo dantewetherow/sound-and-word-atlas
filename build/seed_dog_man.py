@@ -28,7 +28,13 @@ import re
 # kinds of card: "w" a new word (its spelling units or its word sum over the word), "s" a sentence, "q" a question
 # over its answer, "t" something to talk about, "c" a sentence and its other form to copy, "r" the prompt to write one like it
 # (19 December 2026, Dante: "give the model and its alternation and prompt copy, then write your own with a new actor")
-W = lambda units, word, note="": {"k": "w", "s": (units, word), "n": note or "a new word"}
+# A new word's card shows the word in its Legomorphic marks, and the letters come in one sound at a time. The first
+# value is the word's split, kept for the teacher's table. Where it is a word sum (it has a +) the card shows it in
+# grey above the marks. For a squeezed word, `of` names the words it is made from: the card shows those in their
+# marks first, then the squeezed word (19 December 2026, Dante: "let the legomorphic notation carry it", "show all of
+# the different words that are being contracted").
+def W(units, word, note="", of=None):
+    return {"k": "w", "s": (units, word), "n": note or "a new word", "sum": units if "+" in units else None, "of": of}
 S = lambda text, note, star=False: {"k": "s", "s": text, "n": note, "star": star}
 Q = lambda q, a, note, star=False: {"k": "q", "s": (q, a), "n": note, "star": star}
 T = lambda text: {"k": "t", "s": text, "n": "talk about it"}
@@ -165,25 +171,25 @@ PASSES = [
         S("I ran with the dog. The dog ran with me.", "me after with"), S("We ran with them. They ran with us.", "us after with"),
         T("Who is he? Who are they? Are you happy today?"), C("The man ran with the dog.", "He ran with it."), OWN]),
     ("Squeezed words", "Two words written as one. The apostrophe stands where letters were left out.", [
-        W("did + n't", "didn't"),
+        W("did + not", "didn't", of=["did", "not"]),
         S("The dog did not run. The dog didn't run.", "did and not, squeezed"),
-        W("can + 't", "can't"),
+        W("can + not", "can't", of=["can", "not"]),
         S("The man cannot run. The man can't run.", "cannot, squeezed"),
-        W("will not", "won't", "will and not, squeezed: the vowel changes"),
+        W("will + not", "won't", "will and not, squeezed: the vowel changes", of=["will", "not"]),
         S("The dog will not run. The dog won't run.", "will not, squeezed"),
-        W("is + n't", "isn't"), W("are + n't", "aren't"),
+        W("is + not", "isn't", of=["is", "not"]), W("are + not", "aren't", of=["are", "not"]),
         S("The man isn't running.", "is not"), S("The dog and the man aren't running.", "are not"),
-        W("was + n't", "wasn't"), W("were + n't", "weren't"),
+        W("was + not", "wasn't", of=["was", "not"]), W("were + not", "weren't", of=["were", "not"]),
         S("The dog wasn't happy.", "was not"), S("They weren't happy.", "were not"),
-        W("could + n't", "couldn't"), W("should + n't", "shouldn't"), W("would + n't", "wouldn't"),
+        W("could + not", "couldn't", of=["could", "not"]), W("should + not", "shouldn't", of=["should", "not"]), W("would + not", "wouldn't", of=["would", "not"]),
         S("The man couldn't run.", "could not"), S("The dog shouldn't run.", "should not"), S("The man wouldn't run.", "would not"),
-        W("it is", "it's"),
+        W("it + is", "it's", of=["it", "is"]),
         S("It is happy. It's happy.", "it and is, squeezed"),
-        W("he is", "he's"),
+        W("he + is", "he's", of=["he", "is"]),
         S("He is running. He's running.", "he and is"),
-        W("they are", "they're"),
+        W("they + are", "they're", of=["they", "are"]),
         S("They are running. They're running.", "they and are"),
-        W("I am", "I'm"), W("we are", "we're"), W("you are", "you're"),
+        W("I + am", "I'm", of=["I", "am"]), W("we + are", "we're", of=["we", "are"]), W("you + are", "you're", of=["you", "are"]),
         S("I am happy. I'm happy.", "I and am"), S("We're happy. You're happy.", "we and are, you and are"),
         Q("Didn't the dog run?", "Yes, the dog did run.", "a question with not in it"),
         Q("Isn't the man happy?", "Yes, he is happy.", "with is"),
