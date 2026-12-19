@@ -1823,5 +1823,6 @@ header.site.pinned details.navg .ng-panel { max-height: calc(100dvh - 150px); ov
 .sdg .wd-chips { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
 .sd-gtbl th[scope="row"] { white-space: nowrap; font-weight: 400; color: var(--soft); }
 .sd-card .sd-u { color: var(--soft); letter-spacing: .04em; }
+.sd-card .sd-w svg { display: block; margin: 0 auto; height: min(30vh, 42vw); width: auto; max-width: 90vw; }
 .sd-card .sd-t { font-size: clamp(1.5rem, min(4.2vw, 8vh), 3.6rem); }
 .sd-card .sd-tag { margin: 0; font: 600 clamp(.9rem, 1.6vw, 1.3rem)/1 var(--ui, var(--body)); letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }

@@ -348,10 +348,10 @@ def write(door_page, X):
     gchips = "".join(f'<button type="button" class="wd-chip" data-g="{n}" aria-pressed="false" title="{html.escape(d)}"><b>{n}</b><span>{html.escape(title)}</span></button>'
                      for n, (title, d, _) in enumerate(SD.PASSES, 1))
     def gtable(n, title, d, cards):
-        kind = {"w": "New word", "s": "Read", "q": "Ask and answer", "t": "Talk", "r": "Write"}
+        kind = {"w": "New word", "s": "Read", "q": "Ask and answer", "t": "Talk", "c": "Copy", "r": "Write"}
         def cell(c):
             if c["k"] == "w": return f'{html.escape(c["s"][0])} <b>{html.escape(c["s"][1])}</b>'
-            if c["k"] == "q": return f'{html.escape(c["s"][0])}<br>{html.escape(c["s"][1])}'
+            if c["k"] in "qc": return f'{html.escape(c["s"][0])}<br>{html.escape(c["s"][1])}'
             return html.escape(c["s"])
         body = "".join(f'<tr><th scope="row">{kind[c["k"]]}</th><td>{cell(c)}{" &#9733;" if c.get("star") else ""}</td><td>{html.escape(c["n"])}</td></tr>' for c in cards)
         return (f'<h3 id="pass-{n}">Pass {n}: {html.escape(title)}</h3><p class="sub">{html.escape(d)}</p>'
@@ -402,7 +402,7 @@ def write(door_page, X):
 </div>
 <div class="wd-go-row"><button type="button" class="tm-go sdg-go">Drill</button><span class="sdg-n" aria-live="polite"></span></div>
 <p class="sub t-only">There are {len(SD.PASSES)} passes, in order from the easiest sentences to the hardest. Pick one pass or several. A learner who is still decoding <i>dog</i> and <i>man</i> can stay in the first passes and come round them again. The later passes are there for the teacher to read aloud, trace and talk about. The learner takes over more of the reading on each visit.</p>
-<p class="sub t-only">A new word shows the letters that spell its sounds, or its parts, over the word. A question sits over its answer. <i>Talk</i> cards ask about the meaning, and <i>Write</i> cards give the learner a sentence to write. <i>Again</i> brings a card back later in the run.</p>
+<p class="sub t-only">A new word shows the letters that spell its sounds, or its parts, over the word in its marks. A question sits over its answer. A <i>Talk</i> card asks about the meaning. A <i>Copy</i> card gives a sentence and its other form to copy. The <i>Write</i> card after it asks for one like it with a new actor. <i>Again</i> brings a card back later in the run.</p>
 </div></section>
 <section class="about sd" aria-labelledby="sd-h"><div class="wrap">
 <h2 id="sd-h">Levels</h2>
@@ -438,8 +438,8 @@ def write(door_page, X):
 <p class="sub">This part is Dante Wetherow&rsquo;s design. He wrote the sentences marked with a star and set out what the passes should do. The other lines fill in the steps between his, and are ours. He has not yet read every one.</p>
 <p class="sub">A seed is two doers, one verb and one describing word: <i>the dog</i>, <i>the man</i>, <i>run</i> and <i>happy</i>. The passes take that one seed through the core of English grammar. The doers swap places and pieces move to the front and the back, so the same words come round many times. Every sentence is about the same run, so the meaning carries from card to card.</p>
 <p class="sub">The aim is decoding in context, by sound and by word part. The grammar goes well past the early steps of the path, and that is meant. Nothing here tests how fast a learner reads.</p>
-<p class="sub">There are {gcnt["w"]} new words, {gcnt["s"]} sentences, {gcnt["q"]} questions with answers, {gcnt["t"]} things to talk about and {gcnt["r"]} to write. The build checks that every word in a sentence has had its own card first. It also stops on a list of words that could be taken the wrong way.</p>
-<p class="sub">The splits that show a word&rsquo;s sounds are ours and have not been checked against the marks used on the rest of the pages. Two of his wordings are changed. The dog is <i>it</i>, so that <i>he</i> always means the man. And two doers joined by <i>and</i> take <i>have ever been</i>.</p>
+<p class="sub">There are {gcnt["w"]} new words, {gcnt["s"]} sentences, {gcnt["q"]} questions with answers, {gcnt["t"]} things to talk about and {gcnt["c"]} pairs to copy, each with a prompt to write one like it. The build checks that every word in a sentence has had its own card first. It also stops on a list of words that could be taken the wrong way.</p>
+<p class="sub">A new word&rsquo;s card shows the word in the marks used on the rest of the pages, drawn from its Word walk. <i>Man&rsquo;s</i> has no marks yet and shows in plain letters. In two places his first wording was changed, and he kept the changes. The dog is <i>it</i>, so that <i>he</i> always means the man. And two doers joined by <i>and</i> take <i>have ever been</i>.</p>
 <p class="sub">The research on rereading, on a teacher&rsquo;s model and on keeping meaning in the practice applies here too. It is set out for the levels above. No study we found tests one seed grown this way.</p>
 {gtables}
 <h2 id="sd-lad">The ladders, rung by rung</h2>
@@ -525,18 +525,25 @@ JS = """<script>(() => {
     if (opt.order === 'mix') for (let k = out.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [out[k], out[j]] = [out[j], out[k]]; }
     return out;
   }
+  // a new word's marks: its Word walk file, fetched once (19 December 2026, Dante: "When we sound out, let's use the legomorphic coding")
+  const wcache = {}; let drawn = 0;
+  const mark = w => wcache[w] || (wcache[w] = fetch('walk/w-' + w.toLowerCase().replace(/[\u2019']/g, '_').replace(/[^a-z0-9_]+/g, '-').replace(/^-|-$/g, '') + '.json')
+    .then(r => r.ok ? r.json() : null).then(r => { const f = r && r.forms && r.forms[0]; return f ? '<svg viewBox="0 0 ' + f.W + ' ' + f.H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc(w) + ', marked">' + f.svg + '</svg>' : null; })
+    .catch(() => { delete wcache[w]; return null; }));
   function draw() {
     const it = deck[i];
     dr.querySelector('.tm-count').textContent = (i + 1) + ' of ' + deck.length;
     dr.querySelector('.wd-step').textContent = opt.labels === 'on' ? it.h : (it.b || it.h);
     dr.querySelector('.tm-prog i').style.width = (100 * i / deck.length) + '%';
-    card.innerHTML = (it.tag ? '<p class="sd-tag">' + it.tag + '</p>' : '') + (Array.isArray(it.s) ? '<p class="sd-s' + (it.w ? ' sd-u' : '') + '">' + esc(it.s[0]) + '</p><p class="sd-s' + (it.w ? '' : ' sd-a') + '">' + esc(it.s[1]) + '</p>' : '<p class="sd-s' + (it.tag ? ' sd-t' : '') + '">' + esc(it.s) + '</p>');
+    const lines = Array.isArray(it.s) ? it.s : [it.s], gen = ++drawn;
+    card.innerHTML = (it.tag ? '<p class="sd-tag">' + it.tag + '</p>' : '') + lines.map((x, k) => '<p class="sd-s' + (it.w && !k ? ' sd-u' : it.w ? ' sd-w' : it.tag && !it.two ? ' sd-t' : k && !it.two ? ' sd-a' : '') + '">' + esc(x) + '</p>').join('');
+    if (it.w) mark(it.s[1]).then(svg => { if (svg && gen === drawn) card.querySelector('.sd-w').innerHTML = svg; });       // the new word in its marks, from its Word walk
     card.classList.remove('in'); void card.offsetWidth; card.classList.add('in');
   }
   function next() { if (!end.hidden) return; if (!deck[i].again) words += txt(deck[i].s).split(/\\s+/).length; if (i + 1 >= deck.length) return finish(); i++; draw(); }
   function rate(r) {
     if (!end.hidden) return; const it = deck[i];
-    const key = it.h + ' | ' + txt(it.s); marks[key] = { r, g: it.g, o: it.o, h: it.h, b: it.b, s: it.s, tag: it.tag, w: it.w }; mem[key] = marks[key]; keep();
+    const key = it.h + ' | ' + txt(it.s); marks[key] = { r, g: it.g, o: it.o, h: it.h, b: it.b, s: it.s, tag: it.tag, w: it.w, two: it.two }; mem[key] = marks[key]; keep();
     if (r !== 'g') deck.splice(Math.min(deck.length, i + (r === 'r' ? 4 : 9)), 0, Object.assign({}, it, { again: true }));
     next();
   }
@@ -587,12 +594,12 @@ JS = """<script>(() => {
   // the dog and the man: one seed in passes; a card is a new word, a sentence, a question over its answer, or a talk or write card
   const gp = document.querySelector('.sdg'), G = JSON.parse(document.querySelector('.sdg-data').textContent), gchips = [...gp.querySelectorAll('.wd-chip')];
   const gchosen = () => gchips.filter(c => c.getAttribute('aria-pressed') === 'true').map(c => +c.dataset.g);
-  const GK = { w: 'read', s: 'read', q: 'ask', t: 'talk', r: 'talk' }, GT = { t: 'Talk', r: 'Write' };
+  const GK = { w: 'read', s: 'read', q: 'ask', t: 'talk', c: 'talk', r: 'talk' }, GT = { t: 'Talk', c: 'Copy', r: 'Write' };
   function grown() {
     const out = [], ls = gchosen();
     G.forEach(p => { if (!ls.includes(p.n)) return;
       p.c.forEach((c, j) => { if (opt.cards !== 'all' && opt.cards !== GK[c.k]) return;
-        out.push({ lad: true, g: 'Pass ' + p.n, o: 50000 + p.n * 100 + j, h: 'Pass ' + p.n + ' \u00b7 ' + p.t + ' \u00b7 ' + c.n, b: 'Pass ' + p.n + ' \u00b7 ' + p.t, s: c.s, tag: GT[c.k], w: c.k === 'w' }); }); });
+        out.push({ lad: true, g: 'Pass ' + p.n, o: 50000 + p.n * 100 + j, h: 'Pass ' + p.n + ' \u00b7 ' + p.t + ' \u00b7 ' + c.n, b: 'Pass ' + p.n + ' \u00b7 ' + p.t, s: c.s, tag: GT[c.k], w: c.k === 'w', two: c.k === 'c' }); }); });
     return out;
   }
   const gcount = () => { const n = grown().length; gp.querySelector('.sdg-n').textContent = n ? n + ' cards' : 'Choose a pass'; };
@@ -603,7 +610,7 @@ JS = """<script>(() => {
   gchips.forEach(c => c.addEventListener('click', () => { c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') !== 'true'); put('passes', gchosen().join(',')); gcount(); }));
   const gsaved = get('passes', '1,2').split(',').filter(Boolean).map(Number); gchips.forEach(c => c.setAttribute('aria-pressed', gsaved.includes(+c.dataset.g))); gcount();
   gp.querySelector('.sdg-go').addEventListener('click', e => { from = e.currentTarget; last = grown; start(grown()); });
-  page.querySelector('.wd-tgo').addEventListener('click', () => start(Object.values(mem).filter(x => x.r !== 'g').sort((a, b) => a.o - b.o).map(x => ({ g: x.g, o: x.o, h: x.h, b: x.b, s: x.s, tag: x.tag, w: x.w }))));
+  page.querySelector('.wd-tgo').addEventListener('click', () => start(Object.values(mem).filter(x => x.r !== 'g').sort((a, b) => a.o - b.o).map(x => ({ g: x.g, o: x.o, h: x.h, b: x.b, s: x.s, tag: x.tag, w: x.w, two: x.two }))));
   page.querySelector('.wd-tclear').addEventListener('click', () => { mem = {}; keep(); });
   tab();
   dr.querySelector('.wd-rate').addEventListener('click', e => { const b = e.target.closest('[data-rate]'); if (b) { e.stopPropagation(); rate(b.dataset.rate); } });
@@ -639,6 +646,7 @@ CSS = """
 .sdg .wd-chips { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
 .sd-gtbl th[scope="row"] { white-space: nowrap; font-weight: 400; color: var(--soft); }
 .sd-card .sd-u { color: var(--soft); letter-spacing: .04em; }
+.sd-card .sd-w svg { display: block; margin: 0 auto; height: min(30vh, 42vw); width: auto; max-width: 90vw; }
 .sd-card .sd-t { font-size: clamp(1.5rem, min(4.2vw, 8vh), 3.6rem); }
 .sd-card .sd-tag { margin: 0; font: 600 clamp(.9rem, 1.6vw, 1.3rem)/1 var(--ui, var(--body)); letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }
 .sdl .wd-set { grid-template-columns: minmax(0, 1fr); }

@@ -145,7 +145,8 @@ SITE_RULED = {
     # the u is weak, the stress being on il
     "illustrate": "s.i c.l + | c.l b.u c.s | c.tr + l.a c.t e> ; schwa 3",
     "open": "l.o | c.p b.e c.n ; schwa 2", "even": "l.e | c.v b.e c.n ; schwa 2",
-    "today": "c.t b.o + | c.d t.ay ; schwa 1", "around": "b.a + | c.r t.ou c.nd ; schwa 0",
+    "today": "c.t b.o + | c.d t.ay ; schwa 1", "tomorrow": "c.t b.o + | c.m s.o x.rr | t.ow ; schwa 1",   # the dog and the man, 19 December 2026: to as in today, orrow as follow (c.f s.o x.ll | t.ow)
+    "around": "b.a + | c.r t.ou c.nd ; schwa 0",
 }
 
 # The affixes and roots placed on the steps (the manual's "Parts on the steps", 10 November 2026), each marked as it is
