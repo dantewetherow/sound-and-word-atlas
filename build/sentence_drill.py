@@ -339,6 +339,22 @@ def write(door_page, X):
     bad = check(X)
     assert not bad, "sentence drill: " + "; ".join(f"level {n}: {s} ({why})" for n, s, why in bad)
     D = [{"n": n, "t": t, "s": ss} for n, t, _, ss in LEVELS]
+    import simple_sentences as SS
+    sbad = SS.check()
+    assert not sbad, "sentence drill, simple sentences off their word shapes: " + "; ".join(sbad[:12])
+    cells = SS.cells()
+    G = [{"l": l, "k": kind, "c": key, "t": label, "v": verb, "s": sents} for l, key, label, kind, verb, sents in cells]
+    gn = {l: sum(len(c[5]) for c in cells if c[0] == l) for l, _, _ in SS.LAYERS}
+    gchips = "".join(f'<button type="button" class="wd-chip" data-g="{l}" aria-pressed="false" title="{html.escape(d)}"><b>{l}</b><span>{html.escape(name)}</span></button>' for l, name, d in SS.LAYERS)
+    def gtable(l, name, d):
+        body, was = "", None
+        for cl, key, label, kind, verb, sents in cells:
+            if cl != l: continue
+            if label != was: body += f'<tr class="sd-br"><td colspan="3">{html.escape(label)}</td></tr>'; was = label
+            body += f'<tr><th scope="row">{html.escape(verb)}</th><td>{html.escape(SS.TYPES[kind][0])}</td><td>{html.escape(" ".join(sents))}</td></tr>'
+        return (f'<h3 id="simple-{l}">Layer {l}: {html.escape(name)}</h3><p class="sub">{html.escape(d)} {gn[l]} sentences.</p>'
+                f'<div class="sd-scroll"><table class="tm-tbl sd-tbl sd-gtbl"><thead><tr><th scope="col">Verb</th><th scope="col">Seed</th><th scope="col">Sentences</th></tr></thead><tbody>{body}</tbody></table></div>')
+    gtables = "".join(gtable(*x) for x in SS.LAYERS)
     LW = ladder_words()
     for lad in LADDERS:
         assert lad["main"][0][0] == lad["k"] and all(0 <= at < len(lad["main"]) and k in SIDES and all(c for _, c in rs) for k, at, rs in lad["sides"]), lad["k"]
@@ -375,6 +391,18 @@ def write(door_page, X):
 <h1>Sentence drill</h1>
 <p class="lead">Sentences to read aloud, from the simplest kind to the most built-up. The words stay easy. The sentence is what gets harder.</p>
 </div></section>
+<section class="about sdg" aria-labelledby="sdg-h"><div class="wrap">
+<h2 id="sdg-h">Simple sentences</h2>
+<p class="sub">Short sentences with one verb. The same sentence comes back with one word swapped, then grows a piece at a time.</p>
+<div class="wd-chips" role="group" aria-label="Word layers in the drill">{gchips}</div>
+<div class="tm-set wd-set" role="group" aria-label="Simple sentence settings">
+  {seg("seed", "Verbs", [("all", "All"), ("i", "Doer and action"), ("t", "With a thing"), ("d", "With a receiver and a thing")])}
+  {seg("shape", "Sentence", [("all", "All")] + [(k, lab) for k, lab in SS.SHAPES])}
+</div>
+<div class="wd-go-row"><button type="button" class="tm-go sdg-go">Drill</button><span class="sdg-n" aria-live="polite"></span></div>
+<p class="sub t-only">The words grow in three layers. Layer 1 keeps to words of two or three letters. Layer 2 lets in words with two consonants together. Layer 3 adds endings to both. At each layer the sentence grows the same way. It starts as the kernel. Then it takes a phrase after it, a phrase before it, a describing word and a helper on the verb. Last come two of these at once. The drill runs layer by layer and shape by shape, so a reader meets every verb in one shape before the next shape starts.</p>
+<p class="sub t-only">A whole layer is a few hundred cards. <i>Verbs</i> and <i>Sentence</i> cut it down to one kind of verb or one shape of sentence. Layer 3 has its own four shapes, so it runs only when <i>Sentence</i> is set to All.</p>
+</div></section>
 <section class="about sd" aria-labelledby="sd-h"><div class="wrap">
 <h2 id="sd-h">Levels</h2>
 <div class="wd-quick" role="group" aria-label="Choose levels"><button type="button" data-pick="0-2">Levels 0 to 2</button><button type="button" data-pick="3-5">3 to 5</button><button type="button" data-pick="6-7">6 and 7</button><button type="button" data-pick="0-7">All</button><button type="button" data-pick="">None</button></div>
@@ -405,6 +433,12 @@ def write(door_page, X):
 <p class="sub">The levels are the revised Developmental Level scale (<a href="{SRC}">Covington, He, Brown, Naci and Brown 2006</a>), which revises a scale by Rosenberg and Abbeduto (1987). It sorts sentences by the order in which children come to say them. The names and descriptions in this table are our plain wording of the report&rsquo;s definitions, and the {nsent} sentences are ours.</p>
 <div class="sd-tbl"><table><thead><tr><th scope="col">Level</th><th scope="col">Name here</th><th scope="col">What it is</th><th scope="col">One of its sentences</th></tr></thead><tbody>{rows}</tbody></table></div>
 <p class="sub">The report says that only part of the order rests on what children have been seen to do. The rest was filled in by reasoning about grammar. So the order is a fair guide and has not been tested level by level.</p>
+<h2 id="sd-simple">The simple sentences, layer by layer</h2>
+<p class="sub">This part is built on Dante Wetherow&rsquo;s picture of a growing crystal. A verb is the seed. Short words sit at the core, and the sentence grows outward a piece at a time, with many examples at each layer. The {sum(gn.values())} sentences are a first pass and are ours.</p>
+<p class="sub">A seed is one verb with what it needs. Some verbs need only a doer: <i>The dog ran.</i> Some need a doer and a thing: <i>Dad got the cup.</i> Some take a doer, a receiver and a thing: <i>Dad got the kid a cup.</i> One verb can be two seeds, as in <i>The man ran</i> and <i>The man ran the camp</i>.</p>
+<p class="sub">Each seed has its own short lists of doers, things, places and times, chosen by hand. The build makes the sentences by swapping one of these at a time. It also checks the shape of every word in layers 1 and 2 and stops if one is too long for its layer. <i>The</i> and <i>a</i> are in every layer.</p>
+<p class="sub">The word shapes are counted in letters, so <i>dock</i> and <i>class</i> count as two consonants together. Not every word is in the word lists of the path. The order of the six sentence shapes is our judgment. It has not been tried with learners.</p>
+{gtables}
 <h2 id="sd-lad">The ladders, rung by rung</h2>
 <p class="sub">The {nrung} rungs are ours. A frame at the front takes a comma and a frame at the end doesn&rsquo;t, so the comma shows that something was moved forward. Each pair of rungs with the same words in two places, such as rungs 1 and 2, lets a teacher hear which order reads more smoothly. The scale above rates both the same.</p>
 <h3 id="sd-order">How the rungs are ordered from easiest to hardest</h3>
@@ -438,12 +472,14 @@ def write(door_page, X):
   <div class="wd-rate" role="group" aria-label="How well was it read?"><button type="button" data-rate="r" class="wd-r">Again <kbd>1</kbd></button><button type="button" data-rate="y" class="wd-y">Nearly <kbd>2</kbd></button><button type="button" data-rate="g" class="wd-g">Got it <kbd>3</kbd></button></div>
   <div class="tm-end" hidden><p class="tm-sum"></p><div class="wd-left"></div><button type="button" class="tm-again">Again</button> <button type="button" class="tm-done">Done</button></div>
 </div>
+<script type="application/json" class="sdg-data">{json.dumps(G, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script>
 <script type="application/json" class="sdl-data">{json.dumps(L, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script>
 <script type="application/json" class="sd-data">{json.dumps(D, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script>
 {JS}"""
     door_page("sentence-drill", "Sentence drill · Sounds and Words, Assembled",
               "Sentences to read aloud in eight levels, from the simple sentence to two kinds of embedding, with easy words throughout.", inner)
     print(f"wrote sentence-drill.html | {len(LEVELS)} levels, {nsent} sentences, every word from steps 1 to 14 or a helper")
+    print(f"sentence drill simple sentences | {len(SS.SEEDS)} seeds, {len(cells)} cells, {sum(gn.values())} sentences | " + ", ".join(f"layer {l}: {n}" for l, n in gn.items()))
     print(f"sentence drill ladders | {len(LADDERS)} ladders, {nrung} rungs | " + "; ".join(f"{lad['k']} step {need}" + (f" (off the path: {', '.join(off)})" if off else "") for lad, (need, off) in zip(LADDERS, LW)))
 
 
@@ -545,6 +581,23 @@ JS = """<script>(() => {
   const lsaved = get('ladders', '0'); lpick(lsaved ? lsaved.split(',').map(Number) : []);
   const lm = location.hash.match(/^#climb-([0-9])$/); if (lm) lpick([+lm[1] - 1]);
   lp.querySelector('.sdl-go').addEventListener('click', e => { from = e.currentTarget; last = rungs; start(rungs()); });
+  const gp = document.querySelector('.sdg'), G = JSON.parse(document.querySelector('.sdg-data').textContent), gchips = [...gp.querySelectorAll('.wd-chip')];
+  const gchosen = () => gchips.filter(c => c.getAttribute('aria-pressed') === 'true').map(c => +c.dataset.g);
+  const KIND = { i: 'doer and action', t: 'doer, action and thing', d: 'doer, action, receiver and thing' };
+  function grown() {
+    const out = [], ls = gchosen();
+    G.forEach((c, n) => { if (!ls.includes(c.l) || (opt.seed !== 'all' && opt.seed !== c.k) || (opt.shape !== 'all' && opt.shape !== c.c)) return;
+      c.s.forEach((s, j) => out.push({ lad: true, g: 'Layer ' + c.l, o: 50000 + n * 20 + j, h: 'Layer ' + c.l + ' \u00b7 ' + c.t + ' \u00b7 ' + KIND[c.k] + ' \u00b7 ' + c.v, b: 'Layer ' + c.l + ' \u00b7 ' + c.v, s })); });
+    return out;
+  }
+  const gcount = () => { const n = grown().length; gp.querySelector('.sdg-n').textContent = n ? n + ' cards' : 'Choose a layer'; };
+  opt.seed = get('seed', 'all'); opt.shape = get('shape', 'all');
+  gp.querySelectorAll('.seg').forEach(g => { const btns = [...g.querySelectorAll('button')], key = Object.keys(btns[0].dataset)[0];
+    const set = v => { opt[key] = v; put(key, v); btns.forEach(b => b.setAttribute('aria-checked', b.dataset[key] === v)); gcount(); };
+    btns.forEach(b => b.addEventListener('click', () => set(b.dataset[key]))); set(opt[key]); });
+  gchips.forEach(c => c.addEventListener('click', () => { c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') !== 'true'); put('layers', gchosen().join(',')); gcount(); }));
+  const gsaved = get('layers', '1').split(',').filter(Boolean).map(Number); gchips.forEach(c => c.setAttribute('aria-pressed', gsaved.includes(+c.dataset.g))); gcount();
+  gp.querySelector('.sdg-go').addEventListener('click', e => { from = e.currentTarget; last = grown; start(grown()); });
   page.querySelector('.wd-tgo').addEventListener('click', () => start(Object.values(mem).filter(x => x.r !== 'g').sort((a, b) => a.o - b.o).map(x => ({ g: x.g, o: x.o, h: x.h, b: x.b, s: x.s }))));
   page.querySelector('.wd-tclear').addEventListener('click', () => { mem = {}; keep(); });
   tab();
@@ -574,6 +627,12 @@ CSS = """
 .sd-card { gap: 2vh; }
 .sd-tbl .sd-q { display: block; color: var(--soft); font-size: 0.9rem; margin-top: 2px; }
 /* the Rungs toggle has six choices: it takes the whole row, each button as wide as its label, and wraps on a phone (18 December 2026) */
+/* simple sentences: the verb toggle takes the row like the Rungs toggle; three layer chips (18 December 2026) */
+.sdg .wd-set { grid-template-columns: minmax(0, 1fr); }
+.sdg .wd-set .seg { flex-wrap: wrap; width: fit-content; max-width: 100%; }
+.sdg .wd-set .seg button { flex: 1 1 auto; white-space: nowrap; padding: 8px 16px; }
+.sdg .wd-chips { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.sd-gtbl th[scope="row"] { white-space: nowrap; } .sd-gtbl td:nth-child(2) { min-width: 9em; }
 .sdl .wd-set { grid-template-columns: minmax(0, 1fr); }
 .sdl .wd-set .seg { flex-wrap: wrap; width: fit-content; max-width: 100%; }
 .sdl .wd-set .seg button { flex: 1 1 auto; white-space: nowrap; padding: 8px 16px; }
