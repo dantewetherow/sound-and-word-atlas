@@ -70,17 +70,21 @@ SEEDS = [
 # she goes, he goes, I do, we do, she does, he does, etc?"). There was no reason. These come first in each shape of
 # layer 1: the smallest words, with I, we, he, she and it as the doer. The verb changes with the doer (I go, she
 # goes), so the sentences are written out by hand. No "do it" and no "goes in" with it: the grade 8 test.
-CORE = [("kernel", "i", "go", ["I go.", "We go.", "He goes.", "She goes.", "It goes."]),
-        ("kernel", "i", "do", ["I do.", "We do.", "He does.", "She does.", "It does."]),
-        ("kernel", "t", "got it", ["I got it.", "We got it.", "He got it.", "She got it."]),
-        ("kernel", "t", "did it", ["I did it.", "We did it.", "He did it.", "She did it."]),
-        ("after", "i", "go", ["I go up.", "We go in.", "He goes up.", "She goes in.", "It goes up.", "We go on."]),
-        ("after", "i", "is", ["I am in.", "I am up.", "He is in.", "She is up.", "It is on.", "We are in."]),
-        ("before", "i", "go", ["At six, I go.", "At ten, we go.", "At six, he goes.", "At ten, she goes."]),
-        ("before", "i", "do", ["So do I.", "So do we.", "So does he.", "So does she."]),
-        ("help", "i", "go", ["I can go.", "We can go.", "He can go.", "She did go.", "I do not go.", "We do not go.", "He does not go.", "She does not go."]),
-        ("two", "i", "go", ["At six, we go up.", "At ten, she goes in.", "At six, he can go.", "At ten, I do not go."]),
-        ("ing", "i", "go", ["I am going.", "We are going.", "He is going up.", "She is going in."])]
+CORE = [("kernel", "i", "go", ["I go.", "We go.", "You go.", "They go.", "He goes.", "She goes.", "It goes."]),
+        ("kernel", "i", "do", ["I do.", "We do.", "You do.", "They do.", "He does.", "She does.", "It does."]),
+        ("kernel", "t", "got it", ["I got it.", "We got it.", "He got it.", "She got it.", "They got it."]),
+        ("kernel", "t", "did it", ["I did it.", "We did it.", "He did it.", "She did it.", "You did it."]),
+        ("kernel", "t", "met", ["He met me.", "She met me.", "They met me.", "I met him.", "We met him."]),
+        ("kernel", "d", "got me", ["Dad got me a hat.", "Mom got me a pen.", "He got me a map.", "She got me a cup.", "They got me a cap."]),
+        ("after", "i", "go", ["I go up.", "We go in.", "He goes up.", "She goes in.", "It goes up.", "We go on.", "You go up.", "They go in."]),
+        ("after", "i", "go to", ["I go to the den.", "We go to the bus.", "He goes to the van.", "She goes to the hut.", "They go to the pen.", "You go to the top."]),
+        ("after", "i", "is", ["I am in.", "I am up.", "He is in.", "She is up.", "It is on.", "We are in.", "You are in.", "They are up."]),
+        ("before", "i", "go", ["At six, I go.", "At ten, we go.", "At six, he goes.", "At ten, she goes.", "At six, they go."]),
+        ("before", "i", "do", ["Yes, I do.", "No, I do not.", "Yes, he does.", "No, she does not.", "Yes, we do.", "No, they do not.", "So do I.", "So do we.", "So does he.", "So does she."]),
+        ("help", "i", "go", ["I can go.", "We can go.", "He can go.", "You can go.", "She did go.", "I do not go.", "We do not go.", "He does not go.", "She does not go.", "They do not go."]),
+        ("help", "i", "be", ["I can be up at six.", "We can be on the bus.", "He can be sad.", "She can be mad.", "It can be big.", "They can be in the van."]),
+        ("two", "i", "go", ["At six, we go up.", "At ten, she goes in.", "At six, he can go.", "At ten, I do not go.", "At six, they go to the bus.", "No, we can not be up at ten."]),
+        ("ing", "i", "go", ["I am going.", "We are going.", "He is going up.", "She is going in.", "They are going to the bus.", "You are going up."])]
 
 _cap = lambda x: x[0].upper() + x[1:]
 _low = lambda a: a[0].lower() + a[1:] if a.startswith("The ") else a
@@ -165,7 +169,7 @@ _shape = lambda w: "".join("V" if c in _V else "C" for c in w)
 # into a snicker once a person stands beside them. The build stops on any of them, in any form.
 BANNED = {"bun", "mop", "clam", "bag", "box", "nut", "wet", "hot", "tan", "damp", "plum", "melon", "jug", "rod", "bed", "pet", "rub", "lap", "bum", "tit", "hump", "bang", "lick",
           "suck", "sack", "ball", "wood", "stiff", "moist", "hard", "tip", "tool", "peg", "nip", "hole", "gap", "slit", "lump", "bush", "muff", "beaver", "log", "yam", "fig", "pole", "stick", "wand", "hose", "pipe", "nail", "screw", "bone", "meat", "peach", "cherry", "cream", "juice", "knob", "shaft", "junk", "cock", "dick", "pussy", "kitty"}
-FREE = {"the", "a", "i", "she", "goes", "does", "are"}      # the and a everywhere; the rest so that I go and she goes can sit side by side                    # in every sentence; not held to the word shapes
+FREE = {"the", "a", "i", "she", "goes", "does", "are", "you", "they"}      # the and a everywhere; the rest so that I go and she goes can sit side by side                    # in every sentence; not held to the word shapes
 L1 = {"CV", "VC", "CVC"}
 L2 = L1 | {"CVCC", "CCVC", "CCVCC"}
 
