@@ -41,16 +41,15 @@ SEEDS = [
     S(1, "i", ["ran", "runs"], "run", ["The dog", "The cat", "The man"], ["in the mud", "in the sun", "to the van"], ["at six", "at ten"], ["big", "sad", "new"], ing="running"),
     S(1, "i", ["sat", "sits"], "sit", ["The hen", "The kid", "The pup"], ["on the mat", "on the rug", "in the sun"], ["at six", "at ten"], ["big", "sad", "new"], ing="sitting"),
     S(1, "i", ["hid"], None, ["The cat", "The kid", "The bug"], ["in the hut", "in the den", "in the van"], ["at six", "at ten"], ["big", "sad", "new"]),
-    S(1, "i", ["hops"], "hop", ["The bug", "The kid", "The hen"], ["on the log", "on the mat", "to the pen"], ["at six", "at ten"], ["big", "sad", "new"], ing="hopping", ed="hopped"),
+    S(1, "i", ["hops"], "hop", ["The bug", "The kid", "The hen"], ["on the mat", "on the rug", "to the pen"], ["at six", "at ten"], ["big", "sad", "new"], ing="hopping", ed="hopped"),
     S(1, "i", ["naps"], "nap", ["The cat", "The pup", "The man"], ["on the mat", "on the rug", "in the sun"], ["at six", "at ten"], ["big", "sad", "new"], ing="napping", ed="napped"),
     S(1, "i", ["dug", "digs"], "dig", ["The dog", "The pig", "The kid"], ["in the mud", "in the pit", "in the sun"], ["at six", "at ten"], ["big", "sad", "new"], ing="digging"),
     S(1, "t", ["got", "gets"], "get", ["Dad", "Mom", "The kid"], ["on the bus", "in the van", "at the hut"], ["at six", "at ten"], ["big", "sad"], objs=["the cup", "a pen", "the map", "a hat"], ing="getting"),
-    S(1, "t", ["cut", "cuts"], "cut", ["The man", "Dad", "The kid"], ["in the hut", "in the van", "on the bus"], ["at six", "at ten"], ["big", "sad"], objs=["the log", "the ham", "a fig", "the yam"], ing="cutting"),
-    S(1, "t", ["had", "has"], None, ["The man", "The kid", "Mom"], ["in the van", "in the hut", "on the bus"], ["at six", "at ten"], ["big", "sad"], objs=["a map", "a red hat", "a big dog", "a tin cup"]),
+    S(1, "t", ["cut", "cuts"], "cut", ["The man", "Dad", "The kid"], ["in the hut", "in the van", "on the bus"], ["at six", "at ten"], ["big", "sad"], objs=["the ham", "the net", "a tag", "the mat"], ing="cutting"),
+    S(1, "t", ["had", "has"], None, ["The man", "The kid", "Mom"], ["in the van", "in the hut", "on the bus"], ["at six", "at ten"], ["big", "sad"], objs=["a map", "a hat", "a dog", "a cup"]),
     S(1, "t", ["fed"], None, ["Dad", "The kid", "The man"], ["in the pen", "in the hut", "in the sun"], ["at six", "at ten"], ["big", "sad"], objs=["the hen", "the pig", "the cat", "the pup"]),
-    S(1, "t", ["dug", "digs"], "dig", ["The dog", "The man", "The kid"], ["in the mud", "in the sun"], ["at six", "at ten"], ["big", "sad", "new"], objs=["a pit", "a big pit"], ing="digging"),
+    S(1, "t", ["dug", "digs"], "dig", ["The dog", "The man", "The kid"], ["in the mud", "in the sun"], ["at six", "at ten"], ["big", "sad", "new"], objs=["a pit", "a den"], ing="digging"),
     S(1, "d", ["got", "gets"], "get", ["Dad", "Mom", "The man"], ["on the bus", "in the van", "at the hut"], ["at six", "at ten"], ["big", "sad"], objs=["a cup", "a pen", "a hat", "a map"], recips=["the kid", "the pup", "Mom"], ing="getting"),
-    S(1, "d", ["fed"], None, ["Dad", "The kid", "The man"], ["in the pen", "in the hut", "in the sun"], ["at six", "at ten"], ["big", "sad"], objs=["a fig", "a yam"], recips=["the hen", "the pig", "the pup"]),
     # layer 2: two consonants together, with the verbs that change their vowel
     S(2, "i", ["swam", "swims"], "swim", ["The frog", "The duck", "The crab"], ["in the pond", "past the raft", "to the dock"], ["at dusk", "at camp"], ["fast", "glad", "last"], ing="swimming"),
     S(2, "i", ["sang", "sings"], "sing", ["The band", "The class", "The kid"], ["at camp", "in the tent", "on the bus"], ["at dusk", "at ten"], ["glad", "best", "last"], ing="singing"),
@@ -60,8 +59,8 @@ SEEDS = [
     S(2, "t", ["held", "holds"], "hold", ["Mom", "The kid", "The man"], ["at camp", "in the tent", "on the dock"], ["at dusk", "at ten"], ["glad", "last"], objs=["the lamp", "a flag", "the drum", "the gift"], ing="holding"),
     S(2, "t", ["sent", "sends"], "send", ["Dad", "The man", "The clerk"], ["to camp", "from the desk", "to the club"], ["at dusk", "at ten"], ["glad", "last"], objs=["a gift", "the map", "a flag", "the milk"], ing="sending"),
     S(2, "t", ["ran", "runs"], "run", ["The man", "Mom", "The clerk"], ["from a tent", "at the pond"], ["at dusk", "at ten"], ["glad", "last"], objs=["the camp", "the club", "the test"], ing="running"),
-    S(2, "t", ["kept"], None, ["The kid", "Mom", "The man"], ["in the tent", "at camp", "on the desk"], ["at dusk", "at ten"], ["glad", "last"], objs=["the flag", "a lamp", "the drum", "the best twig"]),
-    S(2, "t", ["lifts"], "lift", ["The man", "Mom", "The kid"], ["at camp", "on the dock", "in the tent"], ["at dusk", "at ten"], ["glad", "last"], objs=["the sled", "a drum", "the raft", "the tent"], ing="lifting", ed="lifted"),
+    S(2, "t", ["kept"], None, ["The kid", "Mom", "The man"], ["in the tent", "at camp", "on the desk"], ["at dusk", "at ten"], ["glad", "last"], objs=["the flag", "a lamp", "the drum", "the twig"]),
+    S(2, "t", ["lifts"], "lift", ["The man", "Mom", "The kid"], ["at camp", "on the dock", "in the tent"], ["at dusk", "at ten"], ["glad", "last"], objs=["the sled", "a drum", "the raft", "the desk"], ing="lifting", ed="lifted"),
     S(2, "d", ["sent", "sends"], "send", ["Dad", "The man", "The clerk"], ["at camp", "from the desk"], ["at dusk", "at ten"], ["glad", "last"], objs=["a gift", "a map", "a drum"], recips=["the kid", "Mom", "the band"], ing="sending"),
     S(2, "d", ["lent", "lends"], "lend", ["Mom", "The kid", "The man"], ["at camp", "on the dock"], ["at dusk", "at ten"], ["glad", "last"], objs=["a lamp", "a tent", "a sled"], recips=["the man", "the kid", "Dad"], ing="lending"),
     S(2, "d", ["left"], None, ["Dad", "The kid", "The man"], ["at camp", "in the tent"], ["at dusk", "at ten"], ["glad", "last"], objs=["a gift", "a lamp", "a map"], recips=["Mom", "the band", "the kid"]),
@@ -147,7 +146,7 @@ _shape = lambda w: "".join("V" if c in _V else "C" for c in w)
 # graphic innuendo. Buns, mops, clams and tan bags are a problem"). Body-slang and words that turn a plain sentence
 # into a snicker once a person stands beside them. The build stops on any of them, in any form.
 BANNED = {"bun", "mop", "clam", "bag", "box", "nut", "wet", "hot", "tan", "damp", "plum", "melon", "jug", "rod", "bed", "pet", "rub", "lap", "bum", "tit", "hump", "bang", "lick",
-          "suck", "sack", "ball", "wood", "stiff", "moist", "hard", "tip", "tool", "peg", "nip", "hole", "gap", "slit", "lump", "bush", "muff", "beaver", "cock", "dick", "pussy", "kitty"}
+          "suck", "sack", "ball", "wood", "stiff", "moist", "hard", "tip", "tool", "peg", "nip", "hole", "gap", "slit", "lump", "bush", "muff", "beaver", "log", "yam", "fig", "pole", "stick", "wand", "hose", "pipe", "nail", "screw", "bone", "meat", "peach", "cherry", "cream", "juice", "knob", "shaft", "junk", "cock", "dick", "pussy", "kitty"}
 FREE = {"the", "a"}                    # in every sentence; not held to the word shapes
 L1 = {"CV", "VC", "CVC"}
 L2 = L1 | {"CVCC", "CCVC", "CCVCC"}
@@ -156,6 +155,10 @@ L2 = L1 | {"CVCC", "CCVC", "CCVCC"}
 def check():
     """Layers 1 and 2 keep to their word shapes. A verb may add -s to a word of its layer (runs, swims)."""
     bad = []
+    # A thing or a receiver is two words, a or the and a noun. A describing word on the thing a person has, gets or
+    # holds is how "Mom has a wet mop" was made, so describing words go on the doer only.
+    for s in SEEDS:
+        bad += [f"{s['name']}: '{o}' must be a or the and one noun" for o in s["objs"] + s["recips"] if len(o.split()) > 2 or (len(o.split()) == 2 and o.split()[0] not in ("a", "the"))]
     for layer, key, _, _, verb, sents in cells():
         for s in sents:
             hit = [w for w in re.findall(r"[a-z]+", s.lower()) if w in BANNED or (w.endswith("s") and w[:-1] in BANNED)]
