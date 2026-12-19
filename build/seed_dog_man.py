@@ -1,0 +1,292 @@
+"""One seed, fully grown: the dog and the man (19 December 2026, Dante Wetherow's design, given by voice and text).
+
+He wrote the seed's landmark sentences himself ("The man. The dog ran. The man ran. The dog and the man ran. The dog
+ran with the man ... Tomorrow, if they run more than today, the man and the dog will be happier than any man and any dog
+has ever been because running makes men and dogs happy and maybe that will make them the happiest") and then set out
+what the seed is for:
+  - alternate the doers and flip the time word front and back, for repetition
+  - every new word comes in by its sounds, so there is decoding at each step
+  - take the verb through all its forms and the describing word through all its forms
+  - take the sentence through questions, answers, not, all the modals, all the forms of be, the wh- words, and
+    this, that, these, those, here, there, then
+  - join two sentences, then because, if and so that, with no upper bound on how far it goes
+  - meaning questions inside the drill; things to write; the teacher models what the learner can't yet decode
+  - the grammar may run past the steps of the path; a learner can cycle the early passes
+  - "maybe fluency isn't the goal. It's decoding", by sound and by word part, in context
+It replaces the 1,080 generated simple sentences, which he took off the site the same day ("There's just way too much
+risk for mom to have a wet mop"). Every line here is written out by hand, in passes ordered from the easiest sentences
+to the hardest, as he asked. A star in the teacher table marks a sentence that is his.
+
+Two of his wordings are changed and flagged on the page: the dog is "it" where he wrote "he", so that "he" always
+means the man, and "have ever been" stands where he wrote "has", since two things joined by and take have.
+"""
+import re
+
+# kinds of card: "w" a new word (its spelling units or its word sum over the word), "s" a sentence, "q" a question
+# over its answer, "t" something to talk about, "r" something to write
+W = lambda units, word, note="": {"k": "w", "s": (units, word), "n": note or "a new word"}
+S = lambda text, note, star=False: {"k": "s", "s": text, "n": note, "star": star}
+Q = lambda q, a, note, star=False: {"k": "q", "s": (q, a), "n": note, "star": star}
+T = lambda text: {"k": "t", "s": text, "n": "talk about it"}
+R = lambda text: {"k": "r", "s": text, "n": "write it"}
+
+PASSES = [
+    ("The words", "Each word by the letters that spell its sounds.", [
+        W("d · o · g", "dog"), W("m · a · n", "man"), W("r · a · n", "ran"), W("th · e", "the"), W("a · n · d", "and"), W("w · i · th", "with")]),
+    ("The kernel", "A doer and an action. The two doers swap places.", [
+        S("The dog.", "the and a noun"), S("The man.", "the noun swapped", True),
+        S("The dog ran.", "doer and action", True), S("The man ran.", "the doer swapped", True),
+        S("The dog and the man ran.", "and joins two doers", True), S("The man and the dog ran.", "the two swap"),
+        S("The dog ran with the man.", "the second doer moves into a with phrase", True), S("The man ran with the dog.", "the two swap", True),
+        T("Who ran? Who ran with the dog?"), R("The dog ran with the man. Then swap the two.")]),
+    ("A time word", "Today goes at the end, then at the front.", [
+        W("to + day", "today"),
+        S("The dog ran today.", "a time word at the end"), S("Today, the dog ran.", "the time word in front, with a comma"),
+        S("The man ran today.", "the doer swapped"), S("Today, the man ran.", "in front again"),
+        S("The man ran with the dog today.", "the with phrase and the time word", True), S("Today, the man ran with the dog.", "in front", True),
+        S("Today, the dog and the man ran.", "two doers"), S("The dog and the man ran today.", "at the end"),
+        T("When did the dog run?"), R("Write one sentence twice, with today at each end.")]),
+    ("This, that, here, there, then", "Words that point.", [
+        W("th · i · s", "this"), W("th · a · t", "that"),
+        S("This dog ran.", "this points to the near one"), S("That man ran.", "that points to the far one"),
+        S("This man ran with that dog.", "both"), S("That dog ran with this man.", "the two swap"),
+        W("h · ere", "here"), W("th · ere", "there"),
+        S("The dog ran here.", "here: this place"), S("The man ran there.", "there: that place"),
+        S("The dog ran here and the man ran there.", "both places"),
+        W("th · e · n", "then"),
+        S("The dog ran. Then the man ran.", "then: next in time"), S("The man ran. Then the dog ran.", "the two swap"),
+        W("dog + s", "dogs"), W("m · e · n", "men", "more than one man: the vowel changes"), W("th · e · se", "these"), W("th · o · se", "those"),
+        S("These dogs ran.", "these: more than one, near"), S("Those men ran.", "those: more than one, far"),
+        S("These men ran with those dogs.", "both"),
+        T("Which dog ran? Point to this dog. Point to that dog."), R("This dog ran here. Then make it that and there.")]),
+    ("Can, will, did", "A helper goes in front of the verb, and the verb goes back to run.", [
+        W("r · u · n", "run"), W("c · a · n", "can"),
+        S("The dog can run.", "can, and ran goes back to run"), S("The man can run.", "the doer swapped"),
+        Q("Can the dog run?", "Yes, the dog can run.", "can moves to the front to ask"),
+        W("w · i · ll", "will"),
+        S("The man will run.", "will: time to come"),
+        W("to + morrow", "tomorrow"),
+        S("The dog will run tomorrow.", "a new time word at the end"), S("Tomorrow, the dog will run.", "in front"),
+        Q("Will the man run tomorrow?", "Yes, the man will run tomorrow.", "will moves to the front"),
+        W("d · i · d", "did"),
+        S("The dog did run.", "did: it is so"),
+        Q("Did the man run?", "Yes, the man did run.", "did moves to the front"),
+        Q("Did the dog run with the man today?", "Yes, the dog ran with the man today.", "the answer goes back to ran"),
+        T("Can a dog run? Can you run? Will you run tomorrow?"), R("The man will run. Then make it a question.")]),
+    ("Not", "Not goes after the helper.", [
+        W("n · o · t", "not"),
+        S("The man will not run.", "not after will"), S("The dog did not run.", "not after did"),
+        W("can + not", "cannot", "can and not, written as one word"),
+        S("The dog cannot run.", "not after can"),
+        Q("Can the man run?", "No, the man cannot run.", "a question and its no"),
+        Q("Will the dog run?", "No, the dog will not run.", "with will"),
+        Q("Did the man run today?", "No, the man did not run today.", "with did"),
+        S("The dog ran. The man did not run.", "one did and one did not"),
+        T("Who did not run?"), R("The dog will run. Then put not in it.")]),
+    ("Could, should, would, may, might, must", "More helpers. Each says how sure, or how right, the action is.", [
+        W("c · oul · d", "could"),
+        S("The man could run.", "could: he was able to"), Q("Could the man run?", "Yes, the man could run.", "could moves to the front"),
+        W("sh · oul · d", "should"),
+        S("The dog should run.", "should: it is right to"), Q("Should the dog run?", "Yes, the dog should run.", "to the front", True),
+        Q("Should the man run?", "Yes, the man should run.", "the doer swapped", True),
+        W("w · oul · d", "would"),
+        S("The man would run with the dog.", "would: he is willing"), Q("Would the man run with the dog?", "Yes, the man would run with the dog.", "to the front"),
+        W("m · ay", "may"),
+        S("The dog may run.", "may: it is allowed, or it is not sure"), Q("May the dog run?", "Yes, the dog may run.", "to the front"),
+        W("m · igh · t", "might"),
+        S("The man might run.", "might: it is not sure"),
+        W("m · u · s · t", "must"),
+        S("The dog must run.", "must: there is no choice"), Q("Must the dog run?", "Yes, the dog must run.", "to the front"),
+        W("sh · a · ll", "shall"),
+        Q("Shall the man run?", "The man shall run.", "shall: an older word for will"),
+        S("The man could not run.", "not"), S("The dog should not run.", "the doer and the helper swapped"),
+        S("The man might not run.", "with might"), S("The dog must not run there.", "with must and a place"),
+        T("Should the dog run? Why? What must you do today?"), R("Write one sentence with could. Then make it a question.")]),
+    ("Runs, running", "The verb changes its own shape.", [
+        W("run + s", "runs"),
+        S("The dog runs.", "run + s: now, with one doer"), S("The man runs.", "the doer swapped"),
+        S("The dog and the man run.", "two doers, so no -s"),
+        W("n · ow", "now"),
+        S("The dog runs now.", "now: at this time"),
+        W("i · s", "is"), W("run + n + ing", "running"),
+        S("The dog is running.", "run + n + ing, with is"), S("The man is running.", "the doer swapped"),
+        W("are", "are"),
+        S("The dog and the man are running.", "are for two", True),
+        Q("Are the man and the dog running?", "Yes, the man and the dog are running.", "are moves to the front", True),
+        Q("Is the dog running now?", "Yes, the dog is running now.", "is moves to the front"),
+        W("w · a · s", "was"),
+        S("The dog was running.", "was: before now"),
+        W("w · ere", "were"),
+        S("The dog and the man were running.", "were for two"),
+        Q("Were the dog and the man running?", "Yes, the dog and the man were running.", "were moves to the front"),
+        S("The dog is not running.", "not after is"), S("The man and the dog are not running.", "not after are"),
+        W("b · e", "be"),
+        S("The dog will be running tomorrow.", "will be"),
+        T("What is the dog doing now? What will the man be doing tomorrow?"), R("The dog ran. Then write it for now, and for tomorrow.")]),
+    ("Is, are, was, were, with happy", "The forms of be, with a describing word.", [
+        W("h · a · pp · y", "happy"),
+        S("The man is happy.", "is and a describing word"), S("The dog is happy.", "the doer swapped"),
+        S("The man and the dog are happy.", "are for two"),
+        Q("Is the man happy?", "Yes, the man is happy.", "is moves to the front"),
+        Q("Are the dog and the man happy?", "Yes, the dog and the man are happy.", "are moves to the front"),
+        S("The man was happy.", "was: before now"), S("The dog and the man were happy.", "were for two"),
+        S("The man will be happy.", "will be"), S("The dog can be happy.", "can be"), S("The man should be happy.", "should be"),
+        S("The man is not happy.", "not"), S("The dog was not happy.", "not after was"),
+        S("The happy man ran.", "the describing word moves in front of the doer"), S("The happy dog ran.", "the doer swapped"),
+        S("The happy man ran with the happy dog.", "both"),
+        T("Is the dog happy? How can you tell that a dog is happy?"), R("The dog is happy. Then write it for before now.")]),
+    ("He, it, they, I, you, we", "Short words that stand for the doers.", [
+        W("h · e", "he"),
+        S("The man ran. He ran.", "he stands for the man"),
+        W("i · t", "it"),
+        S("The dog ran. It ran.", "it stands for the dog"),
+        W("th · ey", "they"),
+        S("The man and the dog ran. They ran.", "they stands for both"),
+        W("h · i · m", "him"),
+        S("The dog ran with the man. The dog ran with him.", "him after with"),
+        S("The man ran with the dog. He ran with it.", "both stood for"),
+        W("th · e · m", "them"),
+        S("The man ran with them.", "them after with"),
+        S("They ran today. Today, they ran.", "the time word, back and front"),
+        Q("Did they run?", "Yes, they did run.", "the question and its answer"), S("They did not run.", "not"),
+        Q("Are they happy?", "Yes, they are happy.", "with are"),
+        W("I", "I"), W("a · m", "am"),
+        S("I am happy.", "am goes with I"),
+        W("y · ou", "you"),
+        S("You are happy.", "are goes with you"),
+        W("w · e", "we"),
+        S("We are happy.", "are goes with we"),
+        W("m · e", "me"), W("u · s", "us"),
+        S("I ran with the dog. The dog ran with me.", "me after with"), S("We ran with them. They ran with us.", "us after with"),
+        T("Who is he? Who are they? Are you happy today?"), R("The man ran with the dog. Then write it with he and it.")]),
+    ("Who, what, when, where, which, whose", "Each asking word asks for one piece of the sentence.", [
+        W("wh · o", "who"),
+        Q("Who ran?", "The man ran.", "who asks for the doer"), Q("Who ran with the man?", "The dog ran with the man.", "the other doer"),
+        Q("Who is happy?", "The dog is happy.", "who with is"), Q("Who should run?", "The man should run.", "who with should"),
+        W("wh · a · t", "what"), W("d · o", "do"),
+        Q("What did the dog do?", "The dog ran.", "what asks for the action"), Q("What will the man do tomorrow?", "The man will run tomorrow.", "with will"),
+        W("wh · e · n", "when"),
+        Q("When did they run?", "They ran today.", "when asks for the time"), Q("When will they run?", "They will run tomorrow.", "time to come"),
+        W("wh · ere", "where"),
+        Q("Where did the dog run?", "The dog ran here.", "where asks for the place"), Q("Where will the man run?", "The man will run there.", "with will"),
+        W("wh · i · ch", "which"),
+        Q("Which dog ran?", "This dog ran.", "which asks, this points"), Q("Which man will run?", "That man will run.", "which asks, that points"),
+        W("man + 's", "man's"), W("wh · o · se", "whose"),
+        S("It is the man's dog.", "'s: the dog belongs with the man"), Q("Whose dog ran?", "The man's dog ran.", "whose asks who it belongs with"),
+        T("Ask a who question. Ask a where question. Answer them."), R("Write a who question and a when question about one sentence.")]),
+    ("Happy, happier, happiest, happily", "The describing word through its forms. The y is written i before an ending.", [
+        W("happy + er", "happier"),
+        S("The man is happier today.", "happy + er: more than before"),
+        W("th · a · n", "than"),
+        S("The dog is happier than the man.", "than sets one against the other"),
+        Q("Is the man happier than the dog?", "No, the dog is happier.", "the question and its answer"),
+        W("happy + est", "happiest"),
+        S("The dog is the happiest.", "happy + est: more than all others"), S("The happiest dog ran with the happiest man.", "in front of both doers"),
+        W("happy + ly", "happily"),
+        S("The man ran happily.", "happy + ly: how he ran"), S("The dog ran happily with the man.", "with the with phrase"),
+        W("h · ow", "how"),
+        Q("How did the man run?", "The man ran happily.", "how asks for the way it was done"), Q("How happy is the dog?", "The dog is the happiest.", "how with a describing word"),
+        W("un + happy", "unhappy"),
+        S("The man was unhappy.", "un + happy: not happy"), S("The man was unhappy. He ran. Now he is happy.", "three short sentences tell what changed"),
+        W("happy + ness", "happiness"),
+        S("For the dog, a run is happiness.", "happy + ness: the thing itself. Run is a thing here."),
+        T("Who is happier? What does it mean to be the happiest? Draw the happiest dog."), R("Write happy with each ending, in a sentence of your own.")]),
+    ("Has run, has been, could have", "Has and have look back from now.", [
+        W("h · a · s", "has"),
+        S("The dog has run.", "has and run: it is done"), S("The man has run.", "the doer swapped"),
+        W("h · a · ve", "have"),
+        S("The dog and the man have run.", "have for two"),
+        Q("Has the dog run?", "Yes, it has run.", "has moves to the front"), Q("Have they run today?", "Yes, they have run today.", "have moves to the front"),
+        Q("Have you run today?", "Yes, I have run today.", "have goes with you and I"),
+        S("The dog has not run.", "not"),
+        W("h · a · d", "had"),
+        S("The man had run.", "had: before then"),
+        W("b · ee · n", "been"),
+        S("The dog has been running.", "has been, with running"), S("They have been running.", "have for they"), S("The man has been happy.", "has been, with a describing word"),
+        S("The man could have run.", "could have: he was able to, and did not"), Q("Could the man have run?", "Yes, the man could have run.", "only could moves"),
+        Q("Could they have run?", "Yes, they could have run.", "with they"),
+        S("The man should have run.", "should have"), S("The dog would have run.", "would have"),
+        S("They might have run.", "might have"), S("They must have run.", "must have"),
+        T("Have you run today? What could you have done today?"), R("The dog ran. Then write it with has, and with could have.")]),
+    ("Two sentences joined", "And, but, so, because, however, so that.", [
+        S("The man ran. The dog ran.", "two sentences"), S("The man ran and the dog ran.", "and joins them"),
+        W("b · u · t", "but"),
+        S("The man ran, but the dog did not run.", "but: one is not like the other"),
+        W("s · o", "so"),
+        S("The man ran, so the dog ran.", "so: what came of it"),
+        W("how + ever", "however"),
+        S("The man ran. However, the dog did not run.", "however: a longer word for but, in a new sentence"),
+        S("The man was happy. The man ran.", "two sentences"),
+        W("b · e · c · au · se", "because"),
+        S("The man ran because he was happy.", "because gives the reason"), S("Because he was happy, the man ran.", "the reason comes first, with a comma"),
+        S("The man ran with the dog today because he was happy.", "with the with phrase and the time word", True),
+        W("a · s", "as"), W("w · e · ll", "well"),
+        S("The dog ran with the man today because it was happy as well.", "the doers swapped, with as well", True),
+        W("wh · y", "why"),
+        Q("Why did the man run?", "The man ran because he was happy.", "why asks and because answers"),
+        S("Because the happy man and the happy dog ran today, they are happier.", "two doers, both described", True),
+        S("The man and the dog ran so that they could be happy.", "so that: what they were after"),
+        S("The man and the dog ran so that they could be the happiest.", "with happy + est", True),
+        Q("Why did they run?", "They ran so that they could be the happiest.", "the question and its answer"),
+        T("Why did the man run? Why did the dog run? Why do you run?"), R("Write two short sentences. Then join them with because.")]),
+    ("If", "One thing hangs on another.", [
+        W("i · f", "if"),
+        S("The dog runs if the man runs.", "if"), S("If the man runs, the dog runs.", "the if part comes first, with a comma"),
+        S("If the man runs, the dog will run.", "will: what follows"), S("The dog will run if the man runs.", "the if part at the end"),
+        S("If the man ran, the dog would run.", "not so now: ran and would"),
+        S("If the man had run, the dog would have run.", "it did not happen: had run and would have"),
+        S("If they run, they will be happy.", "with they and happy"),
+        W("m · ore", "more"),
+        S("They will be happier if they run more.", "more"),
+        S("Tomorrow, they will run.", "a time word in front", True),
+        S("Tomorrow, they will run more than they did today.", "than sets one day against the other"),
+        S("They will be the happiest man and the happiest dog if they run more than they did today.", "all of it together", True),
+        Q("Will they be happy if they run?", "Yes, they will be happy if they run.", "the question and its answer"),
+        T("What will the dog do if the man runs? What will you do if it rains?"), R("Write one if sentence twice, with the if part at each end.")]),
+    ("The longest sentences", "Everything joined.", [
+        W("m · a · ke", "make"), W("make + s", "makes"),
+        S("Running makes the man happy.", "running is the doer now"), S("Running makes men and dogs happy.", "men changes its vowel, dogs adds -s"),
+        W("d · oe · s", "does"),
+        Q("Does running make the man and the dog happy?", "Yes, running makes the man and the dog happy.", "does asks, and makes goes back to make"),
+        Q("Does running make the man and the dog the happiest?", "It might.", "with happy + est", True),
+        W("be + ing", "being"),
+        S("Being with the dog makes the man happy.", "being is the doer"),
+        W("a · n · y", "any"), W("e · v · er", "ever"),
+        S("The man will be happier than any man has ever been.", "than any, and has ever been"),
+        S("The man and the dog will be happier than any man and any dog have ever been.", "two doers, so have"),
+        S("Tomorrow, if they run more than today, the man and the dog will be happier than any man and any dog have ever been.", "the time word and the if part in front"),
+        W("may + be", "maybe"),
+        S("Maybe that will make them the happiest.", "maybe. That points back to the running."),
+        S("Tomorrow, if they run more than today, the man and the dog will be happier than any man and any dog have ever been because running makes men and dogs happy and maybe that will make them the happiest.", "everything joined: 39 words", True),
+        T("Does running make dogs happy? What makes you happy? What would make you the happiest?"), R("Write your own long sentence about the man and the dog.")]),
+]
+
+# Words that must not appear in anything a learner reads (18 December 2026, Dante: "Mom has a wet mop is uncomfortably
+# graphic innuendo. Buns, mops, clams and tan bags are a problem", and the test is whether a grade 8 boy would snicker).
+BANNED = {"bun", "mop", "clam", "bag", "box", "nut", "wet", "hot", "tan", "damp", "plum", "melon", "jug", "rod", "bed", "pet", "rub", "lap", "bum", "tit", "hump", "bang", "lick",
+          "suck", "sack", "ball", "wood", "stiff", "moist", "hard", "tip", "tool", "peg", "nip", "hole", "gap", "slit", "lump", "bush", "muff", "beaver", "log", "yam", "fig", "pole",
+          "stick", "wand", "hose", "pipe", "nail", "screw", "bone", "meat", "peach", "cherry", "cream", "juice", "knob", "shaft", "junk", "cock", "dick", "pussy", "kitty"}
+
+_text = lambda c: " ".join(c["s"]) if isinstance(c["s"], tuple) else c["s"]
+
+
+def check():
+    """No banned word, and every word in a sentence has been brought in as a new word in this pass or an earlier one."""
+    bad, known = [], set()
+    for n, (title, _, cards) in enumerate(PASSES, 1):
+        for c in cards:
+            words = re.findall(r"[a-z']+", _text(c).lower().replace("\u2019", "'"))
+            hit = [w for w in words if w in BANNED or (w.endswith("s") and w[:-1] in BANNED)]
+            if hit: bad.append(f"pass {n}: banned word {hit[0]} in '{_text(c)}'")
+            if c["k"] == "w": known.add(c["s"][1].lower())
+            elif c["k"] in ("s", "q"):
+                new = [w for w in words if w not in known and w not in FREE]
+                if new: bad.append(f"pass {n}: {sorted(set(new))} not brought in before '{_text(c)}'")
+    return bad
+
+
+FREE = {"yes", "no", "a", "to", "for", "of", "in"}        # small words used in answers and frames without a card of their own
+
+
+def counts():
+    return {k: sum(1 for _, _, cs in PASSES for c in cs if c["k"] == k) for k in "wsqtr"}
