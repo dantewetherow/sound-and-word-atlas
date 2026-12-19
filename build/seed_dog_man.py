@@ -42,28 +42,29 @@ C = lambda model, turned: {"k": "c", "s": (model, turned), "n": "copy the senten
 OWN = {"k": "r", "s": "Write your own, with a new actor.", "n": "write one like it"}      # passes() puts the copy pair on this card too
 
 PASSES = [
+    # 19 December 2026, Dante: "Let's start it with a dog, a man. Then the first word is a, which is nice." The
+    # kernel runs on a. The comes in the second pass, where his own first sentences sit, and one after it ("Could we
+    # also add a dog, one dog, a man, one man ... one and a and an when it's necessary later on"). An waits for the
+    # first describing word that begins with a vowel sound (unhappy).
     ("The kernel", "A doer and an action. The two doers swap places.", [
-        W("d · o · g", "dog"), W("m · a · n", "man"), W("r · a · n", "ran"), W("th · e", "the"), W("a · n · d", "and"), W("w · i · th", "with"),
-        S("The dog.", "the and a noun"), S("The man.", "the noun swapped", True),
+        W("a", "a"), W("d · o · g", "dog"), W("m · a · n", "man"), W("r · a · n", "ran"), W("a · n · d", "and"), W("w · i · th", "with"),
+        S("A dog.", "a and a noun"), S("A man.", "the noun swapped"),
+        S("A dog ran.", "doer and action"), S("A man ran.", "the doer swapped"),
+        S("A dog and a man ran.", "and joins two doers"), S("A man and a dog ran.", "the two swap"),
+        S("A dog ran with a man.", "the second doer moves into a with phrase"), S("A man ran with a dog.", "the two swap"),
+        T("Who ran? Who ran with a dog?"), C("A dog ran with a man.", "A man ran with a dog."), OWN]),
+    ("The dog, one dog", "The and one in the place of a.", [
+        W("th · e", "the"),
+        S("The dog.", "the: the one we know"), S("The man.", "the noun swapped", True),
         S("The dog ran.", "doer and action", True), S("The man ran.", "the doer swapped", True),
         S("The dog and the man ran.", "and joins two doers", True), S("The man and the dog ran.", "the two swap"),
-        S("The dog ran with the man.", "the second doer moves into a with phrase", True), S("The man ran with the dog.", "the two swap", True),
-        T("Who ran? Who ran with the dog?"), C("The dog ran with the man.", "The man ran with the dog."), OWN]),
-    # 19 December 2026, Dante: "Could we also add a dog, one dog, a man, one man ... one and a and an when it's
-    # necessary later on." A and one come straight after the kernel. An waits for the first describing word that
-    # begins with a vowel sound (unhappy).
-    ("A dog, one dog", "A and one in the place of the.", [
-        W("a", "a"),
-        S("A dog.", "a: any one dog"), S("A man.", "the noun swapped"),
-        S("A dog ran.", "a doer with a"), S("A man ran.", "the doer swapped"),
-        S("A dog ran with a man.", "a on both"), S("A man ran with a dog.", "the two swap"),
-        S("A dog and a man ran.", "and joins two doers"),
-        S("The dog ran with a man.", "the for the one we know, a for a new one"), S("The man ran with a dog.", "the two swap"),
+        S("The dog ran with the man.", "the with phrase", True), S("The man ran with the dog.", "the two swap", True),
+        S("The dog ran with a man.", "the for the one we know, a for a new one"), S("A dog ran with the man.", "the two swap"),
         W("one", "one"),
         S("One dog.", "one: a count"), S("One man.", "the noun swapped"),
         S("One dog ran.", "a doer with one"), S("One man ran.", "the doer swapped"),
         S("One dog ran with one man.", "one on both"), S("One man ran with a dog.", "one and a"),
-        T("Is it a dog or the dog? How many men ran?"), C("A dog ran with a man.", "A man ran with a dog."), OWN]),
+        T("Is it a dog or the dog? How many men ran?"), C("The dog ran with the man.", "The man ran with the dog."), OWN]),
     ("A time word", "Today goes at the end, then at the front.", [
         W("to + day", "today"),
         S("The dog ran today.", "a time word at the end"), S("Today, the dog ran.", "the time word in front, with a comma"),
