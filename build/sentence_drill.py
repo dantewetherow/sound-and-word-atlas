@@ -395,10 +395,10 @@ def write(door_page, X):
 <p class="lead">Sentences to read aloud, from the simplest kind to the most built-up. The words stay easy. The sentence is what gets harder.</p>
 </div></section>
 <section class="about sdg" aria-labelledby="sdg-h"><div class="wrap">
-<h2 id="sdg-h">The dog and the man</h2>
+<h2 id="sdg-h">A dog and his man</h2>
 <p class="sub">Two doers, one action and one describing word, grown from single sounds to the longest sentence. Each new word comes in by its sounds first.</p>
 <div class="wd-chips" role="group" aria-label="Passes in the drill">{gchips}</div>
-<div class="tm-set wd-set" role="group" aria-label="Settings for the dog and the man">
+<div class="tm-set wd-set" role="group" aria-label="Settings for a dog and his man">
   {seg("cards", "Cards", [("all", "All"), ("read", "Words and sentences"), ("ask", "Questions"), ("talk", "Talk and write")])}
 </div>
 <div class="wd-go-row"><button type="button" class="tm-go sdg-go">Drill</button><span class="sdg-n" aria-live="polite"></span></div>
@@ -435,7 +435,7 @@ def write(door_page, X):
 <p class="sub">The levels are the revised Developmental Level scale (<a href="{SRC}">Covington, He, Brown, Naci and Brown 2006</a>), which revises a scale by Rosenberg and Abbeduto (1987). It sorts sentences by the order in which children come to say them. The names and descriptions in this table are our plain wording of the report&rsquo;s definitions, and the {nsent} sentences are ours.</p>
 <div class="sd-tbl"><table><thead><tr><th scope="col">Level</th><th scope="col">Name here</th><th scope="col">What it is</th><th scope="col">One of its sentences</th></tr></thead><tbody>{rows}</tbody></table></div>
 <p class="sub">The report says that only part of the order rests on what children have been seen to do. The rest was filled in by reasoning about grammar. So the order is a fair guide and has not been tested level by level.</p>
-<h2 id="sd-simple">The dog and the man, pass by pass</h2>
+<h2 id="sd-simple">A dog and his man, pass by pass</h2>
 <p class="sub">This part is Dante Wetherow&rsquo;s design. He wrote the sentences marked with a star and set out what the passes should do. The other lines fill in the steps between his, and are ours. He has not yet read every one.</p>
 <p class="sub">A seed is two doers, one verb and one describing word: <i>the dog</i>, <i>the man</i>, <i>run</i> and <i>happy</i>. The passes take that one seed through the core of English grammar. The doers swap places and pieces move to the front and the back, so the same words come round many times. Every sentence is about the same run, so the meaning carries from card to card.</p>
 <p class="sub">The aim is decoding in context, by sound and by word part. The grammar goes well past the early steps of the path, and that is meant. Nothing here tests how fast a learner reads.</p>

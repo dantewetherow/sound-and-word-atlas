@@ -1,4 +1,4 @@
-"""One seed, fully grown: the dog and the man (19 December 2026, Dante Wetherow's design, given by voice and text).
+"""One seed, fully grown: a dog and his man, first called the dog and the man (19 December 2026, Dante Wetherow's design, given by voice and text).
 
 He wrote the seed's landmark sentences himself ("The man. The dog ran. The man ran. The dog and the man ran. The dog
 ran with the man ... Tomorrow, if they run more than today, the man and the dog will be happier than any man and any dog
@@ -49,6 +49,21 @@ PASSES = [
         S("The dog and the man ran.", "and joins two doers", True), S("The man and the dog ran.", "the two swap"),
         S("The dog ran with the man.", "the second doer moves into a with phrase", True), S("The man ran with the dog.", "the two swap", True),
         T("Who ran? Who ran with the dog?"), C("The dog ran with the man.", "The man ran with the dog."), OWN]),
+    # 19 December 2026, Dante: "Could we also add a dog, one dog, a man, one man ... one and a and an when it's
+    # necessary later on." A and one come straight after the kernel. An waits for the first describing word that
+    # begins with a vowel sound (unhappy).
+    ("A dog, one dog", "A and one in the place of the.", [
+        W("a", "a"),
+        S("A dog.", "a: any one dog"), S("A man.", "the noun swapped"),
+        S("A dog ran.", "a doer with a"), S("A man ran.", "the doer swapped"),
+        S("A dog ran with a man.", "a on both"), S("A man ran with a dog.", "the two swap"),
+        S("A dog and a man ran.", "and joins two doers"),
+        S("The dog ran with a man.", "the for the one we know, a for a new one"), S("The man ran with a dog.", "the two swap"),
+        W("one", "one"),
+        S("One dog.", "one: a count"), S("One man.", "the noun swapped"),
+        S("One dog ran.", "a doer with one"), S("One man ran.", "the doer swapped"),
+        S("One dog ran with one man.", "one on both"), S("One man ran with a dog.", "one and a"),
+        T("Is it a dog or the dog? How many men ran?"), C("A dog ran with a man.", "A man ran with a dog."), OWN]),
     ("A time word", "Today goes at the end, then at the front.", [
         W("to + day", "today"),
         S("The dog ran today.", "a time word at the end"), S("Today, the dog ran.", "the time word in front, with a comma"),
@@ -68,6 +83,7 @@ PASSES = [
         W("dog + s", "dogs"), W("m · e · n", "men", "more than one man: the vowel changes"), W("th · e · se", "these"), W("th · o · se", "those"),
         S("These dogs ran.", "these: more than one, near"), S("Those men ran.", "those: more than one, far"),
         S("These men ran with those dogs.", "both"),
+        S("One dog ran here. Those dogs ran there.", "one, then more than one"), S("A man ran. Then these men ran.", "a, then these"),
         T("Which dog ran? Point to this dog. Point to that dog."), C("This dog ran here.", "That dog ran there."), OWN]),
     # 19 December 2026, Dante: "I'd also like to work in a variety of forms like before, beyond, between, any other
     # morphological contractions of be plus ... a nice cluster of prepositions ... as a cluster with legomorphic
@@ -301,11 +317,14 @@ PASSES = [
         Q("How did the man run?", "The man ran happily.", "how asks for the way it was done"), Q("How happy is the dog?", "The dog is the happiest.", "how with a describing word"),
         W("un + happy", "unhappy"),
         S("The man was unhappy.", "un + happy: not happy"), S("The man was unhappy. He ran. Now he is happy.", "three short sentences tell what changed"),
+        W("a · n", "an", "an stands where a would, before a vowel sound"),
+        S("A happy dog ran.", "a before happy"), S("An unhappy man ran.", "an before unhappy"),
+        S("A happy dog ran with an unhappy man.", "a and an in one sentence"), S("An unhappy dog ran with a happy man.", "the two swap"),
         W("happy + ness", "happiness"),
         S("For the dog, a run is happiness.", "happy + ness: the thing itself. Run is a thing here."),
         T("Who is happier? What does it mean to be the happiest? Draw the happiest dog."), C("The dog is happy.", "The dog is happier."), OWN]),
     ("How many, how much", "Counting the doers, and asking for an amount.", [
-        W("one", "one"), W("t · w · o", "two"),
+        W("t · w · o", "two"),
         S("One dog ran.", "one"), S("Two dogs ran.", "two, and dog + s"), S("One man ran. Two men ran.", "man changes its vowel"),
         W("m · a · n · y", "many"),
         Q("How many dogs ran?", "Two dogs ran.", "how many asks for a number"), Q("How many men ran?", "One man ran.", "the doer swapped"),
@@ -467,7 +486,7 @@ def check():
     return bad
 
 
-FREE = {"yes", "no", "a", "for", "of", "in", "same", "see"}        # small words used in answers and frames without a card of their own
+FREE = {"yes", "no", "for", "of", "in", "same", "see"}        # small words used in answers and frames without a card of their own
 
 
 def counts():

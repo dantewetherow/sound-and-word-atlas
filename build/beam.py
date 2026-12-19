@@ -95,7 +95,7 @@ def write(door_page, X):
 <p class="sub">The picture comes from the gymnasium, which built sentences from a step&rsquo;s words and is off the pages for now. This page keeps the beam and holds it to {len(MODELS)} sentences. Every line is written out by hand, so nothing is put together as you tap. The lines are ours.</p>
 <h3 id="bm-all">Every line on this page</h3>
 <div class="tablewrap"><table class="tm-tbl sd-tbl"><thead><tr><th scope="col">&nbsp;</th>{"".join(f'<th scope="col">{html.escape(name)}</th>' for _, name, _, _ in STATES)}</tr></thead><tbody>{rows}</tbody></table></div>
-<p class="sub">The same sentences are grown a step at a time, with each word decoded first, in <a href="sentence-drill.html">the dog and the man</a>.</p>
+<p class="sub">The same sentences are grown a step at a time, with each word decoded first, in <a href="sentence-drill.html">a dog and his man</a>.</p>
 </div></section>
 <script type="application/json" class="bm-data">{json.dumps({"m": MODELS, "s": [[k, d] for k, _, _, d in STATES]}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script>
 {JS}"""
