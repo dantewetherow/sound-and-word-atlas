@@ -150,6 +150,11 @@ SITE_RULED = {
     "below": "c.b l.e + | c.l t.ow", "beyond": "c.b l.e + | c.y s.o c.nd", "beneath": "c.b l.e + | c.n t.ea g.th",
     "today": "c.t b.o + | c.d t.ay ; schwa 1", "tomorrow": "c.t b.o + | c.m s.o x.rr | t.ow ; schwa 1",   # the dog and the man, 19 December 2026: to as in today, orrow as follow (c.f s.o x.ll | t.ow)
     "around": "b.a + | c.r t.ou c.nd ; schwa 0",
+    # become and begin in the dog and the man, 19 December 2026: become + s as hopes and gets; be + came (came: c.c l.a c.m e>);
+    # becoming as loving (the e drops, the seam closes the syllable); begins, wants and likes add + c.s to their base
+    "becomes": "c.b l.e + | c.c b.o c.m e0 + c.s ; says 3 u", "became": "c.b l.e + | c.c l.a c.m e>",
+    "becoming": "c.b l.e + | c.c b.o c.m + | s.i k.ng ; says 3 u", "begins": "c.b l.e | c.g s.i c.n + c.s",
+    "wants": "c.w b.a c.nt + c.s ; says 1 ah", "likes": "c.l l.i c.k e> + c.s",
     # the a- cluster in the dog and the man, 19 December 2026: a + as in around; cross as loss, long as long, head as head
     "across": "b.a + | c.cr s.o k.ss ; schwa 0", "along": "b.a + | c.l s.o k.ng ; schwa 0", "ahead": "b.a + | c.h t.ea c.d ; schwa 0 ; cup 2",
 }

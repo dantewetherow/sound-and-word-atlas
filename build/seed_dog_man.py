@@ -186,9 +186,42 @@ PASSES = [
         S("The man was happy.", "was: before now"), S("The dog and the man were happy.", "were for two"),
         S("The man will be happy.", "will be"), S("The dog can be happy.", "can be"), S("The man should be happy.", "should be"),
         S("The man is not happy.", "not"), S("The dog was not happy.", "not after was"),
+        # become, 19 December 2026 (Dante: "Add become to the be pass"): a be- word that does the work of is, with change in it
+        W("be + come", "become"),
+        S("The man will become happy.", "become: come to be"), S("The dog can become happy.", "with can"),
+        W("become + s", "becomes"),
+        S("The dog becomes happy.", "now, with one doer"),
+        W("be + came", "became"),
+        S("The man became happy.", "before now: the vowel changes"), S("The dog and the man became happy.", "two doers"),
+        Q("Did the dog become happy?", "Yes, the dog became happy.", "did asks, and became goes back to become"),
+        W("becom(e) + ing", "becoming", "become and -ing: the e drops"),
+        S("The man is becoming happy.", "with is"),
         S("The happy man ran.", "the describing word moves in front of the doer"), S("The happy dog ran.", "the doer swapped"),
         S("The happy man ran with the happy dog.", "both"),
         T("Is the dog happy? How can you tell that a dog is happy?"), C("The dog is happy.", "The dog was happy."), OWN]),
+    # 19 December 2026, Dante: "build the begin to run pass". A second verb joined by to: the seed had none.
+    ("Begin to run", "One verb leads into another, joined by to.", [
+        W("b · e · g · i · n", "begin"), W("t · o", "to"),
+        S("The dog will begin to run.", "begin, then to, then the plain verb"), S("The man will begin to run.", "the doer swapped"),
+        W("begin + s", "begins"),
+        S("The dog begins to run.", "now, with one doer"), S("The man begins to run with the dog.", "with the with phrase"),
+        W("b · e · g · a · n", "began"),
+        S("The dog began to run.", "before now: the vowel changes"), S("Today, the man began to run.", "a time word in front"),
+        Q("Did the dog begin to run?", "Yes, the dog began to run.", "did asks, and began goes back to begin"),
+        S("The dog began running.", "running in place of to run"),
+        W("w · a · nt", "want"), W("want + s", "wants"),
+        S("The dog wants to run.", "want to"), S("The man wants to run with the dog.", "the doer swapped"),
+        W("want + ed", "wanted"),
+        S("The dog wanted to run.", "before now"), S("The man did not want to run.", "not, and wanted goes back to want"),
+        Q("Did the man want to run?", "No, the man did not want to run.", "the question and its no"),
+        W("l · i · ke", "like"), W("like + s", "likes"),
+        S("The man and the dog like to run.", "like to, with two doers"), S("The dog likes to run.", "one doer, so like + s"), S("The man likes to run beside the dog.", "with a be- word"),
+        W("tr · y", "try"), W("try + es", "tries", "try and -es: the y is written i"),
+        S("The man will try to run.", "try to"), S("The dog tries to run ahead of the man.", "with an a- word"),
+        W("try + ed", "tried", "try and -ed: the y is written i"),
+        S("The man tried to run.", "before now"),
+        S("The man wants to be happy.", "to be"), S("The dog wants to become happy.", "to become"),
+        T("What do you want to do today? What do you like to do? What will you try to do?"), C("The dog runs.", "The dog wants to run."), OWN]),
     ("He, it, they, I, you, we", "Short words that stand for the doers.", [
         W("h · e", "he"),
         S("The man ran. He ran.", "he stands for the man"),
@@ -260,6 +293,7 @@ PASSES = [
         S("The dog is happier than the man.", "than sets one against the other"),
         Q("Is the man happier than the dog?", "No, the dog is happier.", "the question and its answer"),
         W("happy + est", "happiest"),
+        S("The dog became happier.", "with became"),
         S("The dog is the happiest.", "happy + est: more than all others"), S("The happiest dog ran with the happiest man.", "in front of both doers"),
         W("happy + ly", "happily"),
         S("The man ran happily.", "happy + ly: how he ran"), S("The dog ran happily with the man.", "with the with phrase"),
@@ -292,6 +326,8 @@ PASSES = [
         W("h · a · d", "had"),
         S("The man had run.", "had: before then"),
         W("b · ee · n", "been"),
+        W("b · e · g · u · n", "begun"),
+        S("The dog has begun to run.", "has and begun: the vowel changes again"), S("The man has become happy.", "has and become"),
         S("The dog has been running.", "has been, with running"), S("They have been running.", "have for they"), S("The man has been happy.", "has been, with a describing word"),
         S("The man could have run.", "could have: he was able to, and did not"), Q("Could the man have run?", "Yes, the man could have run.", "only could moves"),
         Q("Could they have run?", "Yes, they could have run.", "with they"),
@@ -431,7 +467,7 @@ def check():
     return bad
 
 
-FREE = {"yes", "no", "a", "to", "for", "of", "in", "same", "see"}        # small words used in answers and frames without a card of their own
+FREE = {"yes", "no", "a", "for", "of", "in", "same", "see"}        # small words used in answers and frames without a card of their own
 
 
 def counts():
