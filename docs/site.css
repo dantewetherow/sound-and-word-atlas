@@ -1837,31 +1837,47 @@ header.site.pinned details.navg .ng-panel { max-height: calc(100dvh - 150px); ov
 .sd-card .sd-tag { margin: 0; font: 600 clamp(.9rem, 1.6vw, 1.3rem)/1 var(--ui, var(--body)); letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }
 /* the beam (19 December 2026): the gymnasium's picture, held to a few model sentences */
 .bm .wd-chips { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
-.bm-board { margin: 26px auto 10px; max-width: 900px; display: grid; justify-items: center; gap: 0; }
-.bm-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 14px; width: min(100%, 760px); min-height: 4.2rem; }
+.bm-stage { margin-top: 18px; background: var(--paper); }
+.bm-bar { display: flex; justify-content: flex-end; gap: 8px; }
+.bm-bar button { font: inherit; font-weight: 600; border: 1px solid var(--line); border-radius: 10px; padding: 6px 14px; background: none; color: var(--ink); cursor: pointer; }
+.bm-prev, .bm-next { display: none; font-size: 1.3rem; line-height: 1; }
+.bm-board { margin: 10px auto 10px; max-width: 1080px; display: grid; justify-items: center; gap: 0; }
+.bm-row { display: grid; grid-template-columns: minmax(3.4em, 1fr) minmax(0, auto) minmax(3.4em, 1fr); align-items: end; gap: 14px; width: min(100%, 940px); min-height: 5rem; }
 .bm-pan { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
 .bm-left { justify-content: flex-end; } .bm-right { justify-content: flex-start; }
-.bm-w { font-family: var(--body); font-size: clamp(1.5rem, 4.4vw, 2.6rem); line-height: 1.15; color: var(--ink); }
+.bm-w { display: inline-block; font-family: var(--body); font-size: clamp(1.5rem, 5.4vw, 3.6rem); line-height: 1.15; color: var(--ink); }
 .bm-actor { color: var(--subject); font-weight: 600; text-align: center; }
 .bm-pan .bm-w { padding: 2px 12px; border-radius: 10px; background: var(--line); }
 .bm-pan .bm-new { outline: 3px solid var(--modal); }
 .bm-pan .bm-not { background: none; padding: 2px 0; color: var(--verb); }
-.bm-pan .bm-loud { font-weight: 700; font-size: clamp(1.9rem, 5.6vw, 3.3rem); box-shadow: 0 5px 0 var(--verb); }
+.bm-pan .bm-bond { box-shadow: inset 0 -5px 0 var(--verb); }
+.bm-pan .bm-loud { font-weight: 700; font-size: clamp(1.9rem, 6.6vw, 4.4rem); box-shadow: 0 5px 0 var(--verb); }
 .bm-pan .bm-none { min-width: 3.2em; background: none; border: 2px dashed var(--line); }
-.bm-sq { align-self: center; font-size: clamp(1rem, 2.6vw, 1.4rem); color: var(--soft); border-left: 2px solid var(--line); padding-left: 10px; }
-.bm-beam { width: min(100%, 760px); height: 0; border-top: 4px solid var(--modal); position: relative; margin: 6px 0 40px; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
-.bm-beam::after { content: ""; position: absolute; left: 50%; top: 0; transform: translateX(-50%); border: 17px solid transparent; border-top: 26px solid var(--subject); border-bottom: 0; }
+.bm-beam { width: min(100%, 940px); height: 0; border-top: 5px solid var(--modal); position: relative; margin: 6px 0 46px; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.bm-beam::after { content: ""; position: absolute; left: 50%; top: 0; transform: translateX(-50%); border: 20px solid transparent; border-top: 30px solid var(--subject); border-bottom: 0; }
 .bm-board[data-tip="q"] .bm-beam { transform: rotate(-2.5deg); }
 .bm-board[data-tip="c"] .bm-beam { transform: rotate(2.5deg); }
-.bm-rest { min-height: 3rem; }
+.bm-rest { min-height: 3.6rem; }
 .bm-rest .bm-gone { color: var(--soft); text-decoration: line-through; text-decoration-thickness: 2px; opacity: .55; }
-.bm-lines { margin-top: 14px; text-align: center; }
-.bm-lines p { margin: 6px 0; font-family: var(--body); font-size: clamp(1.4rem, 3.8vw, 2.3rem); line-height: 1.25; color: var(--ink); text-wrap: balance; }
+.bm-lines { margin-top: 14px; text-align: center; min-height: 2.8em; }
+.bm-lines p { margin: 6px 0; font-family: var(--body); font-size: clamp(1.4rem, 4.2vw, 2.8rem); line-height: 1.25; color: var(--ink); text-wrap: balance; }
 .bm-lines b { font-weight: 700; box-shadow: 0 4px 0 var(--verb); }
 .bm-note { margin: 14px auto 0; max-width: 46rem; text-align: center; color: var(--soft); min-height: 3em; }
-.bm-set { display: flex; justify-content: center; margin: 8px 0 4px; }
-.bm-set .seg { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; border: 1px solid var(--line); border-radius: 14px; padding: 6px; }
+.bm-set { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 10px; margin: 8px 0 4px; }
+.bm-set .seg { flex: 0 1 auto; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 14px; padding: 6px; }
 .bm-set .seg button { font: inherit; font-weight: 600; border: 0; border-radius: 10px; padding: 10px 18px; background: none; color: var(--ink); cursor: pointer; }
-.bm-set .seg button[aria-checked="true"] { background: var(--ink); color: var(--paper); }
+.bm-set .seg button[aria-checked="true"], .bm-set .seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.bm-set .seg button:disabled { opacity: .4; cursor: default; }
 .bm-list { margin: 0 0 14px; padding-left: 1.2em; } .bm-list li { margin: 4px 0; }
+/* full screen, for showing to a class: the real thing where the browser has it, a fixed layer where it has not */
+.bm-stage:fullscreen, .bm-stage.bm-on { display: flex; flex-direction: column; justify-content: center; padding: 18px 24px; overflow: auto; }
+.bm-stage.bm-on { position: fixed; inset: 0; z-index: 90; margin: 0; }
+.bm-stage:fullscreen .bm-bar, .bm-stage.bm-on .bm-bar { position: absolute; top: 14px; right: 18px; }
+.bm-stage:fullscreen .bm-prev, .bm-stage:fullscreen .bm-next, .bm-stage.bm-on .bm-prev, .bm-stage.bm-on .bm-next { display: inline-block; }
+.bm-stage:fullscreen .bm-board, .bm-stage.bm-on .bm-board { max-width: none; width: 100%; }
+.bm-stage:fullscreen .bm-row, .bm-stage:fullscreen .bm-beam, .bm-stage.bm-on .bm-row, .bm-stage.bm-on .bm-beam { width: min(100%, 1500px); }
+.bm-stage:fullscreen .bm-w, .bm-stage.bm-on .bm-w { font-size: clamp(1.6rem, 6.4vw, 6rem); }
+.bm-stage:fullscreen .bm-loud, .bm-stage.bm-on .bm-loud { font-size: clamp(2rem, 7.6vw, 7.2rem); }
+.bm-stage:fullscreen .bm-lines p, .bm-stage.bm-on .bm-lines p { font-size: clamp(1.5rem, 5vw, 4.6rem); }
+.bm-stage:fullscreen .bm-note, .bm-stage.bm-on .bm-note { font-size: 1.3rem; }
 @media (prefers-reduced-motion: reduce) { .bm-beam { transition: none; } }
