@@ -90,6 +90,29 @@ PASSES = [
         S("The dog ran beneath the tree.", "beneath: under"), S("The man ran beneath that tree.", "the doer swapped, with that"),
         S("The dog ran before the man, beside the hill and beyond the tree.", "three phrases in a row"),
         T("Stand beside a friend. Stand behind a friend. Who is between you?"), C("The dog ran behind the man.", "The man ran behind the dog."), OWN]),
+    # 19 December 2026, Dante: "I want to add the a- words." The sister cluster to the be- words. Five show as a and a
+    # second part that is a word (a + cross). Above, about and among come in by their sounds, since bove, bout and
+    # mong are not words a learner knows.
+    ("Across, along, around, above, about, among, ahead, away", "Place words that begin with a.", [
+        W("r · oa · d", "road"), W("a + cross", "across"),
+        S("The dog ran across the road.", "across: from one side to the other"), S("The man ran across the road.", "the doer swapped"),
+        W("a + long", "along"),
+        S("The man ran along the road.", "along: following its length"), S("The dog ran along the road with the man.", "with the with phrase"),
+        W("a + round", "around"),
+        S("The dog ran around the tree.", "around: in a ring"), S("The man ran around the hill.", "the doer and the place swapped"),
+        S("Around the tree, the dog ran.", "the phrase in front, with a comma"),
+        W("a · b · o · ve", "above"),
+        S("The dog ran above the road.", "above: higher than"), S("The man ran below the road.", "below, its other side"),
+        W("a · b · ou · t", "about"),
+        S("The dog ran about.", "about: here and there"), S("The dog ran about with the man.", "with the with phrase"),
+        W("a · m · o · ng", "among"), W("tree + s", "trees"),
+        S("The dog ran among the trees.", "among: in the middle of many"), S("The man ran among those dogs.", "the doer swapped, with those"),
+        W("a + head", "ahead"),
+        S("The dog ran ahead.", "ahead: in front"), S("The dog ran ahead of the man.", "of names who is behind"), S("The man ran ahead of the dog.", "the two swap"),
+        W("a + way", "away"),
+        S("The dog ran away.", "away: off from here"), S("The dog ran away. Then the man ran away.", "with then"),
+        S("The dog ran ahead of the man, across the road and around the hill.", "three phrases in a row"),
+        T("Walk around your chair. Who sits across from you? What is above you?"), C("The dog ran ahead of the man.", "The man ran ahead of the dog."), OWN]),
     ("Can, will, did", "A helper goes in front of the verb, and the verb goes back to run.", [
         W("r · u · n", "run"), W("c · a · n", "can"),
         S("The dog can run.", "can, and ran goes back to run"), S("The man can run.", "the doer swapped"),

@@ -150,6 +150,8 @@ SITE_RULED = {
     "below": "c.b l.e + | c.l t.ow", "beyond": "c.b l.e + | c.y s.o c.nd", "beneath": "c.b l.e + | c.n t.ea g.th",
     "today": "c.t b.o + | c.d t.ay ; schwa 1", "tomorrow": "c.t b.o + | c.m s.o x.rr | t.ow ; schwa 1",   # the dog and the man, 19 December 2026: to as in today, orrow as follow (c.f s.o x.ll | t.ow)
     "around": "b.a + | c.r t.ou c.nd ; schwa 0",
+    # the a- cluster in the dog and the man, 19 December 2026: a + as in around; cross as loss, long as long, head as head
+    "across": "b.a + | c.cr s.o k.ss ; schwa 0", "along": "b.a + | c.l s.o k.ng ; schwa 0", "ahead": "b.a + | c.h t.ea c.d ; schwa 0 ; cup 2",
 }
 
 # The affixes and roots placed on the steps (the manual's "Parts on the steps", 10 November 2026), each marked as it is
