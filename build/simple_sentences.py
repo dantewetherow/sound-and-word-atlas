@@ -66,6 +66,22 @@ SEEDS = [
     S(2, "d", ["left"], None, ["Dad", "The kid", "The man"], ["at camp", "in the tent"], ["at dusk", "at ten"], ["glad", "last"], objs=["a gift", "a lamp", "a map"], recips=["Mom", "the band", "the kid"]),
 ]
 
+# The innermost core (18 December 2026, Dante: "Is there a reason we are avoiding, CV in the first steps? I go, we go,
+# she goes, he goes, I do, we do, she does, he does, etc?"). There was no reason. These come first in each shape of
+# layer 1: the smallest words, with I, we, he, she and it as the doer. The verb changes with the doer (I go, she
+# goes), so the sentences are written out by hand. No "do it" and no "goes in" with it: the grade 8 test.
+CORE = [("kernel", "i", "go", ["I go.", "We go.", "He goes.", "She goes.", "It goes."]),
+        ("kernel", "i", "do", ["I do.", "We do.", "He does.", "She does.", "It does."]),
+        ("kernel", "t", "got it", ["I got it.", "We got it.", "He got it.", "She got it."]),
+        ("kernel", "t", "did it", ["I did it.", "We did it.", "He did it.", "She did it."]),
+        ("after", "i", "go", ["I go up.", "We go in.", "He goes up.", "She goes in.", "It goes up.", "We go on."]),
+        ("after", "i", "is", ["I am in.", "I am up.", "He is in.", "She is up.", "It is on.", "We are in."]),
+        ("before", "i", "go", ["At six, I go.", "At ten, we go.", "At six, he goes.", "At ten, she goes."]),
+        ("before", "i", "do", ["So do I.", "So do we.", "So does he.", "So does she."]),
+        ("help", "i", "go", ["I can go.", "We can go.", "He can go.", "She did go.", "I do not go.", "We do not go.", "He does not go.", "She does not go."]),
+        ("two", "i", "go", ["At six, we go up.", "At ten, she goes in.", "At six, he can go.", "At ten, I do not go."]),
+        ("ing", "i", "go", ["I am going.", "We are going.", "He is going up.", "She is going in."])]
+
 _cap = lambda x: x[0].upper() + x[1:]
 _low = lambda a: a[0].lower() + a[1:] if a.startswith("The ") else a
 _pick = lambda xs, i: xs[i % len(xs)]
@@ -131,10 +147,12 @@ def cells():
     for layer in (1, 2):
         grown = [(s, grow(s)) for s in SEEDS if s["layer"] == layer]
         for key, label in SHAPES:
+            if layer == 1: out += [(1, key, label, kind, verb, sents) for k, kind, verb, sents in CORE if k == key]
             for kind in TYPES:
                 out += [(layer, key, label, kind, s["name"], g[key]) for s, g in grown if s["kind"] == kind and g[key]]
     grown = [(s, parts(s)) for s in SEEDS]
     for key, label in PARTS:
+        out += [(3, key, label, kind, verb, sents) for k, kind, verb, sents in CORE if k == key]
         for kind in TYPES:
             out += [(3, key, label, kind, s["name"], g[key]) for s, g in grown if s["kind"] == kind and g[key]]
     return out
@@ -147,7 +165,7 @@ _shape = lambda w: "".join("V" if c in _V else "C" for c in w)
 # into a snicker once a person stands beside them. The build stops on any of them, in any form.
 BANNED = {"bun", "mop", "clam", "bag", "box", "nut", "wet", "hot", "tan", "damp", "plum", "melon", "jug", "rod", "bed", "pet", "rub", "lap", "bum", "tit", "hump", "bang", "lick",
           "suck", "sack", "ball", "wood", "stiff", "moist", "hard", "tip", "tool", "peg", "nip", "hole", "gap", "slit", "lump", "bush", "muff", "beaver", "log", "yam", "fig", "pole", "stick", "wand", "hose", "pipe", "nail", "screw", "bone", "meat", "peach", "cherry", "cream", "juice", "knob", "shaft", "junk", "cock", "dick", "pussy", "kitty"}
-FREE = {"the", "a"}                    # in every sentence; not held to the word shapes
+FREE = {"the", "a", "i", "she", "goes", "does", "are"}      # the and a everywhere; the rest so that I go and she goes can sit side by side                    # in every sentence; not held to the word shapes
 L1 = {"CV", "VC", "CVC"}
 L2 = L1 | {"CVCC", "CCVC", "CCVCC"}
 
