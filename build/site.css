@@ -1833,4 +1833,5 @@ header.site.pinned details.navg .ng-panel { max-height: calc(100dvh - 150px); ov
 @keyframes sdw { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .sd-card .sd-w g.nz5 > text { transition: none; } .sd-card .sd-w.in { animation: none; } }
 .sd-card .sd-t { font-size: clamp(1.5rem, min(4.2vw, 8vh), 3.6rem); }
+.sd-card .sd-ask { color: var(--soft); margin-top: 1vh; }
 .sd-card .sd-tag { margin: 0; font: 600 clamp(.9rem, 1.6vw, 1.3rem)/1 var(--ui, var(--body)); letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }

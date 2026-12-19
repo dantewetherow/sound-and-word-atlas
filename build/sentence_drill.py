@@ -342,21 +342,22 @@ def write(door_page, X):
     import seed_dog_man as SD
     sbad = SD.check()
     assert not sbad, "sentence drill, the dog and the man: " + "; ".join(sbad[:12])
-    G = [{"n": n, "t": title, "c": [dict({"k": c["k"], "s": list(c["s"]) if isinstance(c["s"], tuple) else c["s"], "n": c["n"]}, **({"sum": c["sum"], "of": c["of"]} if c["k"] == "w" else {})) for c in cards]}
-         for n, (title, _, cards) in enumerate(SD.PASSES, 1)]
+    G = [{"n": n, "t": title, "c": [dict({"k": c["k"], "s": list(c["s"]) if isinstance(c["s"], tuple) else c["s"], "n": c["n"]}, **({"sum": c["sum"], "of": c["of"]} if c["k"] == "w" else {"ask": c["ask"]} if c.get("ask") else {})) for c in cards]}
+         for n, (title, _, cards) in enumerate(SD.passes(), 1)]
     gcnt = SD.counts()
     gchips = "".join(f'<button type="button" class="wd-chip" data-g="{n}" aria-pressed="false" title="{html.escape(d)}"><b>{n}</b><span>{html.escape(title)}</span></button>'
-                     for n, (title, d, _) in enumerate(SD.PASSES, 1))
+                     for n, (title, d, _) in enumerate(SD.passes(), 1))
     def gtable(n, title, d, cards):
         kind = {"w": "New word", "s": "Read", "q": "Ask and answer", "t": "Talk", "c": "Copy", "r": "Write"}
         def cell(c):
             if c["k"] == "w": return f'{html.escape(c["s"][0])} <b>{html.escape(c["s"][1])}</b>'
+            if c.get("ask"): return f'{html.escape(c["s"][0])}<br>{html.escape(c["s"][1])}<br><i>{html.escape(c["ask"])}</i>'
             if c["k"] in "qc": return f'{html.escape(c["s"][0])}<br>{html.escape(c["s"][1])}'
             return html.escape(c["s"])
         body = "".join(f'<tr><th scope="row">{kind[c["k"]]}</th><td>{cell(c)}{" &#9733;" if c.get("star") else ""}</td><td>{html.escape(c["n"])}</td></tr>' for c in cards)
         return (f'<h3 id="pass-{n}">Pass {n}: {html.escape(title)}</h3><p class="sub">{html.escape(d)}</p>'
                 f'<div class="sd-scroll"><table class="tm-tbl sd-tbl sd-gtbl"><thead><tr><th scope="col">Card</th><th scope="col">What the learner sees</th><th scope="col">What is new</th></tr></thead><tbody>{body}</tbody></table></div>')
-    gtables = "".join(gtable(n, *x) for n, x in enumerate(SD.PASSES, 1))
+    gtables = "".join(gtable(n, *x) for n, x in enumerate(SD.passes(), 1))
     LW = ladder_words()
     for lad in LADDERS:
         assert lad["main"][0][0] == lad["k"] and all(0 <= at < len(lad["main"]) and k in SIDES and all(c for _, c in rs) for k, at, rs in lad["sides"]), lad["k"]
@@ -402,7 +403,7 @@ def write(door_page, X):
 </div>
 <div class="wd-go-row"><button type="button" class="tm-go sdg-go">Drill</button><span class="sdg-n" aria-live="polite"></span></div>
 <p class="sub t-only">There are {len(SD.PASSES)} passes, in order from the easiest sentences to the hardest. Pick one pass or several. A learner who is still decoding <i>dog</i> and <i>man</i> can stay in the first passes and come round them again. The later passes are there for the teacher to read aloud, trace and talk about. The learner takes over more of the reading on each visit.</p>
-<p class="sub t-only">A new word comes up as its marks alone. Tap, or press Space, and the letters come in one sound at a time. A silent <i>e</i> comes in with the vowel it makes long. A word built from parts has its word sum in grey above. A squeezed word shows the two words it is made from, then itself. A question sits over its answer. A <i>Talk</i> card asks about the meaning. A <i>Copy</i> card gives a sentence and its other form to copy. The <i>Write</i> card after it asks for one like it with a new actor. <i>Again</i> brings a card back later in the run.</p>
+<p class="sub t-only">A new word is decoded just before the first sentence that uses it, and then shown once on its own in plain letters. It comes up as its marks alone. Tap, or press Space, and the letters come in one sound at a time. A silent <i>e</i> comes in with the vowel it makes long. A word built from parts has its word sum in grey above. A squeezed word shows the two words it is made from, then itself. A question sits over its answer. A <i>Talk</i> card asks about the meaning. A <i>Copy</i> card gives a sentence and its other form to copy. The <i>Write</i> card shows the same pair and asks for one like it with a new actor. <i>Again</i> brings a card back later in the run.</p>
 </div></section>
 <section class="about sd" aria-labelledby="sd-h"><div class="wrap">
 <h2 id="sd-h">Levels</h2>
@@ -563,14 +564,14 @@ JS = """<script>(() => {
     dr.querySelector('.tm-prog i').style.width = (100 * i / deck.length) + '%';
     const lines = Array.isArray(it.s) ? it.s : [it.s];
     card.innerHTML = it.w ? (it.sum ? '<p class="sd-s sd-u">' + esc(it.sum) + '</p>' : '') + '<div class="sd-s sd-w"></div>'
-      : (it.tag ? '<p class="sd-tag">' + it.tag + '</p>' : '') + lines.map((x, k) => '<p class="sd-s' + (it.tag && !it.two ? ' sd-t' : k && !it.two ? ' sd-a' : '') + '">' + esc(x) + '</p>').join('');
+      : (it.tag ? '<p class="sd-tag">' + it.tag + '</p>' : '') + lines.map((x, k) => '<p class="sd-s' + (it.tag && !it.two ? ' sd-t' : k && !it.two ? ' sd-a' : '') + '">' + esc(x) + '</p>').join('') + (it.ask ? '<p class="sd-s sd-t sd-ask">' + esc(it.ask) + '</p>' : '');
     if (it.w) word(it, gen);
     card.classList.remove('in'); void card.offsetWidth; card.classList.add('in');
   }
   function next() { if (!end.hidden) return; if (!deck[i].again) words += txt(deck[i].s).split(/\\s+/).length; if (i + 1 >= deck.length) return finish(); i++; draw(); }
   function rate(r) {
     if (!end.hidden) return; const it = deck[i];
-    const key = it.h + ' | ' + txt(it.s); marks[key] = { r, g: it.g, o: it.o, h: it.h, b: it.b, s: it.s, tag: it.tag, w: it.w, two: it.two, sum: it.sum, of: it.of }; mem[key] = marks[key]; keep();
+    const key = it.h + ' | ' + txt(it.s); marks[key] = { r, g: it.g, o: it.o, h: it.h, b: it.b, s: it.s, tag: it.tag, w: it.w, two: it.two, sum: it.sum, of: it.of, ask: it.ask }; mem[key] = marks[key]; keep();
     if (r !== 'g') deck.splice(Math.min(deck.length, i + (r === 'r' ? 4 : 9)), 0, Object.assign({}, it, { again: true }));
     next();
   }
@@ -626,7 +627,7 @@ JS = """<script>(() => {
     const out = [], ls = gchosen();
     G.forEach(p => { if (!ls.includes(p.n)) return;
       p.c.forEach((c, j) => { if (opt.cards !== 'all' && opt.cards !== GK[c.k]) return;
-        out.push({ lad: true, g: 'Pass ' + p.n, o: 50000 + p.n * 100 + j, h: 'Pass ' + p.n + ' \u00b7 ' + p.t + ' \u00b7 ' + c.n, b: 'Pass ' + p.n + ' \u00b7 ' + p.t, s: c.s, tag: GT[c.k], w: c.k === 'w', two: c.k === 'c', sum: c.sum, of: c.of }); }); });
+        out.push({ lad: true, g: 'Pass ' + p.n, o: 50000 + p.n * 100 + j, h: 'Pass ' + p.n + ' \u00b7 ' + p.t + ' \u00b7 ' + c.n, b: 'Pass ' + p.n + ' \u00b7 ' + p.t, s: c.s, tag: GT[c.k], w: c.k === 'w', two: c.k === 'c' || !!c.ask, sum: c.sum, of: c.of, ask: c.ask }); }); });
     return out;
   }
   const gcount = () => { const n = grown().length; gp.querySelector('.sdg-n').textContent = n ? n + ' cards' : 'Choose a pass'; };
@@ -635,9 +636,9 @@ JS = """<script>(() => {
     const set = v => { opt[key] = v; put(key, v); btns.forEach(b => b.setAttribute('aria-checked', b.dataset[key] === v)); gcount(); };
     btns.forEach(b => b.addEventListener('click', () => set(b.dataset[key]))); set(opt[key]); });
   gchips.forEach(c => c.addEventListener('click', () => { c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') !== 'true'); put('passes', gchosen().join(',')); gcount(); }));
-  const gsaved = get('passes', '1,2').split(',').filter(Boolean).map(Number); gchips.forEach(c => c.setAttribute('aria-pressed', gsaved.includes(+c.dataset.g))); gcount();
+  const gsaved = get('passes', '1').split(',').filter(Boolean).map(Number); gchips.forEach(c => c.setAttribute('aria-pressed', gsaved.includes(+c.dataset.g))); gcount();
   gp.querySelector('.sdg-go').addEventListener('click', e => { from = e.currentTarget; last = grown; start(grown()); });
-  page.querySelector('.wd-tgo').addEventListener('click', () => start(Object.values(mem).filter(x => x.r !== 'g').sort((a, b) => a.o - b.o).map(x => ({ g: x.g, o: x.o, h: x.h, b: x.b, s: x.s, tag: x.tag, w: x.w, two: x.two, sum: x.sum, of: x.of }))));
+  page.querySelector('.wd-tgo').addEventListener('click', () => start(Object.values(mem).filter(x => x.r !== 'g').sort((a, b) => a.o - b.o).map(x => ({ g: x.g, o: x.o, h: x.h, b: x.b, s: x.s, tag: x.tag, w: x.w, two: x.two, sum: x.sum, of: x.of, ask: x.ask }))));
   page.querySelector('.wd-tclear').addEventListener('click', () => { mem = {}; keep(); });
   tab();
   dr.querySelector('.wd-rate').addEventListener('click', e => { const b = e.target.closest('[data-rate]'); if (b) { e.stopPropagation(); rate(b.dataset.rate); } });
@@ -683,6 +684,7 @@ CSS = """
 @keyframes sdw { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .sd-card .sd-w g.nz5 > text { transition: none; } .sd-card .sd-w.in { animation: none; } }
 .sd-card .sd-t { font-size: clamp(1.5rem, min(4.2vw, 8vh), 3.6rem); }
+.sd-card .sd-ask { color: var(--soft); margin-top: 1vh; }
 .sd-card .sd-tag { margin: 0; font: 600 clamp(.9rem, 1.6vw, 1.3rem)/1 var(--ui, var(--body)); letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }
 .sdl .wd-set { grid-template-columns: minmax(0, 1fr); }
 .sdl .wd-set .seg { flex-wrap: wrap; width: fit-content; max-width: 100%; }

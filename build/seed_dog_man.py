@@ -39,12 +39,11 @@ S = lambda text, note, star=False: {"k": "s", "s": text, "n": note, "star": star
 Q = lambda q, a, note, star=False: {"k": "q", "s": (q, a), "n": note, "star": star}
 T = lambda text: {"k": "t", "s": text, "n": "talk about it"}
 C = lambda model, turned: {"k": "c", "s": (model, turned), "n": "copy the sentence and its other form"}
-OWN = {"k": "r", "s": "Write your own, with a new actor.", "n": "write one like it"}
+OWN = {"k": "r", "s": "Write your own, with a new actor.", "n": "write one like it"}      # passes() puts the copy pair on this card too
 
 PASSES = [
-    ("The words", "Each word by the letters that spell its sounds.", [
-        W("d · o · g", "dog"), W("m · a · n", "man"), W("r · a · n", "ran"), W("th · e", "the"), W("a · n · d", "and"), W("w · i · th", "with")]),
     ("The kernel", "A doer and an action. The two doers swap places.", [
+        W("d · o · g", "dog"), W("m · a · n", "man"), W("r · a · n", "ran"), W("th · e", "the"), W("a · n · d", "and"), W("w · i · th", "with"),
         S("The dog.", "the and a noun"), S("The man.", "the noun swapped", True),
         S("The dog ran.", "doer and action", True), S("The man ran.", "the doer swapped", True),
         S("The dog and the man ran.", "and joins two doers", True), S("The man and the dog ran.", "the two swap"),
@@ -343,17 +342,43 @@ BANNED = {"bun", "mop", "clam", "bag", "box", "nut", "wet", "hot", "tan", "damp"
           "suck", "sack", "ball", "wood", "stiff", "moist", "hard", "tip", "tool", "peg", "nip", "hole", "gap", "slit", "lump", "bush", "muff", "beaver", "log", "yam", "fig", "pole",
           "stick", "wand", "hose", "pipe", "nail", "screw", "bone", "meat", "peach", "cherry", "cream", "juice", "knob", "shaft", "junk", "cock", "dick", "pussy", "kitty"}
 
+def passes():
+    """The passes as the drill runs them (19 December 2026, Dante: "the decoding of a specific word in legomorphic
+    notation always precedes the sentence where it's added, and never too far in advance ... dog could always be
+    followed by just the word dog with no legomorphic notation"). Within a pass the new-word cards are moved so that
+    each comes straight before the first sentence that uses its word, in the order the words stand in that sentence,
+    and each is followed by a card of the word alone in plain letters. The Write card carries the pair from the Copy
+    card before it, so the model is in front of the learner ("let's put the model on the page with the write it prompt")."""
+    out = []
+    for title, about, cards in PASSES:
+        pool = {c["s"][1].lower(): c for c in cards if c["k"] == "w"}
+        seq, pair = [], None
+        for c in cards:
+            if c["k"] == "w": continue
+            if c["k"] in ("s", "q", "c"):
+                for w in re.findall(r"[a-z']+", _text(c).lower()):
+                    if w in pool:
+                        nw = pool.pop(w)
+                        seq += [nw, {"k": "s", "s": nw["s"][1], "n": "the word on its own, in plain letters", "alone": True}]
+            if c["k"] == "c": pair = c["s"]
+            seq.append(dict(c, s=pair, ask=c["s"]) if c["k"] == "r" and pair else c)
+        assert not pool, f"{title}: new words that no sentence in the pass uses: {sorted(pool)}"
+        out.append((title, about, seq))
+    return out
+
+
 _text = lambda c: " ".join(c["s"]) if isinstance(c["s"], tuple) else c["s"]
 
 
 def check():
     """No banned word, and every word in a sentence has been brought in as a new word in this pass or an earlier one."""
     bad, known = [], set()
-    for n, (title, _, cards) in enumerate(PASSES, 1):
+    for n, (title, _, cards) in enumerate(passes(), 1):
         for c in cards:
             words = re.findall(r"[a-z']+", _text(c).lower().replace("\u2019", "'"))
             hit = [w for w in words if w in BANNED or (w.endswith("s") and w[:-1] in BANNED)]
             if hit: bad.append(f"pass {n}: banned word {hit[0]} in '{_text(c)}'")
+            if c.get("ask"): continue
             if c["k"] == "w": known.add(c["s"][1].lower())
             elif c["k"] in ("s", "q", "c"):
                 new = [w for w in words if w not in known and w not in FREE]
@@ -365,4 +390,4 @@ FREE = {"yes", "no", "a", "to", "for", "of", "in", "same", "see"}        # small
 
 
 def counts():
-    return {k: sum(1 for _, _, cs in PASSES for c in cs if c["k"] == k) for k in "wsqtcr"}
+    return {k: sum(1 for _, _, cs in PASSES for c in cs if c["k"] == k) for k in "wsqtcr"}       # the sentences as written, without the word-alone cards
