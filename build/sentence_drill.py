@@ -553,7 +553,7 @@ JS = """<script>(() => {
     }
     whole();
     const ts = [...box.querySelectorAll('g.nz5 > text')], g = sounds(f, ts.length); let k = 0;
-    if (g.length < 2) return;
+    if (!g.length) return;
     ts.forEach(x => x.classList.add('sd-hid'));
     more = () => { g[k].forEach(j => ts[j] && ts[j].classList.remove('sd-hid')); if (++k >= g.length) more = null; };
   }
