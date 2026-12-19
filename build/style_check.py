@@ -9,7 +9,9 @@ Rules
      wonder adjectives (beautiful, fascinating ...)
   F  closing fragments meant to sound wise ("A lean, not a rule." "No echo." "Same letters, two reasons.")
   H  headings with a flagged word, or a heading that is an instruction to listen with no content ("Listen again")
-  L  length: learner slide lines over 12 words; teacher sentences over 25 words
+  L  length: learner slide lines over 12 words. Teacher sentences had a cap of 25 words until 19 December 2026, when
+     Dante lifted it ("let's relieve that cap, because that's going to stifle us"): a sentence may be as long as its
+     thought, and but, yet, however, because and whereas are wanted where they state how two claims relate
   C  house conventions: em dashes; "says" with a letter as subject outside the explanation of the phrase; "students"
 
 Usage: python3 build/style_check.py docs/studies/phonesthemes.html docs/lists/phonesthemes.html
@@ -66,7 +68,6 @@ def check_text(text, where, learner=False, out=None, wtext=None):
             if re.match(pat, s): out.append(("F", where, s, note + ": replace with a full sentence that states the result"))
         n = 0 if s.count("→") >= 3 or s.count("+") >= 4 else words(s)   # a run of word sums is a list, not a sentence
         if learner and n > 12: out.append(("L", where, s, f"{n} words on a learner line (12 or fewer)"))
-        if not learner and n > 25: out.append(("L", where, s, f"{n} words (25 or fewer)"))
         if "—" in s: out.append(("C", where, s, "em dash"))
         if SAYS.search(s) and not EXPLAIN_SAYS.search(s): out.append(("C", where, s, "a letter 'says': letters spell sounds"))
         if re.search(r"\bstudents?\b", s, re.I): out.append(("C", where, s, "'students': we write 'learners'"))
