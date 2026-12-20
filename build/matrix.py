@@ -362,6 +362,23 @@ CSS = """
 .mx-switch button[aria-checked="true"] { background: var(--ink); color: var(--paper); }
 .cx.mtxview .cgroup, .cx.mtxview .pcard { display: none; }
 .cx:not(.mtxview) .mtx { display: none; }
+/* 19 December 2026, Dante: in the flow view the flows come first and what is said about them comes after */
+.cx.mtxview > .wrap, .cx.ftx:not(.treeview) > .wrap { display: flex; flex-direction: column; }
+.cx.mtxview > .wrap > *, .cx.ftx:not(.treeview) > .wrap > * { order: 2; }
+.cx.mtxview > .wrap > h2, .cx.mtxview > .wrap > .mx-switch, .cx.mtxview > .wrap > .cchips, .cx.mtxview > .wrap > .cpanels, .cx.mtxview > .wrap > .ft-flow,
+.cx.ftx:not(.treeview) > .wrap > h2, .cx.ftx:not(.treeview) > .wrap > .mx-switch, .cx.ftx:not(.treeview) > .wrap > .ft-flow { order: 1; }
+.cx > .wrap > .mx-switch { align-self: flex-start; }
+.cx.mtxview .cpanel { flex-direction: column; }
+html:not(.cx-on) .cx.mtxview .cpanel, .cx-on .cx.mtxview .cpanel.on { display: flex; }
+.cx.mtxview .cpanel > * { order: 2; }
+.cx.mtxview .cpanel > h3, .cx.mtxview .cpanel > .mtx { order: 1; }
+.cx.mtxview .cpanel > h3 { margin-bottom: 8px; }
+.cx.mtxview .cpanel > .rh { margin-top: 10px; }
+.hero.cx-up { padding-bottom: 0; min-height: 0; }
+.hero.cx-up h1 { margin-bottom: 0; }
+.hero.cx-up + .cx, .hero.cx-up + .s-only + .cx { padding-top: 6px; margin-top: 0; }
+.cx-about { order: 2; margin-top: 18px; }
+.cx-about:empty { display: none; }
 .ppart .mtx[hidden] { display: none; }
 .mcards { margin: 8px 0 0; font-size: 0.9rem; }
 .mfull { font: inherit; font-size: 0.85rem; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; background: var(--card); color: var(--ink); cursor: pointer; margin: 0 0 10px; }
@@ -672,16 +689,36 @@ JS = """<script>(() => {
   // every matrix opens as a word flow, left to right; Matrix and Right to left last only while it stays open (30 November 2026, Dante)
   function reset(m) { m.dataset.dir = 'ltr'; const d = m.querySelector('.mdirb'); if (d) d.setAttribute('aria-pressed', 'false'); view(m, 'flow'); }
   document.querySelectorAll('.mtx').forEach(reset);
+  // 19 December 2026, Dante: "put the flows at the top of the page and the information about the flow below it". In the
+  // flow view the section that holds the flows moves up to sit under the page's heading (and the learner's lines, where
+  // there are some), and the page's opening paragraph and marked word go below the flows; in the other views everything
+  // goes back to its own place. The styles put each flow above its notes.
+  function lift(cx, up) {
+    if (!cx.parentNode) return;
+    const hero = cx.parentNode.querySelector(':scope > .hero'), wrap = cx.querySelector(':scope > .wrap');
+    if (!hero || !wrap) return;
+    if (!cx._home) {
+      cx._home = document.createComment('the words'); cx.before(cx._home);
+      cx._hold = document.createElement('div'); cx._hold.className = 'cx-about'; wrap.append(cx._hold);
+      cx._bits = [...hero.querySelectorAll(':scope > .wrap > .lead, :scope > .wrap > .door-word')].map(e => { const c = document.createComment('lead'); e.before(c); return [e, c]; });
+    }
+    hero.classList.toggle('cx-up', up);
+    if (!up) { cx._home.after(cx); cx._bits.forEach(([e, c]) => c.after(e)); return; }
+    let a = hero;
+    while (a.nextElementSibling && a.nextElementSibling !== cx && a.nextElementSibling.classList.contains('s-only')) a = a.nextElementSibling;
+    a.after(cx); cx._bits.forEach(([e]) => cx._hold.append(e));
+  }
   // the family pages' switch: word sums or matrices, remembered in this browser
   document.querySelectorAll('.mx-switch').forEach(sw => {
     const cx = sw.closest('.cx'), bs = [...sw.querySelectorAll('button')];
     const set = v => { if (!bs.some(b => b.dataset.v === v)) v = bs.some(b => b.dataset.v === 'matrix') ? 'matrix' : bs[0].dataset.v;
-      cx.classList.toggle('mtxview', v === 'matrix'); cx.classList.toggle('treeview', v === 'tree'); bs.forEach(b => b.setAttribute('aria-checked', b.dataset.v === v));
+      cx.classList.toggle('mtxview', v === 'matrix'); cx.classList.toggle('treeview', v === 'tree'); lift(cx, v === 'matrix'); bs.forEach(b => b.setAttribute('aria-checked', b.dataset.v === v));
       try { localStorage.setItem('familyview', v); } catch (e) {} };
     bs.forEach(b => b.addEventListener('click', () => set(b.dataset.v)));
     let v = 'matrix'; try { v = localStorage.getItem('familyview') || 'matrix'; } catch (e) {}   // the matrix first (28 November 2026)
     set(v);
   });
+  document.querySelectorAll('.cx.ftx').forEach(cx => { if (!cx.querySelector('.mx-switch')) lift(cx, true); });
 })();</script>"""
 
 
