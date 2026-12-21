@@ -4,11 +4,15 @@ no family, so he chose one page: a table to tap, each element with its word sum 
 to a root family where the site has one, and two short sections on what the endings mark and on the symbols that come
 from another language.
 
-Sources. The origins were read on 21 December 2026 in Wikipedia's "List of chemical element name etymologies", through
-a fetched account of the page, and are given here in our own words. Where that list reports a doubtful or disputed
-origin (iron, silver, antimony, tin, bismuth) the line says the history is uncertain and stops. The word sums, the
-five kinds, and the four links to root families (gen, erg, stat, phor) are ours; the links still need checking
-against Watkins. Names follow IUPAC (aluminium, caesium, sulfur); the page says how Canada usually spells them.
+Sources. Dante asked for a stronger source than Wikipedia the same day. What each element was named after is now from
+Norman Holden's "History of the Origin of the Chemical Elements and Their Discoverers" (Brookhaven National Laboratory,
+prepared for the 50th IUPAC General Assembly, 2019), read through a fetched account of the report, with Wikipedia's
+"List of chemical element name etymologies" as a second reading. Holden is strong on who named what after what and
+weak on the older history of old words (he gives antimony as anti + monos), so for iron, silver, tin, antimony and
+bismuth the line says the history is uncertain and stops; those and the other old words still want Etymonline or the
+OED. The five kinds are the five things IUPAC says a new element may be named after, and the rule for the endings is
+IUPAC's too (Koppenol and others 2016). The sorting of all 118 into the kinds, the word sums and the links to root
+families (gen, erg, stat, phor) are ours; the links still need checking against Watkins. Names follow IUPAC.
 """
 import html, json
 
@@ -39,13 +43,13 @@ E = {
 22: ("Ti", "titanium", "m", "titan + ium", "The Titans of Greek myth.", "", ""),
 23: ("V", "vanadium", "m", "vanad + ium", "Vanadís, an Old Norse name of the goddess Freyja.", "", ""),
 24: ("Cr", "chromium", "d", "chrom + ium", "Greek chrōma, colour.", "", ""),
-25: ("Mn", "manganese", "p", "", "Magnesia in Greece, the same place as magnesium, by way of Latin, Italian and French.", "", ""),
+25: ("Mn", "manganese", "p", "", "Probably Magnesia in Greece, the same place as magnesium. Holden gives Latin magnes, a magnet.", "", ""),
 26: ("Fe", "iron", "o", "", "Old English īsern. Its history before that is uncertain.", "Fe is from Latin ferrum, iron.", ""),
 27: ("Co", "cobalt", "m", "", "German Kobold, a goblin.", "", ""),
 28: ("Ni", "nickel", "o", "", "A German and Swedish miners’ name for an ore that looked like copper ore.", "", ""),
 29: ("Cu", "copper", "p", "", "Cyprus: Latin cyprium, later cuprum.", "Cu is from Latin cuprum.", ""),
 30: ("Zn", "zinc", "o", "", "German Zink, related to Zinken, a prong or point.", "", ""),
-31: ("Ga", "gallium", "p", "gall + ium", "Gallia, the Latin name for Gaul, now France.", "", ""),
+31: ("Ga", "gallium", "p", "gall + ium", "Gallia, the Latin name for Gaul, now France. Holden adds that Latin gallus, a cock, may also be meant.", "", ""),
 32: ("Ge", "germanium", "p", "german + ium", "Germania, the Latin name for Germany.", "", ""),
 33: ("As", "arsenic", "o", "", "Greek arsenikon, from a Persian word for a yellow mineral.", "", ""),
 34: ("Se", "selenium", "m", "selen + ium", "Greek selēnē, the moon.", "", ""),
@@ -78,7 +82,7 @@ E = {
 61: ("Pm", "promethium", "m", "prometh + ium", "Prometheus of Greek myth.", "", ""),
 62: ("Sm", "samarium", "n", "samar + ium", "The mineral samarskite, named after Vassili Samarsky-Bykhovets.", "", ""),
 63: ("Eu", "europium", "p", "europ + ium", "Europe.", "", ""),
-64: ("Gd", "gadolinium", "n", "gadolin + ium", "Johan Gadolin.", "", ""),
+64: ("Gd", "gadolinium", "n", "gadolin + ium", "The mineral gadolinite, named after Johan Gadolin.", "", ""),
 65: ("Tb", "terbium", "p", "terb + ium", "Ytterby, a village in Sweden.", "", ""),
 66: ("Dy", "dysprosium", "d", "dyspros + ium", "Greek dysprositos, hard to get at.", "", ""),
 67: ("Ho", "holmium", "p", "holm + ium", "Holmia, the Latin name for Stockholm.", "", ""),
@@ -98,7 +102,7 @@ E = {
 81: ("Tl", "thallium", "d", "thall + ium", "Greek thallos, a green shoot, for a green line in its light.", "", ""),
 82: ("Pb", "lead", "o", "", "Old English lēad.", "Pb is from Latin plumbum.", ""),
 83: ("Bi", "bismuth", "o", "", "German Wismuth, by way of New Latin. Its history before that is uncertain.", "", ""),
-84: ("Po", "polonium", "p", "polon + ium", "Polonia, the Latin name for Poland.", "", ""),
+84: ("Po", "polonium", "p", "polon + ium", "Polonia, the Latin name for Poland, where Marie Curie was born.", "", ""),
 85: ("At", "astatine", "d", "astat + ine", "Greek astatos, unstable, from a-, not, and a word for standing.", "", "sta"),
 86: ("Rn", "radon", "d", "rad + on", "Radium: radon was first called radium emanation.", "", ""),
 87: ("Fr", "francium", "p", "franc + ium", "France.", "", ""),
@@ -112,7 +116,7 @@ E = {
 95: ("Am", "americium", "p", "americ + ium", "America, itself named after Amerigo Vespucci.", "", ""),
 96: ("Cm", "curium", "n", "cur(ie) + ium", "Marie and Pierre Curie.", "", ""),
 97: ("Bk", "berkelium", "p", "berkel + ium", "Berkeley, California, home of the university where it was made.", "", ""),
-98: ("Cf", "californium", "p", "californ + ium", "California.", "", ""),
+98: ("Cf", "californium", "p", "californ + ium", "California, the state and its university.", "", ""),
 99: ("Es", "einsteinium", "n", "einstein + ium", "Albert Einstein.", "", ""),
 100: ("Fm", "fermium", "n", "ferm(i) + ium", "Enrico Fermi.", "", ""),
 101: ("Md", "mendelevium", "n", "mendelev + ium", "Dmitri Mendeleev, who drew up the periodic table.", "", ""),
@@ -128,13 +132,13 @@ E = {
 111: ("Rg", "roentgenium", "n", "roentgen + ium", "Wilhelm Röntgen.", "", ""),
 112: ("Cn", "copernicium", "n", "copernic + ium", "Nicolaus Copernicus.", "", ""),
 113: ("Nh", "nihonium", "p", "nihon + ium", "Nihon, the Japanese name for Japan.", "", ""),
-114: ("Fl", "flerovium", "n", "flerov + ium", "Georgy Flerov.", "", ""),
-115: ("Mc", "moscovium", "p", "moscov + ium", "Moscovia, the Latin name for Moscow.", "", ""),
-116: ("Lv", "livermorium", "p", "livermor(e) + ium", "Livermore, California.", "", ""),
+114: ("Fl", "flerovium", "p", "flerov + ium", "The Flerov Laboratory of Nuclear Reactions in Dubna, itself named after Georgy Flerov.", "", ""),
+115: ("Mc", "moscovium", "p", "moscov + ium", "The Moscow region, where Dubna lies, in its Latin form Moscovia.", "", ""),
+116: ("Lv", "livermorium", "p", "livermor(e) + ium", "The Lawrence Livermore National Laboratory in Livermore, California.", "", ""),
 117: ("Ts", "tennessine", "p", "tenness(ee) + ine", "Tennessee.", "", ""),
 118: ("Og", "oganesson", "n", "oganess + on", "Yuri Oganessian.", "", ""),
 }
-KINDS = [("d", "Says what it is like or does"), ("o", "An older word for the stuff or its ore"), ("p", "A place"), ("n", "A person"), ("m", "A god, a myth or the sky")]
+KINDS = [("d", "A property of the element"), ("o", "A mineral, or the substance itself"), ("p", "A place"), ("n", "A person"), ("m", "A myth, or an object in the sky")]
 FAMILY = {"gene": ("*gena-", "gen", "generate and kin"), "werg": ("*werg-", "erg", "energy and work"),
           "sta": ("*sta-", "stat", "station and stand"), "bher": ("*bher-", "phor", "transfer and bear")}
 
@@ -200,26 +204,27 @@ def write(door_page, X):
 <p class="eyebrow t-only"><a href="derivations.html">Word families</a> &middot; The elements</p>
 <h1>The elements and their names</h1>
 <p class="lead">This is the periodic table, sorted by where each name comes from. Tap an element to see its name taken apart and the word or the person behind it.</p>
-<p class="sub t-only">Of the 118 names, {names} come from a place, a person, a god or a planet, so they have no family of related words. The other {118 - names} are built from Greek or Latin words, or are old words for the metal or its ore, and six of them join one of four root families on these pages. The origins are from Wikipedia&rsquo;s List of chemical element name etymologies; the sorting is ours.</p>
+<p class="sub t-only">Of the 118 names, {names} come from a place, a person, a god or a planet, so they have no family of related words. The other {118 - names} are built from Greek or Latin words, or are old words for the metal or its ore, and six of them join one of four root families on these pages. What each element is named after is from Holden 2019; the sorting is ours.</p>
 </div></section>
 
 <section class="about elx" aria-labelledby="el-h"><div class="wrap">
 <h2 id="el-h">The table</h2>
+<p class="sub">The five buttons are the five things a new element may be named after under the rules of the International Union of Pure and Applied Chemistry (Koppenol and others 2016). Sorting all 118 names into them is our own work, and the old names were given long before the rules.</p>
 <div class="el-keys" role="group" aria-label="Show one kind of name">{legend}</div>
 <div class="el-card" aria-live="polite"><p class="el-hint">Tap an element.</p></div>
 <div class="el-scroll"><div class="el-grid">{"".join(cells)}</div></div>
-<p class="srcnote">Origins: Wikipedia, <a href="https://en.wikipedia.org/wiki/List_of_chemical_element_name_etymologies">List of chemical element name etymologies</a>, read December 2026. The word sums are ours.</p>
+<p class="srcnote">What each element is named after: <a href="https://www.osti.gov/servlets/purl/1543419">Holden 2019</a>, with Wikipedia&rsquo;s <a href="https://en.wikipedia.org/wiki/List_of_chemical_element_name_etymologies">List of chemical element name etymologies</a> as a second reading. The word sums are ours.</p>
 <script type="application/json" class="el-data">{json.dumps(data, ensure_ascii=False).replace("</", "<\\/")}</script>
 </div></section>
 
 <section class="about" id="endings"><div class="wrap">
 <h2>What the endings mark</h2>
 <p>Most of the names end the same few ways, and the ending tells you something about the element.</p>
-<p><i>-ium</i> ends {len(ium)} of the names. Nearly all of them are metals, and since the 1800s it has been the ending given to a newly found metal, whatever the first part of the name is: <i>lith + ium</i>, <i>einstein + ium</i>. Four older metal names end in <i>-um</i> alone: {it(by_end("um", ium))}.</p>
-<p><i>-ine</i> ends {len(ine)} names: {it(ine)}. All of them sit in one column of the table, the second from the right.</p>
-<p><i>-on</i> ends the names of the six gases in the last column: {it(gases)}. The first four are Greek words that already ended in <i>-on</i>, and <i>radon</i> and <i>oganesson</i> were given the ending to match. Three other names end in <i>-on</i> and are no gases at all: {it(others)}.</p>
+<p><i>-ium</i> ends {len(ium)} of the names, and nearly all of them are metals. In 1953 the International Union of Pure and Applied Chemistry ruled that the name of any new metal should end in <i>-ium</i>, whatever the first part of the name is: <i>einstein + ium</i>. Since 2016 the rule covers every new element in the first sixteen columns of the table (Koppenol and others 2016). Four older metal names end in <i>-um</i> alone: {it(by_end("um", ium))}.</p>
+<p><i>-ine</i> ends {len(ine)} names: {it(ine)}. All of them sit in the seventeenth column, and under the 2016 rule a new element in that column must end in <i>-ine</i>. That is why the newest one is <i>tennessine</i> and not <i>tennessium</i>.</p>
+<p><i>-on</i> ends the names of the six gases in the last column: {it(gases)}. The first four are Greek words that already ended in <i>-on</i>. Under the 2016 rule a new element in that column must end in <i>-on</i>, so the newest is <i>oganesson</i>. Three other names end in <i>-on</i> and are no gases at all: {it(others)}.</p>
 <p><i>-gen</i> ends three names, {it(by_end("gen"))}, and it means maker. It goes back to the same root as <i>generate</i> and <i>kin</i>: the <a href="roots/gene.html">*gena- family</a>.</p>
-<p class="srcnote">The meanings of the names are from Wikipedia, <a href="https://en.wikipedia.org/wiki/List_of_chemical_element_name_etymologies">List of chemical element name etymologies</a>, read December 2026. What the endings mark is our own summary.</p>
+<p class="srcnote">The rules for the endings: Koppenol and others 2016. The remark that the first four gas names are Greek words in <i>-on</i> is ours.</p>
 </div></section>
 
 <section class="about" id="symbols"><div class="wrap">
@@ -227,19 +232,24 @@ def write(door_page, X):
 <p>Most symbols are the first letter or two of the English name: H, He, Li. For {len(syms)} elements the symbol comes from the name in another language, which is Latin in every case but one. That is why sodium is Na and lead is Pb.</p>
 <div class="tablewrap"><table class="tm-tbl"><thead><tr><th scope="col">Symbol</th><th scope="col">English name</th><th scope="col">Where the symbol comes from</th></tr></thead><tbody>{symrows}</tbody></table></div>
 <p class="sub">Some of the Latin names live on in other English words. <i>Plumbum</i> gave <i>plumber</i>, a worker in lead pipe, and <i>argentum</i> gave <i>Argentina</i>. Those two examples are ours.</p>
-<p class="srcnote">Origins: Wikipedia, <a href="https://en.wikipedia.org/wiki/List_of_chemical_element_name_etymologies">List of chemical element name etymologies</a>, read December 2026. The word sums are ours.</p>
+<p class="srcnote">What each element is named after: <a href="https://www.osti.gov/servlets/purl/1543419">Holden 2019</a>, with Wikipedia&rsquo;s <a href="https://en.wikipedia.org/wiki/List_of_chemical_element_name_etymologies">List of chemical element name etymologies</a> as a second reading. The word sums are ours.</p>
 </div></section>
 
 <section class="about t-only" id="all"><div class="wrap">
 <h2>All 118 names</h2>
 <p class="sub">A plus sign marks a seam between two parts. Letters in brackets drop out when the parts join: <i>cur(ie) + ium</i>. A name with no sum is one word that does not come apart in English.</p>
 <div class="tablewrap"><table class="tm-tbl el-tbl"><thead><tr><th scope="col">No.</th><th scope="col">Symbol</th><th scope="col">Name</th><th scope="col">Word sum</th><th scope="col">Where the name comes from</th></tr></thead><tbody>{rows}</tbody></table></div>
-<p class="srcnote">Origins: Wikipedia, <a href="https://en.wikipedia.org/wiki/List_of_chemical_element_name_etymologies">List of chemical element name etymologies</a>, read December 2026. The word sums are ours.</p>
+<p class="srcnote">What each element is named after: <a href="https://www.osti.gov/servlets/purl/1543419">Holden 2019</a>, with Wikipedia&rsquo;s <a href="https://en.wikipedia.org/wiki/List_of_chemical_element_name_etymologies">List of chemical element name etymologies</a> as a second reading. The word sums are ours.</p>
 </div></section>
 
 <section class="about t-only" id="sources"><div class="wrap">
 <h2>Sources</h2>
-<p class="sub srcnote">The origins of the names were read in December 2026 in Wikipedia&rsquo;s <a href="https://en.wikipedia.org/wiki/List_of_chemical_element_name_etymologies">List of chemical element name etymologies</a>, and are given here in our own words. Where that list gives an origin as doubtful, this page says the history is uncertain. The word sums, the five kinds of name and the section on endings are ours. So are the links from <i>hydrogen</i>, <i>nitrogen</i> and <i>oxygen</i>, <i>argon</i>, <i>astatine</i> and <i>phosphorus</i> to root families, which have not yet been checked against Watkins (2011).</p>
+<p class="sub srcnote">What each element is named after was read in December 2026 in Holden 2019, with Wikipedia&rsquo;s list as a second reading, and is given here in our own words. Holden is a nuclear chemist writing for the body that names the elements, so he is a strong source for who named an element and after what. He is a weaker source for the older history of everyday words such as <i>iron</i>, <i>silver</i> and <i>tin</i>, and for those this page says only that the history is uncertain. The word sums, the sorting into five kinds and the section on the Greek <i>-on</i> are ours. So are the links from <i>hydrogen</i>, <i>nitrogen</i>, <i>oxygen</i>, <i>argon</i>, <i>astatine</i> and <i>phosphorus</i> to root families, which have not yet been checked against Watkins (2011).</p>
+<ul class="src">
+<li>Holden, N. E. (2019). <a href="https://www.osti.gov/servlets/purl/1543419">History of the origin of the chemical elements and their discoverers</a>. Brookhaven National Laboratory, report BNL-211891-2019-COPA, prepared for the 50th IUPAC General Assembly.</li>
+<li>Koppenol, W. H., Corish, J., Garc&iacute;a-Mart&iacute;nez, J., Meija, J. and Reedijk, J. (2016). <a href="https://doi.org/10.1515/pac-2015-0802">How to name new chemical elements (IUPAC Recommendations 2016)</a>. <i>Pure and Applied Chemistry</i>, 88(4), 401&ndash;405.</li>
+<li>Wikipedia. <a href="https://en.wikipedia.org/wiki/List_of_chemical_element_name_etymologies">List of chemical element name etymologies</a>.</li>
+</ul>
 <p class="sub">The names are spelled as the International Union of Pure and Applied Chemistry spells them. In Canada <i>aluminium</i> is usually written <i>aluminum</i> and <i>caesium</i> <i>cesium</i>, and <i>sulfur</i> is often written <i>sulphur</i>.</p>
 </div></section>
 {JS}"""
