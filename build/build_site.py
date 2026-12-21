@@ -674,3 +674,5 @@ _hand_bad, _ = mark_check.run(OUT)
 if _hand_bad: raise SystemExit("mark check failed (mark_check.py has the rules):\n  " + "\n  ".join(f"{w}: {'; '.join(v)}" for w, v in _hand_bad.items()))
 import style_check                                            # the prose style check (22 November 2026): flags for review, site-wide
 style_check.run(OUT)
+import parts_split                                            # the Parts dictionary's entries load when opened (21 December 2026); last, so the checks above read the whole page
+parts_split.split(OUT)

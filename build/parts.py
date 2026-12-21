@@ -799,6 +799,11 @@ PARTS_JS = """<script>(() => {
     const b = e.target.closest('button'); if (!b) return;
     pick.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
     stageEl.querySelectorAll(':scope > .pflow-item').forEach(m => { m.hidden = m.dataset.f !== b.dataset.f; });
+    // a flow that is not on the page yet is fetched when it is picked (21 December 2026)
+    const it = [...stageEl.querySelectorAll(':scope > .pflow-item')].find(m => !m.hidden);
+    if (it && it.dataset.lazy) { const u = it.dataset.lazy; delete it.dataset.lazy; it.innerHTML = '<p class="sub">Loading the word flow.</p>';
+      fetch(u).then(r => r.ok ? r.json() : Promise.reject()).then(j => { it.innerHTML = j.h; if (window.lmFlowReset) window.lmFlowReset(it); window.dispatchEvent(new Event('resize')); })
+        .catch(() => { it.dataset.lazy = u; it.innerHTML = '<p class="sub">The word flow did not load. Pick it again to retry.</p>'; }); }
     window.dispatchEvent(new Event('resize'));           // a flow that was hidden is laid out now it has a width
   });
   // the order switch on each group: most words first, or A to Z. The choice is remembered in this browser.
@@ -853,6 +858,19 @@ PARTS_JS = """<script>(() => {
   }
   let moved = false; const back = [];
   q.addEventListener('input', run);
+  // an entry's flow and words are fetched when the entry is opened (21 December 2026): parts/<its id>.json
+  function fill(d) {
+    if (d.dataset.lazy === undefined || d._f) return;
+    d._f = fetch('parts/' + d.id + '.json').then(r => r.ok ? r.json() : Promise.reject()).then(j => {
+      d.querySelectorAll(':scope > .plz').forEach(s => { s.outerHTML = j[s.dataset.s] || ''; });
+      delete d.dataset.lazy;
+      if (window.lmFlowReset) window.lmFlowReset(d);
+      const t = norm(q.value); d.querySelectorAll('li').forEach(li => li.classList.toggle('hit', !!t && li.dataset.w === t));
+      window.dispatchEvent(new Event('resize'));
+    }).catch(() => { d._f = null; d.querySelectorAll(':scope > .plz').forEach(s => { s.textContent = 'This did not load. Close the entry and open it again to retry.'; }); });
+  }
+  document.addEventListener('toggle', e => { const d = e.target; if (d.matches && d.matches('details.ppart') && d.open) fill(d); }, true);
+  parts.filter(d => d.open).forEach(fill);
   // a link can carry the search: parts.html?q=ium
   const asked = new URLSearchParams(location.search).get('q'); if (asked) { q.value = asked; run(); }
   // a link to a part opens it

@@ -395,6 +395,7 @@
   // every matrix opens as a word flow, left to right; Matrix and Right to left last only while it stays open (30 November 2026, Dante)
   function reset(m) { m.dataset.dir = 'ltr'; const d = m.querySelector('.mdirb'); if (d) d.setAttribute('aria-pressed', 'false'); view(m, 'flow'); }
   document.querySelectorAll('.mtx').forEach(reset);
+  window.lmFlowReset = el => el.querySelectorAll('.mtx').forEach(reset);   // for flows put on the page later (the Parts dictionary, 21 December 2026)
   // 19 December 2026, Dante: "put the flows at the top of the page and the information about the flow below it". In the
   // flow view the section that holds the flows moves up to sit under the page's heading (and the learner's lines, where
   // there are some), and the page's opening paragraph and marked word go below the flows; in the other views everything
