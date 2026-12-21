@@ -225,7 +225,7 @@
     let d = null; try { const r = await fetch(up + 'flows/' + id + '.json'); d = r.ok ? await r.json() : null; } catch (err) {}
     if (!d) return;
     const box = document.createElement('div'); box.className = 'mpulled'; box.dataset.pid = id;
-    box.innerHTML = '<p class="mpulled-h"><b></b>: every word here that has it, ' + d.n + ' words <button type="button" class="mpulled-x">Remove</button></p>' + d.h;
+    box.innerHTML = '<p class="mpulled-h"><b></b>: the words here that have it, ' + d.n + ' in all <button type="button" class="mpulled-x">Remove</button></p>' + d.h;
     box.querySelector('.mpulled-h b').textContent = d.k;
     host.prepend(box); box.querySelectorAll('.mtx').forEach(reset);
     box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });

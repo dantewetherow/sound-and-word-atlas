@@ -628,11 +628,18 @@ def write(OUT, door_page, X):
             sums_k, note = [(w, words[w]["parts"]) for w, _ in ws], ""
             if e["kind"] in ("pre", "suf"): sums_k, note = plain_few(k, sums_k)
             m = matrix.build(bare(k) if e["kind"] in ("pre", "suf") else k, sums_k, label=k)
-            # (17 December 2026, Dante) a part chosen in any flow can pull in every word that has it. That flow is drawn
-            # whole here, with no trimming to the plainest words, and saved as a file a page fetches when it is asked for.
-            if n >= 2:
-                whole = m if e["kind"] not in ("pre", "suf") else matrix.build(bare(k), [(w, words[w]["parts"]) for w, _ in ws], label=k)
-                if whole: pulls[pid(k)] = (k, n, re.sub(r'<p class="mcards">.*?</p>', "", whole))
+            # (17 December 2026, Dante) a part chosen in any flow can pull in every word that has it. That flow is saved
+            # as a file a page fetches when it is asked for.
+            # Ruled 21 December 2026 (Dante, on the sheet: "Trim it the same way and list the rest as words"): a trimmed
+            # affix flow is pulled in trimmed too, and the words it leaves out are listed under it as plain words.
+            if n >= 2 and m:
+                pulled = re.sub(r'<p class="mcards">.*?</p>', "", m)
+                if note:
+                    shown = {w for w, _ in sums_k}
+                    rest = [w for w, _ in ws if w not in shown]
+                    pulled += (f'<p class="sub pflow-note">{note} The other {len(rest)} words with {html.escape(k)}: '
+                               + ", ".join(html.escape(w) for w in rest) + ".</p>") if rest else f'<p class="sub pflow-note">{note}</p>'
+                pulls[pid(k)] = (k, n, pulled)
             # (3 December 2026, Dante) the flow is the centrepiece: an opened entry shows it at once, and the parts with
             # the most words are also set out at the top of the page (flows, below)
             if m:
