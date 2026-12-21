@@ -663,6 +663,9 @@ shutil.copy(HERE / "logo.svg", OUT / "favicon.svg")          # the tab icon: the
 for icon in ("favicon-32.png", "apple-touch-icon.png"):      # for browsers that can't use an SVG icon
     shutil.copy(HERE / icon, OUT / icon)
 n_crumbs = doors.finish(OUT, PAGES)
+import topic_links, studies as _studies_for_strip, matrix as _matrix_for_strip   # one strip of links per word topic (21 December 2026)
+n_strips = topic_links.apply(OUT, _roots_for_map.ROOTS, _studies_for_strip.STUDIES, _matrix_for_strip.card_sets())
+print("topic strips |", n_strips, "pages")
 print("wrote", OUT, "| words", n_words, "marked", n_marked, "| search records", n_search, "| pages with breadcrumbs", n_crumbs)
 import gloss_check                                            # the gloss rules (20 November 2026): stops the build on a broken gloss
 gloss_check.run(OUT)

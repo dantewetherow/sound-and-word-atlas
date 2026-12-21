@@ -265,9 +265,9 @@ def write_sets(OUT, page, header, footer, X):
 {footer(1)}"""
         (OUT / "tents" / f"{base}.html").write_text(page(f"Morpheme cards: {base} · Sounds and Words, Assembled", body, 1,
             f"Printable morpheme cards for the {base} matrix: the base and the prefixes and suffixes found with it, eight to a page."), encoding="utf-8")
-        listing.setdefault(label, []).append((base, len(uniq), len(words)))
-    rows = "".join(f'<li><b>{H.escape(lab)}</b>: ' + ", ".join(f'<a href="tents/{b}.html">{H.escape(b)}</a> <span class="gn">{n} cards</span>' for b, n, _ in bs) + "</li>"
-                   for lab, bs in listing.items())
+        listing.setdefault((label, slug), []).append((base, len(uniq), len(words)))
+    rows = "".join(f'<li id="set-{sl}"><b>{H.escape(lab)}</b>: ' + ", ".join(f'<a href="tents/{b}.html">{H.escape(b)}</a> <span class="gn">{n} cards</span>' for b, n, _ in bs) + "</li>"
+                   for (lab, sl), bs in listing.items())
     return (f'<section class="about noprint" id="sets"><div class="wrap"><h2>A set for each word matrix</h2>'
             f'<p class="sub">Each family page shows a word matrix for each spelling of its base. Each set below is one matrix as cards: its base, and the prefixes and suffixes in its boxes. The matrix links to its set, and the set back to its matrix.</p>'
             f'<ul class="tsets">{rows}</ul></div></section>')
