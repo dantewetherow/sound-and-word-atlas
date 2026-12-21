@@ -27,6 +27,13 @@ VOWELS = set("aeiouy")
 # 2026): a part the families gloss is glossed there and only there; gloss_check.py stops the build if one turns up here too.
 MEANS = {
     "cure": "care", 
+    # the ending of the metals (21 December 2026): -ium and the first parts of twenty element names
+    "-ium": "the ending for a metal, and for most new elements: <i>lithium</i>",
+    "lith": "stone: Greek <i>lithos</i>", "soda": "soda, a salt", "potass": "potash, ashes from a pot", "calc": "lime: Latin <i>calx</i>",
+    "magnes": "Magnesia, a district in Greece", "alumin": "alum, a bitter salt: Latin <i>al&umacr;men</i>", "titan": "the Titans of Greek myth",
+    "chrom": "colour: Greek <i>khr&omacr;ma</i>", "bar": "heavy: Greek <i>barys</i>", "rad": "a ray: Latin <i>radius</i>", "uran": "the planet Uranus",
+    "pluton": "Pluto", "thor": "Thor, the Norse god of thunder", "german": "Germany: Latin <i>Germania</i>", "franc": "France",
+    "polon": "Poland: Latin <i>Polonia</i>", "californ": "California", "einstein": "Albert Einstein", "curie": "Marie and Pierre Curie", "nobel": "Alfred Nobel",
     "-ula": "a small one: <i>formula</i>", "-cule": "a small one: <i>molecule</i>", "caps": "a box", "gran": "a grain", "mole": "a mass",
     "globe": "a ball, a round thing", "node": "a knot; a point where lines meet",
     "un-": "not, or the reverse of an action", "be-": "by, about, around: Old English <i>be-</i>", "a-": "on, in, as in <i>asleep</i>: Old English <i>an</i>, on; or not, as in <i>agnostic</i>: Greek <i>a-</i>",
@@ -101,6 +108,25 @@ FAMILY_LESSONS = [
 # Sums the seams can't give, or give wrongly: word -> parts as the sum writes them ("(e)" a dropped letter).
 LESSONS["-ula"] = LESSONS["-ule"]
 
+# (21 December 2026, Dante: "Can we build an -ium family?") The ending of the metals, as an entry here, like -ule. Read
+# that day: Etymonline's -ium and helium, and IUPAC's naming rules (Koppenol and others 2016). The first parts and what
+# each element is named after are on the table of the elements (elements.py), from Holden 2019 and Etymonline. Twenty
+# names are in the flow; the table has them all.
+import elements as _EL
+_IUM = sum(1 for _v in _EL.E.values() if _v[1].endswith("ium"))
+LESSONS["-ium"] = ("-ium names a metal", [
+    "Latin names of metals end in <i>-um</i>: <i>ferrum</i>, iron, and <i>aurum</i>, gold. In 1811 the chemist Berzelius proposed Latin names for all the elements, "
+    "and <b>-ium</b> became the usual ending for a newly found metal (<a href=\"https://www.etymonline.com/word/-ium\">Etymonline, <i>-ium</i></a>). "
+    "The first part of the name tells what the metal is like, or where it was found, or whom it honours. <i>Lith + ium</i> is the stone metal and <i>calc + ium</i> the lime metal. "
+    "<i>Einstein + ium</i> is named for Einstein and <i>californ + ium</i> for California.",
+    f"Of the 118 element names, {_IUM} end in <i>-ium</i>, and all of them are on the <a href=\"elements.html\">table of the elements</a>. "
+    "Since 1953 the rule has been that a new metal&rsquo;s name ends in <i>-ium</i>, and since 2016 the rule covers every new element in the first sixteen columns of the table "
+    "(Koppenol and others 2016, on the table&rsquo;s page). <i>Helium</i> is a gas. It has the ending because it was first taken for a metal "
+    "(<a href=\"https://www.etymonline.com/word/helium\">Etymonline, <i>helium</i></a>).",
+    "A first part that ends in a vowel loses it before <i>-ium</i>: sod(a) + ium, cur(ie) + ium. "
+    "Other English words end in <i>-ium</i> too, such as <i>stadium</i> and <i>medium</i>. They are not names of elements, and they are left out here.",
+])
+
 # (17 December 2026, Dante: "se- family") The prefix, as an entry here, like -ule. Watkins 1985, s(w)e-, 6b, was read
 # that day, and Merriam-Webster for separate, seclude, segregate, secret and secede.
 # (17 December 2026, Dante: "how about the be- family? before, belong") The prefix, as an entry here. Watkins 1985,
@@ -134,6 +160,11 @@ SUMS = {
     # se-, apart (17 December 2026)
     "secure": ["se-", "cure"], "security": ["se-", "cur(e)", "-ity"],
     "insecure": ["in-", "se-", "cure"], 
+    # the ending of the metals (21 December 2026); the sums are ours, as on the table of the elements
+    "lithium": ["lith", "-ium"], "sodium": ["sod(a)", "-ium"], "potassium": ["potass", "-ium"], "calcium": ["calc", "-ium"], "magnesium": ["magnes", "-ium"],
+    "aluminium": ["alumin", "-ium"], "titanium": ["titan", "-ium"], "chromium": ["chrom", "-ium"], "barium": ["bar", "-ium"], "radium": ["rad", "-ium"],
+    "uranium": ["uran", "-ium"], "plutonium": ["pluton", "-ium"], "thorium": ["thor", "-ium"], "germanium": ["german", "-ium"], "francium": ["franc", "-ium"],
+    "polonium": ["polon", "-ium"], "californium": ["californ", "-ium"], "einsteinium": ["einstein", "-ium"], "curium": ["cur(ie)", "-ium"], "nobelium": ["nobel", "-ium"],
     # the suffix that names a small one (17 December 2026): -ule, -ula, and u-l before -ar and -ate
     "formula": ["form", "-ula"], "formulas": ["form", "-ula", "-s"], "formulate": ["form", "-ul(a)", "-ate"], "formulation": ["form", "-ul(a)", "-at(e)", "-ion"],
     "capsule": ["caps", "-ule"], "granule": ["gran", "-ule"], "granular": ["gran", "-ul(e)", "-ar"],
