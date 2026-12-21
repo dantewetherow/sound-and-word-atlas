@@ -23,24 +23,24 @@ import html, json
 # number: (symbol, name, kind, word sum or "", origin in our words, symbol note or "", family link or "")
 #   kinds: d describes it; o an older word for the stuff or its ore; p a place; n a person; m a god, a myth or the sky
 E = {
-1: ("H", "hydrogen", "d", "hydr + o + gen", "Greek hydōr, water, and French -gène, maker: it makes water when it burns.", "", "gene"),
+1: ("H", "hydrogen", "d", "hydr + o + gen", "Greek hydōr, water, and French -gène, maker: it makes water when it burns.", "", "wed:hydr gene:gen"),
 2: ("He", "helium", "m", "", "Greek hēlios, the sun, where it was first detected.", "", ""),
 3: ("Li", "lithium", "d", "lith + ium", "Greek lithos, stone.", "", ""),
 4: ("Be", "beryllium", "o", "beryll + ium", "Beryl, the pale green gem it was found in. The word came through Latin and Greek from India.", "", ""),
 5: ("B", "boron", "o", "bor + on", "Borax, a mineral whose name came through Arabic. The ending was taken from carbon.", "", ""),
 6: ("C", "carbon", "o", "", "Latin carbō, coal or charcoal, from a root meaning heat or fire.", "", ""),
-7: ("N", "nitrogen", "d", "nitr + o + gen", "Greek nitron, native soda, and French -gène, maker.", "", "gene"),
-8: ("O", "oxygen", "d", "oxy + gen", "Greek oxys, sharp or acid, and French -gène, maker: it was thought to make acids.", "", "gene"),
+7: ("N", "nitrogen", "d", "nitr + o + gen", "Greek nitron, native soda, and French -gène, maker.", "", "gene:gen"),
+8: ("O", "oxygen", "d", "oxy + gen", "Greek oxys, sharp or acid, and French -gène, maker: it was thought to make acids.", "", "gene:gen"),
 9: ("F", "fluorine", "d", "fluor + ine", "Latin fluor, a flowing, from the mineral fluorspar.", "", ""),
 10: ("Ne", "neon", "d", "", "Greek neos, new.", "", ""),
 11: ("Na", "sodium", "o", "sod(a) + ium", "Soda, a word from Italian or Medieval Latin whose earlier history is uncertain.", "Na is from natrium, a name made from natron, native soda.", ""),
 12: ("Mg", "magnesium", "p", "magnes + ium", "Magnesia, a district of Thessaly in Greece.", "", ""),
 13: ("Al", "aluminium", "o", "alumin + ium", "Latin alūmen, alum, a bitter salt.", "", ""),
 14: ("Si", "silicon", "o", "silic + on", "Latin silex, flint. The ending was taken from carbon.", "", ""),
-15: ("P", "phosphorus", "d", "phos + phor + us", "Greek phōs, light, and phoros, bearer: it glows.", "", "bher"),
+15: ("P", "phosphorus", "d", "phos + phor + us", "Greek phōs, light, and phoros, bearer: it glows.", "", "bher:phor"),
 16: ("S", "sulfur", "o", "", "Latin sulphur, probably from a root meaning to burn.", "", ""),
-17: ("Cl", "chlorine", "d", "chlor + ine", "Greek chlōros, pale green.", "", ""),
-18: ("Ar", "argon", "d", "", "Greek argon, inactive, from a-, not, and ergon, work: it reacts with almost nothing.", "", "werg"),
+17: ("Cl", "chlorine", "d", "chlor + ine", "Greek chlōros, pale green.", "", "ghel:chlor"),
+18: ("Ar", "argon", "d", "", "Greek argon, inactive, from a-, not, and ergon, work: it reacts with almost nothing.", "", "werg:"),
 19: ("K", "potassium", "o", "potass + ium", "Potash, a translation of Dutch potaschen, pot ashes: wood ashes soaked in iron pots.", "K is from the Latin name kalium, from Arabic al-qalī, burnt ashes.", ""),
 20: ("Ca", "calcium", "o", "calc + ium", "Latin calx, limestone, from Greek khalix, a pebble.", "", ""),
 21: ("Sc", "scandium", "p", "scand + ium", "Scandia, the Latin name for Scandinavia.", "", ""),
@@ -55,7 +55,7 @@ E = {
 30: ("Zn", "zinc", "o", "", "German Zink, perhaps related to Zinke, a prong or point.", "", ""),
 31: ("Ga", "gallium", "p", "gall + ium", "Gallia, the Latin name for Gaul, now France. Holden adds that Latin gallus, a cock, may also be meant.", "", ""),
 32: ("Ge", "germanium", "p", "german + ium", "Germania, the Latin name for Germany.", "", ""),
-33: ("As", "arsenic", "o", "", "Greek arsenikon, from a Persian word meaning gold-coloured, for a yellow mineral.", "", ""),
+33: ("As", "arsenic", "o", "", "Greek arsenikon, from a Persian word meaning gold-coloured, for a yellow mineral.", "", "ghel:*"),
 34: ("Se", "selenium", "m", "selen + ium", "Greek selēnē, the moon.", "", ""),
 35: ("Br", "bromine", "d", "brom + ine", "Greek brōmos, a stench.", "", ""),
 36: ("Kr", "krypton", "d", "", "Greek kryptos, kept out of sight.", "", ""),
@@ -100,14 +100,14 @@ E = {
 75: ("Re", "rhenium", "p", "rhen + ium", "Rhenus, the Latin name for the Rhine.", "", ""),
 76: ("Os", "osmium", "d", "osm + ium", "Greek osmē, a smell.", "", ""),
 77: ("Ir", "iridium", "d", "irid + ium", "Greek iris, a rainbow, for the colours of its salts.", "", ""),
-78: ("Pt", "platinum", "d", "platin + um", "Spanish platina, little silver, from plata, silver, a word that first meant a sheet of metal.", "", "plat"),
-79: ("Au", "gold", "o", "", "Old English gold, from a root meaning to shine.", "Au is from Latin aurum, gold.", ""),
+78: ("Pt", "platinum", "d", "platin + um", "Spanish platina, little silver, from plata, silver, a word that first meant a sheet of metal.", "", "plat:plat"),
+79: ("Au", "gold", "o", "", "Old English gold, from a root meaning to shine.", "Au is from Latin aurum, gold.", "ghel:*"),
 80: ("Hg", "mercury", "m", "", "Mercury, the Roman god, and the planet.", "Hg is from hydrargyrum, Greek for liquid silver: hydōr, water, and argyros, silver.", ""),
 81: ("Tl", "thallium", "d", "thall + ium", "Greek thallos, a green shoot, for a green line in its light.", "", ""),
 82: ("Pb", "lead", "o", "", "Old English lēad. Its history before that is uncertain; it may have been borrowed from a Celtic language.", "Pb is from Latin plumbum.", ""),
 83: ("Bi", "bismuth", "o", "", "German Wismut. Its origin is unknown; one guess is a miners’ phrase for white mass.", "", ""),
 84: ("Po", "polonium", "p", "polon + ium", "Polonia, the Latin name for Poland, where Marie Curie was born.", "", ""),
-85: ("At", "astatine", "d", "astat + ine", "Greek astatos, unstable, from a-, not, and a word for standing.", "", "sta"),
+85: ("At", "astatine", "d", "astat + ine", "Greek astatos, unstable, from a-, not, and a word for standing.", "", "sta:stat"),
 86: ("Rn", "radon", "d", "rad + on", "Radium: radon was first called radium emanation.", "", ""),
 87: ("Fr", "francium", "p", "franc + ium", "France.", "", ""),
 88: ("Ra", "radium", "d", "rad + ium", "Latin radius, a ray.", "", ""),
@@ -143,10 +143,14 @@ E = {
 118: ("Og", "oganesson", "n", "oganess + on", "Yuri Oganessian.", "", ""),
 }
 KINDS = [("d", "A property of the element"), ("o", "A mineral, or the substance itself"), ("p", "A place"), ("n", "A person"), ("m", "A myth, or an object in the sky")]
-FAMILY = {"gene": ("*gena-", "gen", "generate and kin"), "werg": ("*werg-", "", "energy and work"),
-          "sta": ("*sta-", "stat", "station and stand"), "bher": ("*bher-", "phor", "transfer and bear"),
-          "plat": ("*plat-", "plat", "plate and flat")}
+# the last field of an element: "slug:part" for each root family it joins. The part is the piece of the name that
+# carries the root; nothing after the colon means some part that does not show, and * means the whole word.
+FAMILY = {"gene": ("*gena-", "generate and kin"), "werg": ("*werg-", "energy and work"), "sta": ("*sta-", "station and stand"),
+          "bher": ("*bher-", "transfer and bear"), "plat": ("*plat-", "plate and flat"),
+          "wed": ("*wed-", "water and wash"), "ghel": ("*ghel-", "yellow and glow")}
 MAYBE = {"plat"}                                    # Etymonline gives the tie of plata to the root with a perhaps
+def fams(v):
+    return [[f"roots/{k}.html", FAMILY[k][0], part, FAMILY[k][1], k in MAYBE] for k, part in (t.split(":") for t in v[6].split())]
 
 
 def place(z):
@@ -171,7 +175,9 @@ def check():
     seen = {}
     for z, (sym, name, kind, sm, why, symnote, fam) in E.items():
         if kind not in dict(KINDS): bad.append(f"{name}: kind {kind}")
-        if fam and fam not in FAMILY: bad.append(f"{name}: family {fam}")
+        for t in fam.split():
+            k, _, part = t.partition(":")
+            if k not in FAMILY or (part not in ("", "*") and part not in name): bad.append(f"{name}: family {t}")
         if sm:                                                          # a sum must spell its word: (x) is dropped, + is a seam
             import re
             built = re.sub(r"\([a-z]+\)", "", sm).replace(" + ", "")
@@ -197,7 +203,7 @@ def write(door_page, X):
     cells.append('<span class="el-gap" style="grid-row:6;grid-column:3">57&ndash;71</span><span class="el-gap" style="grid-row:7;grid-column:3">89&ndash;103</span>')
     legend = "".join(f'<button type="button" class="el-key el-{k}" data-k="{k}" aria-pressed="false"><i></i>{esc(label)} <span>{n[k]}</span></button>' for k, label in KINDS)
     data = {z: {"s": v[0], "n": v[1], "k": v[2], "w": v[3], "o": v[4], "y": v[5],
-                "f": ([f"roots/{v[6]}.html", *FAMILY[v[6]], v[6] in MAYBE] if v[6] else None)} for z, v in E.items()}
+                "f": fams(v)} for z, v in E.items()}
     rows = "".join(f'<tr><td>{z}</td><td>{v[0]}</td><th scope="row">{esc(v[1])}</th><td>{esc(v[3])}</td><td>{esc(v[4])}{" " + esc(v[5]) if v[5] else ""}</td></tr>' for z, v in E.items())
     by_end = lambda end, skip=(): [v[1] for z, v in E.items() if v[1].endswith(end) and v[1] not in skip]
     ium = by_end("ium"); ine = by_end("ine"); on = [x for x in by_end("on") if x not in ("iron",)]
@@ -210,7 +216,7 @@ def write(door_page, X):
 <p class="eyebrow t-only"><a href="derivations.html">Word families</a> &middot; The elements</p>
 <h1>The elements and their names</h1>
 <p class="lead">This is the periodic table, sorted by where each name comes from. Tap an element to see its name taken apart and the word or the person behind it.</p>
-<p class="sub t-only">Of the 118 names, {names} come from a place, a person, a god or a planet, so they have no family of related words. The other {118 - names} are built from Greek or Latin words, or are old words for the metal or its ore, and seven of them join one of five root families on these pages. What each element is named after is from Holden 2019 and Etymonline; the sorting is ours.</p>
+<p class="sub t-only">Of the 118 names, {names} come from a place, a person, a god or a planet, so they have no family of related words. The other {118 - names} are built from Greek or Latin words, or are old words for the metal or its ore, and ten of them join one of seven root families on these pages. What each element is named after is from Holden 2019 and Etymonline; the sorting is ours.</p>
 </div></section>
 
 <section class="about elx" aria-labelledby="el-h"><div class="wrap">
@@ -250,7 +256,7 @@ def write(door_page, X):
 
 <section class="about t-only" id="sources"><div class="wrap">
 <h2>Sources</h2>
-<p class="sub srcnote">Who named each element, and after what, is from Holden 2019, read in December 2026. Holden is a nuclear chemist writing for the body that names the elements, so he is a strong source for that and a weaker one for the older history of everyday words. For 42 names that older history was checked the same month against Etymonline, entry by entry: the old words for metals and minerals from <i>iron</i> and <i>gold</i> to <i>zinc</i> and <i>bismuth</i>, and the Greek-built names that have a root. Where Etymonline calls an origin uncertain or unknown, this page says so and stops. The links from <i>hydrogen</i>, <i>nitrogen</i>, <i>oxygen</i>, <i>argon</i>, <i>astatine</i>, <i>phosphorus</i> and <i>platinum</i> to root families follow the roots Etymonline names for them, which it takes from Watkins. The word sums and the sorting into five kinds are ours.</p>
+<p class="sub srcnote">Who named each element, and after what, is from Holden 2019, read in December 2026. Holden is a nuclear chemist writing for the body that names the elements, so he is a strong source for that and a weaker one for the older history of everyday words. For 42 names that older history was checked the same month against Etymonline, entry by entry: the old words for metals and minerals from <i>iron</i> and <i>gold</i> to <i>zinc</i> and <i>bismuth</i>, and the Greek-built names that have a root. Where Etymonline calls an origin uncertain or unknown, this page says so and stops. The links from <i>hydrogen</i>, <i>nitrogen</i>, <i>oxygen</i>, <i>argon</i>, <i>astatine</i>, <i>phosphorus</i>, <i>platinum</i>, <i>gold</i>, <i>arsenic</i> and <i>chlorine</i> to root families follow the roots Etymonline names for them, which it takes from Watkins. For <i>gold</i>, <i>arsenic</i> and <i>chlorine</i> the root was read in Watkins (2011) itself, under <i>ghel-</i>2, and for <i>hydrogen</i>&rsquo;s <i>hydr</i> under <i>wed-</i>1. The word sums and the sorting into five kinds are ours.</p>
 <ul class="src">
 <li>Holden, N. E. (2019). <a href="https://www.osti.gov/servlets/purl/1543419">History of the origin of the chemical elements and their discoverers</a>. Brookhaven National Laboratory, report BNL-211891-2019-COPA, prepared for the 50th IUPAC General Assembly.</li>
 <li>Koppenol, W. H., Corish, J., Garc&iacute;a-Mart&iacute;nez, J., Meija, J. and Reedijk, J. (2016). <a href="https://doi.org/10.1515/pac-2015-0802">How to name new chemical elements (IUPAC Recommendations 2016)</a>. <i>Pure and Applied Chemistry</i>, 88(4), 401&ndash;405.</li>
@@ -278,7 +284,7 @@ JS = """<script>(() => {
     card.innerHTML = '<div class="el-big"><small>' + z + '</small><b>' + e.s + '</b></div><div class="el-say"><h3>' + esc(e.n) + '</h3>'
       + (e.w ? '<p class="el-sum">' + esc(e.w) + ' &rarr; ' + esc(e.n) + '</p>' : '')
       + '<p>' + esc(e.o) + '</p>' + (e.y ? '<p>' + esc(e.y) + '</p>' : '')
-      + (e.f ? '<p>' + (e.f[2] ? 'Its <i>' + esc(e.f[2]) + '</i> ' : 'Part of it ') + (e.f[4] ? 'perhaps goes' : 'goes') + ' back to the same root as <i>' + esc(e.f[3]).replace(' and ', '</i> and <i>') + '</i>: the <a href="' + e.f[0] + '">' + esc(e.f[1]) + ' family</a>.</p>' : '')
+      + e.f.map(f => '<p>' + (f[2] === '*' ? 'It ' : f[2] ? 'Its <i>' + esc(f[2]) + '</i> ' : 'Part of it ') + (f[4] ? 'perhaps goes' : 'goes') + ' back to the same root as <i>' + esc(f[3]).replace(' and ', '</i> and <i>') + '</i>: the <a href="' + f[0] + '">' + esc(f[1]) + ' family</a>.</p>').join('')
       + '<p class="el-kind">' + esc(kind[e.k]) + '</p></div>';
   }
   cells.forEach(c => c.addEventListener('click', () => show(+c.dataset.z)));

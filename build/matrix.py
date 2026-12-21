@@ -29,7 +29,7 @@ _DICT = None
 INFL = ("-s", "-es", "-ed", "-ing")
 # Words that take no inflected form here: the dictionary lists the spelling as a name, not as a form of the word
 # (14 December 2026: mays, the surname, is not a form of may).
-NO_FORMS = {"may"}
+NO_FORMS = {"may", "wet"}        # wet: its -ing form is left off a page learners read (21 December 2026)
 
 # Checked 30 November 2026, when Dante found knowed in the know matrix. The CMU Pronouncing Dictionary lists dialect,
 # slang and rare forms beside standard ones, so a spelling being in it isn't enough.
@@ -38,7 +38,7 @@ IRREGULAR = {"know", "be", "do", "go", "see", "give", "get", "take", "make", "wr
              "eat", "sing", "forget", "beget", "mistake", "wind", "undo", "redo", "rewrite", "think", "bring", "buy",
              "catch", "teach", "find", "hold", "stand", "speak", "break", "choose", "drive", "fly", "grow", "throw"}
 # Spellings the CMU list has that aren't standard written English, or are slang, archaic or rare as a plural or verb.
-NOT_STANDARD = {"natured", "knowed", "beens", "dones", "moded", "informations", "todays", "somewheres", "aways", "prisoned",
+NOT_STANDARD = {"golding", "glassed", "natured", "knowed", "beens", "dones", "moded", "informations", "todays", "somewheres", "aways", "prisoned",
                 "duked", "duking", "illegals", "legals", "informals", "actives",
                "scientifics", "artisticals", "biggers", "regionals", "hotters", "laters", "newers", "nicers", "easiers"}
 

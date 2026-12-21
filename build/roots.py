@@ -100,6 +100,8 @@ PART_SRC = {
     "parent": "pera-1",
     "se-": "s(w)e-",
     "work": "werg-",
+    "water": "wed-1", "wet": "wed-1", "wash": "wed-1", "winter": "wed-1", "hydr": "wed-1", "und": "wed-1",
+    "gold": "ghel-2", "yellow": "ghel-2", "glass": "ghel-2", "chlor": "ghel-2",
     "place": "plat-",
     "plate": "plat-",
     "plat": "plat-",
@@ -6062,3 +6064,154 @@ REPC = {
     "extra": [],
 }
 ROOTS = ROOTS + [REPC]
+
+
+# *wed-, water; wet. Watkins 2011, wed-1, read 21 December 2026 in the online appendix: Germanic *watar (water), *wed-
+# (wet), *wat-skan (wash), *wintruz, the wet season (winter); Greek hudor (hydrant, hydro-, hydrous, anhydrous,
+# clepsydra, dropsy); Latin unda, a wave (undulate, abound, inundate, redound, redundant, surround); the water animal
+# (otter, nutria, Hydra); and two words for strong drink from Old Irish and Russian, which are left off the page:
+# learners read it. Made the same day (Dante, on the roots the elements need: "Let's start with those two").
+ROOT_PARTS.update({"water": "water: Old English <i>w&aelig;ter</i>", "wet": "wet: Old English <i>w&aemacr;t</i>",
+                   "wash": "to wash: Old English <i>w&aelig;scan</i>", "winter": "the wet season: Old English <i>winter</i>",
+                   "hydr": "water: Greek <i>hud&omacr;r</i>", "und": "a wave: Latin <i>unda</i>"})
+for _k, _v in {"fall": "to drop down", "under": "below", "land": "ground", "dish": "a plate or bowl", "mid-": "middle", "-ant": "a thing or person that does"}.items():
+    PARTS.setdefault(_k, _v)
+WED = {
+    "slug": "wed", "root": "*wed-", "gloss": "water; wet", "kind": "a root family",
+    "h1_s": "*wed- means &lsquo;water&rsquo;",
+    "lead": "*wed- is a reconstructed root meaning water or wet (Watkins 2011). English kept <i>water</i>, <i>wet</i>, <i>wash</i> and <i>winter</i> from it. "
+            "Greek <i>hud&omacr;r</i>, water, gives <b>hydr</b> in <i>hydrant</i> and <i>hydrogen</i>, and Latin <i>unda</i>, a wave, gives <i>abundant</i> and <i>surround</i>.",
+    "watkins": "wed-1",
+    "cite": "Forms and meanings in the headings: Watkins 2011, <i>wed-</i>1.",
+    "drawn": ("water", "water, marked"),
+    "sources": [WSRC("wed-1"),
+                ("Indo-European Lexicon, Pokorny <i>au&#815;(e)-</i>, <i>au&#815;ed-</i>, to wet, to flow; water: water, wet, wash, winter, otter, hydrant, abound, surround", "https://lrc.la.utexas.edu/lex/master/0136"),
+                ("Etymonline, <i>hydrogen</i>: French <i>hydrog&egrave;ne</i>, 1787, from Greek <i>hydr-</i>, water, and the root", "https://www.etymonline.com/word/hydrogen"),
+                ("Etymonline, <i>hydrargyrum</i>: Greek <i>hydrargyros</i>, quicksilver, from <i>hydor</i>, water, and <i>argyros</i>, silver", "https://www.etymonline.com/word/hydrargyrum")],
+    "roads": [("Old English <i>w&aelig;ter</i>", "water", [("water", "water")]), ("Old English <i>w&aemacr;t</i>", "wet", [("wet", "wet")]),
+              ("Old English <i>w&aelig;scan</i>", "to wash", [("wash", "wash")]), ("Old English <i>winter</i>", "the wet season", [("winter", "winter")]),
+              ("Greek <i>hud&omacr;r</i>", "water", [("hydr", "hydr")]), ("Latin <i>unda</i>", "a wave", [("und", "und")])],
+    "clusters": [
+        {"key": "water", "label": "water", "spells": ["water"], "head": "water",
+         "road": "Old English <i>w&aelig;ter</i>, water (Watkins 2011)",
+         "note": "The base keeps its spelling in every word built on it. After w, the a spells the sound it has in <i>want</i> and <i>wash</i>.",
+         "groups": [[("water", ["water"], "what rain, rivers and seas are made of"), ("waters", ["water", "-s"], "gives water to; seas or lakes"),
+                     ("watered", ["water", "-ed"], "gave water to"), ("watery", ["water", "-y"], "full of water; thin"),
+                     ("waterfall", ["water", "fall"], "a place where a river drops over a ledge"), ("underwater", ["under", "water"], "below the top of the water")]]},
+        {"key": "wet", "label": "wet", "spells": ["wet"], "head": "wet",
+         "road": "Old English <i>w&aemacr;t</i>, wet (Watkins 2011)",
+         "note": "<i>Wet</i> and <i>water</i> are the same root with two vowels.",
+         "groups": [[("wet", ["wet"], "covered with water"), ("wetland", ["wet", "land"], "low ground that holds water"), ("wetlands", ["wet", "land", "-s"], "more than one wetland")]]},
+        {"key": "wash", "label": "wash", "spells": ["wash"], "head": "to wash",
+         "road": "Old English <i>w&aelig;scan</i>, to wash (Watkins 2011)",
+         "note": "To wash was at first to put in water. After sh, the plural and the he-she-it form take -es: <i>washes</i>.",
+         "groups": [[("wash", ["wash"], "to clean with water"), ("washes", ["wash", "-es"], "cleans with water"), ("washed", ["wash", "-ed"], "cleaned with water"),
+                     ("washing", ["wash", "-ing"], "cleaning with water"), ("washer", ["wash", "-er"], "a machine that washes"),
+                     ("dishwasher", ["dish", "wash", "-er"], "a machine that washes dishes")]]},
+        {"key": "winter", "label": "winter", "spells": ["winter"], "head": "the wet season",
+         "road": "Old English <i>winter</i>, from a Germanic word Watkins (2011) glosses as wet season",
+         "note": "Winter is the wet season by its history. The n is part of the old form and is no prefix.",
+         "groups": [[("winter", ["winter"], "the coldest season"), ("winters", ["winter", "-s"], "more than one winter"),
+                     ("midwinter", ["mid-", "winter"], "the middle of winter"), ("wintry", None, "like winter: the e of winter is dropped", "wint")]]},
+        {"key": "hydr", "label": "hydr", "spells": ["hydr"], "head": "water",
+         "road": "Greek <i>hud&omacr;r</i>, water (Watkins 2011)",
+         "note": "The Greek spelling: h-y-d-r, with y for the vowel. A hydrant is a street pipe for water. <i>Hydrogen</i> is the water-maker, named in French in 1787 (Etymonline), "
+                 "and it is in the <a href=\"gene.html\">*gena- family</a> too, for its <i>gen</i>. The symbol for mercury, Hg, is from <i>hydrargyrum</i>, Greek for liquid silver (Etymonline). "
+                 "Both are on the <a href=\"../elements.html\">table of the elements</a>. In Canada <i>hydro</i> also means electricity, since so much of it is made with falling water; that note is ours.",
+         "groups": [[("hydrant", ["hydr", "-ant"], "a pipe in the street that gives water for fires", "hydr"),
+                     ("hydrate", ["hydr", "-ate"], "to give water to", "hydr"), ("dehydrate", ["de-", "hydr", "-ate"], "to take the water out of", "hydr"),
+                     ("hydrogen", None, "the gas that makes water when it burns", "hydr"), ("hydroelectric", None, "making electricity from falling water", "hydr")]]},
+        {"key": "und", "label": "und", "spells": ["und"], "head": "a wave",
+         "road": "Latin <i>unda</i>, a wave (Watkins 2011)",
+         "note": "These came whole from Latin and French, so they are shown without a word sum. To abound was to overflow, wave on wave. "
+                 "<i>Surround</i> looks like sur + round, and Watkins lists it here: it is from the Latin for overflow, and its <i>ound</i> is the <i>ound</i> of <i>abound</i>.",
+         "groups": [[("abundant", None, "more than enough", "und"), ("redundant", None, "more than is needed", "und"), ("inundate", None, "to flood", "und"),
+                     ("undulate", None, "to move in waves", "und"), ("abound", None, "to be plentiful", ""), ("surround", None, "to be all around", "")]]},
+        {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",
+         "road": "Watkins (2011) lists these under the root",
+         "note": "These have no word sum and no marks here. An otter is the water animal: its name and Greek <i>Hydra</i>, the water serpent, are the same old word.",
+         "groups": [[("otter", None, "an animal that lives in and by the water", ""), ("Hydra", None, "a water serpent in Greek myth", ""), ("dropsy", None, "an old name for a swelling with water", "")]]},
+    ], "parts": PARTS, "root_parts": ROOT_PARTS,
+    "students": ["water", "wet", "wash", "washer", "winter", "waterfall", "hydrant"],
+    "s_lead": "These words come from an old root that means <i>water</i>.",
+    "s_pair": [("water", "What rain is made of."), ("wet", "Covered with water.")],
+    "s_paras": ["<b>water + fall</b>: water that falls.", "<b>wash + er</b>: a thing that washes.", "<b>hydr + ant</b>: a pipe for water."],
+    "uc": "made 21 December 2026 from Watkins 2011, <i>wed-</i>1.",
+    "label": "Root family: *wed-", "desc": "A family of water: the root *wed-, water, and water, wet, wash, winter, otter, hydrant, hydrogen, abundant and surround.",
+    "extra": [],
+}
+ROOTS = ROOTS + [WED]
+
+
+# *ghel-, to shine. Watkins 2011, ghel-2, read 21 December 2026 in the online appendix: colours (yellow; Greek khloros:
+# chloro-, chlorite), gold (gold, gild, guilder, gulden, gowan; Polish zloto: zloty; Old Iranian zarna-, golden:
+# arsenic), bile (gall; Greek khole: choler, cholera, melancholy; Latin fel: felon), and a long list of Germanic words
+# in gl- for which he gives no older form (gleam, glimpse, glint, glimmer, glitter, glisten, glass, glaze, glare, gloss,
+# glance, glad, glee, glow, gloaming, glide, glib). Made the same day as *wed-, for gold, arsenic and chlorine.
+ROOT_PARTS.update({"gold": "gold: Old English <i>gold</i>", "yellow": "yellow: Old English <i>geolu</i>",
+                   "glass": "glass: Old English <i>gl&aelig;s</i>", "chlor": "greenish yellow: Greek <i>khl&omacr;ros</i>"})
+for _k, _v in {"fish": "an animal that lives in water", "-en": "made of"}.items():
+    PARTS.setdefault(_k, _v)
+GHEL = {
+    "slug": "ghel", "root": "*ghel-", "gloss": "to shine", "kind": "a root family",
+    "h1_s": "*ghel- means &lsquo;to shine&rsquo;",
+    "lead": "*ghel- is a reconstructed root meaning to shine, with words for colours, bright things and gold (Watkins 2011). "
+            "English kept <i>gold</i>, <i>yellow</i> and <i>glass</i> from it, and a run of words for light that begin with g-l: <i>glow</i>, <i>gleam</i>, <i>glitter</i>. "
+            "Greek <i>khl&omacr;ros</i>, greenish yellow, gives <b>chlor</b> in <i>chlorine</i>.",
+    "watkins": "ghel-2",
+    "cite": "Forms and meanings in the headings: Watkins 2011, <i>ghel-</i>2.",
+    "drawn": ("gold", "gold, marked"),
+    "sources": [WSRC("ghel-2"),
+                ("Indo-European Lexicon, Pokorny <i>g&#785;hel-</i>, to shine, glow; gold, yellow: gold, gild, yellow, glass, gleam, glow, glad, chlorine, arsenic", "https://lrc.la.utexas.edu/lex/master/0637"),
+                ("Etymonline, <i>gold</i>: Old English <i>gold</i>, from the root, after Watkins", "https://www.etymonline.com/word/gold"),
+                ("Etymonline, <i>arsenic</i>: through Greek and Syriac from a Persian word meaning gold-coloured, and the root", "https://www.etymonline.com/word/arsenic")],
+    "roads": [("Old English <i>gold</i>", "gold", [("gold", "gold")]), ("Old English <i>geolu</i>", "yellow", [("yellow", "yellow")]),
+              ("Old English <i>gl&aelig;s</i>", "glass", [("glass", "glass")]), ("Greek <i>khl&omacr;ros</i>", "greenish yellow", [("chlor", "chlor")])],
+    "clusters": [
+        {"key": "gold", "label": "gold", "spells": ["gold"], "head": "gold",
+         "road": "Old English <i>gold</i>, from a Germanic word for gold (Watkins 2011)",
+         "note": "Gold is the shining metal, and the old o in it spells its name before l-d, as in <i>old</i> and <i>cold</i>. "
+                 "<i>Gild</i> is the same word with another vowel: to gild is to cover with gold. Gold is on the <a href=\"../elements.html\">table of the elements</a>.",
+         "groups": [[("gold", ["gold"], "a yellow metal that shines"), ("golden", ["gold", "-en"], "made of gold; the colour of gold"),
+                     ("goldfish", ["gold", "fish"], "a small orange fish"), ("gild", None, "to cover with a thin coat of gold", ""), ("gilded", None, "covered with gold", "")]]},
+        {"key": "yellow", "label": "yellow", "spells": ["yellow"], "head": "yellow",
+         "road": "Old English <i>geolu</i>, yellow (Watkins 2011)",
+         "note": "The root&rsquo;s g became a y sound at the front of this word in English.",
+         "groups": [[("yellow", ["yellow"], "the colour of the sun and of gold"), ("yellows", ["yellow", "-s"], "turns yellow; kinds of yellow"),
+                     ("yellowed", ["yellow", "-ed"], "turned yellow"), ("yellowish", ["yellow", "-ish"], "somewhat yellow")]]},
+        {"key": "glass", "label": "glass", "spells": ["glass"], "head": "glass",
+         "road": "Old English <i>gl&aelig;s</i>, glass (Watkins 2011)",
+         "note": "Glass was named for its shine. To <i>glaze</i> is to fit with glass or to give a glassy coat; it is shown without a sum.",
+         "groups": [[("glass", ["glass"], "a hard, clear material"), ("glasses", ["glass", "-es"], "more than one glass; lenses worn to see better"),
+                     ("glassy", ["glass", "-y"], "smooth and shining like glass"), ("glaze", None, "a shining coat; to fit with glass", ""), ("glazed", None, "given a shining coat", "")]]},
+        {"key": "gl", "label": "glow, gleam, glad", "spells": [""], "head": "words for light that begin with g-l",
+         "road": "Old English <i>gl&omacr;wan</i>, to glow, <i>gl&aemacr;m</i>, a bright light, <i>gl&aelig;d</i>, shining, joyful (Watkins 2011)",
+         "note": "Watkins lists these Germanic words under the root and gives no older form for any of them. They share g-l and a sense of light. "
+                 "The g-l is no part with a meaning of its own on these pages, so none of them has a word sum from it. <i>Glad</i> first meant shining.",
+         "groups": [[("glow", None, "to shine with heat", ""), ("gleam", None, "a faint light", ""), ("glimmer", None, "to shine faintly", ""),
+                     ("glint", None, "a flash of light", ""), ("glitter", None, "to shine with many small flashes", ""), ("glisten", None, "to shine when wet or polished", "")],
+                    [("glare", None, "a harsh light; an angry look", ""), ("glance", None, "a quick look", ""), ("glimpse", None, "a short sight of a thing", ""),
+                     ("gloss", None, "a shine on a surface", ""), ("glad", None, "happy", ""), ("glee", None, "great delight", "")]]},
+        {"key": "chlor", "label": "chlor", "spells": ["chlor"], "head": "greenish yellow",
+         "road": "Greek <i>khl&omacr;ros</i>, greenish yellow (Watkins 2011)",
+         "note": "The Greek spelling, with c-h for the k sound. <i>Chlorine</i> is a greenish yellow gas, and it is on the <a href=\"../elements.html\">table of the elements</a>. "
+                 "<i>Chlorophyll</i> is the green of leaves.",
+         "groups": [[("chlorine", ["chlor", "-ine"], "a greenish yellow gas, used to keep pool water clean", "chlor"),
+                     ("chlorophyll", None, "what makes leaves green", "chlor")]]},
+        {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",
+         "road": "Watkins (2011) lists these under the root",
+         "note": "These have no word sum and no marks here. <i>Arsenic</i> came through Greek and Syriac from a Persian word meaning gold-coloured, for a yellow mineral (Etymonline); "
+                 "it is on the <a href=\"../elements.html\">table of the elements</a>. <i>Gall</i> is bile, a yellow fluid, and Greek <i>khol&emacr;</i>, bile, is in <i>melancholy</i>. "
+                 "The z&#322;oty is the money of Poland, from the Polish word for gold.",
+         "groups": [[("arsenic", None, "a poisonous element", ""), ("gall", None, "bile, a bitter yellow fluid", ""), ("melancholy", None, "a deep sadness: black bile, in Greek", ""),
+                     ("cholera", None, "a disease of the gut", ""), ("zloty", None, "the money of Poland", "")]]},
+    ], "parts": PARTS, "root_parts": ROOT_PARTS,
+    "students": ["gold", "golden", "goldfish", "yellow", "glass", "glow", "glad"],
+    "s_lead": "These words come from an old root that means <i>to shine</i>.",
+    "s_pair": [("gold", "A metal that shines."), ("yellow", "The colour of gold.")],
+    "s_paras": ["<b>gold + en</b>: made of gold.", "<b>gold + fish</b>: a fish the colour of gold.", "<b>yellow + ish</b>: a bit yellow."],
+    "uc": "made 21 December 2026 from Watkins 2011, <i>ghel-</i>2.",
+    "label": "Root family: *ghel-", "desc": "A family of shining: the root *ghel-, to shine, and gold, golden, yellow, glass, glow, gleam, glad, chlorine and arsenic.",
+    "extra": [],
+}
+ROOTS = ROOTS + [GHEL]
