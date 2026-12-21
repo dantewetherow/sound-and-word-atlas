@@ -2937,7 +2937,7 @@ STA_CLUSTERS = [
      ]},
     {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",
      "road": "Watkins 2011 lists all these under *sta-, through Latin, Greek and Old English",
-     "note": "These have no word sum here: the root is in them, but it is hard to see as a part.",
+     "note": "These have no word sum here: the root is in them, but it is hard to see as a part. <i>Astatine</i> is from Greek <i>astatos</i>, unstable: <i>a-</i>, not, and <i>statos</i>, standing (Etymonline). The element was named in 1947 because no form of it lasts. It is on the <a href=\"../elements.html\">table of the elements</a>.",
      "groups": [
          [("stable", None, "steady, not likely to fall; a building for horses: Latin <i>stabilis</i>, <i>stabulum</i>", ""),
           ("establish", None, "set up firmly: from Latin <i>stabilis</i>", ""),
@@ -2946,7 +2946,8 @@ STA_CLUSTERS = [
           ("static", None, "standing still, not changing: from Greek", "")],
          [("stool", None, "a seat with no back: Old English <i>st&omacr;l</i>", ""),
           ("stem", None, "the main stalk of a plant: Old English <i>stefn</i>", ""),
-          ("steed", None, "a horse: Old English <i>st&emacr;da</i>", "")],
+          ("steed", None, "a horse: Old English <i>st&emacr;da</i>", ""),
+          ("astatine", None, "an element that has no lasting form", "stat")],
      ]},
 ]
 STA_SURPRISE = [("cost, rest, arrest, contrast, obstacle and superstition", "listed under Latin <i>st&amacr;re</i>, to stand (Watkins 2011)"),
@@ -2976,7 +2977,7 @@ STA = {
     "watkins": "sta-",
     "cite": "Forms and meanings in the headings: Watkins 2011, <i>st&amacr;-</i>.",
     "drawn": ("understand", "understand, marked: under + stand"),
-    "sources": [WSRC("sta-")],
+    "sources": [WSRC("sta-"), ("Etymonline, <i>astatine</i>: Greek <i>astatos</i>, unstable, from <i>a-</i> and <i>statos</i>, and the root", "https://www.etymonline.com/word/astatine")],
     "roads": STA_ROADS, "clusters": STA_CLUSTERS, "parts": PARTS, "root_parts": ROOT_PARTS,
     "extra": [
         ("hidden", "Cost, rest, post and steer: the root worn down",
@@ -3013,6 +3014,7 @@ GENE_ROADS = [
     ("Latin <i>n&amacr;sc&imacr;</i>, <i>n&amacr;tus</i>", "to be born", [("nat", "nat, nate")]),
     ("Latin <i>genus</i>, <i>generis</i>", "race, kind", [("gener", "gener")]),
     ("Old English <i>cyn</i>, <i>gecynd</i>", "family, kin; origin, kind", [("kin", "kin, kind, king")]),
+    ("Greek <i>-gen&emacr;s</i>", "born of", [("gen", "gen")]),
 ]
 GENE_CLUSTERS = [
     {"key": "nat", "label": "nat, nate", "spells": ["nat", "nate"], "head": "born",
@@ -3063,6 +3065,17 @@ GENE_CLUSTERS = [
          [("king", ["king"], "a man who rules a country"),
           ("kingdom", ["king", "-dom"], "a country ruled by a king or queen")],
      ]},
+    # 21 December 2026, Dante: once the elements' sources are tight, "let's integrate these into our existing families".
+    {"key": "gen", "label": "gen", "spells": ["gen"], "head": "born of; in chemistry, maker",
+     "road": "Greek <i>-gen&emacr;s</i>, born of, through French <i>-g&egrave;ne</i> (Etymonline, <i>-gen</i>)",
+     "note": "Three gases end in <i>gen</i>. French chemists named them in the late 1700s: <i>oxygen</i> in 1777, <i>hydrogen</i> in 1787 and <i>nitrogen</i> in 1790 (Etymonline). "
+             "They used <i>-g&egrave;ne</i> to mean a thing that produces, so hydrogen is the water-maker. Greek <i>-gen&emacr;s</i> meant born of, "
+             "and Etymonline says the chemists&rsquo; sense probably comes from a misreading of it. The three are on the <a href=\"../elements.html\">table of the elements</a>.",
+     "groups": [
+         [("hydrogen", None, "the gas that makes water when it burns: Greek <i>hyd&omacr;r</i>, water", "gen"),
+          ("oxygen", None, "the gas we breathe, once thought to make acids: Greek <i>oxys</i>, sharp, acid", "gen"),
+          ("nitrogen", None, "the gas that makes up most of the air: Greek <i>nitron</i>, native soda", "gen")],
+     ]},
     {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",
      "road": "Watkins 2011 lists all these under *gena-",
      "note": "These have no word sum here: the root is in them, but it is hard to see as a part.",
@@ -3078,7 +3091,7 @@ GENE_CLUSTERS = [
      ]},
 ]
 for _k, _v in {"nat": "born: Latin <i>n&amacr;tus</i>", "nate": "born: Latin <i>n&amacr;tus</i>",
-               "gener": "race, kind: Latin <i>genus</i>, <i>generis</i>", "kin": "family: Old English <i>cyn</i>",
+               "gener": "race, kind: Latin <i>genus</i>, <i>generis</i>", "kin": "family: Old English <i>cyn</i>", "gen": "born of; maker: Greek <i>-gen&emacr;s</i>",
                "kind": "a sort; gentle: Old English <i>gecynd</i>", "king": "a ruler: Old English <i>cyning</i>"}.items():
     ROOT_PARTS.setdefault(_k, _v)
 for _k, _v in {"-ship": "the state of being", "-dom": "the state or place of", "man": "a person", "human": "a person", "inter-": "between"}.items():
@@ -3092,7 +3105,9 @@ GENE = {
     "watkins": "gena-",
     "cite": "Forms and meanings in the headings: Watkins 2011, <i>gen&#601;-</i>.",
     "drawn": ("nature", "nature, marked: nat + ure"),
-    "sources": [WSRC("gena-")],
+    "sources": [WSRC("gena-"),
+                ("Etymonline, <i>-gen</i>: the ending of <i>hydrogen</i>, <i>oxygen</i> and <i>nitrogen</i>, from Greek <i>-gen&emacr;s</i> and the root", "https://www.etymonline.com/word/-gen"),
+                ("Etymonline, <i>hydrogen</i>: coined in French in 1787; <i>oxygen</i>, 1777, and <i>nitrogen</i>, 1790, have their own entries", "https://www.etymonline.com/word/hydrogen")],
     "roads": GENE_ROADS, "clusters": GENE_CLUSTERS, "parts": PARTS, "root_parts": ROOT_PARTS,
     "extra": [
         ("g", "Nature, kind and the lost g",
@@ -3873,8 +3888,10 @@ WERG_CLUSTERS = [
                  ("disorganized", ["dis-", "organ", "-iz(e)", "-ed"], "not in order")]]},
     {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",
      "road": "Watkins (2011) lists these under the root",
-     "note": "These have no word sum and no marks here. In <i>surgery</i> and <i>metallurgy</i> the Greek <i>ergon</i> shows as u-r-g.",
-     "groups": [[("handiwork", None, "a thing made by hand", ""), ("surgery", None, "work done by a surgeon", ""),
+     "note": "These have no word sum and no marks here. In <i>surgery</i> and <i>metallurgy</i> the Greek <i>ergon</i> shows as u-r-g. "
+             "<i>Argon</i> is Greek for idle: <i>a-</i>, without, and <i>ergon</i>, work, run together (Etymonline). The gas was named in 1894 because it reacts with almost nothing. "
+             "It is on the <a href=\"../elements.html\">table of the elements</a>.",
+     "groups": [[("handiwork", None, "a thing made by hand", ""), ("surgery", None, "work done by a surgeon", ""), ("argon", None, "a gas that reacts with almost nothing", ""),
                  ("metallurgy", None, "the working of metals", ""), ("bulwark", None, "a strong wall built for defence", ""),
                  ("irk", None, "to annoy", ""), ("organism", None, "a living thing", "")]]},
 ]
@@ -3894,6 +3911,7 @@ WERG = {
     "sources": [WSRC("werg-"),
                 ("Merriam-Webster, <i>organ</i>, for the Greek form and its tie to <i>ergon</i>", "https://www.merriam-webster.com/dictionary/organ"),
                 ("Merriam-Webster, <i>-ergy</i> and <i>energy</i>, for the Greek parts", "https://www.merriam-webster.com/dictionary/-ergy"),
+                ("Etymonline, <i>argon</i>: Greek <i>argos</i>, idle, from <i>a-</i> and <i>ergon</i>, and the root", "https://www.etymonline.com/word/argon"),
                 ("Indo-European Lexicon, Pokorny <i>u&#815;erg&#785;-</i>, which lists <i>playwright</i> among the English words", "https://lrc.la.utexas.edu/lex/master/2178")],
     "roads": WERG_ROADS, "clusters": WERG_CLUSTERS, "parts": PARTS, "root_parts": ROOT_PARTS,
     "extra": [
@@ -4801,9 +4819,10 @@ BHER_CLUSTERS = [
      ]},
     {"key": "phor", "label": "phor", "spells": ["phor"], "head": "carry",
      "road": "Greek <i>ph&eacute;rein</i>, to carry; <i>metaph&eacute;rein</i>, to transfer (Indo-European Lexicon)",
-     "note": "The Greek spelling, with ph. A metaphor carries a meaning across from one thing to another: it is <i>transfer</i> in Greek parts.",
+     "note": "The Greek spelling, with ph. A metaphor carries a meaning across from one thing to another: it is <i>transfer</i> in Greek parts. <i>Phosphorus</i> is the light-bearer, and it is on the <a href=\"../elements.html\">table of the elements</a>.",
      "groups": [
-         [("metaphor", ["meta-", "phor"], "a way of speaking of one thing as if it were another")],
+         [("metaphor", ["meta-", "phor"], "a way of speaking of one thing as if it were another"),
+          ("phosphorus", None, "an element that glows in the dark: Greek <i>ph&omacr;s</i>, light, and <i>phoros</i>, bearer (Etymonline)", "phor")],
      ]},
     {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",
      "road": "The Indo-European Lexicon lists these under the root",
@@ -4825,7 +4844,8 @@ BHER = {
     "watkins": "bher-1",
     "cite": "Forms and meanings in the headings: Pokorny, p. 130, and the Indo-European Lexicon.",
     "drawn": ("transfer", "transfer, marked: trans + fer"),
-    "sources": [WSRC("bher-1", ": <i>bear</i>, <i>birth</i>, <i>burden</i>, <i>euphoria</i>, in the list this site uses"),
+    "sources": [("Etymonline, <i>phosphorus</i>: Greek <i>Ph&omacr;sphoros</i>, torchbearer, from <i>ph&omacr;s</i>, light, and <i>phoros</i>, bearer, and the root", "https://www.etymonline.com/word/phosphorus"),
+                WSRC("bher-1", ": <i>bear</i>, <i>birth</i>, <i>burden</i>, <i>euphoria</i>, in the list this site uses"),
                 ("Pokorny, <i>Indogermanisches etymologisches W&ouml;rterbuch</i> (Bern: Francke, 1959), pp. 128&ndash;132: bher-, to carry, to bring; p. 130, Latin <i>fer&omacr;</i>. Read in the University of Toronto scan", "https://archive.org/details/indogermanisches01pokouoft"),
                 ("Indo-European Lexicon, bher-, after Pokorny: bear, birth, born, burden, confer, defer, differ, fertile, fortune, infer, metaphor, offer, prefer, refer, suffer, transfer", "https://lrc.la.utexas.edu/lex/master/0229")],
     "roads": BHER_ROADS, "clusters": BHER_CLUSTERS, "parts": PARTS, "root_parts": ROOT_PARTS,
@@ -5642,7 +5662,8 @@ PLAT = {
     "watkins": "plat-",
     "cite": "Forms and meanings in the headings: Watkins 2011, <i>plat-</i>.",
     "drawn": ("replace", "replace, marked: re + place"),
-    "sources": [WSRC("plat-"),
+    "sources": [("Etymonline, <i>platinum</i>: Spanish <i>platina</i>, from <i>plata</i>, silver; the tie of <i>plata</i> to Greek <i>platys</i>, flat, is given with a perhaps", "https://www.etymonline.com/word/platinum"),
+                WSRC("plat-"),
                 ("Merriam-Webster, <i>place</i>: Anglo-French, an open space, from Latin <i>platea</i>, a broad street, from a Greek word for broad, flat", "https://www.merriam-webster.com/dictionary/place"),
                 ("Merriam-Webster, <i>plate</i>: Anglo-French, from an adjective meaning flat, probably from the Greek word for broad, flat", "https://www.merriam-webster.com/dictionary/plate"),
                 ("Merriam-Webster, <i>platform</i>: Middle French <i>plate-forme</i>, literally flat form", "https://www.merriam-webster.com/dictionary/platform")],
@@ -5670,7 +5691,7 @@ PLAT = {
                      ("platform", ["plat", "form"], "a flat form: a raised, level floor", "plat")]]},
         {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",
          "road": "Watkins (2011) lists these under the root",
-         "note": "These have no word sum and no marks here. <i>Flat</i> came from Old Norse. <i>Plaza</i> is the Spanish form of <i>place</i> and <i>piazza</i> the Italian.",
+         "note": "These have no word sum and no marks here. <i>Flat</i> came from Old Norse. <i>Plaza</i> is the Spanish form of <i>place</i> and <i>piazza</i> the Italian. <i>Platinum</i> is from Spanish <i>platina</i>, little silver, from <i>plata</i>, silver, a word that first meant a sheet of metal (Etymonline). It is on the <a href=\"../elements.html\">table of the elements</a>.",
          "groups": [[("flat", None, "level, with no bumps", ""), ("plaza", None, "an open square in a town", ""), ("piazza", None, "an open square in an Italian town", ""),
                      ("plateau", None, "high, flat land", ""), ("platinum", None, "a silver-white metal", "")]]},
     ], "parts": PARTS, "root_parts": ROOT_PARTS,
