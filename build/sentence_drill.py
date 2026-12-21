@@ -40,12 +40,12 @@ LEVELS = [
       "If you see the fox, yell.", "He sat still so the bird would stay.", "The dog will sit if you say so.",
       "When the bell rings, we go in."]),
     (6, "A long subject", "The clause comes before the main verb: it tells about the subject, or it is the subject.",
-     ["The dog that ran is wet.", "The girl that has the kite is happy.", "The man that has the truck is late.",
+     ["The dog that ran is big.", "The girl that has the kite is happy.", "The man that has the truck is late.",
       "To win the game would be fun.", "Swimming in the lake is fun.", "The frog that sat on the log went in.",
       "The cat that I fed is still with me.", "Running up the hill is hard at first."]),
     (7, "Two kinds at once", "Two of the earlier kinds in one sentence.",
-     ["I hope to win when I play the game.", "I can see that the dog that ran is wet.", "We will stay if you want us to help.",
-      "I wish that I had a dog that could swim.", "If the dog that ran gets wet, it will smell.",
+     ["I hope to win when I play the game.", "I can see that the dog that ran is big.", "We will stay if you want us to help.",
+      "I wish that I had a dog that could swim.", "If the dog that ran gets sad, it will stop.",
       "I went home to feed the pig that I like.", "The man that has the truck will help if we need it.",
       "I like to sit by the fire when it is dark."]),
 ]
@@ -465,7 +465,7 @@ def write(door_page, X):
 <p class="sub">A learner reads the kernel again on every rung, so a smooth reading near the top owes something to that practice. For a cold reading of one kind of sentence, use the levels.</p>
 {ltables}
 <h2>What this drill does and doesn&rsquo;t do</h2>
-<p class="sub">It is a fluency drill. It gives practice at reading longer sentences smoothly, and the teacher judges the reading. It does not check that the sentence was understood. A learner can read <i>The dog that ran is wet</i> aloud and still not know which animal is wet. To check, ask who did what.</p>
+<p class="sub">It is a fluency drill. It gives practice at reading longer sentences smoothly, and the teacher judges the reading. It does not check that the sentence was understood. A learner can read <i>The dog that ran is big</i> aloud and still not know which animal is big. To check, ask who did what.</p>
 <p class="sub">Every word is from steps 1 to 14 of the path, or one of a few helpers ({", ".join(sorted(HELPERS))}). No sentence is longer than twelve words. That keeps the words from being the hard part.</p>
 <p class="sub">The expected gain is small. A review of 40 studies of teaching sentence structure found small gains in understanding what is read (<a href="https://consensus.app/papers/details/w:ebe1715f-0b2f-4cdc-9ee5-e3ff07192934/">Park and colleagues 2026</a>, read as an abstract). Those studies taught structure and asked about meaning. Reading aloud by level, as here, was not what they tested.</p>
 </div></section>

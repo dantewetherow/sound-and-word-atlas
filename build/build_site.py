@@ -280,6 +280,15 @@ for item in route["open"]:
     named = {int(x) for x in re.findall(r"\b(?:step|steps)\s+(\d+)", item, re.I)} | {int(x) for x in re.findall(r"\band\s+(\d+)\)", item)}
     assert named == set(UC_OPEN[key]), (key, sorted(named))
 
+SQUEEZED = {            # step: (first word, second word, squeezed word, what was left out, a further remark)
+    1: [("it", "is", "it&rsquo;s", "the i was", "")],
+    2: [("I", "am", "I&rsquo;m", "the a was", "")],
+    4: [("is", "not", "isn&rsquo;t", "the o was", "")],
+    6: [("can", "not", "can&rsquo;t", "an n and the o were", ""), ("will", "not", "won&rsquo;t", "the o was", " The vowel of <i>will</i> changes as well, so this one is learned whole.")],
+    12: [("we", "are", "we&rsquo;re", "the a was", "")],
+    17: [("do", "not", "don&rsquo;t", "the o was", "")],
+}
+
 def open_items_for(n):
     return [UC_OPEN[k][n] for k in UC_OPEN if n in UC_OPEN[k] and any(i.startswith(k) for i in route["open"])]
 
@@ -354,6 +363,14 @@ for i, s in enumerate(STEPS):
         notes.append(f'<div class="note"><h2>The move</h2><p>{md(s["move"])}</p></div>')
     k = s["kernel_md"].strip()
     notes.append(f'<div class="note"><h2>Kernel words</h2><p>{md(k) if k.lower() != "none" else "None at this step."}</p></div>')
+    # Squeezed words where both their words are taught, with step 34 still gathering them (Dante, 21 December 2026, on
+    # "together at step 34, or spread out?": "Can we do both?").
+    if n in SQUEEZED:
+        bits = []
+        for w1, w2, sq, out, extra in SQUEEZED[n]:
+            bits.append(f"<i>{w1}</i> and <i>{w2}</i> are both taught by this step, so <i>{sq}</i> can be met here: {w1} + {w2}, with an apostrophe where {out} left out.{extra}")
+        notes.append('<div class="note"><h2>Squeezed words</h2><p>' + " ".join(bits) +
+                     ' <a href="34.html">Step 34</a> gathers the squeezed words and names the apostrophe as a mark.</p></div>')
     notes.append(f'<div class="note"><h2>Carney (1994)</h2><p>{md(s.get("carney", ""))}</p></div>')
     if s.get("research"):
         notes.append(f'<div class="note"><h2>Research</h2><p>{md(s["research"])} '
