@@ -1898,3 +1898,33 @@ header.site.pinned details.navg .ng-panel { max-height: calc(100dvh - 150px); ov
 .bm-stage:fullscreen .bm-lines p, .bm-stage.bm-on .bm-lines p { font-size: clamp(1.5rem, 5vw, 4.6rem); }
 .bm-stage:fullscreen .bm-note, .bm-stage.bm-on .bm-note { font-size: 1.3rem; }
 @media (prefers-reduced-motion: reduce) { .bm-beam { transition: none; } }
+/* the elements (21 December 2026): the periodic table as a table of names */
+.elx { --el-d: var(--modal); --el-o: #8a6d1f; --el-p: var(--subject); --el-n: var(--verb); --el-m: #7a4f9a; }
+:root[data-theme="dark"] .elx { --el-o: #d1b25a; --el-m: #b995d6; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .elx { --el-o: #d1b25a; --el-m: #b995d6; } }
+.el-d { --c: var(--el-d); } .el-o { --c: var(--el-o); } .el-p { --c: var(--el-p); } .el-n { --c: var(--el-n); } .el-m { --c: var(--el-m); }
+.el-keys { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.el-key { font: inherit; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--ink); cursor: pointer; }
+.el-key i { width: 14px; height: 14px; border-radius: 4px; background: color-mix(in srgb, var(--c) 30%, var(--card)); border: 2px solid var(--c); }
+.el-key span { color: var(--soft); }
+.el-key[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.el-key[aria-pressed="true"] span { color: inherit; }
+.el-card { display: flex; gap: 18px; align-items: flex-start; min-height: 9.5rem; padding: 16px 18px; margin: 0 0 16px; background: var(--card); border: 1px solid var(--line); border-left: 6px solid var(--c, var(--line)); border-radius: 14px; }
+.el-hint { color: var(--soft); margin: 0; }
+.el-big { flex: 0 0 auto; display: grid; justify-items: center; align-content: center; width: 5.4rem; height: 5.4rem; border-radius: 12px; border: 2px solid var(--c); background: color-mix(in srgb, var(--c) 16%, var(--card)); }
+.el-big small { color: var(--soft); } .el-big b { font-size: 2.2rem; line-height: 1; }
+.el-say h3 { margin: 0 0 4px; font-size: 1.6rem; }
+.el-say p { margin: 4px 0; max-width: 46rem; }
+.el-say .el-sum { font-family: var(--body); font-size: 1.25rem; }
+.el-say .el-kind { color: var(--soft); font-size: 0.9rem; }
+.el-scroll { overflow-x: auto; padding-bottom: 6px; }
+.el-grid { display: grid; grid-template-columns: repeat(18, minmax(40px, 1fr)); grid-template-rows: repeat(7, auto) 14px repeat(2, auto); gap: 4px; min-width: 790px; }
+.el { font: inherit; display: grid; justify-items: center; padding: 4px 0 6px; border: 2px solid color-mix(in srgb, var(--c) 55%, var(--line)); border-radius: 8px; background: color-mix(in srgb, var(--c) 16%, var(--card)); color: var(--ink); cursor: pointer; line-height: 1.1; }
+.el small { font-size: 0.66rem; color: var(--soft); } .el b { font-size: 1.05rem; }
+.el:hover, .el:focus-visible { border-color: var(--c); }
+.el[aria-pressed="true"] { background: var(--c); border-color: var(--c); color: var(--paper); }
+.el[aria-pressed="true"] small { color: inherit; }
+.el.el-dim { opacity: 0.22; }
+.el-gap { display: grid; place-items: center; font-size: 0.62rem; color: var(--soft); border: 1px dashed var(--line); border-radius: 8px; }
+.el-tbl td:nth-child(4) { white-space: nowrap; }
+@media (max-width: 560px) { .el-card { flex-direction: column; gap: 10px; } .el-big { width: 4.2rem; height: 4.2rem; } .el-big b { font-size: 1.7rem; } }

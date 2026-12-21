@@ -40,7 +40,7 @@ NAV_GROUPS = [
                                ("explorations.html", "Collections", False), ("outliers.html", "Outliers", False),
                                ("constructions.html", "Sentences", False)], ("lists/",)),
     ("parts", "Parts", False, [("parts.html", "Parts dictionary", False), ("parts.html#flows", "Word flows", False),
-                               ("derivations.html", "Word families", False), ("trees.html", "Word trees", False)], ("roots/",)),
+                               ("derivations.html", "Word families", False), ("trees.html", "Word trees", False), ("elements.html", "The elements", False)], ("roots/",)),
     ("shows", "Presentations", False, [("studies.html", "Word studies", False), ("presentations.html", "Teacher presentations", True),
                                        ("instructions.html", "To print and present", True)], ("studies/",)),
     ("drills", "Drills", False, [("letter-drill.html", "Letter drill", False), ("word-drill.html", "Word drill", False), ("sentence-drill.html", "Sentence drill", False), ("beam.html", "The beam", False),
@@ -116,6 +116,7 @@ PAGES = [
     ("roots/gno.html", "parts", "*gno-: to know", "A root family: know and knowledge, can and could, cognition and recognize, note and noble, narrate and ignore, diagnosis."),
     ("roots/ghend.html", "parts", "*ghend-: to seize, to take", "A root family: comprehend and comprehension, surprise and comprise, prison and prey, get and forget."),
     ("roots/spek.html", "parts", "*spek-: to look", "A root family: special, species and specific; spectacle, inspect and expect; telescope, spy and spice, and the ci that spells sh."),
+    ("elements.html", "parts", "The elements", "The periodic table sorted by where each name comes from, with each name taken apart."),
     ("trees.html", "parts", "Word trees", "Every family as a word tree: the root at the bottom, each word growing from the word it is built on."),
     ("roots/men.html", "parts", "*men-: to think", "A root family of thinking: mind, remind, mental, mention, comment and monitor."),
     ("roots/tong.html", "parts", "*tong-: to think, to feel", "A root family of thinking: think, thought and thank."),
@@ -392,6 +393,8 @@ def write(OUT, page, header, footer, X):
     X["team_words"] = teams.write(door_page, X)
     import tree                                           # every family's word tree (5 December 2026)
     tree.write(door_page, X)
+    import elements                                       # the periodic table as a table of names (21 December 2026)
+    elements.write(door_page, X)
     import letter_drill                                   # the alphabet as a drill (4 December 2026)
     letter_drill.write(door_page, X)
     import word_drill                                     # each step's words and contrasts as a drill (30 November 2026)
@@ -649,6 +652,7 @@ HOME_BANDS = [   # (band, what it holds, [(href, name for teachers, name in Boar
     ("5 Morphemes", "steps 13 to 15", [
         ("steps/13.html", "Steps 13 to 15", None, "The seam, the box, and the e that drops.", False),
         ("parts.html", "Parts dictionary", "Parts", "Every part: prefixes, suffixes, roots and joins, with the words that use each.", False),
+        ("elements.html", "The elements", None, "The periodic table sorted by where each name comes from, with each name taken apart.", False),
         ("trees.html", "Word trees", None, "Every family as a tree: the root at the bottom, each word growing from the word it is built on.", False),
         ("art-and-science.html", "The art and science of legomorphics", None, "How parts, word sums, families, word flows and matrices work.", False),
         ("derivations.html", "Word families", None, "The root families, grouped by what each root means, with word sums and a matrix for each.", False),
@@ -825,7 +829,7 @@ PATH_NAME = {"tools.html": "The path", "guide.html": "The tools", "progressions.
              "letters.html": "A: the alphabet", "vowels.html": "B: the vowels", "contrasts.html": "C: consonant contrasts"}
 # a jump-off: the step it comes from (a number), or the page it sits behind
 JUMPS = {"silent-e.html": 9, "syllables.html": 28, "studies/hope.html": 9, "fv.html": 25, "fv-grid.html": "fv.html", "studies/fv.html": 13,
-         "studies/voice.html": "contrasts.html", "studies/one.html": 33, "studies/music.html": 44, "teams.html": 5, "letter-drill.html": "letters.html", "trees.html": "parts.html", "sentence-drill.html": "word-drill.html", "beam.html": "sentence-drill.html", "word-drill.html": "progressions.html", "spelling-drill.html": "progressions.html", "placement.html": "progressions.html", "tracker.html": "progressions.html", "notations.html": "guide.html", "system.html": "tools.html", "progressions.html": "tools.html",
+         "studies/voice.html": "contrasts.html", "studies/one.html": 33, "studies/music.html": 44, "teams.html": 5, "letter-drill.html": "letters.html", "trees.html": "parts.html", "elements.html": "derivations.html", "sentence-drill.html": "word-drill.html", "beam.html": "sentence-drill.html", "word-drill.html": "progressions.html", "spelling-drill.html": "progressions.html", "placement.html": "progressions.html", "tracker.html": "progressions.html", "notations.html": "guide.html", "system.html": "tools.html", "progressions.html": "tools.html",
          "walk.html": "guide.html", "lists/index.html": "guide.html", "studies/phonesthemes.html": 6, "studies/protect.html": 13, "studies/education.html": 15,
          "studies/sign.html": 24, "studies/form.html": 39, "studies/spek.html": 42, "studies/leg.html": 40, "studies/per.html": 42, "ablaut.html": 29, "people.html": 25, "french.html": 47, "parts.html": 13, "contractions.html": 34, "surprising.html": "derivations.html",
          "studies.html": "guide.html", "explorations.html": "tools.html", "outliers.html": "explorations.html", "about.html": "system.html"}
