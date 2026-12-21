@@ -1928,3 +1928,8 @@ header.site.pinned details.navg .ng-panel { max-height: calc(100dvh - 150px); ov
 .el-gap { display: grid; place-items: center; font-size: 0.62rem; color: var(--soft); border: 1px dashed var(--line); border-radius: 8px; }
 .el-tbl td:nth-child(4) { white-space: nowrap; }
 @media (max-width: 560px) { .el-card { flex-direction: column; gap: 10px; } .el-big { width: 4.2rem; height: 4.2rem; } .el-big b { font-size: 1.7rem; } }
+/* the Parts dictionary while a search is typed (21 December 2026): the answer sits right under the search box */
+.pfind .door-hero .lead, .pfind .door-hero .sub, .pfind .pgroup > .wrap > .sub, .pfind .psort, .pfind .pjump { display: none; }
+.pfind .door-hero { padding-bottom: 6px; }
+.pfind .pgroup { padding-top: 10px; }
+.pfind .pgroup h2 { font-size: 1.1rem; margin-bottom: 8px; color: var(--soft); }

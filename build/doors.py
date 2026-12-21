@@ -290,7 +290,7 @@ SEARCH_JS = """<script>(() => {
   const up = box.dataset.up || '', q = box.querySelector('input'), out = box.querySelector('.results'), count = box.querySelector('#q-count');
   box.hidden = false; document.documentElement.classList.add('js-search');
   let data = null, loading = null;
-  const load = () => loading || (loading = fetch(up + 'search.json').then(r => r.json()).then(j => { data = j; render(); }).catch(() => { data = []; }));
+  const load = () => loading || (loading = fetch(up + 'search.json', { cache: 'no-cache' }).then(r => r.json()).then(j => { data = j; render(); }).catch(() => { data = []; }));
   const KINDS = [['word', 'Words'], ['part', 'Parts'], ['step', 'Steps'], ['mark', 'Marks'], ['term', 'Terms'], ['page', 'Pages']], CAP = 6;
   const norm = s => s.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/[’']/g, '');
   const esc = s => s.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
@@ -784,6 +784,12 @@ def write_search(OUT, X):
     if P:
         for w, d in P["sums"].items():           # every other analysed word: its walk if it's marked, else its place in Parts
             if P["marked"](w): add("word", w, "walk.html?w=" + w, "Words")
+        import elements                           # every element name: its card on the table (21 December 2026)
+        have = {r["l"] for r in recs if r["t"] == "word"}
+        for z, v in elements.E.items():
+            if v[1] not in have: add("word", v[1], f"elements.html?z={z}", "The elements"); have.add(v[1])
+        for w, d in P["sums"].items():           # a word with a sum and no marks: the Parts dictionary, searched for it
+            if w not in have: add("word", w, "parts.html?q=" + w, "Parts dictionary")
         seen_words = {r["l"] for r in recs if r["t"] == "word"}
         for w in X.get("auto_codes", {}):        # words marked by rule (auto_mark.py): their walk
             if w not in seen_words: add("word", w, "walk.html?w=" + w, "Words, marked by rule")

@@ -612,8 +612,8 @@ def write(OUT, door_page, X):
                 if n >= 8 and "’" not in k:
                     flows[k] = (n, m + (f'<p class="sub t-only pflow-note">{note} <a href="#{pid(k)}">All {n} words with {html.escape(k)}</a>.</p>' if note else ""), e["kind"])
         return (f'<details class="ppart" id="{pid(k)}" data-k="{html.escape(bare(k))}" data-n="{len(ws)}" data-words="{html.escape(" ".join(w for w, _ in ws))}">'
-                f'<summary><b>{html.escape(k)}</b>{f"<span class=pm>{mean}</span>" if mean else ""}<span class="pcnt">{n} {"word" if n == 1 else "words"}</span></summary>{lesson}'
-                f'{mtx}{said(k) if e["kind"] in ("pre", "suf") else ""}<ul class="pwords">{"".join(word_li(w, k) for w, _ in ws)}</ul>{stacks}{src}</details>')
+                f'<summary><b>{html.escape(k)}</b>{f"<span class=pm>{mean}</span>" if mean else ""}<span class="pcnt">{n} {"word" if n == 1 else "words"}</span></summary>{mtx}'
+                f'{lesson}{said(k) if e["kind"] in ("pre", "suf") else ""}<ul class="pwords">{"".join(word_li(w, k) for w, _ in ws)}</ul>{stacks}{src}</details>')
 
     groups = [("pre", "Prefixes", "Before the base."), ("suf", "Suffixes", "After the base. One word can stack several."),
               ("root", "Roots", "A root can have several spellings. Its family page gathers them."),
@@ -789,24 +789,37 @@ PARTS_JS = """<script>(() => {
   f.hidden = false; f.addEventListener('submit', e => e.preventDefault());
   const norm = s => s.toLowerCase().replace(/[^a-z]/g, '');
   function run() {
-    const t = norm(q.value); let n = 0;
+    const t = norm(q.value); let n = 0; const exact = [];
+    document.documentElement.classList.toggle('pfind', !!t);
+    back.splice(0).reverse().forEach(([d, home]) => { home.after(d); home.remove(); });            // what the last search moved goes home first
     parts.forEach(d => {
       const k = norm(d.dataset.k), ws = d.dataset.words.split(' ');
       const hit = !t || k === t || k.startsWith(t) || ws.includes(t);
       d.hidden = !hit; if (t) d.open = hit && (k === t || ws.includes(t)); if (hit) n++;
+      if (hit && t && k === t) exact.push(d);
       d.querySelectorAll('li').forEach(li => li.classList.toggle('hit', !!t && li.dataset.w === t));
     });
     document.querySelectorAll('.pgroup').forEach(s => { s.hidden = !s.querySelector('details.ppart:not([hidden])'); });
-    count.textContent = t ? n + (n === 1 ? ' part' : ' parts') : '';
+    count.textContent = t ? n + (n === 1 ? ' part' : ' parts') + (n ? ', shown just below' : '') : '';
+    // the part that was typed in full goes first in its group, and a group that holds one goes first on the page
+    const lift = (d, to) => { const home = document.createComment('home'); d.before(home); back.push([d, home]); to(d); };
+    exact.forEach(d => lift(d, x => x.parentElement.prepend(x)));
+    const first = document.querySelector('.pgroup');
+    [...new Set(exact.map(d => d.closest('.pgroup')))].reverse().forEach(g => { if (g && g !== first) lift(g, x => first.before(x)); });
+    if (t) window.dispatchEvent(new Event('resize'));       // a flow that was closed is laid out now it has a width
     // while searching, the results come straight after the search box and Families and Lessons move below them (24 November 2026)
-    const groups = [...document.querySelectorAll('.pgroup')], top = [document.getElementById('families'), document.getElementById('lessons')].filter(Boolean);
+    // (21 December 2026, Dante: a search should answer where the reader is looking) the Word flows section moves below too, so the
+    // part that was asked for, with its own flow at the top of it, is the first thing under the search box
+    const groups = [...document.querySelectorAll('.pgroup')], top = [document.getElementById('flows'), document.getElementById('families'), document.getElementById('lessons')].filter(Boolean);
     if (groups.length && top.length) {
       if (t && !moved) { const after = groups[groups.length - 1]; top.slice().reverse().forEach(x => after.after(x)); moved = true; }
       if (!t && moved) { top.forEach(x => groups[0].before(x)); moved = false; }
     }
   }
-  let moved = false;
+  let moved = false; const back = [];
   q.addEventListener('input', run);
+  // a link can carry the search: parts.html?q=ium
+  const asked = new URLSearchParams(location.search).get('q'); if (asked) { q.value = asked; run(); }
   // a link to a part opens it
   const open = () => { const d = location.hash && document.getElementById(location.hash.slice(1)); if (d && d.tagName === 'DETAILS') { d.open = true; d.scrollIntoView({block: 'start'}); } };
   addEventListener('hashchange', open); open();
