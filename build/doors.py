@@ -147,7 +147,7 @@ PAGES = [
     ("tents.html", "teachers", "Morpheme cards", "Prefixes, roots and suffixes on cards that stand up, eight to a page, with a set for each word matrix."),
     ("cards.html", "teachers", "Word cards", "Printable cards: the Early Literacy Profile (Central Okanagan) and Dolch words, and grade 3 word sums."),
     ("connections.html", "teachers", "Programs and word lists", "How the path lines up with the word lists and programs schools already use."),
-    ("invented-spelling.html", "teachers", "Modelling a misspelling for the class", "For teachers who spell a word wrong on purpose at the whiteboard: what the invented spelling studies tested, and a routine that ends with the correct spelling."),
+    ("invented-spelling.html", "teachers", "Invented spelling", "For teachers of kindergarten and grade 1: who named invented spelling, how the studies used it, and three classroom uses set beside the studies."),
     ("word-lists.html", "teachers", "Early Literacy Profile and Dolch", "Where the Early Literacy Profile (Central Okanagan) words come from in Dolch's lists."),
     ("ufli.html", "teachers", "UFLI Foundations", "For schools that run UFLI: where its lessons meet the path, the mark to draw alongside each part of UFLI, and why the two orders differ."),
     ("explanations.html", "teachers", "Reasons and sources", "Definitions, the notation and its name, and credits."),
