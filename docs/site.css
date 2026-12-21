@@ -1946,3 +1946,15 @@ header.site.pinned details.navg .ng-panel { max-height: calc(100dvh - 150px); ov
 .hm-group li { margin: 0 0 .45rem; line-height: 1.35; }
 .hm-group li a { font-weight: 600; display: block; }
 .hm-group li span { color: var(--soft); font-size: .95rem; }
+
+/* flagging words on the review page (21 December 2026) */
+.rv-f { border: 1px solid transparent; border-radius: 10px; padding: 4px 6px; }
+.rv-f.on { border-color: var(--verb); background: var(--card); }
+.rv-f figcaption { font-size: 0.8rem; color: var(--soft); }
+.rv-f figcaption i { font-style: normal; display: block; }
+.rv-f figcaption code { display: block; font-size: 0.62rem; max-width: 20em; white-space: normal; }
+.rv-w { font: inherit; font-size: 0.72rem; margin-top: 2px; padding: 1px 8px; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--soft); cursor: pointer; }
+.rv-w.on { border-color: var(--verb); color: var(--verb); }
+.rv-bar { position: sticky; bottom: 0; z-index: 5; background: var(--card); border-top: 1px solid var(--line); padding: 10px 16px; font-size: 0.9rem; }
+.rv-bar .rv-list { color: var(--soft); }
+.rv-bar button { margin-left: 8px; }

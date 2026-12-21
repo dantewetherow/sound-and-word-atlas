@@ -99,7 +99,7 @@ PAGES = [
     ("studies.html", "walk", "Presentations", "Presentations for learners: one family of words per deck, built a part at a time."),
     ("explorations.html", "walk", "Collections", "Sets of words that belong together, each with its step: wolf, wolves; write, wrote, written; this, that, these, those; contractions."),
     ("contractions.html", "walk", "Squeezed into oblivion", "Contractions: the vowel squeezed out, the apostrophe in its place: the apostrophe catastrophe."),
-    ("review.html", None, "Marks to review", "The words marked by hand on 1 December 2026, grouped by pattern, for a ruling on each group."),
+    ("review.html", None, "Marks to review", "The words marked by hand and not yet checked: those since 17 December 2026 by family, to flag, and those of 1 December by pattern."),
     ("people.html", "walk", "Wolf, woman, wife and werewolf", "A collection: the Old English words man, wif and wer, and the words they are still in."),
     ("outliers.html", "walk", "Outliers", "Spellings that have no step yet, kept in one place until they find a home."),
     ("french.html", "walk", "Spellings from French", "A collection: ch for the sound of sh, -ique, and -et for long a."),
