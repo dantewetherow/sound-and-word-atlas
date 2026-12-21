@@ -24,15 +24,15 @@ import html, json
 #   kinds: d describes it; o an older word for the stuff or its ore; p a place; n a person; m a god, a myth or the sky
 E = {
 1: ("H", "hydrogen", "d", "hydr + o + gen", "Greek hydōr, water, and French -gène, maker: it makes water when it burns.", "", "wed:hydr gene:gen"),
-2: ("He", "helium", "m", "", "Greek hēlios, the sun, where it was first detected.", "", ""),
+2: ("He", "helium", "m", "", "Greek hēlios, the sun, where it was first detected.", "", "sawel:heli"),
 3: ("Li", "lithium", "d", "lith + ium", "Greek lithos, stone.", "", ""),
 4: ("Be", "beryllium", "o", "beryll + ium", "Beryl, the pale green gem it was found in. The word came through Latin and Greek from India.", "", ""),
 5: ("B", "boron", "o", "bor + on", "Borax, a mineral whose name came through Arabic. The ending was taken from carbon.", "", ""),
-6: ("C", "carbon", "o", "", "Latin carbō, coal or charcoal, from a root meaning heat or fire.", "", ""),
+6: ("C", "carbon", "o", "", "Latin carbō, coal or charcoal, from a root meaning heat or fire.", "", "ker:*"),
 7: ("N", "nitrogen", "d", "nitr + o + gen", "Greek nitron, native soda, and French -gène, maker.", "", "gene:gen"),
-8: ("O", "oxygen", "d", "oxy + gen", "Greek oxys, sharp or acid, and French -gène, maker: it was thought to make acids.", "", "gene:gen"),
+8: ("O", "oxygen", "d", "oxy + gen", "Greek oxys, sharp or acid, and French -gène, maker: it was thought to make acids.", "", "gene:gen ak:oxy"),
 9: ("F", "fluorine", "d", "fluor + ine", "Latin fluor, a flowing, from the mineral fluorspar.", "", ""),
-10: ("Ne", "neon", "d", "", "Greek neos, new.", "", ""),
+10: ("Ne", "neon", "d", "", "Greek neos, new.", "", "newo:ne"),
 11: ("Na", "sodium", "o", "sod(a) + ium", "Soda, a word from Italian or Medieval Latin whose earlier history is uncertain.", "Na is from natrium, a name made from natron, native soda.", ""),
 12: ("Mg", "magnesium", "p", "magnes + ium", "Magnesia, a district of Thessaly in Greece.", "", ""),
 13: ("Al", "aluminium", "o", "alumin + ium", "Latin alūmen, alum, a bitter salt.", "", ""),
@@ -78,7 +78,7 @@ E = {
 53: ("I", "iodine", "d", "iod + ine", "Greek iōdēs, violet.", "", ""),
 54: ("Xe", "xenon", "d", "", "Greek xenos, foreign, a stranger.", "", ""),
 55: ("Cs", "caesium", "d", "caes + ium", "Latin caesius, sky blue.", "", ""),
-56: ("Ba", "barium", "d", "bar + ium", "Greek barys, heavy.", "", ""),
+56: ("Ba", "barium", "d", "bar + ium", "Greek barys, heavy.", "", "gwere:bar"),
 57: ("La", "lanthanum", "d", "lanthan + um", "Greek lanthanein, to escape notice.", "", ""),
 58: ("Ce", "cerium", "m", "cer + ium", "Ceres, the dwarf planet, named after the Roman goddess of grain.", "", ""),
 59: ("Pr", "praseodymium", "d", "prase + o + dym + ium", "Greek prasios, green, and didymos, twin.", "", ""),
@@ -147,7 +147,9 @@ KINDS = [("d", "A property of the element"), ("o", "A mineral, or the substance 
 # carries the root; nothing after the colon means some part that does not show, and * means the whole word.
 FAMILY = {"gene": ("*gena-", "generate and kin"), "werg": ("*werg-", "energy and work"), "sta": ("*sta-", "station and stand"),
           "bher": ("*bher-", "transfer and bear"), "plat": ("*plat-", "plate and flat"),
-          "wed": ("*wed-", "water and wash"), "ghel": ("*ghel-", "yellow and glow")}
+          "wed": ("*wed-", "water and wash"), "ghel": ("*ghel-", "yellow and glow"),
+          "newo": ("*newo-", "new and novel"), "sawel": ("*sāwel-", "sun and solar"), "gwere": ("*gʷerə-", "gravity and grief"),
+          "ak": ("*ak-", "edge and acid"), "ker": ("*ker-", "hearth and cremate")}
 MAYBE = {"plat"}                                    # Etymonline gives the tie of plata to the root with a perhaps
 def fams(v):
     return [[f"roots/{k}.html", FAMILY[k][0], part, FAMILY[k][1], k in MAYBE] for k, part in (t.split(":") for t in v[6].split())]

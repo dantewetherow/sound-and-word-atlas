@@ -65,6 +65,13 @@ SITE_CODES = {
     "table": "c.t l.a | c.b le ; vault 3>1", "bugle": "c.b l.u | c.g le ; vault 3>1",
     "title": "c.t l.i | c.t le ; vault 3>1", "apple": "s.a x.pp | le ; bv 2>1", "middle": "c.m s.i x.dd | le ; bv 3>2",
     # step 16: long before two consonants (as old, find)
+    # 21 December, for the six element roots. new and carbon are by analogy with dew and carpet; the other four copy
+    # the code the rules already made for the word. All six are unreviewed.
+    "new": "c.n t.ew", "carbon": "c.c r.ar | c.b b.o c.n ; schwa 3", "grave": "c.gr l.a c.v e>",
+    "edge": "s.e x.dg e0 ; bv 2>1 ; nudge 2>1", "acid": "s.a c.c | s.i c.d ; nudge 2>1", "argue": "r.ar | c.g t.ue",
+    # the rule-made code with the seam of the word sum added, as sunset has it: unreviewed
+    "newest": "c.n t.ew + | b.e c.st ; schwa 2", "renewed": "c.r b.e + | c.n t.ew + e0 c.d ; schwa 1",
+    "solar": "c.s l.o | c.l + r.ar", "sunlight": "c.s s.u c.n + | c.l t.igh c.t",
     "cold": "c.c l.o c.ld", "gold": "c.g l.o c.ld", "most": "c.m l.o c.st", "child": "g.ch l.i c.ld", "wild": "c.w l.i c.ld",
     # step 18: teams for the long vowels (as eat, say)
     "rain": "c.r t.ai c.n", "paid": "c.p t.ai c.d", "boat": "c.b t.oa c.t", "pie": "c.p t.ie",

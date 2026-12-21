@@ -184,7 +184,7 @@ def page(title, body, depth, desc):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="{html.escape(desc)}">
-<title>{html.escape(title)}</title>
+<title>{html.escape(html.unescape(title))}</title>
 <link rel="icon" href="{up}favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="{up}favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{up}apple-touch-icon.png">
