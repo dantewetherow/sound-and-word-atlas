@@ -359,7 +359,7 @@ PARTS = {
     "-ize": "make, do",
     "-ia": "a condition (<i>dyslexia</i>); or things of one kind (<i>insignia</i>)",
     "-omenon": "a thing being done: a <i>phenomenon</i> is a thing appearing, a <i>prolegomenon</i> a thing said first",
-    "-on": "a noun ending, as in <i>lexicon</i>",
+    "-on": "a noun ending, as in <i>lexicon</i>; in chemistry, the ending of <i>neon</i> and its column",
     "-o": "I: the ending of the verb&rsquo;s I form in Greek and Latin alike (<i>l&eacute;g&omacr;</i>, <i>leg&omacr;</i>), as in Latin <i>veto</i>, I forbid",
     # other roots
     "lat": "carried: Latin <i>l&amacr;tus</i>, from another root",
@@ -5035,7 +5035,7 @@ def _OTHER(items):
             "note": "These have no word sum here: the root is in them, but it is hard to see as a part.", "groups": [items]}
 def _LEX(root):
     return "Indo-European Lexicon, <i>" + root + "</i>"
-for _k, _v in {"-ey": "an ending for a thing or a doing, as in <i>journey</i>", "-ine": "like, having to do with",
+for _k, _v in {"-ey": "an ending for a thing or a doing, as in <i>journey</i>", "-ine": "like, having to do with; in chemistry, the ending of <i>chlorine</i> and its column",
                "micro-": "small", "sym-": "together: syn- before p", "-eme": "a unit of language", "amb-": "around"}.items():
     PARTS.setdefault(_k, _v)
 ROOT_PARTS.update({
