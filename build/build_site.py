@@ -271,11 +271,6 @@ UC_OPEN = {
       "place by step 13, where the seam lets *does* be built as *do* + *es*. Next: decide where it sits in the path.",
   13: "step 17, a vowel that borrows a sound, may move up to follow this step. Every unit it uses is in place by "
       "here. Next: decide where it sits in the path."},
- "The black bond bar": {
-  **{n: "the black bond bar goes under consonant units such as *qu*, *wh* and *ng*. It is used from early "
-        "on the path but isn't named as a new mark until step 24. Next: decide whether to name it at step 5." for n in (4, 5, 13)},
-  24: "the black bond bar is named as a new mark here, but *qu*, *wh* and *ng* take it from earlier steps. Next: decide "
-      "whether to name it at step 5 instead."},
  "The pointer pill": {
   35: "the pointer pill is a proposed mark, not a settled one. Next: decide whether it joins the legend."},
 }

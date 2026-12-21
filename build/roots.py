@@ -3794,7 +3794,7 @@ MAGH_CLUSTERS = [
      "road": "Greek <i>magos</i>, from Old Persian <i>magu&scaron;</i>, a member of a priestly caste (Watkins 2011; Merriam-Webster)",
      "note": "Watkins (2011) puts <i>magic</i> and <i>magus</i> under this root with the word &lsquo;possibly&rsquo;: Old Persian <i>magu&scaron;</i> may have meant &lsquo;mighty one&rsquo;. "
              "Merriam-Webster traces <i>magic</i> to Greek <i>magik&emacr;</i>, from <i>magos</i>, a word of Iranian origin, and goes no further. "
-             "So the link from <i>magic</i> to <i>might</i> is a maybe. The -ic and -ian of <i>magician</i> are the same parts as in <a href=\"men.html\">musician</a>, and the two bases are not related.",
+             "So the link from <i>magic</i> to <i>might</i> is a maybe. The -ic and -ian of <i>magician</i> are the same parts as in <a href=\"men.html\">musician</a>, and the two bases are not related. The word sum here writes <i>magic</i> as mag + ic, because the -ic is the same part as in <i>heroic</i>. The <a href=\"../studies/music.html\">Music and magic</a> presentation keeps <i>magic</i> whole, because a learner meets it as one word and <i>mag</i> is no English word alone. Both are kept on purpose: the sum shows how the word is built, and the whole word is what is taught first. That choice is ours.",
      "groups": [[("magic", ["mag", "-ic"], "tricks that seem impossible; at first, the art of a magos"), ("magical", ["mag", "-ic", "-al"], "of magic; like magic"),
                  ("magically", ["mag", "-ic", "-al", "-ly"], "in a magical way"), ("magician", ["mag", "-ic", "-ian"], "a person who does magic"),
                  ("magicians", ["mag", "-ic", "-ian", "-s"], "more than one magician")]]},
@@ -5092,7 +5092,7 @@ MEN = {
                  "and a <i>museum</i> was a place given to them. Watkins (2011) derives <i>Mousa</i> from this root. Wiktionary&rsquo;s entry calls the origin disputed "
                  "and lists five proposals. It reports that Beekes finds a link to &lsquo;think&rsquo; the most appealing of them. He also allows a word borrowed from an older language. "
                  "Two look-alikes are not in the family. The verb <i>muse</i>, to think deeply, and <i>amuse</i> come from French <i>muser</i>, "
-                 "and Merriam-Webster says the verb has no link to the goddess.",
+                 "and Merriam-Webster says the verb has no link to the goddess. The word sum here writes <i>music</i> as mus + ic, because the -ic is the same part as in <i>heroic</i>. The <a href=\"../studies/music.html\">Music and magic</a> presentation keeps <i>music</i> whole, because a learner meets it as one word and <i>mus</i> is no English word alone. Both are kept on purpose: the sum shows how the word is built, and the whole word is what is taught first. That choice is ours.",
          "groups": [[("music", ["mus", "-ic"], "sounds put together in time; at first, any art of the Muses"), ("musical", ["mus", "-ic", "-al"], "of music; a play with songs"),
                      ("musically", ["mus", "-ic", "-al", "-ly"], "in a musical way"), ("musician", ["mus", "-ic", "-ian"], "a person who plays or writes music"),
                      ("musicians", ["mus", "-ic", "-ian", "-s"], "more than one musician")],

@@ -188,7 +188,7 @@
    "n": 4,
    "title": "One consonant closes it",
    "band": "Sounds and syllables",
-   "words_md": "*be/bed, me/met, we/wet, go/got, no/not, hi/him/hit*; contrast *so/sob*",
+   "words_md": "*be/bed, me/met, we/wet, go/got, no/not, hi/him/hit, yes*; contrast *so/sob, no/yes*",
    "marks": "none",
    "kernel_md": "*got*",
    "carney": "Short vowels, p. 134; each short vowel, pp. 135–150",
@@ -215,18 +215,15 @@
     "got",
     "no",
     "not",
-    "hi",
-    "him",
-    "hit"
-   ],
-   "contrast_md": "*so/sob*"
+    "hi", "him", "hit", "yes"],
+   "contrast_md": "*so/sob, no/yes*"
   },
   {
    "n": 5,
    "title": "Two letters, one sound",
    "band": "Units",
    "words_md": "*the, she, this, that, with, much, such, which*; contrast *she/shed*",
-   "marks": "green bond bar",
+   "marks": "green bond bar under *th*, *sh* and *ch*; black bond bar under *wh*, a consonant unit",
    "kernel_md": "none",
    "carney": "*h* as a helper (auxiliary) letter in *ch*, *sh* and *ph*, p. 39; *ch*, p. 226; *th*, p. 232; *sh*, p. 240; *wh*, p. 253",
    "parts": [
@@ -680,7 +677,7 @@
    "title": "Silent letters join their unit",
    "band": "More units",
    "words_md": "*know, knee, knife, write, wrong, lamb, climb, two*; contrast *knot/not, wrap/rap, sign/signal*",
-   "marks": "black bond bar for a consonant unit. A silent letter that is said aloud in another form of its word stands alone in a cone instead. So it keeps its place in both: the *g* of *sign*, said in *signal*",
+   "marks": "none new: the black bond bar, named at step 5, goes under a consonant unit with a silent letter. A silent letter that is said aloud in another form of its word stands alone in a cone instead. So it keeps its place in both: the *g* of *sign*, said in *signal*",
    "kernel_md": "none",
    "carney": "*kn* and *mb* as units, p. 41; inert and empty letters, pp. 41–42; the *w* of *wring*, p. 44",
    "words": [
@@ -1350,7 +1347,6 @@
  "open": [
   "Teams with two sounds (steps 20 and 22). The Orton-Gillingham manual puts a bar or a cup over *oo* (p. 17), and the vicinity pattern page says a team takes no long mark, short mark or vault. The marking calls of 7 October marked both sounds alike. Ruled 21 November 2026 for oo: the oo of book takes a small ʊ over it. Still open for ow.",
   "Step 17 could move up to follow step 13. Its words are met in marked text from rung 1, and every unit it uses is in place by step 13, where the seam lets *does* be built as *do* + *es*.",
-  "The black bond bar enters the map's key at step 24, but *qu* (step 4), *wh* (step 5) and *ng* (step 13) already take it on the cards and in the appendix. The key could name it at step 5.",
   "The pointer pill at step 35 is a proposed mark, not a decided one."
  ],
  "note_16_32": "The steps from 16 on were added as a draft on 15 October 2026, and the path grew to forty-one steps on 1 December 2026. On 3 December 2026 the steps were put in a new order, after an audit of how hard each step's words are. The vowel teams and units (steps 16 to 27) now come before longer words (steps 28 to 32). A step for compound words was added at step 33. The suffixes -ate, -or and -ive (step 41) now come before ti, ci and si (step 42). The same day four steps were added for spellings the path didn't teach: more teams with a second sound (step 23); or and ar after w, with eer and oar (step 27); a vowel that drops out, with -age and -ain (step 31); and tu, su, gi and i (step 43), where -ure moved, since tu and su take the green bond bar as ti and si do. That evening a step was added for suffixes that start with a consonant (step 38: -ful, -less, -ness, -ment, -ship and -hood), where the base keeps the e that step 15 drops. The path has forty-seven steps, and the step numbers below are the new ones.\nThese counts were made on the thirty-two-step path and haven't been run again. With the same script and assumptions as the table for the Early Literacy Profile (Central Okanagan) (ELP), 144 of the 148 ELP words were readable by step 26. *Of, laugh, pretty* and *people* stayed one-offs; *laugh* now has a place at step 25. In adult text (wordfreq, top 6,000 words), the share of running words readable on the path rose from about 46% at step 15 to about 70% at step 26."
