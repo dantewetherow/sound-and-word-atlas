@@ -191,11 +191,11 @@ def write(door_page, X):
                       f'<div class="group pair">{fig(sh, cap_s, 76)}{fig(lo, cap_l, 76)}</div>'
                       f'<div class="vp-later t-only"><b>Further along, <i>{l}</i> also helps spell</b><ul>{more}</ul></div></section>')
     rows = "".join(f'<tr><th scope="row">{name}</th><td><div class="group">{"".join(fig(w, step(n), 44) for w, n in ws)}</div></td></tr>' for name, ws in SOUNDS)
-    door_page("vowels", "The vowels · Sounds and Words, Assembled",
+    door_page("vowels", "Vowels · Sounds and Words, Assembled",
               "Page 2 of ABC: a, e, i, o, u and y, each with its short sound against its long one, and every vowel sound with the step where its spelling arrives.",
               f"""<section class="about"><div class="wrap">
 <p class="eyebrow">ABC &middot; 2</p>
-<h1>The vowels</h1>
+<h1>Vowels</h1>
 <p class="lead t-only">Six letters spell the vowel sounds: <i>a, e, i, o, u</i> and sometimes <i>y</i>. Each has a short sound, and a long one where it spells its name. Short against long is the first contrast, and the steps keep returning to it.</p>
 <p class="lead">Press a letter. Read the short word, then the long one.</p>
 <div class="vbs" role="group" aria-label="The vowel letters">{btns}</div>

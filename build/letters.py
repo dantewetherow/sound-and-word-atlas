@@ -42,7 +42,7 @@ def write(door_page, door_head):
                     for k, c in enumerate("AEIOU")) + '<button type="button" class="sc sc-y" style="--s:5" aria-label="and typically Y, hidden. Tap to show."><span class="sc-m" aria-hidden="true"></span><span><small>and typically</small> Y</span></button>'
     inner = f"""<section class="hero"><div class="wrap">
 <p class="eyebrow t-only"><a href="progressions.html">Steps</a> &middot; Before step 1</p>
-<h1>Letters, names and sounds</h1>
+<h1>The alphabet</h1>
 <p class="lead">The alphabet as the song sings it, one unit to a line. Tap a tile to show its letter, or the dot at the start of a line to show the whole unit. Tap the circle under a letter for its sound. Write on the graph paper beside it to show how each letter is formed.</p>
 <p class="sub"><a href="letter-drill.html">Letter drill</a> <span class="t-only">one letter at a time: see it, say its sound</span></p>
 </div></section>
@@ -144,7 +144,7 @@ def write(door_page, door_head):
   }});
 }})();</script>"""
     inner += PAD_JS
-    door_page("letters", "Letters, names and sounds · Sounds and Words, Assembled",
+    door_page("letters", "The alphabet · Sounds and Words, Assembled",
               "The alphabet in the song's units, as tiles to turn over, with a sound circle under each letter; elemeno taken apart; the vowels up a scale.", inner)
 
 

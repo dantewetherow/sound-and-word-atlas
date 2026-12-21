@@ -368,6 +368,7 @@ CSS = """
 .cx.mtxview > .wrap > h2, .cx.mtxview > .wrap > .mx-switch, .cx.mtxview > .wrap > .cchips, .cx.mtxview > .wrap > .cpanels, .cx.mtxview > .wrap > .ft-flow,
 .cx.ftx:not(.treeview) > .wrap > h2, .cx.ftx:not(.treeview) > .wrap > .mx-switch, .cx.ftx:not(.treeview) > .wrap > .ft-flow { order: 1; }
 .cx > .wrap > .mx-switch { align-self: flex-start; }
+.cx.mtxview > .wrap > h2 { display: none; }   /* 21 December 2026: in the flow view the heading goes, so the flow sits higher */
 .cx.mtxview .cpanel { flex-direction: column; }
 html:not(.cx-on) .cx.mtxview .cpanel, .cx-on .cx.mtxview .cpanel.on { display: flex; }
 .cx.mtxview .cpanel > * { order: 2; }

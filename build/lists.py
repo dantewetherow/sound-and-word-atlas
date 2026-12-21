@@ -344,7 +344,7 @@ def write_index(OUT, page, header, footer, X):
     body = f"""{header(1)}
 <main class="lists-index">
 <section class="hero"><div class="wrap">
-<h1>Legomorphic spelling</h1>
+<h1>Spelling lists</h1>
 <p class="lead">Spelling lists that follow the path: one for every step and every word family. Each has six to eight words with sentences, a contrast, words to build and sentences to finish. Each ends with a check of words that aren&rsquo;t on the list. Print one and the teacher&rsquo;s notes are left off. Each list also has a generalization check, to give before the lesson, after it and a few weeks later: its list&rsquo;s page leads to it.</p>
 </div></section>
 <section class="about"><div class="wrap">
@@ -378,4 +378,4 @@ def write_index(OUT, page, header, footer, X):
 </div></section>
 </main>
 {footer(1)}"""
-    (OUT / "lists" / "index.html").write_text(page("Legomorphic spelling · Sounds and Words, Assembled", body, 1, INDEX_DESC), encoding="utf-8")
+    (OUT / "lists" / "index.html").write_text(page("Spelling lists · Sounds and Words, Assembled", body, 1, INDEX_DESC), encoding="utf-8")

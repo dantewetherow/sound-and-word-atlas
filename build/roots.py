@@ -360,7 +360,7 @@ PARTS = {
     "-ia": "a condition (<i>dyslexia</i>); or things of one kind (<i>insignia</i>)",
     "-omenon": "a thing being done: a <i>phenomenon</i> is a thing appearing, a <i>prolegomenon</i> a thing said first",
     "-on": "a noun ending, as in <i>lexicon</i>; in chemistry, the ending of <i>neon</i> and its column",
-    "-o": "I: the ending of the verb&rsquo;s I form in Greek and Latin alike (<i>l&eacute;g&omacr;</i>, <i>leg&omacr;</i>), as in Latin <i>veto</i>, I forbid",
+    "-o": "a joining vowel between two Greek parts, as in <i>hydr + o + gen</i>. In <i>legomorphic</i> it is also the ending of the verb&rsquo;s I form in Greek and Latin (<i>l&eacute;g&omacr;</i>, <i>leg&omacr;</i>), as in Latin <i>veto</i>, I forbid",
     # other roots
     "lat": "carried: Latin <i>l&amacr;tus</i>, from another root",
     "antho": "flower: Greek <i>anthos</i>",
@@ -621,8 +621,7 @@ DEUK_CLUSTERS = [
           ("reducible", ["re-", "duc(e)", "-ible"], "able to be made smaller", "duc")],
          [("introduce", ["intro-", "duce"], "lead inside: bring in, make known")],
          [("induce", ["in-", "duce"], "lead into: bring about, persuade"), ("deduce", ["de-", "duce"], "lead down from: work out by reasoning"),
-          ("educe", ["e-", "duce"], "lead out: draw out"), ("adduce", ["ad-", "duce"], "lead toward: bring forward as proof"),
-          ("seduce", ["se-", "duce"], "lead aside, lead astray")],
+          ("educe", ["e-", "duce"], "lead out: draw out"), ("adduce", ["ad-", "duce"], "lead toward: bring forward as proof")],
          [("conduce", ["con-", "duce"], "lead together: help to bring about"),
           ("conducive", ["con-", "duc(e)", "-ive"], "helping to bring about", "duc")],
          [("traduce", ["tra-", "duce"], "lead across, as a show: speak ill of"),
@@ -651,7 +650,7 @@ DEUK_CLUSTERS = [
          [("deduct", ["de-", "duct"], "lead away: take off"), ("deduction", ["de-", "duct", "-ion"], "a taking off; or what is deduced"),
           ("deductive", ["de-", "duct", "-ive"], "that reasons from a rule to a case")],
          [("abduct", ["ab-", "duct"], "lead away by force"), ("abduction", ["ab-", "duct", "-ion"], "a taking away by force")],
-         [("seduction", ["se-", "duct", "-ion"], "a leading astray"), ("seductive", ["se-", "duct", "-ive"], "tempting")],
+         # 21 December 2026, Dante's ruling: seduce, seduction and seductive come off the pages learners read
      ]},
     {"key": "duc", "label": "duc", "spells": ["duc"], "head": "bring up",
      "road": "Latin <i>&emacr;duc&amacr;re</i>, to lead out, to bring up",

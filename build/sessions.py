@@ -137,7 +137,7 @@ def write(OUT, page, header, footer):
 <main>
 <section class="hero"><div class="wrap">
 <p class="eyebrow">Presentations</p>
-<h1>Presentations for teachers</h1>
+<h1>Teacher presentations</h1>
 <p class="lead">Slide decks from a staff series on Legomorphic Notation, and decks on single concepts. They build a click at a time, the way the marks are taught. They work for presenting to colleagues and for going through on your own.</p>
 <p class="sub">For learners, see the <a href="studies.html">word studies</a>: a family of words built a piece at a time, with teacher&rsquo;s notes along the bottom.</p>
 </div></section>
@@ -147,7 +147,7 @@ def write(OUT, page, header, footer):
 </main>
 {footer(0)}"""
     (OUT / "presentations.html").write_text(
-        page("Presentations · Sounds and Words, Assembled", body, 0, "Slide decks from a staff series on Legomorphic Notation, to present or go through on your own."),
+        page("Teacher presentations · Sounds and Words, Assembled", body, 0, "Slide decks from a staff series on Legomorphic Notation, to present or go through on your own."),
         encoding="utf-8")
     print(f"wrote presentations.html | {len(DECKS)} deck(s)")
 

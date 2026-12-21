@@ -37,9 +37,9 @@ MEANS = {
     # the other endings of the elements (21 December 2026): -ine, -on and -gen
     "fluor": "a flowing: Latin <i>fluor</i>", "brom": "a stench: Greek <i>br&omacr;mos</i>", "iod": "violet: Greek <i>i&omacr;eid&emacr;s</i>, violet-coloured",
     "astat": "unstable: Greek <i>astatos</i>", "tennessee": "Tennessee",
-    "radium": "radium, the element", "oganess": "Yuri Oganessian", "bor": "borax, a mineral", "silic": "flint: Latin <i>silex</i>",
-    "-gen": "maker: <i>hydrogen</i>, the water-maker", "hydro": "water: the joining form of Greek <i>hyd&omacr;r</i>", "oxy": "sharp, acid: Greek <i>oxys</i>",
-    "nitro": "native soda: the joining form of Greek <i>nitron</i>", "halo": "salt: the joining form of Greek <i>hals</i>",
+    "oganess": "Yuri Oganessian", "bor": "borax, a mineral", "silic": "flint: Latin <i>silex</i>",
+    "-gen": "maker: <i>hydrogen</i>, the water-maker", "oxy": "sharp, acid: Greek <i>oxys</i>",
+    "nitr": "native soda: Greek <i>nitron</i>", "hal": "salt: Greek <i>hals</i>",
     "-ula": "a small one: <i>formula</i>", "-cule": "a small one: <i>molecule</i>", "caps": "a box", "gran": "a grain", "mole": "a mass",
     "globe": "a ball, a round thing", "node": "a knot; a point where lines meet",
     "un-": "not, or the reverse of an action", "be-": "by, about, around: Old English <i>be-</i>", "a-": "on, in, as in <i>asleep</i>: Old English <i>an</i>, on; or not, as in <i>agnostic</i>: Greek <i>a-</i>",
@@ -133,7 +133,7 @@ LESSONS["-on"] = ("-on ends the names of the last column", [
     "Six gases fill the last column of the <a href=\"elements.html\">table of the elements</a>, and all but helium end in <b>-on</b>. "
     "<i>Neon</i>, <i>argon</i>, <i>krypton</i> and <i>xenon</i> are Greek words that already ended in <i>-on</i>: the form of <i>neos</i>, new, <i>argos</i>, idle, <i>kryptos</i>, concealed, and <i>xenos</i>, strange, "
     "that goes with a thing (<a href=\"https://www.etymonline.com/word/neon\">Etymonline, <i>neon</i></a>, <a href=\"https://www.etymonline.com/word/argon\">Etymonline, <i>argon</i></a>, <a href=\"https://www.etymonline.com/word/krypton\">Etymonline, <i>krypton</i></a>, <a href=\"https://www.etymonline.com/word/xenon\">Etymonline, <i>xenon</i></a>). They were named between 1894 and 1898. Each is one Greek word, so none has a word sum here.",
-    "<i>Radon</i> was named in 1918 from <i>radium</i> and <i>-on</i>, by then the ending for these gases (<a href=\"https://www.etymonline.com/word/radon\">Etymonline, <i>radon</i></a>). "
+    "<i>Radon</i> was named in 1918 from <i>radium</i> and <i>-on</i>, by then the ending for these gases, and it has no word sum here because it shortens a whole word (<a href=\"https://www.etymonline.com/word/radon\">Etymonline, <i>radon</i></a>). "
     "Since 2016 the rule has been that a new element in the last column ends in <i>-on</i> (Koppenol and others 2016, on the table&rsquo;s page), so the newest is <i>oganesson</i>.",
     "Three more names end in <i>-on</i> and are no gases. <i>Carbon</i> is from Latin <i>carb&omacr;</i>, coal, and the n is part of the Latin word (<a href=\"https://www.etymonline.com/word/carbon\">Etymonline, <i>carbon</i></a>). "
     "<i>Boron</i> and <i>silicon</i> were given <i>-on</i> to match carbon, because they behave like it (<a href=\"https://www.etymonline.com/word/boron\">Etymonline, <i>boron</i></a>, <a href=\"https://www.etymonline.com/word/silicon\">Etymonline, <i>silicon</i></a>).",
@@ -145,7 +145,7 @@ LESSONS["-gen"] = ("-gen means maker", [
     "The ending is from Greek <i>-gen&emacr;s</i>, which meant born of, and Etymonline says the chemists&rsquo; sense probably comes from a misreading of it (<a href=\"https://www.etymonline.com/word/-gen\">Etymonline, <i>-gen</i></a>). "
     "It goes back to the root of <i>generate</i> and <i>kin</i>, so the three gases are in the <a href=\"roots/gene.html\">*gena- family</a> too. "
     "In 1842 Berzelius made <i>halogen</i>, salt-maker, as a name for chlorine and the elements like it (<a href=\"https://www.etymonline.com/word/halogen\">Etymonline, <i>halogen</i></a>).",
-    "The sums here keep the o with the first part: hydro + gen, nitro + gen, halo + gen. That cut is ours. On the table of the elements the same words are cut one step finer, as hydr + o + gen.",
+    "The sums here cut out the o that joins the two parts: hydr + o + gen, nitr + o + gen, hal + o + gen. <i>Oxygen</i> has none, because <i>oxy</i> ends in a vowel already. Treating the o as a part of its own is our reading.",
 ])
 LESSONS["-ium"] = ("-ium names a metal", [
     "Latin names of metals end in <i>-um</i>: <i>ferrum</i>, iron, and <i>aurum</i>, gold. In 1811 the chemist Berzelius proposed Latin names for all the elements, "
@@ -195,8 +195,8 @@ SUMS = {
     "insecure": ["in-", "se-", "cure"], 
     # the other endings of the elements (21 December 2026); chlorine has its sum in the family of *ghel- (roots.py)
     "fluorine": ["fluor", "-ine"], "bromine": ["brom", "-ine"], "iodine": ["iod", "-ine"], "astatine": ["astat", "-ine"], "tennessine": ["tenness(ee)", "-ine"],
-    "radon": ["rad(ium)", "-on"], "oganesson": ["oganess", "-on"], "boron": ["bor", "-on"], "silicon": ["silic", "-on"],
-    "hydrogen": ["hydro", "-gen"], "oxygen": ["oxy", "-gen"], "nitrogen": ["nitro", "-gen"], "halogen": ["halo", "-gen"],
+    "oganesson": ["oganess", "-on"], "boron": ["bor", "-on"], "silicon": ["silic", "-on"],
+    "hydrogen": ["hydr", "-o", "-gen"], "oxygen": ["oxy", "-gen"], "nitrogen": ["nitr", "-o", "-gen"], "halogen": ["hal", "-o", "-gen"],
     # the ending of the metals (21 December 2026); the sums are ours, as on the table of the elements
     "lithium": ["lith", "-ium"], "sodium": ["sod(a)", "-ium"], "potassium": ["potass", "-ium"], "calcium": ["calc", "-ium"], "magnesium": ["magnes", "-ium"],
     "aluminium": ["alumin", "-ium"], "titanium": ["titan", "-ium"], "chromium": ["chrom", "-ium"], "barium": ["bar", "-ium"], "radium": ["rad", "-ium"],

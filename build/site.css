@@ -1241,6 +1241,7 @@ body.tm-on { overflow: hidden; }
 .cx.mtxview > .wrap > h2, .cx.mtxview > .wrap > .mx-switch, .cx.mtxview > .wrap > .cchips, .cx.mtxview > .wrap > .cpanels, .cx.mtxview > .wrap > .ft-flow,
 .cx.ftx:not(.treeview) > .wrap > h2, .cx.ftx:not(.treeview) > .wrap > .mx-switch, .cx.ftx:not(.treeview) > .wrap > .ft-flow { order: 1; }
 .cx > .wrap > .mx-switch { align-self: flex-start; }
+.cx.mtxview > .wrap > h2 { display: none; }   /* 21 December 2026: in the flow view the heading goes, so the flow sits higher */
 .cx.mtxview .cpanel { flex-direction: column; }
 html:not(.cx-on) .cx.mtxview .cpanel, .cx-on .cx.mtxview .cpanel.on { display: flex; }
 .cx.mtxview .cpanel > * { order: 2; }
@@ -1933,3 +1934,6 @@ header.site.pinned details.navg .ng-panel { max-height: calc(100dvh - 150px); ov
 .pfind .door-hero { padding-bottom: 6px; }
 .pfind .pgroup { padding-top: 10px; }
 .pfind .pgroup h2 { font-size: 1.1rem; margin-bottom: 8px; color: var(--soft); }
+/* 21 December 2026: a child of a grid .wrap may be narrower than its widest content, so a wide flow or table scrolls
+   inside its own frame and the page stays as wide as the screen (parts.html and the lesson matrix were wider on a phone) */
+.wrap > * { min-width: 0; }

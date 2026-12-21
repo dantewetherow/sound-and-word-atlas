@@ -2262,11 +2262,11 @@ def write(OUT, door_page):
 <p>{s["blurb"]}</p>
 <p class="deck-links"><a class="btn" href="studies/{s['slug']}.html">Open the word study</a> <span class="t-only">&middot; for teachers: {f'<a href="{s["list"]}">the {s["root"]} page</a>' if s["root_page"] == s["list"] else f'<a href="{s["root_page"]}">the {s["root"]} page</a> and <a href="{s["list"]}">its spelling list</a>'}</span></p>
 </article>""")
-    door_page("studies", "Word studies · Sounds and Words, Assembled",
+    door_page("studies", "Presentations · Sounds and Words, Assembled",
               "Presentations for learners: one family of words per deck, built a part at a time.",
               f"""<section class="hero door-hero"><div class="wrap">
 <p class="eyebrow t-only">Words &middot; for learners</p>
-<h1>Word studies</h1>
+<h1>Presentations</h1>
 <p class="lead">Presentations for learners, one family of words each. A study builds the words a part at a time: what each part means, how the parts join, and how to read the result.</p>
 <p class="sub t-only">Click, tap, or press the right arrow for each next piece; the left third of a slide goes back. N, or the Notes button, opens teacher&rsquo;s notes along the bottom: word sums, history and sources. The button shows when you move the mouse. Each study is linked from its words in the word walk, its root page and its spelling list.</p>
 </div></section>

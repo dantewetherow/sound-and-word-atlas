@@ -31,22 +31,26 @@ DOOR = {d[0]: d for d in DOORS}
 # All pages held, so that menu is gone. The lesson matrix leads the first list (15 December: it had been dropped twice).
 # (key, name, teachers only, [(href, name, teachers only)], the folders whose pages light the group)
 NAV_GROUPS = [
+    # 21 December 2026, Dante's rulings on the map of the site: sentences get a group of their own; Word studies is
+    # called Presentations; the two pages that held only links (To print and present, Programs and word lists) give
+    # their links to these lists; and every page's title is the label it has here.
     ("lessons", "Lessons", False, [("tools.html", "Lesson matrix", False), ("progressions.html", "Steps", False),
                                    ("placement.html", "Finding a starting step", False), ("guide.html", "The tools", False)], ("steps/",)),
     ("sounds", "Sounds and letters", False, [("letters.html", "The alphabet", False), ("vowels.html", "Vowels", False),
                                              ("contrasts.html", "Consonant contrasts", False), ("teams.html", "Letter teams", False),
                                              ("notations.html", "The marks", False)], ()),
     ("words", "Words", False, [("walk.html", "Word walk", False), ("lists/index.html", "Spelling lists", True),
-                               ("explorations.html", "Collections", False), ("outliers.html", "Outliers", False),
-                               ("constructions.html", "Sentences", False)], ("lists/",)),
+                               ("explorations.html", "Collections", False), ("outliers.html", "Outliers", False)], ("lists/",)),
     ("parts", "Parts", False, [("parts.html", "Parts dictionary", False), ("parts.html#flows", "Word flows", False),
                                ("derivations.html", "Word families", False), ("trees.html", "Word trees", False), ("elements.html", "The elements", False)], ("roots/",)),
-    ("shows", "Presentations", False, [("studies.html", "Word studies", False), ("presentations.html", "Teacher presentations", True),
-                                       ("instructions.html", "To print and present", True)], ("studies/",)),
-    ("drills", "Drills", False, [("letter-drill.html", "Letter drill", False), ("word-drill.html", "Word drill", False), ("sentence-drill.html", "Sentence drill", False), ("beam.html", "The beam", False),
+    ("sentences", "Sentences", False, [("constructions.html", "Constructions", False), ("sentence-drill.html", "Sentence drill", False),
+                                       ("beam.html", "The beam", False), ("contractions.html", "Squeezed into oblivion", False)], ()),
+    ("shows", "Presentations", False, [("studies.html", "Presentations", False), ("presentations.html", "Teacher presentations", True),
+                                       ("tents.html", "Morpheme cards", True), ("cards.html", "Word cards", True)], ("studies/",)),
+    ("drills", "Drills", False, [("letter-drill.html", "Letter drill", False), ("word-drill.html", "Word drill", False),
                                  ("spelling-drill.html", "Spelling drill", False), ("tracker.html", "Tracker", False)], ()),
-    ("teachers", "For teachers", True, [("connections.html", "Programs and word lists", True), ("explanations.html", "Reasons and sources", True),
-                                        ("system.html", "How it fits together", True)], ()),
+    ("teachers", "For teachers", True, [("word-lists.html", "Early Literacy Profile and Dolch", True), ("ufli.html", "UFLI Foundations", True),
+                                        ("explanations.html", "Reasons and sources", True), ("system.html", "How it fits together", True)], ()),
 ]
 DOOR_GROUP = {"progressions": "lessons", "walk": "words", "parts": "parts", "teachers": "teachers"}   # a page in no list lights its door's group
 
@@ -76,12 +80,12 @@ HEADS = {
 # The tree: (path, layer, title, one-line summary). Steps join it in tree().
 PAGES = [
     ("index.html", None, "Home", "Welcome: Legomorphics assembling, what the site is, and the way in."),
-    ("tools.html", None, "The path", "The site as nine chapters, from the first sound to words built from parts, with the teachers' shelf."),
+    ("tools.html", None, "Lesson matrix", "The site as nine chapters, from the first sound to words built from parts, with the teachers' shelf."),
     ("progressions.html", "progressions", "Steps", "The legomorphic path through English spelling: the steps in their bands."),
     ("guide.html", None, "The tools", "An introduction to each tool that runs through the site: the word walk, spelling, matrices, the parts dictionary, the marks and word studies."),
-    ("vowels.html", "progressions", "The vowels", "Page 2 of ABC: a, e, i, o, u and y, short against long, and every vowel sound with the step where its spelling arrives."),
+    ("vowels.html", "progressions", "Vowels", "Page 2 of ABC: a, e, i, o, u and y, short against long, and every vowel sound with the step where its spelling arrives."),
     ("contrasts.html", "progressions", "Consonant contrasts", "Page 3 of ABC: voiced against unvoiced, stop against flow, and where each consonant is made in the mouth."),
-    ("letters.html", "progressions", "Letters, names and sounds", "Before step 1: the alphabet in the song's units, as tiles to turn over, with a sound circle under each letter."),
+    ("letters.html", "progressions", "The alphabet", "Before step 1: the alphabet in the song's units, as tiles to turn over, with a sound circle under each letter."),
     ("teams.html", "progressions", "Letter teams", "The common digraphs and trigraphs in their colours, each with a key word, and a drill."),
     ("letter-drill.html", "progressions", "Letter drill", "The alphabet as a drill: see a letter, say its sound, in A to Z order, the steps' order, or shuffled."),
     ("word-drill.html", "progressions", "Word drill", "Each step's words and contrasts as a drill, easiest first: marked, plain, or plain with the marks a tap away."),
@@ -91,8 +95,8 @@ PAGES = [
     ("placement.html", "progressions", "Finding a starting step", "A reading ladder and a spelling ladder to print, to find where a learner should start."),
     ("tracker.html", "progressions", "Tracker", "A spreadsheet to download and keep: each learner's reading step and spelling step."),
     ("notations.html", "progressions", "The marks", "The marks of Legomorphic Notation, each drawn alone on one word."),
-    ("walk.html", "walk", "Words", "Look up a word and walk through it, a move at a time, with its parts."),
-    ("studies.html", "walk", "Word studies", "Presentations for learners: one family of words per deck, built a part at a time."),
+    ("walk.html", "walk", "Word walk", "Look up a word and walk through it, a move at a time, with its parts."),
+    ("studies.html", "walk", "Presentations", "Presentations for learners: one family of words per deck, built a part at a time."),
     ("explorations.html", "walk", "Collections", "Sets of words that belong together, each with its step: wolf, wolves; write, wrote, written; this, that, these, those; contractions."),
     ("contractions.html", "walk", "Squeezed into oblivion", "Contractions: the vowel squeezed out, the apostrophe in its place: the apostrophe catastrophe."),
     ("review.html", None, "Marks to review", "The words marked by hand on 1 December 2026, grouped by pattern, for a ruling on each group."),
@@ -139,11 +143,10 @@ PAGES = [
     ("constructions.html", "walk", "Sentences", "How sentences are built, and the flip from claim to question."),
     ("gym.html", "walk", "The gymnasium", "A gym for each step: build sentences from the step's words on a balance, a round at a time."),
     ("instructions.html", "teachers", "To print and present", "Presentations, word cards and morpheme cards."),
-    ("presentations.html", "teachers", "Presentations", "The staff series and decks on single concepts, with their handouts."),
+    ("presentations.html", "teachers", "Teacher presentations", "The staff series and decks on single concepts, with their handouts."),
     ("tents.html", "teachers", "Morpheme cards", "Prefixes, roots and suffixes on cards that stand up, eight to a page, with a set for each word matrix."),
     ("cards.html", "teachers", "Word cards", "Printable cards: the Early Literacy Profile (Central Okanagan) and Dolch words, and grade 3 word sums."),
     ("connections.html", "teachers", "Programs and word lists", "How the path lines up with the word lists and programs schools already use."),
-    ("spiral.html", "progressions", "The legomorphic spiral", "A map of the site as a spiral: sounds in the middle, then letters, marks, steps, words, parts and families."),
     ("invented-spelling.html", "teachers", "Modelling a misspelling for the class", "For teachers who spell a word wrong on purpose at the whiteboard: what the invented spelling studies tested, and a routine that ends with the correct spelling."),
     ("word-lists.html", "teachers", "Early Literacy Profile and Dolch", "Where the Early Literacy Profile (Central Okanagan) words come from in Dolch's lists."),
     ("ufli.html", "teachers", "UFLI Foundations", "For schools that run UFLI: where its lessons meet the path, the mark to draw alongside each part of UFLI, and why the two orders differ."),
@@ -166,7 +169,7 @@ SHELF_PARENT = {"gym.html": "constructions.html", "ufli.html": "connections.html
                 "calls.html": "explanations.html", "invented-spelling.html": "explanations.html"}
 # Pages built and kept at their address, but linked from nowhere: no site map, search, door or step-page link (18 November 2026:
 # the gym, while it needs work). Take a page out of this set to list it again.
-UNLISTED = {"gym.html", "spiral.html"}
+UNLISTED = {"gym.html"}
 WORDS_PARENT = {"outliers.html": "explorations.html", "people.html": "explorations.html", "french.html": "explorations.html", "contractions.html": "explorations.html", "ablaut.html": "explorations.html", "fv.html": "explorations.html", "fv-grid.html": "explorations.html"}
 # Pages on the teachers' shelf that the board view still shows.
 BOARD_OK = {"constructions.html"}
@@ -486,8 +489,7 @@ def write(OUT, page, header, footer, X):
     art_science.write(OUT, door_page, X)
     import invented_spelling                              # a teacher-facing article (14 December 2026)
     invented_spelling.write(OUT, door_page, X)
-    import spiral                                         # a draft landing page, unlisted (15 December 2026)
-    spiral.write(OUT, door_page, X)
+    # the zooming spiral draft (spiral.html) was removed on 21 December 2026, on Dante's ruling; build/spiral.py is kept
     import system_page                                    # the system definitions as rings (27 November 2026)
     system_page.write(door_page, X)
     # Word families, grouped by the kind of action the root names (30 November 2026, Dante). The groups are ours; each

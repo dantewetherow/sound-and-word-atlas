@@ -631,7 +631,7 @@ def write(OUT, door_page, X):
     (OUT / "walk" / "index.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     body = f"""<section class="hero walk-hero"><div class="wrap">
-<h1><span class="t-only">Words</span><span class="s-only">Pick a word</span></h1>
+<h1><span class="t-only">Word walk</span><span class="s-only">Pick a word</span></h1>
 <p class="lead t-only">Type a word, then mark it yourself, read it or spell it.</p>
 </div></section>
 {section(default_mode="try", note=X["uc"]("a word is either marked, so it can be walked, or shown as a word sum only. Since 13 November 2026 about 2,800 common words of early reading are marked by rule, and say so. Their marks are a first pass for teachers to check, and some will be wrong."))}
@@ -641,7 +641,7 @@ def write(OUT, door_page, X):
 <p><b>Read it</b> starts from the word in plain letters and decodes. <b>Spell it</b> starts from the syllables, then the sounds, then the letters. Tap or swipe through either. Under the word is its sum: tap a part to see every word that shares it.</p>
 </div></section>
 <section class="about"><div class="wrap"><div class="door-tiles"><a class="dtile" href="studies.html"><b>Word studies</b><span class="t-only">Presentations for learners: a family of words built a piece at a time.</span></a><a class="dtile" href="explorations.html"><b>Collections</b><span class="t-only">Words to take apart and build: a family, contractions, and ablaut.</span></a><a class="dtile" href="constructions.html"><b>Sentences</b><span class="t-only">How words make a sentence, and the flip from claim to question.</span></a></div><p class="t-only">Every analysed word, by its parts, is in <a href="parts.html">Parts</a>.</p></div></section>"""
-    door_page("walk", "Words · Sounds and Words, Assembled", "Look up a word and walk through it: its marks, a move at a time, and its parts.", body)
+    door_page("walk", "Word walk · Sounds and Words, Assembled", "Look up a word and walk through it: its marks, a move at a time, and its parts.", body)
     return len(index), skipped
 
 
