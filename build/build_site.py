@@ -503,6 +503,7 @@ home_body = f"""{header(0, home=True)}
 {OLD_ANCHORS}
 <main>
 {landing.welcome(LW, json.loads((HERE / "data" / "family_codes.json").read_text(encoding="utf-8"))["legomorphics"])}
+{doors.home_map()}
 </main>
 {footer(0)}"""
 # the buttons, in their bands, behind the Welcome button (27 November 2026)

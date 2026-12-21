@@ -700,6 +700,59 @@ for _t in HOME_TILES:
     MENU_TILES.append(_t)
 
 
+# The home page shows the header's groups, each with its pages and one line (Dante's ruling on the map of the site,
+# 21 December 2026: "Show the header's groups on it, each with its pages and one line"). The lines are written for
+# this list; a page in NAV_GROUPS with no line here stops the build.
+HOME_LINES = {
+    "tools.html": "Every chapter and tool in one grid.",
+    "progressions.html": "The steps of the path, in order.",
+    "placement.html": "A reading ladder and a spelling ladder to print.",
+    "guide.html": "What each tool is and how to use it.",
+    "letters.html": "The letters as tiles, with a sound circle under each.",
+    "vowels.html": "Short against long, and the step where each vowel spelling arrives.",
+    "contrasts.html": "Voiced against unvoiced, and where each consonant is made in the mouth.",
+    "teams.html": "The common two-letter and three-letter units, each with a key word.",
+    "notations.html": "Each mark of the notation, drawn on one word.",
+    "walk.html": "Look up a word and walk through it, one move at a time.",
+    "lists/index.html": "A list to print for every step and family.",
+    "explorations.html": "Sets of words that belong together, such as wolf and wolves.",
+    "outliers.html": "Spellings that have no step yet.",
+    "parts.html": "Every prefix, suffix, root and base, with the words that have it.",
+    "parts.html#flows": "The parts with the most words, drawn as flows.",
+    "derivations.html": "The root families, grouped by what each root means.",
+    "trees.html": "Each family as a tree, a word growing from the word it is built on.",
+    "elements.html": "The periodic table, with each name taken apart.",
+    "constructions.html": "How a sentence is built, and how a claim turns into a question.",
+    "sentence-drill.html": "Sentences to read aloud, easiest first.",
+    "beam.html": "A helping word and the four things it can do.",
+    "contractions.html": "Contractions, and the apostrophe that marks what was left out.",
+    "studies.html": "One family of words per deck, for learners.",
+    "presentations.html": "The staff series and decks on single ideas, with handouts.",
+    "tents.html": "Parts on cards that stand up, eight to a page.",
+    "cards.html": "Printable cards for the Early Literacy Profile and Dolch words.",
+    "letter-drill.html": "See a letter, say its sound.",
+    "word-drill.html": "Each step&rsquo;s words and contrasts, easiest first.",
+    "spelling-drill.html": "Hear a word, then spell it.",
+    "tracker.html": "A spreadsheet for each learner&rsquo;s reading step and spelling step.",
+    "word-lists.html": "Where the Early Literacy Profile words come from in Dolch&rsquo;s lists.",
+    "ufli.html": "Where UFLI&rsquo;s lessons meet the steps.",
+    "explanations.html": "Definitions, the articles, and credits.",
+    "system.html": "The terms from sound to meaning, and how each fits the others.",
+}
+
+
+def home_map():
+    out = ['<section class="about home-map" id="here"><div class="wrap"><h2>What is here</h2><div class="hm-groups">']
+    for gid, label, t_only, items, _ in NAV_GROUPS:
+        lis = []
+        for href, name, t in items:
+            assert href in HOME_LINES, f"the home page has no line for {href}"
+            lis.append(f'<li{" class=t-only" if t else ""}><a href="{href}">{name}</a><span>{HOME_LINES[href]}</span></li>')
+        out.append(f'<div class="hm-group{" t-only" if t_only else ""}"><h3>{label}</h3><ul>{"".join(lis)}</ul></div>')
+    out.append('</div></div></section>')
+    return "".join(out)
+
+
 def home_grid(matrix=""):
     """The home page's buttons in bands, least complex to most, each band's theme on its left (25 November 2026)."""
     def tile(h, n, board, line, t):

@@ -1937,3 +1937,12 @@ header.site.pinned details.navg .ng-panel { max-height: calc(100dvh - 150px); ov
 /* 21 December 2026: a child of a grid .wrap may be narrower than its widest content, so a wide flow or table scrolls
    inside its own frame and the page stays as wide as the screen (parts.html and the lesson matrix were wider on a phone) */
 .wrap > * { min-width: 0; }
+
+/* the home page's map of the site: the header's groups, each with its pages and one line (21 December 2026) */
+.home-map h2 { margin-bottom: .6rem; }
+.hm-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1.4rem 2rem; }
+.hm-group h3 { margin: 0 0 .35rem; font-size: 1.05rem; }
+.hm-group ul { list-style: none; margin: 0; padding: 0; }
+.hm-group li { margin: 0 0 .45rem; line-height: 1.35; }
+.hm-group li a { font-weight: 600; display: block; }
+.hm-group li span { color: var(--soft); font-size: .95rem; }
