@@ -503,7 +503,7 @@ def write(OUT, page, header, footer, X):
     BANDS = [
         ("Actions", "Roots that name something done.", [
             ("Seeing and knowing", ["weid", "spek", "gno"]), ("Thinking", ["men", "tong"]), ("Speaking", ["bha"]), ("Going", ["ei", "ked", "repc"]), ("Taking and gathering", ["ghend", "leg", "ger", "rep"]), ("Leading and ruling", ["deuk", "reg"]),
-            ("Carrying across", ["port", "bher"]), ("Trying", ["per"]), ("Cutting and covering", ["skribh", "skei", "sker", "steg"]), ("Pricking", ["kent"]), ("Folding", ["plek"]), ("Closing", ["kleu"]), ("Sifting and judging", ["krei"]), ("Turning and rolling", ["wel"]),
+            ("Carrying across", ["port", "bher"]), ("Trying", ["per"]), ("Cutting and covering", ["skribh", "skei", "sker", "steg"]), ("Pricking", ["kent"]), ("Folding", ["plek"]), ("Closing", ["kleu"]), ("Sifting and judging", ["krei"]), ("Turning and rolling", ["wel"]), ("Flowing", ["pleu"]),
             ("Fitting together and building", ["ar", "ster", "bheu"]), ("Measuring and increasing", ["med", "aug"]), ("Standing and setting", ["sta", "dhe"]), ("Making and doing", ["dhe", "werg", "pera"]),
             ("Being, growing and being born", ["bheu", "gene", "bher"]), ("Wishing, trusting and loving", ["hope", "leubh"]), ("Being able", ["magh"])]),
         ("Things and qualities", "Roots and bases that name a thing, a person or what something is like.", [

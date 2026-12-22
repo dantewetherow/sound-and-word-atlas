@@ -73,6 +73,8 @@ SITE_CODES = {
     "newest": "c.n t.ew + | b.e c.st ; schwa 2", "renewed": "c.r b.e + | c.n t.ew + e0 c.d ; schwa 1",
     "solar": "c.s l.o | c.l + r.ar", "sunlight": "c.s s.u c.n + | c.l t.igh c.t",
     # 21 December 2026, for the cat and kid seed: by analogy with sadder and saddest; not yet reviewed by Dante
+    # 22 December 2026, for the flow family: flow is the rule-made code, kept by hand because the family page draws it
+    "flow": "c.fl t.ow",
     "gladder": "c.gl s.a x.dd + | r.er ; bv 3>2", "gladdest": "c.gl s.a x.dd + | b.e c.st ; bv 3>2 ; schwa 3",
     "cold": "c.c l.o c.ld", "gold": "c.g l.o c.ld", "most": "c.m l.o c.st", "child": "g.ch l.i c.ld", "wild": "c.w l.i c.ld",
     # step 18: teams for the long vowels (as eat, say)

@@ -711,6 +711,7 @@ def write(OUT, door_page, X):
     # Word flows at the top of the dictionary: the roots and bases with the most words, one flow on show at a time.
     for k in ("-s", "-es", "-ed", "-ing"): flows.pop(k, None)        # the endings every word takes: their flows are in their entries
     first = max((k for k in flows if flows[k][2] in ("root", "base")), key=lambda k: flows[k][0]) if flows else None
+    if "flow" in flows: first = "flow"                    # Dante, 22 December 2026: flow is the flow on show first; form, the largest, was too big to give the idea
     def row(label, kinds):
         ks = sorted((k for k in flows if flows[k][2] in kinds), key=lambda k: bare(k).lower())
         return (f'<p class="pflow-pick"><span>{label}</span>' + "".join(

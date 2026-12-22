@@ -6450,6 +6450,76 @@ ARG = {
 }
 ROOTS = ROOTS + [NEWO, SAWEL, GWERE, AK, KER, ARG]
 
+
+# Flow (Dante, 22 December 2026: "Can we make flow, F-L-O-W, a word flow, family, and tree? And can we set it as the
+# default view on the word flows rather than form?"). From Watkins 2011, pleu-, read that day in the online appendix
+# through a fetched account of the page, not the page itself. Fluent, fluid and influence look and mean like flow, but
+# Watkins files them under another root, bhleu-, so they are named on the page as not in this family.
+ROOT_PARTS.update({
+    "flow": "to move as water does: Old English <i>fl&omacr;wan</i>", "flood": "a great flow of water: Old English <i>fl&omacr;d</i>",
+    "float": "to rest on water: Old English <i>flotian</i>", "fleet": "ships that sail together; or quick: Old English <i>fl&emacr;otan</i>, to float",
+    "fly": "to move through the air: Old English <i>fl&emacr;ogan</i>", "flight": "a flying: Old English <i>flyht</i>"})
+for _k, _v in {"air": "what we breathe", "work": "what is done", "chart": "a drawing that sets facts out", "light": "what lets us see", "gate": "a door in a wall or fence", "in": "inside, into"}.items():
+    PARTS.setdefault(_k, _v)
+PLEU = {
+    "slug": "pleu", "root": "*pleu-", "gloss": "to flow", "kind": "a root family",
+    "h1_s": "*pleu- means &lsquo;to flow&rsquo;",
+    "lead": "*pleu- is a reconstructed root meaning to flow (Watkins 2011). Old English had four words from it that English still uses: <i>flow</i>, <i>flood</i>, <i>float</i> and <i>fleet</i>. "
+            "A longer form of the root gives <i>fly</i> and <i>flight</i>, so a bird and a river move by words from one source. "
+            "<i>Fluent</i>, <i>fluid</i> and <i>influence</i> are not in this family, although they look like <i>flow</i> and mean much the same: they are from Latin <i>fluere</i>, to flow, which Watkins 2011 puts under another root, <i>bhleu-</i>.",
+    "watkins": "pleu-", "cite": "Forms and meanings in the headings: Watkins 2011, <i>pleu-</i>.",
+    "drawn": ("flow", "flow, marked"), "sources": [WSRC("pleu-"), WSRC("bhleu-")],
+    "roads": [("Old English <i>fl&omacr;wan</i>, <i>fl&omacr;d</i>, <i>flotian</i>, <i>fl&emacr;otan</i>", "to flow; a flood; to float", [("flow", "flow"), ("flood", "flood"), ("float", "float"), ("fleet", "fleet")]),
+              ("Old English <i>fl&emacr;ogan</i>, <i>flyht</i>", "to fly; a flying", [("fly", "fly, flight")])],
+    "clusters": [
+        {"key": "flow", "label": "flow", "spells": ["flow"], "head": "to move as water does",
+         "road": "Old English <i>fl&omacr;wan</i>, to flow (Watkins 2011)",
+         "note": "The base keeps its spelling in every word built on it. The letters o-w spell one sound, as in <i>grow</i> and <i>snow</i>. "
+                 "<i>Fluent</i>, <i>fluid</i>, <i>influence</i> and <i>flush</i> are not in this family: Watkins 2011 has them under <i>bhleu-</i>, to swell or well up, through Latin <i>fluere</i>.",
+         "groups": [[("flow", ["flow"], "to move along as water does"), ("flows", ["flow", "-s"], "moves along as water does"), ("flowed", ["flow", "-ed"], "moved along as water does"),
+                     ("flowing", ["flow", "-ing"], "moving along as water does")],
+                    [("overflow", ["over-", "flow"], "to flow over the edge"), ("overflowing", ["over-", "flow", "-ing"], "flowing over the edge"),
+                     ("inflow", ["in", "flow"], "what flows in"), ("outflow", ["out-", "flow"], "what flows out")],
+                    [("airflow", ["air", "flow"], "the way air moves past a thing"), ("workflow", ["work", "flow"], "the order in which a job is done"),
+                     ("flowchart", ["flow", "chart"], "a drawing of the steps in a job, joined by arrows")]]},
+        {"key": "flood", "label": "flood", "spells": ["flood"], "head": "a great flow of water",
+         "road": "Old English <i>fl&omacr;d</i>, a flood (Watkins 2011)",
+         "note": "In <i>flood</i> the letters o-o spell the vowel of <i>cup</i>, as they do in <i>blood</i>.",
+         "groups": [[("flood", ["flood"], "water that covers land that is dry at other times"), ("floods", ["flood", "-s"], "more than one flood"), ("flooded", ["flood", "-ed"], "covered with water"),
+                     ("flooding", ["flood", "-ing"], "covering with water"), ("floodlight", ["flood", "light"], "a lamp that covers a wide place with light"),
+                     ("floodgate", ["flood", "gate"], "a gate that holds water back")]]},
+        {"key": "float", "label": "float", "spells": ["float"], "head": "to rest on water",
+         "road": "Old English <i>flotian</i>, to float (Watkins 2011)",
+         "note": "<i>Afloat</i> has the old prefix <i>a-</i>, on. <i>Flotsam</i> and <i>flotilla</i> are from this branch too, by way of French and Old Norse (Watkins 2011); they have no word sum here.",
+         "groups": [[("float", ["float"], "to rest on water and not sink"), ("floats", ["float", "-s"], "rests on water"), ("floated", ["float", "-ed"], "rested on water"),
+                     ("floating", ["float", "-ing"], "resting on water"), ("afloat", ["a-", "float"], "resting on water; not sunk")],
+                    [("flotsam", None, "bits of a wrecked ship found on the water", "float"), ("flotilla", None, "a small group of ships", "float")]]},
+        {"key": "fleet", "label": "fleet", "spells": ["fleet"], "head": "ships together; quick",
+         "road": "Old English <i>fl&emacr;otan</i>, to float (Watkins 2011)",
+         "note": "A fleet of ships is a set of things that float. <i>Fleeting</i> means passing quickly.",
+         "groups": [[("fleet", ["fleet"], "a group of ships that sail together"), ("fleets", ["fleet", "-s"], "more than one fleet"), ("fleeting", ["fleet", "-ing"], "passing quickly")]]},
+        {"key": "fly", "label": "fly, flight", "spells": ["fly", "flight"], "head": "to move through the air",
+         "road": "Old English <i>fl&emacr;ogan</i>, to fly, and <i>flyht</i>, a flying, from a longer form of the root (Watkins 2011)",
+         "note": "<i>Fly</i> and <i>flight</i> are two bases here, since neither is built from the other with a part that English still uses. "
+                 "Watkins 2011 lists <i>flee</i>, <i>fledge</i> and <i>fowl</i> with them.",
+         "groups": [[("fly", ["fly"], "to move through the air"), ("flying", ["fly", "-ing"], "moving through the air")],
+                    [("flight", ["flight"], "a trip through the air"), ("flights", ["flight", "-s"], "more than one flight")],
+                    [("flee", None, "to run away", "fly"), ("fowl", None, "a bird, most often a farm bird", "fly")]]},
+        {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",
+         "road": "Latin <i>pluere</i>, to rain; Latin <i>pulm&omacr;</i> and Greek <i>pneum&omacr;n</i>, a lung, at first &lsquo;a floater&rsquo; (Watkins 2011)",
+         "note": "These have no word sum and no marks here. Watkins 2011 gives the old word for a lung as &lsquo;floater&rsquo;.",
+         "groups": [[("pluvial", None, "of rain", ""), ("pulmonary", None, "of the lungs", ""), ("pneumonia", None, "a sickness of the lungs", "")]]},
+    ], "parts": PARTS, "root_parts": ROOT_PARTS,
+    "students": ["flow", "flowing", "overflow", "flood", "float", "fleet", "fly", "flight"],
+    "s_lead": "These words come from an old root that means <i>to flow</i>.",
+    "s_pair": [("flow", "To move as water does.")],
+    "s_paras": ["<b>over + flow</b>: to flow over the edge.", "<b>flow + ing</b>: moving as water does.", "<b>flow + chart</b>: a drawing of steps and arrows."],
+    "uc": "made 22 December 2026 from Watkins 2011, <i>pleu-</i>, read through a fetched account of the online appendix. Dante has not yet read it.",
+    "label": "Root family: *pleu-", "desc": "A family of flowing: the root *pleu-, to flow, and flow, flood, float, fleet, fly and flight.",
+    "extra": [],
+}
+ROOTS = ROOTS + [PLEU]
+
 # 21 December 2026 (Dante: "*akw-&amacr;- water ... there are things like this throughout the site"): a family's label
 # is used in search results, breadcrumbs and card pages, some of which write it as plain text. So the label holds the
 # letters themselves (ā, ē), where it used to hold their HTML names.
