@@ -95,7 +95,7 @@ SCRIPT = """<script>(() => {
     const esc = x => String(x).replace(/[<&"]/g, ''), dot = ' \u00b7 ';
     // Find this word (1 December 2026, Dante: the links were there but too small to see): its steps, its spelling
     // lists, its family, flow, studies and collections, and its parts, each as a button in a labelled row.
-    const kind = l => l.g === 'list' ? 'Spelling' : /^Step /.test(l.t) ? 'On the path' : (l.g || /^(Word study|Root family|Base family|Collections)/.test(l.t)) ? 'Family and study' : 'Lists and cards';
+    const kind = l => l.g === 'list' ? 'Spelling' : /^Step /.test(l.t) ? 'On the path' : (l.g || /^(Word study|Word family|Root family|Base family|Collections)/.test(l.t)) ? 'Family and study' : 'Lists and cards';
     const rows = {}; (rec.where || []).forEach(l => { (rows[kind(l)] = rows[kind(l)] || []).push(`<a href="${up}${l.u}">${esc(l.t.replace(/^Spelling list: /, ''))}</a>`); });
     // the word's root (2 December 2026): Watkins 2011; the family page if the site has one, else the dictionary entry
     if ((rec.root || []).length) rows['Root (Watkins 2011)'] = rec.root.map(r => `<span class="rt">${esc(r.r)}, ${esc(r.m)}</span>` + (r.f ? `<a href="${up}${r.u}">The family page</a>` : `<a href="${r.u}" rel="noopener">${esc(rec.w)} in the dictionary</a>`));

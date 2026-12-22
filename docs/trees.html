@@ -12,7 +12,7 @@
 <script>try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <script>(() => { const r = document.documentElement; let v = null; try { v = new URLSearchParams(location.search).get('view'); if (v === 'board') v = 'student'; if (v === 'details') v = 'teacher'; } catch (e) {} try { if (v === 'student' || v === 'teacher') localStorage.setItem('view', v); else v = localStorage.getItem('view'); } catch (e) {} if (v === 'student') r.dataset.view = 'student'; try { if (localStorage.getItem('bv') === 'off') r.dataset.bv = 'off'; if (localStorage.getItem('ov') === 'on') r.dataset.ov = 'on'; } catch (e) {} })();</script>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="site.css?v=7bdb043f0f">
+<link rel="stylesheet" href="site.css?v=45c2b26a66">
 </head>
 <body>
 <div class="head-hold"><header class="site"><div class="wrap"><div class="masthead"><a class="brand" href="index.html"><span class="logo"><svg class="lifted" viewBox="33.0 59.6 104.8 100.5" width="56" height="54" aria-hidden="true"><g transform="translate(0 -7.0)"><line x1="40.1" y1="102.7" x2="72.4" y2="102.7" stroke="var(--ink)" stroke-width="4.93" stroke-linecap="round"/></g><g transform="translate(0 36.0)"><line x1="98.4" y1="30.7" x2="130.7" y2="30.7" stroke="var(--verb)" stroke-width="4.93" stroke-linecap="round"/></g><circle cx="56.3" cy="116.0" r="7.14" fill="var(--ink)"/><circle cx="114.6" cy="116.0" r="7.14" fill="var(--ink)"/><circle cx="114.6" cy="116.0" r="7.14" fill="var(--verb)"/><g transform="translate(0 14.5)"><path d="M50.1 132.8 Q85.4 144.4 120.8 132.8" fill="none" stroke="var(--modal)" stroke-width="4.59" stroke-linecap="round"/></g></svg></span><span class="name"><small>Legomorphic Notation</small><span class="nm">Sounds and Words, Assembled</span></span></a><div class="tools"><div class="search" data-up="" role="search" hidden><label class="sr" for="q">Search the site</label><input id="q" type="search" placeholder="Search words, steps, marks" autocomplete="off" spellcheck="false" aria-describedby="q-count"><span class="sr" id="q-count" aria-live="polite"></span><div class="results" hidden></div></div><a class="smap" href="sitemap.html">Site map</a><div class="view" role="group" aria-label="View" hidden><button type="button" data-v="teacher">Details</button><button type="button" data-v="student">Board</button></div><div class="theme" role="group" aria-label="Page colours" hidden><button type="button" data-pick="light">Bright</button><button type="button" data-pick="dark">Night</button></div><button type="button" class="ptr-btn" data-ptr aria-pressed="false" title="Pointer for the board (P)" hidden>Pointer</button><button class="menu" type="button" aria-expanded="false" aria-controls="doors" hidden>Menu</button></div></div><nav class="doors" id="doors" aria-label="Site"><details class="navg" name="navg" data-g="lessons"><summary>Lessons</summary><div class="ng-panel"><a class="" href="tools.html" data-ni="tools.html">Lesson matrix</a><a class="" href="progressions.html" data-ni="progressions.html">Steps</a><a class="" href="placement.html" data-ni="placement.html">Finding a starting step</a><a class="" href="guide.html" data-ni="guide.html">The tools</a></div></details><details class="navg" name="navg" data-g="sounds"><summary>Sounds and letters</summary><div class="ng-panel"><a class="" href="letters.html" data-ni="letters.html">The alphabet</a><a class="" href="vowels.html" data-ni="vowels.html">Vowels</a><a class="" href="contrasts.html" data-ni="contrasts.html">Consonant contrasts</a><a class="" href="teams.html" data-ni="teams.html">Letter teams</a><a class="" href="notations.html" data-ni="notations.html">The marks</a></div></details><details class="navg" name="navg" data-g="words"><summary>Words</summary><div class="ng-panel"><a class="" href="walk.html" data-ni="walk.html">Word walk</a><a class="t-only" href="lists/index.html" data-ni="lists/index.html">Spelling lists</a><a class="" href="explorations.html" data-ni="explorations.html">Collections</a><a class="" href="outliers.html" data-ni="outliers.html">Outliers</a></div></details><details class="navg" name="navg" data-g="parts" data-here><summary>Parts</summary><div class="ng-panel"><a class="" href="parts.html" data-ni="parts.html">Parts dictionary</a><a class="" href="parts.html#flows" data-ni="parts.html#flows">Word flows</a><a class="" href="derivations.html" data-ni="derivations.html">Word families</a><a class="" href="trees.html" data-ni="trees.html" aria-current="page">Word trees</a><a class="" href="elements.html" data-ni="elements.html">The elements</a></div></details><details class="navg" name="navg" data-g="sentences"><summary>Sentences</summary><div class="ng-panel"><a class="" href="constructions.html" data-ni="constructions.html">Constructions</a><a class="" href="sentence-drill.html" data-ni="sentence-drill.html">Sentence drill</a><a class="" href="beam.html" data-ni="beam.html">The beam</a><a class="" href="contractions.html" data-ni="contractions.html">Squeezed into oblivion</a></div></details><details class="navg" name="navg" data-g="shows"><summary>Presentations</summary><div class="ng-panel"><a class="" href="studies.html" data-ni="studies.html">Presentations</a><a class="t-only" href="presentations.html" data-ni="presentations.html">Teacher presentations</a><a class="t-only" href="tents.html" data-ni="tents.html">Morpheme cards</a><a class="t-only" href="cards.html" data-ni="cards.html">Word cards</a></div></details><details class="navg" name="navg" data-g="drills"><summary>Drills</summary><div class="ng-panel"><a class="" href="letter-drill.html" data-ni="letter-drill.html">Letter drill</a><a class="" href="word-drill.html" data-ni="word-drill.html">Word drill</a><a class="" href="spelling-drill.html" data-ni="spelling-drill.html">Spelling drill</a><a class="" href="tracker.html" data-ni="tracker.html">Tracker</a></div></details><details class="navg t-only" name="navg" data-g="teachers"><summary>For teachers</summary><div class="ng-panel"><a class="t-only" href="word-lists.html" data-ni="word-lists.html">Early Literacy Profile and Dolch</a><a class="t-only" href="ufli.html" data-ni="ufli.html">UFLI Foundations</a><a class="t-only" href="explanations.html" data-ni="explanations.html">Reasons and sources</a><a class="t-only" href="system.html" data-ni="system.html">How it fits together</a></div></details></nav><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="parts.html">Parts dictionary</a></li><li aria-current="page">Word trees</li></ol></nav></div></header></div><nav class="chap jump" aria-label="Where this page sits"><div class="wrap"><a class="cb" href="parts.html">&larr; Back to Parts dictionary</a><span class="cc"></span><span class="cn"></span></div></nav>
@@ -26,7 +26,7 @@
 <p class="sub t-only">Choose a family by its bases. The trees branch by spelling, so a word sits on the word that holds the most of its parts. The same tree is a view on each family page, beside the word sums and the word flows.</p>
 <nav class="tr-pick" aria-label="Families"><a href="#akwa" data-s="akwa">aqua <i>*akw-ā-</i></a><a href="#arg" data-s="arg">argue <i>*arg-</i></a><a href="#ar" data-s="ar">art, arm, harmon <i>*ar-</i></a><a href="#aug" data-s="aug">author, aug, eke <i>*aug-</i></a><a href="#bheu" data-s="bheu">be, build, fut&hellip; <i>*bheu-</i></a><a href="#ked" data-s="ked">cede, ceed, cess <i>*ked-</i></a><a href="#kent" data-s="kent">centre <i>*kent-</i></a><a href="#kleu" data-s="kleu">clude, clus, close <i>*kleu-</i></a><a href="#code" data-s="code">code <i>code</i></a><a href="#krei" data-s="krei">cret, cern <i>*krei-</i></a><a href="#dei" data-s="dei">di, journ, div&hellip; <i>*dei-</i></a><a href="#dhe" data-s="dhe">do, deed, fact&hellip; <i>*dhē-</i></a><a href="#deuk" data-s="deuk">duce, duct, duc&hellip; <i>*deuk-</i></a><a href="#ak" data-s="ak">edge, acid <i>*ak-</i></a><a href="#bha" data-s="bha">fame, fate, fant&hellip; <i>*bhā-</i></a><a href="#bher" data-s="bher">fer, fert, bear&hellip; <i>*bher-</i></a><a href="#form" data-s="form">form <i>form</i></a><a href="#ghel" data-s="ghel">gold, yellow, glass&hellip; <i>*ghel-</i></a><a href="#gwere" data-s="gwere">grav <i>*gʷerə-</i></a><a href="#ger" data-s="ger">greg <i>*ger-</i></a><a href="#hap" data-s="hap">hap <i>hap</i></a><a href="#ker" data-s="ker">hearth, carbon <i>*ker-</i></a><a href="#ghend" data-s="ghend">hend, hens, prise&hellip; <i>*ghend-</i></a><a href="#hope" data-s="hope">hope <i>hope</i></a><a href="#human" data-s="human">hum <i>hum</i></a><a href="#ei" data-s="ei">it <i>*ei-</i></a><a href="#gno" data-s="gno">know, couth, cogn&hellip; <i>*gno-</i></a><a href="#leg" data-s="leg">leg, lect, lig&hellip; <i>*leg-</i></a><a href="#leubh" data-s="leubh">lieve, love <i>*leubh-</i></a><a href="#leuk" data-s="leuk">lustr, lumin, luc&hellip; <i>*leuk-</i></a><a href="#manu" data-s="manu">man <i>*man-</i></a><a href="#magh" data-s="magh">may, might, main&hellip; <i>*magh-</i></a><a href="#men" data-s="men">mind, ment, monit&hellip; <i>*men-</i></a><a href="#med" data-s="med">mod, mod, after com-, med <i>*med-</i></a><a href="#gene" data-s="gene">nat, gener, kin <i>*gena-</i></a><a href="#newo" data-s="newo">new, nov <i>*newo-</i></a><a href="#ne" data-s="ne">no, neg, ny&hellip; <i>*ne</i></a><a href="#oino" data-s="oino">one, any <i>*oi-no-</i></a><a href="#pera" data-s="pera">pare, parent <i>*pera-</i></a><a href="#per" data-s="per">peri, pert, peril&hellip; <i>*per-</i></a><a href="#plat" data-s="plat">place, plate <i>*plat-</i></a><a href="#plek" data-s="plek">plic, ply, ploy&hellip; <i>*plek-</i></a><a href="#port" data-s="port">port, port: harbour, gate, fare <i>*per-</i></a><a href="#rep" data-s="rep">rept, rap, rapt <i>*rep-</i></a><a href="#repc" data-s="repc">reptile <i>*rep-</i></a><a href="#reg" data-s="reg">right, rect, rule&hellip; <i>*reg-</i></a><a href="#skei" data-s="skei">sci, scind, ski <i>*skei-</i></a><a href="#skribh" data-s="skribh">scribe, script <i>*skribh-</i></a><a href="#sker" data-s="sker">share, sharp, short&hellip; <i>*sker-</i></a><a href="#sign" data-s="sign">sign, g silent, sign, g said, seal <i>sign</i></a><a href="#sem" data-s="sem">simil, simul, semble&hellip; <i>*sem-</i></a><a href="#spek" data-s="spek">spec, spect, spic&hellip; <i>*spek-</i></a><a href="#sta" data-s="sta">stand, stead, stat&hellip; <i>*sta-</i></a><a href="#ster" data-s="ster">strue, struct, stroy <i>*ster-</i></a><a href="#sawel" data-s="sawel">sun, south, sol <i>*sāwel-</i></a><a href="#steg" data-s="steg">tect <i>*(s)teg-</i></a><a href="#tong" data-s="tong">think, thought, thank <i>*tong-</i></a><a href="#weid" data-s="weid">vide, vise, view&hellip; <i>*weid-</i></a><a href="#wel" data-s="wel">volve, volute <i>*wel-</i></a><a href="#wed" data-s="wed">water, wet, wash&hellip; <i>*wed-</i></a><a href="#werg" data-s="werg">work, wright, organ <i>*werg-</i></a></nav>
 <section class="tr-one" id="akwa" data-s="akwa" hidden aria-labelledby="h-akwa">
-<h2 id="h-akwa">*akw-ā- <span class="sub">water</span></h2>
+<h2 id="h-akwa">Water: aqua, aqu <span class="sub">from *akw-ā-</span></h2>
 <p class="sub"><a href="roots/akwa.html">The family page</a>: its word sums, word flows, sources and history. 9 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The root is at the bottom, with a branch up to its base, <b>aqua</b>. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb. Tap a word for its word sum.</p>
@@ -39,7 +39,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="arg" data-s="arg" hidden aria-labelledby="h-arg">
-<h2 id="h-arg">*arg- <span class="sub">to shine; white; silver</span></h2>
+<h2 id="h-arg">Shine, white: argue <span class="sub">from *arg-</span></h2>
 <p class="sub"><a href="roots/arg.html">The family page</a>: its word sums, word flows, sources and history. 1 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The root is at the bottom, with a branch up to its base, <b>argue</b>. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb. Tap a word for its word sum.</p>
@@ -52,7 +52,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="ar" data-s="ar" hidden aria-labelledby="h-ar">
-<h2 id="h-ar">*ar- <span class="sub">to fit together</span></h2>
+<h2 id="h-ar">Fit together: art, arm, harmon <span class="sub">from *ar-</span></h2>
 <p class="sub"><a href="roots/ar.html">The family page</a>: its word sums, word flows, sources and history. 13 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The root is at the bottom, with a branch to each of its bases, <b>art</b>, <b>arm</b> and <b>harmon</b>. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb on every base. Tap a word for its word sum.</p>
@@ -65,7 +65,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="aug" data-s="aug" hidden aria-labelledby="h-aug">
-<h2 id="h-aug">*aug- <span class="sub">to increase</span></h2>
+<h2 id="h-aug">Increase: author, aug, auct <span class="sub">from *aug-</span></h2>
 <p class="sub"><a href="roots/aug.html">The family page</a>: its word sums, word flows, sources and history. 13 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The root is at the bottom, with a branch to each of its bases, <b>author</b>, <b>aug</b> and <b>eke</b>. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb on every base. Tap a word for its word sum.</p>
@@ -78,7 +78,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="bheu" data-s="bheu" hidden aria-labelledby="h-bheu">
-<h2 id="h-bheu">*bheu- <span class="sub">to be, to grow</span></h2>
+<h2 id="h-bheu">Be, grow: be, build, phys <span class="sub">from *bheu-</span></h2>
 <p class="sub"><a href="roots/bheu.html">The family page</a>: its word sums, word flows, sources and history. 10 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The root is at the bottom, with a branch to each of its bases, <b>be</b>, <b>build</b>, <b>fut</b> and <b>phys</b>. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb on every base. Tap a word for its word sum.</p>
@@ -91,7 +91,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="ked" data-s="ked" hidden aria-labelledby="h-ked">
-<h2 id="h-ked">*ked- <span class="sub">to go, to yield</span></h2>
+<h2 id="h-ked">Go, yield: cede, ceed, cess <span class="sub">from *ked-</span></h2>
 <p class="sub"><a href="roots/ked.html">The family page</a>: its word sums, word flows, sources and history. 13 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The root is at the bottom, with a branch to each of its bases, <b>cede</b>, <b>ceed</b> and <b>cess</b>. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb on every base. Tap a word for its word sum.</p>
@@ -104,7 +104,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="kent" data-s="kent" hidden aria-labelledby="h-kent">
-<h2 id="h-kent">*kent- <span class="sub">to prick</span></h2>
+<h2 id="h-kent">Prick: centre, center, centr <span class="sub">from *kent-</span></h2>
 <p class="sub"><a href="roots/kent.html">The family page</a>: its word sums, word flows, sources and history. 10 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The root is at the bottom, with a branch up to its base, <b>centre</b>. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb. Tap a word for its word sum.</p>
@@ -117,7 +117,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="kleu" data-s="kleu" hidden aria-labelledby="h-kleu">
-<h2 id="h-kleu">*kleu- <span class="sub">a hook, a peg</span></h2>
+<h2 id="h-kleu">Hook, peg: clude, clus, close <span class="sub">from *kleu-</span></h2>
 <p class="sub"><a href="roots/kleu.html">The family page</a>: its word sums, word flows, sources and history. 17 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The root is at the bottom, with a branch to each of its bases, <b>clude</b>, <b>clus</b> and <b>close</b>. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb on every base. Tap a word for its word sum.</p>
@@ -130,7 +130,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="code" data-s="code" hidden aria-labelledby="h-code">
-<h2 id="h-code">code <span class="sub">a set of laws; a set of signs</span></h2>
+<h2 id="h-code">Laws, signs: code <span class="sub">from code</span></h2>
 <p class="sub"><a href="roots/code.html">The family page</a>: its word sums, word flows, sources and history. 17 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The base is at the bottom. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb. Tap a word for its word sum.</p>
@@ -143,7 +143,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="krei" data-s="krei" hidden aria-labelledby="h-krei">
-<h2 id="h-krei">*krei- <span class="sub">to sieve, to tell apart</span></h2>
+<h2 id="h-krei">Sieve, tell apart: cret, cern <span class="sub">from *krei-</span></h2>
 <p class="sub"><a href="roots/krei.html">The family page</a>: its word sums, word flows, sources and history. 7 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The root is at the bottom, with a branch to each of its bases, <b>cret</b> and <b>cern</b>. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb on every base. Tap a word for its word sum.</p>
@@ -156,7 +156,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="dei" data-s="dei" hidden aria-labelledby="h-dei">
-<h2 id="h-dei">*dei- <span class="sub">to shine</span></h2>
+<h2 id="h-dei">Shine: di, journ, div <span class="sub">from *dei-</span></h2>
 <p class="sub"><a href="roots/dei.html">The family page</a>: its word sums, word flows, sources and history. 9 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The root is at the bottom, with a branch to each of its bases, <b>di</b>, <b>journ</b>, <b>div</b> and <b>dei</b>. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb on every base. Tap a word for its word sum.</p>
@@ -169,7 +169,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="dhe" data-s="dhe" hidden aria-labelledby="h-dhe">
-<h2 id="h-dhe">*dhē- <span class="sub">to set, to put</span></h2>
+<h2 id="h-dhe">Set, put: do, fact, fic <span class="sub">from *dhē-</span></h2>
 <p class="sub"><a href="roots/dhe.html">The family page</a>: its word sums, word flows, sources and history. 40 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The root is at the bottom, with a branch to each of its 8 bases. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb on every base. Tap a word for its word sum.</p>
@@ -182,7 +182,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="deuk" data-s="deuk" hidden aria-labelledby="h-deuk">
-<h2 id="h-deuk">*deuk- <span class="sub">to lead, to pull</span></h2>
+<h2 id="h-deuk">Lead: duce, duct <span class="sub">from *deuk-</span></h2>
 <p class="sub"><a href="roots/deuk.html">The family page</a>: its word sums, word flows, sources and history. 43 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The root is at the bottom, with a branch to each of its bases, <b>duce</b>, <b>duct</b>, <b>duc</b> and <b>duke, duch…</b>. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb on every base. Tap a word for its word sum.</p>
@@ -195,7 +195,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="ak" data-s="ak" hidden aria-labelledby="h-ak">
-<h2 id="h-ak">*ak- <span class="sub">sharp</span></h2>
+<h2 id="h-ak">Sharp: edge, acid, acu <span class="sub">from *ak-</span></h2>
 <p class="sub"><a href="roots/ak.html">The family page</a>: its word sums, word flows, sources and history. 4 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The root is at the bottom, with a branch to each of its bases, <b>edge</b> and <b>acid</b>. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb on every base. Tap a word for its word sum.</p>
@@ -208,7 +208,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="bha" data-s="bha" hidden aria-labelledby="h-bha">
-<h2 id="h-bha">*bhā- <span class="sub">to speak</span></h2>
+<h2 id="h-bha">Speak: fame, fab, phon <span class="sub">from *bhā-</span></h2>
 <p class="sub"><a href="roots/bha.html">The family page</a>: its word sums, word flows, sources and history. 14 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The root is at the bottom, with a branch to each of its 5 bases. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb on every base. Tap a word for its word sum.</p>
@@ -221,7 +221,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="bher" data-s="bher" hidden aria-labelledby="h-bher">
-<h2 id="h-bher">*bher- <span class="sub">to carry</span></h2>
+<h2 id="h-bher">Carry: fer, bear, phor <span class="sub">from *bher-</span></h2>
 <p class="sub"><a href="roots/bher.html">The family page</a>: its word sums, word flows, sources and history. 30 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The root is at the bottom, with a branch to each of its 5 bases. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb on every base. Tap a word for its word sum.</p>
@@ -234,7 +234,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="form" data-s="form" hidden aria-labelledby="h-form">
-<h2 id="h-form">form <span class="sub">a shape</span></h2>
+<h2 id="h-form">Shape: form <span class="sub">from form</span></h2>
 <p class="sub"><a href="roots/form.html">The family page</a>: its word sums, word flows, sources and history. 31 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The base is at the bottom. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb. Tap a word for its word sum.</p>
@@ -247,7 +247,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="ghel" data-s="ghel" hidden aria-labelledby="h-ghel">
-<h2 id="h-ghel">*ghel- <span class="sub">to shine</span></h2>
+<h2 id="h-ghel">Shine: gold, yellow, glass <span class="sub">from *ghel-</span></h2>
 <p class="sub"><a href="roots/ghel.html">The family page</a>: its word sums, word flows, sources and history. 8 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The root is at the bottom, with a branch to each of its bases, <b>gold</b>, <b>yellow</b>, <b>glass</b> and <b>chlor</b>. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb on every base. Tap a word for its word sum.</p>
@@ -260,7 +260,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="gwere" data-s="gwere" hidden aria-labelledby="h-gwere">
-<h2 id="h-gwere">*gʷerə- <span class="sub">heavy</span></h2>
+<h2 id="h-gwere">Heavy: grav <span class="sub">from *gʷerə-</span></h2>
 <p class="sub"><a href="roots/gwere.html">The family page</a>: its word sums, word flows, sources and history. 2 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The root is at the bottom, with a branch up to its base, <b>grav</b>. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb. Tap a word for its word sum.</p>
@@ -273,7 +273,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="ger" data-s="ger" hidden aria-labelledby="h-ger">
-<h2 id="h-ger">*ger- <span class="sub">to gather</span></h2>
+<h2 id="h-ger">Gather: greg <span class="sub">from *ger-</span></h2>
 <p class="sub"><a href="roots/ger.html">The family page</a>: its word sums, word flows, sources and history. 8 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The root is at the bottom, with a branch up to its base, <b>greg</b>. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb. Tap a word for its word sum.</p>
@@ -286,7 +286,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="hap" data-s="hap" hidden aria-labelledby="h-hap">
-<h2 id="h-hap">hap <span class="sub">chance, luck</span></h2>
+<h2 id="h-hap">Luck: hap <span class="sub">from hap</span></h2>
 <p class="sub"><a href="roots/hap.html">The family page</a>: its word sums, word flows, sources and history. 12 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The base is at the bottom. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb. Tap a word for its word sum.</p>
@@ -299,7 +299,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="ker" data-s="ker" hidden aria-labelledby="h-ker">
-<h2 id="h-ker">*ker- <span class="sub">heat; fire</span></h2>
+<h2 id="h-ker">Heat, fire: hearth, carbon <span class="sub">from *ker-</span></h2>
 <p class="sub"><a href="roots/ker.html">The family page</a>: its word sums, word flows, sources and history. 4 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The root is at the bottom, with a branch to each of its bases, <b>hearth</b> and <b>carbon</b>. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb on every base. Tap a word for its word sum.</p>
@@ -312,7 +312,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="ghend" data-s="ghend" hidden aria-labelledby="h-ghend">
-<h2 id="h-ghend">*ghend- <span class="sub">to seize, to take</span></h2>
+<h2 id="h-ghend">Seize, take: hend, prise, get <span class="sub">from *ghend-</span></h2>
 <p class="sub"><a href="roots/ghend.html">The family page</a>: its word sums, word flows, sources and history. 33 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The root is at the bottom, with a branch to each of its 6 bases. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb on every base. Tap a word for its word sum.</p>
@@ -325,7 +325,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="hope" data-s="hope" hidden aria-labelledby="h-hope">
-<h2 id="h-hope">hope <span class="sub">to trust, to wish</span></h2>
+<h2 id="h-hope">Trust, wish: hope <span class="sub">from hope</span></h2>
 <p class="sub"><a href="roots/hope.html">The family page</a>: its word sums, word flows, sources and history. 10 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The base is at the bottom. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb. Tap a word for its word sum.</p>
@@ -338,7 +338,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="human" data-s="human" hidden aria-labelledby="h-human">
-<h2 id="h-human">hum <span class="sub">a person</span></h2>
+<h2 id="h-human">Person: hum <span class="sub">from hum</span></h2>
 <p class="sub"><a href="roots/human.html">The family page</a>: its word sums, word flows, sources and history. 10 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The base is at the bottom. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb. Tap a word for its word sum.</p>
@@ -351,7 +351,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="ei" data-s="ei" hidden aria-labelledby="h-ei">
-<h2 id="h-ei">*ei- <span class="sub">to go</span></h2>
+<h2 id="h-ei">Go: it <span class="sub">from *ei-</span></h2>
 <p class="sub"><a href="roots/ei.html">The family page</a>: its word sums, word flows, sources and history. 9 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The root is at the bottom, with a branch up to its base, <b>it</b>. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb. Tap a word for its word sum.</p>
@@ -364,7 +364,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="gno" data-s="gno" hidden aria-labelledby="h-gno">
-<h2 id="h-gno">*gno- <span class="sub">to know</span></h2>
+<h2 id="h-gno">Know: know, cogn, not <span class="sub">from *gno-</span></h2>
 <p class="sub"><a href="roots/gno.html">The family page</a>: its word sums, word flows, sources and history. 31 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The root is at the bottom, with a branch to each of its 11 bases. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb on every base. Tap a word for its word sum.</p>
@@ -377,7 +377,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="leg" data-s="leg" hidden aria-labelledby="h-leg">
-<h2 id="h-leg">*leg- <span class="sub">to gather, to collect</span></h2>
+<h2 id="h-leg">Gather: leg, lect, lig <span class="sub">from *leg-</span></h2>
 <p class="sub"><a href="roots/leg.html">The family page</a>: its word sums, word flows, sources and history. 56 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The root is at the bottom, with a branch to each of its 7 bases. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb on every base. Tap a word for its word sum.</p>
@@ -390,7 +390,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="leubh" data-s="leubh" hidden aria-labelledby="h-leubh">
-<h2 id="h-leubh">*leubh- <span class="sub">to care, to love</span></h2>
+<h2 id="h-leubh">Care, love: love, lieve <span class="sub">from *leubh-</span></h2>
 <p class="sub"><a href="roots/leubh.html">The family page</a>: its word sums, word flows, sources and history. 17 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The root is at the bottom, with a branch to each of its bases, <b>lieve</b> and <b>love</b>. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb on every base. Tap a word for its word sum.</p>
@@ -403,7 +403,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="leuk" data-s="leuk" hidden aria-labelledby="h-leuk">
-<h2 id="h-leuk">*leuk- <span class="sub">light, brightness</span></h2>
+<h2 id="h-leuk">Light: light, lumin, luc <span class="sub">from *leuk-</span></h2>
 <p class="sub"><a href="roots/leuk.html">The family page</a>: its word sums, word flows, sources and history. 18 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The root is at the bottom, with a branch to each of its 6 bases. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb on every base. Tap a word for its word sum.</p>
@@ -416,7 +416,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="manu" data-s="manu" hidden aria-labelledby="h-manu">
-<h2 id="h-manu">*man- <span class="sub">a person</span></h2>
+<h2 id="h-manu">Person: man <span class="sub">from *man-</span></h2>
 <p class="sub"><a href="roots/manu.html">The family page</a>: its word sums, word flows, sources and history. 3 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The root is at the bottom, with a branch up to its base, <b>man</b>. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb. Tap a word for its word sum.</p>
@@ -429,7 +429,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="magh" data-s="magh" hidden aria-labelledby="h-magh">
-<h2 id="h-magh">*magh- <span class="sub">to be able, to have power</span></h2>
+<h2 id="h-magh">Be able: may, might, mag <span class="sub">from *magh-</span></h2>
 <p class="sub"><a href="roots/magh.html">The family page</a>: its word sums, word flows, sources and history. 12 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The root is at the bottom, with a branch to each of its 5 bases. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb on every base. Tap a word for its word sum.</p>
@@ -442,7 +442,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="men" data-s="men" hidden aria-labelledby="h-men">
-<h2 id="h-men">*men- <span class="sub">to think</span></h2>
+<h2 id="h-men">Think: mind, ment <span class="sub">from *men-</span></h2>
 <p class="sub"><a href="roots/men.html">The family page</a>: its word sums, word flows, sources and history. 18 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The root is at the bottom, with a branch to each of its bases, <b>mind</b>, <b>ment</b>, <b>monit</b> and <b>mus</b>. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb on every base. Tap a word for its word sum.</p>
@@ -455,7 +455,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="med" data-s="med" hidden aria-labelledby="h-med">
-<h2 id="h-med">*med- <span class="sub">to take the right measure</span></h2>
+<h2 id="h-med">Measure: mod, med <span class="sub">from *med-</span></h2>
 <p class="sub"><a href="roots/med.html">The family page</a>: its word sums, word flows, sources and history. 10 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The root is at the bottom, with a branch to each of its bases, <b>mod</b>, <b>mod, after com-</b> and <b>med</b>. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb on every base. Tap a word for its word sum.</p>
@@ -468,7 +468,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="gene" data-s="gene" hidden aria-labelledby="h-gene">
-<h2 id="h-gene">*gena- <span class="sub">to give birth</span></h2>
+<h2 id="h-gene">Give birth: gen, nat, kin <span class="sub">from *gena-</span></h2>
 <p class="sub"><a href="roots/gene.html">The family page</a>: its word sums, word flows, sources and history. 29 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The root is at the bottom, with a branch to each of its bases, <b>nat</b>, <b>gener</b> and <b>kin</b>. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb on every base. Tap a word for its word sum.</p>
@@ -481,7 +481,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="newo" data-s="newo" hidden aria-labelledby="h-newo">
-<h2 id="h-newo">*newo- <span class="sub">new</span></h2>
+<h2 id="h-newo">New: new, nov <span class="sub">from *newo-</span></h2>
 <p class="sub"><a href="roots/newo.html">The family page</a>: its word sums, word flows, sources and history. 8 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The root is at the bottom, with a branch to each of its bases, <b>new</b> and <b>nov</b>. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb on every base. Tap a word for its word sum.</p>
@@ -494,7 +494,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="ne" data-s="ne" hidden aria-labelledby="h-ne">
-<h2 id="h-ne">*ne <span class="sub">not</span></h2>
+<h2 id="h-ne">Not: no, un, non <span class="sub">from *ne</span></h2>
 <p class="sub"><a href="roots/ne.html">The family page</a>: its word sums, word flows, sources and history. 16 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The root is at the bottom, with a branch to each of its 5 bases. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb on every base. Tap a word for its word sum.</p>
@@ -507,7 +507,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="oino" data-s="oino" hidden aria-labelledby="h-oino">
-<h2 id="h-oino">*oi-no- <span class="sub">one</span></h2>
+<h2 id="h-oino">One: one, an, uni <span class="sub">from *oi-no-</span></h2>
 <p class="sub"><a href="roots/oino.html">The family page</a>: its word sums, word flows, sources and history. 8 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The root is at the bottom, with a branch to each of its bases, <b>one</b> and <b>any</b>. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb on every base. Tap a word for its word sum.</p>
@@ -520,7 +520,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="pera" data-s="pera" hidden aria-labelledby="h-pera">
-<h2 id="h-pera">*pera- <span class="sub">to produce, to get</span></h2>
+<h2 id="h-pera">Produce, get: pare, par, parent <span class="sub">from *pera-</span></h2>
 <p class="sub"><a href="roots/pera.html">The family page</a>: its word sums, word flows, sources and history. 11 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The root is at the bottom, with a branch to each of its bases, <b>pare</b> and <b>parent</b>. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb on every base. Tap a word for its word sum.</p>
@@ -533,7 +533,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="per" data-s="per" hidden aria-labelledby="h-per">
-<h2 id="h-per">*per- <span class="sub">to try, to risk</span></h2>
+<h2 id="h-per">Try, risk: peri, pert, peril <span class="sub">from *per-</span></h2>
 <p class="sub"><a href="roots/per.html">The family page</a>: its word sums, word flows, sources and history. 11 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The root is at the bottom, with a branch to each of its 5 bases. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb on every base. Tap a word for its word sum.</p>
@@ -546,7 +546,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="plat" data-s="plat" hidden aria-labelledby="h-plat">
-<h2 id="h-plat">*plat- <span class="sub">to spread</span></h2>
+<h2 id="h-plat">Spread: place, plate, plat <span class="sub">from *plat-</span></h2>
 <p class="sub"><a href="roots/plat.html">The family page</a>: its word sums, word flows, sources and history. 13 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The root is at the bottom, with a branch to each of its bases, <b>place</b> and <b>plate</b>. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb on every base. Tap a word for its word sum.</p>
@@ -559,7 +559,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="plek" data-s="plek" hidden aria-labelledby="h-plek">
-<h2 id="h-plek">*plek- <span class="sub">to plait</span></h2>
+<h2 id="h-plek">Plait: ply, plic, plex <span class="sub">from *plek-</span></h2>
 <p class="sub"><a href="roots/plek.html">The family page</a>: its word sums, word flows, sources and history. 23 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The root is at the bottom, with a branch to each of its bases, <b>plic</b>, <b>ply</b>, <b>ploy</b> and <b>plex</b>. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb on every base. Tap a word for its word sum.</p>
@@ -572,7 +572,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="port" data-s="port" hidden aria-labelledby="h-port">
-<h2 id="h-port">*per- <span class="sub">to lead, to pass over</span></h2>
+<h2 id="h-port">Lead, pass over: port, fare <span class="sub">from *per-</span></h2>
 <p class="sub"><a href="roots/port.html">The family page</a>: its word sums, word flows, sources and history. 18 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The root is at the bottom, with a branch to each of its bases, <b>port</b>, <b>port: harbour, gate</b> and <b>fare</b>. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb on every base. Tap a word for its word sum.</p>
@@ -585,7 +585,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="rep" data-s="rep" hidden aria-labelledby="h-rep">
-<h2 id="h-rep">*rep- <span class="sub">to snatch</span></h2>
+<h2 id="h-rep">Snatch: rap, rapt <span class="sub">from *rep-</span></h2>
 <p class="sub"><a href="roots/rep.html">The family page</a>: its word sums, word flows, sources and history. 5 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The root is at the bottom, with a branch to each of its bases, <b>rept</b>, <b>rap</b> and <b>rapt</b>. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb on every base. Tap a word for its word sum.</p>
@@ -598,7 +598,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="repc" data-s="repc" hidden aria-labelledby="h-repc">
-<h2 id="h-repc">*rep- <span class="sub">to creep</span></h2>
+<h2 id="h-repc">Creep: reptil <span class="sub">from *rep-</span></h2>
 <p class="sub"><a href="roots/repc.html">The family page</a>: its word sums, word flows, sources and history. 2 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The root is at the bottom, with a branch up to its base, <b>reptile</b>. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb. Tap a word for its word sum.</p>
@@ -611,7 +611,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="reg" data-s="reg" hidden aria-labelledby="h-reg">
-<h2 id="h-reg">*reg- <span class="sub">to move in a straight line; to rule</span></h2>
+<h2 id="h-reg">Straight line, rule: right, rect, reg <span class="sub">from *reg-</span></h2>
 <p class="sub"><a href="roots/reg.html">The family page</a>: its word sums, word flows, sources and history. 25 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The root is at the bottom, with a branch to each of its bases, <b>right</b>, <b>rect</b>, <b>rule</b> and <b>rich</b>. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb on every base. Tap a word for its word sum.</p>
@@ -624,7 +624,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="skei" data-s="skei" hidden aria-labelledby="h-skei">
-<h2 id="h-skei">*skei- <span class="sub">to cut, to split</span></h2>
+<h2 id="h-skei">Cut, split: sci, shed <span class="sub">from *skei-</span></h2>
 <p class="sub"><a href="roots/skei.html">The family page</a>: its word sums, word flows, sources and history. 12 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The root is at the bottom, with a branch to each of its bases, <b>sci</b>, <b>scind</b> and <b>ski</b>. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb on every base. Tap a word for its word sum.</p>
@@ -637,7 +637,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="skribh" data-s="skribh" hidden aria-labelledby="h-skribh">
-<h2 id="h-skribh">*skribh- <span class="sub">to cut, to separate, to sift</span></h2>
+<h2 id="h-skribh">Cut: scribe, script <span class="sub">from *skribh-</span></h2>
 <p class="sub"><a href="roots/skribh.html">The family page</a>: its word sums, word flows, sources and history. 37 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The root is at the bottom, with a branch to each of its bases, <b>scribe</b> and <b>script</b>. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb on every base. Tap a word for its word sum.</p>
@@ -650,7 +650,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. The two bases are two forms of one Latin verb: <i>scr&imacr;bere</i>, to write (Watkins 2011), and its past form <i>scr&imacr;ptus</i>, written (Allen and Greenough, &sect;15.6). There is no <i>descript</i>, so <i>description</i> grows from <i>script</i> with de- and -ion.</p>
 </div>
 </section><section class="tr-one" id="sker" data-s="sker" hidden aria-labelledby="h-sker">
-<h2 id="h-sker">*sker- <span class="sub">to cut</span></h2>
+<h2 id="h-sker">Cut: share, sharp, short <span class="sub">from *sker-</span></h2>
 <p class="sub"><a href="roots/sker.html">The family page</a>: its word sums, word flows, sources and history. 16 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The root is at the bottom, with a branch to each of its bases, <b>share</b>, <b>sharp</b>, <b>short</b> and <b>score</b>. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb on every base. Tap a word for its word sum.</p>
@@ -663,7 +663,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="sign" data-s="sign" hidden aria-labelledby="h-sign">
-<h2 id="h-sign">sign <span class="sub">a mark</span></h2>
+<h2 id="h-sign">Mark: sign <span class="sub">from sign</span></h2>
 <p class="sub"><a href="roots/sign.html">The family page</a>: its word sums, word flows, sources and history. 19 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The root is at the bottom, with a branch to each of its bases, <b>sign, g silent</b>, <b>sign, g said</b> and <b>seal</b>. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb on every base. Tap a word for its word sum.</p>
@@ -676,7 +676,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="sem" data-s="sem" hidden aria-labelledby="h-sem">
-<h2 id="h-sem">*sem- <span class="sub">one; as one, together</span></h2>
+<h2 id="h-sem">One, same: sim, same, some <span class="sub">from *sem-</span></h2>
 <p class="sub"><a href="roots/sem.html">The family page</a>: its word sums, word flows, sources and history. 16 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The root is at the bottom, with a branch to each of its 5 bases. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb on every base. Tap a word for its word sum.</p>
@@ -689,7 +689,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="spek" data-s="spek" hidden aria-labelledby="h-spek">
-<h2 id="h-spek">*spek- <span class="sub">to look, to observe</span></h2>
+<h2 id="h-spek">Look, observe: spec, spect, scope <span class="sub">from *spek-</span></h2>
 <p class="sub"><a href="roots/spek.html">The family page</a>: its word sums, word flows, sources and history. 40 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The root is at the bottom, with a branch to each of its 6 bases. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb on every base. Tap a word for its word sum.</p>
@@ -702,7 +702,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="sta" data-s="sta" hidden aria-labelledby="h-sta">
-<h2 id="h-sta">*sta- <span class="sub">to stand</span></h2>
+<h2 id="h-sta">Stand: stand, stat, sist <span class="sub">from *sta-</span></h2>
 <p class="sub"><a href="roots/sta.html">The family page</a>: its word sums, word flows, sources and history. 38 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The root is at the bottom, with a branch to each of its 6 bases. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb on every base. Tap a word for its word sum.</p>
@@ -715,7 +715,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="ster" data-s="ster" hidden aria-labelledby="h-ster">
-<h2 id="h-ster">*ster- <span class="sub">to spread</span></h2>
+<h2 id="h-ster">Spread: struct, stroy <span class="sub">from *ster-</span></h2>
 <p class="sub"><a href="roots/ster.html">The family page</a>: its word sums, word flows, sources and history. 39 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The root is at the bottom, with a branch to each of its bases, <b>strue</b>, <b>struct</b> and <b>stroy</b>. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb on every base. Tap a word for its word sum.</p>
@@ -728,7 +728,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. The two Latin bases are two forms of one verb: <i>struere</i>, to build, and its past form <i>structus</i>, built (Merriam-Webster, <i>structure</i>). <i>destroy</i> came through French as a third spelling.</p>
 </div>
 </section><section class="tr-one" id="sawel" data-s="sawel" hidden aria-labelledby="h-sawel">
-<h2 id="h-sawel">*sāwel- <span class="sub">the sun</span></h2>
+<h2 id="h-sawel">Sun: sun, sol <span class="sub">from *sāwel-</span></h2>
 <p class="sub"><a href="roots/sawel.html">The family page</a>: its word sums, word flows, sources and history. 5 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The root is at the bottom, with a branch to each of its bases, <b>sun</b>, <b>south</b> and <b>sol</b>. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb on every base. Tap a word for its word sum.</p>
@@ -741,7 +741,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="steg" data-s="steg" hidden aria-labelledby="h-steg">
-<h2 id="h-steg">*(s)teg- <span class="sub">to cover</span></h2>
+<h2 id="h-steg">Cover: tect, deck, thatch <span class="sub">from *(s)teg-</span></h2>
 <p class="sub"><a href="roots/steg.html">The family page</a>: its word sums, word flows, sources and history. 18 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The root is at the bottom, with a branch up to its base, <b>tect</b>. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb. Tap a word for its word sum.</p>
@@ -754,7 +754,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="tong" data-s="tong" hidden aria-labelledby="h-tong">
-<h2 id="h-tong">*tong- <span class="sub">to think, to feel</span></h2>
+<h2 id="h-tong">Think, feel: think, thought, thank <span class="sub">from *tong-</span></h2>
 <p class="sub"><a href="roots/tong.html">The family page</a>: its word sums, word flows, sources and history. 11 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The root is at the bottom, with a branch to each of its bases, <b>think</b>, <b>thought</b> and <b>thank</b>. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb on every base. Tap a word for its word sum.</p>
@@ -767,7 +767,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="weid" data-s="weid" hidden aria-labelledby="h-weid">
-<h2 id="h-weid">*weid- <span class="sub">to see</span></h2>
+<h2 id="h-weid">See: vis, vid, wit <span class="sub">from *weid-</span></h2>
 <p class="sub"><a href="roots/weid.html">The family page</a>: its word sums, word flows, sources and history. 39 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The root is at the bottom, with a branch to each of its 7 bases. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb on every base. Tap a word for its word sum.</p>
@@ -780,7 +780,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. Latin <i>vid&emacr;re</i>, to see, has the past form <i>v&imacr;sus</i>, seen (Pokorny, p. 1125): vide and vis. The other bases came by other roads: view through French, wit and wise from Old English, idea and histor from Greek.</p>
 </div>
 </section><section class="tr-one" id="wel" data-s="wel" hidden aria-labelledby="h-wel">
-<h2 id="h-wel">*wel- <span class="sub">to turn, to roll</span></h2>
+<h2 id="h-wel">Turn, roll: volve, volut <span class="sub">from *wel-</span></h2>
 <p class="sub"><a href="roots/wel.html">The family page</a>: its word sums, word flows, sources and history. 18 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The root is at the bottom, with a branch to each of its bases, <b>volve</b> and <b>volute</b>. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb on every base. Tap a word for its word sum.</p>
@@ -793,7 +793,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="wed" data-s="wed" hidden aria-labelledby="h-wed">
-<h2 id="h-wed">*wed- <span class="sub">water; wet</span></h2>
+<h2 id="h-wed">Water, wet: water, wet, hydr <span class="sub">from *wed-</span></h2>
 <p class="sub"><a href="roots/wed.html">The family page</a>: its word sums, word flows, sources and history. 17 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The root is at the bottom, with a branch to each of its 5 bases. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb on every base. Tap a word for its word sum.</p>
@@ -806,7 +806,7 @@
 <p class="sub t-only">The tree is Dante Wetherow&rsquo;s whiteboard drawing. It branches by spelling: a word&rsquo;s parent is the word in the family that holds the most of its parts. Where no word stands between two words, the line carries both parts. </p>
 </div>
 </section><section class="tr-one" id="werg" data-s="werg" hidden aria-labelledby="h-werg">
-<h2 id="h-werg">*werg- <span class="sub">to do</span></h2>
+<h2 id="h-werg">Do: work, erg, organ <span class="sub">from *werg-</span></h2>
 <p class="sub"><a href="roots/werg.html">The family page</a>: its word sums, word flows, sources and history. 16 words in the tree.</p>
 <div class="wtree-in">
 <p class="sub t-only">The root is at the bottom, with a branch to each of its bases, <b>work</b>, <b>wright</b> and <b>organ</b>. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb on every base. Tap a word for its word sum.</p>

@@ -73,7 +73,7 @@ def topics(OUT, ROOTS, STUDIES, card_sets):
         elif bases: links.append(("Cards", f"tents.html#set-{s}"))
         carry += [f"tents/{b}.html" for b in bases]
         if len(links) > 1:
-            out.append((html.escape(html.unescape(R["root"])), links, carry))
+            out.append((html.escape(R["title"]), links, carry))     # the family's meaning and spellings, not its root (22 December 2026)
     for name, links in OTHER:
         links = [(l, p) for l, p in links if (OUT / p).exists()]
         out.append((name, links, [p for _, p in links if not p.startswith(("studies/", "roots/"))]))

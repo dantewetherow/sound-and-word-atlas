@@ -191,7 +191,7 @@ def write(door_page, X):
     chips = "".join(f'<a href="#{R["slug"]}" data-s="{R["slug"]}">{html.escape(", ".join(n[:3]))}{"&hellip;" if len(n) > 3 else ""} <i>{html.escape(html.unescape(R["root"]))}</i></a>'
                     for _, R, n, k, b in fams)
     secs = "".join(f"""<section class="tr-one" id="{R['slug']}" data-s="{R['slug']}" hidden aria-labelledby="h-{R['slug']}">
-<h2 id="h-{R['slug']}">{html.escape(html.unescape(R["root"]))} <span class="sub">{R.get("gloss", "")}</span></h2>
+<h2 id="h-{R['slug']}">{html.escape(R["title"])} <span class="sub">from {html.escape(html.unescape(R["root"]))}</span></h2>
 <p class="sub"><a href="roots/{R['slug']}.html">The family page</a>: its word sums, word flows, sources and history. {k} words in the tree.</p>
 {b}
 </section>""" for _, R, n, k, b in fams)

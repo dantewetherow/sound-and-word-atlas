@@ -147,6 +147,7 @@ PAGES = [
     ("tents.html", "teachers", "Morpheme cards", "Prefixes, roots and suffixes on cards that stand up, eight to a page, with a set for each word matrix."),
     ("cards.html", "teachers", "Word cards", "Printable cards: the Early Literacy Profile (Central Okanagan) and Dolch words, and grade 3 word sums."),
     ("connections.html", "teachers", "Programs and word lists", "How the path lines up with the word lists and programs schools already use."),
+    ("why-roots.html", "parts", "Roots: what they are", "For teachers: what a root with an asterisk is, why the word families are checked against roots, and why nobody needs to learn them."),
     ("invented-spelling.html", "teachers", "Invented spelling", "For teachers of kindergarten and grade 1: who named invented spelling, how the studies used it, and three classroom uses set beside the studies."),
     ("word-lists.html", "teachers", "Early Literacy Profile and Dolch", "Where the Early Literacy Profile (Central Okanagan) words come from in Dolch's lists."),
     ("ufli.html", "teachers", "UFLI Foundations", "For schools that run UFLI: where its lessons meet the path, the mark to draw alongside each part of UFLI, and why the two orders differ."),
@@ -166,7 +167,7 @@ PAGES[-1:-1] = _lists.PAGES                 # the spelling lists, on the teacher
 SHELF_PARENT = {"gym.html": "constructions.html", "ufli.html": "connections.html", "word-lists.html": "connections.html",
                 "presentations.html": "instructions.html", "cards.html": "instructions.html", "tents.html": "instructions.html",
                 "definitions.html": "explanations.html", "system.html": "explanations.html", "silent-e.html": "explanations.html", "syllables.html": "explanations.html", "about.html": "explanations.html", "credits.html": "explanations.html",
-                "calls.html": "explanations.html", "invented-spelling.html": "explanations.html"}
+                "calls.html": "explanations.html", "invented-spelling.html": "explanations.html", "why-roots.html": "derivations.html"}
 # Pages built and kept at their address, but linked from nowhere: no site map, search, door or step-page link (18 November 2026:
 # the gym, while it needs work). Take a page out of this set to list it again.
 UNLISTED = {"gym.html"}
@@ -489,6 +490,8 @@ def write(OUT, page, header, footer, X):
     art_science.write(OUT, door_page, X)
     import invented_spelling                              # a teacher-facing article (14 December 2026)
     invented_spelling.write(OUT, door_page, X)
+    import why_roots                                      # what a root is and why it is on the family pages (22 December 2026)
+    why_roots.write(OUT, door_page, X)
     # the zooming spiral draft (spiral.html) was removed on 21 December 2026, on Dante's ruling; build/spiral.py is kept
     import system_page                                    # the system definitions as rings (27 November 2026)
     system_page.write(door_page, X)
@@ -514,8 +517,8 @@ def write(OUT, page, header, footer, X):
     assert placed == set(byslug), ("families not grouped", set(byslug) - placed)
     def ftile(r):
         ws = ", ".join(f"<i>{w}</i>" for w in r.get("students", [])[:5])
-        return (f'<a class="dtile" href="roots/{r["slug"]}.html"><b>{r["root"]}: {html.escape(r["gloss"])}</b>'
-                f'<span>{ws}</span></a>')
+        return (f'<a class="dtile" href="roots/{r["slug"]}.html"><b>{html.escape(r["title"])}</b>'
+                f'<span>{ws}</span><span class="fam-from">{"base" if r["kind"].startswith("a base") else "root"} {r["root"]}</span></a>')
     groups = "".join(f'<section class="about fam-band"><div class="wrap"><h2>{band}</h2><p class="sub">{what}</p>'
                      + "".join(f'<h3 class="fam-g">{name}</h3><div class="door-tiles">{"".join(ftile(byslug[s]) for s in ss)}</div>' for name, ss in gs)
                      + '</div></section>' for band, what, gs in BANDS)
@@ -523,7 +526,8 @@ def write(OUT, page, header, footer, X):
               "The root families on this site, grouped by what each root means: actions such as seeing and knowing, things and qualities such as marks and light, and the small words that count, point and say no.",
               f"""<section class="about"><div class="wrap">
 <h1>Word families</h1>
-<p class="lead">Each family is a set of English words that share a root or a base. The families are grouped by what the root means: an action, a thing or a quality, or one of the small words of grammar. The groups are this site&rsquo;s own. The meaning of each root is from the sources on its page.</p>
+<p class="lead">Each family is a set of English words that share a root or a base. A family is named by the meaning its words share, and then by the spellings that carry that meaning: <b>Gather: leg, lect, lig</b>. The families are grouped by meaning: an action, a thing or a quality, or one of the small words of grammar. The groups are ours. Each meaning is the one that the sources on the family&rsquo;s page give for its root.</p>
+<p class="sub t-only">You teach the spellings and what they mean, and nobody needs to learn the roots. <a href="why-roots.html">What a root is, and why it is on the family pages</a>.</p>
 </div></section>
 {groups}
 <section class="about t-only"><div class="wrap prose">

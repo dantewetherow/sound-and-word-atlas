@@ -4472,11 +4472,18 @@ def write(OUT, page, header, footer, X):
         import studies                                    # a word study for this family links from here (20 November 2026)
         study_line = "".join(f'<p class="rstudy"><a class="btn" href="../{studies.link(s)}">Word study: {s["title"]}</a> <span class="t-only">a presentation for learners, built a piece at a time</span></p>\n'
                              for s in studies.for_page(f'roots/{R["slug"]}.html'))
+        def fam_root_line(R):                            # the root, lower down and cited (22 December 2026)
+            if R["kind"].startswith("a base family"): return f'An English base, <i>{R["root"]}</i>: {R["gloss"]}.'
+            may = "which may have meant" if "may mean" in R["h1_s"] else "which meant"
+            cite = f' ({W(R["watkins"])})' if R.get("watkins") else f' ({_why_roots.ROOT_SRC[R["slug"]]})'
+            return f'From the root <i>{R["root"]}</i>, {may} {R["gloss"]}{cite}.'
         body = f"""{header(1)}
 <main class="root-page">
 <section class="hero"><div class="wrap">
 <p class="eyebrow t-only">Parts &middot; {R["kind"]}</p>
-<h1><span class="t-only">{R["root"]}</span><span class="s-only">{R["h1_s"]}</span></h1>
+<h1>{R["name"]}</h1>
+<p class="fam-sp">{" &middot; ".join(f"<b>{x}</b>" for x in R["spell_line"].split(", "))}</p>
+<p class="fam-root t-only">{fam_root_line(R)} You teach the spellings and what they mean. The root is here so that the family can be checked, and nobody needs to learn it: <a href="../why-roots.html">what a root is, and why it is on this page</a>.</p>
 <p class="lead t-only">{R["lead"]}</p>
 {study_line}<div class="door-word t-only">{drawn_hero}</div>
 </div></section>
@@ -4494,7 +4501,7 @@ def write(OUT, page, header, footer, X):
 </main>
 {"" if R.get("clusters") else PT.pop_js("../")}
 {footer(1)}"""
-        (OUT / "roots" / f"{R['slug']}.html").write_text(page(f"{R['root']}: {R['gloss']} · Sounds and Words, Assembled", body, 1, R["desc"]), encoding="utf-8")
+        (OUT / "roots" / f"{R['slug']}.html").write_text(page(f"{html.unescape(R['title'])} · Sounds and Words, Assembled", body, 1, R["desc"]), encoding="utf-8")
     return found
 
 
@@ -6448,3 +6455,14 @@ ROOTS = ROOTS + [NEWO, SAWEL, GWERE, AK, KER, ARG]
 # letters themselves (ā, ē), where it used to hold their HTML names.
 import html as _html_for_labels
 for _R in ROOTS: _R["label"] = _html_for_labels.unescape(_R["label"])
+
+# 22 December 2026 (Dante: "minimizing the pi rootness of them and maximizing the what do they mean ... highlight that
+# as kind of the organizing piece"; ruled: meaning, then spellings, the root lower down and cited). Each family gets
+# a name (its meaning), a line of spellings, a title ("Gather: leg, lect, lig") and a label for search results and
+# card pages. The names are in why_roots.NAMES.
+import why_roots as _why_roots
+assert set(_why_roots.NAMES) == {r["slug"] for r in ROOTS}, ("family names", set(_why_roots.NAMES) ^ {r["slug"] for r in ROOTS})
+for _R in ROOTS:
+    _R["name"], _R["spell_line"] = _why_roots.NAMES[_R["slug"]]
+    _R["title"] = f'{_R["name"]}: {_R["spell_line"]}'
+    _R["label"] = f'Word family: {_R["name"]} ({_R["spell_line"]})'

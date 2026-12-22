@@ -256,7 +256,7 @@ def write_sets(OUT, page, header, footer, X):
 <section class="hero noprint"><div class="wrap">
 <p class="eyebrow t-only"><a href="../tents.html">Morpheme cards</a> &middot; {H.escape(H.unescape(label))}</p>
 <h1>Morpheme cards: {H.escape(base)}</h1>
-<p class="lead">The parts of the <a href="{back}">{H.escape(base)} matrix</a> on the {H.escape(H.unescape(label.split(": ")[-1]))} page, as cards that stand up. The base comes first, then the prefixes and suffixes found with it. Stand them in a row to build a word from the matrix, then try a path the matrix doesn&rsquo;t list and test it.</p>
+<p class="lead">The parts of the <a href="{back}">{H.escape(base)} matrix</a> on the page for {H.escape(H.unescape(label.split(": ", 1)[-1]))}, as cards that stand up. The base comes first, then the prefixes and suffixes found with it. Stand them in a row to build a word from the matrix, then try a path the matrix doesn&rsquo;t list and test it.</p>
 <p class="board">{pdf_link(OUT, f"morpheme-cards-{base}.pdf", "../")}: eight to a page. Cut along the solid lines, fold along the dotted line, and stand each card up.</p>
 {mtx}
 </div></section>

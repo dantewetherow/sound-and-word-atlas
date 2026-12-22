@@ -1968,3 +1968,9 @@ header.site.pinned details.navg .ng-panel { max-height: calc(100dvh - 150px); ov
 .topic a:hover { text-decoration: underline; }
 .topic .tp-here { font-weight: 600; border-bottom: 2px solid var(--verb); }
 @media print { .topic { display: none; } }
+
+/* a family leads with its meaning, then its spellings; the root is a smaller line below (22 December 2026) */
+.root-page .fam-sp { font-size: 1.5rem; margin: 2px 0 10px; color: var(--ink); }
+.root-page .fam-sp b { font-weight: 600; }
+.root-page .fam-root { color: var(--soft); max-width: 46rem; margin: 0 0 12px; }
+.dtile .fam-from { display: block; color: var(--soft); font-size: 0.85rem; margin-top: 2px; }

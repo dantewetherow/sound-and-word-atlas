@@ -640,7 +640,10 @@ for f in (HERE / "fonts").iterdir():
 import roots as _roots_for_map
 for _R in _roots_for_map.ROOTS:
     if not any(_p[0] == f"roots/{_R['slug']}.html" for _p in doors.PAGES):
-        doors.PAGES.append((f"roots/{_R['slug']}.html", "parts", html.unescape(f"{_R['root']}: {_R['gloss']}"), html.unescape(_R["desc"])))
+        doors.PAGES.append((f"roots/{_R['slug']}.html", "parts", html.unescape(_R["title"]), html.unescape(_R["desc"])))
+# 22 December 2026: every family page is listed by its meaning and spellings, the ones named by hand in doors.PAGES too
+_fam_title = {f"roots/{_R['slug']}.html": html.unescape(_R["title"]) for _R in _roots_for_map.ROOTS}
+doors.PAGES[:] = [((_p[0], _p[1], _fam_title[_p[0]]) + tuple(_p[3:])) if _p[0] in _fam_title else _p for _p in doors.PAGES]
 PAGES = doors.tree(STEPS, plain)
 DOLCH_ALL = json.loads((HERE / "data" / "dolch.json").read_text(encoding="utf-8"))
 ELP_ALL = json.loads((HERE / "data" / "elp_hfw.json").read_text(encoding="utf-8"))
