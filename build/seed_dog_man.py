@@ -443,7 +443,7 @@ BANNED = {"bun", "mop", "clam", "bag", "box", "nut", "wet", "hot", "tan", "damp"
           "suck", "sack", "ball", "wood", "stiff", "moist", "hard", "tip", "tool", "peg", "nip", "hole", "gap", "slit", "lump", "bush", "muff", "beaver", "log", "yam", "fig", "pole",
           "stick", "wand", "hose", "pipe", "nail", "screw", "bone", "meat", "peach", "cherry", "cream", "juice", "knob", "shaft", "junk", "cock", "dick", "pussy", "kitty"}
 
-def passes():
+def passes(P=None):
     """The passes as the drill runs them (19 December 2026, Dante: "the decoding of a specific word in legomorphic
     notation always precedes the sentence where it's added, and never too far in advance ... dog could always be
     followed by just the word dog with no legomorphic notation"). Within a pass the new-word cards are moved so that
@@ -451,7 +451,7 @@ def passes():
     and each is followed by a card of the word alone in plain letters. The Write card carries the pair from the Copy
     card before it, so the model is in front of the learner ("let's put the model on the page with the write it prompt")."""
     out = []
-    for title, about, cards in PASSES:
+    for title, about, cards in (P or PASSES):          # P: another seed's passes (seed_cat_kid.py, 21 December 2026)
         pool = {c["s"][1].lower(): c for c in cards if c["k"] == "w"}
         seq, pair = [], None
         for c in cards:
@@ -471,10 +471,10 @@ def passes():
 _text = lambda c: " ".join(c["s"]) if isinstance(c["s"], tuple) else c["s"]
 
 
-def check():
+def check(P=None):
     """No banned word, and every word in a sentence has been brought in as a new word in this pass or an earlier one."""
     bad, known = [], set()
-    for n, (title, _, cards) in enumerate(passes(), 1):
+    for n, (title, _, cards) in enumerate(passes(P), 1):
         for c in cards:
             words = re.findall(r"[a-z']+", _text(c).lower().replace("\u2019", "'"))
             hit = [w for w in words if w in BANNED or (w.endswith("s") and w[:-1] in BANNED)]
@@ -490,5 +490,5 @@ def check():
 FREE = {"yes", "no", "for", "of", "in", "same", "see"}        # small words used in answers and frames without a card of their own
 
 
-def counts():
-    return {k: sum(1 for _, _, cs in PASSES for c in cs if c["k"] == k) for k in "wsqtcr"}       # the sentences as written, without the word-alone cards
+def counts(P=None):
+    return {k: sum(1 for _, _, cs in (P or PASSES) for c in cs if c["k"] == k) for k in "wsqtcr"}       # the sentences as written, without the word-alone cards

@@ -342,12 +342,20 @@ def write(door_page, X):
     import seed_dog_man as SD
     sbad = SD.check()
     assert not sbad, "sentence drill, the dog and the man: " + "; ".join(sbad[:12])
-    G = [{"n": n, "t": title, "c": [dict({"k": c["k"], "s": list(c["s"]) if isinstance(c["s"], tuple) else c["s"], "n": c["n"]}, **({"sum": c["sum"], "of": c["of"]} if c["k"] == "w" else {"ask": c["ask"]} if c.get("ask") else {})) for c in cards]}
-         for n, (title, _, cards) in enumerate(SD.passes(), 1)]
-    gcnt = SD.counts()
-    gchips = "".join(f'<button type="button" class="wd-chip" data-g="{n}" aria-pressed="false" title="{html.escape(d)}"><b>{n}</b><span>{html.escape(title)}</span></button>'
-                     for n, (title, d, _) in enumerate(SD.passes(), 1))
-    def gtable(n, title, d, cards):
+    # 21 December 2026 (Dante, on the rulings sheet: "A short menu of checked words"; then "a cat and a kid"): the reader
+    # can change the actors, the action and the describing word by choosing a second set, written out in seed_cat_kid.py
+    import seed_cat_kid as SC
+    cbad = SD.check(SC.PASSES)
+    assert not cbad, "sentence drill, a cat and a kid: " + "; ".join(cbad[:12])
+    SEEDS = [("dog", "A man and a dog", None), ("cat", SC.NAME, SC.PASSES)]
+    gdata = lambda P: [{"n": n, "t": title, "c": [dict({"k": c["k"], "s": list(c["s"]) if isinstance(c["s"], tuple) else c["s"], "n": c["n"]}, **({"sum": c["sum"], "of": c["of"]} if c["k"] == "w" else {"ask": c["ask"]} if c.get("ask") else {})) for c in cards]}
+         for n, (title, _, cards) in enumerate(SD.passes(P), 1)]
+    G = {k: gdata(P) for k, _, P in SEEDS}
+    gcnt, ccnt = SD.counts(), SD.counts(SC.PASSES)
+    gchips = "".join(f'<div class="wd-chips sdg-chips" role="group" aria-label="Passes in the drill, {name.lower()}" data-seed="{k}"{"" if k == "dog" else " hidden"}>' + "".join(
+        f'<button type="button" class="wd-chip" data-g="{n}" aria-pressed="false" title="{html.escape(d)}"><b>{n}</b><span>{html.escape(title)}</span></button>'
+        for n, (title, d, _) in enumerate(SD.passes(P), 1)) + "</div>" for k, name, P in SEEDS)
+    def gtable(n, title, d, cards, pre=""):
         kind = {"w": "New word", "s": "Read", "q": "Ask and answer", "t": "Talk", "c": "Copy", "r": "Write"}
         def cell(c):
             if c["k"] == "w": return f'{html.escape(c["s"][0])} <b>{html.escape(c["s"][1])}</b>'
@@ -355,9 +363,10 @@ def write(door_page, X):
             if c["k"] in "qc": return f'{html.escape(c["s"][0])}<br>{html.escape(c["s"][1])}'
             return html.escape(c["s"])
         body = "".join(f'<tr><th scope="row">{kind[c["k"]]}</th><td>{cell(c)}{" &#9733;" if c.get("star") else ""}</td><td>{html.escape(c["n"])}</td></tr>' for c in cards)
-        return (f'<h3 id="pass-{n}">Pass {n}: {html.escape(title)}</h3><p class="sub">{html.escape(d)}</p>'
+        return (f'<h3 id="pass-{pre}{n}">Pass {n}: {html.escape(title)}</h3><p class="sub">{html.escape(d)}</p>'
                 f'<div class="sd-scroll"><table class="tm-tbl sd-tbl sd-gtbl"><thead><tr><th scope="col">Card</th><th scope="col">What the learner sees</th><th scope="col">What is new</th></tr></thead><tbody>{body}</tbody></table></div>')
     gtables = "".join(gtable(n, *x) for n, x in enumerate(SD.passes(), 1))
+    ctables = "".join(gtable(n, *x, pre="c-") for n, x in enumerate(SD.passes(SC.PASSES), 1))
     LW = ladder_words()
     for lad in LADDERS:
         assert lad["main"][0][0] == lad["k"] and all(0 <= at < len(lad["main"]) and k in SIDES and all(c for _, c in rs) for k, at, rs in lad["sides"]), lad["k"]
@@ -397,12 +406,15 @@ def write(door_page, X):
 <section class="about sdg" aria-labelledby="sdg-h"><div class="wrap">
 <h2 id="sdg-h">A man and a dog</h2>
 <p class="sub">Two doers, one action and one describing word, grown from single sounds to the longest sentence. Each new word comes in by its sounds first.</p>
-<div class="wd-chips" role="group" aria-label="Passes in the drill">{gchips}</div>
-<div class="tm-set wd-set" role="group" aria-label="Settings for a man and a dog">
+<div class="tm-set wd-set" role="group" aria-label="The set of words">
+  {seg("seed", "Words", [("dog", "A man and a dog: run, happy"), ("cat", "A cat and a kid: sit, glad")])}
+</div>
+{gchips}
+<div class="tm-set wd-set" role="group" aria-label="Settings for the passes">
   {seg("cards", "Cards", [("all", "All"), ("read", "Words and sentences"), ("ask", "Questions"), ("talk", "Talk and write")])}
 </div>
 <div class="wd-go-row"><button type="button" class="tm-go sdg-go">Drill</button><span class="sdg-n" aria-live="polite"></span></div>
-<p class="sub t-only">There are {len(SD.PASSES)} passes, in order from the easiest sentences to the hardest. Pick one pass or several. A learner who is still decoding <i>dog</i> and <i>man</i> can stay in the first passes and come round them again. The later passes are there for the teacher to read aloud, trace and talk about. The learner takes over more of the reading on each visit.</p>
+<p class="sub t-only"><i>Words</i> changes the two doers, the action and the describing word together. Each set was written out and read line by line, and no other words can be put in. There are {len(SD.PASSES)} passes for a man and a dog and {len(SC.PASSES)} for a cat and a kid, in order from the easiest sentences to the hardest. Pick one pass or several. A learner who is still decoding <i>dog</i> and <i>man</i> can stay in the first passes and come round them again. The later passes are there for the teacher to read aloud, trace and talk about. The learner takes over more of the reading on each visit.</p>
 <p class="sub t-only">A new word is decoded just before the first sentence that uses it, and then shown once on its own in plain letters. It comes up as its marks alone. Tap, or press Space, and the letters come in one sound at a time. A silent <i>e</i> comes in with the vowel it makes long. A word built from parts has its word sum in grey above. A squeezed word shows the two words it is made from, then itself. A question sits over its answer. A <i>Talk</i> card asks about the meaning. A <i>Copy</i> card gives a sentence and its other form to copy. The <i>Write</i> card shows the same pair and asks for one like it with a new actor. <i>Again</i> brings a card back later in the run.</p>
 </div></section>
 <section class="about sd" aria-labelledby="sd-h"><div class="wrap">
@@ -443,6 +455,10 @@ def write(door_page, X):
 <p class="sub">A new word&rsquo;s card shows the word in the marks used on the rest of the pages, drawn from its Word walk. <i>Man&rsquo;s</i> has no marks yet and shows in plain letters. In two places his first wording was changed, and he kept the changes. The dog is <i>it</i>, so that <i>he</i> always means the man. And two doers joined by <i>and</i> take <i>have ever been</i>.</p>
 <p class="sub">The research on rereading, on a teacher&rsquo;s model and on keeping meaning in the practice applies here too. It is set out for the levels above. No study we found tests one seed grown this way.</p>
 {gtables}
+<h2 id="sd-cat">A cat and a kid, pass by pass</h2>
+<p class="sub">This second set is ours, written on 21 December 2026 after Dante chose its words: <i>a cat</i>, <i>a kid</i>, <i>sit</i> and <i>glad</i>. He has not yet read its lines. It follows the passes of a man and a dog, with five differences. The kid is <i>she</i>, so <i>she</i>, <i>her</i> and <i>she&rsquo;s</i> come in where the first set has <i>he</i>, <i>him</i> and <i>he&rsquo;s</i>. <i>Sit</i> and <i>glad</i> both double their last letter before an ending that begins with a vowel: <i>sitting</i>, <i>gladder</i>, <i>gladdest</i>. <i>Sit</i> does not go with <i>about</i>, <i>ahead</i> or <i>away</i>, so those three are left out. <i>Sit</i> takes no thing, so there is no pass like the one on the race. And <i>glad</i> has no form with <i>un-</i>, so <i>sad</i> stands across from it and the card for <i>an</i> is left out.</p>
+<p class="sub">There are {ccnt["w"]} new words, {ccnt["s"]} sentences, {ccnt["q"]} questions with answers, {ccnt["t"]} things to talk about and {ccnt["c"]} pairs to copy. <i>Kid&rsquo;s</i> has no marks yet and shows in plain letters.</p>
+{ctables}
 <h2 id="sd-lad">The ladders, rung by rung</h2>
 <p class="sub">The {nrung} rungs are ours. A frame at the front takes a comma and a frame at the end doesn&rsquo;t, so the comma shows that something was moved forward. Each pair of rungs with the same words in two places, such as rungs 1 and 2, lets a teacher hear which order reads more smoothly. The scale above rates both the same.</p>
 <h3 id="sd-order">How the rungs are ordered from easiest to hardest</h3>
@@ -620,23 +636,26 @@ JS = """<script>(() => {
   const lm = location.hash.match(/^#climb-([0-9])$/); if (lm) lpick([+lm[1] - 1]);
   lp.querySelector('.sdl-go').addEventListener('click', e => { from = e.currentTarget; last = rungs; start(rungs()); });
   // the dog and the man: one seed in passes; a card is a new word, a sentence, a question over its answer, or a talk or write card
-  const gp = document.querySelector('.sdg'), G = JSON.parse(document.querySelector('.sdg-data').textContent), gchips = [...gp.querySelectorAll('.wd-chip')];
-  const gchosen = () => gchips.filter(c => c.getAttribute('aria-pressed') === 'true').map(c => +c.dataset.g);
+  const gp = document.querySelector('.sdg'), GA = JSON.parse(document.querySelector('.sdg-data').textContent), gchips = [...gp.querySelectorAll('.wd-chip')];
+  // (21 December 2026) the Words menu picks the set: a man and a dog, or a cat and a kid. Each set has its own passes.
+  const SEEDN = { dog: 'A man and a dog', cat: 'A cat and a kid' }, seedOf = c => c.parentElement.dataset.seed, pkey = () => opt.seed === 'dog' ? 'passes' : 'passes-' + opt.seed;
+  const gchosen = () => gchips.filter(c => seedOf(c) === opt.seed && c.getAttribute('aria-pressed') === 'true').map(c => +c.dataset.g);
+  const gseed = () => { gp.querySelectorAll('.sdg-chips').forEach(d => { d.hidden = d.dataset.seed !== opt.seed; }); gp.querySelector('h2').textContent = SEEDN[opt.seed]; };
   const GK = { w: 'read', s: 'read', q: 'ask', t: 'talk', c: 'talk', r: 'talk' }, GT = { t: 'Talk', c: 'Copy', r: 'Write' };
   function grown() {
-    const out = [], ls = gchosen();
+    const out = [], ls = gchosen(), G = GA[opt.seed], base = opt.seed === 'dog' ? 50000 : 80000;
     G.forEach(p => { if (!ls.includes(p.n)) return;
       p.c.forEach((c, j) => { if (opt.cards !== 'all' && opt.cards !== GK[c.k]) return;
-        out.push({ lad: true, g: 'Pass ' + p.n, o: 50000 + p.n * 100 + j, h: 'Pass ' + p.n + ' \u00b7 ' + p.t + ' \u00b7 ' + c.n, b: 'Pass ' + p.n + ' \u00b7 ' + p.t, s: c.s, tag: GT[c.k], w: c.k === 'w', two: c.k === 'c' || !!c.ask, sum: c.sum, of: c.of, ask: c.ask }); }); });
+        out.push({ lad: true, g: 'Pass ' + p.n, o: base + p.n * 100 + j, h: 'Pass ' + p.n + ' \u00b7 ' + p.t + ' \u00b7 ' + c.n, b: 'Pass ' + p.n + ' \u00b7 ' + p.t, s: c.s, tag: GT[c.k], w: c.k === 'w', two: c.k === 'c' || !!c.ask, sum: c.sum, of: c.of, ask: c.ask }); }); });
     return out;
   }
   const gcount = () => { const n = grown().length; gp.querySelector('.sdg-n').textContent = n ? n + ' cards' : 'Choose a pass'; };
-  opt.cards = get('cards', 'all');
+  opt.cards = get('cards', 'all'); opt.seed = get('seed', 'dog'); if (!GA[opt.seed]) opt.seed = 'dog';
   gp.querySelectorAll('.seg').forEach(g => { const btns = [...g.querySelectorAll('button')], key = Object.keys(btns[0].dataset)[0];
-    const set = v => { opt[key] = v; put(key, v); btns.forEach(b => b.setAttribute('aria-checked', b.dataset[key] === v)); gcount(); };
+    const set = v => { opt[key] = v; put(key, v); btns.forEach(b => b.setAttribute('aria-checked', b.dataset[key] === v)); if (key === 'seed') gseed(); gcount(); };
     btns.forEach(b => b.addEventListener('click', () => set(b.dataset[key]))); set(opt[key]); });
-  gchips.forEach(c => c.addEventListener('click', () => { c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') !== 'true'); put('passes', gchosen().join(',')); gcount(); }));
-  const gsaved = get('passes', '1').split(',').filter(Boolean).map(Number); gchips.forEach(c => c.setAttribute('aria-pressed', gsaved.includes(+c.dataset.g))); gcount();
+  gchips.forEach(c => c.addEventListener('click', () => { c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') !== 'true'); put(pkey(), gchosen().join(',')); gcount(); }));
+  gchips.forEach(c => { const k = seedOf(c) === 'dog' ? 'passes' : 'passes-' + seedOf(c); c.setAttribute('aria-pressed', get(k, '1').split(',').filter(Boolean).map(Number).includes(+c.dataset.g)); }); gseed(); gcount();
   gp.querySelector('.sdg-go').addEventListener('click', e => { from = e.currentTarget; last = grown; start(grown()); });
   page.querySelector('.wd-tgo').addEventListener('click', () => start(Object.values(mem).filter(x => x.r !== 'g').sort((a, b) => a.o - b.o).map(x => ({ g: x.g, o: x.o, h: x.h, b: x.b, s: x.s, tag: x.tag, w: x.w, two: x.two, sum: x.sum, of: x.of, ask: x.ask }))));
   page.querySelector('.wd-tclear').addEventListener('click', () => { mem = {}; keep(); });
@@ -672,6 +691,7 @@ CSS = """
 .sdg .wd-set .seg { flex-wrap: wrap; width: fit-content; max-width: 100%; }
 .sdg .wd-set .seg button { flex: 1 1 auto; white-space: nowrap; padding: 8px 16px; }
 .sdg .wd-chips { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.sdg .sdg-chips[hidden] { display: none; }
 .sd-gtbl th[scope="row"] { white-space: nowrap; font-weight: 400; color: var(--soft); }
 .sd-card .sd-u { color: var(--soft); letter-spacing: .04em; }
 .sd-card .sd-w { min-height: min(30vh, 42vw); }
