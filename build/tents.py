@@ -254,9 +254,9 @@ def write_sets(OUT, page, header, footer, X):
         body = f"""{header(1)}
 <main class="tents-page">
 <section class="hero noprint"><div class="wrap">
-<p class="eyebrow t-only"><a href="../tents.html">Morpheme cards</a> &middot; {H.escape(label)}</p>
+<p class="eyebrow t-only"><a href="../tents.html">Morpheme cards</a> &middot; {H.escape(H.unescape(label))}</p>
 <h1>Morpheme cards: {H.escape(base)}</h1>
-<p class="lead">The parts of the <a href="{back}">{H.escape(base)} matrix</a> on the {H.escape(label.split(": ")[-1])} page, as cards that stand up. The base comes first, then the prefixes and suffixes found with it. Stand them in a row to build a word from the matrix, then try a path the matrix doesn&rsquo;t list and test it.</p>
+<p class="lead">The parts of the <a href="{back}">{H.escape(base)} matrix</a> on the {H.escape(H.unescape(label.split(": ")[-1]))} page, as cards that stand up. The base comes first, then the prefixes and suffixes found with it. Stand them in a row to build a word from the matrix, then try a path the matrix doesn&rsquo;t list and test it.</p>
 <p class="board">{pdf_link(OUT, f"morpheme-cards-{base}.pdf", "../")}: eight to a page. Cut along the solid lines, fold along the dotted line, and stand each card up.</p>
 {mtx}
 </div></section>
@@ -266,7 +266,7 @@ def write_sets(OUT, page, header, footer, X):
         (OUT / "tents" / f"{base}.html").write_text(page(f"Morpheme cards: {base} · Sounds and Words, Assembled", body, 1,
             f"Printable morpheme cards for the {base} matrix: the base and the prefixes and suffixes found with it, eight to a page."), encoding="utf-8")
         listing.setdefault((label, slug), []).append((base, len(uniq), len(words)))
-    rows = "".join(f'<li id="set-{sl}"><b>{H.escape(lab)}</b>: ' + ", ".join(f'<a href="tents/{b}.html">{H.escape(b)}</a> <span class="gn">{n} cards</span>' for b, n, _ in bs) + "</li>"
+    rows = "".join(f'<li id="set-{sl}"><b>{H.escape(H.unescape(lab))}</b>: ' + ", ".join(f'<a href="tents/{b}.html">{H.escape(b)}</a> <span class="gn">{n} cards</span>' for b, n, _ in bs) + "</li>"
                    for (lab, sl), bs in listing.items())
     return (f'<section class="about noprint" id="sets"><div class="wrap"><h2>A set for each word matrix</h2>'
             f'<p class="sub">Each family page shows a word matrix for each spelling of its base. Each set below is one matrix as cards: its base, and the prefixes and suffixes in its boxes. The matrix links to its set, and the set back to its matrix.</p>'

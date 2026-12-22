@@ -167,7 +167,7 @@ def block(R, words, page_link=True, up="../"):
     more = f' <a href="../trees.html#{R["slug"]}">All the word trees</a>.' if page_link else ""
     return f"""<div class="wtree-in">
 <p class="sub t-only">{"The base is at the bottom" if said == "its base" else "The root is at the bottom, with " + said}. Each word grows from the word it is built on, and the part that makes it is written on the line. Choose a prefix to grow its limb{" on every base" if len(names) > 1 else ""}. Tap a word for its word sum.{more}</p>
-<div class="wtree" data-up="{up}" role="group" aria-label="{html.escape(R["root"])}: the word tree">
+<div class="wtree" data-up="{up}" role="group" aria-label="{html.escape(html.unescape(R["root"]))}: the word tree">
 <div class="wt-bar"><span class="wt-limbs" role="group" aria-label="Limbs to show"></span><span class="wt-zoom" role="group" aria-label="Zoom"><button type="button" class="wt-zout" aria-label="Zoom out">&minus;</button><span class="wt-zo" aria-live="polite">100%</span><button type="button" class="wt-zin" aria-label="Zoom in">+</button></span><button type="button" class="wt-fit" aria-pressed="false">Fit to the screen</button><button type="button" class="wt-fs" aria-pressed="false">Full screen</button></div>
 <div class="wt-box"><svg class="wt-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The word tree"></svg></div>
 {KEY if M["cross"] or M["notes"] else ""}<p class="wt-sum" aria-live="polite">Tap a word for its word sum.</p>
@@ -188,10 +188,10 @@ def write(door_page, X):
         names = [t["b"] for t in M["twins"]]
         fams.append((names[0].lower().lstrip("*"), R, names, len(M["nodes"]), block(R, words, page_link=False, up="")))
     fams.sort(key=lambda f: f[0])
-    chips = "".join(f'<a href="#{R["slug"]}" data-s="{R["slug"]}">{html.escape(", ".join(n[:3]))}{"&hellip;" if len(n) > 3 else ""} <i>{html.escape(R["root"])}</i></a>'
+    chips = "".join(f'<a href="#{R["slug"]}" data-s="{R["slug"]}">{html.escape(", ".join(n[:3]))}{"&hellip;" if len(n) > 3 else ""} <i>{html.escape(html.unescape(R["root"]))}</i></a>'
                     for _, R, n, k, b in fams)
     secs = "".join(f"""<section class="tr-one" id="{R['slug']}" data-s="{R['slug']}" hidden aria-labelledby="h-{R['slug']}">
-<h2 id="h-{R['slug']}">{html.escape(R["root"])} <span class="sub">{R.get("gloss", "")}</span></h2>
+<h2 id="h-{R['slug']}">{html.escape(html.unescape(R["root"]))} <span class="sub">{R.get("gloss", "")}</span></h2>
 <p class="sub"><a href="roots/{R['slug']}.html">The family page</a>: its word sums, word flows, sources and history. {k} words in the tree.</p>
 {b}
 </section>""" for _, R, n, k, b in fams)

@@ -44,7 +44,7 @@ W_OLD_ONLY = {"rep-1", "rep-", "kleu-3", "merph-", "kormo-", "sme-", "stak-"}
 AHD_URL = "https://ahdictionary.com/word/indoeurop.html"
 def W(entries):
     """'leg-1' or 'ne; en' as a citation: Watkins 2011, *leg-*; *ne*, *en*. An entry not in the 2011 appendix: Watkins 1985."""
-    es = [e.strip() for e in entries.split(";")]
+    es = [e.strip() for e in re.split(r";(?=\s)", entries)]        # a ; inside a letter's HTML name (skr&imacr;bh-) is not a break (21 December 2026)
     fmt = lambda e: re.sub(r"(\d)$", r"</i>\1<i>", f"<i>{W_REN.get(e, e)}") + "</i>"
     new = [fmt(e) for e in es if e not in W_OLD_ONLY]; old = [fmt(e) for e in es if e in W_OLD_ONLY]
     parts = ([WATKINS + ", " + "; ".join(new)] if new else []) + (["Watkins 1985, " + "; ".join(old)] if old else [])
@@ -4031,7 +4031,7 @@ for _k, _v in {"no": "not; no: Old English <i>n&amacr;</i>", "nor": "and not: Ol
                "nihil": "nothing: Latin <i>nihil</i>", "nil": "nothing: Latin <i>n&imacr;l</i>",
                "neuter": "neither one: Latin <i>ne-uter</i>", "neutr": "neither one: Latin <i>ne-uter</i>"}.items():
     ROOT_PARTS.setdefault(_k, _v)
-ROOT_SRC.update({k: "Indo-European Lexicon, <i>n&ebreve;, n&emacr;, nei</i>" for k in ("ny", "nihil", "nil")})
+ROOT_SRC.update({k: "Indo-European Lexicon, <i>n&#277;, n&emacr;, nei</i>" for k in ("ny", "nihil", "nil")})
 ROOT_SRC.update({k: "Pokorny, p. 756" for k in ("neuter", "neutr")})
 for _k, _v in {"an-": "to, toward: ad- before n", "-ism": "a belief or a way of doing", "sense": "meaning; feeling", "stop": "come to an end",
                "fair": "just, right", "il-": "not: in- before l"}.items():
@@ -4048,8 +4048,8 @@ NE = {
     "cite": "Forms and meanings in the headings: Watkins 2011, <i>ne</i>.",
     "drawn": ("nothing", "nothing, marked: no + thing"),
     "sources": [WSRC("ne"),
-                ("Pokorny, <i>Indogermanisches etymologisches W&ouml;rterbuch</i> (Bern: Francke, 1959), pp. 756&ndash;758: n&ebreve;, n&emacr;, nei, the negation of a sentence, and n&#805;-, the negation of a word. Read in the University of Toronto scan", "https://archive.org/details/indogermanisches02pokouoft"),
-                ("Indo-European Lexicon, n&ebreve;, n&emacr;, nei, after Pokorny: deny, negate, annul, null, nil, nihilism, annihilate, non-, un-, in-", "https://lrc.la.utexas.edu/lex/master/1355")],
+                ("Pokorny, <i>Indogermanisches etymologisches W&ouml;rterbuch</i> (Bern: Francke, 1959), pp. 756&ndash;758: n&#277;, n&emacr;, nei, the negation of a sentence, and n&#805;-, the negation of a word. Read in the University of Toronto scan", "https://archive.org/details/indogermanisches02pokouoft"),
+                ("Indo-European Lexicon, n&#277;, n&emacr;, nei, after Pokorny: deny, negate, annul, null, nil, nihilism, annihilate, non-, un-, in-", "https://lrc.la.utexas.edu/lex/master/1355")],
     "roads": NE_ROADS, "clusters": NE_CLUSTERS, "parts": PARTS, "root_parts": ROOT_PARTS,
     "extra": [
         ("un", "Un- and in-: not, from the same root",
@@ -4886,7 +4886,7 @@ for _k, _v in {"af-": "to, toward: ad- before f", "ef-": "out: ex- before f", "h
                "-ient": "describes what something does: -ent after i", "-ult": "an ending found in <i>difficult</i>"}.items():
     PARTS.setdefault(_k, _v)
 ROOT_PARTS.update({
-    "do": "act, make: Old English <i>d&omacr;n</i>", "deed": "a thing done: Old English <i>d&aemacr;d</i>",
+    "do": "act, make: Old English <i>d&omacr;n</i>", "deed": "a thing done: Old English <i>d&#483;d</i>",
     "fact": "done, made: Latin <i>factum</i>", "face": "form, look: Latin <i>faci&emacr;s</i>",
     "fect": "done, made: Latin <i>-fectus</i>, the form of <i>factus</i> after a prefix",
     "fic": "do, make: Latin <i>-ficere</i>, the form of <i>facere</i> after a prefix", "fice": "do, make: Latin <i>-ficium</i>",
@@ -4895,7 +4895,7 @@ ROOT_PARTS.update({
 _LEXD = "Indo-European Lexicon, <i>dh&emacr;-</i>"
 ROOT_SRC.update({k: "Pokorny, p. 236" for k in ("do", "fact", "face")})
 ROOT_SRC.update({k: _LEXD for k in ("deed", "fect", "fic", "fice", "thes", "theme")})
-DHE_ROADS = [("Old English <i>d&omacr;n</i>, <i>d&aemacr;d</i>", "to do; a deed", [("do", "do"), ("deed", "deed")]),
+DHE_ROADS = [("Old English <i>d&omacr;n</i>, <i>d&#483;d</i>", "to do; a deed", [("do", "do"), ("deed", "deed")]),
              ("Latin <i>facere</i>, past form <i>factum</i>", "to do, to make; made", [("fact", "fact"), ("face", "face")]),
              ("the same verb after a prefix: <i>-ficere</i>, <i>-fectus</i>", "to do, to make; made", [("fic", "fic, fice"), ("fect", "fect")]),
              ("Greek <i>th&eacute;sis</i>, <i>th&eacute;ma</i>", "a setting down", [("thes", "thes"), ("theme", "theme")])]
@@ -4908,7 +4908,7 @@ DHE_CLUSTERS = [
           ("done", None, "finished: do with the old ending -ne", "do"), ("undo", ["un-", "do"], "take back what was done"), ("redo", ["re-", "do"], "do again")],
      ]},
     {"key": "deed", "label": "deed", "spells": ["deed"], "head": "a thing done",
-     "road": "Old English <i>d&aemacr;d</i>, a deed, an act (Indo-European Lexicon)",
+     "road": "Old English <i>d&#483;d</i>, a deed, an act (Indo-European Lexicon)",
      "note": "What has been done.",
      "groups": [
          [("deed", ["deed"], "a thing done"), ("deeds", ["deed", "-s"], "things done"), ("indeed", None, "in fact, truly: in + deed", "deed")],
@@ -6072,7 +6072,7 @@ ROOTS = ROOTS + [REPC]
 # clepsydra, dropsy); Latin unda, a wave (undulate, abound, inundate, redound, redundant, surround); the water animal
 # (otter, nutria, Hydra); and two words for strong drink from Old Irish and Russian, which are left off the page:
 # learners read it. Made the same day (Dante, on the roots the elements need: "Let's start with those two").
-ROOT_PARTS.update({"water": "water: Old English <i>w&aelig;ter</i>", "wet": "wet: Old English <i>w&aemacr;t</i>",
+ROOT_PARTS.update({"water": "water: Old English <i>w&aelig;ter</i>", "wet": "wet: Old English <i>w&#483;t</i>",
                    "wash": "to wash: Old English <i>w&aelig;scan</i>", "winter": "the wet season: Old English <i>winter</i>",
                    "hydr": "water: Greek <i>hud&omacr;r</i>", "und": "a wave: Latin <i>unda</i>"})
 for _k, _v in {"fall": "to drop down", "under": "below", "land": "ground", "dish": "a plate or bowl", "mid-": "middle", "-ant": "a thing or person that does"}.items():
@@ -6089,7 +6089,7 @@ WED = {
                 ("Indo-European Lexicon, Pokorny <i>au&#815;(e)-</i>, <i>au&#815;ed-</i>, to wet, to flow; water: water, wet, wash, winter, otter, hydrant, abound, surround", "https://lrc.la.utexas.edu/lex/master/0136"),
                 ("Etymonline, <i>hydrogen</i>: French <i>hydrog&egrave;ne</i>, 1787, from Greek <i>hydr-</i>, water, and the root", "https://www.etymonline.com/word/hydrogen"),
                 ("Etymonline, <i>hydrargyrum</i>: Greek <i>hydrargyros</i>, quicksilver, from <i>hydor</i>, water, and <i>argyros</i>, silver", "https://www.etymonline.com/word/hydrargyrum")],
-    "roads": [("Old English <i>w&aelig;ter</i>", "water", [("water", "water")]), ("Old English <i>w&aemacr;t</i>", "wet", [("wet", "wet")]),
+    "roads": [("Old English <i>w&aelig;ter</i>", "water", [("water", "water")]), ("Old English <i>w&#483;t</i>", "wet", [("wet", "wet")]),
               ("Old English <i>w&aelig;scan</i>", "to wash", [("wash", "wash")]), ("Old English <i>winter</i>", "the wet season", [("winter", "winter")]),
               ("Greek <i>hud&omacr;r</i>", "water", [("hydr", "hydr")]), ("Latin <i>unda</i>", "a wave", [("und", "und")])],
     "clusters": [
@@ -6100,7 +6100,7 @@ WED = {
                      ("watered", ["water", "-ed"], "gave water to"), ("watery", ["water", "-y"], "full of water; thin"),
                      ("waterfall", ["water", "fall"], "a place where a river drops over a ledge"), ("underwater", ["under", "water"], "below the top of the water")]]},
         {"key": "wet", "label": "wet", "spells": ["wet"], "head": "wet",
-         "road": "Old English <i>w&aemacr;t</i>, wet (Watkins 2011)",
+         "road": "Old English <i>w&#483;t</i>, wet (Watkins 2011)",
          "note": "<i>Wet</i> and <i>water</i> are the same root with two vowels.",
          "groups": [[("wet", ["wet"], "covered with water"), ("wetland", ["wet", "land"], "low ground that holds water"), ("wetlands", ["wet", "land", "-s"], "more than one wetland")]]},
         {"key": "wash", "label": "wash", "spells": ["wash"], "head": "to wash",
@@ -6186,7 +6186,7 @@ GHEL = {
          "groups": [[("glass", ["glass"], "a hard, clear material"), ("glasses", ["glass", "-es"], "more than one glass; lenses worn to see better"),
                      ("glassy", ["glass", "-y"], "smooth and shining like glass"), ("glaze", None, "a shining coat; to fit with glass", ""), ("glazed", None, "given a shining coat", "")]]},
         {"key": "gl", "label": "glow, gleam, glad", "spells": [""], "head": "words for light that begin with g-l",
-         "road": "Old English <i>gl&omacr;wan</i>, to glow, <i>gl&aemacr;m</i>, a bright light, <i>gl&aelig;d</i>, shining, joyful (Watkins 2011)",
+         "road": "Old English <i>gl&omacr;wan</i>, to glow, <i>gl&#483;m</i>, a bright light, <i>gl&aelig;d</i>, shining, joyful (Watkins 2011)",
          "note": "Watkins lists these Germanic words under the root and gives no older form for any of them. They share g-l and a sense of light. "
                  "The g-l is no part with a meaning of its own on these pages, so none of them has a word sum from it. <i>Glad</i> first meant shining.",
          "groups": [[("glow", None, "to shine with heat", ""), ("gleam", None, "a faint light", ""), ("glimmer", None, "to shine faintly", ""),
@@ -6442,3 +6442,9 @@ ARG = {
     "extra": [],
 }
 ROOTS = ROOTS + [NEWO, SAWEL, GWERE, AK, KER, ARG]
+
+# 21 December 2026 (Dante: "*akw-&amacr;- water ... there are things like this throughout the site"): a family's label
+# is used in search results, breadcrumbs and card pages, some of which write it as plain text. So the label holds the
+# letters themselves (ā, ē), where it used to hold their HTML names.
+import html as _html_for_labels
+for _R in ROOTS: _R["label"] = _html_for_labels.unescape(_R["label"])

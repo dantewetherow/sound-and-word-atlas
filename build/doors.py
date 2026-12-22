@@ -862,6 +862,10 @@ def write_search(OUT, X):
     for p, d, t, s in X["pages"]:
         if p.startswith("steps/") or p in UNLISTED: continue
         add("page", t, p, DOOR[d][1] if d and p != f"{d}.html" else "", k=s, teacher=d in TEACHERS and p not in BOARD_OK)
+    for r in recs:                                         # search results are written as plain text: no HTML names for letters (21 December 2026)
+        if isinstance(r, dict):
+            for k_, v_ in r.items():
+                if isinstance(v_, str) and k_ != "u": r[k_] = html.unescape(v_)
     (OUT / "search.json").write_text(json.dumps(recs, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return len(recs)
 
@@ -942,14 +946,14 @@ def finish(OUT, pages):
                 trail.append(f'<li><a href="{up}{d}.html">{door_label(d)}</a></li>')
             if p in SHELF_PARENT:                                  # a page behind one of the four teachers' doors
                 pp = SHELF_PARENT[p]; pt = next(t2 for p2, _, t2, _ in pages if p2 == pp)
-                trail.append(f'<li><a href="{up}{pp}">{html.escape(pt)}</a></li>')
+                trail.append(f'<li><a href="{up}{pp}">{html.escape(html.unescape(pt))}</a></li>')
             elif p in WORDS_PARENT:
                 trail.append(f'<li><a href="{up}{WORDS_PARENT[p]}">Collections</a></li>')
             if p.startswith("lists/ufli-"):
                 trail.append(f'<li><a href="{up}connections.html">Programs and word lists</a></li><li><a href="{up}ufli.html">UFLI Foundations</a></li>')
             elif p.startswith("lists/") and p != "lists/index.html":
                 trail.append(f'<li><a href="{up}lists/index.html">Legomorphic spelling</a></li>')
-            here = door_label(d) if d and p == f"{d}.html" else html.escape(t.split(":")[0] if p.startswith("steps/") else t)
+            here = door_label(d) if d and p == f"{d}.html" else html.escape(html.unescape(t.split(":")[0] if p.startswith("steps/") else t))
             if p.startswith("lists/") and t.startswith("Spelling list: "):
                 here = t[len("Spelling list: "):].split(":")[0]
             if p.startswith("lists/") and p.endswith("-check.html"):

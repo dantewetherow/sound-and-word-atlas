@@ -449,7 +449,7 @@ def page(s, deck):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{html.escape(s["title"])}: a word study</title>
-<meta name="description" content="A word study for learners: {html.escape(re.sub(r'<[^>]+>', '', s['sub']))}, built a piece at a time.">
+<meta name="description" content="A word study for learners: {html.escape(html.unescape(re.sub(r'<[^>]+>', '', s['sub'])))}, built a piece at a time.">
 {FONTS}<style>{CSS}</style>
 </head>
 <body data-slug="{s["slug"]}">
