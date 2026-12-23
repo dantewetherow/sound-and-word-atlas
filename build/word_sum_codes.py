@@ -73,7 +73,7 @@ SECTIONS = [
         ("hot + er → hotter", "hotter", "c.h s.o x.tt + | r.er ; bv 3>2"),
         ("hot + est → hottest", "hottest", "c.h s.o x.tt + | b.e c.st ; bv 3>2 ; schwa 3"),
         ("cut + ing → cutting", "cutting", "c.c s.u x.tt + | s.i k.ng ; bv 3>2"),
-        ("put + ing → putting", "putting", "c.p b.u x.tt + | s.i k.ng ; bv 3>2 ; says 1 oo"),
+        ("put + ing → putting", "putting", "c.p b.u x.tt + | s.i k.ng ; bv 3>2 ; says 1 ʊ"),
         ("pick + ing → picking", "picking", "c.p s.i k.ck + | s.i k.ng ; box 2 ; bv 3>2"),
         ("start + ing → starting", "starting", "c.st r.ar c.t + | s.i k.ng"),
         ("keep + ing → keeping", "keeping", "c.k t.ee c.p + | s.i k.ng"),

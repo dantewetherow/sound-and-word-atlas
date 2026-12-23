@@ -71,6 +71,9 @@ After a semicolon, by unit number (counting from 0, skipping | and +; a group su
     schwa N       a weak vowel (21 November 2026): a small ə over unit N, one per unit, so over a team as a whole (the a
                   of about, the ou of famous). The symbol is Johann Andreas Schmeller's (1820s), now the IPA's
     says N oo     a vowel spelling another vowel's sound (21 November 2026): the sound, small, over unit N: oo over the o
+                  From 23 December 2026 'says N oo' draws the wave: the oo of soon is a wavy bond bar under a team (set from the
+                  pronouncing dictionary, wave_units) and one wave over a single letter (to, do, who). 'says N ʊ' on an oo team
+                  draws nothing: the oo of book is unmarked.
                   of do, u over the o of come, o over the a of was, ee over the y of happy. After Romalda Spalding's
                   marking (The Writing Road to Reading, 1957), which numbers a phonogram's sounds; ours writes the sound
     cup N         the short mark over letter N inside a vowel unit, where the unit says that letter's short sound: the e
@@ -193,6 +196,46 @@ VOWEL_KINDS = {"s", "l", "b", "w", "t", "r", "le"}
 # gather) stays green all through.
 GREEN_IN_BOX = {"tch": (1, 2), "sh": (0, 1), "th": (0, 1)}
 
+_CMU = None
+_VPH = {"AA", "AE", "AH", "AO", "AW", "AY", "EH", "ER", "EY", "IH", "IY", "OW", "OY", "UH", "UW"}
+WAVE_NOT_FOUND = set()                                    # words with a vowel team whose sounds could not be lined up: no wave, listed by the build
+
+def wave_units(word, units):
+    """The vowel teams of a word that spell the oo of soon (ruled 23 December 2026: "a wave under every team with this
+    sound"). The codes do not record which sound a team spells (oo is one unit in soon and in book), so the sound comes
+    from the CMU pronouncing dictionary: the word's vowel units are lined up in order with its vowel sounds, and a team
+    lined up with UW takes the wave. A y sound before it (few, cue) leaves the bar straight, unless the letter y spells
+    that sound (you). A word the dictionary lacks, or whose vowels do not line up, gets no wave and is recorded."""
+    global _CMU
+    vu = [i for i, u in enumerate(units) if u["kind"] in VOWEL_KINDS]
+    if not any(units[i]["kind"] == "t" for i in vu): return []
+    if _CMU is None:
+        import cmudict; _CMU = cmudict.dict()
+    for pron in _CMU.get(word.lower(), []):
+        ph = [x.rstrip("012") for x in pron]
+        vp = [(x, ph[k - 1] if k else "") for k, x in enumerate(ph) if x in _VPH]
+        if len(vp) != len(vu): continue
+        return [i for i, (x, prev) in zip(vu, vp) if units[i]["kind"] == "t" and x == "UW"
+                and (prev != "Y" or (i and units[i - 1]["text"].lower().endswith("y")))]
+    WAVE_NOT_FOUND.add(word)
+    return []
+
+def wave_on(marks, u):
+    """Put the wave on a unit: a team's own bond bar turns wavy, and a single letter gets one wave above it."""
+    if u["kind"] == "t":
+        for m in marks:
+            if m["type"] == "blendbar" and m["from"] == u["cols"][0] and m["to"] == u["cols"][-1]: m["wave"] = True
+    elif not any(m["type"] == "waveover" and m["cols"] == u["cols"] for m in marks):
+        marks.append({"type": "waveover", "cols": u["cols"]})
+
+def _wave(x1, x2, y, F, stroke, cls):
+    """A wavy line from x1 to x2: the bond bar of a team that spells the oo of soon, or the mark over the o of to."""
+    f = lambda v: f"{v:.1f}"
+    n = max(2, round((x2 - x1) / (0.29 * F))); n += n % 2
+    step = (x2 - x1) / n; amp = 0.085 * F
+    d = f"M{f(x1)} {f(y)}" + "".join(f" q{f(step / 2)} {f(-amp if i % 2 == 0 else amp)} {f(step)} 0" for i in range(n))
+    return f'<path{cls} d="{d}" fill="none" stroke="{stroke}" stroke-width="{f(0.05 * F)}" stroke-linecap="round"/>'
+
 def parse(word):
     """Expand a word's code into units, letters and marks (marking-cards form, plus 'cone')."""
     main, *ann = [p.strip() for p in code_of(word).split(";")]
@@ -266,6 +309,9 @@ def parse(word):
         if a.startswith("says "):                           # a vowel spelling another vowel's sound: that sound, small, over it
             _, n_, snd = a.split(); u = units[int(n_)]
             assert u["kind"] in ("b", "t", "l") and snd.isalpha() and len(snd) <= 3, (word, a)   # l: a long vowel whose name is borrowed (elite, a call open 21 November)
+            if snd == "oo":                                 # the oo of soon (ruled 23 December 2026): a wave, under a team or over one letter
+                wave_on(marks, u); continue
+            if snd == "ʊ" and u["text"] == "oo": continue  # the oo of book goes unmarked (ruled 23 December 2026)
             marks.append({"type": "over", "cols": u["cols"], "text": snd}); continue
         op, arg = a.split()
         src, _, dst = arg.partition(">")
@@ -298,6 +344,7 @@ def parse(word):
             assert u["kind"] == "t" and letters[c]["ch"].lower() in "aeiouy", (word, a)
             marks.append({"type": "breve", "col": c})
         else: raise ValueError((word, a))
+    for i in wave_units(word, units): wave_on(marks, units[i])   # teams that spell the oo of soon, found from the pronouncing dictionary
     if word not in NO_SWOOP:                              # endings that are a syllable in some words and not in others get none
         for a, b in sylls: marks.append({"type": "swoop", "from": a, "to": b})
     for u in units:                                       # a green digraph inside a block box keeps its green letters, bar and circle
@@ -399,7 +446,7 @@ def svg_word(word, F=80.0, x0=0.0, cls=True):
         out.append(f'<rect class="wt" x="{f(x1)}" y="{f(B - 0.56 * F)}" width="{f(x2 - x1)}" height="{f(0.56 * F)}" rx="{f(0.12 * F)}" fill="var(--line)"/>')
     # A vault leaves over a cup or a bar. It leaves over a borrowed sound (the ee over the y of quickly) only where that
     # sound is drawn: it is hidden for now (SHOW_OVER), so a y sends its vault from just over the y (28 November 2026).
-    has_top = {m["col"] for m in p["marks"] if m["type"] in ("breve", "macron")} | ({c for m in p["marks"] if m["type"] == "over" for c in m["cols"]} if SHOW_OVER else set())
+    has_top = {m["col"] for m in p["marks"] if m["type"] in ("breve", "macron")} | {c for m in p["marks"] if m["type"] == "waveover" for c in m["cols"]} | ({c for m in p["marks"] if m["type"] == "over" for c in m["cols"]} if SHOW_OVER else set())
     def leaves(col):                                         # how far above the baseline a vault leaves its sender: over its cup or bar, over the dot of an i or j, or over the letter
         if col in has_top: return 1.10
         return 0.97 if p["letters"][col]["ch"] in "ij" else 0.74
@@ -437,7 +484,11 @@ def svg_word(word, F=80.0, x0=0.0, cls=True):
     bar_cols = {m["col"] for m in p["marks"] if m["type"] == "macron"}
     for m in p["marks"]:
         t = m["type"]
-        if t == "blendbar":
+        if t == "blendbar" and m.get("wave"):              # a team that spells the oo of soon: its bar is a wave
+            out.append(_wave(X(m["from"]) - 0.257 * F, X(m["to"]) + 0.257 * F, B + BAR * F, F, FILL[m["color"]], k(4)))
+        elif t == "waveover":                               # one letter that spells the oo of soon (to, do, who): a wave above it, always shown
+            x = mid(m["cols"]); out.append(_wave(x - 0.29 * F, x + 0.29 * F, B - 0.88 * F, F, RED, k(6)))
+        elif t == "blendbar":
             out.append(f'<line{k(4)} x1="{f(X(m["from"]) - 0.257 * F)}" y1="{f(B + BAR * F)}" x2="{f(X(m["to"]) + 0.257 * F)}" y2="{f(B + BAR * F)}" stroke="{FILL[m["color"]]}" stroke-width="{f(0.05 * F)}" stroke-linecap="round"/>')
         elif t == "macron":
             x = X(m["col"]); out.append(f'<line{k(6)} x1="{f(x - 0.279 * F)}" y1="{f(B - 0.91 * F)}" x2="{f(x + 0.279 * F)}" y2="{f(B - 0.91 * F)}" stroke="{RED}" stroke-width="{f(0.05 * F)}" stroke-linecap="round"/>')
@@ -509,7 +560,7 @@ def svg_strip(words, F=80.0, gap=None, label=None, cls=True, extra_class="", css
     klass = ("nz " + extra_class).strip()
     return f'<svg class="{klass}" viewBox="0 0 {width:.0f} {H:.0f}" role="img" aria-label="{label}"{style}>' + "".join(parts) + "</svg>", width, H
 
-ONE_MARK = ("circle", "swoop", "short", "long", "bond", "r", "box", "cone", "vault", "nudge", "bv", "seam", "schwa", "says", "apostrophe")
+ONE_MARK = ("circle", "swoop", "short", "long", "bond", "r", "box", "cone", "vault", "nudge", "bv", "seam", "schwa", "says", "apostrophe", "wave")
 
 def svg_one_mark(word, mark, F=58.0, label=None, css_height=None):
     """A word with one mark drawn and nothing else, for the legend: the letters in ink and only that mark's lines. The
@@ -536,7 +587,7 @@ def svg_one_mark(word, mark, F=58.0, label=None, css_height=None):
     test = {
         "circle": lambda e: layer(e) in ("nz1", "nz2"),
         "swoop": lambda e: layer(e) == "nz3",
-        "short": lambda e: layer(e) == "nz6" and e.startswith("<path"),
+        "short": lambda e: layer(e) == "nz6" and e.startswith("<path") and " q" not in e,
         "long": lambda e: layer(e) == "nz6" and e.startswith("<line"),
         "bond": lambda e: layer(e) == "nz4",
         "box": lambda e: layer(e) == "nz7",
@@ -546,6 +597,7 @@ def svg_one_mark(word, mark, F=58.0, label=None, css_height=None):
         "bv": lambda e: layer(e) == "nz8" and e.startswith("<path") and above(e),
         "seam": lambda e: layer(e) == "nz9",
         "apostrophe": lambda e: False,
+        "wave": lambda e: layer(e) in ("nz4", "nz6") and e.startswith("<path") and " q" in e,
     }
     if mark in ("schwa", "says"):                     # the small text over a vowel: the ə, or the sound it borrows
         tx = re.findall(r'<text class="nz6(?: ovr)?"[^>]*>[^<]+</text>', g)

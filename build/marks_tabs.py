@@ -33,6 +33,8 @@ WHY = {
         "In a syllable without stress most vowels are spoken as the same weak sound, so the sound does not tell the speller which letter to write. The ə shows the reader that the vowel does not get its full sound. For the speller it means that the letter has to come from the word&rsquo;s parts or from a related word."),
     "Borrowed sound": ("The small letters show the sound.",
         "Some very common words spell a vowel sound with a letter that usually spells another: the <em>o</em> of <em>do</em>. The small letters over the vowel give the sound. The learner can then read the word, and can see that one letter is unexpected and the rest of the word is regular."),
+    "Wave": ("The wave means the sound in soon.",
+        "The letters <em>oo</em> spell one sound in <em>soon</em> and another in <em>book</em>, and the sound of <em>soon</em> has many spellings: <em>blue</em>, <em>new</em>, <em>shoe</em>, <em>soup</em>, <em>to</em>. The wave marks that one sound wherever it is spelled, so a learner can tell <em>soon</em> from <em>book</em> and can see that <em>to</em> and <em>too</em> end in the same sound. Dante chose the wave on 23 December 2026."),
     "Vowel vault": ("The arc shows what makes the vowel long.",
         "The <em>e</em> of <em>make</em> spells no sound of its own. Its job is to make the <em>a</em> spell its name, and the arc draws that job from the <em>e</em> back to the <em>a</em>. A learner who can see the job has a reason to write the <em>e</em>."),
     "Nice-nudge": ("The small arc shows what makes c soft.",
