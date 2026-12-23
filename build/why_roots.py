@@ -34,7 +34,7 @@ NAMES = {
     "leubh": ("Care, love", "love, lieve"), "wel": ("Turn, roll", "volve, volut"), "plat": ("Spread", "place, plate, plat"),
     "pera": ("Produce, get", "pare, par, parent"), "ger": ("Gather", "greg"), "kleu": ("Hook, peg", "clude, clus, close"),
     "ked": ("Go, yield", "cede, ceed, cess"), "krei": ("Sieve, tell apart", "cret, cern"), "rep": ("Snatch", "rap, rapt"), "repc": ("Creep", "reptil"),
-    "wed": ("Water, wet", "water, wet, hydr"), "ghel": ("Shine", "gold, yellow, glass"), "newo": ("New", "new, nov"), "pleu": ("Flow", "flow, flood, float"), "sawel": ("Sun", "sun, sol"),
+    "wed": ("Water, wet", "water, wet, hydr"), "ghel": ("Shine", "gold, yellow, glass"), "newo": ("New", "new, nov"), "pleu": ("Flow", "flow, flood, float"), "penetr": ("Go into", "penetr"), "sawel": ("Sun", "sun, sol"),
     "gwere": ("Heavy", "grav"), "ak": ("Sharp", "edge, acid, acu"), "ker": ("Heat, fire", "hearth, carbon"), "arg": ("Shine, white", "argue"),
 }
 

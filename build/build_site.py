@@ -17,6 +17,7 @@ STANDALONE = "--standalone" in sys.argv[3:]
 import legomorphic_words as LW
 from known_codes import all_codes
 import site_codes as SC
+import start_here                                            # Start here and the route bar (23 December 2026)
 import doors
 GYM_STEPS = json.loads((pathlib.Path(__file__).resolve().parent / "data" / "gym.json").read_text(encoding="utf-8"))["STEPS"]   # the steps with a gym
 
@@ -199,6 +200,7 @@ def page(title, body, depth, desc):
 {doors.VIEW_JS}
 {pointer.SCRIPT}
 {doors.MENU_JS}
+{start_here.ROUTE_JS}
 {doors.PIN_JS}
 {doors.SEARCH_JS}
 </body>

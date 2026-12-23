@@ -34,7 +34,7 @@ NAV_GROUPS = [
     # 21 December 2026, Dante's rulings on the map of the site: sentences get a group of their own; Word studies is
     # called Presentations; the two pages that held only links (To print and present, Programs and word lists) give
     # their links to these lists; and every page's title is the label it has here.
-    ("lessons", "Lessons", False, [("tools.html", "Lesson matrix", False), ("progressions.html", "Steps", False),
+    ("lessons", "Lessons", False, [("start.html", "Start here", False), ("tools.html", "Lesson matrix", False), ("progressions.html", "Steps", False),
                                    ("placement.html", "Finding a starting step", False), ("guide.html", "The tools", False)], ("steps/",)),
     ("sounds", "Sounds and letters", False, [("letters.html", "The alphabet", False), ("vowels.html", "Vowels", False),
                                              ("contrasts.html", "Consonant contrasts", False), ("teams.html", "Letter teams", False),
@@ -80,6 +80,7 @@ HEADS = {
 # The tree: (path, layer, title, one-line summary). Steps join it in tree().
 PAGES = [
     ("index.html", None, "Home", "Welcome: Legomorphics assembling, what the site is, and the way in."),
+    ("start.html", None, "Start here", "Three ways in, by who you are: a class tomorrow, one learner who cannot spell, or the marks themselves."),
     ("tools.html", None, "Lesson matrix", "The site as nine chapters, from the first sound to words built from parts, with the teachers' shelf."),
     ("progressions.html", "progressions", "Steps", "The legomorphic path through English spelling: the steps in their bands."),
     ("guide.html", None, "The tools", "An introduction to each tool that runs through the site: the word walk, spelling, matrices, the parts dictionary, the marks and word studies."),
@@ -492,6 +493,8 @@ def write(OUT, page, header, footer, X):
     invented_spelling.write(OUT, door_page, X)
     import why_roots                                      # what a root is and why it is on the family pages (22 December 2026)
     why_roots.write(OUT, door_page, X)
+    import start_here                                     # one way in, by who the reader is (23 December 2026)
+    start_here.write(OUT, door_page, X)
     # the zooming spiral draft (spiral.html) was removed on 21 December 2026, on Dante's ruling; build/spiral.py is kept
     import system_page                                    # the system definitions as rings (27 November 2026)
     system_page.write(door_page, X)
@@ -502,7 +505,7 @@ def write(OUT, page, header, footer, X):
     # categories. Three bands: what a root does, what it names, and the small words of grammar.
     BANDS = [
         ("Actions", "Roots that name something done.", [
-            ("Seeing and knowing", ["weid", "spek", "gno"]), ("Thinking", ["men", "tong"]), ("Speaking", ["bha"]), ("Going", ["ei", "ked", "repc"]), ("Taking and gathering", ["ghend", "leg", "ger", "rep"]), ("Leading and ruling", ["deuk", "reg"]),
+            ("Seeing and knowing", ["weid", "spek", "gno"]), ("Thinking", ["men", "tong"]), ("Speaking", ["bha"]), ("Going", ["ei", "ked", "repc", "penetr"]), ("Taking and gathering", ["ghend", "leg", "ger", "rep"]), ("Leading and ruling", ["deuk", "reg"]),
             ("Carrying across", ["port", "bher"]), ("Trying", ["per"]), ("Cutting and covering", ["skribh", "skei", "sker", "steg"]), ("Pricking", ["kent"]), ("Folding", ["plek"]), ("Closing", ["kleu"]), ("Sifting and judging", ["krei"]), ("Turning and rolling", ["wel"]), ("Flowing", ["pleu"]),
             ("Fitting together and building", ["ar", "ster", "bheu"]), ("Measuring and increasing", ["med", "aug"]), ("Standing and setting", ["sta", "dhe"]), ("Making and doing", ["dhe", "werg", "pera"]),
             ("Being, growing and being born", ["bheu", "gene", "bher"]), ("Wishing, trusting and loving", ["hope", "leubh"]), ("Being able", ["magh"])]),
@@ -708,6 +711,7 @@ for _t in HOME_TILES:
 # 21 December 2026: "Show the header's groups on it, each with its pages and one line"). The lines are written for
 # this list; a page in NAV_GROUPS with no line here stops the build.
 HOME_LINES = {
+    "start.html": "Three routes of four pages, by who you are.",
     "tools.html": "Every chapter and tool in one grid.",
     "progressions.html": "The steps of the path, in order.",
     "placement.html": "A reading ladder and a spelling ladder to print.",

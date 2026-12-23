@@ -75,6 +75,8 @@ SITE_CODES = {
     # 21 December 2026, for the cat and kid seed: by analogy with sadder and saddest; not yet reviewed by Dante
     # 22 December 2026, for the flow family: flow is the rule-made code, kept by hand because the family page draws it
     "flow": "c.fl t.ow",
+    # 23 December 2026, for the penetr family: by analogy with delegate; not yet reviewed by Dante
+    "penetrate": "c.p s.e c.n | b.e | c.tr + l.a c.t e> ; schwa 3",
     "gladder": "c.gl s.a x.dd + | r.er ; bv 3>2", "gladdest": "c.gl s.a x.dd + | b.e c.st ; bv 3>2 ; schwa 3",
     "cold": "c.c l.o c.ld", "gold": "c.g l.o c.ld", "most": "c.m l.o c.st", "child": "g.ch l.i c.ld", "wild": "c.w l.i c.ld",
     # step 18: teams for the long vowels (as eat, say)

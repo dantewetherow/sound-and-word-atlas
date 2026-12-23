@@ -198,7 +198,7 @@ def welcome(LW, code):
 <h1 id="wl-h"><small>Legomorphics</small>Sounds and Words, Assembled</h1>
 <p class="wl-lead">{WELCOME_TEXT}</p>
 <p class="wl-lead wl-all">{WELCOME_ALL}</p>
-<div class="wl-btns"><a class="wl-go" href="tools.html">Welcome</a><a class="wl-why" href="system.html">How it fits together</a><a class="wl-why" href="about.html#word-h">Where does the word come from?</a></div>
+<div class="wl-btns"><a class="wl-go" href="start.html">Start here</a><a class="wl-why" href="tools.html">Lesson matrix</a><a class="wl-why" href="system.html">How it fits together</a><a class="wl-why" href="about.html#word-h">Where does the word come from?</a></div>
 </section>"""
 
 

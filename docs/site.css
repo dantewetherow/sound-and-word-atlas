@@ -1982,3 +1982,32 @@ header.site.pinned details.navg .ng-panel { max-height: calc(100dvh - 150px); ov
 /* the sentence that closes the About page (moved from the home page, 23 December 2026) */
 .signoff { font-family: var(--display, serif); font-style: italic; font-size: clamp(1.15rem, 2.6vw, 1.5rem); margin: 2.2rem 0 2px; color: var(--ink); }
 .signoff-ipa { font-size: clamp(0.95rem, 2.2vw, 1.15rem); letter-spacing: .02em; color: var(--soft); margin: 0; }
+
+/* Start here: three routes on one screen (23 December 2026) */
+.start-page .wrap { max-width: 1100px; }
+.start-page .hero { padding-top: 14px; padding-bottom: 14px; }
+.start-page h1 { margin: 0 0 4px; font-size: clamp(1.8rem, 4vw, 2.5rem); }
+.start-page .lead { margin: 0; }
+.st-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 10px; }
+.st-tabs button { font: inherit; font-size: 1.05rem; padding: 10px 16px; min-height: 44px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); cursor: pointer; }
+.st-tabs button[aria-selected="true"] { background: var(--ink); color: var(--card); border-color: var(--ink); }
+.st-panel[hidden] { display: none; }
+.st-for { color: var(--soft); margin: 0 0 12px; }
+.st-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; list-style: none; padding: 0; margin: 0 0 16px; }
+.st-cards a { display: block; height: 100%; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); text-decoration: none; }
+.st-cards a:hover { border-color: var(--verb); }
+.st-cards .st-n { display: block; font-size: 1.6rem; font-weight: 600; color: var(--verb); line-height: 1; margin-bottom: 6px; }
+.st-cards b { display: block; font-size: 1.15rem; margin-bottom: 4px; }
+.st-cards span.st-d { color: var(--soft); font-size: 0.98rem; line-height: 1.35; }
+.st-go { display: inline-block; padding: 12px 22px; min-height: 44px; border-radius: 999px; background: var(--verb); color: #fff; font-weight: 600; text-decoration: none; }
+.st-all { margin-left: 14px; }
+@media (max-width: 900px) { .st-cards { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .st-cards { grid-template-columns: 1fr; } .st-all { display: block; margin: 12px 0 0; } }
+/* the bar a page carries when it was opened from a route */
+.route-bar { position: sticky; top: 0; z-index: 30; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; justify-content: space-between; padding: 8px 16px; background: var(--card); border-bottom: 2px solid var(--verb); font-size: 0.98rem; }
+.route-bar .rb-where { color: var(--soft); }
+.route-bar .rb-nav { display: flex; gap: 8px; align-items: center; }
+.route-bar a { min-height: 36px; display: inline-flex; align-items: center; padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); text-decoration: none; background: var(--card); }
+.route-bar a.rb-next { background: var(--verb); border-color: var(--verb); color: #fff; font-weight: 600; }
+.route-bar a.rb-all { border: 0; text-decoration: underline; padding: 4px 2px; }
+@media print { .route-bar { display: none; } }

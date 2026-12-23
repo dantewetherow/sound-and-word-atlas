@@ -3474,7 +3474,7 @@ ROOTS = ROOTS + [REG]
 # 7 (thither), 8 to 10 (Old Norse their, theira, theim: they, their, them), 11 (Old English thaet: that), 12 (thus).
 TO_ROADS = [
     ("Old English <i>th&emacr;</i>, <i>thes</i>, <i>th&aelig;t</i>", "the, this, that", [("this", "the, this, that")]),
-    ("Old English <i>thanne</i>, <i>th&aelig;r</i>, <i>thus</i>", "then, there, thus", [("then", "then, there, thus")]),
+    ("Old English <i>thanne</i>, <i>th&aelig;r</i>, <i>thus</i>", "then, than, there, thus", [("then", "then, than, there, thus")]),
     ("Old Norse <i>their</i>, <i>theim</i>, <i>theira</i>", "they, them, their", [("they", "they, them, their")]),
 ]
 TO_CLUSTERS = [
@@ -3488,9 +3488,9 @@ TO_CLUSTERS = [
           ("these", ["these"], "the ones here"),
           ("those", ["those"], "the ones there")],
      ]},
-    {"key": "then", "label": "then, there, thus", "spells": ["th"], "head": "pointing at a time, a place, a way",
+    {"key": "then", "label": "then, than, there, thus", "spells": ["th"], "head": "pointing at a time, a place, a way",
      "road": "Old English <i>thanne</i>, then, <i>th&aelig;r</i>, there, and <i>thus</i> (Watkins 2011)",
-     "note": "The same pointing, at a time (then), a place (there) or a way (thus).",
+     "note": "The same pointing, at a time (then), a place (there) or a way (thus). <i>Than</i>, the word for comparing, and <i>then</i> go back to one Old English word, <i>thanne</i> (Watkins 2011).",
      "groups": [
          [("then", ["then"], "at that time; next"),
           ("than", ["than"], "a word for comparing: taller than"),
@@ -3529,7 +3529,7 @@ TO = {
     "slug": "to", "root": "*to-", "gloss": "that: a word for pointing", "kind": "a root family",
     "h1_s": "*to- is the root of &lsquo;that&rsquo;",
     "lead": "*to- is a reconstructed pointing word, a demonstrative pronoun (Watkins 2011). English has it in the th- words that point: "
-            "<i>the</i>, <i>this</i>, <i>that</i>, <i>these</i>, <i>those</i>, <i>then</i>, <i>there</i> and <i>thus</i>. "
+            "<i>the</i>, <i>this</i>, <i>that</i>, <i>these</i>, <i>those</i>, <i>then</i>, <i>than</i>, <i>there</i> and <i>thus</i>. <i>Then</i> and <i>than</i> go back to one Old English word, <i>thanne</i> (Watkins 2011). "
             "<i>They</i>, <i>them</i> and <i>their</i> came in from Old Norse. Each one starts with th, where Watkins gives the root with t.",
     "watkins": "to-",
     "cite": "Forms and meanings in the headings: Watkins 2011, <i>to-</i>.",
@@ -6519,6 +6519,44 @@ PLEU = {
     "extra": [],
 }
 ROOTS = ROOTS + [PLEU]
+
+
+# Penetr (Dante, 23 December 2026: "I don't want to just burry a labyrinth and make it impenetrable (let's build a word
+# family for impenetrable)"). A base family. Watkins 2011 has no entry that lists penetrate (the part of the appendix
+# from men- to plat- was read through a fetched account and does not have it), so the history is from Merriam-Webster
+# and Etymonline, read 23 December 2026 through fetched accounts, and the page says the older root is a proposal.
+ROOT_PARTS.update({"penetr": "to go into: Latin <i>penetr&amacr;re</i>, from <i>penitus</i>, deep within (Merriam-Webster)"})
+PENETR = {
+    "slug": "penetr", "root": "penetr", "gloss": "to go into, to get inside", "kind": "a base family",
+    "h1_s": "penetr means &lsquo;to go into&rsquo;",
+    "lead": "<i>Impenetrable</i> is <b>im</b> + <b>penetr</b> + <b>able</b>: not able to be gone into. The base is from Latin <i>penetr&amacr;re</i>, to put or get into, "
+            "which Merriam-Webster derives from <i>penitus</i>, deep within, and links to <i>penus</i>, provisions. English has had <i>penetrate</i> since about 1530 (Merriam-Webster). "
+            "<b>Penetr</b> is not a word on its own, so it always has an ending. Etymonline reports an older root meaning food, with the step from food to the inside of a house given as one scholar&rsquo;s proposal, so this page stops at the Latin.",
+    "cite": "Forms and meanings in the headings: Merriam-Webster, <i>penetrate</i>, and Etymonline, <i>penetrate</i>.",
+    "drawn": ("penetrate", "penetrate, marked: penetr + ate, the e reaching back over the t to the a"),
+    "sources": [("Merriam-Webster, <i>penetrate</i>: Latin <i>penetratus</i>, from <i>penetrare</i>, from <i>penitus</i>, deep within; akin to <i>penus</i>, provisions; first known use about 1530", "https://www.merriam-webster.com/dictionary/Penetrate"),
+                ("Etymonline: <i>penetrate</i>, with <i>penitus</i>, <i>penus</i> and the Penates", "https://www.etymonline.com/index.php?term=penetrate")],
+    "roads": [("Latin <i>penetr&amacr;re</i>", "to put or get into", [("penetr", "penetr")])],
+    "clusters": [
+        {"key": "penetr", "label": "penetr", "spells": ["penetr"], "head": "to go into",
+         "road": "Latin <i>penetr&amacr;re</i>, to put or get into (Merriam-Webster; Etymonline)",
+         "note": "The base ends in two consonants, t and r, and takes -ate or -able. Before a vowel ending the e of -ate drops: penetr + at(e) + ion. "
+                 "<i>Im-</i> is the Latin prefix for not, written with m before p. <i>Impenetrably</i> and <i>impenetrability</i> are built on <i>impenetrable</i>; they have no word sum here yet, because the page has not settled how -able joins -ly and -ity.",
+         "groups": [[("penetrate", ["penetr", "-ate"], "to go into or through"), ("penetrates", ["penetr", "-ate", "-s"], "goes into or through"),
+                     ("penetrated", ["penetr", "-at(e)", "-ed"], "went into or through"), ("penetrating", ["penetr", "-at(e)", "-ing"], "going into or through; sharp and clear, of a voice or a look")],
+                    [("penetration", ["penetr", "-at(e)", "-ion"], "the act of going into or through"), ("penetrative", ["penetr", "-at(e)", "-ive"], "able to go deep")],
+                    [("penetrable", ["penetr", "-able"], "able to be gone into or through"), ("impenetrable", ["im-", "penetr", "-able"], "not able to be gone into or through; not able to be understood")],
+                    [("impenetrably", None, "in a way that cannot be gone into or understood", "penetr"), ("impenetrability", None, "the state of not letting anything in", "penetr")]]},
+    ], "parts": PARTS, "root_parts": ROOT_PARTS,
+    "extra": [],
+    "students": ["penetrate", "penetrating", "penetration", "penetrable", "impenetrable"],
+    "s_lead": "These words are built on <b>penetr</b>. It means to go into.",
+    "s_pair": [("penetrate", "To go into or through.")],
+    "s_paras": ["<b>penetr + ate</b>: to go into.", "<b>penetr + able</b>: able to be gone into.", "<b>im + penetr + able</b>: not able to be gone into."],
+    "uc": "made 23 December 2026 from Merriam-Webster and Etymonline, read through fetched accounts. Watkins 2011 has no entry for it that we found. Dante has not yet read it.",
+    "label": "Base family: penetr", "desc": "The base penetr, to go into, and its family: penetrate, penetration, penetrable and impenetrable.",
+}
+ROOTS = ROOTS + [PENETR]
 
 # 21 December 2026 (Dante: "*akw-&amacr;- water ... there are things like this throughout the site"): a family's label
 # is used in search results, breadcrumbs and card pages, some of which write it as plain text. So the label holds the
