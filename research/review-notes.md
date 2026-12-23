@@ -71,3 +71,29 @@ Which strategy. They list 16 morphological teaching strategies (affix meanings, 
 Limits. Egger's test showed asymmetry (possible publication bias). Two extreme effect sizes were deleted as likely reporting errors. Some subgroup estimates are fixed-effect on a handful of effects. The single spelling-focused programme (Robinson and Hesse 1981, Corrective Spelling Through Morphographs) contributed one effect, -0.72, not significant.
 
 What this means for us, to be checked with Dante. (1) For learners with difficulties, morphology added to sound-and-letter teaching has support; morphology in place of it does not. The site is built that way (marks and sounds first, parts on top), and the page should say that this is the reason. (2) The spelling gain is small (0.20) and rests on 11 effects. (3) Expect nothing from a few sessions: the gains start at about 10 hours. (4) The paper does not tell us whether families, matrices or word sums are the part that works.
+
+## Colenbrander, von Hagen, Kohnen et al. 2024, morphological instruction, primary school, English only
+
+Educational Psychology Review 36, article 119. doi 10.1007/s10648-024-09953-3. Open access. Read in full from the publisher PDF Dante sent (text and tables 1 to 8; the supplements and reference list not read). Pre-registered.
+
+What was pooled. 28 studies, 1980 to 2020, 177 effect sizes; first year of school to end of primary; taught in English in English-speaking countries; morphology at least half of the teaching time (stricter than the 2010 reviews); only written outcomes (reading, spelling, reading comprehension). 64% of the papers were in none of the three earlier meta-analyses. Every study was rated at moderate risk of bias.
+
+Main numbers, straight after teaching (table 3). Reading 0.27 [0.11, 0.43], 17 studies. Spelling 0.38 [0.18, 0.58], 18 studies. Reading comprehension 0.13, not different from zero.
+
+Taught and untaught words (tables 5, 6). Reading: taught words 0.83; untaught words 0.31, not significant (3 studies). Spelling: taught words 0.85 [0.42, 1.29], 6 studies; untaught words 0.55 [0.16, 0.95], 7 studies, significant. So spelling is the one place where carry-over to new words was found. The authors rate the certainty of that finding as low.
+
+Standardized tests (table 7). On standardized reading and spelling tests the effect was 0.11 and not different from zero.
+
+Against what. Compared with usual classroom teaching, 0.23. Compared with another language-based programme (phonology, vocabulary, comprehension), 0.07 and not different from zero, 16 studies. Their sentence: there is not enough evidence to say whether morphology teaching is better than other language-focused teaching for written language (p. 28).
+
+Things that did not separate. Learners with learning difficulties 0.19 and unselected learners 0.21. Morphology only 0.25 and multi-component 0.17 (so the 2010 finding that morphology works only inside a wider programme did not repeat here, with the stricter 50% rule). School grade: only three studies had learners in their first two years of school, effect 0.11, so there is next to no evidence on beginners. Dose: over 20 hours gave 0.54, under 10 hours 0.14, differences not significant. Who taught: researchers 0.35 (17 studies); teachers 0.22 from only 3 studies.
+
+Follow-up. Few studies tested later (18% for reading, 11% for spelling), one week to two months after, and the estimates are too imprecise to use.
+
+Their criticisms of the earlier reviews. Bowers, Kirby and Deacon 2010 averaged effect sizes without weighting and without statistical comparison, and included Dutch, Danish and Norwegian studies. Goodwin and Ahn 2010 let in programmes where morphology was a small share (in one, one strategy of four) and also had non-English studies.
+
+Their account of Goodwin and Ahn 2013 (which we have not read; cite only as reported here): 30 studies in English, overall 0.32, decoding 0.59, spelling 0.30, comprehension not significant; no difference between morphology-only and multi-component; larger effects for preschool to grade 2, resting on four studies.
+
+What they say is missing. Studies that vary one feature at a time (dose, how explicit, how deep); comparisons with other approaches; retention; transfer measured on purpose; detail on what was taught; fidelity data. Their summary: the research says morphology teaching works and says very little about for whom, under what conditions, or which features make it work (p. 30).
+
+What this means for us, to be checked with Dante. (1) The best current estimate for spelling from morphology teaching in English is small to moderate, larger for taught words, with some carry-over to new words. This is the strongest support the site has, and it is rated low certainty by its own authors. (2) Nothing here shows morphology beating well-taught phonics or other language teaching. The claim the site can make is "worth including", and it cannot claim "better than". (3) Word choice matters, because most of the gain is on words taught: the families and lists should be made of words learners need. (4) There is almost no evidence for or against starting in kindergarten and grade 1. (5) Matrices, word sums, roots and notation are not tested as separate ingredients anywhere in this set.
