@@ -42,7 +42,7 @@ def split(OUT):
     src = re.sub(r'<details class="ppart" id="([^"]+)".*?</details>', entry, src, flags=re.S)
 
     # the flows at the top: the one on show stays, the rest load when picked
-    i = src.find('<div class="pflow-stage">'); j = src.find('<p class="sub t-only">Every part below opens with its own flow.</p>')
+    i = src.find('<div class="pflow-stage">'); j = src.find('<p class="sub pflow-more">')        # the first thing after the stage (the buttons moved below it, 22 December 2026)
     k = 0
     if 0 <= i < j:
         stage = src[i:j]

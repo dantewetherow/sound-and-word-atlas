@@ -1974,3 +1974,7 @@ header.site.pinned details.navg .ng-panel { max-height: calc(100dvh - 150px); ov
 .root-page .fam-sp b { font-weight: 600; }
 .root-page .fam-root { color: var(--soft); max-width: 46rem; margin: 0 0 12px; }
 .dtile .fam-from { display: block; color: var(--soft); font-size: 0.85rem; margin-top: 2px; }
+
+/* the flow on show sits above its buttons (22 December 2026) */
+.pflow-stage { scroll-margin-top: 84px; }
+.pflow-more { margin-top: 14px; }

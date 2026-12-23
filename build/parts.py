@@ -711,7 +711,9 @@ def write(OUT, door_page, X):
     # Word flows at the top of the dictionary: the roots and bases with the most words, one flow on show at a time.
     for k in ("-s", "-es", "-ed", "-ing"): flows.pop(k, None)        # the endings every word takes: their flows are in their entries
     first = max((k for k in flows if flows[k][2] in ("root", "base")), key=lambda k: flows[k][0]) if flows else None
-    if "flow" in flows: first = "flow"                    # Dante, 22 December 2026: flow is the flow on show first; form, the largest, was too big to give the idea
+    # Dante, 22 December 2026: form, the largest, was too big to give the idea, so flow went first; later that day,
+    # "Can we switch flow for code as the first flow?" Code is first; flow is the fallback.
+    first = "code" if "code" in flows else "flow" if "flow" in flows else first
     def row(label, kinds):
         ks = sorted((k for k in flows if flows[k][2] in kinds), key=lambda k: bare(k).lower())
         return (f'<p class="pflow-pick"><span>{label}</span>' + "".join(
@@ -721,8 +723,9 @@ def write(OUT, door_page, X):
     stage = (f"""<section class="about pflows" id="flows" aria-labelledby="flows-h"><div class="wrap">
 <h2 id="flows-h">Word flows</h2>
 <p class="sub t-only">A part with the words built on it. Each part is a node. An arrow joins two parts only where they sit side by side in a word, so every path along the arrows is a word. A prefix or a suffix can be the centre too. Tap parts to build a word. The word flow is Dante Wetherow&rsquo;s, after the word matrix of Melvyn Ramsden and Pete Bowers; the Matrix button shows their boxes. <a href="art-and-science.html">How flows and matrices work</a>.</p>
-<div class="pflow-picks" role="group" aria-label="Pick a part">{picks}</div>
 <div class="pflow-stage">{shown}</div>
+<p class="sub pflow-more">To see another flow, pick its part. The list has every part with eight or more words, in A to Z order.</p>
+<div class="pflow-picks" role="group" aria-label="Pick a part">{picks}</div>
 <p class="sub t-only">Every part below opens with its own flow.</p>
 </div></section>""" if flows else "")
     n_sum = sum(1 for w in words if not marked(w))
@@ -802,6 +805,7 @@ PARTS_JS = """<script>(() => {
     stageEl.querySelectorAll(':scope > .pflow-item').forEach(m => { m.hidden = m.dataset.f !== b.dataset.f; });
     // a flow that is not on the page yet is fetched when it is picked (21 December 2026)
     const it = [...stageEl.querySelectorAll(':scope > .pflow-item')].find(m => !m.hidden);
+    stageEl.scrollIntoView({ block: 'start', behavior: 'smooth' });      // the buttons are below the flow now (22 December 2026)
     if (it && it.dataset.lazy) { const u = it.dataset.lazy; delete it.dataset.lazy; it.innerHTML = '<p class="sub">Loading the word flow.</p>';
       fetch(u).then(r => r.ok ? r.json() : Promise.reject()).then(j => { it.innerHTML = j.h; if (window.lmFlowReset) window.lmFlowReset(it); window.dispatchEvent(new Event('resize')); })
         .catch(() => { it.dataset.lazy = u; it.innerHTML = '<p class="sub">The word flow did not load. Pick it again to retry.</p>'; }); }
