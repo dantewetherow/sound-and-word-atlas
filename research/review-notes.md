@@ -51,3 +51,23 @@ Slips in the paper to keep in mind: the discussion gives the overall g as 0.311 
 Limits they state: possible publication bias in the group studies; quality scored as all-or-nothing; coding depended on what authors chose to describe.
 
 What this means for us, to be checked with Dante. (1) The test of any spelling work on the site is untaught words. A drill that only shows gain on its own list has not shown much. Parts, families and marks are a bet on transfer, and the bet is untested here and in the research. (2) Count on small gains over a school's usual teaching. (3) Chandler and this paper agree closely on the size (0.33 and 0.32) with different study sets and different learners.
+
+## Goodwin and Ahn 2010, morphological interventions, learners with literacy difficulties
+
+Annals of Dyslexia 60, 183-208. doi 10.1007/s11881-010-0041-x. Read in full from the publisher PDF Dante sent (text and tables 1 to 3; reference list not read).
+
+What was pooled. 17 independent studies, 1981 to 2010, 79 effect sizes, with a control group and a pretest. Learners with reading disability (38 effects), speech and language disability (16), learning disability (6), struggling readers (7), poor spellers (6), English language learners (6). Samples were small: the mean total was 40, and many treatment groups had 8 to 20 learners. Two studies were not in English (Danish, Dutch). Mean 20 hours of morphological teaching.
+
+Main numbers (table 3). Overall d = 0.33 [0.18, 0.47]. By outcome: phonological awareness 0.49, morphological awareness 0.40, vocabulary 0.40 (4 effects), reading comprehension 0.24, spelling 0.20 [0.04, 0.36] from 11 effects, decoding 0.23 and not significant, reading pseudowords 0.54 and not significant, fluency -0.28 (the comparison groups gained more).
+
+Morphology alone against morphology inside a wider programme. Morphology alone: d = -0.05, 12 effects, not significant. Morphology as part of a programme that also taught phonology, decoding or spelling: d = 0.36, 67 effects. The authors' reading: it works "in collaboration with" other reading teaching. This is the most useful single result for us, and it also means the paper cannot separate what the morphology did from what the rest of the programme did.
+
+Hours. Under 10 hours of morphological teaching the effect was not significant; 10 to 20 hours 0.31; over 20 hours 0.32.
+
+By learner (table 3; the row for reading disability prints d = 0.17 beside a confidence interval of 0.52 to 1.02, which cannot both be right, so these rows are not safe to quote singly): speech and language 0.77, English language learners 0.62, struggling readers 0.46, poor spellers 0.24 and not significant, learning disabled 0.22.
+
+Which strategy. They list 16 morphological teaching strategies (affix meanings, base words, building words, compounds, links to spelling, word families, word sorts, word origins, matrices and others) and say plainly that they could not tell which ones produced the gains (p. 205).
+
+Limits. Egger's test showed asymmetry (possible publication bias). Two extreme effect sizes were deleted as likely reporting errors. Some subgroup estimates are fixed-effect on a handful of effects. The single spelling-focused programme (Robinson and Hesse 1981, Corrective Spelling Through Morphographs) contributed one effect, -0.72, not significant.
+
+What this means for us, to be checked with Dante. (1) For learners with difficulties, morphology added to sound-and-letter teaching has support; morphology in place of it does not. The site is built that way (marks and sounds first, parts on top), and the page should say that this is the reason. (2) The spelling gain is small (0.20) and rests on 11 effects. (3) Expect nothing from a few sessions: the gains start at about 10 hours. (4) The paper does not tell us whether families, matrices or word sums are the part that works.
