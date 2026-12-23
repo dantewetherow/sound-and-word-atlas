@@ -808,9 +808,11 @@ PARTS_JS = """<script>(() => {
     // The buttons are below the flow, so one tap brings the flow into view (Dante, 22 December 2026: "Right now it
     // takes two taps"). A scroll that starts while the flow is still being put on the page is dropped by some browsers,
     // so the page moves once the flow is in place, and again when a fetched flow has been drawn.
-    const toFlow = () => requestAnimationFrame(() => requestAnimationFrame(() => {
-      const y = stageEl.getBoundingClientRect().top + window.scrollY - 84;
-      try { window.scrollTo({ top: y, behavior: 'smooth' }); } catch (err) { window.scrollTo(0, y); } }));
+    // (later that day: "It's still not scrolling up" on a part picked for the first time.) The move is now a plain
+    // jump, which a browser cannot drop part-way as it can a smooth scroll, and it is tried again after the flow has
+    // had time to be drawn, for as long as the flow is not yet at the top.
+    const jump = () => { const t = stageEl.getBoundingClientRect().top; if (Math.abs(t - 84) > 4) window.scrollTo(0, t + window.scrollY - 84); };
+    const toFlow = () => { jump(); requestAnimationFrame(jump); [120, 400, 900].forEach(ms => setTimeout(() => { if (b.getAttribute('aria-pressed') === 'true') jump(); }, ms)); };
     if (it && it.dataset.lazy) { const u = it.dataset.lazy; delete it.dataset.lazy;
       it.style.minHeight = '320px'; it.innerHTML = '<p class="sub">Loading the word flow.</p>';
       fetch(u).then(r => r.ok ? r.json() : Promise.reject()).then(j => { it.innerHTML = j.h; it.style.minHeight = ''; if (window.lmFlowReset) window.lmFlowReset(it); window.dispatchEvent(new Event('resize')); toFlow(); })
