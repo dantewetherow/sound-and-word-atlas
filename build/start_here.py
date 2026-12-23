@@ -35,16 +35,16 @@ ROUTES = [
 CSS = """
 /* Start here: three routes on one screen (23 December 2026) */
 .start-page .wrap { max-width: 1100px; }
-.start-page .hero { padding-top: 14px; padding-bottom: 14px; }
+main.door-page.start-page .hero { padding-top: 10px; padding-bottom: 10px; }
 .start-page h1 { margin: 0 0 4px; font-size: clamp(1.8rem, 4vw, 2.5rem); }
 .start-page .lead { margin: 0; }
-.st-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 10px; }
+.st-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 8px; }
 .st-tabs button { font: inherit; font-size: 1.05rem; padding: 10px 16px; min-height: 44px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); cursor: pointer; }
 .st-tabs button[aria-selected="true"] { background: var(--ink); color: var(--card); border-color: var(--ink); }
 .st-panel[hidden] { display: none; }
-.st-for { color: var(--soft); margin: 0 0 12px; }
-.st-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; list-style: none; padding: 0; margin: 0 0 16px; }
-.st-cards a { display: block; height: 100%; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); text-decoration: none; }
+.st-for { color: var(--soft); margin: 0 0 8px; }
+.st-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; list-style: none; padding: 0; margin: 0 0 12px; }
+.st-cards a { display: block; height: 100%; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); text-decoration: none; }
 .st-cards a:hover { border-color: var(--verb); }
 .st-cards .st-n { display: block; font-size: 1.6rem; font-weight: 600; color: var(--verb); line-height: 1; margin-bottom: 6px; }
 .st-cards b { display: block; font-size: 1.15rem; margin-bottom: 4px; }
