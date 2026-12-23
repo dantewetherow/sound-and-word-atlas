@@ -85,6 +85,7 @@ def masked(el):
 def check_page(path):
     soup = BeautifulSoup(pathlib.Path(path).read_text(encoding="utf-8"), "html.parser")
     for t in soup(["script", "style", "svg", "noscript"]): t.decompose()
+    for t in soup("cite"): t.decompose()                  # the title of a cited work is quoted as printed and cannot be reworded (23 December 2026)
     # The dog and the man (19 December 2026): its tables hold the drill's own sentences, which grow to 39 words on
     # purpose. They are checked by seed_dog_man.check(), so the length rule for teacher prose does not apply to them.
     for t in soup.select("table.sd-gtbl"): t.decompose()

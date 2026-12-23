@@ -2054,3 +2054,11 @@ main.door-page:has(.mk) #marks-h { position: absolute; width: 1px; height: 1px; 
 main.door-page:has(.mk) .hero .wrap { padding-block: 10px 2px; gap: 2px; }
 main.door-page:has(.mk) .hero .lead { display: none; }
 .mk { scroll-margin-top: 66px; }
+
+/* Spelling and morphology: what six reviews found (23 December 2026) */
+.rv-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.rv-table th, .rv-table td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.rv-table th { font-weight: 600; color: var(--soft); font-size: 0.85rem; }
+.rv-scroll { overflow-x: auto; }
+.rv-table td:first-child { min-width: 11em; }
+.src cite { font-style: normal; }
