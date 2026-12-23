@@ -53,11 +53,18 @@
     stageEl.querySelectorAll(':scope > .pflow-item').forEach(m => { m.hidden = m.dataset.f !== b.dataset.f; });
     // a flow that is not on the page yet is fetched when it is picked (21 December 2026)
     const it = [...stageEl.querySelectorAll(':scope > .pflow-item')].find(m => !m.hidden);
-    stageEl.scrollIntoView({ block: 'start', behavior: 'smooth' });      // the buttons are below the flow now (22 December 2026)
-    if (it && it.dataset.lazy) { const u = it.dataset.lazy; delete it.dataset.lazy; it.innerHTML = '<p class="sub">Loading the word flow.</p>';
-      fetch(u).then(r => r.ok ? r.json() : Promise.reject()).then(j => { it.innerHTML = j.h; if (window.lmFlowReset) window.lmFlowReset(it); window.dispatchEvent(new Event('resize')); })
-        .catch(() => { it.dataset.lazy = u; it.innerHTML = '<p class="sub">The word flow did not load. Pick it again to retry.</p>'; }); }
+    // The buttons are below the flow, so one tap brings the flow into view (Dante, 22 December 2026: "Right now it
+    // takes two taps"). A scroll that starts while the flow is still being put on the page is dropped by some browsers,
+    // so the page moves once the flow is in place, and again when a fetched flow has been drawn.
+    const toFlow = () => requestAnimationFrame(() => requestAnimationFrame(() => {
+      const y = stageEl.getBoundingClientRect().top + window.scrollY - 84;
+      try { window.scrollTo({ top: y, behavior: 'smooth' }); } catch (err) { window.scrollTo(0, y); } }));
+    if (it && it.dataset.lazy) { const u = it.dataset.lazy; delete it.dataset.lazy;
+      it.style.minHeight = '320px'; it.innerHTML = '<p class="sub">Loading the word flow.</p>';
+      fetch(u).then(r => r.ok ? r.json() : Promise.reject()).then(j => { it.innerHTML = j.h; it.style.minHeight = ''; if (window.lmFlowReset) window.lmFlowReset(it); window.dispatchEvent(new Event('resize')); toFlow(); })
+        .catch(() => { it.dataset.lazy = u; it.style.minHeight = ''; it.innerHTML = '<p class="sub">The word flow did not load. Pick it again to retry.</p>'; }); }
     window.dispatchEvent(new Event('resize'));           // a flow that was hidden is laid out now it has a width
+    toFlow();
   });
   // the order switch on each group: most words first, or A to Z. The choice is remembered in this browser.
   document.querySelectorAll('.psort').forEach(p => {
