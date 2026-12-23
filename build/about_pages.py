@@ -123,6 +123,8 @@ def write(OUT, page, header, footer, svg_of, LW):
 <h2 id="who-h">Who made it</h2>
 <p>Legomorphic Notation and this site are the work of {HOLDER} The writers it builds on are on the <a href="credits.html">Credits</a> page.</p>
 {CONTACT}
+<p class="signoff">I thought it through and though it was tough I was thorough.</p>
+<p class="signoff-ipa" lang="en-fonipa" title="IPA, North American">/a&#618; &#712;&#952;&#593;t &#618;t &#712;&#952;&#633;u &#601;n &#712;&eth;o&#650; &#618;t w&#601;z &#712;t&#652;f a&#618; w&#601;z &#712;&#952;&#605;o&#650;/</p>
 </div></section>
 </main>
 {footer(0)}"""

@@ -1942,7 +1942,7 @@ header.site.pinned details.navg .ng-panel { max-height: calc(100dvh - 150px); ov
 /* the home page's map of the site: the header's groups, each with its pages and one line (21 December 2026) */
 .home-map h2 { margin-bottom: .6rem; }
 .hm-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1.4rem 2rem; }
-.hm-group h3 { margin: 0 0 .35rem; font-size: 1.05rem; }
+.hm-group h3 { margin: 0 0 .55rem; padding-bottom: .25rem; font-size: 1.5rem; line-height: 1.2; border-bottom: 2px solid var(--line); }   /* larger, so the group names stand out from their lists (Dante, 23 December 2026) */
 .hm-group ul { list-style: none; margin: 0; padding: 0; }
 .hm-group li { margin: 0 0 .45rem; line-height: 1.35; }
 .hm-group li a { font-weight: 600; display: block; }
@@ -1978,3 +1978,7 @@ header.site.pinned details.navg .ng-panel { max-height: calc(100dvh - 150px); ov
 /* the flow on show sits above its buttons (22 December 2026) */
 .pflow-stage { scroll-margin-top: 84px; }
 .pflow-more { margin-top: 14px; }
+
+/* the sentence that closes the About page (moved from the home page, 23 December 2026) */
+.signoff { font-family: var(--display, serif); font-style: italic; font-size: clamp(1.15rem, 2.6vw, 1.5rem); margin: 2.2rem 0 2px; color: var(--ink); }
+.signoff-ipa { font-size: clamp(0.95rem, 2.2vw, 1.15rem); letter-spacing: .02em; color: var(--soft); margin: 0; }
