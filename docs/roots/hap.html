@@ -208,7 +208,7 @@
   const pidOf = p => 'p-' + (p.endsWith('-') ? 'pre-' : p.startsWith('-') ? 'suf-' : '') + p.replace(/^-|-$/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   async function pullBar(m, path) {
     let bar = m.querySelector(':scope > .mpull-bar');
-    if (!bar) { bar = document.createElement('p'); bar.className = 'mpull-bar'; const l = m.querySelector(':scope > .mlist'); if (!l) return; l.after(bar); }
+    if (!bar) { bar = document.createElement('p'); bar.className = 'mpull-bar'; const l = m.querySelector(':scope > .mgloss') || m.querySelector(':scope > .mpath'), l2 = m.querySelector(':scope > .mlist'); if (l) l.after(bar); else if (l2) l2.before(bar); else return; }   // right under the word sum and its meaning (Dante, 22 December 2026), where it used to sit under the list of words
     const base = m.dataset.base, own = pidOf(base), wanted = path.join('|');
     bar.dataset.for = wanted; bar.hidden = true;
     if (path.length < 2) return;
