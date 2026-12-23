@@ -97,3 +97,29 @@ Their account of Goodwin and Ahn 2013 (which we have not read; cite only as repo
 What they say is missing. Studies that vary one feature at a time (dose, how explicit, how deep); comparisons with other approaches; retention; transfer measured on purpose; detail on what was taught; fidelity data. Their summary: the research says morphology teaching works and says very little about for whom, under what conditions, or which features make it work (p. 30).
 
 What this means for us, to be checked with Dante. (1) The best current estimate for spelling from morphology teaching in English is small to moderate, larger for taught words, with some carry-over to new words. This is the strongest support the site has, and it is rated low certainty by its own authors. (2) Nothing here shows morphology beating well-taught phonics or other language teaching. The claim the site can make is "worth including", and it cannot claim "better than". (3) Word choice matters, because most of the gain is on words taught: the families and lists should be made of words learners need. (4) There is almost no evidence for or against starting in kindergarten and grade 1. (5) Matrices, word sums, roots and notation are not tested as separate ingredients anywhere in this set.
+
+## Bowers, Kirby and Deacon 2010, morphological instruction, preschool to grade 8
+
+Review of Educational Research 80(2), 144-179. doi 10.3102/0034654309359353. Read in full from the publisher PDF Dante sent (text, tables 1 to 7 and notes; reference list not read).
+
+What was pooled. 22 studies (18 separate samples), 2,652 learners, preschool to grade 8, at least one third of the teaching on morphology. 18 studies in English, 2 Norwegian, 1 Danish, 1 Dutch. Only 5 of the 18 samples were randomly assigned as individuals. Effect sizes (Cohen's d) are plain averages: not weighted by sample size, no confidence intervals, no significance tests. Read every figure below as a description of these studies, which is how the authors present them.
+
+Main numbers (table 3). Against usual teaching: morphological tasks 0.65, other sub-word tasks such as phonological awareness 0.34, word-level outcomes 0.41, comprehension 0.28. Against another taught programme (mostly phonological or vocabulary teaching): morphological tasks 0.51, and close to zero for the rest (0.08, 0.12, -0.08).
+
+Spelling (table 4). Against usual teaching 0.49 from 21 effects. Against another taught programme 0.05 from 9 effects. Word reading the same shape: 0.41 and 0.05. Vocabulary 0.35 and 0.20.
+
+Their reading of the alternative-programme result: the other programmes were established methods, so matching them shows morphology teaching does as well as established methods (p. 167-168). They also write that beyond morphological tasks it was "often no more effective than other well-established instructional methods".
+
+Less able readers (table 5). Larger average effects at every level (word level 0.57 against 0.40 for unselected classes). The authors name the confound themselves: nearly all the less able groups were taught one to one or in small groups, and most unselected groups as whole classes.
+
+Younger learners (table 6). Preschool to grade 2 gained at least as much as grades 3 to 8 against usual teaching (word level 0.57 and 0.37) but not against an alternative programme (-0.07 and 0.15). Six studies from four samples, two of them preschool oral-language studies and one in Norwegian. The authors say there were too few to be confident.
+
+Integrated or isolated (table 7). Morphology taught with other literacy content did better on most comparisons than morphology taught alone (word level 0.46 and 0.38 against usual teaching; 0.22 and 0.05 against an alternative).
+
+What was taught (table 2). All studies taught affixes; 8 of the 21 targeted bases. Few targeted bound bases, word origin, or the spelling changes at a join. The authors did not compare these features because no study varied them.
+
+Ideas they offer and do not test. Morphology as a "binding agent" for spelling, sound and meaning in a word's mental entry (Perfetti's lexical quality hypothesis). Motivation: several study authors remarked on learners' enthusiasm, and no study measured it, so they call it speculative. Problem-solving or "detective" framing, used in four studies, "may be" what gets transfer; too few studies to test. Peter Bowers is the first author and went on to develop Structured Word Inquiry, so the problem-solving suggestion is the authors' own interest and is marked by them as untested.
+
+Limits they state. Few studies; high variability; ability confounded with group size; languages pooled.
+
+What this means for us, to be checked with Dante. (1) Same shape as Colenbrander 2024 fourteen years later: a gain over usual teaching, no gain over another well-taught programme. (2) Dante's classroom observation that groups are interested and attentive matches what these study authors remarked on, and like theirs it is an observation and has not been measured. (3) The site teaches bound bases, word origin and the spelling changes at a seam, which are the features the research has looked at least.
