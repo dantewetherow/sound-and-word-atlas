@@ -1079,7 +1079,7 @@ body.board .sb-word { min-height: 190px; }
 
 /* the home page (21 November 2026): the four primary buttons sit under the title, so the bar above leaves out the
    doors and the site's name until it pins on scrolling; every other page keeps them in the bar */
-header.site.is-home:not(.pinned) :is(nav.doors, .brand .nm, .menu) { display: none; }
+header.site.is-home:not(.pinned) .brand .nm { display: none; }   /* the menu lists show on the landing page too (24 December 2026) */
 header.site.is-home:not(.pinned) .brand small { font-size: 0.8rem; }
 .landing .home-doors { margin: 22px 0 6px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
 .landing .home-doors .door-tile { padding: 18px 20px; }
