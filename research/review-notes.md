@@ -201,3 +201,23 @@ Quality. No trial described how allocation was concealed. Only four of 22 tested
 The authors' conclusion. Systematic teaching of letter-sound correspondences and decoding, applied in reading and writing, is the only approach with confirmed benefit for reading and spelling in reading disability. Work on underlying causes (auditory training, lenses, motor exercises) is not confirmed.
 
 What this means for us, to be checked with Dante. (1) For "what tells us anything we do makes a difference": randomized trials, transfer measures only, and explicit phonics still shows a gain. (2) The gain is modest: 0.2 to 0.3. (3) Things that sound scientific and target a supposed cause (lenses, auditory training, motor programmes) have no confirmed effect. (4) Developer-taught programmes look three times as good as teacher-taught ones, a caution for any claim made from Dante's own teaching of his own system.
+
+## Gillespie and Graham 2014, writing interventions, learners with learning disabilities
+
+Exceptional Children 80(4), 454-473. doi 10.1177/0014402914527238. Read in full from the publisher PDF Dante sent (text and tables 1 to 4; the reference list was in the extracted text and was skimmed, not checked).
+
+What was pooled. 43 studies to December 2011, grades 1 to 12 with documented learning disabilities; 35 of them in grades 4 to 8. Outcome: the quality of the learner's writing only. 44% true experiments. Few reported fidelity. One effect size per study.
+
+Main number. 0.74 [0.55, 0.94]. 86% of studies positive.
+
+By kind of teaching (table 3). Strategy instruction (the teacher models a strategy for planning, drafting or revising, learners practise it over at least two sessions until they use it alone) 1.09 [0.72, 1.47], 15 studies. Within that, Self-Regulated Strategy Development 1.33 against 0.76 for other strategy teaching; the higher-quality strategy studies gave 0.73; teachers delivering it got 0.85 and researchers 0.63. Dictation (the learner speaks the composition, an adult writes it down) 0.55, six short studies. Goal setting (a specific goal for the piece, such as including the parts of a persuasive essay) 0.57, four studies. Process writing (cycles of planning, drafting, revising and publishing for a real audience, with mini-lessons) 0.43, four studies, grades 1 to 5. Not reliable: prewriting activities such as graphic organizers 0.33; prompts and cue cards 0.24.
+
+Teaching against handing over a tool. Where learners were taught how to do a writing process (modelling, practice, a goal of independent use), 0.93. Where they were only given an organizer, cue card or prompt with little or no teaching, 0.22 and not reliable. The authors call this the first test of the claim that explicit instruction is what matters for these learners.
+
+On spelling and handwriting. Dictation helps because it takes away the load of handwriting and spelling, which the authors read as evidence that weak transcription holds back composing. They found no handwriting or spelling study that measured writing quality, so this review cannot say that teaching spelling improves writing.
+
+One motivation finding in table 1 (not pooled): two Spanish studies of teaching self-efficacy and motivation for writing gave 1.10 and 1.59, both lower-quality studies.
+
+Limits they state. Possible publication bias; varied comparison conditions; study quality (60% of indicators met); mostly grades 4 to 8; maintenance tested in few studies.
+
+What this means for us, to be checked with Dante. (1) The largest effects in anything we have read are for teaching learners a strategy explicitly, with modelling and practice to independence. (2) A tool without teaching did close to nothing. That applies to a matrix, a flow or a set of marks as much as to a graphic organizer. (3) Clear goals for a piece of work helped, cheaply. (4) For a learner whose spelling blocks their writing, dictation lets the ideas out while spelling is taught separately.
