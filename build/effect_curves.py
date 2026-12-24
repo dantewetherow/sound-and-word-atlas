@@ -6,7 +6,7 @@ of the strongest effect sizes in broad educational practice on the illustrations
 
 Each row of a figure is one comparison. The grey curve is the comparison group, labelled with what that group was
 doing: no teaching on the subject ("dug in the sand", Dante's phrase of 23 December), the school's usual teaching,
-another taught programme, or comparison groups of several kinds. The coloured curve is the taught group, moved by the
+another taught program, or comparison groups of several kinds. The coloured curve is the taught group, moved by the
 effect size. A dashed line on every row marks tutoring at 0.29, the pooled result of randomized trials of tutoring in
 Nickow, Oreopoulos and Quan 2023, known to us from its abstract. The "ahead of N in 100" figures are the normal curve's
 area below the effect size, and are our arithmetic.
@@ -17,7 +17,7 @@ effect size itself, and real scores do not always fit it.
 import math
 
 BENCH = 0.29
-KIND = {"sand": "dug in the sand", "usual": "usual teaching", "other": "another programme", "mixed": "mixed comparisons"}
+KIND = {"sand": "dug in the sand", "usual": "usual teaching", "other": "another program", "mixed": "mixed comparisons"}
 W, H, PADX, BASE, TOP = 360, 96, 8, 70, 14
 LO, HI = -3.0, 4.6
 

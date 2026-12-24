@@ -41,11 +41,11 @@ def write(OUT, door_page, X):
     f_bloom = ec.figure([
         (2.0, "usual", "One to one tutoring against a conventional class of about 30, in two doctoral studies (as Bloom 1984 is reported)."),
         (0.29, "mixed", "Tutoring across dozens of randomized trials (Nickow and others 2023)."),
-        (0.06, "mixed", "The average of 141 large funded trials of school programmes (Lortie-Forgues and Inglis 2019)."),
+        (0.06, "mixed", "The average of 141 large funded trials of school programs (Lortie-Forgues and Inglis 2019)."),
     ], ec.KEY)
     f_fade = ec.figure([
-        (0.37, "mixed", "Reading programmes, tested at the end of the teaching (Suggate 2014)."),
-        (0.22, "mixed", "The same programmes, tested about eleven months later."),
+        (0.37, "mixed", "Reading programs, tested at the end of the teaching (Suggate 2014)."),
+        (0.22, "mixed", "The same programs, tested about eleven months later."),
     ], ec.KEY)
 
     body = f"""<section class="hero"><div class="wrap">
@@ -58,7 +58,7 @@ def write(OUT, door_page, X):
 <section class="about" id="study"><div class="wrap">
 <h2>How a study decides whether teaching worked</h2>
 <p>A controlled study has two groups of learners. One group is taught the thing being tested. The other, the comparison group, is not. Both groups take the same test at the end, and the study reports the gap between them. In the best studies a coin toss decides which learner goes into which group, because any other way of choosing can put the keener or the stronger learners on one side.</p>
-<p>What the comparison group does in the meantime matters as much as the teaching. There are three common arrangements. In the first, the comparison group gets no teaching on the subject at all: it waits, or does something unrelated. On this site we call that digging in the sand. In the second, the comparison group carries on with the school&rsquo;s usual teaching. In the third, the comparison group is taught a different programme with the same care and for the same number of hours. A practice that beats the sandbox has shown that teaching is better than no teaching. Only a practice that beats another well-taught programme has shown that it is the better way to teach.</p>
+<p>What the comparison group does in the meantime matters as much as the teaching. There are three common arrangements. In the first, the comparison group gets no teaching on the subject at all: it waits, or does something unrelated. On this site we call that digging in the sand. In the second, the comparison group carries on with the school&rsquo;s usual teaching. In the third, the comparison group is taught a different program with the same care and for the same number of hours. A practice that beats the sandbox has shown that teaching is better than no teaching. Only a practice that beats another well-taught program has shown that it is the better way to teach.</p>
 <p>The gap between the groups is reported as an effect size: the difference between the two averages, counted in standard deviations, which is a measure of how spread out the scores are. An effect size of 0 means the groups scored the same. On a normal curve, an effect of 0.29 puts the average taught learner ahead of 61 in 100 learners of the comparison group, where no effect would put them ahead of 50. The percentages on this page are our arithmetic from the normal curve.</p>
 {f_read}
 <p>The first row is what a study finds when the teaching did nothing. The second is one of the strongest results there is from randomized trials in ordinary schools: tutoring, at 0.29. Nickow and others (2023) pooled the randomized trials of tutoring from preschool to grade 12 and call it one of the most versatile tools available. We have read that review&rsquo;s abstract and not the paper. Its dashed line is on every figure on this page and on the <a href="spelling-review.html">review of spelling and morphology</a>, so that each result can be judged against it.</p>
@@ -67,7 +67,7 @@ def write(OUT, door_page, X):
 <section class="about" id="review"><div class="wrap">
 <h2>What a review of many studies adds, and what it loses</h2>
 <p>One study of forty learners can come out high or low by chance. A meta-analysis gathers every controlled study on a question, turns each result into an effect size and reports the average. That average is steadier than any one study. A good review also tests whether the result changes with the learners&rsquo; age, the hours of teaching, the kind of test and the kind of comparison group.</p>
-<p>The cost is that the average is taken over programmes that may share little more than a label. The 53 studies pooled by Hall and others (2023) tested 70 different reading programmes. Because of this a review can say that teaching of a certain kind tends to help. It cannot say which part of a programme did the work, because the studies almost never changed one part at a time. Bowers, Kirby and Deacon (2010) say this of morphology teaching, and Colenbrander and others (2024) say it again fourteen years later.</p>
+<p>The cost is that the average is taken over programs that may share little more than a label. The 53 studies pooled by Hall and others (2023) tested 70 different reading programs. Because of this a review can say that teaching of a certain kind tends to help. It cannot say which part of a program did the work, because the studies almost never changed one part at a time. Bowers, Kirby and Deacon (2010) say this of morphology teaching, and Colenbrander and others (2024) say it again fourteen years later.</p>
 <p>A review also inherits the faults of its studies. One research team supplied more than half of the effect sizes in the spelling review by Chandler and others (2025). In the review of spoken language teaching by Donolato and others (2023), the median study had a 22 in 100 chance of detecting the effect the review found, which means most of its studies were too small to see what they were looking for.</p>
 </div></section>
 
@@ -79,15 +79,15 @@ def write(OUT, door_page, X):
 {f_cmp}
 
 <h3 class="rv-find">The researchers wrote the test</h3>
-<p>A test written for a study usually samples what the study taught. Cheung and Slavin (2016) looked at 645 studies of school programmes and report in their abstract that effects were roughly twice as large on tests made by the experimenters as on independent tests. In the spelling review above, the effect was 0.64 on the words that had been taught and 0.07 on words that had not.</p>
+<p>A test written for a study usually samples what the study taught. Cheung and Slavin (2016) looked at 645 studies of school programs and report in their abstract that effects were roughly twice as large on tests made by the experimenters as on independent tests. In the spelling review above, the effect was 0.64 on the words that had been taught and 0.07 on words that had not.</p>
 {f_test}
 
-<h3 class="rv-find">The people who built the programme taught it</h3>
-<p>In the randomized trials pooled by Galuschka and others (2014), the effect was 0.81 where the authors of the study did the teaching and 0.25 where teachers did. A developer knows the programme, believes in it and is teaching a small group under good conditions. A school gets the programme without the developer.</p>
+<h3 class="rv-find">The people who built the program taught it</h3>
+<p>In the randomized trials pooled by Galuschka and others (2014), the effect was 0.81 where the authors of the study did the teaching and 0.25 where teachers did. A developer knows the program, believes in it and is teaching a small group under good conditions. A school gets the program without the developer.</p>
 {f_who}
 
 <h3 class="rv-find">The studies were small</h3>
-<p>Cheung and Slavin (2016) report effects roughly twice as large in small trials as in large ones. Slavin and Smith (2009) found the same in 185 studies of mathematics programmes. A small study can be run closely by its authors, and a small study with a disappointing result is easy to leave unpublished.</p>
+<p>Cheung and Slavin (2016) report effects roughly twice as large in small trials as in large ones. Slavin and Smith (2009) found the same in 185 studies of mathematics programs. A small study can be run closely by its authors, and a small study with a disappointing result is easy to leave unpublished.</p>
 
 <h3 class="rv-find">The studies that found nothing were not published</h3>
 <p>Cheung and Slavin (2016) report effects roughly twice as large in published articles as in unpublished reports. Reviews can test for this, because small studies with weak results go missing in a pattern. Galuschka and others (2020) found that pattern in spelling studies and lowered their estimate from 0.68 to 0.43. Donolato and others (2023) found it in studies of spoken language teaching, where one correction brought their estimate of 0.27 to about zero.</p>
@@ -95,11 +95,11 @@ def write(OUT, door_page, X):
 
 <section class="about" id="strict"><div class="wrap">
 <h2>What happens when the tests are made strict</h2>
-<p>Two public bodies, the Education Endowment Foundation in England and the National Center for Education Evaluation in the United States, pay for large randomized trials of school programmes, with independent tests and with teachers doing the teaching. Lortie-Forgues and Inglis (2019) gathered 141 of these trials, covering more than 1.2 million learners. The average effect was 0.06, and the range of uncertainty around each result was wide enough that the authors call the trials often uninformative. Kraft (2023) reports that 36 in 100 effect sizes from randomized trials with standardized tests are below 0.05.</p>
+<p>Two public bodies, the Education Endowment Foundation in England and the National Center for Education Evaluation in the United States, pay for large randomized trials of school programs, with independent tests and with teachers doing the teaching. Lortie-Forgues and Inglis (2019) gathered 141 of these trials, covering more than 1.2 million learners. The average effect was 0.06, and the range of uncertainty around each result was wide enough that the authors call the trials often uninformative. Kraft (2023) reports that 36 in 100 effect sizes from randomized trials with standardized tests are below 0.05.</p>
 <p>Results are also seldom checked by a second team. Makel and Plucker (2014) searched the whole history of the hundred leading education journals and found that 0.13 in 100 articles were replications. Most of those replications agreed with the original study, but fewer agreed when no author of the original was among the authors of the replication.</p>
-<p>Gains fade. Suggate (2014) gathered reading studies that tested learners again, on average eleven months later. The effect was 0.37 at the end of teaching and 0.22 at the later test, and the abstract says that phonics and fluency programmes held up less well than comprehension programmes. Most studies never test again: in the reviews of spelling teaching we read, about one in three did.</p>
+<p>Gains fade. Suggate (2014) gathered reading studies that tested learners again, on average eleven months later. The effect was 0.37 at the end of teaching and 0.22 at the later test, and the abstract says that phonics and fluency programs held up less well than comprehension programs. Most studies never test again: in the reviews of spelling teaching we read, about one in three did.</p>
 {f_fade}
-<p>Because of all this, Kraft (2020) argues in his abstract that the old rule of thumb from Jacob Cohen, by which 0.2 is small and 0.8 is large, does not fit school programmes, where effects that the rule calls small are large beside what most programmes achieve in the field. On that view tutoring at 0.29 is a large effect, and it is the reason for the dashed line.</p>
+<p>Because of all this, Kraft (2020) argues in his abstract that the old rule of thumb from Jacob Cohen, by which 0.2 is small and 0.8 is large, does not fit school programs, where effects that the rule calls small are large beside what most programs achieve in the field. On that view tutoring at 0.29 is a large effect, and it is the reason for the dashed line.</p>
 </div></section>
 
 <section class="about" id="failures"><div class="wrap">
@@ -110,26 +110,26 @@ def write(OUT, door_page, X):
 <h3 class="rv-find">Reading and spelling left to be picked up</h3>
 <p>For a generation many schools in North America taught reading without systematic teaching of letter-sound correspondences, on the view that children would work the code out from reading and writing. The National Reading Panel&rsquo;s analysis (Ehri and others 2001) found that systematic phonics gave 0.41 on reading over unsystematic phonics or none, and 0.55 when it began by grade 1; we have read its abstract. The <a href="invented-spelling.html">article on invented spelling</a> follows one strand of that period.</p>
 <h3 class="rv-find">Treatments sold on a cause</h3>
-<p>Coloured overlays and lenses, auditory training and other treatments were sold on a theory of what causes reading difficulty. In randomized trials they gave effects that could not be told apart from zero, and coloured lenses did no better than placebo lenses (Galuschka and others 2014). Programmes sold as multisensory did no better than other explicit, systematic programmes (Hall and others 2023).</p>
+<p>Coloured overlays and lenses, auditory training and other treatments were sold on a theory of what causes reading difficulty. In randomized trials they gave effects that could not be told apart from zero, and coloured lenses did no better than placebo lenses (Galuschka and others 2014). Programs sold as multisensory did no better than other explicit, systematic programs (Hall and others 2023).</p>
 </div></section>
 
 <section class="about" id="limits"><div class="wrap">
 <h2>What the numbers cannot tell a teacher</h2>
-<p>An effect size is an average over a group, and it says nothing certain about one learner. In the Structured Word Inquiry trial the programme did about as well as its comparison overall, and the weakest readers did worse in it on one measure. A second limit is that almost no study separates the ingredients of a programme, so nobody knows whether the word sums, the matrix or the practice did the work. A third is that few studies measure anything beyond a test score a few weeks later. Bowers, Kirby and Deacon (2010) note that study authors often remarked on how keen the learners were, and that none had measured it. Donolato and others (2023) note that no study in their review measured harm, such as what a child misses when taken out of class for the programme.</p>
+<p>An effect size is an average over a group, and it says nothing certain about one learner. In the Structured Word Inquiry trial the program did about as well as its comparison overall, and the weakest readers did worse in it on one measure. A second limit is that almost no study separates the ingredients of a program, so nobody knows whether the word sums, the matrix or the practice did the work. A third is that few studies measure anything beyond a test score a few weeks later. Bowers, Kirby and Deacon (2010) note that study authors often remarked on how keen the learners were, and that none had measured it. Donolato and others (2023) note that no study in their review measured harm, such as what a child misses when taken out of class for the program.</p>
 <p>None of this makes the research useless. A few results have held under strict conditions and across many teams, and they are the ones to build on. But a bare claim that a practice is evidence-based says very little until it comes with the comparison, the test and the teacher.</p>
 </div></section>
 
 <section class="about" id="ask"><div class="wrap">
-<h2>Five questions to ask of any study or programme</h2>
+<h2>Five questions to ask of any study or program</h2>
 <p>These are ours, drawn from the sections above.</p>
 <ol>
-<li>Compared with what? Find out whether the comparison group dug in the sand, had usual teaching or had another programme taught just as well.</li>
+<li>Compared with what? Find out whether the comparison group dug in the sand, had usual teaching or had another program taught just as well.</li>
 <li>Tested on what? A published test, or the researchers&rsquo; own test of the material they taught?</li>
 <li>Who taught it? The people who built it, or teachers and assistants with ordinary training?</li>
 <li>How many learners, and were they tested again later?</li>
-<li>Has a second team, with no stake in the programme, found the same?</li>
+<li>Has a second team, with no stake in the program, found the same?</li>
 </ol>
-<p>A programme with good answers to all five is rare. One good example of how to ask them is the trial of Structured Word Inquiry by Colenbrander and others (2022), which is set out in the <a href="spelling-review.html#swi">review</a>: it was registered in advance, it used a taught comparison programme, teaching assistants did the teaching, and the authors published a result that did not favour the programme.</p>
+<p>A program with good answers to all five is rare. One good example of how to ask them is the trial of Structured Word Inquiry by Colenbrander and others (2022), which is set out in the <a href="spelling-review.html#swi">review</a>: it was registered in advance, it used a taught comparison program, teaching assistants did the teaching, and the authors published a result that did not favour the program.</p>
 </div></section>
 
 <section class="about" id="own"><div class="wrap">
@@ -149,19 +149,19 @@ def write(OUT, door_page, X):
 
 <section class="about" id="sources"><div class="wrap">
 <h2>Sources</h2>
-<p>The reviews by Bowers, Kirby and Deacon, Chandler, Colenbrander, Donolato, Galuschka and Hall and others, and Petersen-Brown and Kromminga, are listed with the way we read each on the <a href="spelling-review.html#sources">review page</a>. The papers below are known to us from their abstracts only, found by a search on 24 December 2026. Each link goes to a record of the paper.</p>
+<p>The reviews by Bowers, Kirby and Deacon, Chandler, Colenbrander, Donolato, Galuschka and Hall and others, and Petersen-Brown and Kromminga, are listed with the way we read each on the <a href="spelling-review.html#sources">review page</a>. The papers below are known to us from their abstracts only, found by a search on 24 December 2026. Each link goes to the publisher, to an open copy, or to a record of the paper.</p>
 <ul class="src">
 <li>Benjamin S. Bloom, <cite>&ldquo;The 2 Sigma Problem: The Search for Methods of Group Instruction as Effective as One-to-One Tutoring,&rdquo;</cite> <i>Educational Researcher</i>, 1984 (<a href="{C}w:1de2f586-a7bc-4552-9653-5cb7648f7222/">record</a>). Opening paragraph only.</li>
 <li>Howard S. Bloom and others, <cite>&ldquo;Performance Trajectories and Performance Gaps as Achievement Effect-Size Benchmarks for Educational Interventions,&rdquo;</cite> <i>Journal of Research on Educational Effectiveness</i>, 2008 (<a href="{C}w:cb21cb23-da2c-429f-a7db-08a2f079ddae/">record</a>). Not cited above; it gives yearly growth in achievement as a yardstick, and we would use it once read.</li>
-<li>Alan C. K. Cheung and Robert E. Slavin, &ldquo;How Methodological Features Affect Effect Sizes in Education,&rdquo; <i>Educational Researcher</i>, 2016 (<a href="{C}w:ad140704-9741-4fa2-b676-c53bf4cb6d19/">record</a>).</li>
+<li>Alan C. K. Cheung and Robert E. Slavin, &ldquo;How Methodological Features Affect Effect Sizes in Education,&rdquo; <i>Educational Researcher</i>, 2016 (<a href="{C}w:ad140704-9741-4fa2-b676-c53bf4cb6d19/">record</a>; <a href="https://bestevidence.org/2021/02/07/methods-methodological-features-and-effect-sizes/">the authors&rsquo; summary</a>).</li>
 <li>Linnea C. Ehri and others, <cite>&ldquo;Systematic Phonics Instruction Helps Students Learn to Read: Evidence from the National Reading Panel&rsquo;s Meta-Analysis,&rdquo;</cite> <i>Review of Educational Research</i>, 2001 (<a href="https://journals.sagepub.com/doi/10.3102/00346543071003393">publisher</a>).</li>
-<li>Matthew A. Kraft, &ldquo;Interpreting Effect Sizes of Education Interventions,&rdquo; <i>Educational Researcher</i>, 2020 (<a href="{C}w:77374d31-8f8c-4dca-81d1-e721bc062736/">record</a>).</li>
+<li>Matthew A. Kraft, &ldquo;Interpreting Effect Sizes of Education Interventions,&rdquo; <i>Educational Researcher</i>, 2020 (<a href="https://annenberg.brown.edu/publications/interpreting-effect-sizes-education-interventions">open copy at Brown University</a>).</li>
 <li>Matthew A. Kraft, &ldquo;The Effect-Size Benchmark That Matters Most: Education Interventions Often Fail,&rdquo; <i>Educational Researcher</i>, 2023 (<a href="{C}w:eb9433a1-e1f3-4049-bca1-3c6f9b820445/">record</a>).</li>
-<li>Hugues Lortie-Forgues and Matthew Inglis, &ldquo;Rigorous Large-Scale Educational RCTs Are Often Uninformative: Should We Be Concerned?&rdquo; <i>Educational Researcher</i>, 2019 (<a href="{C}w:75e22ec4-83c4-49e4-b4e3-533dd83fbd1e/">record</a>).</li>
+<li>Hugues Lortie-Forgues and Matthew Inglis, &ldquo;Rigorous Large-Scale Educational RCTs Are Often Uninformative: Should We Be Concerned?&rdquo; <i>Educational Researcher</i>, 2019 (<a href="https://eprints.whiterose.ac.uk/141754/">open copy at White Rose</a>).</li>
 <li>Matthew C. Makel and Jonathan A. Plucker, &ldquo;Facts Are More Important Than Novelty: Replication in the Education Sciences,&rdquo; <i>Educational Researcher</i>, 2014 (<a href="{C}w:d97b7bab-3def-4c7d-8882-34cb411fa45f/">record</a>).</li>
-<li>Andre Joshua Nickow, Philip Oreopoulos and Vincent Quan, &ldquo;The Promise of Tutoring for PreK&ndash;12 Learning: A Systematic Review and Meta-Analysis of the Experimental Evidence,&rdquo; <i>American Educational Research Journal</i>, 2023 (<a href="{C}w:0f9806ea-199f-42d2-9955-2cf17b8d7e11/">record</a>); and the working paper, &ldquo;The Impressive Effects of Tutoring on PreK-12 Learning,&rdquo; National Bureau of Economic Research, 2020 (<a href="{C}w:49469a66-4c80-468e-a526-524345b21761/">record</a>).</li>
+<li>Andre Joshua Nickow, Philip Oreopoulos and Vincent Quan, &ldquo;The Promise of Tutoring for PreK&ndash;12 Learning: A Systematic Review and Meta-Analysis of the Experimental Evidence,&rdquo; <i>American Educational Research Journal</i>, 2023 (<a href="https://journals.sagepub.com/doi/10.3102/00028312231208687">publisher</a>); and the working paper, &ldquo;The Impressive Effects of Tutoring on PreK-12 Learning,&rdquo; National Bureau of Economic Research, 2020 (<a href="https://www.nber.org/papers/w27476">open copy</a>).</li>
 <li>Robert E. Slavin and Dewi Smith, &ldquo;The Relationship Between Sample Sizes and Effect Sizes in Systematic Reviews in Education,&rdquo; <i>Educational Evaluation and Policy Analysis</i>, 2009 (<a href="{C}w:a57971ad-c408-4e75-a343-0dbafa007cdd/">record</a>).</li>
-<li>Sebastian P. Suggate, &ldquo;A Meta-Analysis of the Long-Term Effects of Phonemic Awareness, Phonics, Fluency, and Reading Comprehension Interventions,&rdquo; <i>Journal of Learning Disabilities</i>, 2014 (<a href="{C}w:53581512-0f3f-40cb-9c5a-4f9c992cfb72/">record</a>).</li>
+<li>Sebastian P. Suggate, &ldquo;A Meta-Analysis of the Long-Term Effects of Phonemic Awareness, Phonics, Fluency, and Reading Comprehension Interventions,&rdquo; <i>Journal of Learning Disabilities</i>, 2014 (<a href="https://doi.org/10.1177/0022219414528540">doi</a>; <a href="https://epub.uni-regensburg.de/35639/">open copy at Regensburg</a>).</li>
 </ul>
 </div></section>"""
     door_page("education-research", "How education research works, and where it fails",
