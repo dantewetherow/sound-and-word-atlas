@@ -27,6 +27,8 @@ The percentages beside effect sizes, the sorting into supported, not supported a
 that begins "On this site" are ours.
 """
 
+import effect_curves as ec
+
 CSS = """
 /* Spelling and morphology: what the reviews found (23 December 2026, rewritten 24 December) */
 .rv-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
@@ -41,16 +43,52 @@ CSS = """
 
 
 def write(OUT, door_page, X):
+    F = {
+      "read": ec.figure([
+        (0.07, "mixed", "Spelling teaching, tested on words that were not taught (Petersen-Brown and Kromminga 2024)."),
+        (0.33, "mixed", "Reading teaching for learners with or at risk for dyslexia (Hall and others 2023)."),
+        (0.93, "mixed", "A writing process taught to learners with learning disabilities (Gillespie and Graham 2014)."),
+      ], "The grey curve is the comparison group, and the words under it say what that group was doing: it dug in the sand (no teaching on the subject), it had the school&rsquo;s usual teaching, it had another taught programme, or the review pooled comparisons of several kinds. The coloured curve is the taught group, moved by the effect size. The dashed line on every figure is tutoring at 0.29, one of the strongest results from randomized trials in ordinary schools (Nickow and others 2023, of which we have read the abstract)."),
+      "spell": ec.figure([
+        (0.52, "sand", "Spelling teaching against no spelling teaching (Petersen-Brown and Kromminga 2024)."),
+        (0.17, "usual", "Spelling teaching against a school&rsquo;s usual teaching or another method (the same review)."),
+      ], ec.KEY),
+      "phon": ec.figure([
+        (0.33, "mixed", "Reading programmes built on letter sounds and decoding, on published tests (Hall and others 2023)."),
+        (0.20, "mixed", "Phonics teaching in randomized trials, after the adjustment for unpublished studies (Galuschka and others 2014)."),
+      ], ec.KEY),
+      "morph": ec.figure([
+        (0.49, "usual", "Morphology teaching, effect on spelling, against usual classroom teaching (Bowers, Kirby and Deacon 2010)."),
+        (0.05, "other", "Morphology teaching, effect on spelling, against another taught programme (the same review)."),
+      ], ec.KEY),
+      "how": ec.figure([
+        (0.93, "mixed", "Learners taught how to carry out a writing process (Gillespie and Graham 2014)."),
+        (0.22, "mixed", "Learners given an organizer, cue card or prompt with little or no teaching (the same review)."),
+      ], ec.KEY),
+      "list": ec.figure([
+        (0.64, "mixed", "Spelling teaching, tested on the words that were taught (Petersen-Brown and Kromminga 2024)."),
+        (0.07, "mixed", "The same teaching, tested on words that were not taught."),
+      ], ec.KEY),
+      "alone": ec.figure([
+        (0.36, "mixed", "Morphology taught together with sounds, decoding or spelling, for learners with literacy difficulties (Goodwin and Ahn 2010)."),
+        (-0.05, "mixed", "Morphology taught alone to the same kind of learner (the same review)."),
+      ], ec.KEY),
+      "who": ec.figure([
+        (0.81, "mixed", "Treatments for reading disability taught by the study&rsquo;s own authors (Galuschka and others 2014)."),
+        (0.25, "mixed", "The same kinds of treatment taught by teachers."),
+      ], ec.KEY),
+    }
     body = """<section class="hero"><div class="wrap">
 <p class="eyebrow t-only"><a href="explanations.html">Reasons and sources</a> &middot; Spelling and morphology</p>
 <h1>Spelling and morphology: what the reviews found</h1>
 <p class="lead">This page is for a teacher or a learning assistance teacher who wants to know what the research supports before using a spelling or morphology programme, this one included. We read nine reviews in full and a tenth in part. Each review pools the controlled studies on a question and reports an average effect. We also read the thesis in which Structured Word Inquiry was named, and a tool&rsquo;s account of the one large trial of it.</p>
 <p class="lead">The reviews support five practices: teaching spelling on purpose, teaching letter-sound correspondences and decoding to weak readers, having learners spell the words they are learning to read, adding the parts of words to that teaching, and showing a learner how to do a thing and practising it with them until they can do it alone. The reviews do not support memorized word lists as a route to spelling new words, morphology in place of sound-and-letter teaching, a tool handed over without teaching, or programmes chosen by a learner&rsquo;s diagnosis. Nobody has tested word sums, matrices, families, roots or any notation as separate tools, and that includes the marks and the word flows on this site.</p>
+<p class="lead">Every figure on this page is an average with limits, and a separate page, <a href="education-research.html">How education research works, and where it fails</a>, explains how such figures are made and why they shrink under strict tests.</p>
 </div></section>
 
 <section class="about" id="six"><div class="wrap">
 <h2>The reviews and how we read them</h2>
-<p>We read each of the first nine papers below in full, text and tables, from a copy Dante got through a library or from the publisher. We did not read their reference lists or online supplements. We read Donolato and others in part: the summary, the effects, and the authors&rsquo; implications. Where a number on this page comes from a paper we have not read, the sentence names the review that reports it, and the paper is listed with a link near the end of the page.</p>
+<p>We read each of the first nine papers below in full, text and tables, from a copy I got through a library or from the publisher. We did not read their reference lists or online supplements. We read Donolato and others in part: the summary, the effects, and the authors&rsquo; implications. Where a number on this page comes from a paper we have not read, the sentence names the review that reports it, and the paper is listed with a link near the end of the page.</p>
 <div class="rv-scroll"><table class="rv-table">
 <thead><tr><th>Review</th><th>What was taught</th><th>Learners</th><th>Studies</th></tr></thead>
 <tbody>
@@ -65,8 +103,9 @@ def write(OUT, door_page, X):
 <tr><td>Petersen-Brown and Kromminga 2024</td><td>Spelling</td><td>Kindergarten to grade 12 in the United States, with and without difficulty</td><td>81</td></tr>
 <tr><td>Chandler and others 2025</td><td>Spelling</td><td>Learners with or at risk for learning disabilities, kindergarten to grade 9, taught in English</td><td>59</td></tr>
 </tbody></table></div>
-<p>The reviews report an effect size, which is the gap between the taught group and the comparison group, counted in standard deviations. On a normal curve an effect of 0.33 puts the average taught learner ahead of about 63 in 100 learners of the comparison group, where no effect would put them ahead of 50. An effect of 0.07 puts them ahead of about 53, and an effect of 0.9 ahead of about 82. Those percentages are our arithmetic and are not in the papers.</p>
-<p>An effect size always depends on what the comparison group was doing. Against a group that was taught nothing on the subject, a programme looks strong. Against a group that was taught something else well, the same programme looks weaker. Each figure below therefore says what it was measured against wherever the review says so.</p>
+<p>The reviews report an effect size, which is the gap between the taught group and the comparison group, counted in standard deviations. On a normal curve an effect of 0.33 puts the average taught learner ahead of about 63 in 100 learners of the comparison group, where no effect would put them ahead of 50. The figure shows three of the results from this page drawn that way. The percentages are our arithmetic and are not in the papers.</p>
+[[fig:read]]
+<p>An effect size always depends on what the comparison group was doing. Against a group that was taught nothing on the subject, a programme looks strong. Against a group that was taught something else well, the same programme looks weaker. Each figure below therefore says what it was measured against wherever the review says so. A comparison group that got no teaching on the subject is labelled as having dug in the sand.</p>
 </div></section>
 
 <section class="about" id="in"><div class="wrap">
@@ -74,11 +113,13 @@ def write(OUT, door_page, X):
 
 <h3 class="rv-find">Spelling taught on purpose beats spelling left to chance</h3>
 <p>Petersen-Brown and Kromminga (2024) found an effect of 0.52 where spelling teaching was compared with no spelling teaching, and about 0.17 where it was compared with a school&rsquo;s usual teaching or with another method. Their overall figure across 43 group studies was 0.32. Chandler and others (2025) found 0.33 across 39 group studies of learners with or at risk for learning disabilities, and in about half of those studies the comparison group was also being taught spelling. One research team supplied more than half of Chandler&rsquo;s effect sizes, and without that team the figure is 0.49.</p>
+[[fig:spell]]
 <p>Galuschka and others (2020) reported a larger figure, 0.68, for learners with dyslexia or a spelling deficit. They found signs that studies with weak results had gone unpublished and give 0.43 as an adjusted figure for reading and spelling together, so the smaller figures are the safer ones to plan with.</p>
 <p class="rv-here">On this site, spelling is taught from the first step: a learner goes from the sounds of a word to the letters that spell them. A school that already teaches spelling well should expect the smaller figure, about 0.17, from adding any new method, this one included.</p>
 
 <h3 class="rv-find">Letter-sound correspondences and decoding, taught in order, help weak readers</h3>
 <p>Hall and others (2023) pooled 53 studies of 6,053 learners in kindergarten to grade 5 who were at or below the 25th percentile. All but one of the programmes taught word reading through letter sounds and decoding. The effect on published reading tests was 0.33, and it was 0.44 for awareness of sounds, 0.34 for word reading and spelling, 0.25 for reading text and 0.26 for comprehension. Galuschka and others (2014) took randomized trials only and counted only tests that were not made of the taught material. Phonics teaching gave 0.32 on reading from 29 comparisons and 0.34 on spelling from 10, and it was the only kind of treatment whose effect was reliably above zero. After an adjustment for studies that may have gone unpublished the reading figure was 0.20.</p>
+[[fig:phon]]
 <p class="rv-here">On this site, nothing replaces a school&rsquo;s systematic phonics programme. The steps teach sounds and their spellings in order and can run beside such a programme. A learner who cannot yet decode starts with the steps, and the families and flows come after.</p>
 
 <h3 class="rv-find">Learners who spell the words they are learning to read gain more in reading</h3>
@@ -92,6 +133,7 @@ def write(OUT, door_page, X):
 
 <h3 class="rv-find">Showing how, practising together and handing over is the strongest result we read</h3>
 <p>Gillespie and Graham (2014) reviewed the teaching of writing to learners with learning disabilities, and measured the quality of what the learners wrote. Where the teacher modelled a way of planning, drafting or revising and the learners practised it until they could use it alone, the effect was 1.09, from 15 studies. The authors then set every study in which learners were taught how to carry out a writing process (0.93) beside every study in which learners were only given an organizer, a cue card or a prompt (0.22, which could not be told apart from zero). This review is about composing and not about spelling, so it bears on how to teach and says nothing about what to teach.</p>
+[[fig:how]]
 <p class="rv-here">On this site, a matrix, a flow or a set of marks is a tool of the same kind as an organizer. It should be taught with a model, practice with the teacher, and a point at which the learner does it alone. Not every page here gives that routine yet.</p>
 
 <h3 class="rv-find">More hours and an earlier start go with larger gains</h3>
@@ -108,14 +150,17 @@ def write(OUT, door_page, X):
 
 <h3 class="rv-find">Memorized word lists improve the listed words and little else</h3>
 <p>Whole word study, which is practising the spelling of whole words, had the largest spelling effect in Chandler and others (2025), 0.56. The authors point out that 98 in 100 of those studies tested the very words that were practised, and they set the figure beside Galuschka and others (2020), where memorization gave 0.22 on standardized spelling tests, not reliably above zero. Petersen-Brown and Kromminga (2024) separated the two kinds of test across all spelling teaching: 0.64 on words that were taught and 0.07 on words that were not. Of everything they tested, this was the only difference that passed their strictest check.</p>
+[[fig:list]]
 <p class="rv-here">On this site, a drill that is scored only on its own words has shown that a learner learned those words. After a family or a pattern, a teacher should dictate a few words from it that the learner has not practised. The drills here do not yet build that check in.</p>
 
 <h3 class="rv-find">Morphology in place of sound-and-letter teaching did nothing for learners with difficulties</h3>
 <p>In Goodwin and Ahn (2010), where morphology was taught alone to learners with literacy difficulties, the effect was &minus;0.05, from 12 effect sizes. Hall and others (2023) found that adding morphology or vocabulary to word-reading teaching for learners with or at risk for dyslexia made no measurable difference to reading (0.34 with and 0.33 without), and only a fifth of those programmes had any morphology in them.</p>
+[[fig:alone]]
 <p class="rv-here">On this site, the families are an addition for a learner who can already decode the words in them. They are not a way in for a learner who cannot.</p>
 
 <h3 class="rv-find">Morphology teaching matched other well-taught programmes and did not beat them</h3>
 <p>Bowers, Kirby and Deacon (2010) found that against another taught programme, mostly one that taught the sounds or the meanings of words, the spelling gain from morphology teaching was 0.05 and the reading gain 0.05. Fourteen years later Colenbrander and others (2024) found 0.07 across 16 studies, and they conclude that there is not enough evidence to say whether morphology teaching is better than other language teaching for reading and spelling. They found 0.13 for reading comprehension and 0.11 on published standardized tests of reading and spelling, and neither could be told apart from zero.</p>
+[[fig:morph]]
 <p class="rv-here">On this site, the claim is that morphology is worth including. The site does not claim that it is better than well-taught phonics.</p>
 
 <h3 class="rv-find">A tool handed over without teaching did close to nothing</h3>
@@ -132,7 +177,8 @@ def write(OUT, door_page, X):
 
 <h3 class="rv-find">Programmes look weaker when their developers are not the teachers</h3>
 <p>In Galuschka and others (2014) the effect was 0.81 where the study&rsquo;s authors did the teaching and 0.25 where teachers did. In Colenbrander and others (2024) it was 0.35 for researchers and 0.22 for teachers, from only three teacher-taught studies. Researchers taught 69 in 100 of the group programmes in Chandler and others (2025). Petersen-Brown and Kromminga (2024) found no difference by who taught.</p>
-<p class="rv-here">On this site, what Dante sees when he teaches his own system to his own learners is developer-taught teaching, and should be read with that in mind.</p>
+[[fig:who]]
+<p class="rv-here">On this site, what I see when I teach my own system to my own learners is developer-taught teaching, and should be read with that in mind.</p>
 
 <h3 class="rv-find">Group size gave no consistent result</h3>
 <p>Chandler and others (2025) found 0.86 for one to one spelling teaching and 0.26 for small groups, in a comparison they call exploratory. Hall and others (2023) found 0.30 and 0.20 for reading, with no reliable difference. Galuschka and others (2014) found the reverse, 0.21 one to one and 0.38 in groups.</p>
@@ -154,7 +200,7 @@ def write(OUT, door_page, X):
 <p>The two newest spelling reviews cannot say what morphology adds to spelling teaching. Chandler and others (2025) had too few morphology-only studies to analyse and put them in a mixed group. The list of practices that Petersen-Brown and Kromminga (2024) coded has no item for morphology.</p>
 <p>There is very little evidence about beginners. Colenbrander and others found only three studies with learners in their first two years of school. Bowers, Kirby and Deacon had six studies from four groups of children: a preschool group in Norway, a preschool group with speech and language difficulties, and two groups in grades 2 and 3.</p>
 <p>Few studies tested the learners again later: about one in three studies in Petersen-Brown&rsquo;s review, and fewer in Colenbrander&rsquo;s, where the later tests came one week to two months after the teaching. Chandler and others found only three studies that measured writing beyond the single word, and Gillespie and Graham (2014) found no spelling study that measured the quality of learners&rsquo; writing. Bowers, Kirby and Deacon note that several study authors remarked on how keen the learners were, and that no study had measured it.</p>
-<p class="rv-here">On this site, four things have no trial behind them. Nobody has tested the marks, which are our own notation. Dante has used them with learners who have severe reading and spelling difficulties, and reports that these learners tell the marks from the letters without effort and are not confused by them; whether the marks improve spelling is not known. Nobody has tested word sums, flows, families or roots as separate tools. The site teaches bound bases, word origins and the spelling changes at a join, which are the features the studies have taught least. And much of the site can be used from kindergarten, where the trials are fewest.</p>
+<p class="rv-here">On this site, four things have no trial behind them. Nobody has tested the marks, which are our own notation. I have used them with learners who have severe reading and spelling difficulties, and these learners tell the marks from the letters without effort and are not confused by them; whether the marks improve spelling is not known. Nobody has tested word sums, flows, families or roots as separate tools. The site teaches bound bases, word origins and the spelling changes at a join, which are the features the studies have taught least. And much of the site can be used from kindergarten, where the trials are fewest.</p>
 </div></section>
 
 <section class="about" id="here"><div class="wrap">
@@ -213,5 +259,8 @@ def write(OUT, door_page, X):
 <li>Shawna Petersen-Brown and Kourtney R. Kromminga, &ldquo;Systematic Review and Meta-Analysis of the Implementation and Effectiveness of Spelling Instruction and Intervention,&rdquo; <i>Psychology in the Schools</i> 61, no. 8 (2024): 3315&ndash;3338 (<a href="https://doi.org/10.1002/pits.23223">doi</a>). Read in full, without its supplementary table.</li>
 </ul>
 </div></section>"""
+    for k, v in F.items():
+        body = body.replace("[[fig:" + k + "]]", v)
+    assert "[[fig:" not in body
     door_page("spelling-review", "Spelling and morphology: what the reviews found",
               "For teachers: what ten reviews of the research found about teaching spelling and morphology, which practices they support and which they do not, and what follows for this site.", body)

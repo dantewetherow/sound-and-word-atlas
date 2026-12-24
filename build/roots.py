@@ -6514,7 +6514,7 @@ PLEU = {
     "s_lead": "These words come from an old root that means <i>to flow</i>.",
     "s_pair": [("flow", "To move as water does.")],
     "s_paras": ["<b>over + flow</b>: to flow over the edge.", "<b>flow + ing</b>: moving as water does.", "<b>flow + chart</b>: a drawing of steps and arrows."],
-    "uc": "made 22 December 2026 from Watkins 2011, <i>pleu-</i>, read through a fetched account of the online appendix. Dante has not yet read it.",
+    "uc": "made 22 December 2026 from Watkins 2011, <i>pleu-</i>, read through a fetched account of the online appendix. I have not yet read it.",
     "label": "Root family: *pleu-", "desc": "A family of flowing: the root *pleu-, to flow, and flow, flood, float, fleet, fly and flight.",
     "extra": [],
 }
@@ -6553,7 +6553,7 @@ PENETR = {
     "s_lead": "These words are built on <b>penetr</b>. It means to go into.",
     "s_pair": [("penetrate", "To go into or through.")],
     "s_paras": ["<b>penetr + ate</b>: to go into.", "<b>penetr + able</b>: able to be gone into.", "<b>im + penetr + able</b>: not able to be gone into."],
-    "uc": "made 23 December 2026 from Merriam-Webster and Etymonline, read through fetched accounts. Watkins 2011 has no entry for it that we found. Dante has not yet read it.",
+    "uc": "made 23 December 2026 from Merriam-Webster and Etymonline, read through fetched accounts. Watkins 2011 has no entry for it that we found. I have not yet read it.",
     "label": "Base family: penetr", "desc": "The base penetr, to go into, and its family: penetrate, penetration, penetrable and impenetrable.",
 }
 ROOTS = ROOTS + [PENETR]

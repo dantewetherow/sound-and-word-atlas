@@ -2064,3 +2064,22 @@ main.door-page:has(.mk) .hero .lead { display: none; }
 .src cite { font-style: normal; }
 .rv-find { margin-top: 1.6em; }
 .rv-here { border-left: 3px solid var(--line); padding-left: 0.9em; }
+
+/* Bell curves for effect sizes (24 December 2026) */
+.ec { margin: 1.2em 0 1.4em; padding: 12px 14px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+.ec-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); gap: 6px 18px; align-items: center; padding: 6px 0; }
+.ec-row + .ec-row { border-top: 1px solid var(--line); }
+.ec-p { margin: 0; font-size: 0.95rem; }
+.ec-d { font-family: var(--display); font-size: 1.35rem; color: var(--modal); margin-right: 4px; }
+.ec-svg { width: 100%; height: auto; display: block; }
+.ec-axis { stroke: var(--soft); stroke-width: 1; }
+.ec-c { fill: var(--line); stroke: var(--soft); stroke-width: 1; }
+.ec-t { fill: var(--modal); fill-opacity: 0.18; stroke: var(--modal); stroke-width: 1.6; }
+.ec-cm { stroke: var(--soft); stroke-width: 1; }
+.ec-tm { stroke: var(--modal); stroke-width: 1.6; }
+.ec-b { stroke: var(--subject); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.ec-bl { fill: var(--subject); font-size: 9.5px; font-family: var(--body); }
+.ec-cl { fill: var(--soft); font-size: 10.5px; font-family: var(--body); }
+.ec-tl { fill: var(--modal); font-size: 10.5px; font-family: var(--body); }
+.ec figcaption { font-size: 0.85rem; color: var(--soft); margin-top: 6px; padding-top: 8px; border-top: 1px solid var(--line); }
+@media (max-width: 700px) { .ec-row { grid-template-columns: minmax(0, 1fr); } }

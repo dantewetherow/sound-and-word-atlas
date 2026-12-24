@@ -245,7 +245,7 @@ CALLS = [
     ("climb", "a long mark and no vault before mb", "As find and kind."),
     ("photo", "a vault from the second o to the first", "As pony."),
     ("legomorphic", "seams after leg, after o and after morph, a short e, and a long o with no vault",
-     "Seam after leg added 10 November 2026, at Dante's question. The o is the verb's ending for I, in Greek and Latin "
+     "Seam after leg added 10 November 2026, at my question. The o is the verb's ending for I, in Greek and Latin "
      "alike (leg-o, gather-I; Wiktionary), so it is a morpheme of its own; read instead as the linking o of biology, it still sits "
      "between seams. It is long because it ends its morpheme, as in go and going, so nothing after the seam sends it a "
      "vault. The seam between o and morph joins two Greek parts (Watkins 1985, merph-), which is still open for telephone and photograph. "
@@ -279,7 +279,7 @@ CALLS = [
      "As lemon and seven, and as the role cards draw robin. The i of -in is said lightly but still has the sound of "
      "the i in sit, so it takes a short mark, as in music and doing."),
     ("tiger, paper, open, even, robot, silent", "a long mark on the first vowel and no vault",
-     "Changed 10 November 2026 at Dante's direction, after the noun produce: these are one part each, and no letter makes "
+     "Changed 10 November 2026 at my direction, after the noun produce: these are one part each, and no letter makes "
      "the first vowel long, so a vault would name a cause that isn't there. Until then each had a vault from the next vowel. "
      "Over, pony and photo still have that vault and wait for the same ruling."),
     ("music, basic", "a seam before ic, and a vault from the i to the long vowel",

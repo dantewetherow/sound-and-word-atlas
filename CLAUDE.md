@@ -58,6 +58,7 @@ Also:
 - Not "not X but Y", not "rather than", no -ing clause tacked on the end of a sentence to claim meaning.
 - No three short punchy sentences in a row. No one-line paragraphs for effect. Vary sentence length. There is no cap on the length of a teacher sentence.
 - No bold lead-in lists on site pages. Descriptive headings, never a question as a heading.
+- On the site Dante is "I", and work he and Claude did together is "we" and "ours" (24 December). Do not write "Dante" in page text. His full name stays where a page credits or copyrights something (About, Credits, the footer, "The word flow is Dante Wetherow's").
 - Canadian spelling. No em dashes. "Learners", not "students". Letters "spell" sounds; they do not "say" them.
 - A learner line is 12 words or fewer.
 

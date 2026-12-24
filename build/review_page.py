@@ -80,12 +80,12 @@ def write(OUT, door_page, X):
     body = f"""<section class="hero"><div class="wrap">
 <p class="eyebrow"><a href="calls.html">Calls</a> &middot; Marks to review</p>
 <h1>Marks to review</h1>
-<p class="lead">This page is for Dante. It holds every word that was marked by hand and that he has not checked: {n_new} marked since 17 December 2026, and {n} marked on 1 December for the new steps.</p>
+<p class="lead">This page is for me. It holds every word that was marked by hand and that I have not checked: {n_new} marked since 17 December 2026, and {n} marked on 1 December for the new steps.</p>
 <p class="sub">The words are in {len(GROUPS)} groups. One word leads each group, with the choice that was made. A ruling on the lead word goes to the rest of its group.</p>
 <nav class="ph-toc" aria-label="On this page"><a href="#new">Marked since 17 December</a>{"".join(f'<a href="#rv-{k}">{h}</a>' for k, h, *_ in GROUPS)}</nav>
 </div></section>
 <section class="about rv" id="new"><div class="wrap"><h2>Marked since 17 December</h2>
-<p>{n_new} words were marked by hand between 17 and 21 December 2026, most of them for new root families, and {len(ch)} more had their marks changed. They pass the mark check, and Dante hasn&rsquo;t seen them. They are grouped by family, the largest family first.</p>
+<p>{n_new} words were marked by hand between 17 and 21 December 2026, most of them for new root families, and {len(ch)} more had their marks changed. They pass the mark check, and I haven&rsquo;t seen them. They are grouped by family, the largest family first.</p>
 <p>Tap a word to walk through its marks, as anywhere else. Press Flag under a word that looks wrong. The flagged words gather in the bar at the foot of the screen, where one button copies the list. The list stays in this browser until the tab is closed, and nothing is sent anywhere.</p>
 <nav class="ph-toc" aria-label="Families">{"".join(f'<a href="#rvn-{k}">{by[k][0]["root"]}</a>' for k in order)}</nav>
 </div></section>
