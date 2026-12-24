@@ -2062,3 +2062,5 @@ main.door-page:has(.mk) .hero .lead { display: none; }
 .rv-scroll { overflow-x: auto; }
 .rv-table td:first-child { min-width: 11em; }
 .src cite { font-style: normal; }
+.rv-find { margin-top: 1.6em; }
+.rv-here { border-left: 3px solid var(--line); padding-left: 0.9em; }
