@@ -179,3 +179,25 @@ What did not move it. Adding morphology or vocabulary to word reading: 0.34 agai
 Other points. The authors define dyslexia as the low end of a continuous spread of word reading and spelling, and find the same size of effect as reviews of struggling readers in general (0.23 to 0.39 in three reviews they cite). They ask whether learners with dyslexia need teaching of a different kind from other struggling readers, and their data give no reason to think so. Limits: comparison conditions were poorly described, so they could not test "against what"; programme descriptions were thin; severity could not be tested.
 
 What this means for us, to be checked with Dante. (1) This is the direct answer to "does teaching make a difference": explicit teaching of word reading gives about a third of a standard deviation on published tests, for the weakest readers, over what their schools were otherwise doing. (2) Teaching spelling inside reading teaching is associated with more gain in reading. That supports the site's spelling-first design. (3) Adding morphology made no measurable difference to reading in K to 5 learners with dyslexia; only a fifth of programmes had any. (4) Early is better and more hours are better. (5) "Multisensory" as a label has no support.
+
+## Galuschka, Ise, Krick and Schulte-Körne 2014, treatments for reading disability, randomized trials only
+
+PLoS ONE 9(2), e89900. doi 10.1371/journal.pone.0089900. Open access. Read in full from the publisher PDF Dante sent (text and tables 1 to 4; table S1 and the reference list not read).
+
+What was pooled. 22 randomized trials to June 2013, 49 comparisons, 1,138 treated and 764 control learners, children and adolescents reading below the 25th percentile with normal-range IQ. Several languages (English, Spanish, Finnish, Italian, Portuguese). Effect sizes taken from standardized tests where there were any, and never from tests of the taught material, so every figure is transfer.
+
+By kind of treatment, effect on reading (table 1). Phonics teaching 0.32 [0.18, 0.47] from 29 comparisons, the only one reliably above zero. Phonemic awareness alone 0.28, fluency training alone 0.30, comprehension training 0.18, auditory training 0.39, coloured overlays 0.32, the drug piracetam 0.13: none reliable, each from 2 to 5 comparisons. The treatments did not differ reliably from one another (p = .79), which is a statement about small numbers and wide intervals; it is not evidence that they are equal. Coloured lenses showed an effect only against untreated controls and none against placebo lenses.
+
+Phonics on spelling. 0.34 [0.06, 0.61] from 10 comparisons.
+
+Publication bias. For phonics and reading the funnel plot had a gap; the adjusted figure is 0.20 [0.04, 0.36]. Still above zero.
+
+Who taught. Study authors 0.81; teachers 0.25; special education therapists 0.26. The trend (p = .09) is in the direction every other review shows.
+
+Other subgroups (the authors warn these confound one another). Mild difficulty 0.45, moderate 0.23, severe 0.31. Over 12 weeks 0.35 against 0.26 for shorter. Group teaching 0.38, one to one 0.21. For spelling, 15 to 34 hours gave 1.14 and 35 hours or more gave 0.06, which reads as noise from three and eight comparisons.
+
+Quality. No trial described how allocation was concealed. Only four of 22 tested the learners blind.
+
+The authors' conclusion. Systematic teaching of letter-sound correspondences and decoding, applied in reading and writing, is the only approach with confirmed benefit for reading and spelling in reading disability. Work on underlying causes (auditory training, lenses, motor exercises) is not confirmed.
+
+What this means for us, to be checked with Dante. (1) For "what tells us anything we do makes a difference": randomized trials, transfer measures only, and explicit phonics still shows a gain. (2) The gain is modest: 0.2 to 0.3. (3) Things that sound scientific and target a supposed cause (lenses, auditory training, motor programmes) have no confirmed effect. (4) Developer-taught programmes look three times as good as teacher-taught ones, a caution for any claim made from Dante's own teaching of his own system.
