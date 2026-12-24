@@ -625,6 +625,17 @@ L.append(F("deuk", "One root, to lead, with two spellings: <b>duce</b> for the v
     ["The verb drops its e before <i>-er</i> (<i>producer</i>) and takes <i>duct</i> before <i>-ion</i> (<i>production</i>).",
      "The check ends with <i>conduct</i>, a noun and a verb with one spelling: CONduct, conDUCT. The stress moves; the spelling doesn&rsquo;t."]))
 
+# Flow (*pleu-), 24 December 2026: the list for the first lesson path (lesson_path.py). Sentences ours, by hand, unreviewed.
+L.append(F("pleu", "Six bases from one old root that meant to flow: <b>flow</b>, <b>flood</b>, <b>float</b>, <b>fleet</b>, <b>fly</b> and <b>flight</b>. Each base keeps its spelling when a part is added.",
+    [("flow", "Rivers flow to the sea."), ("flowing", "The creek is flowing fast."), ("overflow", "The tub will overflow."), ("flood", "A flood came after the rain."),
+     ("float", "Corks float on water."), ("fleet", "The fleet sails at dawn."), ("fly", "Geese fly south in the fall."), ("flight", "The flight was late.")],
+    ("Each base has its own vowel spelling: <i>ow</i>, <i>oo</i>, <i>oa</i>, <i>ee</i>.", ["flow", "flood", "float", "fleet"]),
+    ["flow + ing", "over + flow", "flood + ed", "a + float", "fleet + ing", "fly + ing"],
+    [("The creek is", "flow + ing", "fast."), ("The sink may", "over + flow", "."), ("The street", "flood + ed", "last spring."), ("The raft stayed", "a + float", ".")],
+    [("flow + s", "flows"), ("flood + s", "floods"), ("float + ing", "floating"), ("fleet + s", "fleets")],
+    ["Each base keeps its spelling when a part is added, and the added part keeps its own.",
+     "The separate check page uses words that are not in the list, built on the same bases."]))
+
 L.append(F("sem", "<b>*sem-</b> means one, as one, together (Watkins 2011). Its Latin spellings are <b>simil</b> (like), <b>semble</b> (together) and <b>sim</b> (<i>simple</i>); its Greek one is <b>homo</b> (the same).",
     [("similar", "Your hats are similar."), ("similarity", "There is a similarity between them."), ("assemble", "Assemble the robot."), ("resemble", "You resemble your dad."),
      ("resemblance", "I see the resemblance."), ("simple", "The game is simple."), ("homophone", "<i>Two</i> and <i>too</i> are homophones."), ("assimilate", "Some prefixes assimilate to the letter after them.")],

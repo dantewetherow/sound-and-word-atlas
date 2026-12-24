@@ -29,6 +29,7 @@ The domains are registered at Porkbun, which also holds their DNS. legomorphics.
   - `why_roots.py` holds each family's name (`NAMES`: its meaning and up to three spellings) and writes `why-roots.html`, the page for teachers on what a root is. `roots.py` reads `NAMES` for every family's heading, title and label.
   - `start_here.py` writes `start.html` (three routes of four pages, by who the reader is) and holds `ROUTE_JS`, on every page, which draws the Back and Next bar when a page is opened from a route (`?route=..&at=..`).
   - `marks_tabs.py` makes the tabs of The marks (`notations.html`): one mark to a screen, drawn onto its word, with a learner line and the reason for the mark (`WHY`, ours).
+  - `lesson_path.py` puts a lesson path on top of a family page: a guide and four stones, one screen each, with a teacher's script. A family gets one by carrying `lesson` in `roots.py`; Flow (`pleu`) is the first.
   - `spelling_review.py` writes `spelling-review.html`: what the reviews found about teaching spelling and morphology, finding by finding, with what the site does about each. Its docstring lists how each paper was read; notes on each paper are in `research/review-notes.md`.
   - `research_guide.py` writes `education-research.html`: how education research works and where it fails, with five questions and a way to test a practice. Its docstring says how each source was read.
   - `effect_curves.py` draws the bell-curve figures for effect sizes used on those two pages (comparison group labelled by what it was doing; tutoring at 0.29 as a dashed line).

@@ -1,0 +1,172 @@
+"""A lesson path on top of a family page: one screen to a stone, with a teacher's script (24 December 2026).
+
+Dante: "let's take the single page tab paths and build the stepping stones through the site and reduce the scroll at
+every step. Let's integrate the lessons, the presentations, the families, the spelling tests catalogued in the matrix
+and put a careful guide on top that encourages a structured process to take a learner, a group or a class through with
+practice, spelling, reading, writing, copying, extending."
+His answers the same day: build Flow first; the path sits on top of the long page, which stays as "the whole family on
+one page"; four stones (meet and read; take apart and build; spell and copy; write, extend, check); the guide is
+written for the teacher.
+
+The order of the stones is ours, taken from two findings on spelling-review.html: teaching that shows, practises
+together and hands over did far better than a tool handed over (Gillespie and Graham 2014), and gains sit on the
+words taught, so the last stone checks words that were not practised (Petersen-Brown and Kromminga 2024). No study
+has tested this path. Every script line and every learner sentence here is ours, written by hand, and is unreviewed
+until Dante reads it.
+
+A family gets a path by carrying R["lesson"] in roots.py:
+  read    the base words met and read at stone 1
+  sums    words taken apart with the teacher at stone 2
+  build   (sum, word) pairs learners build alone at stone 2; the word is under a tap
+  list    the slug of the family's spelling list (step_lists.py), dictated at stone 3; its check is stone 4
+  copy    model sentences to copy at stone 3
+  frames  sentence frames for the learner's own sentences at stone 4
+  check   (word, sentence) pairs for the check, the same as in checks.py, shown under a tap
+"""
+import html, re
+
+
+def _sum(parts):
+    return " + ".join(p.strip("-") for p in parts)
+
+
+def block(R, X, cluster_words):
+    L = R["lesson"]
+    sums = {w: parts for c, w, parts, *_ in cluster_words(R) if parts}
+    for w in L["read"] + L["sums"] + [w for w, _ in L["check"]]:
+        assert w in sums, (R["slug"], w)
+    for s in L["copy"] + L["frames"]:
+        assert len(re.sub(r"<[^>]+>", "", s).split()) <= 12, s
+    practised = set(L["read"]) | set(L["sums"]) | {w for _, w in L["build"]}
+    assert not practised & {w for w, _ in L["check"]}, "a check word was practised"
+    svg = X["svg_of"]
+    def drawn(words, size):
+        return '<div class="words rrow lp-words">' + "".join(
+            f'<figure class="word">{svg(w, size, label=f"{w}, marked")}</figure>' for w in words) + "</div>"
+    def script(show, together, alone):
+        return (f'<div class="lp-script t-only"><h4>Show it</h4><p>{show}</p><h4>Do it together</h4><p>{together}</p>'
+                f'<h4>Learners do it alone</h4><p>{alone}</p></div>')
+    name = R["name"]
+    lst, chk = f'../lists/{L["list"]}.html', f'../lists/{L["list"]}-check.html'
+    guide = f"""<div class="lp-guide">
+<h3>A lesson on the {html.escape(name.lower())} family, in four stones</h3>
+<p>This path is for a teacher with one learner, a group or a class. Each stone is one screen and one short sitting. The four stones are: meet and read the words; take them apart and build them; spell and copy; then write, extend and check.</p>
+<p>Every stone runs the same way. You show it first, then the learners do it with you, then they do it alone. With one learner, the learner says each answer and you write it where both can see. With a group, each learner takes a word in turn. With a class, learners answer together and then each writes alone.</p>
+<p>The last stone is a check on words from the family that were not practised. That check is the test of whether the lesson worked, because a learner who can only spell the practised words has learned a list. The reasons for this order are on the page <a href="../spelling-review.html">Spelling and morphology: what the reviews found</a>. No study has tested this path, and the order is ours.</p>
+<p>A learner who cannot yet read the base words should work on the <a href="../steps/01.html">steps</a> first. Press Next to begin, or switch the header to Board to hide these notes on the classroom screen.</p>
+</div>"""
+    s1 = f"""<h3>Meet and read</h3>
+{drawn(L["read"], 62)}
+{script("Say that these words all come from one old word that meant to flow. Read each word aloud and run a finger under it. Tap a word to walk through its marks one at a time.",
+        "Read the row with the learners, word by word, then out of order as you point.",
+        "Each learner reads the row alone. Note any word that is missed and start the next sitting with it.")}"""
+    rows = "".join(f'<li><span class="lp-sum">{_sum(sums[w])}</span><span class="lp-arrow" aria-hidden="true">&rarr;</span>{svg(w, 40, label=f"{w}, marked")}</li>' for w in L["sums"])
+    alone = "".join(f'<details class="lp-try"><summary>{s}</summary><p>{w}</p></details>' for s, w in L["build"])
+    s2 = f"""<h3>Take apart and build</h3>
+<ul class="lp-sums">{rows}</ul>
+<p class="lp-label">Build these. Tap one to see the word.</p>
+<div class="lp-tries">{alone}</div>
+{script("Take the first word. Say the whole word, then say which part is the base and which part was added, and write the sum.",
+        "For each word that follows, learners say the base and the added part while you write the sum. Ask what the base means and whether its spelling changed.",
+        "Learners write the three sums under the list as whole words, then tap to check. The flow for this family, with every word in it, is in the whole family below.")}"""
+    copy = "".join(f'<p class="lp-sent">{s}</p>' for s in L["copy"])
+    s3 = f"""<h3>Spell and copy</h3>
+<p class="lp-label">Copy these.</p>
+{copy}
+<p class="lp-links t-only"><a class="btn" href="{lst}">The spelling list, to dictate and print</a></p>
+{script("Open the spelling list on your own screen or print it, so that learners do not see the words. Dictate the first word, say its sentence, and spell it aloud by its parts as you write it.",
+        "Dictate each word and its sentence. Learners write the word, then you show it. Where a word is wrong, give the correct spelling and point to one thing in it, such as the two letters that spell one sound.",
+        "Learners copy the two sentences on this screen. Copying is for the look of the whole word in a sentence, so they copy from the screen and check letter by letter.")}"""
+    frames = "".join(f'<p class="lp-sent">{s}</p>' for s in L["frames"])
+    checks = "".join(f"<li><b>{w}</b> {s}</li>" for w, s in L["check"])
+    s4 = f"""<h3>Write, extend, check</h3>
+<p class="lp-label">Finish these with your own words.</p>
+{frames}
+<details class="lp-try lp-check t-only"><summary>The check: words that were not practised</summary><ol>{checks}</ol>
+<p><a href="{chk}">The check as a page to print</a></p></details>
+{script("Read the first frame aloud and finish it with your own words. Write your sentence where learners can see it.",
+        "Learners suggest endings for the second frame. Then ask for other words that could be built on a base from this family, and test each one: is it a word, and what does it mean?",
+        "Learners write one sentence of their own for each frame. Then give the check: dictate each word and its sentence, with nothing on the screen. Count the words spelled right and keep the number with your own records.")}"""
+    stones = [("guide", "Guide", guide), ("read", "1 Meet and read", s1), ("build", "2 Take apart and build", s2),
+              ("spell", "3 Spell and copy", s3), ("check", "4 Write, extend, check", s4)]
+    tabs = "".join(f'<button type="button" role="tab" aria-controls="lp-{k}" aria-selected="{"true" if i == 0 else "false"}">{t}</button>' for i, (k, t, _) in enumerate(stones))
+    panels = "".join(f'<section class="lp-panel" id="lp-{k}" role="tabpanel" aria-label="{t}">{h}</section>' for k, t, h in stones)
+    return (f'<section class="about lp-sec" aria-label="The lesson"><div class="wrap"><div class="lp"><div class="lp-tabs" role="tablist" aria-label="The lesson, stone by stone">{tabs}</div>'
+            f'<div class="lp-panels">{panels}</div>'
+            f'<div class="lp-nav"><button type="button" class="lp-prev">Back</button><button type="button" class="lp-next">Next</button>'
+            f'<span class="lp-count"></span><button type="button" class="lp-allbtn" aria-expanded="false" aria-controls="lp-whole">The whole family on one page</button></div></div></div></section>')
+
+
+JS = """<script>(function(){
+  var root = document.querySelector('.lp'), whole = document.getElementById('lp-whole'); if (!root || !whole) return;
+  var panels = [].slice.call(root.querySelectorAll('.lp-panel')), tabs = [].slice.call(root.querySelectorAll('.lp-tabs button'));
+  var count = root.querySelector('.lp-count'), prev = root.querySelector('.lp-prev'), next = root.querySelector('.lp-next'), allb = root.querySelector('.lp-allbtn'), at = 0;
+  root.classList.add('lp-js');
+  function open(on) { whole.hidden = !on; allb.setAttribute('aria-expanded', on ? 'true' : 'false'); allb.textContent = on ? 'Hide the whole family' : 'The whole family on one page'; }
+  function show(i, quiet) {
+    at = Math.max(0, Math.min(panels.length - 1, i));
+    panels.forEach(function (p, k) { p.hidden = k !== at; });
+    tabs.forEach(function (t, k) { t.setAttribute('aria-selected', k === at ? 'true' : 'false'); t.tabIndex = k === at ? 0 : -1; });
+    count.textContent = at ? 'Stone ' + at + ' of ' + (panels.length - 1) : '';
+    prev.disabled = at === 0; next.disabled = at === panels.length - 1;
+    if (!quiet && history.replaceState) history.replaceState(null, '', '#' + panels[at].id);
+    if (!quiet && root.getBoundingClientRect().top < 0) root.scrollIntoView({block: 'start'});
+  }
+  tabs.forEach(function (t, k) {
+    t.addEventListener('click', function () { show(k); });
+    t.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { show(at + (e.key === 'ArrowRight' ? 1 : -1)); tabs[at].focus(); e.preventDefault(); } });
+  });
+  prev.addEventListener('click', function () { show(at - 1); });
+  next.addEventListener('click', function () { show(at + 1); });
+  allb.addEventListener('click', function () { var on = whole.hidden; open(on); if (on) whole.scrollIntoView({block: 'start'}); });
+  function fromHash() {                    // a stone by its address; a word or a section in the whole family opens that part
+    var h = location.hash, k = panels.findIndex(function (p) { return '#' + p.id === h; });
+    if (k >= 0) { show(k, true); return true; }
+    var el = h.length > 1 && document.getElementById(decodeURIComponent(h.slice(1)));
+    if (el && whole.contains(el)) { open(true); el.scrollIntoView({block: 'start'}); }
+    return false;
+  }
+  open(false);
+  window.addEventListener('hashchange', fromHash);
+  if (!fromHash()) show(0, true);
+})();</script>"""
+
+CSS = """
+/* A lesson path on top of a family page (24 December 2026) */
+.lp { scroll-margin-top: 66px; }
+.lp-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.lp-tabs button { font: inherit; font-size: 0.95rem; padding: 7px 14px; min-height: 40px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); cursor: pointer; }
+.lp-tabs button[aria-selected="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.lp-panel { border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: 16px 20px; }
+.lp-panel h3 { margin: 0 0 8px; font-size: 1.4rem; }
+.lp-guide p { max-width: 72ch; margin: 0 0 0.7em; }
+.lp-words { justify-content: center; gap: 10px 26px; margin: 6px 0 10px; }
+.lp-sums { list-style: none; margin: 0 0 8px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 4px 24px; }
+.lp-sums li { display: flex; align-items: center; gap: 10px; }
+.lp-sum { font-size: 1.25rem; min-width: 7.2em; }
+.lp-arrow { color: var(--soft); }
+.lp-label { margin: 8px 0 4px; color: var(--soft); font-size: 0.95rem; }
+.lp-tries { display: flex; flex-wrap: wrap; gap: 8px; }
+.lp-try { border: 1px solid var(--line); border-radius: 10px; padding: 6px 12px; background: var(--paper); }
+.lp-try summary { cursor: pointer; font-size: 1.15rem; }
+.lp-try p { margin: 4px 0 2px; font-size: 1.15rem; color: var(--verb); }
+.lp-check ol { margin: 6px 0; padding-left: 1.3em; }
+.lp-sent { font-size: 1.6rem; line-height: 1.35; margin: 2px 0 8px; }
+.lp-links { margin: 8px 0; }
+.lp-script { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 20px; }
+.lp-script h4 { grid-row: 1; margin: 0 0 4px; font-size: 0.82rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--soft); font-weight: 500; }
+.lp-script p { grid-row: 2; margin: 0; font-size: 0.95rem; line-height: 1.45; }
+.lp-nav { display: none; align-items: center; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+.lp-js .lp-nav { display: flex; }
+.lp-nav button { font: inherit; padding: 9px 18px; min-height: 44px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); cursor: pointer; }
+.lp-nav .lp-next { background: var(--verb); border-color: var(--verb); color: #fff; font-weight: 600; }
+.lp-nav button[disabled] { opacity: 0.4; cursor: default; }
+.lp-count { color: var(--soft); }
+.lp-allbtn { margin-left: auto; }
+.lp-sec .wrap { padding-block: 8px 18px; }
+main.root-page:has(.lp) .hero .wrap { padding-block: 10px 2px; gap: 2px; }
+main.root-page:has(.lp) .hero h1 { margin: 0; font-size: clamp(1.7rem, 3.6vw, 2.3rem); }
+html[data-view="student"] .lp-tabs { display: none; }
+html[data-view="student"] .lp-sent { font-size: 2.2rem; }
+@media (max-width: 760px) { .lp-script { grid-template-columns: 1fr; } .lp-script h4, .lp-script p { grid-row: auto; } .lp-script p { margin-bottom: 8px; } .lp-allbtn { margin-left: 0; } .lp-sent { font-size: 1.3rem; } }
+"""

@@ -4477,17 +4477,19 @@ def write(OUT, page, header, footer, X):
             may = "which may have meant" if "may mean" in R["h1_s"] else "which meant"
             cite = f' ({W(R["watkins"])})' if R.get("watkins") else f' ({_why_roots.ROOT_SRC[R["slug"]]})'
             return f'From the root <i>{R["root"]}</i>, {may} {R["gloss"]}{cite}.'
+        import lesson_path                               # a lesson path on top of the page (24 December 2026)
+        lp = lesson_path.block(R, X, cluster_words) if R.get("lesson") else ""
+        top = (f'<p class="fam-root t-only">{fam_root_line(R)} You teach the spellings and what they mean. The root is here so that the family can be checked, and nobody needs to learn it: <a href="../why-roots.html">what a root is, and why it is on this page</a>.</p>\n'
+               f'<p class="lead t-only">{R["lead"]}</p>\n{"" if lp else study_line}<div class="door-word t-only">{drawn_hero}</div>')
         body = f"""{header(1)}
 <main class="root-page">
 <section class="hero"><div class="wrap">
 <p class="eyebrow t-only">Parts &middot; {R["kind"]}</p>
 <h1>{R["name"]}</h1>
 <p class="fam-sp">{" &middot; ".join(f"<b>{x}</b>" for x in R["spell_line"].split(", "))}</p>
-<p class="fam-root t-only">{fam_root_line(R)} You teach the spellings and what they mean. The root is here so that the family can be checked, and nobody needs to learn it: <a href="../why-roots.html">what a root is, and why it is on this page</a>.</p>
-<p class="lead t-only">{R["lead"]}</p>
-{study_line}<div class="door-word t-only">{drawn_hero}</div>
+{top if not lp else study_line}
 </div></section>
-<section class="about s-only"><div class="wrap">
+{lp}{'<div id="lp-whole">' if lp else ""}{f'<section class="about t-only"><div class="wrap">{top}</div></section>' if lp else ""}<section class="about s-only"><div class="wrap">
 <p class="s-lead">{R["s_lead"]}</p>
 <ul class="rkids">{kids}</ul>
 {s_more}
@@ -4497,9 +4499,9 @@ def write(OUT, page, header, footer, X):
 <ul>{srcs}</ul>
 <p>More on these writers and studies is on the <a href="../credits.html">Credits</a> page.</p>
 {X["uc"](R["uc"])}
-</div></section>
+</div></section>{"</div>" if lp else ""}
 </main>
-{"" if R.get("clusters") else PT.pop_js("../")}
+{lesson_path.JS if lp else ""}{"" if R.get("clusters") else PT.pop_js("../")}
 {footer(1)}"""
         (OUT / "roots" / f"{R['slug']}.html").write_text(page(f"{html.unescape(R['title'])} · Sounds and Words, Assembled", body, 1, R["desc"]), encoding="utf-8")
     return found
@@ -6516,6 +6518,15 @@ PLEU = {
     "s_paras": ["<b>over + flow</b>: to flow over the edge.", "<b>flow + ing</b>: moving as water does.", "<b>flow + chart</b>: a drawing of steps and arrows."],
     "uc": "made 22 December 2026 from Watkins 2011, <i>pleu-</i>, read through a fetched account of the online appendix. I have not yet read it.",
     "label": "Root family: *pleu-", "desc": "A family of flowing: the root *pleu-, to flow, and flow, flood, float, fleet, fly and flight.",
+    # the first lesson path (24 December 2026); see lesson_path.py. The sentences are ours, by hand, and unreviewed.
+    "lesson": {"read": ["flow", "flood", "float", "fleet", "fly", "flight"],
+               "sums": ["flowing", "overflow", "flooded", "afloat", "fleeting", "flying"],
+               "build": [("flood + s", "floods"), ("float + ing", "floating"), ("flow + s", "flows")],
+               "list": "family-pleu",
+               "copy": ["Rivers flow to the sea.", "Corks float on water."],
+               "frames": ["The ___ flows to the ___.", "A ___ can float, and a ___ cannot."],
+               "check": [("flowed", "The water flowed down the hill."), ("flooding", "The creek is flooding the field."),
+                         ("floated", "A leaf floated past the dock."), ("flights", "Both flights left on time.")]},
     "extra": [],
 }
 ROOTS = ROOTS + [PLEU]

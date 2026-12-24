@@ -2083,3 +2083,41 @@ main.door-page:has(.mk) .hero .lead { display: none; }
 .ec-tl { fill: var(--modal); font-size: 10.5px; font-family: var(--body); }
 .ec figcaption { font-size: 0.85rem; color: var(--soft); margin-top: 6px; padding-top: 8px; border-top: 1px solid var(--line); }
 @media (max-width: 700px) { .ec-row { grid-template-columns: minmax(0, 1fr); } }
+
+/* A lesson path on top of a family page (24 December 2026) */
+.lp { scroll-margin-top: 66px; }
+.lp-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.lp-tabs button { font: inherit; font-size: 0.95rem; padding: 7px 14px; min-height: 40px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); cursor: pointer; }
+.lp-tabs button[aria-selected="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.lp-panel { border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: 16px 20px; }
+.lp-panel h3 { margin: 0 0 8px; font-size: 1.4rem; }
+.lp-guide p { max-width: 72ch; margin: 0 0 0.7em; }
+.lp-words { justify-content: center; gap: 10px 26px; margin: 6px 0 10px; }
+.lp-sums { list-style: none; margin: 0 0 8px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 4px 24px; }
+.lp-sums li { display: flex; align-items: center; gap: 10px; }
+.lp-sum { font-size: 1.25rem; min-width: 7.2em; }
+.lp-arrow { color: var(--soft); }
+.lp-label { margin: 8px 0 4px; color: var(--soft); font-size: 0.95rem; }
+.lp-tries { display: flex; flex-wrap: wrap; gap: 8px; }
+.lp-try { border: 1px solid var(--line); border-radius: 10px; padding: 6px 12px; background: var(--paper); }
+.lp-try summary { cursor: pointer; font-size: 1.15rem; }
+.lp-try p { margin: 4px 0 2px; font-size: 1.15rem; color: var(--verb); }
+.lp-check ol { margin: 6px 0; padding-left: 1.3em; }
+.lp-sent { font-size: 1.6rem; line-height: 1.35; margin: 2px 0 8px; }
+.lp-links { margin: 8px 0; }
+.lp-script { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 20px; }
+.lp-script h4 { grid-row: 1; margin: 0 0 4px; font-size: 0.82rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--soft); font-weight: 500; }
+.lp-script p { grid-row: 2; margin: 0; font-size: 0.95rem; line-height: 1.45; }
+.lp-nav { display: none; align-items: center; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+.lp-js .lp-nav { display: flex; }
+.lp-nav button { font: inherit; padding: 9px 18px; min-height: 44px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); cursor: pointer; }
+.lp-nav .lp-next { background: var(--verb); border-color: var(--verb); color: #fff; font-weight: 600; }
+.lp-nav button[disabled] { opacity: 0.4; cursor: default; }
+.lp-count { color: var(--soft); }
+.lp-allbtn { margin-left: auto; }
+.lp-sec .wrap { padding-block: 8px 18px; }
+main.root-page:has(.lp) .hero .wrap { padding-block: 10px 2px; gap: 2px; }
+main.root-page:has(.lp) .hero h1 { margin: 0; font-size: clamp(1.7rem, 3.6vw, 2.3rem); }
+html[data-view="student"] .lp-tabs { display: none; }
+html[data-view="student"] .lp-sent { font-size: 2.2rem; }
+@media (max-width: 760px) { .lp-script { grid-template-columns: 1fr; } .lp-script h4, .lp-script p { grid-row: auto; } .lp-script p { margin-bottom: 8px; } .lp-allbtn { margin-left: 0; } .lp-sent { font-size: 1.3rem; } }
