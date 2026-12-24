@@ -151,6 +151,7 @@ PAGES = [
     ("why-roots.html", "parts", "Roots: what they are", "For teachers: what a root with an asterisk is, why the word families are checked against roots, and why nobody needs to learn them."),
     ("spelling-review.html", "teachers", "Spelling and morphology: the reviews", "For teachers: what ten reviews of the research found about teaching spelling and morphology, which practices they support and which they do not, and what follows for this site."),
     ("education-research.html", "teachers", "How education research works", "For teachers: how a study decides that teaching worked, what an effect size is, why published effects shrink under strict tests, and how to judge and test a practice."),
+    ("premise.html", "teachers", "The premise of legomorphics", "For teachers: the idea these pages are built on, what supports it and what has not been tested."),
     ("invented-spelling.html", "teachers", "Invented spelling", "For teachers of kindergarten and grade 1: who named invented spelling, how the studies used it, and three classroom uses set beside the studies."),
     ("word-lists.html", "teachers", "Early Literacy Profile and Dolch", "Where the Early Literacy Profile (Central Okanagan) words come from in Dolch's lists."),
     ("ufli.html", "teachers", "UFLI Foundations", "For schools that run UFLI: where its lessons meet the path, the mark to draw alongside each part of UFLI, and why the two orders differ."),
@@ -170,7 +171,7 @@ PAGES[-1:-1] = _lists.PAGES                 # the spelling lists, on the teacher
 SHELF_PARENT = {"gym.html": "constructions.html", "ufli.html": "connections.html", "word-lists.html": "connections.html",
                 "presentations.html": "instructions.html", "cards.html": "instructions.html", "tents.html": "instructions.html",
                 "definitions.html": "explanations.html", "system.html": "explanations.html", "silent-e.html": "explanations.html", "syllables.html": "explanations.html", "about.html": "explanations.html", "credits.html": "explanations.html",
-                "calls.html": "explanations.html", "invented-spelling.html": "explanations.html", "spelling-review.html": "explanations.html", "education-research.html": "explanations.html", "why-roots.html": "derivations.html"}
+                "calls.html": "explanations.html", "invented-spelling.html": "explanations.html", "spelling-review.html": "explanations.html", "education-research.html": "explanations.html", "premise.html": "explanations.html", "why-roots.html": "derivations.html"}
 # Pages built and kept at their address, but linked from nowhere: no site map, search, door or step-page link (18 November 2026:
 # the gym, while it needs work). Take a page out of this set to list it again.
 UNLISTED = {"gym.html"}
@@ -497,6 +498,8 @@ def write(OUT, page, header, footer, X):
     spelling_review.write(OUT, door_page, X)
     import research_guide                                 # how education research works, and where it fails (24 December 2026)
     research_guide.write(OUT, door_page, X)
+    import premise                                        # the premise of legomorphics (24 December 2026)
+    premise.write(OUT, door_page, X)
     import why_roots                                      # what a root is and why it is on the family pages (22 December 2026)
     why_roots.write(OUT, door_page, X)
     import start_here                                     # one way in, by who the reader is (23 December 2026)
@@ -556,7 +559,7 @@ def write(OUT, page, header, footer, X):
 </div></section>""")
     door_page("explanations", "Reasons and sources · Sounds and Words, Assembled", "Definitions, the notation and its name, and credits.", f"""{door_head("explanations")}
 <section class="about"><div class="wrap">
-{tiles([x for x in pick("teachers") if x[0] in ("system.html", "silent-e.html", "syllables.html", "definitions.html", "about.html", "credits.html", "calls.html", "invented-spelling.html", "spelling-review.html", "education-research.html")])}
+{tiles([x for x in pick("teachers") if x[0] in ("system.html", "silent-e.html", "syllables.html", "definitions.html", "about.html", "credits.html", "calls.html", "invented-spelling.html", "premise.html", "spelling-review.html", "education-research.html")])}
 {uc("next, pages of ideas: why English spells the way it does, and what the name claims.")}
 </div></section>""")
 
