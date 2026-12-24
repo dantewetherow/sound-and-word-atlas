@@ -84,9 +84,9 @@ PAGES = [
     ("tools.html", None, "Lesson matrix", "The site as nine chapters, from the first sound to words built from parts, with the teachers' shelf."),
     ("progressions.html", "progressions", "Steps", "The legomorphic path through English spelling: the steps in their bands."),
     ("guide.html", None, "The tools", "An introduction to each tool that runs through the site: the word walk, spelling, matrices, the parts dictionary, the marks and word studies."),
-    ("vowels.html", "progressions", "Vowels", "Page 2 of ABC: a, e, i, o, u and y, short against long, and every vowel sound with the step where its spelling arrives."),
-    ("contrasts.html", "progressions", "Consonant contrasts", "Page 3 of ABC: voiced against unvoiced, stop against flow, and where each consonant is made in the mouth."),
-    ("letters.html", "progressions", "The alphabet", "Before step 1: the alphabet in the song's units, as tiles to turn over, with a sound circle under each letter."),
+    ("vowels.html", "progressions", "Vowels", "Step 0, part 2: a, e, i, o, u and y, short against long, and every vowel sound with the step where its spelling arrives."),
+    ("contrasts.html", "progressions", "Consonant contrasts", "Step 0, part 3: voiced against unvoiced, stop against flow, and where each consonant is made in the mouth."),
+    ("letters.html", "progressions", "The alphabet", "Step 0, part 1: the alphabet in the song's units, as tiles to turn over, with a sound circle under each letter."),
     ("teams.html", "progressions", "Letter teams", "The common digraphs and trigraphs in their colours, each with a key word, and a drill."),
     ("letter-drill.html", "progressions", "Letter drill", "The alphabet as a drill: see a letter, say its sound, in A to Z order, the steps' order, or shuffled."),
     ("word-drill.html", "progressions", "Word drill", "Each step's words and contrasts as a drill, easiest first: marked, plain, or plain with the marks a tap away."),
@@ -390,7 +390,7 @@ def write(OUT, page, header, footer, X):
 <h2 id="route-h" class="t-only">The legomorphic path at a glance</h2>
 <p class="lead t-only">{X["route_lead"]} Open a step to see its words marked, the marks it brings in, and the pages in Carney's survey that back it.</p>
 <p class="sub t-only">Each word is shown with its letters in colour: red for vowel letters, green for <em>sh</em>, <em>th</em> and <em>ch</em>, black for the rest.</p>
-<div class="door-tiles route-tiles"><a class="dtile" href="letters.html"><b>Before step 1: letters</b><span class="t-only">Letters, names and sounds: the alphabet in the song&rsquo;s units, with a sound circle under each letter.</span></a><a class="dtile" href="teams.html"><b>Letter teams</b><span class="t-only">The common digraphs and trigraphs in their colours, each with a key word, and a drill.</span></a><a class="dtile" href="word-drill.html"><b>Word drill</b><span class="t-only">Each step&rsquo;s words and contrasts, one at a time or all at once, from the easiest words into the endings.</span></a><a class="dtile" href="spelling-drill.html"><b>Spelling drill</b><span class="t-only">Hear a word and a sentence, then spell it. A finder gives the step to start at.</span></a><a class="dtile" href="placement.html"><b>Finding a starting step</b><span class="t-only">A reading ladder and a spelling ladder to print.</span></a><a class="dtile" href="tracker.html"><b>Tracker</b><span class="t-only">A spreadsheet to keep: each learner&rsquo;s reading step and spelling step.</span></a><a class="dtile" href="notations.html"><b>The marks</b><span class="t-only">The fifteen marks, one to a screen, each drawn onto one word with the reason for it.</span></a></div>
+<div class="door-tiles route-tiles"><a class="dtile" href="letters.html"><b>Step 0: letters</b><span class="t-only">Letters, names and sounds: the alphabet in the song&rsquo;s units, with a sound circle under each letter.</span></a><a class="dtile" href="teams.html"><b>Letter teams</b><span class="t-only">The common digraphs and trigraphs in their colours, each with a key word, and a drill.</span></a><a class="dtile" href="word-drill.html"><b>Word drill</b><span class="t-only">Each step&rsquo;s words and contrasts, one at a time or all at once, from the easiest words into the endings.</span></a><a class="dtile" href="spelling-drill.html"><b>Spelling drill</b><span class="t-only">Hear a word and a sentence, then spell it. A finder gives the step to start at.</span></a><a class="dtile" href="placement.html"><b>Finding a starting step</b><span class="t-only">A reading ladder and a spelling ladder to print.</span></a><a class="dtile" href="tracker.html"><b>Tracker</b><span class="t-only">A spreadsheet to keep: each learner&rsquo;s reading step and spelling step.</span></a><a class="dtile" href="notations.html"><b>The marks</b><span class="t-only">The fifteen marks, one to a screen, each drawn onto one word with the reason for it.</span></a></div>
 {X["bands_html"]}
 {uc(X["draft_note"])}
 </div></section>""")
@@ -621,7 +621,7 @@ def write(OUT, page, header, footer, X):
 # path walks you through, and you can jump off the path"). Seven chapters then, eight since the path grew to 40 steps on 1 December, nine since the reorder of 3 December (46 steps since four were added that afternoon), in the order orthographic mapping builds a word:
 # sounds, letters, units and their jobs, the parts that carry meaning, the word in its family. The steps are the spine;
 # everything else is a jump-off from a chapter, or sits on the teachers' shelf. This replaces the five bands of 25 November.
-CHAPTERS = [(1, "ABC", "before step 1: the alphabet, the vowels, the consonant contrasts", None),
+CHAPTERS = [(1, "ABC", "step 0, in three parts: the alphabet, the vowels, the consonant contrasts", None),
             (2, "Sounds and syllables", "steps 1 to 4", (1, 4)),
             (3, "Units", "steps 5 to 8", (5, 8)),
             (4, "Jobs across letters", "steps 9 to 12", (9, 12)),
@@ -631,7 +631,7 @@ CHAPTERS = [(1, "ABC", "before step 1: the alphabet, the vowels, the consonant c
             (8, "Families", "steps 33 to 38", (33, 38)),
             (9, "Words built from parts", "steps 39 to 47", (39, 47))]
 CHAPTER = {n: name for n, name, _, _ in CHAPTERS}
-CH_LETTER = {n: "ABCDEFGHIJKLMNOP"[n - 1] for n, _, _, _ in CHAPTERS}    # chapters are lettered, steps numbered (3 December 2026): no "chapter 3, step 5"
+CH_LETTER = {n: "ABCDEFGHIJKLMNOP"[n - 1] for n, _, _, _ in CHAPTERS}    # chapters were lettered from 3 December 2026; from 24 December they are named only, and ABC is Step 0 in three parts
 
 
 def chapter_of(step): return next(n for n, _, _, r in CHAPTERS if r and r[0] <= step <= r[1])
@@ -646,10 +646,10 @@ HOME_BANDS = [   # (band, what it holds, [(href, name for teachers, name in Boar
         ("lists/index.html", "Spelling lists", None, "A list for each step and word family, each with a check.", True),
         ("explorations.html", "Collections", None, "Sets of words that belong together, each with the step it hangs from.", False),
         ("outliers.html", "Outliers", None, "Spellings that have no step yet, kept until they find a home.", False)]),
-    ("1 ABC", "before step 1", [
-        ("letters.html", "A: the alphabet", None, "Letters, names and sounds, with a sound circle under each letter.", False),
-        ("vowels.html", "B: the vowels", None, "a, e, i, o, u and y: short against long, and every vowel sound.", False),
-        ("contrasts.html", "C: consonant contrasts", None, "Voice on or off, stop or flow, and where in the mouth.", False),
+    ("1 ABC", "step 0, in three parts", [
+        ("letters.html", "Step 0, part 1: the alphabet", None, "Letters, names and sounds, with a sound circle under each letter.", False),
+        ("vowels.html", "Step 0, part 2: the vowels", None, "a, e, i, o, u and y: short against long, and every vowel sound.", False),
+        ("contrasts.html", "Step 0, part 3: consonant contrasts", None, "Voice on or off, stop or flow, and where in the mouth.", False),
         ("letter-drill.html", "Letter drill", None, "See a letter, say its sound: A to Z, the steps' order, or shuffled.", False),
         ("teams.html", "Letter teams", None, "Digraphs and trigraphs in their colours, each with a key word, and a drill.", False),
         ("word-drill.html", "Word drill", None, "Each step's words and contrasts as a drill, easiest first.", False),
@@ -908,7 +908,7 @@ def door_label(d):
 PATH = (["tools.html", "guide.html", "letters.html", "vowels.html", "contrasts.html"]
         + [f"steps/{n:02d}.html" for n in range(1, 48)] + ["derivations.html"])
 PATH_NAME = {"tools.html": "The path", "guide.html": "The tools", "progressions.html": "Steps", "derivations.html": "Word families",
-             "letters.html": "A: the alphabet", "vowels.html": "B: the vowels", "contrasts.html": "C: consonant contrasts"}
+             "letters.html": "Step 0.1: the alphabet", "vowels.html": "Step 0.2: the vowels", "contrasts.html": "Step 0.3: consonant contrasts"}
 # a jump-off: the step it comes from (a number), or the page it sits behind
 JUMPS = {"silent-e.html": 9, "syllables.html": 28, "studies/hope.html": 9, "fv.html": 25, "fv-grid.html": "fv.html", "studies/fv.html": 13,
          "studies/voice.html": "contrasts.html", "studies/one.html": 33, "studies/music.html": 44, "teams.html": 5, "letter-drill.html": "letters.html", "trees.html": "parts.html", "elements.html": "derivations.html", "sentence-drill.html": "word-drill.html", "beam.html": "sentence-drill.html", "word-drill.html": "progressions.html", "spelling-drill.html": "progressions.html", "placement.html": "progressions.html", "tracker.html": "progressions.html", "notations.html": "guide.html", "system.html": "tools.html", "progressions.html": "tools.html",
@@ -931,7 +931,7 @@ def chapter_strip(p, pages, up):
         i = PATH.index(p); c = chap(p)
         back = f'<a class="cb" href="{up}{PATH[i - 1]}">&larr; {name(PATH[i - 1])}</a>' if i else '<span class="cb"></span>'
         nxt = f'<a class="cn" href="{up}{PATH[i + 1]}">{name(PATH[i + 1])} &rarr;</a>' if i + 1 < len(PATH) else f'<a class="cn" href="{up}teachers.html">For teachers &rarr;</a>'
-        mid = (f'<a class="cc" href="{up}tools.html#ch-{c}">Chapter {CH_LETTER[c]} &middot; {CHAPTER[c]}</a>' if c
+        mid = (f'<a class="cc" href="{up}tools.html#ch-{c}">Chapter: {CHAPTER[c]}</a>' if c
                else f'<a class="cc" href="{up}tools.html">Start here</a>')
         return f'<nav class="chap" aria-label="Where this page sits"><div class="wrap">{back}{mid}{nxt}</div></nav>'
     j = JUMPS.get(p) or (("derivations.html") if p.startswith("roots/") else None)
@@ -939,9 +939,9 @@ def chapter_strip(p, pages, up):
     if isinstance(j, int):
         c = chapter_of(j)
         return (f'<nav class="chap jump" aria-label="Where this page sits"><div class="wrap"><a class="cb" href="{up}steps/{j:02d}.html">&larr; Back to step {j}</a>'
-                f'<a class="cc" href="{up}tools.html#ch-{c}">A jump-off from chapter {CH_LETTER[c]} &middot; {CHAPTER[c]}</a><span class="cn"></span></div></nav>')
+                f'<a class="cc" href="{up}tools.html#ch-{c}">A jump-off from the chapter {CHAPTER[c]}</a><span class="cn"></span></div></nav>')
     c = chap(j)
-    mid = f'<a class="cc" href="{up}tools.html#ch-{c}">Part of chapter {CH_LETTER[c]} &middot; {CHAPTER[c]}</a>' if c else '<span class="cc"></span>'
+    mid = f'<a class="cc" href="{up}tools.html#ch-{c}">Part of the chapter {CHAPTER[c]}</a>' if c else '<span class="cc"></span>'
     return (f'<nav class="chap jump" aria-label="Where this page sits"><div class="wrap"><a class="cb" href="{up}{j}">&larr; Back to {name(j)}</a>'
             f'{mid}<span class="cn"></span></div></nav>')
 

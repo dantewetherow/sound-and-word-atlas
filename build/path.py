@@ -92,9 +92,9 @@ def matrix(STEPS, MORE, md, slugs, chapters):
     letter = lambda n: doors.CH_LETTER[n]
     out = []
     for n, cname, what, rng in chapters:
-        out.append(f'<tr class="lm-ch" id="ch-{n}"><th colspan="{len(COLS) + 1}" scope="colgroup"><b>{letter(n)} {cname}</b><span class="t-only">{what}</span></th></tr>')
+        out.append(f'<tr class="lm-ch" id="ch-{n}"><th colspan="{len(COLS) + 1}" scope="colgroup"><b>{cname}</b><span class="t-only">{what}</span></th></tr>')
         if rng is None:
-            for i, (k, href, name, con) in enumerate(ABC, 1): out.append(row(f"{letter(n)}{i}", href, name, _cells(k, md(con), slugs)))
+            for i, (k, href, name, con) in enumerate(ABC, 1): out.append(row(f"0.{i}", href, name, _cells(k, md(con), slugs)))
         else:
             for s in STEPS:
                 if rng[0] <= s["n"] <= rng[1]:
@@ -192,7 +192,7 @@ def write(door_page, X):
                       f'<div class="vp-later t-only"><b>Further along, <i>{l}</i> also helps spell</b><ul>{more}</ul></div></section>')
     rows = "".join(f'<tr><th scope="row">{name}</th><td><div class="group">{"".join(fig(w, step(n), 44) for w, n in ws)}</div></td></tr>' for name, ws in SOUNDS)
     door_page("vowels", "Vowels · Sounds and Words, Assembled",
-              "Page 2 of ABC: a, e, i, o, u and y, each with its short sound against its long one, and every vowel sound with the step where its spelling arrives.",
+              "Step 0, part 2: a, e, i, o, u and y, each with its short sound against its long one, and every vowel sound with the step where its spelling arrives.",
               f"""<section class="about"><div class="wrap">
 <p class="eyebrow">ABC &middot; 2</p>
 <h1>Vowels</h1>
@@ -217,7 +217,7 @@ def write(door_page, X):
                    f'<td class="t-only">{note}</td></tr>' for a, wa, b, wb, note in PAIRS)
     grid = "".join(f'<tr><th scope="row">{p}</th>' + "".join(f"<td>{x}</td>" for x in rest) + "</tr>" for p, *rest in PLACES)
     door_page("contrasts", "Consonant contrasts · Sounds and Words, Assembled",
-              "Page 3 of ABC: consonants in contrast, voiced against unvoiced and stop against flow, with where each is made in the mouth.",
+              "Step 0, part 3: consonants in contrast, voiced against unvoiced and stop against flow, with where each is made in the mouth.",
               f"""<section class="about"><div class="wrap">
 <p class="eyebrow">ABC &middot; 3</p>
 <h1>Consonant contrasts</h1>

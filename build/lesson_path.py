@@ -44,14 +44,14 @@ def block(R, X, cluster_words):
         return '<div class="words rrow lp-words">' + "".join(
             f'<figure class="word">{svg(w, size, label=f"{w}, marked")}</figure>' for w in words) + "</div>"
     def script(show, together, alone):
-        return (f'<div class="lp-script t-only"><h4>Show it</h4><p>{show}</p><h4>Do it together</h4><p>{together}</p>'
-                f'<h4>Learners do it alone</h4><p>{alone}</p></div>')
+        return (f'<div class="lp-script t-only"><h4>Show</h4><p>{show}</p><h4>Together</h4><p>{together}</p>'
+                f'<h4>On their own</h4><p>{alone}</p></div>')
     name = R["name"]
     lst, chk = f'../lists/{L["list"]}.html', f'../lists/{L["list"]}-check.html'
     guide = f"""<div class="lp-guide">
 <h3>A lesson on the {html.escape(name.lower())} family, in four stones</h3>
 <p>This path is for a teacher with one learner, a group or a class. Each stone is one screen and one short sitting. The four stones are: meet and read the words; take them apart and build them; spell and copy; then write, extend and check.</p>
-<p>Every stone runs the same way. You show it first, then the learners do it with you, then they do it alone. With one learner, the learner says each answer and you write it where both can see. With a group, each learner takes a word in turn. With a class, learners answer together and then each writes alone.</p>
+<p>Every stone runs the same way. You show first, then the learners work with you, then they work on their own. With one learner, the learner says each answer and you write it where both can see. With a group, each learner takes a word in turn. With a class, learners answer together and then each writes alone.</p>
 <p>The last stone is a check on words from the family that were not practised. That check is the test of whether the lesson worked, because a learner who can only spell the practised words has learned a list. The reasons for this order are on the page <a href="../spelling-review.html">Spelling and morphology: what the reviews found</a>. No study has tested this path, and the order is ours.</p>
 <p>A learner who cannot yet read the base words should work on the <a href="../steps/01.html">steps</a> first. Press Next to begin, or switch the header to Board to hide these notes on the classroom screen.</p>
 </div>"""
@@ -97,12 +97,30 @@ def block(R, X, cluster_words):
             f'<span class="lp-count"></span><button type="button" class="lp-allbtn" aria-expanded="false" aria-controls="lp-whole">The whole family on one page</button></div></div></div></section>')
 
 
+
+def strip(guide, stones, label):
+    """A path over a page that is one tool (the alphabet board): a guide and stones, each a learner line and a script.
+    stones: (key, tab, title, learner line, show, together, on their own, extra html). The tool stays below the strip."""
+    for k, tab, title, line, *_ in stones:
+        assert len(re.sub(r"<[^>]+>", "", line).split()) <= 12, line
+    def panel(k, tab, title, line, show, together, alone, extra=""):
+        return (f'<section class="lp-panel" id="lp-{k}" role="tabpanel" aria-label="{tab}"><h3>{title}</h3><p class="lp-sent">{line}</p>{extra}'
+                f'<div class="lp-script t-only"><h4>Show</h4><p>{show}</p><h4>Together</h4><p>{together}</p><h4>On their own</h4><p>{alone}</p></div></section>')
+    tabs = '<button type="button" role="tab" aria-controls="lp-guide" aria-selected="true">Guide</button>' + "".join(
+        f'<button type="button" role="tab" aria-controls="lp-{st[0]}" aria-selected="false">{st[1]}</button>' for st in stones)
+    panels = f'<section class="lp-panel" id="lp-guide" role="tabpanel" aria-label="Guide"><div class="lp-guide">{guide}</div></section>' + "".join(panel(*st) for st in stones)
+    return (f'<section class="about lp-sec" aria-label="{label}"><div class="wrap"><div class="lp lp-strip"><div class="lp-tabs" role="tablist" aria-label="{label}">{tabs}</div>'
+            f'<div class="lp-panels">{panels}</div>'
+            f'<div class="lp-nav"><button type="button" class="lp-prev">Back</button><button type="button" class="lp-next">Next</button>'
+            f'<span class="lp-count"></span></div></div></div></section>{JS}')
+
+
 JS = """<script>(function(){
-  var root = document.querySelector('.lp'), whole = document.getElementById('lp-whole'); if (!root || !whole) return;
+  var root = document.querySelector('.lp'), whole = document.getElementById('lp-whole'); if (!root) return;
   var panels = [].slice.call(root.querySelectorAll('.lp-panel')), tabs = [].slice.call(root.querySelectorAll('.lp-tabs button'));
   var count = root.querySelector('.lp-count'), prev = root.querySelector('.lp-prev'), next = root.querySelector('.lp-next'), allb = root.querySelector('.lp-allbtn'), at = 0;
   root.classList.add('lp-js');
-  function open(on) { whole.hidden = !on; allb.setAttribute('aria-expanded', on ? 'true' : 'false'); allb.textContent = on ? 'Hide the whole family' : 'The whole family on one page'; }
+  function open(on) { if (!whole) return; whole.hidden = !on; allb.setAttribute('aria-expanded', on ? 'true' : 'false'); allb.textContent = on ? 'Hide the whole family' : 'The whole family on one page'; }
   function show(i, quiet) {
     at = Math.max(0, Math.min(panels.length - 1, i));
     panels.forEach(function (p, k) { p.hidden = k !== at; });
@@ -118,12 +136,12 @@ JS = """<script>(function(){
   });
   prev.addEventListener('click', function () { show(at - 1); });
   next.addEventListener('click', function () { show(at + 1); });
-  allb.addEventListener('click', function () { var on = whole.hidden; open(on); if (on) whole.scrollIntoView({block: 'start'}); });
+  if (allb) allb.addEventListener('click', function () { var on = whole.hidden; open(on); if (on) whole.scrollIntoView({block: 'start'}); });
   function fromHash() {                    // a stone by its address; a word or a section in the whole family opens that part
     var h = location.hash, k = panels.findIndex(function (p) { return '#' + p.id === h; });
     if (k >= 0) { show(k, true); return true; }
     var el = h.length > 1 && document.getElementById(decodeURIComponent(h.slice(1)));
-    if (el && whole.contains(el)) { open(true); el.scrollIntoView({block: 'start'}); }
+    if (el && whole && whole.contains(el)) { open(true); el.scrollIntoView({block: 'start'}); }
     return false;
   }
   open(false);
@@ -164,6 +182,9 @@ CSS = """
 .lp-count { color: var(--soft); }
 .lp-allbtn { margin-left: auto; }
 .lp-sec .wrap { padding-block: 8px 18px; }
+.lp-strip .lp-panel { padding: 12px 18px; }
+.lp-strip .lp-sent { margin: 0 0 4px; }
+.lp-next-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 2px; }
 main.root-page:has(.lp) .hero .wrap { padding-block: 10px 2px; gap: 2px; }
 main.root-page:has(.lp) .hero h1 { margin: 0; font-size: clamp(1.7rem, 3.6vw, 2.3rem); }
 html[data-view="student"] .lp-tabs { display: none; }

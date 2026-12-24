@@ -2083,7 +2083,6 @@ main.door-page:has(.mk) .hero .lead { display: none; }
 .ec-tl { fill: var(--modal); font-size: 10.5px; font-family: var(--body); }
 .ec figcaption { font-size: 0.85rem; color: var(--soft); margin-top: 6px; padding-top: 8px; border-top: 1px solid var(--line); }
 @media (max-width: 700px) { .ec-row { grid-template-columns: minmax(0, 1fr); } }
-
 /* A lesson path on top of a family page (24 December 2026) */
 .lp { scroll-margin-top: 66px; }
 .lp-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
@@ -2116,8 +2115,13 @@ main.door-page:has(.mk) .hero .lead { display: none; }
 .lp-count { color: var(--soft); }
 .lp-allbtn { margin-left: auto; }
 .lp-sec .wrap { padding-block: 8px 18px; }
+.lp-strip .lp-panel { padding: 12px 18px; }
+.lp-strip .lp-sent { margin: 0 0 4px; }
+.lp-next-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 2px; }
 main.root-page:has(.lp) .hero .wrap { padding-block: 10px 2px; gap: 2px; }
 main.root-page:has(.lp) .hero h1 { margin: 0; font-size: clamp(1.7rem, 3.6vw, 2.3rem); }
 html[data-view="student"] .lp-tabs { display: none; }
 html[data-view="student"] .lp-sent { font-size: 2.2rem; }
 @media (max-width: 760px) { .lp-script { grid-template-columns: 1fr; } .lp-script h4, .lp-script p { grid-row: auto; } .lp-script p { margin-bottom: 8px; } .lp-allbtn { margin-left: 0; } .lp-sent { font-size: 1.3rem; } }
+/* the graph paper's pen row wraps on a phone, so the alphabet page is no wider than the screen (24 December 2026) */
+@media (max-width: 760px) { .gp, .gp-tools, .gp-sheet { max-width: 100%; min-width: 0; } .gp-tools .seg { flex: 0 1 auto; max-width: 100%; flex-wrap: wrap; border-radius: 18px; } }

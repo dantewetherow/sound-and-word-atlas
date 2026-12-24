@@ -84,6 +84,8 @@ Test every sentence a learner will read: would a grade 8 boy snicker. Dante, 18 
 - A root family: `build/roots.py` (copy a recent one such as `WED` or `REP`), then its group in `BANDS` in `build/doors.py`.
 - A prefix or suffix "family": an entry in the Parts dictionary, `build/parts.py` (`MEANS`, `LESSONS`, `SUMS`), like `-ule` and `-ium`.
 - A new page: its own file in `build/`, registered in `build/doors.py` (`NAV_GROUPS`, `PAGES`, `MENU_TILES`, `JUMPS`, and the import near the other writers). Page styles go in the page's file and are appended to `build/site.css`.
+- The lesson matrix (`build/path.py`, `tools.html`) is the structure under the site, and each row gets a lesson path of stepping stones, built from the first row down; a row's empty cells are filled when the path reaches it (24 December). The alphabet, the vowels and the consonant contrasts are Step 0, parts 1 to 3; steps 1 to 47 keep their numbers; chapters have names and no letters.
+- A path's script has three parts headed Show, Together, On their own. Never write "do it" (24 December: "do it is euphemistic").
 - A lesson path on a family page: add `lesson` to the family in `build/roots.py` (see `PLEU` and `build/lesson_path.py`), its spelling list in `build/step_lists.py` (`F(...)`) and its check in `build/checks.py`. The check words must not be practised anywhere in the lesson; the build stops if they are. Every sentence is written by hand.
 - In the flow view, flows come first and what is said about them comes after (19 December). A search answers where the reader is looking, with the flow at the top (21 December).
 - Dante finds stark white and black glaring. Use the site's colour tokens.
