@@ -221,3 +221,31 @@ One motivation finding in table 1 (not pooled): two Spanish studies of teaching 
 Limits they state. Possible publication bias; varied comparison conditions; study quality (60% of indicators met); mostly grades 4 to 8; maintenance tested in few studies.
 
 What this means for us, to be checked with Dante. (1) The largest effects in anything we have read are for teaching learners a strategy explicitly, with modelling and practice to independence. (2) A tool without teaching did close to nothing. That applies to a matrix, a flow or a set of marks as much as to a graphic organizer. (3) Clear goals for a piece of work helped, cheaply. (4) For a learner whose spelling blocks their writing, dictation lets the ideas out while spelling is taught separately.
+
+## Donolato, Toffalini, Rogde and others 2023, oral language interventions, neurodevelopmental disorders
+
+Campbell Systematic Reviews 19(4), e1368. doi 10.1002/cl2.1368. Open access. READ IN PART from the publisher PDF Dante sent: the abstract, the plain language summary, section 5.3 (effects, publication bias, moderators as far as delivery agent), sections 6.3 to 7.2 (quality, biases, implications). Not read: background, methods, the description of each study, risk-of-bias detail, the rest of the moderators and discussion, references. The PDF is two columns and the extracted text interleaves them, so the parts read were checked for sense line by line.
+
+What was pooled. 38 studies (46 comparisons, 108 effects), 1993 to April 2022, ages 2 to 18, with developmental language disorder (20 studies), autism (12), and a few with Down syndrome, Fragile X or mixed groups. Teaching of spoken language: explicit (vocabulary, narrative structure, grammar rules), implicit (shared book reading, general language stimulation) or both. Outcome: spoken language tests.
+
+Main numbers. d = 0.27 [0.15, 0.38] straight after teaching; 0.18 at follow-up (eight studies, none beyond 12 months). Publication bias: small studies gave bigger effects, and one correction method brought the estimate to about zero (-0.13 [-0.45, 0.19]); the authors note that method can over-correct, and conclude "promising but inconclusive". Median power of the studies was 22%.
+
+What moved the effect. Expressive measures (what the child can say) gained more than receptive ones (what the child understands). Longer sessions over a longer period did better.
+
+What did not. Diagnosis (language disorder 0.24, autism 0.29); age; non-verbal ability; severity; explicit 0.26, implicit 0.25, hybrid 0.28; who delivered it (clinicians 0.33, parents 0.22, teachers 0.17, not reliably different).
+
+Their implications. Teaching need not be organized by diagnosis; mixed groups may be as good and cheaper. Older children and children with intellectual disability also gained, so later help is still worth giving. Short programmes do not fix language difficulties in the long run; continuing support is needed. No study measured harms, such as what a child misses when taken out of class.
+
+What this means for us, to be checked with Dante. (1) This is the paper that speaks to Dante's term "developmental variabilities": the same teaching worked about equally across diagnoses. (2) Spoken language can be improved a little, and the gain fades, so it needs to be kept up. (3) The evidence here is weaker than for reading and spelling.
+
+## Joye, Broc, Olive and Dockrell 2018, spelling in children with developmental language disorder
+
+Accepted manuscript sent by Dante (published in Scientific Studies of Reading; volume and pages not on our copy). READ IN PART: abstract, the opening of the introduction, and results, discussion, limitations and conclusion in full. Not read: most of the introduction, the method, the supplements and appendices, references. This is a review of how these children spell. It tests no teaching.
+
+What was pooled. 32 studies, 984 children with developmental language disorder, six European languages, 22 of 31 findings in English.
+
+Findings. They spell far below children of the same age: g = -1.42 [-1.60, -1.24]; -1.41 in English. They spell about the same as younger children matched for language level (-0.20, not reliable; four English studies, ages 9 to 11), so spelling lags in step with language. A speech-sound difficulty alone gives a moderate gap (-0.61). Language disorder with no reading difficulty still gives a spelling gap (-0.65, or -0.35 without one outlying study). Adding a reading difficulty to language disorder makes spelling much worse (-1.72). Dictated words and free writing showed similar gaps. Age and language did not change the picture.
+
+From their discussion (their reading of individual studies, not pooled). English studies repeatedly report trouble spelling the endings for past tense, plural and -ing. They suggest error analysis that looks at sound, letter pattern and word part together (POMAS and similar schemes).
+
+What this means for us, to be checked with Dante. (1) A learner with a language disorder is very likely to have a spelling difficulty even if their reading is adequate. That is the group Dante describes as the site's audience. (2) The endings -ed, -s and -ing are a known weak point for them, which is where a seam and a word sum are most directly useful. This is an argument from description; no trial here tests it. (3) The three-way error analysis they recommend is close to what Dante proposed for comparing a learner's spelling with the correct one.
