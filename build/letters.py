@@ -166,7 +166,7 @@ def write(door_page, door_head):
     // Y stays on U's note and takes a beat for each syllable of "and typically Y" (28 December 2026, Dante: "can we have y be a
     // beat that matches 'and typically y' made with the same tone as u?")
     // then, the same morning: "can we hold the first and the fifth beat annnd-typ-ic-ly-whyyyy": five beats, the first and last held
-    if (b.classList.contains('sc-y')) {{ [[0, 0.5], [0.55, 0.16], [0.75, 0.16], [0.95, 0.16], [1.15, 0.9]].forEach(n => tone(f, n[1], n[0])); }} else tone(f, 0.7); }});
+    if (b.classList.contains('sc-y')) {{ [[0, 0.5], [0.55, 0.16], [0.75, 0.16], [0.95, 0.16], [1.15, 1.5]].forEach    /* the last tone is held for three beats of half a second (28 December) */(n => tone(f, n[1], n[0])); }} else tone(f, 0.7); }});
   document.querySelector('.bt-rows').addEventListener('click', e => {{ const x = e.target.closest('.bt'); if (!x) return;
     x.classList.add('hit'); tone(+x.dataset.f, Math.max(0.3, 0.5 * +x.dataset.d)); setTimeout(() => x.classList.remove('hit'), 500); }});
   const play = document.querySelector('.bt-play'), beat = 520, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
