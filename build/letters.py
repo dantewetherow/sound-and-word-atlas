@@ -46,27 +46,35 @@ def write(door_page, door_head):
     # by him. Piasta and Wagner 2010 is known from its abstract only, which the guide says.
     import lesson_path
     PATH0 = lesson_path.strip(
-        """<h3>Step 0, part 1: the alphabet, in four stones</h3>
-<p>This path is for a teacher whose learner does not yet know the letters and the sounds they spell. It has four stones: name the letters, give sounds for the first few, write them, and check. Every stone runs the same way: you show first, then the learners work with you, then they work on their own. The alphabet board under these tabs is the tool for all four.</p>
-<p>Keep this step short. Piasta and Wagner (2010) pooled the studies of alphabet teaching and report little sign that it carries over to reading or spelling unless something more is taught with it; we have read the <a href="https://consensus.app/papers/details/w:b24153b3-9687-47f6-b999-42d9464d9b76/">abstract</a> of that review and not the paper. So the path teaches sounds for the five letters that the words of Steps 1 and 2 need, and then moves on to those words. The other letters can be added a few at a time while the steps go on. That plan is ours, and no study has tested it.</p>""",
+        """<h3>Step 0, part 1: the alphabet, in six stones</h3>
+<p>This path is for a teacher whose learner does not yet know the letters and the sounds they spell. It has six stones, one to a screen: name the letters; give L, M, N, O and P a beat each; meet the vowels; give sounds for the first five letters; write them; and check. Every stone runs the same way: you show first, then the learners work with you, then they work on their own. Each stone brings up the one tool it needs, under these tabs.</p>
+<p>Keep this step short. In a review of the studies of alphabet teaching, Piasta and Wagner report little sign that it carries over to reading or spelling unless something more is taught with it; we have read the <a href="https://consensus.app/papers/details/w:b24153b3-9687-47f6-b999-42d9464d9b76/">abstract</a> of that review and not the paper. So the path teaches sounds for the five letters that the words of Steps 1 and 2 need, and then moves on to those words. The other letters can be added a few at a time while the steps go on. That plan is ours, and no study has tested it. The reasons for teaching names with sounds, and capitals before small letters, are under this tab.</p>""",
         [("name", "1 Name the letters", "Name the letters", "Say each letter as it turns over.",
           "Press Hide all. Sing the first line of the alphabet song slowly, and tap the dot at the start of that line on the board so that its letters turn over as you reach them.",
           "Sing the song line by line with the learners and show each line as you come to it. Then point to letters out of order and have the learners name them.",
-          "Each learner names the letters of one line as you point. Keep a note of the letters that are missed."),
-         ("sound", "2 Sounds for five letters", "Sounds for five letters", "Say the name. Then say the sound.",
+          "Each learner names the letters of one line as you point. Keep a note of the letters that are missed.", "", "board"),
+         ("beat", "2 L, M, N, O, P", "L, M, N, O, P: a beat each", "L, M, N, O, P. One beat for each letter.",
+          "Press Play both. The top row lights the letters as the song sings them, with L, M, N and O crowded into two beats. The bottom row gives every letter its own beat. Say the letters along with each row.",
+          "Clap from H to P with the learners at one beat to a letter, and point to each letter on its beat.",
+          "Each learner says L, M, N, O and P slowly while pointing to them, and then names the five out of order.", "", "lmnop"),
+         ("vowels", "3 The vowels", "The vowels", "A, E, I, O, U, and typically Y.",
+          "Tap each step of the scale as you sing that vowel&rsquo;s name, one note higher each time. Say that these letters are the vowels, and that the name of each one is its long sound.",
+          "Sing up the scale with the learners. Then hide the steps again and ask which letter comes next before you tap it.",
+          "Each learner names the vowels in order from memory. On the next stone they find the same letters on the alphabet board.", "", "vowels"),
+         ("sound", "4 Sounds for five letters", "Sounds for five letters", "Say the name. Then say the sound.",
           "Take the five letters that the words of Steps 1 and 2 use: a, i, o, n and t. Tap the circle under a letter for its sound. Say the name of the letter, then the sound it spells, and for the three vowels give the short sound, as in <i>at</i>, <i>it</i> and <i>on</i>.",
           "Point to each of the five letters in turn. The learners say its name and then its sound. Change the order each time round.",
-          "Each learner gives the sound for each of the five letters. At a later sitting add two or three more letters, and keep the first five in the mix."),
-         ("write", "3 Write the letters", "Write the letters", "Write the letter. Say its sound.",
+          "Each learner gives the sound for each of the five letters. At a later sitting add two or three more letters, and keep the first five in the mix.", "", "board"),
+         ("write", "5 Write the letters", "Write the letters", "Write the letter. Say its sound.",
           "Use the graph paper beside the board and turn on Writing lines. Form one letter slowly, and say its sound as you write it.",
           "Write the letter again while the learners write it on paper, and have them say the sound as they write.",
-          "Say a sound. The learners write the letter for it with no model in view. Look at each one, and show the letter again where a learner needs it."),
-         ("check", "4 Check", "Check", "See a letter. Say its sound.",
+          "Say a sound. The learners write the letter for it with no model in view. Look at each one, and show the letter again where a learner needs it.", "", "board"),
+         ("check", "6 Check", "Check", "See a letter. Say its sound.",
           "Open the letter drill and show how it runs: a letter comes up and you say its sound.",
           "Run the drill once with the learners answering together.",
           "Run the drill with one learner at a time, shuffled. A learner who gives the sound for each letter taught, with no help, is ready for the next stone. Keep the missed letters for the next sitting.",
-          '<p class="lp-next-links t-only"><a class="btn" href="letter-drill.html">Letter drill</a><a class="btn" href="vowels.html">Next: Step 0, part 2, the vowels</a><a class="btn" href="steps/01.html">Step 1</a></p>')],
-        "The lesson, stone by stone")
+          '<p class="lp-next-links t-only"><a class="btn" href="letter-drill.html">Letter drill</a><a class="btn" href="vowels.html">Next: Step 0, part 2, the vowels</a><a class="btn" href="steps/01.html">Step 1</a></p>', "")],
+        "The lesson, stone by stone", "why")
     inner = f"""<section class="hero"><div class="wrap">
 <p class="eyebrow t-only"><a href="progressions.html">Steps</a> &middot; Step 0, part 1</p>
 <h1>The alphabet</h1>
@@ -74,7 +82,7 @@ def write(door_page, door_head):
 <p class="sub"><a href="letter-drill.html">Letter drill</a> <span class="t-only">one letter at a time: see it, say its sound</span></p>
 </div></section>
 {PATH0}
-<section class="about letters-board" aria-labelledby="ab-h"><div class="wrap">
+<section class="about letters-board" aria-labelledby="ab-h" data-lp-tool="board"><div class="wrap">
 <h2 id="ab-h" class="t-only">The alphabet</h2>
 <div class="lt-tools" role="group" aria-label="Board">
   <div class="seg" role="radiogroup" aria-label="Case">
@@ -109,7 +117,7 @@ def write(door_page, door_head):
 <p class="sub t-only">The graph paper is for showing how a letter is formed: where it starts, which way it goes, and where it sits. <i>Writing lines</i> adds a top line, a dashed middle line and a baseline on the grid. There is room below for the tails of g, j, p, q and y. Red is for the vowels, and green for sh, th and ch. The <i>Line</i> slider sets how thick the next strokes are. The eraser rubs out part of a stroke; Undo takes back the last thing drawn or erased. The circle under a consonant marks its sound. Under a vowel, the first tap gives the short sound and the cup. The second gives the long sound, which is the letter&rsquo;s name, and the long mark. A third tap clears it. Under y, the first tap is the consonant of <i>yes</i>, the second the vowel of <i>my</i> (<a href="steps/03.html">step 3</a>). X has one circle, though it spells two sounds, /k/ and /s/. The soft sounds of c and g come at <a href="steps/10.html">step 10</a>.</p>
 </div></section>
 
-<section class="about" id="lmnop" aria-labelledby="lm-h"><div class="wrap">
+<section class="about" id="lmnop" aria-labelledby="lm-h" data-lp-tool="lmnop"><div class="wrap">
 <h2 id="lm-h">Elemeno: L, M, N, O, P</h2>
 <p class="sub">The song gives H, I, J and K a beat each, then crowds L, M, N and O into two beats and holds P. Many learners hear one long word, <i>elemeno</i>. Give each letter its own beat while they learn it, and the letters come apart.</p>
 <div class="bt-rows">
@@ -119,13 +127,13 @@ def write(door_page, door_head):
 <button type="button" class="bt-play">Play both</button>
 </div></section>
 
-<section class="about" id="vowels" aria-labelledby="vw-h"><div class="wrap">
+<section class="about" id="vowels" aria-labelledby="vw-h" data-lp-tool="vowels"><div class="wrap">
 <h2 id="vw-h">A, E, I, O, U, and typically Y</h2>
 <p class="sub">The vowels sung up a scale, a note each, with their names: the long sounds. Tap a step to show it. We say <i>typically</i>, not <i>sometimes</i>. About four in five y&rsquo;s in running English spell a vowel (<i>my, by, very, day, they</i>). Most of the rest are <i>you</i> and <i>your</i>. The deck <a href="sessions/typically-y.html">A, E, I, O, U and typically Y</a> has the count.</p>
 <div class="sc-stairs">{scale}</div>
 </div></section>
 
-<section class="about t-only" aria-labelledby="why-h"><div class="wrap prose">
+<section class="about t-only" aria-labelledby="why-h" data-lp-tool="why"><div class="wrap prose">
 <h2 id="why-h">For teachers: why names, sounds and both cases</h2>
 <h3>Names and sounds together</h3>
 <p>In one study, preschoolers were taught letters for several weeks. Those taught the names and the sounds together learned the names better than those taught only sounds. They learned at least as many sounds. Letters whose names hold their sound (b, d, f, m) were the easiest. The study didn&rsquo;t follow the learners into reading (Piasta and Wagner 2010). The vowel names are their long sounds, so the alphabet song gives the long vowels. The sounds give the short ones. That is the first contrast on the path.</p>
@@ -171,7 +179,7 @@ def write(door_page, door_head):
     setTimeout(() => {{ play.disabled = false; }}, 19 * beat);
   }});
 }})();</script>"""
-    inner += PAD_JS
+    inner += lesson_path.JS + PAD_JS
     door_page("letters", "The alphabet · Sounds and Words, Assembled",
               "The alphabet in the song's units, as tiles to turn over, with a sound circle under each letter; elemeno taken apart; the vowels up a scale.", inner)
 

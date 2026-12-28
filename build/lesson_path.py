@@ -98,28 +98,32 @@ def block(R, X, cluster_words):
 
 
 
-def strip(guide, stones, label):
+def strip(guide, stones, label, guide_tools=""):
     """A path over a page that is one tool (the alphabet board): a guide and stones, each a learner line and a script.
-    stones: (key, tab, title, learner line, show, together, on their own, extra html). The tool stays below the strip."""
+    stones: (key, tab, title, learner line, show, together, on their own, extra html, tools). The tools are sections of
+    the page marked data-lp-tool="name"; a stone names the ones it uses, and only those show under it (27 December 2026,
+    Dante: "shift the alphabet page into a series of stones so the vowel scale and the lmnop pileup are illustrated on
+    separate pages"). A stone that names none leaves every tool hidden. Without scripts the whole page shows."""
     for k, tab, title, line, *_ in stones:
         assert len(re.sub(r"<[^>]+>", "", line).split()) <= 12, line
-    def panel(k, tab, title, line, show, together, alone, extra=""):
-        return (f'<section class="lp-panel" id="lp-{k}" role="tabpanel" aria-label="{tab}"><h3>{title}</h3><p class="lp-sent">{line}</p>{extra}'
+    def panel(k, tab, title, line, show, together, alone, extra="", tools=""):
+        return (f'<section class="lp-panel" id="lp-{k}" role="tabpanel" aria-label="{tab}" data-tools="{tools}"><h3>{title}</h3><p class="lp-sent">{line}</p>{extra}'
                 f'<div class="lp-script t-only"><h4>Show</h4><p>{show}</p><h4>Together</h4><p>{together}</p><h4>On their own</h4><p>{alone}</p></div></section>')
     tabs = '<button type="button" role="tab" aria-controls="lp-guide" aria-selected="true">Guide</button>' + "".join(
         f'<button type="button" role="tab" aria-controls="lp-{st[0]}" aria-selected="false">{st[1]}</button>' for st in stones)
-    panels = f'<section class="lp-panel" id="lp-guide" role="tabpanel" aria-label="Guide"><div class="lp-guide">{guide}</div></section>' + "".join(panel(*st) for st in stones)
+    panels = f'<section class="lp-panel" id="lp-guide" role="tabpanel" aria-label="Guide" data-tools="{guide_tools}"><div class="lp-guide">{guide}</div></section>' + "".join(panel(*st) for st in stones)
     return (f'<section class="about lp-sec" aria-label="{label}"><div class="wrap"><div class="lp lp-strip"><div class="lp-tabs" role="tablist" aria-label="{label}">{tabs}</div>'
             f'<div class="lp-panels">{panels}</div>'
             f'<div class="lp-nav"><button type="button" class="lp-prev">Back</button><button type="button" class="lp-next">Next</button>'
-            f'<span class="lp-count"></span></div></div></div></section>{JS}')
+            f'<span class="lp-count"></span></div></div></div></section>')     # the page adds lesson_path.JS after its tools
 
 
 JS = """<script>(function(){
   var root = document.querySelector('.lp'), whole = document.getElementById('lp-whole'); if (!root) return;
   var panels = [].slice.call(root.querySelectorAll('.lp-panel')), tabs = [].slice.call(root.querySelectorAll('.lp-tabs button'));
+  var tools = [].slice.call(document.querySelectorAll('[data-lp-tool]'));
   var count = root.querySelector('.lp-count'), prev = root.querySelector('.lp-prev'), next = root.querySelector('.lp-next'), allb = root.querySelector('.lp-allbtn'), at = 0;
-  root.classList.add('lp-js');
+  root.classList.add('lp-js'); if (tools.length) document.documentElement.classList.add('lp-on');
   function open(on) { if (!whole) return; whole.hidden = !on; allb.setAttribute('aria-expanded', on ? 'true' : 'false'); allb.textContent = on ? 'Hide the whole family' : 'The whole family on one page'; }
   function show(i, quiet) {
     at = Math.max(0, Math.min(panels.length - 1, i));
@@ -127,8 +131,11 @@ JS = """<script>(function(){
     tabs.forEach(function (t, k) { t.setAttribute('aria-selected', k === at ? 'true' : 'false'); t.tabIndex = k === at ? 0 : -1; });
     count.textContent = at ? 'Stone ' + at + ' of ' + (panels.length - 1) : '';
     prev.disabled = at === 0; next.disabled = at === panels.length - 1;
+    if (tools.length) { var want = (panels[at].getAttribute('data-tools') || '').split(' ');
+      tools.forEach(function (el) { el.hidden = want.indexOf(el.getAttribute('data-lp-tool')) < 0; });
+      window.dispatchEvent(new Event('resize')); }
     if (!quiet && history.replaceState) history.replaceState(null, '', '#' + panels[at].id);
-    if (!quiet && root.getBoundingClientRect().top < 0) root.scrollIntoView({block: 'start'});
+    if (!quiet) root.scrollIntoView({block: 'start'});
   }
   tabs.forEach(function (t, k) {
     t.addEventListener('click', function () { show(k); });
@@ -142,6 +149,9 @@ JS = """<script>(function(){
     if (k >= 0) { show(k, true); return true; }
     var el = h.length > 1 && document.getElementById(decodeURIComponent(h.slice(1)));
     if (el && whole && whole.contains(el)) { open(true); el.scrollIntoView({block: 'start'}); }
+    var tool = el && el.closest && el.closest('[data-lp-tool]');          // an address inside a tool opens the first stone that uses it
+    if (tool) { var name = tool.getAttribute('data-lp-tool'), j = panels.findIndex(function (p) { return (p.getAttribute('data-tools') || '').split(' ').indexOf(name) >= 0; });
+      if (j >= 0) { show(j, true); return true; } }
     return false;
   }
   open(false);
@@ -185,6 +195,16 @@ CSS = """
 .lp-strip .lp-panel { padding: 12px 18px; }
 .lp-strip .lp-sent { margin: 0 0 4px; }
 .lp-next-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 2px; }
+/* a page whose tools sit under the stones (the alphabet, 27 December 2026): one tool to a stone, the picture first */
+main:has(.lp-strip) .hero .wrap { padding-block: 10px 2px; }
+main:has(.lp-strip) .hero h1 { margin: 0; font-size: clamp(1.7rem, 3.6vw, 2.3rem); }
+main:has(.lp-strip) .hero .lead, main:has(.lp-strip) .hero .sub { display: none; }
+.lp-on [data-lp-tool] > .wrap { padding-block: 0 18px; display: flex; flex-direction: column; }
+.lp-on .lp-sec .wrap { padding-block: 6px 6px; }
+.lp-on [data-lp-tool]:not([data-lp-tool="why"]) > .wrap > h2 { display: none; }
+.lp-on [data-lp-tool] > .wrap > .sub { order: 9; margin-top: 12px; }
+.lp-on [data-lp-tool] > .wrap > button { align-self: flex-start; }
+.lp-strip .lp-script p { font-size: 0.9rem; line-height: 1.4; }
 main.root-page:has(.lp) .hero .wrap { padding-block: 10px 2px; gap: 2px; }
 main.root-page:has(.lp) .hero h1 { margin: 0; font-size: clamp(1.7rem, 3.6vw, 2.3rem); }
 html[data-view="student"] .lp-tabs { display: none; }
