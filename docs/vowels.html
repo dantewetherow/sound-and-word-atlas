@@ -50,13 +50,26 @@
   const h = location.hash.replace('#v-', ''); if (bs.some(b => b.dataset.v === h)) show(h);
   // the banana drawing: each press of Next shows the parts of the slide marked for that step
   const sc = document.querySelector('.sc-stone'), order = [0, 1, 2, 3, 5]; let at = 0;
-  const draw = () => { const s = String(order[at]); sc.dataset.step = s;
+  // a high tone for an open sound and a low one for a closed sound (28 December 2026, Dante: "Let's put a low and high tone in
+  // banana"), as each circle comes up and again as the line runs through them
+  let ac = null; const HIGH = 392.00, LOW = 261.63;
+  const tone = (f, secs, wait) => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume();
+      const t0 = ac.currentTime + (wait || 0), o = ac.createOscillator(), g = ac.createGain(); o.type = 'triangle'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.25, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + secs);
+      o.connect(g); g.connect(ac.destination); o.start(t0); o.stop(t0 + secs + 0.03); } catch (err) {} };
+  const dots = [...new Map([...sc.querySelectorAll('circle')].map(d => [d.getAttribute('cx'), d])).values()]      // one circle to a letter, left to right
+    .map(d => ({ x: +d.getAttribute('cx'), open: +d.getAttribute('cy') < 335, wait: parseFloat(d.style.transitionDelay) || 0 })).sort((a, b) => a.x - b.x);
+  const sound = s => {
+    if (s === '1') dots.slice(0, 2).forEach((d, k) => tone(d.open ? HIGH : LOW, 0.5, k * 0.6));              // a, then b
+    if (s === '3') dots.slice(2).forEach(d => tone(d.open ? HIGH : LOW, 0.5, d.wait));                       // a banana, as the letters come in
+    if (s === '5') dots.forEach(d => tone(d.open ? HIGH : LOW, 0.6, (d.x - 110) / 968 * 7)); };              // as the line reaches each circle, over its seven seconds
+  const draw = quiet => { const s = String(order[at]); sc.dataset.step = s; if (!quiet) sound(s);
     sc.querySelectorAll('[data-s]').forEach(el => { const on = el.dataset.s.indexOf(s) >= 0;
       if (el.classList.contains('sc-line')) el.hidden = !on; else el.style.opacity = on ? 1 : 0; });
     sc.querySelector('.sc-next').disabled = at === order.length - 1; };
   sc.querySelector('.sc-next').addEventListener('click', () => { if (at < order.length - 1) { at++; draw(); } });
-  sc.querySelector('.sc-again').addEventListener('click', () => { at = 0; draw(); });
-  draw(); })();</script><script>(function(){
+  sc.querySelector('.sc-again').addEventListener('click', () => { at = 0; draw(true); });
+  draw(true); })();</script><script>(function(){
   var root = document.querySelector('.lp'), whole = document.getElementById('lp-whole'); if (!root) return;
   var panels = [].slice.call(root.querySelectorAll('.lp-panel')), tabs = [].slice.call(root.querySelectorAll('.lp-tabs button'));
   var tools = [].slice.call(document.querySelectorAll('[data-lp-tool]'));
