@@ -38,3 +38,13 @@ Claude-Session: https://claude.ai/code/session_01EBe5YS3G1aEsWeRdQiXfd5
 ```
 
 ## Report
+
+The full table is `research/link-check-dec27.md`. There are 36 distinct DOIs: 35 match, 0 lead to a different paper in any record seen, and 1 could not be opened.
+
+Limit that matters: none of the 36 doi.org links was actually followed. The fetch tool refuses addresses a search has not returned, and the one that was returned (Pulido and Morin) failed at tandfonline. "Matches" means a record carrying that DOI agrees with the page: an opened publisher, repository, ERIC or article-copy page (19), a PubMed record (11), or another page citing the paper with that DOI (5, weaker: Berninger, Pulido and Morin, Bowers Kirby and Deacon, Galuschka 2020, Kearns).
+
+Could not be opened: Dixon and Kaminska 2007, `10.1111/j.1467-9817.2007.00337.x` (invented-spelling.html). Wiley and ResearchGate did not load; a search listing at the Wiley address shows the same title, author and year.
+
+Seen on the way: "Sascha Kohnen" on credits.html should probably be "Saskia"; Pulido and Morin is dated 2017 on the page and 2018 in the record seen; Suggate 2014 is the online date of a 2016 issue.
+
+Not checked: live resolution of each doi.org address, links to other hosts, whether findings are reported correctly, and volume or page numbers the records did not show.
