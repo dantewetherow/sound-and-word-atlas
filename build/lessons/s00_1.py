@@ -10,18 +10,18 @@ LESSON = {
     "path": {    # the lesson path: a guide for the teacher and the stones, each a learner line and a script (Show, Together, On their own)
         "label": 'The lesson, stone by stone',
         "guide_tools": 'why',       # the page section shown under the Guide tab
-        "guide": """<h3>Step 0, part 1: the alphabet, in six stones</h3>
-<p>This path is for a teacher whose learner does not yet know the letters and the sounds they spell. It has six stones, one to a screen: name the letters; give L, M, N, O and P a beat each; meet the vowels; give sounds for the first five letters; write them; and check. Every stone runs the same way: you show first, then the learners work with you, then they work on their own. Each stone brings up the one tool it needs.</p>
+        "guide": """<h3>Step 0, part 1: the alphabet, in five stones</h3>
+<p>This path is for a teacher whose learner does not yet know the letters and the sounds they spell. It has five stones, one to a screen: name the letters and give sounds for the first five; give L, M, N, O and P a beat each; meet the vowels; write the letters; and check. A tap on a letter plays its note of the alphabet song, so the song moves on one tap at a time and you and the learners say the names. Every stone runs the same way: you show first, then the learners work with you, then they work on their own. Each stone brings up the one tool it needs.</p>
 <p>Keep this step short. The path teaches sounds for the five letters that the words of Steps 1 and 2 need, and then moves on to those words. The other letters can be added a few at a time while the steps go on.</p>""",
         "research": """<p>In a review of the studies of alphabet teaching, Piasta and Wagner report little sign that it carries over to reading or spelling unless something more is taught with it; we have read the <a href="https://consensus.app/papers/details/w:b24153b3-9687-47f6-b999-42d9464d9b76/">abstract</a> of that review and not the paper. That is the reason this step is short. The plan to teach sounds for five letters first and add the others while the steps go on is ours, and no study has tested it. The reasons for teaching names with sounds, and capitals before small letters, are in the section below.</p>""",    # shown closed, under the guide
         "stones": [
             {"key": 'name',
-             "tab": '1 Name the letters',
-             "title": 'Name the letters',
-             "line": 'Say each letter as it turns over.',
-             "show": 'Press Hide all. Sing the first line of the alphabet song slowly, and tap the dot at the start of that line on the board so that its letters turn over as you reach them.',
-             "together": 'Sing the song line by line with the learners and show each line as you come to it. Then point to letters out of order and have the learners name them.',
-             "alone": 'Each learner names the letters of one line as you point. Keep a note of the letters that are missed.',
+             "tab": '1 Names and sounds',
+             "title": 'Names and sounds',
+             "line": 'Say the name. Then say the sound.',
+             "show": 'Press Hide all. Sing the first line of the alphabet song slowly and tap each tile as you reach it: the tile turns over and plays its note of the song. Then take the five letters that the words of Steps 1 and 2 use: a, i, o, n and t. Tap the circle under one of them, say the name of the letter, and then say the sound it spells. For the three vowels give the short sound, as in <i>at</i>, <i>it</i> and <i>on</i>.',
+             "together": 'Sing the song line by line with the learners, one tap to a letter. Then point to the five letters in turn: the learners say the name and then the sound. Change the order each time round.',
+             "alone": 'Each learner names the letters of one line as you point, and gives the sound for each of the five letters. Keep a note of what is missed. At a later sitting add two or three more letters, and keep the first five in the mix.',
              "tools": 'board'},
             {"key": 'beat',
              "tab": '2 L, M, N, O, P',
@@ -37,18 +37,10 @@ LESSON = {
              "line": 'A, E, I, O, U, and typically Y.',
              "show": 'Tap each step of the scale as you sing that vowel&rsquo;s name, one note higher each time. Say that these letters are the vowels, and that the name of each one is its long sound.',
              "together": 'Sing up the scale with the learners. Then hide the steps again and ask which letter comes next before you tap it.',
-             "alone": 'Each learner names the vowels in order from memory. On the next stone they find the same letters on the alphabet board.',
+             "alone": 'Each learner names the vowels in order from memory. Then they find the same letters on the alphabet board, on the first stone.',
              "tools": 'vowels'},
-            {"key": 'sound',
-             "tab": '4 Sounds for five letters',
-             "title": 'Sounds for five letters',
-             "line": 'Say the name. Then say the sound.',
-             "show": 'Take the five letters that the words of Steps 1 and 2 use: a, i, o, n and t. Tap the circle under a letter for its sound. Say the name of the letter, then the sound it spells, and for the three vowels give the short sound, as in <i>at</i>, <i>it</i> and <i>on</i>.',
-             "together": 'Point to each of the five letters in turn. The learners say its name and then its sound. Change the order each time round.',
-             "alone": 'Each learner gives the sound for each of the five letters. At a later sitting add two or three more letters, and keep the first five in the mix.',
-             "tools": 'board'},
             {"key": 'write',
-             "tab": '5 Write the letters',
+             "tab": '4 Write the letters',
              "title": 'Write the letters',
              "line": 'Write the letter. Say its sound.',
              "show": 'Use the graph paper beside the board and turn on Writing lines. Form one letter slowly, and say its sound as you write it.',
@@ -56,7 +48,7 @@ LESSON = {
              "alone": 'Say a sound. The learners write the letter for it with no model in view. Look at each one, and show the letter again where a learner needs it.',
              "tools": 'board'},
             {"key": 'check',
-             "tab": '6 Check',
+             "tab": '5 Check',
              "title": 'Check',
              "line": 'See a letter. Say its sound.',
              "show": 'Open the letter drill and show how it runs: a letter comes up and you say its sound.',

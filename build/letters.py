@@ -127,7 +127,7 @@ def write(door_page, door_head):
     b.setAttribute('aria-label', 'Letter ' + t.dataset.l.toUpperCase() + (on ? ', shown' : ', hidden. Tap to show.')); }};
   board.addEventListener('click', e => {{
     const box = e.target.closest('.lt-box'), dot = e.target.closest('.lt-dot'), beat = e.target.closest('.lt-beat');
-    if (box) {{ const t = box.closest('.lt'); show(t, !t.classList.contains('on')); }}
+    if (box) {{ const t = box.closest('.lt'); show(t, !t.classList.contains('on')); tone(SONG[t.dataset.l], 0.55); }}      // a tap plays the letter's note of the song
     if (beat) {{ const ts = [...beat.parentNode.querySelectorAll('.lt')]; const on = !ts.every(t => t.classList.contains('on')); ts.forEach(t => show(t, on)); }}
     if (dot) {{
       const t = dot.closest('.lt'), k = t.dataset.k, l = t.dataset.l;
@@ -136,6 +136,7 @@ def write(door_page, door_head):
       const words = {{ short: 'short ' + l, long: 'long ' + l, cons: 'y in yes', vowel: 'y in my', sound: 'its sound' }};
       t.querySelector('.lt-say').textContent = s ? words[states[s]] : '';
       t.dataset.say = s ? states[s] + '-' + l : '';
+      tone(SONG[l], 0.16);                     // the circle plays the same note, cut short
     }}
   }});
   document.querySelectorAll('[data-case]').forEach(b => b.addEventListener('click', () => {{
@@ -145,6 +146,11 @@ def write(door_page, door_head):
     const a = b.dataset.all, ts = board.querySelectorAll('.lt');
     if (a === 'clear') ts.forEach(t => {{ const d = t.querySelector('.lt-dot'); d.dataset.state = 0; t.dataset.s = ''; t.dataset.say = ''; t.querySelector('.lt-say').textContent = ''; }});
     else ts.forEach(t => show(t, a === 'show')); }}));
+  // the alphabet song's tune in C, a note to a letter (27 December 2026, Dante: "tone sound in all cases that follow the alphabet
+  // sound but it progresses by tap"): no voice, so the teacher and the learners say the names and the sounds
+  const C4 = 261.63, D4 = 293.66, E4 = 329.63, F4 = 349.23, G4 = 392.00, A4 = 440.00;
+  const SONG = {{a: C4, b: C4, c: G4, d: G4, e: A4, f: A4, g: G4, h: F4, i: F4, j: E4, k: E4, l: D4, m: D4, n: D4, o: D4, p: C4,
+    q: G4, r: G4, s: F4, t: E4, u: E4, v: D4, w: G4, x: F4, y: E4, z: D4}};
   let ac = null;                      // one tone maker for the scale and the beats; nothing is recorded or sent anywhere
   const tone = (f, secs, at) => {{
     try {{ ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume();
