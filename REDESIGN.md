@@ -95,7 +95,11 @@ Done on 27 December by a helper (brief 02): each step's extra words and contrast
 
 Done on 27 December by a helper (brief 03): each step's spelling list (`spelling`, once in `build/step_lists.py` and `build/lists.py`) and its check (`spelling_check`, once in `build/checks.py`). The family lists, `say-pay-lay`, `hap` and their checks are not lessons and stay where they were. The check for step 15's list stays in `build/lists.py` (`CHECKS`), because its shape is not the shape of the others.
 
-Still to move: the stones of Step 0; and, if it is wanted, the check for step 15.
+Done on 27 December by the lead: the guide and stones of Step 0's three parts (`path`, once in `build/letters.py` and `build/path.py`), each stone a dict with its learner line and its Show, Together and On their own script. That is the shape a stone takes in every lesson file from Step 1 on. The shared control words for the checks are kept once, in `build/lesson.py`, and a lesson's check names the set it uses.
+
+Not moved: the check for step 15's list, which has a shape of its own and stays in `build/lists.py`; the family lists and checks, which belong to the library.
+
+Phase 1 passed its test on 27 December: after every move the build wrote the same `docs/`, and the lists and checks compared equal character for character. Three helper tasks on Sonnet (briefs 01 to 03) each passed on the first run and each took about three minutes.
 
 Done when a lesson's file holds everything about the lesson and the build writes the same `docs/` as before. Dante reads a half page on what a record holds. This phase needs none of his rulings and runs alongside Phase 0.
 

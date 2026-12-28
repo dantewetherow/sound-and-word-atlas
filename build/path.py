@@ -205,26 +205,9 @@ def write(door_page, X):
     # ruling was the Guide tabs of Step 0, parts 2 and 3, with one stone for the learner on what a sound is. The chart
     # of every vowel sound is the teacher's map and sits under the Guide tab. Stones, scripts, learner lines and the
     # bar for moving on are ours and unread by him.
-    import lesson_path
+    import lesson_path, lesson
     circles = '<div class="group pair lp-circles">' + "".join(fig(w, "", 84) for w in ("it", "at", "on", "cat")) + "</div>"
-    vpath = lesson_path.strip(
-        """<h3>Step 0, part 2: the vowels, in three stones</h3>
-<p>This path is for a teacher whose learner knows some letters and has not yet worked with the sounds inside a word. It has three stones: count the sounds in a word, hear a short vowel against a long one, and check. Every stone runs the same way: you show first, then the learners work with you, then they work on their own. The work is by ear, so a learner does not need to read the words on the screen.</p>
-<p>The chart under this tab is for you and is not shown to learners. It has every vowel sound once, on a key word, with the step where its spelling arrives. English has more vowel sounds than vowel letters, so the letters work in teams and with <i>r</i>, and those spellings come step by step. None of them needs teaching before its step. Short against long is the one contrast to teach now, because Step 1 starts from it.</p>""",
-        [("sounds", "1 Sounds in a word", "Sounds in a word", "Say the word slowly. Count its sounds.",
-          "Say <i>it</i> slowly and hold up a finger for each sound. Point to the circle under each letter as you say its sound again. A circle stands for one sound.",
-          "Say <i>at</i> and <i>on</i> with the learners, a finger for each sound. Then say <i>cat</i> and ask how many circles it needs before you point to them.",
-          "Say a short word of two or three sounds that is not on the screen. Each learner says it slowly and holds up a finger for each sound.", "", "circles"),
-         ("pairs", "2 Short and long", "Short and long", "Hear the short word. Then hear the long word.",
-          "Press <i>a</i>. Read <i>mad</i>, then <i>made</i>. Say the short sound by itself, then the long one, and say that the long sound is the name of the letter. Point to the cup over the short vowel and the bar over the long one.",
-          "Press each letter in turn and read its two words. The learners say each word after you, and then say which one has the long sound.",
-          "Say one word of a pair without pointing. Each learner says <i>short</i> or <i>long</i>. Mix the letters and the order.", "", "pairs"),
-         ("check", "3 Check", "Check", "Hear a word. Say short or long.",
-          "Say <i>cub</i> and <i>cube</i>, and say which is short and which is long.",
-          "Say three more words from the pairs with the learners answering together.",
-          "Say ten words from the pairs to one learner at a time, in a mixed order, with nothing on the screen. A learner who tells short from long on all ten is ready for Step 1. That bar is ours.",
-          '<p class="lp-next-links t-only"><a class="btn" href="contrasts.html">Next: Step 0, part 3, consonant contrasts</a><a class="btn" href="steps/01.html">Step 1</a></p>', "")],
-        "The lesson, stone by stone", "chart")
+    vpath = lesson_path.strip(*lesson.path_args("0.2"))
     door_page("vowels", "Vowels · Sounds and Words, Assembled",
               "Step 0, part 2: a, e, i, o, u and y, each with its short sound against its long one, and every vowel sound with the step where its spelling arrives.",
               f"""<section class="hero"><div class="wrap">
@@ -257,28 +240,7 @@ def write(door_page, X):
     prow = "".join(f'<tr><td><b class="cl">{a}</b>{fig(wa, "", 50)}</td><td><b class="cl">{b}</b>{fig(wb, "", 50)}</td>'
                    f'<td class="t-only">{note}</td></tr>' for a, wa, b, wb, note in PAIRS)
     grid = "".join(f'<tr><th scope="row">{p}</th>' + "".join(f"<td>{x}</td>" for x in rest) + "</tr>" for p, *rest in PLACES)
-    cpath = lesson_path.strip(
-        """<h3>Step 0, part 3: consonant contrasts, in four stones</h3>
-<p>This path is for a teacher who wants learners to feel how consonants differ before they meet them in words. Three questions sort the consonants: is the voice on, does the air stop, and where in the mouth is the sound made. Each question is a stone, and the fourth stone is a check. Every stone runs the same way: you show first, then the learners work with you, then they work on their own. The work is by ear and by feel, with a hand on the throat or in front of the lips.</p>
-<p>The list under this tab is for you. It shows where these contrasts come back in later steps, which is the reason for teaching them now. A list of the step where each consonant sound first arrives is not here yet, because the steps do not record it.</p>""",
-        [("voice", "1 Voice on, voice off", "Voice on, voice off", "Hand on your throat. Which word starts with a shake?",
-          "Put a hand on your throat. Say <i>sss</i> and then <i>zzz</i>, and say that the throat shakes for the second one. Then read the first pair, <i>pat</i> and <i>bat</i>, the same way.",
-          "Read each pair. The learners say both words after you with a hand on the throat, and say which word starts with the voice on.",
-          "Say one word of a pair without pointing. Each learner says <i>on</i> or <i>off</i> for its first sound.", "", "voice"),
-         ("stop", "2 Stop or flow", "Stop or flow", "Hold sss. Now try to hold t.",
-          "Hold <i>sss</i> for three seconds. Then try to hold <i>t</i>, and show that it is over at once. Say that some sounds flow and some stop.",
-          "Go through the two rows with the learners. They hold each flow with you, and make each stop once with a hand in front of the lips to feel the puff of air.",
-          "Say a sound from either row. Each learner says <i>stop</i> or <i>flow</i>.", "", "stop"),
-         ("where", "3 Where in the mouth", "Where in the mouth", "Say each sound slowly. What moves?",
-          "Say <i>p</i>, <i>t</i> and <i>k</i> slowly, and say what moves for each: both lips, the tongue behind the top teeth, the back of the tongue.",
-          "Go down the rows of the grid. The learners make each sound with you and say what moved.",
-          "Say a sound. Each learner makes it and points to where it was made: lips, teeth, tongue or throat.", "", "where"),
-         ("check", "4 Check", "Check", "Hear two words. Are they the same?",
-          "Say <i>pat</i> and <i>bat</i>, and say that they differ in the first sound. Say <i>pat</i> and <i>pat</i>, and say that they are the same.",
-          "Say three more pairs from the first stone, some the same and some different, with the learners answering together.",
-          "Say eight pairs to one learner at a time, in a mixed order, with nothing on the screen. A learner who tells same from different on all eight is ready for Step 1. That bar is ours.",
-          '<p class="lp-next-links t-only"><a class="btn" href="steps/01.html">Next: Step 1</a><a class="btn" href="studies/voice.html">The word study: Voiced and unvoiced</a></p>', "")],
-        "The lesson, stone by stone", "why")
+    cpath = lesson_path.strip(*lesson.path_args("0.3"))
     door_page("contrasts", "Consonant contrasts · Sounds and Words, Assembled",
               "Step 0, part 3: consonants in contrast, voiced against unvoiced and stop against flow, with where each is made in the mouth.",
               f"""<section class="hero"><div class="wrap">

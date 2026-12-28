@@ -44,37 +44,8 @@ def write(door_page, door_head):
     # each row gets stepping stones, built from the first row; the alphabet is Step 0, part 1. The stones, the scripts,
     # the choice of first letters (those of the words in steps 1 and 2) and the bar for moving on are ours and unread
     # by him. Piasta and Wagner 2010 is known from its abstract only, which the guide says.
-    import lesson_path
-    PATH0 = lesson_path.strip(
-        """<h3>Step 0, part 1: the alphabet, in six stones</h3>
-<p>This path is for a teacher whose learner does not yet know the letters and the sounds they spell. It has six stones, one to a screen: name the letters; give L, M, N, O and P a beat each; meet the vowels; give sounds for the first five letters; write them; and check. Every stone runs the same way: you show first, then the learners work with you, then they work on their own. Each stone brings up the one tool it needs, under these tabs.</p>
-<p>Keep this step short. In a review of the studies of alphabet teaching, Piasta and Wagner report little sign that it carries over to reading or spelling unless something more is taught with it; we have read the <a href="https://consensus.app/papers/details/w:b24153b3-9687-47f6-b999-42d9464d9b76/">abstract</a> of that review and not the paper. So the path teaches sounds for the five letters that the words of Steps 1 and 2 need, and then moves on to those words. The other letters can be added a few at a time while the steps go on. That plan is ours, and no study has tested it. The reasons for teaching names with sounds, and capitals before small letters, are under this tab.</p>""",
-        [("name", "1 Name the letters", "Name the letters", "Say each letter as it turns over.",
-          "Press Hide all. Sing the first line of the alphabet song slowly, and tap the dot at the start of that line on the board so that its letters turn over as you reach them.",
-          "Sing the song line by line with the learners and show each line as you come to it. Then point to letters out of order and have the learners name them.",
-          "Each learner names the letters of one line as you point. Keep a note of the letters that are missed.", "", "board"),
-         ("beat", "2 L, M, N, O, P", "L, M, N, O, P", "Give each letter a beat of its own.",
-          "Press Play both. The top row lights the letters as the song sings them, with L, M, N and O crowded into two beats. The bottom row gives every letter its own beat. Say the letters along with each row.",
-          "Clap from H to P with the learners at one beat to a letter, and point to each letter on its beat.",
-          "Each learner says L, M, N, O and P slowly while pointing to them, and then names the five out of order.", "", "lmnop"),
-         ("vowels", "3 The vowels", "The vowels", "A, E, I, O, U, and typically Y.",
-          "Tap each step of the scale as you sing that vowel&rsquo;s name, one note higher each time. Say that these letters are the vowels, and that the name of each one is its long sound.",
-          "Sing up the scale with the learners. Then hide the steps again and ask which letter comes next before you tap it.",
-          "Each learner names the vowels in order from memory. On the next stone they find the same letters on the alphabet board.", "", "vowels"),
-         ("sound", "4 Sounds for five letters", "Sounds for five letters", "Say the name. Then say the sound.",
-          "Take the five letters that the words of Steps 1 and 2 use: a, i, o, n and t. Tap the circle under a letter for its sound. Say the name of the letter, then the sound it spells, and for the three vowels give the short sound, as in <i>at</i>, <i>it</i> and <i>on</i>.",
-          "Point to each of the five letters in turn. The learners say its name and then its sound. Change the order each time round.",
-          "Each learner gives the sound for each of the five letters. At a later sitting add two or three more letters, and keep the first five in the mix.", "", "board"),
-         ("write", "5 Write the letters", "Write the letters", "Write the letter. Say its sound.",
-          "Use the graph paper beside the board and turn on Writing lines. Form one letter slowly, and say its sound as you write it.",
-          "Write the letter again while the learners write it on paper, and have them say the sound as they write.",
-          "Say a sound. The learners write the letter for it with no model in view. Look at each one, and show the letter again where a learner needs it.", "", "board"),
-         ("check", "6 Check", "Check", "See a letter. Say its sound.",
-          "Open the letter drill and show how it runs: a letter comes up and you say its sound.",
-          "Run the drill once with the learners answering together.",
-          "Run the drill with one learner at a time, shuffled. A learner who gives the sound for each letter taught, with no help, is ready for the next stone. Keep the missed letters for the next sitting.",
-          '<p class="lp-next-links t-only"><a class="btn" href="letter-drill.html">Letter drill</a><a class="btn" href="vowels.html">Next: Step 0, part 2, the vowels</a><a class="btn" href="steps/01.html">Step 1</a></p>', "")],
-        "The lesson, stone by stone", "why")
+    import lesson_path, lesson
+    PATH0 = lesson_path.strip(*lesson.path_args("0.1"))
     inner = f"""<section class="hero"><div class="wrap">
 <p class="eyebrow t-only"><a href="progressions.html">Steps</a> &middot; Step 0, part 1</p>
 <h1>The alphabet</h1>

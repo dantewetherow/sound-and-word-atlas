@@ -16,7 +16,8 @@ before. A field that a lesson's file holds is read from the file. What has moved
                             contrast pairs for the step ("more", once data/more_words.json) and the UFLI lessons it lines up
                             with, by number ("ufli", once the map in data/ufli_crosswalk.json); the step's spelling
                             list ("spelling", once in step_lists.py and, for steps 1, 15 and 35, lists.py) and the
-                            list's check ("spelling_check", once in checks.py)
+                            list's check ("spelling_check", once in checks.py); for the parts of Step 0, the lesson
+                            path ("path": the guide and the stones, once in letters.py and path.py)
   path.py                   COLLECTIONS: a collection names the step it hangs from, and stays with the collections
   lists.py                  the check of step 15's list ("the-e-drops" in CHECKS), which has a shape of its own
   doors.py                  CHAPTERS (which chapter the step is in) and JUMPS (pages that jump off from it)
@@ -74,6 +75,16 @@ def ufli_map():
     """The UFLI lessons by step, in the shape the "map" of data/ufli_crosswalk.json had:
     {"9": {"lessons": [numbers], "note": our words}}. A new copy each time."""
     return _by_step("ufli")
+
+
+STONE_KEYS = ("key", "tab", "title", "line", "show", "together", "alone", "extra", "tools")
+
+
+def path_args(key):
+    """A lesson's path as lesson_path.strip takes it: the guide, the stones as tuples, the label and the page section
+    shown under the Guide tab. The lesson's file holds them under "path", each stone a dict (27 December 2026)."""
+    P = copy.deepcopy(_file(key)["path"])
+    return P["guide"], [tuple(s.get(k, "") for k in STONE_KEYS) for s in P["stones"]], P["label"], P["guide_tools"]
 
 
 def spelling(n):
