@@ -132,7 +132,9 @@ def write(door_page, door_head):
     if (box) {{ const t = box.closest('.lt'); show(t, !t.classList.contains('on'));
       // W is three syllables, dou-ble-you, and the song gives it three tones in two beats: two quick and one of a full beat
       // (28 December 2026, Dante: "w should have three tones in about two beats")
-      if (t.dataset.l === 'w') [[0, 0.22], [0.25, 0.22], [0.5, 0.5]].forEach(n => tone(SONG.w, n[1], n[0])); else tone(SONG[t.dataset.l], 0.55); }}      // a tap plays the letter's note of the song
+      if (t.dataset.l === 'w') [[0, 0.22], [0.25, 0.22], [0.5, 0.5]].forEach(n => tone(SONG.w, n[1], n[0]));
+      else if (t.dataset.l === 'y') {{ tone(SONG.y, 0.45); tone(SONG.y, 0.45, 0.5); }}     // Y carries the song's "and" as a second tone on its own note (28 December)
+      else tone(SONG[t.dataset.l], 0.55); }}      // a tap plays the letter's note of the song
     if (beat) {{ const ts = [...beat.parentNode.querySelectorAll('.lt')]; const on = !ts.every(t => t.classList.contains('on')); ts.forEach(t => show(t, on)); }}
     if (dot) {{
       const t = dot.closest('.lt'), k = t.dataset.k, l = t.dataset.l;
