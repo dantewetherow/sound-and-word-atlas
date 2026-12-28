@@ -1,6 +1,6 @@
 """Letters, names and sounds (13 November 2026): letters.html, before step 1 under Steps.
 
-The alphabet as the song sings it, in its units (ABCD, EFG, HIJK, LMNOP, QRS, TUV, WX, Y and Z), as blank tiles a
+The alphabet as the song sings it, in its units (ABCD, EFG, HIJK, LMNOP, QRS, TUV, and W, X, Y and Z on one row since 27 December), as blank tiles a
 teacher taps to reveal: a letter at a time, or a unit at a time, so learners can fill in the next letter or the next unit.
 Uppercase, lowercase or both. Under each tile a sound circle: tap it once for the letter's sound, and on the vowels a
 second time for the long sound (the cup turns to the long mark); y turns to a vowel. C and g have one circle, like b: their
@@ -12,7 +12,7 @@ Then two explanations: L, M, N, O, P crowded into the song's two beats against o
 scale. The teacher's notes cite what the research says about names and sounds (Piasta and Wagner 2010) and about
 uppercase and lowercase (Turnbull et al. 2010), and say plainly that the LMNOP point is a teacher's observation."""
 
-LINES = ["ABCD", "EFG", "HIJK", "LMNOP", "QRS", "TUV", "WX", "Y&Z"]
+LINES = ["ABCD", "EFG", "HIJK", "LMNOP", "QRS", "TUV", "WXY&Z"]     # W, X, Y and Z on one row (27 December 2026), so the board is seven rows
 VOWELS = set("AEIOU")
 
 

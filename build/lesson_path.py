@@ -131,6 +131,7 @@ JS = """<script>(function(){
     tabs.forEach(function (t, k) { t.setAttribute('aria-selected', k === at ? 'true' : 'false'); t.tabIndex = k === at ? 0 : -1; });
     count.textContent = at ? 'Stone ' + at + ' of ' + (panels.length - 1) : '';
     prev.disabled = at === 0; next.disabled = at === panels.length - 1;
+    document.documentElement.setAttribute('data-lp-stone', panels[at].id.slice(3));
     if (tools.length) { var want = (panels[at].getAttribute('data-tools') || '').split(' ');
       tools.forEach(function (el) { el.hidden = want.indexOf(el.getAttribute('data-lp-tool')) < 0; });
       window.dispatchEvent(new Event('resize')); }
@@ -204,6 +205,19 @@ main:has(.lp-strip) .hero .lead, main:has(.lp-strip) .hero .sub { display: none;
 .lp-on [data-lp-tool]:not([data-lp-tool="why"]) > .wrap > h2 { display: none; }
 .lp-on [data-lp-tool] > .wrap > .sub { order: 9; margin-top: 12px; }
 .lp-on [data-lp-tool] > .wrap > button { align-self: flex-start; }
+/* the alphabet board under a stone: seven rows, tightened so the board sits on one classroom screen */
+.lp-on .lt-board { gap: 4px; }
+.lp-on .lt-box { height: 50px; }
+.lp-on .lt-dot { width: 20px; height: 20px; }
+.lp-on .lt { gap: 2px; }
+.lp-on .lt-tools { margin-bottom: 6px; }
+/* naming and sounding the letters need no graph paper, so the seven rows sit in two columns: four and three */
+@media (min-width: 761px) {
+  .lp-on[data-lp-stone="name"] .gp, .lp-on[data-lp-stone="sound"] .gp { display: none; }
+  .lp-on[data-lp-stone="name"] .lt-stage, .lp-on[data-lp-stone="sound"] .lt-stage { grid-template-columns: 1fr; }
+  .lp-on[data-lp-stone="name"] .lt-board, .lp-on[data-lp-stone="sound"] .lt-board { grid-auto-flow: column; grid-template-rows: repeat(4, auto); grid-template-columns: repeat(2, max-content); gap: 6px 56px; }
+  .lp-on[data-lp-stone="name"] .lt-box, .lp-on[data-lp-stone="sound"] .lt-box { height: 48px; }
+}
 .lp-strip .lp-script p { font-size: 0.9rem; line-height: 1.4; }
 main.root-page:has(.lp) .hero .wrap { padding-block: 10px 2px; gap: 2px; }
 main.root-page:has(.lp) .hero h1 { margin: 0; font-size: clamp(1.7rem, 3.6vw, 2.3rem); }
