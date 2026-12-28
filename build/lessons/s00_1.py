@@ -54,7 +54,7 @@ LESSON = {
              "show": 'Open the letter drill and show how it runs: a letter comes up and you say its sound.',
              "together": 'Run the drill once with the learners answering together.',
              "alone": 'Run the drill with one learner at a time, shuffled. A learner who gives the sound for each letter taught, with no help, is ready for the next stone. Keep the missed letters for the next sitting.',
-             "extra": '<p class="lp-next-links t-only"><a class="btn" href="letter-drill.html">Letter drill</a><a class="btn" href="vowels.html">Next: Step 0, part 2, the vowels</a><a class="btn" href="steps/01.html">Step 1</a></p>',
+             "extra": '<p class="lp-next-links"><a class="btn" href="letter-drill.html">Start the letter drill</a></p><p class="lp-next-links t-only"><a class="btn" href="vowels.html">Next: Step 0, part 2, the vowels</a><a class="btn" href="steps/01.html">Step 1</a></p>',
              "tools": ''},
         ],
     },
