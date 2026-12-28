@@ -47,7 +47,7 @@ def write(door_page, door_head):
     # he chose the sung names do, re, mi over note letters, two of which, A and E, are vowels on the scale)
     NOTES = ["do", "re", "mi", "fa", "so", "la"]
     scale = "".join(f'<button type="button" class="sc" style="--s:{k}" aria-label="{c}, sung on {NOTES[k]}, hidden. Tap to show."><span class="sc-m" aria-hidden="true"></span><span class="sc-note" aria-hidden="true">{NOTES[k]}</span><span>{c}</span></button>'
-                    for k, c in enumerate("AEIOU")) + f'<button type="button" class="sc sc-y" style="--s:4" aria-label="and typically Y, on the same note as U, a beat to each syllable, hidden. Tap to show."><span class="sc-m" aria-hidden="true"></span><span class="sc-note" aria-hidden="true">{NOTES[4]}</span><span><small>and typically</small> Y</span></button>'
+                    for k, c in enumerate("AEIOU")) + f'<button type="button" class="sc sc-y" style="--s:4" aria-label="and typically Y, on the same note as U, in five beats, hidden. Tap to show."><span class="sc-m" aria-hidden="true"></span><span class="sc-note" aria-hidden="true">{NOTES[4]}</span><span><small>and typically</small> Y</span></button>'
     # The lesson path over the board (24 December 2026). Dante: the lesson matrix is the structure under the site and
     # each row gets stepping stones, built from the first row; the alphabet is Step 0, part 1. The stones, the scripts,
     # the choice of first letters (those of the words in steps 1 and 2) and the bar for moving on are ours and unread
@@ -108,7 +108,7 @@ def write(door_page, door_head):
 
 <section class="about" id="vowels" aria-labelledby="vw-h" data-lp-tool="vowels"><div class="wrap">
 <h2 id="vw-h">A, E, I, O, U, and typically Y</h2>
-<p class="sub">The vowels sung up a scale, a note each, with their names: the long sounds. Tap a step to show it. The word at the foot of each step is its note: do, re, mi, fa, so. A tap plays the note. Y stays on the note of U and takes a beat for each syllable of <i>and typically Y</i>. We say <i>typically</i>, not <i>sometimes</i>. About four in five y&rsquo;s in running English spell a vowel (<i>my, by, very, day, they</i>). Most of the rest are <i>you</i> and <i>your</i>. The deck <a href="sessions/typically-y.html">A, E, I, O, U and typically Y</a> has the count.</p>
+<p class="sub">The vowels sung up a scale, a note each, with their names: the long sounds. Tap a step to show it. The word at the foot of each step is its note: do, re, mi, fa, so. A tap plays the note. Y stays on the note of U and takes five beats, <i>and, typ, ic, ly, Y</i>, with the first and the last held. We say <i>typically</i>, not <i>sometimes</i>. About four in five y&rsquo;s in running English spell a vowel (<i>my, by, very, day, they</i>). Most of the rest are <i>you</i> and <i>your</i>. The deck <a href="sessions/typically-y.html">A, E, I, O, U and typically Y</a> has the count.</p>
 <div class="sc-stairs">{scale}</div>
 </div></section>
 
@@ -164,8 +164,9 @@ def write(door_page, door_head):
   document.querySelector('.sc-stairs').addEventListener('click', e => {{ const b = e.target.closest('.sc'); if (!b) return;
     b.classList.toggle('on'); const f = SCALE[+b.style.getPropertyValue('--s')];
     // Y stays on U's note and takes a beat for each syllable of "and typically Y" (28 December 2026, Dante: "can we have y be a
-    // beat that matches 'and typically y' made with the same tone as u?"): five short beats, then Y held
-    if (b.classList.contains('sc-y')) {{ for (let k = 0; k < 5; k++) tone(f, 0.15, k * 0.2); tone(f, 0.7, 1.0); }} else tone(f, 0.7); }});
+    // beat that matches 'and typically y' made with the same tone as u?")
+    // then, the same morning: "can we hold the first and the fifth beat annnd-typ-ic-ly-whyyyy": five beats, the first and last held
+    if (b.classList.contains('sc-y')) {{ [[0, 0.5], [0.55, 0.16], [0.75, 0.16], [0.95, 0.16], [1.15, 0.9]].forEach(n => tone(f, n[1], n[0])); }} else tone(f, 0.7); }});
   document.querySelector('.bt-rows').addEventListener('click', e => {{ const x = e.target.closest('.bt'); if (!x) return;
     x.classList.add('hit'); tone(+x.dataset.f, Math.max(0.3, 0.5 * +x.dataset.d)); setTimeout(() => x.classList.remove('hit'), 500); }});
   const play = document.querySelector('.bt-play'), beat = 520, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
