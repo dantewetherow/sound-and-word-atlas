@@ -10,4 +10,6 @@ LESSON = {
     "carney": 'The apostrophe, p. 50',
     "words": ['I’m', 'it’s', 'isn’t', 'don’t', 'can’t', 'won’t', 'we’re'],
     "contrast_md": '',
+    "more": {'pairs': [['its', 'it’s'], ['were', 'we’re'], ['well', 'we’ll'], ['shell', 'she’ll'], ['your', 'you’re'], ['there', 'they’re']], 'words': ['he’s', 'she’s', 'that’s', 'what’s', 'aren’t', 'didn’t', 'hasn’t', 'haven’t', 'wasn’t', 'couldn’t', 'shouldn’t', 'wouldn’t', 'I’ll', 'I’ve', 'we’ve', 'you’re', 'they’re', 'let’s']},
+    "ufli": {'lessons': [], 'note': 'No UFLI lesson teaches contractions.'},
 }

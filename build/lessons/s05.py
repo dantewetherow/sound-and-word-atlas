@@ -12,5 +12,7 @@ LESSON = {
     "parts_why": 'Two letters, one sound, as *with*. The *sh* of this step is in two suffixes: *-ish* and *-ship*.',
     "words": ['the', 'she', 'this', 'that', 'with', 'much', 'such', 'which'],
     "contrast_md": '*she/shed*',
+    "more": {'pairs': [['hut', 'shut'], ['hot', 'shot'], ['cop', 'chop'], ['cap', 'chap'], ['hip', 'chip'], ['pat', 'path'], ['wit', 'with'], ['tan', 'than'], ['sip', 'ship'], ['hop', 'shop'], ['cat', 'chat'], ['tin', 'thin'], ['bat', 'bath'], ['mat', 'math'], ['hip', 'whip'], ['hen', 'when'], ['mat', 'math', 'mash'], ['chip', 'ship', 'whip'], ['chop', 'shop']], 'words': ['fish', 'dish', 'wish', 'shed', 'shot', 'chin', 'chip', 'chop', 'rich', 'lunch', 'bench', 'thud', 'ship', 'shop', 'shut', 'rush', 'cash', 'math', 'path', 'bath', 'thin', 'chat', 'inch']},
+    "ufli": {'lessons': [45, 46, 47, 48, 49, 50, 53]},
     "tools": [('teams.html', 'Letter teams')],
 }

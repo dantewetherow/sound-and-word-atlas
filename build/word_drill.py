@@ -3,7 +3,7 @@
 Dante asked for a drill that starts with the site's easiest words, in their patterns, and goes on into basic
 affixation. Reading with a learner that day, the contrasts helped most: me and met, be and bet, the open-syllable
 pronouns, read in pattern and repetition, read through, and alternated. So the drill takes each step's words and its
-contrasts (the lesson files and more_words.json, the same lists the step pages draw) and runs them one at a time, or shows
+contrasts (the lesson files, the same lists the step pages draw) and runs them one at a time, or shows
 them all at once to read through.
 
 The teacher picks the steps, then: the pattern words, the contrasts, or both; easiest first (the path's order) or
@@ -23,7 +23,7 @@ def _words(v):
 
 
 def data():
-    more = json.loads((HERE / "data" / "more_words.json").read_text(encoding="utf-8"))
+    more = lesson.more()
     out = []
     for s in lesson.steps():
         n = int(s["n"])

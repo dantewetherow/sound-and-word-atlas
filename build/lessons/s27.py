@@ -10,4 +10,5 @@ LESSON = {
     "carney": 'pages not yet checked',
     "words": ['work', 'word', 'world', 'worth', 'worm', 'war', 'warm', 'deer', 'cheer', 'steer', 'board', 'roar', 'soar'],
     "contrast_md": '*fork/work, cord/word, car/war, farm/warm, deer/dear*',
+    "ufli": {'lessons': [], 'note': 'Not yet lined up with a UFLI lesson.'},
 }

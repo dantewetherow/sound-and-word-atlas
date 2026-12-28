@@ -42,7 +42,7 @@ for w, c in contractions.CODES.items(): codes.setdefault(w, c)
 import word_sum_codes as WSC                                  # the grade 3 word sum cards' markings, for Words and Parts
 for _, _, items in WSC.SECTIONS:
     for item in items: codes.setdefault(item[1], item[2])
-MORE = json.loads((pathlib.Path(__file__).resolve().parent / "data" / "more_words.json").read_text(encoding="utf-8"))
+MORE = lesson.more()
 # More words on the step pages (19 November 2026): extra examples of each step's pattern, using only what the path has taught
 # by that step. Their marks come from the site's own codes where it has them; the rest (more_codes.json) were marked by rule
 # or by hand and checked against the step they sit on.

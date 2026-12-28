@@ -12,6 +12,8 @@ LESSON = {
     "parts_why": 'The suffix of *action* and *creation*. It is -ion, not -tion: the t belongs to the base, act + ion. It is drawn inside *action*, since its i joins the letter before it.',
     "words": ['act', 'action', 'actor', 'active', 'react', 'create', 'creation', 'creator', 'nation', 'station', 'special', 'social', 'musician', 'vision', 'decision', 'extension'],
     "contrast_md": '*act/action, create/creation, music/musician, extend/extension*',
+    "more": {'pairs': [['act', 'action'], ['create', 'creation'], ['direct', 'direction'], ['protect', 'protection'], ['collect', 'collection'], ['special', 'specific'], ['face', 'facial'], ['music', 'musician'], ['describe', 'description'], ['prescribe', 'prescription'], ['subscribe', 'subscription'], ['inscribe', 'inscription']], 'words': ['official', 'magician', 'delicious', 'precious', 'ancient', 'species', 'suspicion', 'transcription', 'motion', 'lotion', 'section', 'fiction', 'direction', 'protection', 'collection']},
+    "ufli": {'lessons': [119]},
     "studies": [('studies/spek.html', 'A special species'), ('studies/per.html', 'Experiment')],
     "families": [('akwa', 'aqua, aquarium, aqueduct'),
                  ('bher', 'fer, bear, birth'),

@@ -10,4 +10,6 @@ LESSON = {
     "carney": '*ou* and *ow*, p. 169; *oi* and *oy*, p. 202',
     "words": ['out', 'round', 'found', 'how', 'now', 'down', 'coin', 'point', 'boy', 'toy'],
     "contrast_md": '*now/snow*',
+    "more": {'pairs': [['cow', 'crow'], ['owl', 'bowl'], ['brown', 'grown'], ['loud', 'load'], ['out', 'oat'], ['toy', 'toe'], ['boy', 'bow'], ['boil', 'bowl'], ['oil', 'owl']], 'words': ['cloud', 'loud', 'mouth', 'south', 'house', 'mouse', 'shout', 'sound', 'ground', 'count', 'town', 'crown', 'clown', 'flower', 'towel', 'oil', 'boil', 'soil', 'about', 'brown', 'cow', 'owl', 'joy', 'enjoy']},
+    "ufli": {'lessons': [95, 96]},
 }

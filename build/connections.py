@@ -5,7 +5,7 @@ already use. doors.py writes the door page through write(); the pages behind it 
 - ufli.html: where each step of the path meets UFLI Foundations, by lesson number. UFLI's copyright statement allows original
   work made to line up with its scope and sequence, and asks for links rather than copies, so the page gives lesson numbers
   and our own descriptions, never UFLI's lesson names, and links to UFLI's own scope and sequence. The numbers and notes are
-  in data/ufli_crosswalk.json. Since 12 November 2026 it also draws a lesson-by-step chart whose dots link to the
+  in the lesson files (lesson.ufli_map()); the rest of the crosswalk is in data/ufli_crosswalk.json. Since 12 November 2026 it also draws a lesson-by-step chart whose dots link to the
   spelling lists by UFLI lesson (ufli_lists.py).
 
 Fry's Instant Words are still under copyright (Edward Fry died in 2010; Teacher Created Resources publishes them), so the
@@ -14,6 +14,7 @@ come from FRY_COUNTS below, worked out once from the first 100 as printed; two v
 two, which is why some counts are given as a range.
 """
 import html, json, pathlib, re
+import lesson
 HERE = pathlib.Path(__file__).resolve().parent
 
 FRY_PUBLISHER = "https://www.teachercreated.com/company/partnerships/dr-edward-fry.php"
@@ -69,6 +70,7 @@ def _chart(D, has_list, STEPS):
 def write(OUT, door_page, door_head, uc, X):
     md, groups_of = X["md"], X["groups_of"]
     D = json.loads((HERE / "data" / "ufli_crosswalk.json").read_text(encoding="utf-8"))
+    D["map"] = lesson.ufli_map()
 
     # ---- the door page
     tiles = ('<div class="door-tiles">'

@@ -10,5 +10,6 @@ LESSON = {
     "carney": 'pages not yet checked',
     "words": ['young', 'touch', 'country', 'cousin', 'field', 'piece', 'chief', 'thief', 'believe', 'either', 'neither', 'ceiling', 'receive', 'key', 'hockey', 'valley', 'turkey', 'money', 'monkey'],
     "contrast_md": '*sound/young, out/touch, pie/piece, tie/thief, they/key*',
+    "ufli": {'lessons': [], 'note': 'Not yet lined up with a UFLI lesson.'},
     "families": [('leubh', 'believe, belief, love')],
 }

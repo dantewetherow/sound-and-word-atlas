@@ -12,6 +12,8 @@ LESSON = {
     "parts_why": 'Suffixes that join at a seam, as *similar + ity* and *peril + ous*.',
     "words": ['readable', 'washable', 'fixable', 'teachable', 'comfortable', 'possible', 'terrible', 'flexible', 'eligible', 'legible', 'authority', 'simplicity', 'similarity', 'enormous', 'conscious', 'luminous', 'perilous', 'recognize', 'apologize', 'harmonize'],
     "contrast_md": '*read/readable, wash/washable, legible/illegible, formal/formality, similar/similarity, peril/perilous, harmony/harmonize, apology/apologize, author/authority/authorize*',
+    "more": {'pairs': [['flex', 'flexible'], ['fame', 'famous'], ['nerve', 'nervous']], 'words': ['illegible', 'formality', 'authorize', 'specialize', 'possible', 'terrible', 'famous', 'nervous']},
+    "ufli": {'lessons': [126], 'note': 'UFLI teaches -able and -ible together. On the path -able comes with consonant + le at step 32.'},
     "families": [('ei', 'it'),
                  ('dei', 'di, journ, div'),
                  ('sem', 'simil, semble'),

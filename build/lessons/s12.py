@@ -12,5 +12,7 @@ LESSON = {
     "parts_why": 'A vowel and r as one unit, as *her* and *for*. *under-* has the *er* of this step.',
     "words": ['or', 'for', 'her', 'are', 'were', 'car', 'bird', 'turn'],
     "contrast_md": '',
+    "more": {'pairs': [['cat', 'cart'], ['had', 'hard'], ['ham', 'harm'], ['pot', 'port'], ['cod', 'cord'], ['bun', 'burn'], ['hut', 'hurt'], ['spot', 'sport'], ['shot', 'short'], ['fist', 'first'], ['ban', 'barn'], ['cub', 'curb']], 'words': ['star', 'jar', 'farm', 'park', 'dark', 'yard', 'art', 'fork', 'corn', 'horn', 'hard', 'arm', 'sharp', 'short', 'north', 'sort', 'storm', 'term', 'first', 'girl', 'shirt', 'third', 'hurt', 'burn', 'church', 'nurse']},
+    "ufli": {'lessons': [77, 78, 79, 80, 81, 82, 83]},
     "families": [('ar', 'art, arm')],
 }

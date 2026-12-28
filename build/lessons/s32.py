@@ -12,4 +12,6 @@ LESSON = {
     "parts_why": 'Consonant + le, as *table*.',
     "words": ['table', 'bugle', 'title', 'little', 'apple', 'middle'],
     "contrast_md": '*bugle/bubble, table/cable*',
+    "more": {'pairs': [['scribe', 'scribble'], ['table', 'cable', 'fable', 'stable'], ['candle', 'handle'], ['middle', 'riddle', 'fiddle'], ['bubble', 'rubble']], 'words': ['cable', 'stable', 'fable', 'able', 'staple', 'rifle', 'cradle', 'needle', 'beetle', 'puzzle', 'pebble', 'simple', 'candle', 'handle', 'purple', 'turtle', 'paddle', 'bottle', 'bubble', 'jungle', 'uncle', 'circle', 'noble', 'single', 'double', 'trouble', 'couple']},
+    "ufli": {'lessons': [75]},
 }

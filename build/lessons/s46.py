@@ -12,4 +12,6 @@ LESSON = {
     "parts_why": 'Parts that join to each other: tele + phone, photo + graph, tele + scope. *ph* is one unit.',
     "words": ['photo', 'phone', 'graph', 'telephone', 'photograph', 'alphabet', 'echo', 'anchor', 'chemistry', 'technology', 'psychology', 'eucalyptus', 'biology', 'geology', 'microscope', 'telescope', 'myth', 'gym', 'type'],
     "contrast_md": '*photograph/autograph/paragraph, biology/geology/ecology, microscope/telescope/periscope, telephone/telescope/telegraph*',
+    "more": {'pairs': [['photo', 'photograph'], ['graph', 'graphic'], ['phone', 'telephone'], ['graph', 'paragraph'], ['graph', 'autograph'], ['echo', 'echoes']], 'words': ['graphic', 'paragraph', 'autograph', 'elephant', 'dolphin', 'trophy', 'ache', 'chronic', 'ecology', 'periscope', 'telegraph', 'homophone', 'homograph', 'sphere', 'nephew']},
+    "ufli": {'lessons': [50, 118], 'note': 'UFLI teaches ph with the first digraphs and ch for /k/ at lesson 118. The path keeps both for step 46.'},
 }

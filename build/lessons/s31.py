@@ -10,4 +10,5 @@ LESSON = {
     "carney": 'pages not yet checked',
     "words": ['every', 'different', 'family', 'interest', 'camera', 'several', 'chocolate', 'village', 'message', 'cabbage', 'certain', 'mountain', 'captain'],
     "contrast_md": '*ever/every, differ/different, age/village, rain/certain*',
+    "ufli": {'lessons': [], 'note': 'Not yet lined up with a UFLI lesson.'},
 }

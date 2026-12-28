@@ -12,4 +12,6 @@ LESSON = {
     "parts_why": 'The e keeps v off the end and sends no vault, as *give*.',
     "words": ['have', 'has', 'had', 'give', 'live'],
     "contrast_md": '',
+    "more": {'pairs': [['give', 'live']], 'words': ['solve', 'twelve', 'valve']},
+    "ufli": {'lessons': [62], 'note': 'The nearest UFLI lesson is 62, where silent-e words that break the pattern come up.'},
 }

@@ -12,5 +12,7 @@ LESSON = {
     "parts_why": 'A weak vowel alone in its syllable, as *away* and *ago*.',
     "words": ['open', 'seven', 'lemon', 'human', 'bacon', 'moment', 'model', 'planet', 'ticket', 'pilot', 'silent', 'lesson', 'happen', 'away', 'ago', 'upon', 'today'],
     "contrast_md": '*go/ago, way/away, lesson/lessen, medal/metal, pedal/petal*',
+    "more": {'pairs': [['pilot', 'pivot'], ['pocket', 'rocket'], ['jacket', 'packet', 'racket'], ['hidden', 'ridden'], ['garden', 'harden'], ['taken', 'token']], 'words': ['label', 'student', 'final', 'frozen', 'broken', 'camel', 'panel', 'salad', 'taken', 'given', 'hidden', 'kitten', 'button', 'cotton', 'sudden', 'garden', 'kitchen', 'chicken', 'wagon', 'melon', 'basket', 'pocket', 'jacket', 'rocket', 'woman', 'women', 'giant', 'centre']},
+    "ufli": {'lessons': [], 'note': "We haven't found a UFLI lesson given to the weak vowel. Its words meet one from the first lessons with two-syllable words."},
     "families": [('human', 'human')],
 }

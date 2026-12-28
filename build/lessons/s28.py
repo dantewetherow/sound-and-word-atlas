@@ -14,5 +14,7 @@ LESSON = {
     "contrast_md": '*even/seven, diner/dinner, super/supper, later/latter*',
     "parts": ['over-'],
     "parts_why": '*over-* opens with a long *o*, as *open* does.',
+    "more": {'pairs': [['hoping', 'hopping'], ['robin', 'robot']], 'words': ['baby', 'lady', 'spider', 'hotel', 'zero', 'tulip', 'unit', 'cabin', 'visit', 'habit', 'rapid', 'exit', 'limit', 'finish', 'punish', 'solid', 'topic', 'comic', 'magic', 'valid', 'acid', 'tennis', 'city']},
+    "ufli": {'lessons': [66, 67, 68]},
     "notes": [('syllables.html', 'Where a syllable swoop ends')],
 }

@@ -54,3 +54,56 @@ Claude-Session: https://claude.ai/code/session_01EBe5YS3G1aEsWeRdQiXfd5
 ```
 
 ## Report
+
+The task is done and the exit test passes.
+
+### What changed
+
+- The 41 entries of `more_words.json` are now `"more"` in their step's lesson file, and the 47 entries of the crosswalk's `map` are `"ufli"`. A script outside the repository wrote them with `repr`, placed after the step's own fields and before `studies`, `families`, `tools`, `notes` and `list`.
+- `build/lesson.py` has `more()` and `ufli_map()`, a new copy each call. `record()` reads `pairs`, `more_words` and `ufli` from the lesson's file. `_json()` and `import json` had no other use and are gone. Docstring table updated.
+- `build/data/more_words.json` is deleted. The `map` is cut out of `ufli_crosswalk.json` as text (345 lines removed, none added).
+- `build_site.py`, `sentence_drill.py`, `walk.py`, `word_drill.py`, `connections.py` and `ufli_lists.py` read from `lesson`. The docstrings of `connections.py` and `word_drill.py` say where the data is now.
+- `REDESIGN.md` Phase 1 and the `connections.py` line of `README.md` updated.
+
+### What I checked
+
+Build before any change: `git status --short docs` printed nothing. After:
+
+```
+$ python3 build/build_site.py build/data/route.json docs --standalone > /tmp/build.log 2>&1; tail -5 /tmp/build.log
+wrote docs | words 492 marked 492 | search records 8719 | pages with breadcrumbs 381
+gloss check | 1761 glosses, 334 parts, all within the rules
+mark check | 2184 hand-checked codes, 0 to look at | 3254 rule-made, 0 to look at | 1198 checked against word sums
+style check | 603 pages, 34 flags on 18 pages (docs/style-audit.json) | reviewed and clean: 35 of 35
+parts split | parts.html 4478 KB to 412 KB | 573 entries and 103 flows load when opened
+$ git status --short docs
+(nothing)
+$ python3 build/audit.py docs | tail -3
+audit | 603 pages, 0 with flags | sources 0, rhetoric 0, headings 0, bold lead-ins 0
+$ python3 build/lesson.py | tail -1
+50 lessons | with a list 47 | with a check 47 | a list and no check: none
+$ ls build/data/more_words.json
+ls: cannot access 'build/data/more_words.json': No such file or directory
+$ python3 -c "import json; print('map' in json.load(open('build/data/ufli_crosswalk.json')))"
+False
+```
+
+The data, old versions from `git show HEAD:<path>`, compared as `json.dumps(..., ensure_ascii=False)` strings:
+
+```
+more() == more_words.json: True 41 14898
+ufli_map() == map: True 47 4158
+rest of crosswalk same: True
+```
+
+`lesson.all()` and `lesson.steps()` also dump to the same string before and after (same SHA-256 from a clean export of the last commit and from the changed tree).
+
+### What I did not check
+
+- No page opened in a browser, because `docs/` is byte for byte what it was.
+- The to-do list was not updated; that is left to the lead.
+
+### Noticed
+
+- Nothing in the brief was wrong. Its count of readers was right: the search found no others.
+- `README.md` line 42 still says each step's `parts` are in `route.json`, left over from brief 01 (that report named it). It is not about these two files, so it is as it was.

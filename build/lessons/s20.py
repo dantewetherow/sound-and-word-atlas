@@ -12,4 +12,6 @@ LESSON = {
     "contrast_md": '*food/good, bead/bread, heal/health*',
     "parts": ['-ful', '-hood'],
     "parts_why": '*-ful* has the *u* of *put* and *-hood* the *oo* of *good*.',
+    "more": {'pairs': [['boot', 'foot'], ['mean', 'meant'], ['dream', 'dreamt'], ['leap', 'leapt']], 'words': ['cook', 'hook', 'wood', 'wool', 'took', 'stood', 'hood', 'brook', 'ready', 'heavy', 'feather', 'breath', 'weather', 'thread', 'spread', 'instead', 'foot', 'dead', 'push', 'bush']},
+    "ufli": {'lessons': [89, 94]},
 }

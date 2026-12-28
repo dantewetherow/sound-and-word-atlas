@@ -12,19 +12,19 @@ before. A field that a lesson's file holds is read from the file. What has moved
                             list where the list has a name of its own; for the parts of Step 0, the title, page,
                             contrast and scope line (all of these were tables in path.py until 27 December 2026); the step's title,
                             band, words, contrast, marks, kernel, parts and its page in Carney, and on some steps the move
-                            and its research (these were the list of steps in data/route.json until 27 December 2026)
-  data/more_words.json      more words and contrast pairs for the step
+                            and its research (these were the list of steps in data/route.json until 27 December 2026); more words and
+                            contrast pairs for the step ("more", once data/more_words.json) and the UFLI lessons it lines up
+                            with, by number ("ufli", once the map in data/ufli_crosswalk.json)
   path.py                   COLLECTIONS: a collection names the step it hangs from, and stays with the collections
   step_lists.py, lists.py   the step's spelling list
   checks.py                 the list's check
   doors.py                  CHAPTERS (which chapter the step is in) and JUMPS (pages that jump off from it)
-  data/ufli_crosswalk.json  the UFLI lessons the step lines up with, by number
 
 A key is "0.1", "0.2" or "0.3" for the parts of Step 0, and the step's number (an int) for steps 1 to 47.
 
 Run this file to print one line for each lesson and what it still lacks:  python3 build/lesson.py
 """
-import ast, copy, functools, importlib.util, json, pathlib
+import ast, copy, functools, importlib.util, pathlib
 
 HERE = pathlib.Path(__file__).resolve().parent
 PARTS0 = ["0.1", "0.2", "0.3"]                         # Step 0, in three parts
@@ -48,8 +48,21 @@ def steps():
     return [{"n": n, **{k: copy.deepcopy(v) for k, v in _file(n).items() if k in STEP_FIELDS}} for n in nums]
 
 
-def _json(name):
-    return json.loads((HERE / "data" / name).read_text(encoding="utf-8"))
+def _by_step(field):
+    """A lesson file field for every step that has it, keyed by the step's number as a string, in step order."""
+    return {str(s["n"]): copy.deepcopy(_file(s["n"])[field]) for s in steps() if field in _file(s["n"])}
+
+
+def more():
+    """More words and contrast pairs, in the shape data/more_words.json had: {"9": {"pairs": [...], "words": [...]}}.
+    A new copy each time."""
+    return _by_step("more")
+
+
+def ufli_map():
+    """The UFLI lessons by step, in the shape the "map" of data/ufli_crosswalk.json had:
+    {"9": {"lessons": [numbers], "note": our words}}. A new copy each time."""
+    return _by_step("ufli")
 
 
 def _list(v):
@@ -63,8 +76,7 @@ def _list(v):
 @functools.lru_cache(maxsize=None)
 def _src():
     import path, doors, lists
-    return {"more": _json("more_words.json"), "ufli": _json("ufli_crosswalk.json")["map"],
-            "path": path, "doors": doors, "slugs": {L["slug"] for L in lists.LISTS}, "checks": set(lists.CHECKS)}
+    return {"path": path, "doors": doors, "slugs": {L["slug"] for L in lists.LISTS}, "checks": set(lists.CHECKS)}
 
 
 def keys():
@@ -83,13 +95,13 @@ def record(key):
         step = F; n = key
         r = {"key": key, "n": key, "part": None, "title_md": step["title"], "href": f"steps/{key:02d}.html",
              "chapter": doors.chapter_of(key), "contrast_md": (step.get("contrast_md") or "").strip()}
-    more = S["more"].get(str(n)) or {}
+    extra = copy.deepcopy(F.get("more") or {})
     slug = (F.get("list") or f"step-{n:02d}") if n else None
     r.update({
         "chapter_name": doors.CHAPTER[r["chapter"]],
         "band": step.get("band"),
         "words": _list(step.get("words")), "words_md": step.get("words_md") or "",
-        "pairs": more.get("pairs") or [], "more_words": more.get("words") or [],
+        "pairs": extra.get("pairs") or [], "more_words": extra.get("words") or [],
         "marks": step.get("marks") or "", "kernel_md": step.get("kernel_md") or "",
         "parts": _list(step.get("parts")), "parts_why": step.get("parts_why") or "",
         "carney": step.get("carney") or "",
@@ -101,7 +113,7 @@ def record(key):
         "jumps": sorted(p for p, at in doors.JUMPS.items() if at == n) if n else [],
         "list": slug if slug in S["slugs"] else None,     # lists/<slug>.html
         "check": slug if slug in S["checks"] else None,   # lists/<slug>-check.html
-        "ufli": S["ufli"].get(str(n)),                    # {"lessons": [numbers], "note": our words}
+        "ufli": copy.deepcopy(F.get("ufli")),             # {"lessons": [numbers], "note": our words}
     })
     return r
 

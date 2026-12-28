@@ -12,4 +12,5 @@ LESSON = {
     "contrast_md": '*sign/signature, act/actual, fact/factual, please/pleasure, press/pressure*',
     "parts": ['-ure'],
     "parts_why": 'The suffix of *lecture* and *nature*: lect + ure, nat + ure. The t and the u share the bond bar.',
+    "ufli": {'lessons': [], 'note': 'Not yet lined up with a UFLI lesson.'},
 }

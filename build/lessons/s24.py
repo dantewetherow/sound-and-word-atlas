@@ -10,6 +10,8 @@ LESSON = {
     "carney": '*kn* and *mb* as units, p. 41; inert and empty letters, pp. 41–42; the *w* of *wring*, p. 44',
     "words": ['know', 'knee', 'knife', 'write', 'wrong', 'lamb', 'climb', 'two'],
     "contrast_md": '*knot/not, wrap/rap, sign/signal*',
+    "more": {'pairs': [['not', 'knot'], ['no', 'know'], ['new', 'knew'], ['rap', 'wrap'], ['right', 'write'], ['night', 'knight'], ['ring', 'wring'], ['climb', 'climber']], 'words': ['knock', 'knit', 'knot', 'kneel', 'wrist', 'wrap', 'wreck', 'wrote', 'thumb', 'comb', 'crumb', 'limb', 'knew', 'sign']},
+    "ufli": {'lessons': [98]},
     "studies": [('studies/sign.html', 'Sign')],
     "families": [('sign', 'sign'), ('gno', 'know, cogn')],
 }

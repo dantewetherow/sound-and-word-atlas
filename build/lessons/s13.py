@@ -12,6 +12,8 @@ LESSON = {
     "parts_why": 'The suffixes this step joins at the seam.',
     "words": ['gets', 'sees', 'going', 'doing', 'being', 'played'],
     "contrast_md": '',
+    "more": {'pairs': [['play', 'plays', 'played', 'playing'], ['stay', 'stays', 'stayed', 'staying'], ['see', 'sees', 'seeing'], ['sing', 'sings', 'singing'], ['cat', 'cats'], ['dog', 'dogs'], ['jump', 'jumps'], ['help', 'helps'], ['play', 'played'], ['see', 'seeing'], ['wish', 'wishes'], ['fly', 'flying'], ['sing', 'singing'], ['box', 'boxes'], ['script', 'scripts'], ['scribe', 'scribes']], 'words': ['cats', 'dogs', 'days', 'trees', 'jumps', 'kicks', 'sings', 'playing', 'crying', 'trying', 'frying', 'fished', 'scripted', 'plays', 'stays', 'stayed', 'staying', 'seeing', 'helps', 'singing', 'rings', 'brings', 'things']},
+    "ufli": {'lessons': [20, 21, 51, 52, 63, 64, 65, 99], 'note': 'UFLI comes first with the -s ending, at lessons 20 and 21.'},
     "studies": [('studies/protect.html', 'Protect'), ('studies/fv.html', 'From f to v')],
     "families": [('steg', 'tect')],
 }

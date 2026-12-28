@@ -91,7 +91,9 @@ Done on 27 December by the lead: the reader; the lesson files; the studies, fami
 
 Done on 28 December by a helper (brief 01): the step's own fields (title, band, words, contrast, marks, kernel, parts, page in Carney, and the move and research on some steps) moved out of `route.json`; readers get the list from `lesson.steps()`. `route.json` keeps the introduction, the bands and the notes.
 
-Still to move, one brief each: `more_words.json`; the UFLI lesson numbers; the spelling lists; the checks; the stones of Step 0.
+Done on 28 December by a helper (brief 02): each step's extra words and contrast pairs (`more`, once `build/data/more_words.json`) and its UFLI lesson numbers and our note (`ufli`, once the `map` in `build/data/ufli_crosswalk.json`); readers get them from `lesson.more()` and `lesson.ufli_map()`. The crosswalk file keeps what is about the whole crosswalk.
+
+Still to move, one brief each: the spelling lists; the checks; the stones of Step 0.
 
 Done when a lesson's file holds everything about the lesson and the build writes the same `docs/` as before. Dante reads a half page on what a record holds. This phase needs none of his rulings and runs alongside Phase 0.
 

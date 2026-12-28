@@ -15,6 +15,7 @@ Any other word would need an automatic first pass from a pronunciation dictionar
 the walk takes only words that are marked and ruled here."""
 import html, json, math, re, pathlib
 import doors
+import lesson
 
 # A word's Indo-European root (2 December 2026, Dante: "Let's go with your suggestion"): root, meaning, and a link to
 # the family page if the site has one, else to the word's entry in the American Heritage Dictionary, which names the
@@ -510,7 +511,7 @@ def write(OUT, door_page, X):
                 w = w.strip()
                 if w and not any(l["t"] == f"Step {st['n']}" for l in where.get(w, [])):
                     where.setdefault(w, []).append({"t": f"Step {st['n']}, contrast", "u": f"steps/{st['n']:02d}.html"})
-    more = json.loads((pathlib.Path(__file__).resolve().parent / "data" / "more_words.json").read_text(encoding="utf-8"))
+    more = lesson.more()
     for n, m in more.items():                # the steps' More words, so each can pop up in a walk (28 November 2026)
         for w in [x for g in m["pairs"] for x in g] + m["words"]:
             if not any(l["t"].startswith(f"Step {n}") for l in where.get(w, [])):

@@ -12,4 +12,6 @@ LESSON = {
     "parts_why": 'A suffix with a weak vowel, as *agreement*.',
     "words": ['happiness', 'medicine', 'harmony', 'remedy', 'similar', 'agreement', 'government', 'management', 'development'],
     "contrast_md": '*happy/happiness, agree/agreement, govern/government, manage/management, develop/development*',
+    "more": {'pairs': [['pay', 'payment']], 'words': ['family', 'remember', 'company', 'holiday', 'customer', 'forgotten', 'happening']},
+    "ufli": {'lessons': [], 'note': 'As step 29: no UFLI lesson is lined up with the weak vowel.'},
 }

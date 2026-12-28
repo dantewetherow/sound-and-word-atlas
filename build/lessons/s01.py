@@ -12,5 +12,7 @@ LESSON = {
     "parts_why": 'Closed by one consonant, as *in*.',
     "words": ['I', 'it', 'in', 'is', 'if'],
     "contrast_md": '*I/it, I/in*',
+    "more": {'pairs': [['I', 'is'], ['I', 'if'], ['it', 'sit', 'fit'], ['is', 'its'], ['if', 'it'], ['in', 'fin', 'tin', 'pin'], ['fit', 'fin']], 'words': ['sit', 'fit', 'fin', 'tin', 'its', 'pin']},
+    "ufli": {'lessons': [4, 7, 8, 9, 21, 66, 68], 'note': 'Open I beside closed it, on the first day. UFLI comes to open and closed syllables at lessons 66 and 68.'},
     "list": 'open-or-closed',
 }

@@ -12,4 +12,5 @@ LESSON = {
     "parts_why": 'Back again, now joined to words. Each starts with a consonant, so the base keeps its *e*.',
     "words": ['hopeful', 'careful', 'useful', 'helpful', 'hopeless', 'careless', 'useless', 'kindness', 'sadness', 'movement', 'payment', 'friendship', 'childhood', 'happiness', 'silliness', 'plentiful', 'penniless'],
     "contrast_md": '*hoping/hopeful, caring/careful, using/useful, moving/movement*',
+    "ufli": {'lessons': [], 'note': 'Not yet lined up with a UFLI lesson.'},
 }

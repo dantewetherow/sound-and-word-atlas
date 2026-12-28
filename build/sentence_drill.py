@@ -276,7 +276,7 @@ LADDER_HELPERS = {"a", "of", "off", "his", "were", "who", "why", "where", "there
 def ladder_words():
     """For each ladder: the highest step its words need, and the words the path doesn't teach yet. A word with an
     ending or a prefix is looked up by its base (dogs, running, unlocked, happily); an added part needs step 13 at least."""
-    mw = json.loads((HERE / "data" / "more_words.json").read_text(encoding="utf-8"))
+    mw = lesson.more()
     ds = json.loads((HERE / "data" / "drill_sentences.json").read_text(encoding="utf-8"))
     free = set(HELPERS) | LADDER_HELPERS | {w.lower() for w in ds["helpers"]}
     V = {}
@@ -317,7 +317,7 @@ def ladder_words():
 
 def check(X):
     """Every word of every sentence is from steps 1 to 14 or a helper; every sentence is twelve words or fewer."""
-    mw = json.loads((HERE / "data" / "more_words.json").read_text(encoding="utf-8"))
+    mw = lesson.more()
     ds = json.loads((HERE / "data" / "drill_sentences.json").read_text(encoding="utf-8"))
     known = set(HELPERS) | {w.lower() for w in ds["helpers"]}
     for st in lesson.steps():

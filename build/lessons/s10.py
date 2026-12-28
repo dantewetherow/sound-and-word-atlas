@@ -14,5 +14,7 @@ LESSON = {
     "parts_why": 'The final e nudges the c soft, as *nice*; in *duce* it sends the vault too.',
     "words": ['nice', 'face', 'place', 'age', 'page', 'huge', 'cent', 'cell', 'gem', 'gym'],
     "contrast_md": '*rag/rage, hug/huge, rack/race, gum/gym, gum/gem, sent/cent, sell/cell*',
+    "more": {'pairs': [['wag', 'wage'], ['stag', 'stage'], ['lack', 'lace'], ['slick', 'slice'], ['track', 'trace']], 'words': ['ice', 'mice', 'rice', 'dice', 'space', 'twice', 'price', 'cage', 'gem', 'cell', 'fence', 'since', 'dance', 'stage', 'race', 'slice', 'spice', 'lace', 'prince']},
+    "ufli": {'lessons': [60, 61, 117]},
     "families": [('plat', 'place, plate')],
 }

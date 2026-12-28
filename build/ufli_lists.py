@@ -12,6 +12,7 @@ So far these cover the kindergarten and grade 1 lessons (to 110). The grade 2 le
 
 (lesson, our description, list words, check words, optional sums {word: sum})"""
 import html, json, pathlib, re
+import lesson
 import ufli_lessons
 HERE = pathlib.Path(__file__).resolve().parent
 UFLI_HOME = "https://ufli.education.ufl.edu/foundations/home/"
@@ -132,6 +133,7 @@ def _steps_of(D):
 
 def entries():
     D = json.loads((HERE / "data" / "ufli_crosswalk.json").read_text(encoding="utf-8"))
+    D["map"] = lesson.ufli_map()
     st = _steps_of(D)
     out = []
     for row in LESSONS:

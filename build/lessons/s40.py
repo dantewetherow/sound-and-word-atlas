@@ -12,6 +12,8 @@ LESSON = {
     "parts_why": 'A prefix whose last letter has changed to match the base, as *col + lect* and *as + sign*.',
     "words": ['collect', 'connect', 'command', 'assign', 'attend', 'arrive', 'approve', 'announce', 'elect', 'suspect', 'transcribe'],
     "contrast_md": '*select/elect/collect, inspect/suspect, describe/transcribe, design/assign, comprehend/apprehend*',
+    "more": {'pairs': [['attend', 'extend'], ['assign', 'design'], ['approve', 'improve'], ['announce', 'pronounce'], ['elect', 'select'], ['export', 'import']], 'words': ['correct', 'commit', 'support', 'assemble', 'suspend', 'comprehend', 'apprehend', 'acquaint', 'imprison', 'immodest', 'account', 'apply', 'collide', 'offend', 'affect', 'improve', 'import']},
+    "ufli": {'lessons': [], 'note': 'No UFLI lesson teaches a prefix that changes to match its base, as col + lect.'},
     "studies": [('studies/leg.html', 'Legend')],
     "families": [('men', 'mind, ment, music'),
                  ('magh', 'may, might, magic'),

@@ -12,5 +12,7 @@ LESSON = {
     "parts_why": 'Closed, with two consonants after the vowel, as *must* and *spell*.',
     "words": ['has', 'had', 'did', 'can', 'will', 'shall', 'must', 'get', 'went', 'spell'],
     "contrast_md": '',
+    "more": {'pairs': [['top', 'stop'], ['pot', 'spot'], ['sip', 'slip'], ['lip', 'flip'], ['tap', 'trap'], ['rag', 'drag'], ['lack', 'black'], ['sell', 'spell'], ['pack', 'peck', 'pick', 'puck'], ['bill', 'bell'], ['fill', 'fell'], ['miss', 'mess', 'moss'], ['pack', 'peck', 'pick'], ['lack', 'lick', 'lock', 'luck']], 'words': ['doll', 'fill', 'hill', 'shell', 'smell', 'spill', 'still', 'well', 'yell', 'pass', 'boss', 'dress', 'script', 'stop', 'step', 'spot', 'plan', 'club', 'drop', 'trip', 'flag', 'frog', 'grab', 'sled', 'slip', 'snap', 'swim', 'spin', 'crab', 'clap', 'skip', 'sell', 'miss', 'kick', 'pick', 'back', 'black', 'duck', 'truck', 'neck', 'clock']},
+    "ufli": {'lessons': [35, 36, 37, 38, 39, 40, 41, 42, 44, 69], 'note': 'Ll and ss arrive with kernel words (will, spell), with ck and tch beside them. UFLI practises clusters in its review lessons, 35 to 41.'},
     "studies": [('studies/phonesthemes.html', 'Sound and meaning')],
 }

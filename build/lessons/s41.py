@@ -10,4 +10,6 @@ LESSON = {
     "carney": '*-er* and *-or* for the one who does it, p. 426; *-ive*, a common Latinate suffix, p. 231; verbs in *-ate* keep the full vowel, p. 207',
     "words": ['educate', 'illustrate', 'narrate', 'collector', 'conductor', 'inspector', 'protective', 'detective', 'productive'],
     "contrast_md": '*act/actor/active, protect/protector/protective, collect/collector/collective, educate/educator, narrate/narrator/narrative*',
+    "more": {'pairs': [['detect', 'detector', 'detective'], ['conduct', 'conductor'], ['inspect', 'inspector'], ['select', 'selective'], ['create', 'creator']], 'words': ['descriptive', 'prescriptive', 'actor', 'active', 'creator', 'educator', 'narrator', 'narrative', 'protector', 'collective', 'selective', 'detector']},
+    "ufli": {'lessons': [120, 121], 'note': "UFLI's -ture is the path's -ure: the t belongs to the base."},
 }
