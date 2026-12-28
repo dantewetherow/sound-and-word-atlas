@@ -2,6 +2,8 @@
 
 Read this before changing anything. It holds Dante's standing rules for the site, in his words where he gave them. Written 21 December 2026 so that any model or session works to the same rules. README.md says what each build file does.
 
+The redesign (a course in front, the library behind) has its own plan, with who does what and how work is handed between models: `REDESIGN.md`. It is a draft until Dante has read it (27 December).
+
 ## The loop for every change
 
 1. `git pull` first. Other sessions commit here too.
