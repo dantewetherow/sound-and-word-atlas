@@ -14,10 +14,11 @@ before. A field that a lesson's file holds is read from the file. What has moved
                             band, words, contrast, marks, kernel, parts and its page in Carney, and on some steps the move
                             and its research (these were the list of steps in data/route.json until 27 December 2026); more words and
                             contrast pairs for the step ("more", once data/more_words.json) and the UFLI lessons it lines up
-                            with, by number ("ufli", once the map in data/ufli_crosswalk.json)
+                            with, by number ("ufli", once the map in data/ufli_crosswalk.json); the step's spelling
+                            list ("spelling", once in step_lists.py and, for steps 1, 15 and 35, lists.py) and the
+                            list's check ("spelling_check", once in checks.py)
   path.py                   COLLECTIONS: a collection names the step it hangs from, and stays with the collections
-  step_lists.py, lists.py   the step's spelling list
-  checks.py                 the list's check
+  lists.py                  the check of step 15's list ("the-e-drops" in CHECKS), which has a shape of its own
   doors.py                  CHAPTERS (which chapter the step is in) and JUMPS (pages that jump off from it)
 
 A key is "0.1", "0.2" or "0.3" for the parts of Step 0, and the step's number (an int) for steps 1 to 47.
@@ -30,6 +31,11 @@ HERE = pathlib.Path(__file__).resolve().parent
 PARTS0 = ["0.1", "0.2", "0.3"]                         # Step 0, in three parts
 STEP_FIELDS = {"title", "band", "words_md", "marks", "kernel_md", "carney", "parts", "parts_why", "words",
                "contrast_md", "move", "research"}      # a step's own fields, once the list of steps in route.json
+LIST_ORDER = (2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14,      # the order the steps' lists and checks are made in, for
+              27, 28, 29, 30, 31, 32,                            # step_lists.py and checks.py; page order depends on it.
+              16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26,        # Steps 1, 15 and 35 are not in it: lists.py places them
+              33, 34, 36, 37, 38, 39, 40, 42, 41, 43, 44, 45, 46, 47)
+CHECK_KEYS = ("feature", "look", "taught", "transfer", "limit", "control", "invented")
 
 
 @functools.lru_cache(maxsize=None)
@@ -63,6 +69,18 @@ def ufli_map():
     """The UFLI lessons by step, in the shape the "map" of data/ufli_crosswalk.json had:
     {"9": {"lessons": [numbers], "note": our words}}. A new copy each time."""
     return _by_step("ufli")
+
+
+def spelling(n):
+    """A step's spelling list as its file holds it: the arguments of step_lists.S by name, or for steps 1, 15 and 35
+    the finished list that lists.py places. A new copy each time."""
+    return copy.deepcopy(_file(n)["spelling"])
+
+
+def spelling_check(n):
+    """A step's check in the shape of an entry of checks.DATA: the seven things, in order. A new copy each time."""
+    C = copy.deepcopy(_file(n)["spelling_check"])
+    return tuple(C[k] for k in CHECK_KEYS)
 
 
 def _list(v):

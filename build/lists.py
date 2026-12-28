@@ -8,40 +8,15 @@ to see whether the convention was learned or only the list.
 There are four kinds, by what the words share: one base with many joins (educate, education); one join across many
 bases (making, hoping); one analog for several words (say, said; pay, paid), which this first list is; and a closed
 set (this, that, these, those). A list is a view of something the site already has: a step's words and contrasts, a
-family, or a section of the manual. This one follows the manual's "Say, pay, lay", which cites Brooks.
+family, or a section of the manual. The say, pay, lay list follows the manual's "Say, pay, lay", which cites Brooks. The
+lists for steps 1, 15 and 35 are in those steps' files in lessons/ ("spelling", since 28 December 2026).
 
 Each page prints as a learner's sheet; the teacher's notes are left off the print."""
 import html, re
 
-LISTS = [{
-    "slug": "open-or-closed", "group": "step", "n": 1, "title": "open or closed: I, it, in, is, if", "kind": "A step&rsquo;s pattern",
-    "principle": "A vowel at the end of a syllable is <b>open</b>: it spells its name, as <b>I</b> does. A consonant after it "
-                 "<b>closes</b> it, and it spells its short sound: <b>it</b>, <b>in</b>, <b>is</b>, <b>if</b>.",
-    "words": [("I", "", "I can run."), ("hi", "", "Say hi to Sam."), ("it", "", "It is red."), ("in", "", "Come in."),
-              ("is", "", "She is here."), ("if", "", "Ask if you can go."), ("him", "", "Give it to him."), ("his", "", "That is his hat.")],
-    "contrast": ("Open, the i spells its name. Close it with a consonant and it goes short.",
-                 [("I", "I", ""), ("it", "it", ""), ("hi", "hi", ""), ("hit", "hit", "")]),
-    "listen": "In <i>is</i> and <i>his</i> the s spells /z/. It still closes the syllable.",
-    "build_h": "Close it",
-    "build": ["I, closed with t", "I, closed with n", "I, closed with f", "hi, closed with t", "hi, closed with m", "hi, closed with s"],
-    "use": [("Come", "in or it", "and sit down."), ("Ask", "if or is", "you can play."), ("That is", "him or his", "bike."), ("Say", "hi or him", "to Mom.")],
-    "check": [("s + i + t", "sit"), ("w + i + n", "win"), ("k + i + d", "kid"), ("f + i + nd", "find")],
-    "notes": [
-        "Step 1 has one vowel and one idea. At the end of a syllable the vowel is open and spells its name. A consonant after "
-        "it closes it, and then it spells its short sound. <i>I</i> is open; <i>it</i>, <i>in</i>, <i>is</i> and <i>if</i> are closed.",
-        "<i>Hi</i> is the same open i with a consonant in front. Closing it gives <i>hit</i>, <i>him</i> and <i>his</i>: the "
-        "same move as <i>I</i> to <i>it</i>. The Close it column holds the step&rsquo;s whole lesson in six words.",
-        "<i>I</i> is the one word that is always a capital, wherever it falls in a sentence.",
-        "The check uses words that aren&rsquo;t on the list. <i>Sit</i>, <i>win</i> and <i>kid</i> are closed the same way. "
-        "<i>Find</i> is where the idea stops: before <i>nd</i> the i stays long though the syllable is closed. That waits for "
-        "step 16, and a learner who writes it correctly has met it somewhere else.",
-    ],
-    "links": [("Step 1", "steps/01.html", "open or closed, on the path"), ("Step 4", "steps/04.html", "one consonant closes it"),
-              ("Step 16", "steps/16.html", "long before two consonants: <i>find</i>")],
-    "source": "Edward Carney, <i>A Survey of English Spelling</i> (1994): short vowels can&rsquo;t end an open syllable and long "
-              "vowels can, p. 134; short i, p. 135; long i, p. 151; s for /z/, p. 238; <i>find</i> and <i>kind</i>, pp. 332&ndash;333.",
-    "desc": "A spelling list for step 1: I, hi, it, in, is, if, him, his, open against closed, with words to close, sentences and a check.",
-}, {
+import lesson
+
+LISTS = [lesson.spelling(1), {
     "slug": "say-pay-lay", "pattern": 1, "title": "say, pay, lay", "kind": "One analog, several words",
     "principle": "At the end of a word this sound is spelled <b>ay</b>. Inside a word it is spelled <b>ai</b>. Three verbs add "
                  "a bare <b>d</b> for the past. The d closes the word, so <b>ay</b> turns to <b>ai</b>.",
@@ -96,53 +71,7 @@ LISTS = [{
               ("Step 36", "steps/36.html", "y turns to i")],
     "source": "Etymonline, <i>hap</i> and <i>happy</i>; Edward Carney, <i>A Survey of English Spelling</i> (1994), pp. 1&ndash;3, on <i>happy</i> among the doubles.",
     "desc": "A spelling list on one base: happy, happier, happily, unhappy, happen, mishap, hapless, with why the p doubles in some and not in others.",
-}, {
-    "slug": "the-e-drops", "group": "step", "n": 15, "pattern": 3, "title": "the e drops: making, hoping, icy", "kind": "One join, many bases",
-    "principle": "A suffix that starts with a vowel takes the place of a silent <b>e</b>. Out with the old, in with the new: "
-                 "the new vowel does the e&rsquo;s job.",
-    "words": [("making", "mak(e) + ing", "I am making lunch."), ("taking", "tak(e) + ing", "She is taking a turn."),
-              ("giving", "giv(e) + ing", "He is giving it back."), ("having", "hav(e) + ing", "We are having fun."),
-              ("racing", "rac(e) + ing", "They are racing home."), ("hoping", "hop(e) + ing", "I am hoping for snow."),
-              ("icy", "ic(e) + y", "The road is icy.")],
-    "contrast": ("With no e to drop, a short word doubles its last letter instead.", [("hope", "hope", ""), ("hoping", "hop(e) + ing", ""), ("hop", "hop", ""), ("hopping", "hop + p + ing", "")]),
-    "build": ["make + ing", "hope + ing", "hop + ing", "race + ing", "ice + y", "give + ing"],
-    "use": [("She is", "make + ing", "a card."), ("The frog is", "hop + ing", "away."), ("We are", "hope + ing", "to win."), ("The path was", "ice + y", ".")],
-    "check": [("bake + ing", "baking"), ("ride + ing", "riding"), ("shine + y", "shiny"), ("hope + ful", "hopeful"), ("like + ly", "likely")],
-    "notes": [
-        "The e of <i>make</i> sends the vault that keeps the a long. In <i>making</i> the i stands where the e stood and sends "
-        "it. In <i>racing</i> and <i>icy</i> the new vowel also keeps the c soft.",
-        "<i>Giving</i> and <i>having</i> drop an e that had a different job: keeping v off the end of the word. Once a suffix "
-        "follows, the v isn&rsquo;t at the end.",
-        "The check ends with two words where the e stays, <i>hopeful</i> and <i>likely</i>. The suffix starts with a consonant, "
-        "so the e is still needed to mark the vowel long.",
-    ],
-    "links": [("Step 15", "steps/15.html", "the e drops, its jobs move"), ("Out with the old, in with the new", "sessions/out-with-the-old.html", "the presentation"),
-              ("-ing in Parts", "parts.html#p-suf-ing", "every word with it")],
-    "source": "Edward Carney, <i>A Survey of English Spelling</i> (1994): the e drops before an ending that begins with a vowel, p. 130.",
-    "desc": "A spelling list on one join: making, taking, giving, having, racing, hoping, icy, with hoping beside hopping.",
-}, {
-    "slug": "this-that-then", "group": "step", "n": 35, "pattern": 4, "title": "this, that, these, those, then, there", "kind": "A closed set",
-    "principle": "These are the pointing words. Each starts with <b>th</b>, said with a buzz, and each has a partner: one or "
-                 "many, near or far, a time or a place.",
-    "words": [("this", "", "This one is mine."), ("these", "", "These are mine."), ("that", "", "That one is yours."),
-              ("those", "", "Those are yours."), ("then", "", "First we eat, then we play."), ("there", "", "Put it over there.")],
-    "contrast": ("Swap <b>th</b> for <b>wh</b> and a pointing word becomes an asking word.", [("then", "then", ""), ("when", "when", ""), ("there", "there", ""), ("where", "where", ""), ("that", "that", ""), ("what", "what", "")]),
-    "build_h": "Swap the start",
-    "build": ["then, with wh", "there, with wh", "that, with wh", "when, with th", "where, with th", "what, with th"],
-    "use": [("I like", "this or these", "apple in my hand."), ("Look at", "that or those", "birds over the hill."), ("We ate, and", "then or there", "we went out."), ("Put the box over", "then or there", ".")],
-    "check": [("th + em", "them"), ("th + an", "than"), ("th + ey", "they"), ("wh + ich", "which")],
-    "notes": [
-        "This is a closed set: a few words that do one job and share a spelling, learned together. There is no join to build, "
-        "so the work is the pairs: <i>this</i> and <i>these</i>, <i>that</i> and <i>those</i>, <i>then</i> and <i>there</i>.",
-        "The swap with <i>wh</i> is real history as well as a pattern. English built its pointing words on th and its asking "
-        "words on wh: <i>then</i> and <i>when</i>, <i>there</i> and <i>where</i>, <i>that</i> and <i>what</i>.",
-        "The th in every one of these has its voiced sound, as in <i>the</i>. In most other words th is unvoiced, as in "
-        "<i>thin</i>.",
-    ],
-    "links": [("Step 35", "steps/35.html", "the th and wh family"), ("Sentences", "constructions.html", "where these words work")],
-    "source": "Edward Carney, <i>A Survey of English Spelling</i> (1994): the voiced th of <i>the</i>, <i>this</i>, <i>these</i>, <i>that</i>, <i>those</i>, <i>then</i> and <i>there</i>, p. 232.",
-    "desc": "A spelling list on a closed set: this, these, that, those, then, there, with their partners in wh.",
-}]
+}, lesson.spelling(15), lesson.spelling(35)]
 import step_lists                 # a list for every other step and family (12 November 2026)
 LISTS += step_lists.STEP_LISTS
 # The kinds of list, four of them; each model list stands for one.

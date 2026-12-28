@@ -57,3 +57,59 @@ Claude-Session: https://claude.ai/code/session_01EBe5YS3G1aEsWeRdQiXfd5
 ```
 
 ## Report
+
+The task is done and the exit test passes.
+
+### What changed
+
+- The 47 step lists are now `"spelling"` in `build/lessons/s01.py` to `s47.py`, and 46 checks are `"spelling_check"` (not step 15; see below). A script outside the repository read the old values with `ast` and wrote them with `repr`, after `ufli` and before `studies`, `families`, `tools`, `notes` and `list`.
+- `build/lesson.py` has `spelling(n)` and `spelling_check(n)` (a new copy each call), and two tuples, `LIST_ORDER` and `CHECK_KEYS`. Docstring table updated.
+- `LIST_ORDER` is needed because the old order of the calls is not step order (27 to 32 come before 16, and 42 before 41), and page order depends on it.
+- `step_lists.py` makes the 44 lists in a loop. `lists.py` places steps 1, 15 and 35 from the lesson files. `checks.py` takes its step entries from them. `say-pay-lay`, `hap` and the families stay as literals.
+- Docstrings of `step_lists.py`, `lists.py` and `checks.py`, `REDESIGN.md` Phase 1, and three lines of `README.md` (the `lists.py` line twice, and the `parts` sentence on line 42) updated.
+
+### What I checked
+
+Build before any change: `git status --short docs` printed nothing. After:
+
+```
+$ python3 build/build_site.py build/data/route.json docs --standalone > /tmp/build.log 2>&1; tail -5 /tmp/build.log
+wrote docs | words 492 marked 492 | search records 8719 | pages with breadcrumbs 381
+gloss check | 1761 glosses, 334 parts, all within the rules
+mark check | 2184 hand-checked codes, 0 to look at | 3254 rule-made, 0 to look at | 1198 checked against word sums
+style check | 603 pages, 34 flags on 18 pages (docs/style-audit.json) | reviewed and clean: 35 of 35
+parts split | parts.html 4478 KB to 412 KB | 573 entries and 103 flows load when opened
+$ git status --short docs
+(nothing)
+$ python3 build/audit.py docs | tail -1
+audit | 603 pages, 0 with flags | sources 0, rhetoric 0, headings 0, bold lead-ins 0
+$ python3 build/lesson.py | tail -1
+50 lessons | with a list 47 | with a check 47 | a list and no check: none
+$ grep -c "^L.append(S(" build/step_lists.py
+0
+```
+
+The data, `repr()` saved before the change and compared with `cmp` after it (`doors` imported first):
+
+```
+lists identical (143907 bytes)      lists.LISTS, 66 lists
+data identical (31702 bytes)        list(checks.DATA.items()), 54 entries
+checks identical (66281 bytes)      list(lists.CHECKS.items()), 55 checks, step 15's included
+```
+
+The diff of `build/lessons/` adds lines only.
+
+### What I did not check
+
+- No page opened in a browser, because `docs/` is byte for byte what it was.
+- I did not read the moved sentences one by one.
+- The to-do list was not updated; that is left to the lead.
+
+### Wrong or unclear in the brief
+
+- Step 15 has no entry in `checks.DATA`. Its check is the hand-written `the-e-drops` dict in `lists.CHECKS`, with a different shape (a title, a list of items, a scoring example), so it does not fit the seven keys. It stays in `lists.py`, and `lesson.py` and `REDESIGN.md` say so. The lead should decide whether it moves, and in what shape.
+- The control words in `checks.py` were three shared sets (`EARLY`, `MID`, `LATE`). Each step file now holds its own written-out copy, as the brief's "evaluate the source" implies. A change to a set in `checks.py` now reaches only `say-pay-lay`, `hap` and the families.
+
+### Noticed, not changed
+
+- Step 2's list has the sentence "Put it (on or an) the box." `box` is on the giggle rule's banned list in `build/seed_dog_man.py`, and nothing checks these lists against that list.

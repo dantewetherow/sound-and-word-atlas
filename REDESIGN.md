@@ -93,7 +93,9 @@ Done on 28 December by a helper (brief 01): the step's own fields (title, band, 
 
 Done on 28 December by a helper (brief 02): each step's extra words and contrast pairs (`more`, once `build/data/more_words.json`) and its UFLI lesson numbers and our note (`ufli`, once the `map` in `build/data/ufli_crosswalk.json`); readers get them from `lesson.more()` and `lesson.ufli_map()`. The crosswalk file keeps what is about the whole crosswalk.
 
-Still to move, one brief each: the spelling lists; the checks; the stones of Step 0.
+Done on 28 December by a helper (brief 03): each step's spelling list (`spelling`, once in `build/step_lists.py` and `build/lists.py`) and its check (`spelling_check`, once in `build/checks.py`). The family lists, `say-pay-lay`, `hap` and their checks are not lessons and stay where they were. The check for step 15's list stays in `build/lists.py` (`CHECKS`), because its shape is not the shape of the others.
+
+Still to move: the stones of Step 0; and, if it is wanted, the check for step 15.
 
 Done when a lesson's file holds everything about the lesson and the build writes the same `docs/` as before. Dante reads a half page on what a record holds. This phase needs none of his rulings and runs alongside Phase 0.
 
