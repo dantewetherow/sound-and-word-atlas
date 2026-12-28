@@ -65,25 +65,26 @@ def _links(items, up=""):
     return "<br>".join(f'<a href="{up}{h}">{html.escape(n)}</a>' for h, n in items)
 
 
-def _cells(key, contrast, slugs, up=""):
-    """The six cells that go with a row: each is HTML, or "" where nothing is built yet."""
-    spell = ""
-    if isinstance(key, int):
-        s = SPELL.get(key) or f"step-{key:02d}"
-        if s in slugs: spell = f'<a href="{up}lists/{s}.html">List</a> &middot; <a href="{up}lists/{s}-check.html">Check</a>'
-    fam = "<br>".join(f'<a href="{up}roots/{s}.html">{html.escape(n)}</a>' for s, n in FAMILY.get(key, []))
-    return [contrast, _links(STUDY.get(key, []), up), spell, fam, _links(EXPLORE.get(key, []), up), _links(NOTES.get(key, []), up)]
+def _cells(r, contrast, up=""):
+    """The six cells that go with a row: each is HTML, or "" where nothing is built yet. r is the lesson's record
+    (lesson.py), which gathers what goes with the lesson from the tables above and from the lists."""
+    s = r["list"]
+    spell = f'<a href="{up}lists/{s}.html">List</a> &middot; <a href="{up}lists/{s}-check.html">Check</a>' if s else ""
+    fam = "<br>".join(f'<a href="{up}roots/{s}.html">{html.escape(n)}</a>' for s, n in r["families"])
+    return [contrast, _links(r["studies"], up), spell, fam, _links(r["collections"], up), _links(r["notes"], up)]
 
 
-def _contrast(s, MORE, md):
-    c = (s.get("contrast_md") or "").strip()
-    if c: return md(c)
-    pairs = (MORE.get(str(s["n"])) or {}).get("pairs") or []
+def _contrast(r, md):
+    if r["contrast_md"]: return md(r["contrast_md"])
+    pairs = r["pairs"]
     return "<i>" + ", ".join("/".join(html.escape(w) for w in p) for p in pairs[:2]) + "</i>" if pairs else ""
 
 
-def matrix(STEPS, MORE, md, slugs, chapters):
-    """The lesson matrix for the path page: ABC and the 47 steps down the side, what goes with each across."""
+def matrix(md, chapters):
+    """The lesson matrix for the path page: Step 0 and the 47 steps down the side, what goes with each across.
+    Every cell is read from the lesson's record (lesson.py, 27 December 2026)."""
+    import lesson
+    LESSONS = lesson.all()
     gap = '<span class="lm-gap t-only">to build</span>'
     def row(key, href, name, cells):
         tds = "".join(f'<td class="{"t-only" if t else ""}" data-col="{html.escape(c)}">{x or gap}</td>' for (c, t), x in zip(COLS, cells))
@@ -93,39 +94,30 @@ def matrix(STEPS, MORE, md, slugs, chapters):
     out = []
     for n, cname, what, rng in chapters:
         out.append(f'<tr class="lm-ch" id="ch-{n}"><th colspan="{len(COLS) + 1}" scope="colgroup"><b>{cname}</b><span class="t-only">{what}</span></th></tr>')
-        if rng is None:
-            for i, (k, href, name, con) in enumerate(ABC, 1): out.append(row(f"0.{i}", href, name, _cells(k, md(con), slugs)))
-        else:
-            for s in STEPS:
-                if rng[0] <= s["n"] <= rng[1]:
-                    out.append(row(s["n"], f'steps/{s["n"]:02d}.html', md(s["title"]), _cells(s["n"], _contrast(s, MORE, md), slugs)))
+        for r in LESSONS:
+            if r["chapter"] != n: continue
+            if rng is None: out.append(row(r["key"], r["href"], r["title_md"], _cells(r, md(r["contrast_md"]))))
+            else: out.append(row(r["key"], r["href"], md(r["title_md"]), _cells(r, _contrast(r, md))))
     head = "".join(f'<th scope="col" class="{"t-only" if t else ""}">{c}</th>' for c, t in COLS)
     # The same rows as a scope and sequence for the teacher (27 December 2026). Dante: the steps are a structure for the
     # learner that the teacher guides, and he asked where the teacher's scope and sequence goes. Ruling: one matrix, a
     # second view of it, so nothing is kept in step by hand. Every cell is read from the step's own data.
-    import ast
     def plist(v, most=99):
-        if isinstance(v, str):
-            try: v = ast.literal_eval(v)
-            except Exception: v = [v] if v.strip() else []
-        v = list(v or [])
         return ", ".join(f"<i>{html.escape(x)}</i>" for x in v[:most]) + (" and others" if len(v) > most else "")
     def srow(key, href, name, cells):
         return f'<tr><th scope="row"><a href="{href}"><b>{key}</b><span>{name}</span></a></th>' + "".join(f"<td>{c or '&nbsp;'}</td>" for c in cells) + "</tr>"
-    ABC_SS = {"A": ("the 26 letters, by name and by sound", "sound circle"), "B": ("a, e, i, o, u and y, short against long", "short, long"),
-              "C": ("the consonants in pairs: voiced or unvoiced, stop or flow", "sound circle")}
+    ABC_SS = {"0.1": ("the 26 letters, by name and by sound", "sound circle"), "0.2": ("a, e, i, o, u and y, short against long", "short, long"),
+              "0.3": ("the consonants in pairs: voiced or unvoiced, stop or flow", "sound circle")}
     ss = []
     for n, cname, what, rng in chapters:
         ss.append(f'<tr class="lm-ch"><th colspan="6" scope="colgroup"><b>{cname}</b><span>{what}</span></th></tr>')
-        if rng is None:
-            for i, (k, href, name, con) in enumerate(ABC, 1):
-                ss.append(srow(f"0.{i}", href, name, [ABC_SS[k][0], md(con), ABC_SS[k][1], "", ""]))
-        else:
-            for s in STEPS:
-                if rng[0] <= s["n"] <= rng[1]:
-                    slug = SPELL.get(s["n"]) or f'step-{s["n"]:02d}'
-                    chk = f'<a href="lists/{slug}-check.html">Check</a>' if slug in slugs else ""
-                    ss.append(srow(s["n"], f'steps/{s["n"]:02d}.html', md(s["title"]), [plist(s.get("words"), 8), _contrast(s, MORE, md), md(s.get("marks") or ""), plist(s.get("parts")), chk]))
+        for r in LESSONS:
+            if r["chapter"] != n: continue
+            if rng is None:
+                ss.append(srow(r["key"], r["href"], r["title_md"], [ABC_SS[r["key"]][0], md(r["contrast_md"]), ABC_SS[r["key"]][1], "", ""]))
+            else:
+                chk = f'<a href="lists/{r["check"]}-check.html">Check</a>' if r["check"] else ""
+                ss.append(srow(r["key"], r["href"], md(r["title_md"]), [plist(r["words"], 8), _contrast(r, md), md(r["marks"]), plist(r["parts"]), chk]))
     return f"""<section class="lm-wrap" id="matrix" aria-labelledby="lm-h">
 <h2 id="lm-h">The lesson matrix</h2>
 <div class="lm-views t-only" role="group" aria-label="Two views of the lesson matrix"><button type="button" aria-pressed="true" data-lm="with">What goes with each lesson</button><button type="button" aria-pressed="false" data-lm="scope">Scope and sequence</button></div>
@@ -151,10 +143,11 @@ def matrix(STEPS, MORE, md, slugs, chapters):
 </section>"""
 
 
-def step_row(n, slugs):
+def step_row(n):
     """On a step page: the rest of the step's row, so its list, study, family and collections are one click away."""
+    import lesson
     names = [c for c, _ in COLS]
-    cells = _cells(n, "", slugs, "../")
+    cells = _cells(lesson.record(n), "", "../")
     bits = [f'<span class="{"t-only" if COLS[i][1] else ""}"><b>{names[i]}</b> {x.replace("<br>", " &middot; ")}</span>' for i, x in enumerate(cells) if x]
     return (f'<nav class="step-row" aria-label="With this step">{"".join(bits)}'
             f'<a class="sr-all" href="../tools.html#matrix">The lesson matrix</a></nav>')

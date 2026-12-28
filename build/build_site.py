@@ -414,7 +414,7 @@ for i, s in enumerate(STEPS):
 {draft}
 <p class="board t-only"><a href="?view=board">Open this step on the board</a>: the words big, without the notes. Tap any word to walk it, a mark at a time.</p>
 <p class="step-drill"><a href="../word-drill.html#step-{n}">Drill this step</a> <span class="t-only">its words and contrasts, one at a time</span>{(' &middot; <a href="../spelling-drill.html#step-' + str(n) + '">Spell this step</a> <span class="t-only">hear each word, then spell it</span>') if n in SPELL_STEPS() else ""}</p>
-{path.step_row(n, {L['slug'] for L in _lists.LISTS})}
+{path.step_row(n)}
 </div>
 <div class="plate">
 <section class="words" aria-label="The step's words, marked">
@@ -512,7 +512,7 @@ home_body = f"""{header(0, home=True)}
 # the buttons, in their bands, behind the Welcome button (27 November 2026)
 (OUT / "tools.html").write_text(page("Lesson matrix · Sounds and Words, Assembled", f"""{header(0)}
 <main>
-{landing.tools_body(doors.home_grid(path.matrix(STEPS, MORE, md, {L['slug'] for L in _lists.LISTS}, doors.CHAPTERS)))}
+{landing.tools_body(doors.home_grid(path.matrix(md, doors.CHAPTERS)))}
 </main>
 {footer(0)}""", 0, "Every tool on the site in bands, from the alphabet and letter teams to word families, word studies and the teachers' shelf."), encoding="utf-8")
 if STANDALONE:
