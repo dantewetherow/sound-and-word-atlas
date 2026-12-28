@@ -78,9 +78,20 @@ Done when the rulings are in `CLAUDE.md` and on the to-do list, and Step 0 is ma
 
 ### Phase 1. One record for each lesson
 
-A lesson's data now sits in six places: `build/data/route.json` (words, marks, contrast, parts), `build/path.py` (families, collections, tools, notes), `build/step_lists.py` (the spelling lists), `build/checks.py` (their checks), `build/doors.py` (chapters and jumps) and `build/data/ufli_crosswalk.json`. The lead writes the shape of one record. The builder first makes one reader that gathers a lesson's record from those six places, then moves the pages to read from it, then moves the storage itself. The second reader reviews each change.
+A lesson's data sat in eight places: `build/data/route.json` (words, marks, contrast, parts), `build/data/more_words.json`, `build/path.py` (studies, families, tools, notes), `build/step_lists.py` and `build/lists.py` (the spelling lists), `build/checks.py` (their checks), `build/doors.py` (chapters and jumps) and `build/data/ufli_crosswalk.json`.
 
-Done when every page that shows lesson data gets it from the record, and the build writes the same `docs/` as before (`git diff docs/` is empty). Dante reads a half page on what a record holds. This phase needs none of his rulings and can run alongside Phase 0.
+How it is done (settled 27 December, when the work began):
+
+- `build/lesson.py` is the one reader. `record(key)` gathers everything about a lesson. New pages ask it and nothing else.
+- Each lesson has a file of its own, `build/lessons/s00_1.py` to `s47.py`, holding a dict named `LESSON`. Python, so that a hand-written script can run over several lines and a ruling can be noted beside the line it governs.
+- The data moves into those files one field at a time. Each move is one brief, and its test is that the build writes the same `docs/` as before (`git status --short docs` prints nothing).
+- Old pages that walk the list of steps are not rewritten. They are handed the same list as before, made from the lesson files in one place.
+
+Done on 27 December by the lead: the reader; the lesson files; the studies, families, tools, notes and list names moved out of `build/path.py`; the lesson matrix and the row on each step page reading from the record.
+
+Still to move, one brief each: the step's own fields from `route.json` (brief 01); `more_words.json`; the UFLI lesson numbers; the spelling lists; the checks; the stones of Step 0.
+
+Done when a lesson's file holds everything about the lesson and the build writes the same `docs/` as before. Dante reads a half page on what a record holds. This phase needs none of his rulings and runs alongside Phase 0.
 
 ### Phase 2. What each lesson teaches
 

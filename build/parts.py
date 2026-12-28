@@ -691,8 +691,8 @@ def write(OUT, door_page, X):
     fkey = lambda name: re.sub(r"[^a-z]", "", html.unescape(re.sub(r"<[^>]+>", "", name)).lower())
     # A family is filed under the spellings a teacher looks for (duce, duct), with the root after them, so A to Z reads
     # as A to Z: filed under the roots alone, *oi-no- sat at O and *(s)teg- at S (3 December 2026).
-    import path
-    spell = {slug: label for fs in path.FAMILY.values() for slug, label in fs}
+    import lesson
+    spell = {slug: label for r in lesson.all() for slug, label in r["families"]}
     ftiles = []
     for R in roots.ROOTS:
         sp = spell.get(R["slug"])

@@ -1,28 +1,41 @@
 """One record for each lesson (27 December 2026, the first piece of the redesign; see ../REDESIGN.md, Phase 1).
 
 A lesson is a row of the lesson matrix: Step 0 in its three parts, then steps 1 to 47. What goes with a lesson was kept
-in eight places, each keyed to the step in its own way:
+in eight places, each keyed to the step in its own way. record(key) gathers all of it into one dict, so a page asks one
+place for everything about a lesson.
 
+Each lesson has a file of its own, lessons/s00_1.py to lessons/s47.py, holding a dict named LESSON. The data is being
+moved into those files one field at a time, and the test for every move is that the build writes the same docs/ as
+before. A field that a lesson's file holds is read from the file. What has moved so far, and what has not:
+
+  in the lesson's file      the pages that hang from the row: studies, families, tools, notes; the name of its spelling
+                            list where the list has a name of its own; for the parts of Step 0, the title, page,
+                            contrast and scope line (all of these were tables in path.py until 27 December 2026)
   data/route.json           the step's title, words, contrast, marks, parts and its page in Carney
   data/more_words.json      more words and contrast pairs for the step
-  path.py                   ABC, STUDY, FAMILY, COLLECTIONS, TOOLS, NOTES, SPELL: the pages that hang from the row
+  path.py                   COLLECTIONS: a collection names the step it hangs from, and stays with the collections
   step_lists.py, lists.py   the step's spelling list
   checks.py                 the list's check
   doors.py                  CHAPTERS (which chapter the step is in) and JUMPS (pages that jump off from it)
   data/ufli_crosswalk.json  the UFLI lessons the step lines up with, by number
 
-record(key) gathers all of it into one dict, so a page asks one place for everything about a lesson. Nothing is stored
-here yet: the eight places still hold the data and this module only reads them. Moving the storage is a later change,
-and the test for every change in Phase 1 is that the build writes the same docs/ as before.
-
 A key is "0.1", "0.2" or "0.3" for the parts of Step 0, and the step's number (an int) for steps 1 to 47.
 
 Run this file to print one line for each lesson and what it still lacks:  python3 build/lesson.py
 """
-import ast, functools, json, pathlib
+import ast, functools, importlib.util, json, pathlib
 
 HERE = pathlib.Path(__file__).resolve().parent
-PART = {"A": "0.1", "B": "0.2", "C": "0.3"}            # path.py still keys Step 0's parts by their old letters
+PARTS0 = ["0.1", "0.2", "0.3"]                         # Step 0, in three parts
+
+
+@functools.lru_cache(maxsize=None)
+def _file(key):
+    """The lesson's own file: lessons/s00_1.py for "0.1", lessons/s09.py for step 9."""
+    name = f"s00_{key[-1]}" if isinstance(key, str) else f"s{key:02d}"
+    spec = importlib.util.spec_from_file_location("lessons_" + name, HERE / "lessons" / (name + ".py"))
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    return m.LESSON
 
 
 def _json(name):
@@ -46,23 +59,22 @@ def _src():
 
 def keys():
     """Every lesson's key, in teaching order."""
-    return list(PART.values()) + [s["n"] for s in _src()["route"]["steps"]]
+    return PARTS0 + [s["n"] for s in _src()["route"]["steps"]]
 
 
 @functools.lru_cache(maxsize=None)
 def record(key):
-    S = _src(); path, doors = S["path"], S["doors"]
+    S = _src(); path, doors = S["path"], S["doors"]; F = _file(key)
     if isinstance(key, str):                              # a part of Step 0
-        old = next(k for k, v in PART.items() if v == key)
-        _, href, title, contrast = next(a for a in path.ABC if a[0] == old)
-        step, n, pk = {}, None, old
-        r = {"key": key, "n": None, "part": int(key[-1]), "title_md": title, "href": href, "chapter": 1, "contrast_md": contrast}
+        step, n = {"marks": F["marks"]}, None
+        r = {"key": key, "n": None, "part": int(key[-1]), "title_md": F["title"], "href": F["href"], "chapter": 1,
+             "contrast_md": F["contrast_md"], "scope": F["scope"]}
     else:
-        step = next(s for s in S["route"]["steps"] if s["n"] == key); n = pk = key
+        step = next(s for s in S["route"]["steps"] if s["n"] == key); n = key
         r = {"key": key, "n": key, "part": None, "title_md": step["title"], "href": f"steps/{key:02d}.html",
              "chapter": doors.chapter_of(key), "contrast_md": (step.get("contrast_md") or "").strip()}
     more = S["more"].get(str(n)) or {}
-    slug = (path.SPELL.get(n) or f"step-{n:02d}") if n else None
+    slug = (F.get("list") or f"step-{n:02d}") if n else None
     r.update({
         "chapter_name": doors.CHAPTER[r["chapter"]],
         "band": step.get("band"),
@@ -71,10 +83,11 @@ def record(key):
         "marks": step.get("marks") or "", "kernel_md": step.get("kernel_md") or "",
         "parts": _list(step.get("parts")), "parts_why": step.get("parts_why") or "",
         "carney": step.get("carney") or "",
-        "studies": list(path.STUDY.get(pk, [])),          # (href, name)
-        "families": list(path.FAMILY.get(pk, [])),        # (slug under roots/, name)
-        "collections": list(path.EXPLORE.get(pk, [])),    # (href, name): collections and tools that hang from the row
-        "notes": list(path.NOTES.get(pk, [])),            # (href, name): teaching notes
+        "studies": list(F.get("studies", [])),            # (href, name)
+        "families": list(F.get("families", [])),          # (slug under roots/, name)
+        "tools": list(F.get("tools", [])),                # (href, name): a tool page that goes with the row
+        "collections": list(path.EXPLORE.get(n, [])) + list(F.get("tools", [])),   # (href, name): the row's Collections cell
+        "notes": list(F.get("notes", [])),                # (href, name): teaching notes
         "jumps": sorted(p for p, at in doors.JUMPS.items() if at == n) if n else [],
         "list": slug if slug in S["slugs"] else None,     # lists/<slug>.html
         "check": slug if slug in S["checks"] else None,   # lists/<slug>-check.html

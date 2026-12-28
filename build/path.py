@@ -7,32 +7,13 @@ and teaching notes. A cell with nothing in it yet says so in Details, so the gap
 time. Each tool that runs through the site (the word walk, spelling, matrices, the dictionary of parts, the marks, word
 studies) gets an introduction: what it is, how to use it, and where it turns up.
 
-The placements in STUDY, FAMILY, EXPLORE and NOTES are a first, rough sorting of what was already built. Move a page
-by moving its line."""
+The studies, families, tools and notes that go with a row are in the row's own file, build/lessons/ (27 December
+2026; they were tables here). They are a first, rough sorting of what was already built. Move a page by moving its line."""
 import html, json, pathlib, re
 
 HERE = pathlib.Path(__file__).resolve().parent
 
 # ------------------------------------------------------------------ what goes with each row
-ABC = [("A", "letters.html", "The alphabet", "*name/sound*"),
-       ("B", "vowels.html", "The vowels", "*short/long*"),
-       ("C", "contrasts.html", "Consonant contrasts", "*voiced/unvoiced, stop/flow*")]
-STUDY = {"C": [("studies/voice.html", "Voiced and unvoiced")],
-         6: [("studies/phonesthemes.html", "Sound and meaning")],
-         9: [("studies/hope.html", "Hop, hope")],
-         13: [("studies/protect.html", "Protect"), ("studies/fv.html", "From f to v")],
-         15: [("studies/education.html", "Education")],
-         24: [("studies/sign.html", "Sign")],
-         33: [("studies/one.html", "One")],
-         39: [("studies/form.html", "Form")],
-         40: [("studies/leg.html", "Legend")], 44: [("studies/music.html", "Music and magic")],
-         42: [("studies/spek.html", "A special species"), ("studies/per.html", "Experiment")]}
-FAMILY = {9: [("skribh", "scribe, script")], 10: [("plat", "place, plate")], 12: [("ar", "art, arm")], 13: [("steg", "tect")], 15: [("deuk", "duce, duct"), ("med", "mod, med"), ("hope", "hope"), ("code", "code")],
-          19: [("leuk", "lumin, luc")], 21: [("aug", "author")], 23: [("leubh", "believe, belief, love")], 24: [("sign", "sign"), ("gno", "know, cogn")], 25: [("skei", "sci")], 29: [("human", "human")],
-          33: [("oino", "one, any, uni"), ("manu", "man, woman")], 35: [("tong", "think, thought, thank"), ("to", "the, this, then"), ("kwo", "who, what, where")], 36: [("sker", "share, sharp, short"), ("hap", "hap")], 37: [("ne", "no, not, un-")],
-          39: [("form", "form"), ("sta", "stand, stant, sist"), ("gene", "nat, gener, kin")], 40: [("men", "mind, ment, music"), ("magh", "may, might, magic"), ("werg", "work, wright, organ"), ("kent", "centre, concentrate"), ("bheu", "be, build, fut"), ("leg", "leg, lect"), ("ghend", "hend, hens"), ("port", "port, fare")],
-          42: [("akwa", "aqua, aquarium, aqueduct"), ("bher", "fer, bear, birth"), ("dhe", "fact, fect, fic, do"), ("weid", "vis, vide, view, wit"), ("ster", "struct, strue"), ("spek", "spec, spect"), ("per", "peri, pert"), ("reg", "rect, reg, rule")], 45: [("ei", "it"), ("dei", "di, journ, div"), ("sem", "simil, semble"), ("plek", "plic, ply, ploy, plex"), ("wel", "volve, volut"), ("pera", "pare, parent"), ("ger", "greg"), ("kleu", "clude, clus")],
-          47: [("ked", "cede, ceed, cess"), ("krei", "cret, cern"), ("rep", "rap, rapt, rept"), ("repc", "reptile")]}
 # Collections (1 December 2026, Dante): sets of words that pull together things from several steps: wolf, wolves, knife,
 # knives; this, that, these, those. They stay out of the steps. Each hangs from the step where its last word becomes
 # readable (coverage.route_step), and the earlier steps that teach part of it link forward to it, because a teacher can
@@ -49,14 +30,10 @@ COLLECTIONS = [
     ("surprising.html", "Surprising connections", "Words from one root that no longer look related.", 42, []),
     ("french.html", "Spellings from French", "<i>chef</i>, <i>machine</i>; <i>unique</i>, <i>antique</i>; <i>ballet</i>, <i>bouquet</i>.", 47, [5]),
 ]
-TOOLS = {5: [("teams.html", "Letter teams")], 11: [("teams.html", "Letter teams")]}     # not collections, but in the same column
-EXPLORE = {}
+EXPLORE = {}                                  # step -> the collections in its row; a row's tool pages are in its lesson file
 for _h, _n, _l, _at, _fwd in COLLECTIONS:
     EXPLORE.setdefault(_at, []).append((_h, _n))
     for _s in _fwd: EXPLORE.setdefault(_s, []).append((_h, f"{_n} (at step {_at})"))
-for _s, _v in TOOLS.items(): EXPLORE.setdefault(_s, []).extend(_v)
-NOTES = {9: [("silent-e.html", "Silent e")], 28: [("syllables.html", "Where a syllable swoop ends")]}
-SPELL = {1: "open-or-closed", 15: "the-e-drops", 35: "this-that-then"}       # a step whose list has a name of its own
 COLS = [("Contrasts", False), ("Word study", False), ("Spelling", False), ("Family and matrix", False),
         ("Collections", False), ("Teaching notes", True)]
 
@@ -106,15 +83,13 @@ def matrix(md, chapters):
         return ", ".join(f"<i>{html.escape(x)}</i>" for x in v[:most]) + (" and others" if len(v) > most else "")
     def srow(key, href, name, cells):
         return f'<tr><th scope="row"><a href="{href}"><b>{key}</b><span>{name}</span></a></th>' + "".join(f"<td>{c or '&nbsp;'}</td>" for c in cells) + "</tr>"
-    ABC_SS = {"0.1": ("the 26 letters, by name and by sound", "sound circle"), "0.2": ("a, e, i, o, u and y, short against long", "short, long"),
-              "0.3": ("the consonants in pairs: voiced or unvoiced, stop or flow", "sound circle")}
     ss = []
     for n, cname, what, rng in chapters:
         ss.append(f'<tr class="lm-ch"><th colspan="6" scope="colgroup"><b>{cname}</b><span>{what}</span></th></tr>')
         for r in LESSONS:
             if r["chapter"] != n: continue
             if rng is None:
-                ss.append(srow(r["key"], r["href"], r["title_md"], [ABC_SS[r["key"]][0], md(r["contrast_md"]), ABC_SS[r["key"]][1], "", ""]))
+                ss.append(srow(r["key"], r["href"], r["title_md"], [r["scope"], md(r["contrast_md"]), r["marks"], "", ""]))
             else:
                 chk = f'<a href="lists/{r["check"]}-check.html">Check</a>' if r["check"] else ""
                 ss.append(srow(r["key"], r["href"], md(r["title_md"]), [plist(r["words"], 8), _contrast(r, md), md(r["marks"]), plist(r["parts"]), chk]))
