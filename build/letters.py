@@ -50,6 +50,8 @@ def write(door_page, door_head):
     ab = re.sub(r'<path class="ab-pen top" data-s="1"[^>]*/>', "", ab, count=1)        # the slide draws the top wave twice, once for an earlier click
     assert ab.count('class="ab-pen') == 2 and ab.count("<circle") == 52
     ab_keys = "".join(re.findall(r"@keyframes ab(?:Top|Song)\{.*?\}\}", deck, flags=re.S)); assert ab_keys.count("@keyframes") == 2
+    # the deck counts the line's dash on a length of 1000; here each step is a share of the line's true length (see deck_slide.LEN_JS)
+    ab_keys = re.sub(r"stroke-dashoffset:([\d.]+)", lambda m: f"stroke-dashoffset:calc(var(--len, 1000px) * {float(m.group(1)) / 1000:.4f})", ab_keys)
     # the note of the scale under each vowel (27 December 2026, Dante: "can we put a scale note above or below each vowel?";
     # he chose the sung names do, re, mi over note letters, two of which, A and E, are vowels on the scale)
     NOTES = ["do", "re", "mi", "fa", "so", "la"]
@@ -193,7 +195,8 @@ def write(door_page, door_head):
     plays.forEach(x => {{ x.disabled = true; }}); setTimeout(() => plays.forEach(x => {{ x.disabled = false; }}), end * 1000);
   }}));
 }})();</script>"""
-    inner += lesson_path.JS + PAD_JS
+    import deck_slide
+    inner += deck_slide.LEN_JS + lesson_path.JS + PAD_JS
     door_page("letters", "The alphabet · Sounds and Words, Assembled",
               "The alphabet in the song's units, as tiles to turn over, with a sound circle under each letter; elemeno taken apart; the vowels up a scale.", inner)
 

@@ -270,14 +270,16 @@ def write(door_page, X):
   const sound = s => {{
     if (s === '1') dots.slice(0, 2).forEach((d, k) => tone(d.open ? HIGH : LOW, 0.5, k * 0.6));              // a, then b
     if (s === '3') dots.slice(2).forEach(d => tone(d.open ? HIGH : LOW, 0.5, d.wait));                       // a banana, as the letters come in
-    if (s === '5') dots.forEach(d => tone(d.open ? HIGH : LOW, 0.6, (d.x - 110) / 968 * 7)); }};              // as the line reaches each circle, over its seven seconds
+    if (s === '5') {{ const w = sc.querySelector('.wave-draw'), L = w.getTotalLength();                      // as the line reaches each circle, over its seven seconds:
+      dots.forEach(d => {{ let a = 0, b = L; for (let k = 0; k < 24; k++) {{ const m = (a + b) / 2; if (w.getPointAtLength(m).x < d.x) a = m; else b = m; }}   // how far along the line the circle sits
+        tone(d.open ? HIGH : LOW, 0.6, a / L * 7); }}); }} }};
   const draw = quiet => {{ const s = String(order[at]); sc.dataset.step = s; if (!quiet) sound(s);
     sc.querySelectorAll('[data-s]').forEach(el => {{ const on = el.dataset.s.indexOf(s) >= 0;
       if (el.classList.contains('sc-line')) el.hidden = !on; else el.style.opacity = on ? 1 : 0; }});
     sc.querySelector('.sc-next').disabled = at === order.length - 1; }};
   sc.querySelector('.sc-next').addEventListener('click', () => {{ if (at < order.length - 1) {{ at++; draw(); }} }});
   sc.querySelector('.sc-again').addEventListener('click', () => {{ at = 0; draw(true); }});
-  draw(true); }})();</script>""" + deck_slide.STEP_JS + lesson_path.JS)
+  draw(true); }})();</script>""" + deck_slide.LEN_JS + deck_slide.STEP_JS + lesson_path.JS)
 
     # ---- C: the consonant contrasts
     prow = "".join(f'<tr><td><b class="cl">{a}</b>{fig(wa, "", 50)}</td><td><b class="cl">{b}</b>{fig(wb, "", 50)}</td>'

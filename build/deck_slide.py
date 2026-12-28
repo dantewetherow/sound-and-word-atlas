@@ -71,6 +71,16 @@ def for_step(n):
     return STEP[n]() if n in STEP else ""
 
 
+# The deck draws its lines with a dash as long as the line, counted on a made-up length of 1000 (the pathLength attribute). Some
+# browsers do not apply that made-up length to the dash, and then the line shows in several places at once and runs out of step
+# with the beats (28 December 2026, Dante, on his iPad: "The scrolling runs at multiple places through the alphabet at once").
+# So on a lesson page each such line is measured and its true length is given to the styles as --len.
+LEN_JS = """<script>(function () {
+  [].forEach.call(document.querySelectorAll('.ab-stone path[pathLength], .sc-stone path[pathLength], .ds path[pathLength]'), function (p) {
+    try { var n = p.getTotalLength(); if (n > 0) { p.style.setProperty('--len', n + 'px'); p.removeAttribute('pathLength'); } } catch (e) {}
+  });
+})();</script>"""
+
 # every drawing marked ds-step: a press of Next shows the parts marked for that step and hides the rest
 STEP_JS = """<script>(function () {
   [].forEach.call(document.querySelectorAll('.ds-step'), function (box) {
