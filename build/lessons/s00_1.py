@@ -27,7 +27,7 @@ LESSON = {
              "tab": '2 L, M, N, O, P',
              "title": 'L, M, N, O, P',
              "line": 'Give each letter a beat of its own.',
-             "show": 'Press the first Play button. A line runs under the top row and every letter sounds on a beat of its own. Then press the second Play button: the same line runs under the lower row, as the song is usually sung, and L and M share a beat, and so do N and O. Point to the shaded part and say the letters along with each row.',
+             "show": 'Press Play both. The top row lights the letters as the song sings them, with L, M, N and O crowded into two beats. The bottom row gives every letter its own beat. Say the letters along with each row.',
              "together": 'Clap from H to P with the learners at one beat to a letter, and point to each letter on its beat.',
              "alone": 'Each learner says L, M, N, O and P slowly while pointing to them, and then names the five out of order.',
              "tools": 'lmnop'},
