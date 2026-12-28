@@ -989,6 +989,13 @@ header.site.pinned details.allpages .ap-panel { max-height: calc(100dvh - 150px)
   background: var(--card); font-size: 1.4rem; transition: background 0.15s, color 0.15s; }
 .bt[style*="--w:0.5"] { font-size: 1.05rem; }
 button.bt { font-family: inherit; padding: 0; cursor: pointer; }
+/* the drawing from the presentation "One letter, one beat", on the L, M, N, O, P stone (28 December 2026) */
+.ab-stone { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 6px 0 10px; }
+.ab-stone .ab-svg { display: block; width: 100%; min-width: 720px; height: auto; overflow: visible; }
+.ab-stone .ab-pen { stroke-dasharray: 1000; stroke-dashoffset: 1000; }
+.ab-stone .ab-pen.top.run { animation: abTop 9.88s linear forwards; }
+.ab-stone .ab-pen.song.run { animation: abSong 9.12s linear forwards; }
+.ab-btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
 .bt.bt-crowd.hit { background: var(--verb); color: var(--paper); border-color: var(--verb); }
 .bt.bt-hold.hit { background: var(--subject); color: var(--paper); border-color: var(--subject); }
 .bt.hit { background: var(--modal); color: var(--paper); border-color: var(--modal); }

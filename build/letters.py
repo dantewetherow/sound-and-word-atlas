@@ -39,14 +39,17 @@ def write(door_page, door_head):
             tiles.append('<span class="lt-and" aria-hidden="true">and</span>' if ch == "&" else _tile(ch))
         rows.append(f'<div class="lt-row" data-row="{n}"><button type="button" class="lt-beat" aria-label="Show or hide this unit">'
                     f'<span aria-hidden="true">&#9679;</span></button>{"".join(tiles)}</div>')
-    # each letter sounds the note the song gives it (27 December 2026, Dante: "can we also put a sound for each letter that
-    # can be played automatically in full or one press at a time?"): F F E E for H I J K, D for L M N O, C for P
-    TUNE = {"H": 349.23, "I": 349.23, "J": 329.63, "K": 329.63, "L": 293.66, "M": 293.66, "N": 293.66, "O": 293.66, "P": 261.63}
-    # in the sung row the four crowded letters and the held P light in red, the others in blue; the held P lights in green (28 December: "change p to a stretched colour") (27 December 2026, Dante: "can
-    # we mark them in red or a colour to mark the crowding")
-    crowd = "".join(f'<button type="button" class="bt{"" if w == 1 else " bt-crowd" if w < 1 else " bt-hold"}" style="--w:{w}" data-t="{t}" data-f="{TUNE[c]}" data-d="{w}" aria-label="{c}: play its note">{c}</button>'
-                    for c, w, t in [("H", 1, 0), ("I", 1, 1), ("J", 1, 2), ("K", 1, 3), ("L", .5, 4), ("M", .5, 4.5), ("N", .5, 5), ("O", .5, 5.5), ("P", 2, 6)])
-    even = "".join(f'<button type="button" class="bt" style="--w:1" data-t="{t}" data-f="{TUNE[c]}" data-d="1" aria-label="{c}: play its note">{c}</button>' for t, c in enumerate("HIJKLMNOP"))
+    # The L, M, N, O, P stone shows the drawing from slide 11 of the first teacher presentation, "One letter, one beat"
+    # (28 December 2026, Dante: "There is a beautiful illustration of this ... in the first teacher-facing presentations we made.
+    # I think this presentation needs to be the one we build into this part of the path"; "Let's have lmnop be replaced by
+    # this slide but let's add the tones when it plays and have the two versions play separately"). The drawing is read out
+    # of the deck's own file here, so there is one copy of it and the stone cannot drift from the slide.
+    import pathlib, re
+    deck = (pathlib.Path(__file__).resolve().parent / "sessions" / "sounds-symbols-and-sentences.html").read_text(encoding="utf-8")
+    ab = deck[deck.index('<svg class="ab-svg"'):]; ab = ab[:ab.index("</svg>") + 6]
+    ab = re.sub(r'<path class="ab-pen top" data-s="1"[^>]*/>', "", ab, count=1)        # the slide draws the top wave twice, once for an earlier click
+    assert ab.count('class="ab-pen') == 2 and ab.count("<circle") == 52
+    ab_keys = "".join(re.findall(r"@keyframes ab(?:Top|Song)\{.*?\}\}", deck, flags=re.S)); assert ab_keys.count("@keyframes") == 2
     # the note of the scale under each vowel (27 December 2026, Dante: "can we put a scale note above or below each vowel?";
     # he chose the sung names do, re, mi over note letters, two of which, A and E, are vowels on the scale)
     NOTES = ["do", "re", "mi", "fa", "so", "la"]
@@ -102,12 +105,10 @@ def write(door_page, door_head):
 
 <section class="about" id="lmnop" aria-labelledby="lm-h" data-lp-tool="lmnop"><div class="wrap">
 <h2 id="lm-h">Elemeno: L, M, N, O, P</h2>
-<p class="sub">The song gives H, I, J and K a beat each, then crowds L, M, N and O into two beats and holds P. The four crowded letters light in red and the held P in green. Many learners hear one long word, <i>elemeno</i>. Give each letter its own beat while they learn it, and the letters come apart. Press Play both to hear the two rows in full, or tap one letter at a time to hear its note.</p>
-<div class="bt-rows">
-  <div class="bt-row" data-row="crowd"><p class="bt-l">As it&rsquo;s sung</p><div class="bt-track">{crowd}</div></div>
-  <div class="bt-row" data-row="even"><p class="bt-l">A beat each</p><div class="bt-track">{even}</div></div>
-</div>
-<button type="button" class="bt-play">Play both</button>
+<p class="sub">The alphabet twice, with a circle under each letter for its beat. In the top row every letter has a beat of its own. In the lower row, as the song is usually sung, L and M share a beat and so do N and O, in the shaded part. Many learners hear one long word there, <i>elemeno</i>. Play each row by itself: a line runs through the circles and each beat sounds its note of the song.</p>
+<style>{ab_keys}</style>
+<div class="ab-stone">{ab}</div>
+<p class="ab-btns"><button type="button" class="bt-play ab-play" data-row="top">Play: every letter on its own beat</button> <button type="button" class="bt-play ab-play" data-row="song">Play: as we usually sing it</button></p>
 </div></section>
 
 <section class="about" id="vowels" aria-labelledby="vw-h" data-lp-tool="vowels"><div class="wrap">
@@ -176,18 +177,21 @@ def write(door_page, door_head):
     // beat that matches 'and typically y' made with the same tone as u?")
     // then, the same morning: "can we hold the first and the fifth beat annnd-typ-ic-ly-whyyyy": five beats, the first and last held
     if (b.classList.contains('sc-y')) {{ [[0, 0.75], [0.82, 0.12], [0.97, 0.16], [1.17, 0.3], [1.5, 1.1]].forEach    /* the lengths are measured from Dante's own singing of it (a recording he sent on 28 December): a held and, two quick beats for typ and ic, a longer ly, and Y held; read by Claude from the sound's level and pitch, the words not heard */(n => tone(f, n[1], n[0])); }} else tone(f, 0.7); }});
-  document.querySelector('.bt-rows').addEventListener('click', e => {{ const x = e.target.closest('.bt'); if (!x) return;
-    x.classList.add('hit'); tone(+x.dataset.f, Math.max(0.3, 0.5 * +x.dataset.d)); setTimeout(() => x.classList.remove('hit'), 500); }});
-  const play = document.querySelector('.bt-play'), beat = 520, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  play.addEventListener('click', () => {{
-    const all = [...document.querySelectorAll('.bt')]; all.forEach(x => x.classList.remove('hit'));
-    if (still) {{ all.forEach(x => x.classList.add('hit')); return; }}
-    play.disabled = true;
-    document.querySelectorAll('.bt-row').forEach((row, k) => row.querySelectorAll('.bt').forEach(x => {{
-      const at = (k * 10 + +x.dataset.t) * beat;
-      setTimeout(() => x.classList.add('hit'), at); tone(+x.dataset.f, +x.dataset.d * beat / 1000 * 0.92, at / 1000); }}));
-    setTimeout(() => {{ play.disabled = false; }}, 19 * beat);
-  }});
+  // the two rows of the drawing play one at a time: the line is drawn through the row's circles, and each circle sounds the
+  // note of the letter over it as the line reaches it. Where two letters share a circle (L M, and N O) they share the beat.
+  const abc = 'abcdefghijklmnopqrstuvwxyz', svg = document.querySelector('.ab-stone svg'), plays = [...document.querySelectorAll('.ab-play')];
+  plays.forEach(btn => btn.addEventListener('click', () => {{
+    const top = btn.dataset.row === 'top', pen = svg.querySelector('.ab-pen.' + (top ? 'top' : 'song'));
+    const dots = [...svg.querySelectorAll('circle')].filter(d => (+d.getAttribute('cy') < 200) === top)
+      .map(d => [parseFloat(d.style.transitionDelay) || 0, (+d.getAttribute('cx') - 26) / 50]).sort((a, b) => a[0] - b[0]);
+    const step = dots[1][0] - dots[0][0]; let end = 0;
+    dots.forEach(d => {{ const at = d[0], k = d[1], f = k - Math.floor(k);
+      if (Math.abs(f - 0.5) < 0.05) {{ tone(SONG[abc[Math.floor(k)]], step * 0.45, at); tone(SONG[abc[Math.ceil(k)]], step * 0.45, at + step / 2); }}
+      else tone(SONG[abc[Math.round(k)]], step * 0.85, at);
+      end = Math.max(end, at + step); }});
+    pen.classList.remove('run'); void pen.getBoundingClientRect(); pen.classList.add('run');
+    plays.forEach(x => {{ x.disabled = true; }}); setTimeout(() => plays.forEach(x => {{ x.disabled = false; }}), end * 1000);
+  }}));
 }})();</script>"""
     inner += lesson_path.JS + PAD_JS
     door_page("letters", "The alphabet · Sounds and Words, Assembled",
