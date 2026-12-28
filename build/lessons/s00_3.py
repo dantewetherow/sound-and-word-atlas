@@ -13,7 +13,8 @@ LESSON = {
         "guide_tools": 'why',       # the page section shown under the Guide tab
         "guide": """<h3>Step 0, part 3: consonant contrasts, in four stones</h3>
 <p>This path is for a teacher who wants learners to feel how consonants differ before they meet them in words. Three questions sort the consonants: is the voice on, does the air stop, and where in the mouth is the sound made. Each question is a stone, and the fourth stone is a check. Every stone runs the same way: you show first, then the learners work with you, then they work on their own. The work is by ear and by feel, with a hand on the throat or in front of the lips.</p>
-<p>The list under this tab is for you. It shows where these contrasts come back in later steps, which is the reason for teaching them now. A list of the step where each consonant sound first arrives is not here yet, because the steps do not record it.</p>""",
+<p>The list below is for you. It shows where these contrasts come back in later steps, which is the reason for teaching them now.</p>""",
+        "research": """<p>The three questions are the usual way of sorting consonants: by voice, by how the air moves, and by place in the mouth. Teaching them before the steps, the four stones and the bar for moving on are ours. We have not reviewed the research for this part, and no study has tested it. A list of the step where each consonant sound first arrives is not here yet, because the steps do not record it.</p>""",    # shown closed, under the guide
         "stones": [
             {"key": 'voice',
              "tab": '1 Voice on, voice off',

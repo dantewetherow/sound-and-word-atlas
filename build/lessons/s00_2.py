@@ -12,7 +12,8 @@ LESSON = {
         "guide_tools": 'chart',       # the page section shown under the Guide tab
         "guide": """<h3>Step 0, part 2: the vowels, in three stones</h3>
 <p>This path is for a teacher whose learner knows some letters and has not yet worked with the sounds inside a word. It has three stones: count the sounds in a word, hear a short vowel against a long one, and check. Every stone runs the same way: you show first, then the learners work with you, then they work on their own. The work is by ear, so a learner does not need to read the words on the screen.</p>
-<p>The chart under this tab is for you and is not shown to learners. It has every vowel sound once, on a key word, with the step where its spelling arrives. English has more vowel sounds than vowel letters, so the letters work in teams and with <i>r</i>, and those spellings come step by step. None of them needs teaching before its step. Short against long is the one contrast to teach now, because Step 1 starts from it.</p>""",
+<p>The chart below is for you and is not shown to learners. It has every vowel sound once, on a key word, with the step where its spelling arrives. English has more vowel sounds than vowel letters, so the letters work in teams and with <i>r</i>, and those spellings come step by step. None of them needs teaching before its step.</p>""",
+        "research": """<p>Short against long is the one contrast taught here, because Step 1 starts from it. That choice, the three stones and the bar for moving on are ours. We have not reviewed the research for this part, and no study has tested it.</p>""",    # shown closed, under the guide
         "stones": [
             {"key": 'sounds',
              "tab": '1 Sounds in a word',

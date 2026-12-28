@@ -84,7 +84,7 @@ def path_args(key):
     """A lesson's path as lesson_path.strip takes it: the guide, the stones as tuples, the label and the page section
     shown under the Guide tab. The lesson's file holds them under "path", each stone a dict (27 December 2026)."""
     P = copy.deepcopy(_file(key)["path"])
-    return P["guide"], [tuple(s.get(k, "") for k in STONE_KEYS) for s in P["stones"]], P["label"], P["guide_tools"]
+    return P["guide"], [tuple(s.get(k, "") for k in STONE_KEYS) for s in P["stones"]], P["label"], P["guide_tools"], P.get("research", "")
 
 
 def spelling(n):

@@ -98,30 +98,44 @@ def block(R, X, cluster_words):
 
 
 
-def strip(guide, stones, label, guide_tools=""):
-    """A path over a page that is one tool (the alphabet board): a guide and stones, each a learner line and a script.
+def strip(guide, stones, label, guide_tools="", research=""):
+    """A path over a page that is one tool (the alphabet board): stones, each a learner line and a script, and a guide.
     stones: (key, tab, title, learner line, show, together, on their own, extra html, tools). The tools are sections of
     the page marked data-lp-tool="name"; a stone names the ones it uses, and only those show under it (27 December 2026,
     Dante: "shift the alphabet page into a series of stones so the vowel scale and the lmnop pileup are illustrated on
-    separate pages"). A stone that names none leaves every tool hidden. Without scripts the whole page shows."""
+    separate pages"). A stone that names none leaves every tool hidden. Without scripts the whole page shows.
+
+    The top of a stone is for the learner and what is under its tool is for the teacher (27 December 2026, Dante: "Can we
+    have the guide not as a stone but as details below with the board/details toggle? This will allow everything at the
+    top of each stone to be student facing and everything below to be teacher facing ... and then we can have a research
+    toggle below the guide"). So the tabs are the stones only. Under the tool, in Details and never in Board view, come
+    the stone's script, then the guide, then the research behind the guide, closed until it is opened, then the page
+    section named by guide_tools (the teacher's map). The script on the page moves that block under the tools."""
     for k, tab, title, line, *_ in stones:
         assert len(re.sub(r"<[^>]+>", "", line).split()) <= 12, line
     def panel(k, tab, title, line, show, together, alone, extra="", tools=""):
-        return (f'<section class="lp-panel" id="lp-{k}" role="tabpanel" aria-label="{tab}" data-tools="{tools}"><h3>{title}</h3><p class="lp-sent">{line}</p>{extra}'
-                f'<div class="lp-script t-only"><h4>Show</h4><p>{show}</p><h4>Together</h4><p>{together}</p><h4>On their own</h4><p>{alone}</p></div></section>')
-    tabs = '<button type="button" role="tab" aria-controls="lp-guide" aria-selected="true">Guide</button>' + "".join(
-        f'<button type="button" role="tab" aria-controls="lp-{st[0]}" aria-selected="false">{st[1]}</button>' for st in stones)
-    panels = f'<section class="lp-panel" id="lp-guide" role="tabpanel" aria-label="Guide" data-tools="{guide_tools}"><div class="lp-guide">{guide}</div></section>' + "".join(panel(*st) for st in stones)
+        return f'<section class="lp-panel" id="lp-{k}" role="tabpanel" aria-label="{tab}" data-tools="{tools}"><h3>{title}</h3><p class="lp-sent">{line}</p>{extra}</section>'
+    def script(k, tab, title, line, show, together, alone, extra="", tools=""):
+        return f'<div class="lp-script" data-for="lp-{k}"><h4>Show</h4><p>{show}</p><h4>Together</h4><p>{together}</p><h4>On their own</h4><p>{alone}</p></div>'
+    tabs = "".join(f'<button type="button" role="tab" aria-controls="lp-{st[0]}" aria-selected="{"true" if i == 0 else "false"}">{st[1]}</button>' for i, st in enumerate(stones))
+    more = f'<details class="lp-research"><summary>Research and reasons</summary><div class="lp-guide">{research}</div></details>' if research else ""
+    teach = (f'<section class="about lp-teach t-only" id="lp-guide" data-guide-tools="{guide_tools}" aria-label="For the teacher"><div class="wrap">'
+             f'<p class="lp-for">For the teacher: how to teach this stone</p>{"".join(script(*st) for st in stones)}'
+             f'<div class="lp-guide">{guide}</div>{more}</div></section>')
     return (f'<section class="about lp-sec" aria-label="{label}"><div class="wrap"><div class="lp lp-strip"><div class="lp-tabs" role="tablist" aria-label="{label}">{tabs}</div>'
-            f'<div class="lp-panels">{panels}</div>'
+            f'<div class="lp-panels">{"".join(panel(*st) for st in stones)}</div>'
             f'<div class="lp-nav"><button type="button" class="lp-prev">Back</button><button type="button" class="lp-next">Next</button>'
-            f'<span class="lp-count"></span></div></div></div></section>')     # the page adds lesson_path.JS after its tools
+            f'<span class="lp-count"></span></div></div></div></section>{teach}')     # the page adds lesson_path.JS after its tools
 
 
 JS = """<script>(function(){
   var root = document.querySelector('.lp'), whole = document.getElementById('lp-whole'); if (!root) return;
   var panels = [].slice.call(root.querySelectorAll('.lp-panel')), tabs = [].slice.call(root.querySelectorAll('.lp-tabs button'));
   var tools = [].slice.call(document.querySelectorAll('[data-lp-tool]'));
+  var teach = document.querySelector('.lp-teach'), scripts = teach ? [].slice.call(teach.querySelectorAll('.lp-script')) : [], gtools = teach ? (teach.getAttribute('data-guide-tools') || '').split(' ') : [];
+  var hasGuide = panels.length && panels[0].id === 'lp-guide';     // a family's path still has its guide as the first tab
+  if (teach && tools.length) { var last = tools[tools.length - 1]; last.parentNode.insertBefore(teach, last.nextSibling);      // the teacher's part goes under the tools,
+    tools.forEach(function (el) { if (gtools.indexOf(el.getAttribute('data-lp-tool')) >= 0) teach.parentNode.insertBefore(el, teach.nextSibling); }); }   // and the teacher's map under that
   var count = root.querySelector('.lp-count'), prev = root.querySelector('.lp-prev'), next = root.querySelector('.lp-next'), allb = root.querySelector('.lp-allbtn'), at = 0;
   root.classList.add('lp-js'); if (tools.length) document.documentElement.classList.add('lp-on');
   function open(on) { if (!whole) return; whole.hidden = !on; allb.setAttribute('aria-expanded', on ? 'true' : 'false'); allb.textContent = on ? 'Hide the whole family' : 'The whole family on one page'; }
@@ -129,11 +143,12 @@ JS = """<script>(function(){
     at = Math.max(0, Math.min(panels.length - 1, i));
     panels.forEach(function (p, k) { p.hidden = k !== at; });
     tabs.forEach(function (t, k) { t.setAttribute('aria-selected', k === at ? 'true' : 'false'); t.tabIndex = k === at ? 0 : -1; });
-    count.textContent = at ? 'Stone ' + at + ' of ' + (panels.length - 1) : '';
+    count.textContent = hasGuide ? (at ? 'Stone ' + at + ' of ' + (panels.length - 1) : '') : 'Stone ' + (at + 1) + ' of ' + panels.length;
+    scripts.forEach(function (s) { s.hidden = s.getAttribute('data-for') !== panels[at].id; });
     prev.disabled = at === 0; next.disabled = at === panels.length - 1;
     document.documentElement.setAttribute('data-lp-stone', panels[at].id.slice(3));
     if (tools.length) { var want = (panels[at].getAttribute('data-tools') || '').split(' ');
-      tools.forEach(function (el) { el.hidden = want.indexOf(el.getAttribute('data-lp-tool')) < 0; });
+      tools.forEach(function (el) { var n = el.getAttribute('data-lp-tool'); el.hidden = want.indexOf(n) < 0 && gtools.indexOf(n) < 0; });
       window.dispatchEvent(new Event('resize')); }
     if (!quiet && history.replaceState) history.replaceState(null, '', '#' + panels[at].id);
     if (!quiet) root.scrollIntoView({block: 'start'});
@@ -148,9 +163,11 @@ JS = """<script>(function(){
   function fromHash() {                    // a stone by its address; a word or a section in the whole family opens that part
     var h = location.hash, k = panels.findIndex(function (p) { return '#' + p.id === h; });
     if (k >= 0) { show(k, true); return true; }
+    if (h === '#lp-guide' && teach) { show(0, true); teach.scrollIntoView({block: 'start'}); return true; }
     var el = h.length > 1 && document.getElementById(decodeURIComponent(h.slice(1)));
     if (el && whole && whole.contains(el)) { open(true); el.scrollIntoView({block: 'start'}); }
     var tool = el && el.closest && el.closest('[data-lp-tool]');          // an address inside a tool opens the first stone that uses it
+    if (tool && gtools.indexOf(tool.getAttribute('data-lp-tool')) >= 0) { show(0, true); el.scrollIntoView({block: 'start'}); return true; }
     if (tool) { var name = tool.getAttribute('data-lp-tool'), j = panels.findIndex(function (p) { return (p.getAttribute('data-tools') || '').split(' ').indexOf(name) >= 0; });
       if (j >= 0) { show(j, true); return true; } }
     return false;
@@ -219,6 +236,15 @@ html[data-view="student"].lp-on [data-lp-tool] > .wrap > .lead.t-only { display:
    stones that carry the alphabet) */
 .lp-on:not([data-lp-stone="write"]) .gp-note { display: none; }
 .lp-on[data-lp-stone="name"] .gp, .lp-on[data-lp-stone="sound"] .gp { display: none; }   /* at every width: the paper is on the writing stone only */
+/* under the tool, for the teacher: the stone's script, the guide, and the research behind it (27 December 2026) */
+.lp-teach { padding-top: 0; }
+.lp-teach .lp-for { margin: 0 0 6px; font-size: 0.82rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--soft); }
+.lp-teach .lp-script { margin: 0 0 18px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.lp-teach .lp-script[hidden] { display: none; }
+.lp-teach .lp-guide h3 { margin: 0 0 8px; font-size: 1.15rem; }
+.lp-research { margin: 6px 0 0; max-width: 72ch; }
+.lp-research summary { cursor: pointer; padding: 8px 0; min-height: 40px; color: var(--ink); font-weight: 500; }
+.lp-research .lp-guide { padding: 4px 0 8px; }
 /* naming and sounding the letters need no graph paper, so the seven rows sit in two columns: four and three */
 @media (min-width: 761px) {
   .lp-on[data-lp-stone="name"] .gp, .lp-on[data-lp-stone="sound"] .gp { display: none; }
