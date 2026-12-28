@@ -100,12 +100,54 @@ def matrix(STEPS, MORE, md, slugs, chapters):
                 if rng[0] <= s["n"] <= rng[1]:
                     out.append(row(s["n"], f'steps/{s["n"]:02d}.html', md(s["title"]), _cells(s["n"], _contrast(s, MORE, md), slugs)))
     head = "".join(f'<th scope="col" class="{"t-only" if t else ""}">{c}</th>' for c, t in COLS)
+    # The same rows as a scope and sequence for the teacher (27 December 2026). Dante: the steps are a structure for the
+    # learner that the teacher guides, and he asked where the teacher's scope and sequence goes. Ruling: one matrix, a
+    # second view of it, so nothing is kept in step by hand. Every cell is read from the step's own data.
+    import ast
+    def plist(v, most=99):
+        if isinstance(v, str):
+            try: v = ast.literal_eval(v)
+            except Exception: v = [v] if v.strip() else []
+        v = list(v or [])
+        return ", ".join(f"<i>{html.escape(x)}</i>" for x in v[:most]) + (" and others" if len(v) > most else "")
+    def srow(key, href, name, cells):
+        return f'<tr><th scope="row"><a href="{href}"><b>{key}</b><span>{name}</span></a></th>' + "".join(f"<td>{c or '&nbsp;'}</td>" for c in cells) + "</tr>"
+    ABC_SS = {"A": ("the 26 letters, by name and by sound", "sound circle"), "B": ("a, e, i, o, u and y, short against long", "short, long"),
+              "C": ("the consonants in pairs: voiced or unvoiced, stop or flow", "sound circle")}
+    ss = []
+    for n, cname, what, rng in chapters:
+        ss.append(f'<tr class="lm-ch"><th colspan="6" scope="colgroup"><b>{cname}</b><span>{what}</span></th></tr>')
+        if rng is None:
+            for i, (k, href, name, con) in enumerate(ABC, 1):
+                ss.append(srow(f"0.{i}", href, name, [ABC_SS[k][0], md(con), ABC_SS[k][1], "", ""]))
+        else:
+            for s in STEPS:
+                if rng[0] <= s["n"] <= rng[1]:
+                    slug = SPELL.get(s["n"]) or f'step-{s["n"]:02d}'
+                    chk = f'<a href="lists/{slug}-check.html">Check</a>' if slug in slugs else ""
+                    ss.append(srow(s["n"], f'steps/{s["n"]:02d}.html', md(s["title"]), [plist(s.get("words"), 8), _contrast(s, MORE, md), md(s.get("marks") or ""), plist(s.get("parts")), chk]))
     return f"""<section class="lm-wrap" id="matrix" aria-labelledby="lm-h">
 <h2 id="lm-h">The lesson matrix</h2>
+<div class="lm-views t-only" role="group" aria-label="Two views of the lesson matrix"><button type="button" aria-pressed="true" data-lm="with">What goes with each lesson</button><button type="button" aria-pressed="false" data-lm="scope">Scope and sequence</button></div>
+<div id="lm-with">
 <p class="sub t-only">Each row is a lesson. Read across for what goes with it: a contrast, a word study, a spelling list, a family and a collection. A cell marked <i>to build</i> has nothing in it yet.</p>
 <div class="lm-scroll" tabindex="0" role="region" aria-label="The lesson matrix, scrolls sideways"><table class="lm">
 <thead><tr><th scope="col">Lesson</th>{head}</tr></thead>
 <tbody>{"".join(out)}</tbody></table></div>
+</div>
+<div id="scope" class="t-only">
+<p class="sub">The same lessons, read as a scope and sequence for the teacher: what each lesson teaches, in the order it is taught. The words are the ones the lesson is taught on, the contrast is the pair that shows what is new, the marks are those the lesson uses, and the parts are the prefixes and suffixes it meets. Each lesson assumes the ones above it. Every cell is read from the lesson&rsquo;s own page, so this table cannot drift from the lessons.</p>
+<div class="lm-scroll" tabindex="0" role="region" aria-label="Scope and sequence, scrolls sideways"><table class="lm lm-ss">
+<thead><tr><th scope="col">Lesson</th><th scope="col">Taught on</th><th scope="col">Contrast</th><th scope="col">Marks</th><th scope="col">Parts</th><th scope="col">Check</th></tr></thead>
+<tbody>{"".join(ss)}</tbody></table></div>
+</div>
+<script>(function(){{
+  var a = document.getElementById('lm-with'), b = document.getElementById('scope'), bs = [].slice.call(document.querySelectorAll('.lm-views button')); if (!a || !b) return;
+  function show(k) {{ a.hidden = k === 'scope'; b.hidden = k !== 'scope'; bs.forEach(function (x) {{ x.setAttribute('aria-pressed', x.getAttribute('data-lm') === k ? 'true' : 'false'); }}); }}
+  bs.forEach(function (x) {{ x.addEventListener('click', function () {{ var k = x.getAttribute('data-lm'); show(k); if (history.replaceState) history.replaceState(null, '', k === 'scope' ? '#scope' : '#matrix'); }}); }});
+  function fromHash() {{ show(location.hash === '#scope' ? 'scope' : 'with'); if (location.hash === '#scope') document.getElementById('matrix').scrollIntoView({{block: 'start'}}); }}
+  window.addEventListener('hashchange', fromHash); fromHash();
+}})();</script>
 </section>"""
 
 

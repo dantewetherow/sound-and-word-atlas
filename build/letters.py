@@ -53,7 +53,7 @@ def write(door_page, door_head):
           "Press Hide all. Sing the first line of the alphabet song slowly, and tap the dot at the start of that line on the board so that its letters turn over as you reach them.",
           "Sing the song line by line with the learners and show each line as you come to it. Then point to letters out of order and have the learners name them.",
           "Each learner names the letters of one line as you point. Keep a note of the letters that are missed.", "", "board"),
-         ("beat", "2 L, M, N, O, P", "L, M, N, O, P: a beat each", "L, M, N, O, P. One beat for each letter.",
+         ("beat", "2 L, M, N, O, P", "L, M, N, O, P", "Give each letter a beat of its own.",
           "Press Play both. The top row lights the letters as the song sings them, with L, M, N and O crowded into two beats. The bottom row gives every letter its own beat. Say the letters along with each row.",
           "Clap from H to P with the learners at one beat to a letter, and point to each letter on its beat.",
           "Each learner says L, M, N, O and P slowly while pointing to them, and then names the five out of order.", "", "lmnop"),

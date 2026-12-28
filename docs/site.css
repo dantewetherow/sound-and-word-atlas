@@ -2148,3 +2148,9 @@ html[data-view="student"] .lp-sent { font-size: 2.2rem; }
 @media (max-width: 760px) { .lp-script { grid-template-columns: 1fr; } .lp-script h4, .lp-script p { grid-row: auto; } .lp-script p { margin-bottom: 8px; } .lp-allbtn { margin-left: 0; } .lp-sent { font-size: 1.3rem; } }
 /* the graph paper's pen row wraps on a phone, so the alphabet page is no wider than the screen (24 December 2026) */
 @media (max-width: 760px) { .gp, .gp-tools, .gp-sheet { max-width: 100%; min-width: 0; } .gp-tools .seg { flex: 0 1 auto; max-width: 100%; flex-wrap: wrap; border-radius: 18px; } }
+
+/* The lesson matrix as a scope and sequence: a second view of the same rows (27 December 2026) */
+.lm-views { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--line); border-radius: 999px; margin: 0 0 10px; flex-wrap: wrap; }
+.lm-views button { font: inherit; font-size: 0.95rem; border: 0; border-radius: 999px; padding: 7px 14px; min-height: 38px; background: transparent; color: var(--soft); cursor: pointer; }
+.lm-views button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.lm-ss td { font-size: 0.92rem; }
