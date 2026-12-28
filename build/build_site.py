@@ -17,6 +17,7 @@ STANDALONE = "--standalone" in sys.argv[3:]
 import legomorphic_words as LW
 from known_codes import all_codes
 import site_codes as SC
+import deck_slide                                            # slides of the first presentation, lifted onto lesson pages (28 December 2026)
 import start_here                                            # Start here and the route bar (23 December 2026)
 import doors
 import lesson
@@ -427,6 +428,7 @@ for i, s in enumerate(STEPS):
 {''.join(notes)}
 </aside>
 </div>
+{deck_slide.for_step(n)}
 {pn}
 </main>
 {popwalk.DIALOG}

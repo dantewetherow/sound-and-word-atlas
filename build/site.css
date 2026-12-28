@@ -996,6 +996,26 @@ button.bt { font-family: inherit; padding: 0; cursor: pointer; }
 .ab-stone .ab-pen.top.run { animation: abTop 9.88s linear forwards; }
 .ab-stone .ab-pen.song.run { animation: abSong 9.12s linear forwards; }
 .ab-btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+/* slides lifted from the first presentation onto lesson pages (build/deck_slide.py, 28 December 2026) */
+.ds { --silent: #a89e8f; --object: var(--ink); --panel: var(--card); --serif: var(--display); --sans: var(--body); margin: 6px 0 12px; }
+.ds .cl-svg, .ds .modals-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ds .knotsvg { display: block; width: 100%; max-width: 920px; height: auto; overflow: visible; }
+.ds [data-s] { transition: opacity 0.5s ease; }
+.ds .off { opacity: 0; }
+.ds .cl-draw { stroke-dasharray: 1000; stroke-dashoffset: 0; transition: stroke-dashoffset 0.6s ease-in-out, opacity 0.15s ease; }
+.ds .cl-draw.off { stroke-dashoffset: 1000; }
+.ds .knotsvg [data-x] { transition: transform 0.95s cubic-bezier(.45,.05,.25,1), opacity 0.8s ease; }
+.ds .knotsvg.instant, .ds .knotsvg.instant * { transition: none !important; }
+.ds-cap, .ds .build-cap { margin: 8px 0 10px; font-size: 1.1rem; line-height: 1.45; max-width: 64ch; min-height: 3em; }
+.ds .build-cap i, .ds-cap i { font-family: var(--display); font-style: italic; }
+.ds .pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.ds .pill { font-family: var(--display); font-style: italic; font-size: 1.2rem; padding: 6px 16px; min-height: 44px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--card); color: var(--soft); cursor: pointer; }
+.ds .pill.on { color: var(--ink); border-color: var(--ink); }
+.ds .qs { display: grid; grid-template-columns: auto auto; justify-content: start; column-gap: 2.5rem; row-gap: 6px; margin: 14px 0; font-family: var(--display); font-size: clamp(1.15rem, 2.6vw, 1.7rem); line-height: 1.3; }
+.ds .qs i { color: var(--modal); }
+.ds-sec { margin: 28px 0 10px; padding-top: 18px; border-top: 1px solid var(--line); }
+.ds-sec h2 { font-family: var(--display); font-weight: 500; font-size: 1.4rem; margin: 0 0 8px; }
+@media (prefers-reduced-motion: reduce) { .ds [data-s], .ds .cl-draw, .ds .knotsvg [data-x] { transition: none; } }
 /* the drawing from the presentation's "Sound circles" slide, on the first stone of the vowels page (28 December 2026) */
 .sc-stone .sc-svg { display: block; width: 100%; max-width: 880px; height: auto; overflow: visible; }
 .sc-stone .sc-svg [data-s] { transition: opacity 0.5s ease; }

@@ -12,7 +12,7 @@
 <script>try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <script>(() => { const r = document.documentElement; let v = null; try { v = new URLSearchParams(location.search).get('view'); if (v === 'board') v = 'student'; if (v === 'details') v = 'teacher'; } catch (e) {} try { if (v === 'student' || v === 'teacher') localStorage.setItem('view', v); else v = localStorage.getItem('view'); } catch (e) {} if (v === 'student') r.dataset.view = 'student'; try { if (localStorage.getItem('bv') === 'off') r.dataset.bv = 'off'; if (localStorage.getItem('ov') === 'on') r.dataset.ov = 'on'; } catch (e) {} })();</script>
 <link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../site.css?v=18a89fce25">
+<link rel="stylesheet" href="../site.css?v=d3f0ede01a">
 </head>
 <body>
 <div class="head-hold"><header class="site"><div class="wrap"><div class="masthead"><a class="brand" href="../index.html"><span class="logo"><svg class="lifted" viewBox="33.0 59.6 104.8 100.5" width="56" height="54" aria-hidden="true"><g transform="translate(0 -7.0)"><line x1="40.1" y1="102.7" x2="72.4" y2="102.7" stroke="var(--ink)" stroke-width="4.93" stroke-linecap="round"/></g><g transform="translate(0 36.0)"><line x1="98.4" y1="30.7" x2="130.7" y2="30.7" stroke="var(--verb)" stroke-width="4.93" stroke-linecap="round"/></g><circle cx="56.3" cy="116.0" r="7.14" fill="var(--ink)"/><circle cx="114.6" cy="116.0" r="7.14" fill="var(--ink)"/><circle cx="114.6" cy="116.0" r="7.14" fill="var(--verb)"/><g transform="translate(0 14.5)"><path d="M50.1 132.8 Q85.4 144.4 120.8 132.8" fill="none" stroke="var(--modal)" stroke-width="4.59" stroke-linecap="round"/></g></svg></span><span class="name"><small>Legomorphic Notation</small><span class="nm">Sounds and Words, Assembled</span></span></a><div class="tools"><div class="search" data-up="../" role="search" hidden><label class="sr" for="q">Search the site</label><input id="q" type="search" placeholder="Search words, steps, marks" autocomplete="off" spellcheck="false" aria-describedby="q-count"><span class="sr" id="q-count" aria-live="polite"></span><div class="results" hidden></div></div><a class="smap" href="../sitemap.html">Site map</a><div class="view" role="group" aria-label="View" hidden><button type="button" data-v="teacher">Details</button><button type="button" data-v="student">Board</button></div><div class="theme" role="group" aria-label="Page colours" hidden><button type="button" data-pick="light">Bright</button><button type="button" data-pick="dark">Night</button></div><button type="button" class="ptr-btn" data-ptr aria-pressed="false" title="Pointer for the board (P)" hidden>Pointer</button><button class="menu" type="button" aria-expanded="false" aria-controls="doors" hidden>Menu</button></div></div><nav class="doors" id="doors" aria-label="Site"><details class="navg" name="navg" data-g="lessons" data-here><summary>Lessons</summary><div class="ng-panel"><a class="" href="../start.html" data-ni="start.html">Start here</a><a class="" href="../tools.html" data-ni="tools.html">Lesson matrix</a><a class="" href="../progressions.html" data-ni="progressions.html">Steps</a><a class="" href="../placement.html" data-ni="placement.html">Finding a starting step</a><a class="" href="../guide.html" data-ni="guide.html">The tools</a></div></details><details class="navg" name="navg" data-g="sounds"><summary>Sounds and letters</summary><div class="ng-panel"><a class="" href="../letters.html" data-ni="letters.html">The alphabet</a><a class="" href="../vowels.html" data-ni="vowels.html">Vowels</a><a class="" href="../contrasts.html" data-ni="contrasts.html">Consonant contrasts</a><a class="" href="../teams.html" data-ni="teams.html">Letter teams</a><a class="" href="../notations.html" data-ni="notations.html">The marks</a></div></details><details class="navg" name="navg" data-g="words"><summary>Words</summary><div class="ng-panel"><a class="" href="../walk.html" data-ni="walk.html">Word walk</a><a class="t-only" href="../lists/index.html" data-ni="lists/index.html">Spelling lists</a><a class="" href="../explorations.html" data-ni="explorations.html">Collections</a><a class="" href="../outliers.html" data-ni="outliers.html">Outliers</a></div></details><details class="navg" name="navg" data-g="parts"><summary>Parts</summary><div class="ng-panel"><a class="" href="../parts.html" data-ni="parts.html">Parts dictionary</a><a class="" href="../parts.html#flows" data-ni="parts.html#flows">Word flows</a><a class="" href="../derivations.html" data-ni="derivations.html">Word families</a><a class="" href="../trees.html" data-ni="trees.html">Word trees</a><a class="" href="../elements.html" data-ni="elements.html">The elements</a></div></details><details class="navg" name="navg" data-g="sentences"><summary>Sentences</summary><div class="ng-panel"><a class="" href="../constructions.html" data-ni="constructions.html">Constructions</a><a class="" href="../sentence-drill.html" data-ni="sentence-drill.html">Sentence drill</a><a class="" href="../beam.html" data-ni="beam.html">The beam</a><a class="" href="../contractions.html" data-ni="contractions.html">Squeezed into oblivion</a></div></details><details class="navg" name="navg" data-g="shows"><summary>Presentations</summary><div class="ng-panel"><a class="" href="../studies.html" data-ni="studies.html">Presentations</a><a class="t-only" href="../presentations.html" data-ni="presentations.html">Teacher presentations</a><a class="t-only" href="../tents.html" data-ni="tents.html">Morpheme cards</a><a class="t-only" href="../cards.html" data-ni="cards.html">Word cards</a></div></details><details class="navg" name="navg" data-g="drills"><summary>Drills</summary><div class="ng-panel"><a class="" href="../letter-drill.html" data-ni="letter-drill.html">Letter drill</a><a class="" href="../word-drill.html" data-ni="word-drill.html">Word drill</a><a class="" href="../spelling-drill.html" data-ni="spelling-drill.html">Spelling drill</a><a class="" href="../tracker.html" data-ni="tracker.html">Tracker</a></div></details><details class="navg t-only" name="navg" data-g="teachers"><summary>For teachers</summary><div class="ng-panel"><a class="t-only" href="../word-lists.html" data-ni="word-lists.html">Early Literacy Profile and Dolch</a><a class="t-only" href="../ufli.html" data-ni="ufli.html">UFLI Foundations</a><a class="t-only" href="../explanations.html" data-ni="explanations.html">Reasons and sources</a><a class="t-only" href="../system.html" data-ni="system.html">How it fits together</a></div></details></nav><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../progressions.html">Steps</a></li><li aria-current="page">Step 14</li></ol></nav></div></header></div><nav class="chap" aria-label="Where this page sits"><div class="wrap"><a class="cb" href="../steps/13.html">&larr; Step 13</a><a class="cc" href="../tools.html#ch-5">Chapter: Morphemes</a><a class="cn" href="../steps/15.html">Step 15 &rarr;</a></div></nav>
@@ -35,6 +35,100 @@
 <div class="note"><h2>New marks</h2><p>block box and blocked vault, where two consonants stop a reach, doubled or already there (<em>spelling</em>, <em>getting, helped</em>)</p></div><div class="note"><h2>Kernel words</h2><p><em>getting</em></p></div><div class="note"><h2>Carney (1994)</h2><p>Doubling marks a short vowel, p. 114; <em>ck</em>, <em>tch</em> and <em>dge</em> as the doubled spellings (rule #D3), p. 121; <em>tch</em> as the doubled <em>ch</em>, p. 226</p></div><div class="note"><h2>Spelling list</h2><p><a href="../lists/step-14.html">Step 14: The box blocks the vault</a></p></div>
 </aside>
 </div>
+<section class="ds-sec" aria-labelledby="ds-knot-h"><h2 id="ds-knot-h">Watch the <i>o</i>: no, not, note, knot, knotted, knotting</h2><div class="ds"><svg id="knotSvg" class="knotsvg" viewBox="0 0 920 370" role="img" aria-labelledby="knotCap"></svg><p class="build-cap" id="knotCap" aria-live="polite"></p><div class="pills" role="group" aria-label="Choose a word">
+          <button class="pill" data-step="0" aria-pressed="false">no</button>
+          <button class="pill" data-step="1" aria-pressed="false">not</button>
+          <button class="pill" data-step="2" aria-pressed="false">note</button>
+          <button class="pill" data-step="3" aria-pressed="false">knot</button>
+          <button class="pill" data-step="4" aria-pressed="false">knotted</button>
+          <button class="pill" data-step="5" aria-pressed="false">knotting</button>
+        </div><p class="sub t-only">Tap a word. This drawing is from our presentation <a href="../sessions/sounds-symbols-and-sentences.html">Sounds, Symbols and Sentences</a>.</p></div><script>(function(){ var knotBuilder = null;
+  (function(){
+    var svg = document.getElementById("knotSvg");
+    if (!svg) return;
+    var cap = document.getElementById("knotCap");
+    var pills = Array.prototype.slice.call(document.querySelectorAll(".pill[data-step]"));
+    var F = 140, B = 230, S = 98, X0 = 60, G = 48;
+    function X(i){ return X0 + S*i + (i >= 5 ? G : 0); }
+    function M(a,b){ return (X(a)+X(b))/2; }
+    var SEAM = (X(4)+X(5))/2;
+    var yMac = B - 0.91*F, yCupEnd = B - 0.975*F, yCupCtl = B - 0.775*F;
+    var yBar = B + 0.30*F, yDot = B + 0.56*F, ySw = B + 0.85*F;   /* the swoop came down from 0.73 F on 7 November 2026 */
+    var CAPS = [
+      '<i>No</i> has two letters and two sounds. Nothing closes the syllable, so the <i>o</i> spells its name.',
+      'Add a <i>t</i>. The syllable closes, and the <i>o</i> goes short.',
+      'Add an <i>e</i> you can\u2019t hear. It reaches back over one consonant, and the <i>o</i> spells its name again.',
+      'Add a <i>k</i> you can\u2019t hear. <i>Not</i> and <i>knot</i> sound exactly alike: <i>kn</i> is one sound, spelled with two letters.',
+      'Add <i>-ed</i>. One <i>t</i> would let the <i>e</i> vault back and lengthen the <i>o</i>, as in <i>noted</i>. A second <i>t</i> blocks the vault: it starts, then ends in a red X over the box, so the <i>o</i> stays short.',
+      'Same move with <i>-ing</i>: the vault ends in the red X again, and the box holds the <i>o</i> short. And <i>ng</i> is one sound, too.'
+    ];
+    var h = [];
+    h.push('<defs><marker id="vaultHead" viewBox="0 0 10 10" refX="6.5" refY="5" markerWidth="5" markerHeight="5" orient="auto">'
+      + '<path d="M1.5 1.5 L7 5 L1.5 8.5" fill="none" stroke="var(--modal)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>');
+    /* block box and seam sit behind the letters */
+    h.push('<rect class="ly7" data-s="45" x="'+(X(3)-42)+'" y="'+(B-0.75*F)+'" width="'+(X(4)-X(3)+84)+'" height="'+(0.87*F)+'" rx="16" fill="none" stroke="var(--modal)" stroke-width="5"/>');
+    h.push('<line class="ly9" data-s="45" x1="'+SEAM+'" y1="'+(B-0.95*F)+'" x2="'+SEAM+'" y2="'+(B+0.46*F)+'" stroke="var(--modal)" stroke-width="4" stroke-dasharray="8 8"/>');
+    /* cone of silence around the silent e of note */
+    h.push('<circle class="ly8" data-s="2" cx="'+X(4)+'" cy="'+(B-0.26*F)+'" r="'+(0.37*F)+'" fill="none" stroke="var(--silent)" stroke-width="5" stroke-dasharray="4 9"/>');
+    /* letters */
+    h.push('<g font-family="Lexend, system-ui, sans-serif" font-size="'+F+'" font-weight="400" text-anchor="middle">');
+    [["k",0,"ink","345"],["n",1,"ink","012345"],["o",2,"verb","012345"],["t",3,"ink","12345"],
+     ["e",4,"verb","2"],["t",4,"ink","45"],["e",5,"verb","4"],["i",5,"verb","5"],
+     ["d",6,"ink","4"],["n",6,"ink","5"],["g",7,"ink","5"]].forEach(function(L){
+      h.push('<text class="ly5" data-s="'+L[3]+'" x="'+X(L[1])+'" y="'+B+'" fill="var(--'+L[2]+')">'+L[0]+'</text>');
+    });
+    h.push('</g>');
+    /* bond bars: kn, ng, and the tt of knotted and knotting, which keeps its bar when the box comes */
+    h.push('<line class="ly4" data-s="345" x1="'+(X(0)-36)+'" y1="'+yBar+'" x2="'+(X(1)+36)+'" y2="'+yBar+'" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/>');
+    h.push('<line class="ly4" data-s="5" x1="'+(X(6)-36)+'" y1="'+yBar+'" x2="'+(X(7)+36)+'" y2="'+yBar+'" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/>');
+    h.push('<line class="ly4" data-s="45" x1="'+(X(3)-36)+'" y1="'+yBar+'" x2="'+(X(4)+36)+'" y2="'+yBar+'" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/>');
+    /* long marks and short marks */
+    function shortMark(x, s){ return '<path class="ly6" data-s="'+s+'" d="M'+(x-36)+' '+yCupEnd+' Q'+x+' '+yCupCtl+' '+(x+36)+' '+yCupEnd+'" fill="none" stroke="var(--verb)" stroke-width="7" stroke-linecap="round"/>'; }
+    h.push('<line class="ly6" data-s="02" x1="'+(X(2)-39)+'" y1="'+yMac+'" x2="'+(X(2)+39)+'" y2="'+yMac+'" stroke="var(--verb)" stroke-width="7" stroke-linecap="round"/>');
+    h.push(shortMark(X(2), "1345"));
+    h.push(shortMark(X(5), "45"));
+    /* vowel vault: the silent e of note reaching back over t to the o */
+    h.push('<path class="ly8" data-s="2" d="M'+(X(4)+8)+' '+(B-0.58*F)+' C'+(X(4)-6)+' '+(B-1.32*F)+' '+(X(2)+62)+' '+(B-1.31*F)+' '+(X(2)+6)+' '+(B-1.14*F)+'" fill="none" stroke="var(--modal)" stroke-width="6" stroke-linecap="round" marker-end="url(#vaultHead)"/>');
+    /* a vault the block box stops: a half-arc from the suffix vowel that ends in a red X over the box */
+    var bxC = M(3,4), yXk = B - 1.06*F;
+    h.push('<path class="ly8" data-s="45" d="M'+(X(5)+4)+' '+(B-1.1*F)+' Q'+((X(5)+bxC)/2+16)+' '+(B-1.62*F)+' '+(bxC+10)+' '+(yXk+1)+'" fill="none" stroke="var(--modal)" stroke-width="6" stroke-linecap="round"/>');
+    h.push('<path class="ly8" data-s="45" d="M'+(bxC-11)+' '+(yXk-11)+' L'+(bxC+11)+' '+(yXk+11)+' M'+(bxC+11)+' '+(yXk-11)+' L'+(bxC-11)+' '+(yXk+11)+'" fill="none" stroke="var(--verb)" stroke-width="7" stroke-linecap="round"/>');
+    /* sound circles: some slide to sit under a team when one arrives */
+    function dot(xs, fill, s){ return fill === "ink" ? dot1(xs, "ink", s, "ly1") : dot1(xs, "ink", s, "ly1") + dot1(xs, fill, s, "ly2"); }
+    function dot1(xs, fill, s, cls){ return '<circle class="'+cls+'" data-s="'+s+'" data-x="'+xs.join(",")+'" data-y="'+yDot+'" cx="0" cy="0" r="10" fill="var(--'+fill+')" style="transform:translate('+xs[0]+'px,'+yDot+'px)"/>'; }
+    h.push(dot([X(1),X(1),X(1),M(0,1),M(0,1),M(0,1)], "ink", "012345"));
+    h.push(dot([X(2),X(2),X(2),X(2),X(2),X(2)], "verb", "012345"));
+    h.push(dot([X(3),X(3),X(3),X(3),M(3,4),M(3,4)], "ink", "12345"));
+    h.push(dot([X(5),X(5),X(5),X(5),X(5),X(5)], "verb", "45"));
+    h.push(dot([X(6),X(6),X(6),X(6),X(6),M(6,7)], "ink", "45"));
+    /* syllable swoops, first dot to last dot of each syllable */
+    function swoop(a, b, s){ var x0 = a-15, x1 = b+15; return '<path class="ly3" data-s="'+s+'" d="M'+x0+' '+ySw+' Q'+((x0+x1)/2)+' '+(ySw+28)+' '+x1+' '+ySw+'" fill="none" stroke="var(--modal)" stroke-width="6.5" stroke-linecap="round"/>'; }
+    h.push(swoop(X(1), X(2), "0"));
+    h.push(swoop(X(1), X(3), "12"));
+    h.push(swoop(M(0,1), X(3), "3"));
+    h.push(swoop(M(0,1), M(3,4), "45"));
+    h.push(swoop(X(5), X(6), "4"));
+    h.push(swoop(X(5), M(6,7), "5"));
+    svg.innerHTML = h.join("");
+
+    function set(n, instant){
+      if (instant) svg.classList.add("instant");
+      svg.querySelectorAll("[data-s]").forEach(function(e){ e.classList.toggle("off", e.getAttribute("data-s").indexOf(String(n)) < 0); });
+      svg.querySelectorAll("[data-x]").forEach(function(e){
+        var xs = e.getAttribute("data-x").split(",");
+        e.style.transform = "translate(" + xs[n] + "px," + e.getAttribute("data-y") + "px)";
+      });
+      cap.innerHTML = CAPS[n];
+      pills.forEach(function(p, i){ var on = i === n; p.classList.toggle("on", on); p.setAttribute("aria-pressed", on ? "true" : "false"); });
+      knotBuilder.step = n;
+      if (instant){ void svg.getBoundingClientRect(); svg.classList.remove("instant"); }
+    }
+    knotBuilder = { step: 0, max: CAPS.length - 1, set: set };
+    pills.forEach(function(p){ p.addEventListener("click", function(e){ e.stopPropagation(); if (window.__revealAllLayers) window.__revealAllLayers(svg.closest(".slide")); set(parseInt(p.getAttribute("data-step"), 10)); }); });
+    set(0, true);
+  })();
+
+   })();</script></section>
 <nav class="pn" aria-label="Steps"><a class="prev" href="13.html"><span>Step 13</span><b class="t-only">A suffix joins at the seam</b></a><a class="next" href="15.html"><span>Step 15</span><b class="t-only">The <em>e</em> drops, its jobs move</b></a></nav>
 </main>
 <dialog class="pwalk" aria-label="Word walk">

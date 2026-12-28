@@ -213,7 +213,7 @@ def write(door_page, X):
     # in the banana slide for a vowels and consonants contrast as a stone in the right place"). It is read out of the deck's
     # own file, so there is one copy. The slide's clicks become presses of a Next button; its fifth caption, on where sound
     # circles come from, is for the teacher and sits under Research and reasons.
-    import pathlib, re
+    import pathlib, re, deck_slide
     deck = (pathlib.Path(__file__).resolve().parent / "sessions" / "sounds-symbols-and-sentences.html").read_text(encoding="utf-8")
     sc = deck[deck.index('<svg class="sc-svg"'):]; sc = sc[:sc.index("</svg>") + 6]
     slide = deck[deck.index('<svg class="sc-svg"'):]; slide = slide[:slide.index("</section>")]        # this slide's captions only
@@ -236,6 +236,10 @@ def write(door_page, X):
 <h2 class="t-only">A circle for each sound</h2>
 {circles}
 <p class="sub t-only">Each circle under a letter stands for one sound. <i>It</i>, <i>at</i> and <i>on</i> have two sounds each and <i>cat</i> has three.</p>
+</div></section>
+<section class="about" data-lp-tool="line"><div class="wrap">
+<h2 class="t-only">A circle for each sound in a line of print</h2>
+{deck_slide.line()}
 </div></section>
 <section class="about" data-lp-tool="pairs"><div class="wrap">
 <p class="lead t-only">Six letters spell the vowel sounds: <i>a, e, i, o, u</i> and typically <i>y</i>. Each has a short sound, and a long one where it spells its name. Short against long is the first contrast, and the steps keep returning to it.</p>
@@ -273,7 +277,7 @@ def write(door_page, X):
     sc.querySelector('.sc-next').disabled = at === order.length - 1; }};
   sc.querySelector('.sc-next').addEventListener('click', () => {{ if (at < order.length - 1) {{ at++; draw(); }} }});
   sc.querySelector('.sc-again').addEventListener('click', () => {{ at = 0; draw(true); }});
-  draw(true); }})();</script>""" + lesson_path.JS)
+  draw(true); }})();</script>""" + deck_slide.STEP_JS + lesson_path.JS)
 
     # ---- C: the consonant contrasts
     prow = "".join(f'<tr><td><b class="cl">{a}</b>{fig(wa, "", 50)}</td><td><b class="cl">{b}</b>{fig(wb, "", 50)}</td>'
