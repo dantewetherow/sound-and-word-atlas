@@ -2,5 +2,15 @@
 
 What goes with this lesson, in one place (see build/lesson.py and REDESIGN.md, Phase 1)."""
 LESSON = {
+    "title": '-y, -ly and y turns to i',
+    "band": 'Families',
+    "words_md": '*sadly, slowly, happily, happier, tried, carries*; contrast *try/tried, play/played*',
+    "marks": 'none: the seam',
+    "kernel_md": 'none',
+    "carney": '*-y* and *-ies* (*berry*, *berries*), p. 70; *carry*, *carried*, *carries*, p. 135; *i* before some endings (*happiness*), p. 136',
+    "parts": ['-y', '-ly'],
+    "parts_why": 'The suffixes of this step.',
+    "words": ['sadly', 'slowly', 'happily', 'happier', 'tried', 'carries'],
+    "contrast_md": '*try/tried, play/played*',
     "families": [('sker', 'share, sharp, short'), ('hap', 'hap')],
 }

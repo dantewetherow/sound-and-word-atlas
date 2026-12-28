@@ -19,9 +19,11 @@ from known_codes import all_codes
 import site_codes as SC
 import start_here                                            # Start here and the route bar (23 December 2026)
 import doors
+import lesson
 GYM_STEPS = json.loads((pathlib.Path(__file__).resolve().parent / "data" / "gym.json").read_text(encoding="utf-8"))["STEPS"]   # the steps with a gym
 
 route = json.load(open(sys.argv[1], encoding="utf-8"))
+route["steps"] = lesson.steps()           # the steps live in lessons/, one file each
 OUT = pathlib.Path(sys.argv[2]); (OUT / "steps").mkdir(parents=True, exist_ok=True)
 codes, _ = all_codes()
 for w, c in SC.SITE_CODES.items(): codes.setdefault(w, c)

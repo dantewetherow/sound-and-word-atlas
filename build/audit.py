@@ -15,6 +15,7 @@ Flags
 Usage: python3 build/audit.py docs            writes docs/audit.json and prints the pages with the most flags
        python3 build/audit.py docs roots/      only pages under roots/"""
 import json, re, sys, pathlib
+import lesson
 from bs4 import BeautifulSoup
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from style_check import sentences
@@ -34,8 +35,7 @@ RHET = [
     (r"(\broads? into\b|\b(its|their|English&rsquo;s|English’s|English's|Germanic|Greek|Latin|French|own) (\w+ )?road\b|\btime-lapse\b|\bsnapshot\b|\bjump-off\b|\bdoors? (to|into)\b)",
      "a coined name: use the plain term (way into English, history, link)"),
 ]
-STEP_TITLES = sorted((s["title"] for s in json.loads((pathlib.Path(__file__).resolve().parent / "data" / "route.json").read_text(encoding="utf-8"))["steps"]
-                      if "title" in s), key=len, reverse=True) if (pathlib.Path(__file__).resolve().parent / "data" / "route.json").exists() else []
+STEP_TITLES = sorted((s["title"] for s in lesson.steps() if "title" in s), key=len, reverse=True)
 # Dante's own pun, asked back on 1 December 2026 so the misspelling catches the eye: it stays.
 HEAD_OK = re.compile(r"^what(&rsquo;|’|')?s that ablaut\?$", re.I)
 SLOGAN_HEAD = re.compile(r"(\?$|^(the|a|an) \w+ (does|did) it|again$|^what(&rsquo;|’|')?s that|^take the .* away|^where the rule stops)", re.I)

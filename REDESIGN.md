@@ -89,7 +89,9 @@ How it is done (settled 27 December, when the work began):
 
 Done on 27 December by the lead: the reader; the lesson files; the studies, families, tools, notes and list names moved out of `build/path.py`; the lesson matrix and the row on each step page reading from the record.
 
-Still to move, one brief each: the step's own fields from `route.json` (brief 01); `more_words.json`; the UFLI lesson numbers; the spelling lists; the checks; the stones of Step 0.
+Done on 28 December by a helper (brief 01): the step's own fields (title, band, words, contrast, marks, kernel, parts, page in Carney, and the move and research on some steps) moved out of `route.json`; readers get the list from `lesson.steps()`. `route.json` keeps the introduction, the bands and the notes.
+
+Still to move, one brief each: `more_words.json`; the UFLI lesson numbers; the spelling lists; the checks; the stones of Step 0.
 
 Done when a lesson's file holds everything about the lesson and the build writes the same `docs/` as before. Dante reads a half page on what a record holds. This phase needs none of his rulings and runs alongside Phase 0.
 

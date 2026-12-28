@@ -4,13 +4,16 @@ A step's list holds the step's words, or its pattern's commonest words where the
 step's contrast; a column to build the words (from sounds, or from a sum where the step has parts); sentences to
 complete; and a check of words that aren't on the list, the last of them where the step's idea stops. A family's list
 takes its word sums from the family itself (roots.py), so they can't drift apart. The Carney references come from the
-step (route.json), the family's sources from the family.
+step (its file in lessons/), the family's sources from the family.
 
 Steps 1, 15 and 35 already had lists (open-or-closed, the-e-drops, this-that-then), and the hap family had one: those
 stay in lists.py and are counted in. Sentences are short and use words learners already say."""
 import html, json, pathlib, re
 
+import lesson
+
 ROUTE = json.loads((pathlib.Path(__file__).parent / "data" / "route.json").read_text())
+ROUTE["steps"] = lesson.steps()
 STEPS = {s["n"]: s for s in ROUTE["steps"]}
 HAVE = {1: "open-or-closed", 15: "the-e-drops", 35: "this-that-then"}      # steps whose list is a model in lists.py
 

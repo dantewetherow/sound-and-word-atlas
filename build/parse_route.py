@@ -1,6 +1,7 @@
 """Parse the manual's route section (converted text) into route.json: bands, steps, words, marks, kernel, Carney, and
 the move and its research for the steps that teach one (the manual's "Moves and research", added 10 November 2026),
-and the affixes and roots placed at each step (its "Parts on the steps", added the same day)."""
+and the affixes and roots placed at each step (its "Parts on the steps", added the same day).
+Not run now: the steps live in build/lessons/, one file each, and route.json holds no list of steps (27 December)."""
 import re, json, sys
 src, out = sys.argv[1], sys.argv[2]
 t = open(src, encoding="utf-8").read()

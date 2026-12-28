@@ -2,4 +2,14 @@
 
 What goes with this lesson, in one place (see build/lesson.py and REDESIGN.md, Phase 1)."""
 LESSON = {
+    "title": 'Open vowels spell their names',
+    "band": 'Sounds and syllables',
+    "words_md": '*he, me, we, be, my, by, so, no, go*; contrast *go/do, so/to*',
+    "marks": 'none',
+    "kernel_md": '*be, go, do*',
+    "carney": 'Long vowels can end an open syllable, p. 134; *be* beside *bee*, p. 133; long e, p. 155; long i, p. 151; long o, p. 171',
+    "parts": ['re-', 'de-', 'be-', 'e-'],
+    "parts_why": 'Open, so the vowel spells its name, as *he* and *me*.',
+    "words": ['he', 'me', 'we', 'be', 'my', 'by', 'so', 'no', 'go'],
+    "contrast_md": '*go/do, so/to*',
 }

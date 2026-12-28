@@ -10,8 +10,9 @@ before. A field that a lesson's file holds is read from the file. What has moved
 
   in the lesson's file      the pages that hang from the row: studies, families, tools, notes; the name of its spelling
                             list where the list has a name of its own; for the parts of Step 0, the title, page,
-                            contrast and scope line (all of these were tables in path.py until 27 December 2026)
-  data/route.json           the step's title, words, contrast, marks, parts and its page in Carney
+                            contrast and scope line (all of these were tables in path.py until 27 December 2026); the step's title,
+                            band, words, contrast, marks, kernel, parts and its page in Carney, and on some steps the move
+                            and its research (these were the list of steps in data/route.json until 27 December 2026)
   data/more_words.json      more words and contrast pairs for the step
   path.py                   COLLECTIONS: a collection names the step it hangs from, and stays with the collections
   step_lists.py, lists.py   the step's spelling list
@@ -23,10 +24,12 @@ A key is "0.1", "0.2" or "0.3" for the parts of Step 0, and the step's number (a
 
 Run this file to print one line for each lesson and what it still lacks:  python3 build/lesson.py
 """
-import ast, functools, importlib.util, json, pathlib
+import ast, copy, functools, importlib.util, json, pathlib
 
 HERE = pathlib.Path(__file__).resolve().parent
 PARTS0 = ["0.1", "0.2", "0.3"]                         # Step 0, in three parts
+STEP_FIELDS = {"title", "band", "words_md", "marks", "kernel_md", "carney", "parts", "parts_why", "words",
+               "contrast_md", "move", "research"}      # a step's own fields, once the list of steps in route.json
 
 
 @functools.lru_cache(maxsize=None)
@@ -38,12 +41,19 @@ def _file(key):
     return m.LESSON
 
 
+def steps():
+    """The list of steps in the shape data/route.json had: one dict for each of steps 1 to 47, with "n" first. A new
+    copy each time, so a reader that changes its list changes nobody else's."""
+    nums = sorted(int(f.stem[1:]) for f in (HERE / "lessons").glob("s[0-9][0-9].py"))
+    return [{"n": n, **{k: copy.deepcopy(v) for k, v in _file(n).items() if k in STEP_FIELDS}} for n in nums]
+
+
 def _json(name):
     return json.loads((HERE / "data" / name).read_text(encoding="utf-8"))
 
 
 def _list(v):
-    """route.json writes some lists as a string that looks like one."""
+    """A list may be written as a string that looks like one."""
     if isinstance(v, str):
         try: v = ast.literal_eval(v)
         except Exception: v = [v] if v.strip() else []
@@ -53,13 +63,13 @@ def _list(v):
 @functools.lru_cache(maxsize=None)
 def _src():
     import path, doors, lists
-    return {"route": _json("route.json"), "more": _json("more_words.json"), "ufli": _json("ufli_crosswalk.json")["map"],
+    return {"more": _json("more_words.json"), "ufli": _json("ufli_crosswalk.json")["map"],
             "path": path, "doors": doors, "slugs": {L["slug"] for L in lists.LISTS}, "checks": set(lists.CHECKS)}
 
 
 def keys():
     """Every lesson's key, in teaching order."""
-    return PARTS0 + [s["n"] for s in _src()["route"]["steps"]]
+    return PARTS0 + [s["n"] for s in steps()]
 
 
 @functools.lru_cache(maxsize=None)
@@ -70,7 +80,7 @@ def record(key):
         r = {"key": key, "n": None, "part": int(key[-1]), "title_md": F["title"], "href": F["href"], "chapter": 1,
              "contrast_md": F["contrast_md"], "scope": F["scope"]}
     else:
-        step = next(s for s in S["route"]["steps"] if s["n"] == key); n = key
+        step = F; n = key
         r = {"key": key, "n": key, "part": None, "title_md": step["title"], "href": f"steps/{key:02d}.html",
              "chapter": doors.chapter_of(key), "contrast_md": (step.get("contrast_md") or "").strip()}
     more = S["more"].get(str(n)) or {}

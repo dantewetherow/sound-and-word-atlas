@@ -14,6 +14,8 @@ that the sentence was understood, and the page says so. Ratings are kept in this
 nothing leaves the browser."""
 import html, json, pathlib, re
 
+import lesson
+
 HERE = pathlib.Path(__file__).resolve().parent
 SRC = "https://www.ai.uga.edu/sites/default/files/inline-files/caspr/2006-01-Covington.pdf"
 
@@ -278,7 +280,7 @@ def ladder_words():
     ds = json.loads((HERE / "data" / "drill_sentences.json").read_text(encoding="utf-8"))
     free = set(HELPERS) | LADDER_HELPERS | {w.lower() for w in ds["helpers"]}
     V = {}
-    for st in json.loads((HERE / "data" / "route.json").read_text(encoding="utf-8"))["steps"]:
+    for st in lesson.steps():
         ws = list(st.get("words", []))
         for v in (mw.get(str(st["n"])) or {}).values():
             if isinstance(v, list):
@@ -318,7 +320,7 @@ def check(X):
     mw = json.loads((HERE / "data" / "more_words.json").read_text(encoding="utf-8"))
     ds = json.loads((HERE / "data" / "drill_sentences.json").read_text(encoding="utf-8"))
     known = set(HELPERS) | {w.lower() for w in ds["helpers"]}
-    for st in json.loads((HERE / "data" / "route.json").read_text(encoding="utf-8"))["steps"]:
+    for st in lesson.steps():
         if st["n"] > 14: continue
         ws = list(st.get("words", []))
         for v in (mw.get(str(st["n"])) or {}).values():
