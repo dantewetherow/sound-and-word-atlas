@@ -984,9 +984,10 @@ header.site.pinned details.allpages .ap-panel { max-height: calc(100dvh - 150px)
 .bt { flex: var(--w) 0 0; min-width: 0; height: 48px; display: flex; align-items: center; justify-content: center; border: 1.5px solid var(--line); border-radius: 8px;
   background: var(--card); font-size: 1.4rem; transition: background 0.15s, color 0.15s; }
 .bt[style*="--w:0.5"] { font-size: 1.05rem; }
+button.bt { font-family: inherit; padding: 0; cursor: pointer; }
 .bt.hit { background: var(--modal); color: var(--paper); border-color: var(--modal); }
 .sc-stairs { display: flex; align-items: flex-end; gap: 8px; height: 260px; margin-top: 10px; }
-.sc { position: relative; flex: 1 1 0; min-width: 0; height: calc(70px + var(--s) * 32px); border: 1.5px solid var(--line); border-radius: 10px 10px 4px 4px; background: var(--card);
+.sc { position: relative; flex: 1 1 0; min-width: 0; height: calc(96px + var(--s) * 32px); border: 1.5px solid var(--line); border-radius: 10px 10px 4px 4px; background: var(--card);
   color: var(--verb); font: inherit; font-size: 2rem; cursor: pointer; display: flex; align-items: flex-start; justify-content: center; padding-top: 22px; }
 .sc > span:last-child { visibility: hidden; }
 .sc.on > span:last-child { visibility: visible; }
@@ -994,6 +995,7 @@ header.site.pinned details.allpages .ap-panel { max-height: calc(100dvh - 150px)
 .sc-y { color: var(--ink); }
 .sc-m { position: absolute; top: 12px; left: 50%; width: 18px; transform: translateX(-50%); border-top: 2.5px solid var(--verb); visibility: hidden; }
 .sc.on .sc-m { visibility: visible; }
+.sc-note { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font-size: 1rem; font-style: italic; font-weight: 400; color: var(--soft); }
 /* Graph paper beside the alphabet (19 November 2026): a pad to show letter formation on, with a finger, a pen or the mouse. */
 .lt-stage { display: grid; gap: 22px; align-items: start; }
 @media (min-width: 940px) {

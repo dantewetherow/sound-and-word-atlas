@@ -35,11 +35,17 @@ def write(door_page, door_head):
             tiles.append('<span class="lt-and" aria-hidden="true">and</span>' if ch == "&" else _tile(ch))
         rows.append(f'<div class="lt-row" data-row="{n}"><button type="button" class="lt-beat" aria-label="Show or hide this unit">'
                     f'<span aria-hidden="true">&#9679;</span></button>{"".join(tiles)}</div>')
-    crowd = "".join(f'<span class="bt" style="--w:{w}" data-t="{t}">{c}</span>'
+    # each letter sounds the note the song gives it (27 December 2026, Dante: "can we also put a sound for each letter that
+    # can be played automatically in full or one press at a time?"): F F E E for H I J K, D for L M N O, C for P
+    TUNE = {"H": 349.23, "I": 349.23, "J": 329.63, "K": 329.63, "L": 293.66, "M": 293.66, "N": 293.66, "O": 293.66, "P": 261.63}
+    crowd = "".join(f'<button type="button" class="bt" style="--w:{w}" data-t="{t}" data-f="{TUNE[c]}" data-d="{w}" aria-label="{c}: play its note">{c}</button>'
                     for c, w, t in [("H", 1, 0), ("I", 1, 1), ("J", 1, 2), ("K", 1, 3), ("L", .5, 4), ("M", .5, 4.5), ("N", .5, 5), ("O", .5, 5.5), ("P", 2, 6)])
-    even = "".join(f'<span class="bt" style="--w:1" data-t="{t}">{c}</span>' for t, c in enumerate("HIJKLMNOP"))
-    scale = "".join(f'<button type="button" class="sc" style="--s:{k}" aria-label="{c}, hidden. Tap to show."><span class="sc-m" aria-hidden="true"></span><span>{c}</span></button>'
-                    for k, c in enumerate("AEIOU")) + '<button type="button" class="sc sc-y" style="--s:5" aria-label="and typically Y, hidden. Tap to show."><span class="sc-m" aria-hidden="true"></span><span><small>and typically</small> Y</span></button>'
+    even = "".join(f'<button type="button" class="bt" style="--w:1" data-t="{t}" data-f="{TUNE[c]}" data-d="1" aria-label="{c}: play its note">{c}</button>' for t, c in enumerate("HIJKLMNOP"))
+    # the note of the scale under each vowel (27 December 2026, Dante: "can we put a scale note above or below each vowel?";
+    # he chose the sung names do, re, mi over note letters, two of which, A and E, are vowels on the scale)
+    NOTES = ["do", "re", "mi", "fa", "so", "la"]
+    scale = "".join(f'<button type="button" class="sc" style="--s:{k}" aria-label="{c}, sung on {NOTES[k]}, hidden. Tap to show."><span class="sc-m" aria-hidden="true"></span><span class="sc-note" aria-hidden="true">{NOTES[k]}</span><span>{c}</span></button>'
+                    for k, c in enumerate("AEIOU")) + f'<button type="button" class="sc sc-y" style="--s:5" aria-label="and typically Y, sung on {NOTES[5]}, hidden. Tap to show."><span class="sc-m" aria-hidden="true"></span><span class="sc-note" aria-hidden="true">{NOTES[5]}</span><span><small>and typically</small> Y</span></button>'
     # The lesson path over the board (24 December 2026). Dante: the lesson matrix is the structure under the site and
     # each row gets stepping stones, built from the first row; the alphabet is Step 0, part 1. The stones, the scripts,
     # the choice of first letters (those of the words in steps 1 and 2) and the bar for moving on are ours and unread
@@ -90,7 +96,7 @@ def write(door_page, door_head):
 
 <section class="about" id="lmnop" aria-labelledby="lm-h" data-lp-tool="lmnop"><div class="wrap">
 <h2 id="lm-h">Elemeno: L, M, N, O, P</h2>
-<p class="sub">The song gives H, I, J and K a beat each, then crowds L, M, N and O into two beats and holds P. Many learners hear one long word, <i>elemeno</i>. Give each letter its own beat while they learn it, and the letters come apart.</p>
+<p class="sub">The song gives H, I, J and K a beat each, then crowds L, M, N and O into two beats and holds P. Many learners hear one long word, <i>elemeno</i>. Give each letter its own beat while they learn it, and the letters come apart. Press Play both to hear the two rows in full, or tap one letter at a time to hear its note.</p>
 <div class="bt-rows">
   <div class="bt-row" data-row="crowd"><p class="bt-l">As it&rsquo;s sung</p><div class="bt-track">{crowd}</div></div>
   <div class="bt-row" data-row="even"><p class="bt-l">A beat each</p><div class="bt-track">{even}</div></div>
@@ -100,7 +106,7 @@ def write(door_page, door_head):
 
 <section class="about" id="vowels" aria-labelledby="vw-h" data-lp-tool="vowels"><div class="wrap">
 <h2 id="vw-h">A, E, I, O, U, and typically Y</h2>
-<p class="sub">The vowels sung up a scale, a note each, with their names: the long sounds. Tap a step to show it. We say <i>typically</i>, not <i>sometimes</i>. About four in five y&rsquo;s in running English spell a vowel (<i>my, by, very, day, they</i>). Most of the rest are <i>you</i> and <i>your</i>. The deck <a href="sessions/typically-y.html">A, E, I, O, U and typically Y</a> has the count.</p>
+<p class="sub">The vowels sung up a scale, a note each, with their names: the long sounds. Tap a step to show it. The word at the foot of each step is its note: do, re, mi, fa, so, la. A tap plays the note. We say <i>typically</i>, not <i>sometimes</i>. About four in five y&rsquo;s in running English spell a vowel (<i>my, by, very, day, they</i>). Most of the rest are <i>you</i> and <i>your</i>. The deck <a href="sessions/typically-y.html">A, E, I, O, U and typically Y</a> has the count.</p>
 <div class="sc-stairs">{scale}</div>
 </div></section>
 
@@ -139,14 +145,26 @@ def write(door_page, door_head):
     const a = b.dataset.all, ts = board.querySelectorAll('.lt');
     if (a === 'clear') ts.forEach(t => {{ const d = t.querySelector('.lt-dot'); d.dataset.state = 0; t.dataset.s = ''; t.dataset.say = ''; t.querySelector('.lt-say').textContent = ''; }});
     else ts.forEach(t => show(t, a === 'show')); }}));
-  document.querySelector('.sc-stairs').addEventListener('click', e => {{ const b = e.target.closest('.sc'); if (b) b.classList.toggle('on'); }});
+  let ac = null;                      // one tone maker for the scale and the beats; nothing is recorded or sent anywhere
+  const tone = (f, secs, at) => {{
+    try {{ ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume();
+      const t0 = ac.currentTime + (at || 0), o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.25, t0 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + secs); o.connect(g); g.connect(ac.destination); o.start(t0); o.stop(t0 + secs + 0.03);
+    }} catch (err) {{}} }};
+  const SCALE = [261.63, 293.66, 329.63, 349.23, 392.00, 440.00];      // do re mi fa so la, from middle C
+  document.querySelector('.sc-stairs').addEventListener('click', e => {{ const b = e.target.closest('.sc'); if (!b) return;
+    b.classList.toggle('on'); tone(SCALE[+b.style.getPropertyValue('--s')], 0.7); }});
+  document.querySelector('.bt-rows').addEventListener('click', e => {{ const x = e.target.closest('.bt'); if (!x) return;
+    x.classList.add('hit'); tone(+x.dataset.f, Math.max(0.3, 0.5 * +x.dataset.d)); setTimeout(() => x.classList.remove('hit'), 500); }});
   const play = document.querySelector('.bt-play'), beat = 520, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   play.addEventListener('click', () => {{
     const all = [...document.querySelectorAll('.bt')]; all.forEach(x => x.classList.remove('hit'));
     if (still) {{ all.forEach(x => x.classList.add('hit')); return; }}
     play.disabled = true;
-    document.querySelectorAll('.bt-row').forEach((row, k) => row.querySelectorAll('.bt').forEach(x =>
-      setTimeout(() => x.classList.add('hit'), (k * 10 + +x.dataset.t) * beat)));
+    document.querySelectorAll('.bt-row').forEach((row, k) => row.querySelectorAll('.bt').forEach(x => {{
+      const at = (k * 10 + +x.dataset.t) * beat;
+      setTimeout(() => x.classList.add('hit'), at); tone(+x.dataset.f, +x.dataset.d * beat / 1000 * 0.92, at / 1000); }}));
     setTimeout(() => {{ play.disabled = false; }}, 19 * beat);
   }});
 }})();</script>"""
