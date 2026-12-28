@@ -50,3 +50,24 @@ Claude-Session: https://claude.ai/code/session_01EBe5YS3G1aEsWeRdQiXfd5
 ```
 
 ## Report
+
+Written by Claude Sonnet 5.6, 28 December 2026 (UTC).
+
+`build/units_by_step.py` reads each step's taught words (`lesson.record(n)["words"]`) and extra words (`lesson.more()`), gets each word's code by repeating the merge order in `build_site.py`, splits it with `legomorphic_words.parse`, and lists the units that are new. `--write` saves `research/units-by-step.md`. A word with two readings (the, live, to, produce, conduct) gives the units of both codes, because the step page draws both. Letters are compared in lower case, so I and i are one unit. A unit listed again in the second column is marked with the step where it was first listed.
+
+Totals: 47 steps; 505 taught words (487 different); 1135 extra words (997 different); 0 words with no code; 148 different units in taught words, and 24 more only in extra words.
+
+Things that look surprising or wrong:
+
+1. 26 of the 148 units are consonant groups coded as one unit (st, bl, scr, nd, ns and others), against 19 single consonant letters. They are not new spellings. The lead will probably want them split or dropped. I kept them because the brief asks for the parser's units.
+2. Step 8 lists "silent e with vault" and, through the same word, the vault appears one step before step 9 teaches it. It comes from the second reading of *live* ("a live show") in `site_codes.VARIANTS`.
+3. Step 5 lists "bare vowel e" from the weak reading of *the*. The same effect could follow any word with two readings.
+4. The vowel letters give little: step 28 (open and closed in longer words), 30, 38 and 44 bring no new unit, because those steps teach something the unit kinds do not record (syllables, schwa, suffixes).
+5. r-controlled `re` first appears at step 43 in *nature* (`g.tu r.re`), so the -ture ending is split in a way a teacher may not expect.
+6. Single consonants arrive by accident of the word lists: k is first taught at step 15 (*make*) although step 4's extra words use it.
+
+Checked: ran every command of the exit test (the build ends with all checks passing, `git status` shows only the new files and this brief, the audit ends "0 with flags"). Separately, drew every taught and extra word with the script's codes and found all 1646 drawings, character for character, in the built step pages. Read these codes against the report by hand: I, it, pin, would, have, live, the, gym, nature, sure, announce, hockey, cousin, design; they agree.
+
+Not checked: whether any mark code is itself right; the glosses for the kinds are my short rewording of the parser's comments; the contrast lines' words are not read.
+
+About the brief: it was clear. One limit: `build_site.py` cannot be imported without building the site, so the order in which codes are merged is now written in two places. If it changes there, this script has to change too.
