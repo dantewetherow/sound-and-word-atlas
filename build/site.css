@@ -986,6 +986,7 @@ header.site.pinned details.allpages .ap-panel { max-height: calc(100dvh - 150px)
 .bt[style*="--w:0.5"] { font-size: 1.05rem; }
 button.bt { font-family: inherit; padding: 0; cursor: pointer; }
 .bt.bt-crowd.hit { background: var(--verb); color: var(--paper); border-color: var(--verb); }
+.bt.bt-hold.hit { background: var(--subject); color: var(--paper); border-color: var(--subject); }
 .bt.hit { background: var(--modal); color: var(--paper); border-color: var(--modal); }
 .sc-stairs { display: flex; align-items: flex-end; gap: 8px; height: 260px; margin-top: 10px; }
 .sc { position: relative; flex: 1 1 0; min-width: 0; height: calc(96px + var(--s) * 32px); border: 1.5px solid var(--line); border-radius: 10px 10px 4px 4px; background: var(--card);
