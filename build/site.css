@@ -963,7 +963,11 @@ header.site.pinned details.allpages .ap-panel { max-height: calc(100dvh - 150px)
 .lt { display: grid; justify-items: center; gap: 4px; width: 62px; }
 .case-both .lt { width: 84px; }
 .lt-box { position: relative; width: 100%; height: 72px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--card); cursor: pointer;
-  font-family: var(--body); font-size: 2.3rem; line-height: 1; color: var(--ink); display: flex; align-items: center; justify-content: center; gap: 2px; padding-top: 10px; }
+  font-family: var(--body); font-size: 2.3rem; line-height: 1; color: var(--ink); display: flex; align-items: center; justify-content: center; gap: 2px; padding-top: 0; }
+/* the letter sits in the middle of its tile, and moves down only while a short or long mark is drawn over it (28 December 2026,
+   Dante: "Can we center the alphabet letters in the tiles? They are sitting too low.") */
+.lt[data-s="short"] .lt-box, .lt[data-s="long"] .lt-box, .lt[data-s="vowel"] .lt-box { padding-top: 10px; }
+.lp-on .lt[data-s="short"] .lt-box, .lp-on .lt[data-s="long"] .lt-box, .lp-on .lt[data-s="vowel"] .lt-box { font-size: 1.7rem; padding-top: 14px; }   /* room for the mark in the shorter tile */
 .lt[data-k="v"] .lt-box { color: var(--verb); }
 .lt-box > span:not(.lt-mark) { visibility: hidden; }
 .lt.on .lt-box > span:not(.lt-mark) { visibility: visible; }
