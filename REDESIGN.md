@@ -107,6 +107,8 @@ Done when a lesson's file holds everything about the lesson and the build writes
 
 The steps do not record which sounds and spellings each one brings in. The builder writes a script that proposes them from each step's words. The lead drafts the list for all 47 steps, and Dante corrects it in one sitting. The builder then adds a build check that a lesson's words use only what has been taught, with a short list of words learned whole. The check's first report goes to the lead and Dante, who move a word or list it as an exception.
 
+Done on 27 December: the report by rule (`build/units_by_step.py`, `research/units-by-step.md`; a helper, brief 04) and the lead's draft for Dante to correct, with five things for him to rule on (`research/sounds-by-step-draft.md`). The draft's main finding is that most single consonants are never taught on a word, and j and qu are in no taught word. The build check waits for his corrections.
+
 Done when the list is corrected and the check passes. The list gives the Sounds column in Scope and sequence, the consonant list on the Guide tab of Step 0, part 3, and the rule for the word bank. Before the site says anything about why this matters, a cited review comes first.
 
 ### Phase 3. The lesson page, row by row from Step 1
