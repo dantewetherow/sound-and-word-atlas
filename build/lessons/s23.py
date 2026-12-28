@@ -27,7 +27,7 @@ LESSON = {
         'taught': ['young', 'field', 'piece'],
         'transfer': [('shield', 'Hold up the shield.', 'ie'), ('brief', 'A brief note.', 'ie'), ('valley', 'The valley is green.', 'ey at the end'), ('receive', 'You will receive a card.', 'ei after c')],
         'limit': [('soup', 'The soup is hot.', 'ou for the vowel of <i>moon</i>')],
-        'control': [('friend', 'My friend is here.'), ('people', 'Many people came.'), ('answer', 'Say the answer.')],
+        'control': 'MID',
         'invented': [],
     },
     "families": [('leubh', 'believe, belief, love')],

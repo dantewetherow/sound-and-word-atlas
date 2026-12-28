@@ -31,7 +31,7 @@ LESSON = {
         'taught': ['human', 'planet', 'away'],
         'transfer': [('seven', 'I have seven cards.', 'e'), ('lemon', 'He cut a lemon.', 'o'), ('salad', 'Eat your salad.', 'a'), ('pencil', 'Sharpen your pencil.', 'i')],
         'limit': [('robot', 'The robot can walk.', 'both vowels are said in full: no weak vowel')],
-        'control': [('friend', 'My friend is here.'), ('people', 'Many people came.'), ('answer', 'Say the answer.')],
+        'control': 'MID',
         'invented': [],
     },
     "families": [('human', 'human')],

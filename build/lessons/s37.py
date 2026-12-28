@@ -29,7 +29,7 @@ LESSON = {
         'taught': ['unhappy', 'refill', 'untie'],
         'transfer': [('unwrap', 'Unwrap the gift.', 'un + wrap'), ('reheat', 'Reheat the soup.', 're + heat'), ('unnamed', 'An unnamed street.', 'un + named: two n&rsquo;s'), ('rewrite', 'Rewrite the story.', 're + write')],
         'limit': [('uncle', 'My uncle is tall.', 'no prefix: not every un is un-')],
-        'control': [('friend', 'My friend is here.'), ('people', 'Many people came.'), ('answer', 'Say the answer.')],
+        'control': 'MID',
         'invented': [('un + zap', 'unzap', 'un + zap', None), ('re + blim', 'reblim', 're + blim', None)],
     },
     "families": [('ne', 'no, not, un-')],

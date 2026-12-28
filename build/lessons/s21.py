@@ -27,7 +27,7 @@ LESSON = {
         'taught': ['saw', 'small', 'walk'],
         'transfer': [('jaw', 'My jaw hurts.', 'aw at the end'), ('wall', 'Paint the wall.', 'a before ll'), ('chalk', 'Draw with chalk.', 'a before lk'), ('watch', 'Watch the bird.', 'a after w')],
         'limit': [('caught', 'We caught a fish.', 'augh: spelled by its family, <i>catch</i>')],
-        'control': [('friend', 'My friend is here.'), ('people', 'Many people came.'), ('answer', 'Say the answer.')],
+        'control': 'MID',
         'invented': [(None, 'plaw', 'aw at the end', 'plaw, rhymes with saw'), (None, 'zall', 'a before ll', 'zall, rhymes with ball')],
     },
     "families": [('aug', 'author')],

@@ -35,6 +35,11 @@ LIST_ORDER = (2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14,      # the order the s
               27, 28, 29, 30, 31, 32,                            # step_lists.py and checks.py; page order depends on it.
               16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26,        # Steps 1, 15 and 35 are not in it: lists.py places them
               33, 34, 36, 37, 38, 39, 40, 42, 41, 43, 44, 45, 46, 47)
+# Control sets for the checks: words whose spelling the lesson doesn't touch, at about the level of the list. A step's
+# check names one ("control": "MID") or writes out its own. One copy, here, so a change reaches every check that names it.
+CONTROL = {"EARLY": [("you", "I can see you."), ("of", "A cup of tea."), ("they", "They ran home.")],
+           "MID": [("friend", "My friend is here."), ("people", "Many people came."), ("answer", "Say the answer.")],
+           "LATE": [("lemon", "He cut a lemon."), ("seven", "I have seven cards."), ("river", "The river is cold.")]}
 CHECK_KEYS = ("feature", "look", "taught", "transfer", "limit", "control", "invented")
 
 
@@ -80,6 +85,7 @@ def spelling(n):
 def spelling_check(n):
     """A step's check in the shape of an entry of checks.DATA: the seven things, in order. A new copy each time."""
     C = copy.deepcopy(_file(n)["spelling_check"])
+    if isinstance(C["control"], str): C["control"] = copy.deepcopy(CONTROL[C["control"]])
     return tuple(C[k] for k in CHECK_KEYS)
 
 

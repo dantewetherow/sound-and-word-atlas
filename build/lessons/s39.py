@@ -30,7 +30,7 @@ LESSON = {
         'taught': ['protect', 'describe', 'inform'],
         'transfer': [('deduce', 'Can you deduce the answer?', 'de + duce'), ('prospect', 'Rain is a likely prospect.', 'pro + spect'), ('perform', 'They perform on stage.', 'per + form'), ('export', 'They export wheat.', 'ex + port')],
         'limit': [('collect', 'Collect the papers.', 'col + lect: the prefix changes to match the base')],
-        'control': [('lemon', 'He cut a lemon.'), ('seven', 'I have seven cards.'), ('river', 'The river is cold.')],
+        'control': 'LATE',
         'invented': [('pro + zect', 'prozect', 'prefix and base both whole', None), ('sub + plim', 'subplim', 'prefix and base both whole', None)],
     },
     "studies": [('studies/form.html', 'Form')],

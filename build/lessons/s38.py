@@ -30,7 +30,7 @@ LESSON = {
         'taught': ['hopeful', 'movement', 'happiness'],
         'transfer': [('useless', 'A broken cup is useless.', 'use + less'), ('sadness', 'A day of sadness.', 'sad + ness'), ('helpful', 'Thank you for being helpful.', 'help + ful'), ('silliness', 'Enough silliness.', 'silly + ness')],
         'limit': [('truly', 'I am truly sorry.', 'the e of true drops')],
-        'control': [('friend', 'My friend is here.'), ('people', 'Many people came.'), ('answer', 'Say the answer.')],
+        'control': 'MID',
         'invented': [],
     },
 }

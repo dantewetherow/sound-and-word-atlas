@@ -6,7 +6,7 @@ complete; and a check of words that aren't on the list, the last of them where t
 takes its word sums from the family itself (roots.py), so they can't drift apart. The Carney references come from the
 step (its file in lessons/), the family's sources from the family.
 
-A step's list is kept in the step's file in lessons/ ("spelling", since 28 December 2026); a family's is written here.
+A step's list is kept in the step's file in lessons/ ("spelling", since 27 December 2026); a family's is written here.
 Steps 1, 15 and 35 already had lists (open-or-closed, the-e-drops, this-that-then), and the hap family had one:
 lists.py places those, and they are counted in. Sentences are short and use words learners already say."""
 import html, json, pathlib, re

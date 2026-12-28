@@ -30,7 +30,7 @@ LESSON = {
         'taught': ['this', 'much', 'which'],
         'transfer': [('shop', 'We went to the shop.', 'sh'), ('chop', 'Chop the wood.', 'ch'), ('bath', 'Take a bath.', 'th'), ('whip', 'Whip the cream.', 'wh')],
         'limit': [('pothole', 'Drive round the pothole.', 't and h meet at a seam: no th')],
-        'control': [('you', 'I can see you.'), ('of', 'A cup of tea.'), ('they', 'They ran home.')],
+        'control': 'EARLY',
         'invented': [(None, 'shum', 'sh', 'shum, rhymes with gum'), (None, 'thip', 'th', 'thip, rhymes with ship')],
     },
     "tools": [('teams.html', 'Letter teams')],

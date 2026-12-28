@@ -27,7 +27,7 @@ LESSON = {
         'taught': ['work', 'warm', 'deer'],
         'transfer': [('worse', 'This is worse.', 'or after w'), ('ward', 'The hospital ward.', 'ar after w'), ('peer', 'Peer into the box.', 'eer'), ('soar', 'Eagles soar.', 'oar')],
         'limit': [('wore', 'She wore a hat.', 'ore keeps its sound after w')],
-        'control': [('friend', 'My friend is here.'), ('people', 'Many people came.'), ('answer', 'Say the answer.')],
+        'control': 'MID',
         'invented': [],
     },
 }

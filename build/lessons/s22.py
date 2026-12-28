@@ -27,7 +27,7 @@ LESSON = {
         'taught': ['found', 'coin', 'boy'],
         'transfer': [('shout', 'Don&rsquo;t shout.', 'ou inside'), ('soil', 'Plants grow in soil.', 'oi inside'), ('enjoy', 'Enjoy the show.', 'oy at the end'), ('now', 'Do it now.', 'ow at the end')],
         'limit': [('town', 'We drove to town.', 'ow inside this word')],
-        'control': [('friend', 'My friend is here.'), ('people', 'Many people came.'), ('answer', 'Say the answer.')],
+        'control': 'MID',
         'invented': [(None, 'zoy', 'oy at the end', 'zoy, rhymes with boy'), (None, 'ploud', 'ou inside', 'ploud, rhymes with cloud')],
     },
 }

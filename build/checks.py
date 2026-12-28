@@ -8,17 +8,15 @@ No word in a check is on its list's practice columns (the words, the Build it co
 the taught words, which come from the list with the list's sentences. Control words come from a fixed set by level and
 are words the lesson doesn't touch; they haven't been matched for frequency.
 
-A step's check is in the step's file in lessons/ ("spelling_check", since 28 December 2026), its control words written
-out there. The checks for say-pay-lay, hap and the families are in DATA below."""
+A step's check is in the step's file in lessons/ ("spelling_check", since 27 December 2026), its control words written
+out there or named (EARLY, MID or LATE). The checks for say-pay-lay, hap and the families are in DATA below."""
 
 import html
 
 import lesson
 
 # Control sets: words whose spelling the lesson doesn't touch, at about the level of the list.
-EARLY = [("you", "I can see you."), ("of", "A cup of tea."), ("they", "They ran home.")]
-MID = [("friend", "My friend is here."), ("people", "Many people came."), ("answer", "Say the answer.")]
-LATE = [("lemon", "He cut a lemon."), ("seven", "I have seven cards."), ("river", "The river is cold.")]
+EARLY, MID, LATE = lesson.CONTROL["EARLY"], lesson.CONTROL["MID"], lesson.CONTROL["LATE"]   # kept in lesson.py, so a step's file can name one
 
 
 # slug: (feature question, default look-for, taught words, transfer [(w, sentence, look)], limit [(w, sentence, look)],

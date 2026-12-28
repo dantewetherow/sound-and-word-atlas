@@ -30,7 +30,7 @@ LESSON = {
         'taught': ['formal', 'artistic', 'ignorance'],
         'transfer': [('magical', 'A magical night.', 'magic + al'), ('historic', 'A historic bridge.', 'ic'), ('distant', 'A distant hill.', 'ant'), ('silent', 'The room was silent.', 'ent')],
         'limit': [('angle', 'Draw an angle.', 'le, not al: this ending isn&rsquo;t a suffix')],
-        'control': [('lemon', 'He cut a lemon.'), ('seven', 'I have seven cards.'), ('river', 'The river is cold.')],
+        'control': 'LATE',
         'invented': [('zorm + al', 'zormal', 'the base whole, then -al', None)],
     },
     "studies": [('studies/music.html', 'Music and magic')],

@@ -89,11 +89,11 @@ How it is done (settled 27 December, when the work began):
 
 Done on 27 December by the lead: the reader; the lesson files; the studies, families, tools, notes and list names moved out of `build/path.py`; the lesson matrix and the row on each step page reading from the record.
 
-Done on 28 December by a helper (brief 01): the step's own fields (title, band, words, contrast, marks, kernel, parts, page in Carney, and the move and research on some steps) moved out of `route.json`; readers get the list from `lesson.steps()`. `route.json` keeps the introduction, the bands and the notes.
+Done on 27 December by a helper (brief 01): the step's own fields (title, band, words, contrast, marks, kernel, parts, page in Carney, and the move and research on some steps) moved out of `route.json`; readers get the list from `lesson.steps()`. `route.json` keeps the introduction, the bands and the notes.
 
-Done on 28 December by a helper (brief 02): each step's extra words and contrast pairs (`more`, once `build/data/more_words.json`) and its UFLI lesson numbers and our note (`ufli`, once the `map` in `build/data/ufli_crosswalk.json`); readers get them from `lesson.more()` and `lesson.ufli_map()`. The crosswalk file keeps what is about the whole crosswalk.
+Done on 27 December by a helper (brief 02): each step's extra words and contrast pairs (`more`, once `build/data/more_words.json`) and its UFLI lesson numbers and our note (`ufli`, once the `map` in `build/data/ufli_crosswalk.json`); readers get them from `lesson.more()` and `lesson.ufli_map()`. The crosswalk file keeps what is about the whole crosswalk.
 
-Done on 28 December by a helper (brief 03): each step's spelling list (`spelling`, once in `build/step_lists.py` and `build/lists.py`) and its check (`spelling_check`, once in `build/checks.py`). The family lists, `say-pay-lay`, `hap` and their checks are not lessons and stay where they were. The check for step 15's list stays in `build/lists.py` (`CHECKS`), because its shape is not the shape of the others.
+Done on 27 December by a helper (brief 03): each step's spelling list (`spelling`, once in `build/step_lists.py` and `build/lists.py`) and its check (`spelling_check`, once in `build/checks.py`). The family lists, `say-pay-lay`, `hap` and their checks are not lessons and stay where they were. The check for step 15's list stays in `build/lists.py` (`CHECKS`), because its shape is not the shape of the others.
 
 Still to move: the stones of Step 0; and, if it is wanted, the check for step 15.
 

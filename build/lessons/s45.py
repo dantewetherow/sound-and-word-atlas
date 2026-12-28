@@ -30,7 +30,7 @@ LESSON = {
         'taught': ['legible', 'authority', 'perilous'],
         'transfer': [('famous', 'A famous singer.', 'fam(e) + ous'), ('activity', 'A fun activity.', 'act + iv(e) + ity'), ('realize', 'I realize that now.', 'real + ize'), ('breakable', 'Glass is breakable.', 'break + able: break is a word'), ('visible', 'The moon is visible.', 'vis + ible: vis isn&rsquo;t a word alone')],
         'limit': [('citrus', 'A citrus fruit.', 'us, not ous: the two endings sound alike (Carney, p. 405)')],
-        'control': [('lemon', 'He cut a lemon.'), ('seven', 'I have seven cards.'), ('river', 'The river is cold.')],
+        'control': 'LATE',
         'invented': [('zeril + ous', 'zerilous', 'the base whole, then -ous', None), ('plim + ity', 'plimity', 'the base whole, then -ity', None)],
     },
     "families": [('ei', 'it'),

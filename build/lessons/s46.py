@@ -31,7 +31,7 @@ LESSON = {
         'taught': ['telephone', 'photograph', 'alphabet'],
         'transfer': [('phonics', 'We learn phonics.', 'phon + ics'), ('phrase', 'Say the phrase.', 'ph'), ('dolphin', 'A dolphin swam.', 'ph'), ('sphere', 'A sphere is round.', 'ph')],
         'limit': [('laugh', 'Don&rsquo;t laugh.', 'gh for /f/ in an English word')],
-        'control': [('lemon', 'He cut a lemon.'), ('seven', 'I have seven cards.'), ('river', 'The river is cold.')],
+        'control': 'LATE',
         'invented': [],
     },
 }

@@ -9,7 +9,7 @@ There are four kinds, by what the words share: one base with many joins (educate
 bases (making, hoping); one analog for several words (say, said; pay, paid), which this first list is; and a closed
 set (this, that, these, those). A list is a view of something the site already has: a step's words and contrasts, a
 family, or a section of the manual. The say, pay, lay list follows the manual's "Say, pay, lay", which cites Brooks. The
-lists for steps 1, 15 and 35 are in those steps' files in lessons/ ("spelling", since 28 December 2026).
+lists for steps 1, 15 and 35 are in those steps' files in lessons/ ("spelling", since 27 December 2026).
 
 Each page prints as a learner's sheet; the teacher's notes are left off the print."""
 import html, re

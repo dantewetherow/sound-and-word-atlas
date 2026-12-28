@@ -28,7 +28,7 @@ LESSON = {
         'taught': ['thought', 'caught', 'through'],
         'transfer': [('thoughtful', 'That was a thoughtful gift.', 'ough'), ('naughty', 'The puppy was naughty.', 'augh'), ('although', 'I went, although it was late.', 'ough'), ('doughnut', 'She ate a doughnut.', 'ough')],
         'limit': [('cough', 'I have a cough.', 'ou, then gh for /f/')],
-        'control': [('lemon', 'He cut a lemon.'), ('seven', 'I have seven cards.'), ('river', 'The river is cold.')],
+        'control': 'LATE',
         'invented': [],
     },
     "families": [('ked', 'cede, ceed, cess'), ('krei', 'cret, cern'), ('rep', 'rap, rapt, rept'), ('repc', 'reptile')],

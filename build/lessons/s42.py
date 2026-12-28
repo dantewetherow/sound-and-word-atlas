@@ -30,7 +30,7 @@ LESSON = {
         'taught': ['action', 'actor', 'creation'],
         'transfer': [('acting', 'She loves acting.', 'act + ing'), ('reaction', 'What a reaction!', 're + act + ion'), ('creative', 'A creative idea.', 'creat(e) + ive'), ('activity', 'A fun activity.', 'act + iv(e) + ity')],
         'limit': [('creature', 'A strange creature.', 'creat(e) + ure: the base kept though its sound changes')],
-        'control': [('lemon', 'He cut a lemon.'), ('seven', 'I have seven cards.'), ('river', 'The river is cold.')],
+        'control': 'LATE',
         'invented': [('zact + ion', 'zaction', '-ion joins the base&rsquo;s t', None)],
     },
     "studies": [('studies/spek.html', 'A special species'), ('studies/per.html', 'Experiment')],

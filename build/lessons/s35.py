@@ -37,7 +37,7 @@ LESSON = {
         'taught': ['these', 'those', 'there'],
         'transfer': [('whose', 'Whose hat is this?', 'wh'), ('whether', 'Ask whether you can go.', 'wh'), ('though', 'I came, though I was tired.', 'th'), ('therefore', 'It rained, therefore we stayed in.', 'there + fore: there kept whole')],
         'limit': [('thin', 'The ice is thin.', 'th without the buzz: the same spelling'), ('who', 'Who is there?', 'an asking word whose wh spells /h/')],
-        'control': [('lemon', 'He cut a lemon.'), ('seven', 'I have seven cards.'), ('river', 'The river is cold.')],
+        'control': 'LATE',
         'invented': [],
     },
     "list": 'this-that-then',

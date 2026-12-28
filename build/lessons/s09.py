@@ -31,7 +31,7 @@ LESSON = {
         'taught': ['made', 'hope', 'time'],
         'transfer': [('bike', 'Ride your bike.', ''), ('cone', 'An ice cream cone.', ''), ('cute', 'The pup is cute.', ''), ('plate', 'Pass the plate.', '')],
         'limit': [('come', 'Come here.', 'the e sends no vault: the o borrows a sound')],
-        'control': [('you', 'I can see you.'), ('of', 'A cup of tea.'), ('they', 'They ran home.')],
+        'control': 'EARLY',
         'invented': [(None, 'pime', 'the silent e', 'pime, rhymes with time'), (None, 'vate', 'the silent e', 'vate, rhymes with gate')],
     },
     "studies": [('studies/hope.html', 'Hop, hope')],

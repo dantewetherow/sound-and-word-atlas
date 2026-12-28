@@ -29,7 +29,7 @@ LESSON = {
         'taught': ['inside', 'myself', 'something'],
         'transfer': [('bathtub', 'Fill the bathtub.', 'bath + tub'), ('weekend', 'See you on the weekend.', 'week + end'), ('popcorn', 'We made popcorn.', 'pop + corn'), ('playground', 'Meet me at the playground.', 'play + ground')],
         'limit': [('also', 'I can also swim.', 'all loses an l')],
-        'control': [('friend', 'My friend is here.'), ('people', 'Many people came.'), ('answer', 'Say the answer.')],
+        'control': 'MID',
         'invented': [],
     },
     "studies": [('studies/one.html', 'One')],

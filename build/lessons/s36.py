@@ -30,7 +30,7 @@ LESSON = {
         'taught': ['tried', 'babies', 'happily'],
         'transfer': [('ponies', 'Two ponies ran.', 'y to i, then es'), ('busily', 'They worked busily.', 'y to i'), ('copied', 'She copied it.', 'y to i, then ed'), ('tidier', 'My room is tidier.', 'y to i, then er')],
         'limit': [('enjoyed', 'We enjoyed it.', 'y stays after a vowel'), ('crying', 'The baby is crying.', 'y stays before ing')],
-        'control': [('friend', 'My friend is here.'), ('people', 'Many people came.'), ('answer', 'Say the answer.')],
+        'control': 'MID',
         'invented': [('zuppy + es', 'zuppies', 'y to i', None), ('blay + ed', 'blayed', 'y stays after a vowel', None)],
     },
     "families": [('sker', 'share, sharp, short'), ('hap', 'hap')],

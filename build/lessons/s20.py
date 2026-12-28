@@ -30,7 +30,7 @@ LESSON = {
         'taught': ['look', 'head', 'pull'],
         'transfer': [('wood', 'Chop the wood.', 'oo'), ('hook', 'Hang it on the hook.', 'oo'), ('ready', 'Are you ready?', 'ea'), ('full', 'The cup is full.', 'u')],
         'limit': [('bed', 'Go to bed.', 'short e spelled e, as most are')],
-        'control': [('friend', 'My friend is here.'), ('people', 'Many people came.'), ('answer', 'Say the answer.')],
+        'control': 'MID',
         'invented': [],
     },
 }

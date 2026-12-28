@@ -28,7 +28,7 @@ LESSON = {
         'taught': ['collector', 'detective', 'narrate'],
         'transfer': [('director', 'The director called cut.', 'direct + or'), ('instructor', 'Our swim instructor is kind.', 'instruct + or'), ('attractive', 'An attractive garden.', 'attract + ive'), ('illustrator', 'The illustrator drew a fox.', 'il + lustr + at(e) + or')],
         'limit': [('runner', 'A fast runner.', 'an English base takes -er, and the n doubles')],
-        'control': [('lemon', 'He cut a lemon.'), ('seven', 'I have seven cards.'), ('river', 'The river is cold.')],
+        'control': 'LATE',
         'invented': [('zect + or', 'zector', 'the base whole, then -or', None), ('plim + ive', 'plimive', 'the base whole, then -ive', None)],
     },
 }

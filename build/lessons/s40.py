@@ -30,7 +30,7 @@ LESSON = {
         'taught': ['collect', 'assign', 'arrive'],
         'transfer': [('account', 'Open a bank account.', 'ac + count'), ('apply', 'Apply the glue.', 'ap + ply'), ('immerse', 'Immerse the cloth in water.', 'im + merse'), ('collide', 'The carts may collide.', 'col + lide')],
         'limit': [('inspect', 'Inspect the tires.', 'in + spect: no change, so no double')],
-        'control': [('lemon', 'He cut a lemon.'), ('seven', 'I have seven cards.'), ('river', 'The river is cold.')],
+        'control': 'LATE',
         'invented': [],
     },
     "studies": [('studies/leg.html', 'Legend')],

@@ -28,7 +28,7 @@ LESSON = {
         'taught': ['every', 'different', 'village'],
         'transfer': [('general', 'A general idea.', 'gen + er + al'), ('memory', 'A good memory.', 'mem + or + y'), ('cabbage', 'Chop the cabbage.', '-age'), ('captain', 'The captain spoke.', '-ain')],
         'limit': [('garage', 'Park in the garage.', '-age said another way')],
-        'control': [('friend', 'My friend is here.'), ('people', 'Many people came.'), ('answer', 'Say the answer.')],
+        'control': 'MID',
         'invented': [],
     },
 }

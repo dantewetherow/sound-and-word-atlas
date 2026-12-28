@@ -31,7 +31,7 @@ LESSON = {
         'taught': ['bed', 'not', 'him'],
         'transfer': [('ten', 'I have ten toes.', ''), ('hop', 'Hop on one foot.', ''), ('lip', 'My lip hurts.', ''), ('mud', 'Mud on my boots.', '')],
         'limit': [('old', 'My dog is old.', 'closed, and the o still spells its name')],
-        'control': [('you', 'I can see you.'), ('of', 'A cup of tea.'), ('they', 'They ran home.')],
+        'control': 'EARLY',
         'invented': [(None, 'vot', 'short o, closed by t', 'vot, rhymes with hot'), (None, 'meb', 'short e, closed by b', 'meb, rhymes with web')],
     },
 }

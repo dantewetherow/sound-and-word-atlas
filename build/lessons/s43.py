@@ -29,7 +29,7 @@ LESSON = {
         'taught': ['nature', 'measure', 'million'],
         'transfer': [('capture', 'Capture the flag.', 't before ure'), ('pressure', 'Light pressure is enough.', 'press + ure'), ('religion', 'A world religion.', 'gi'), ('onion', 'Chop the onion.', 'i for the sound of y')],
         'limit': [('teacher', 'Our teacher is kind.', '/ch/ spelled ch: teach + er')],
-        'control': [('lemon', 'He cut a lemon.'), ('seven', 'I have seven cards.'), ('river', 'The river is cold.')],
+        'control': 'LATE',
         'invented': [],
     },
 }

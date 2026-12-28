@@ -30,7 +30,7 @@ LESSON = {
         'taught': ['will', 'spell', 'went'],
         'transfer': [('hill', 'Run up the hill.', 'll'), ('kiss', 'Give Gran a kiss.', 'ss'), ('cliff', 'Stand back from the cliff.', 'ff'), ('fell', 'He fell down.', 'll')],
         'limit': [('gas', 'The car needs gas.', 'one s: a few short words keep one'), ('if', 'Ask if you can.', 'one f: a small word')],
-        'control': [('you', 'I can see you.'), ('of', 'A cup of tea.'), ('they', 'They ran home.')],
+        'control': 'EARLY',
         'invented': [(None, 'zell', 'll after short e', 'zell, rhymes with bell'), (None, 'miff', 'ff after short i', 'miff, rhymes with cliff')],
     },
     "studies": [('studies/phonesthemes.html', 'Sound and meaning')],

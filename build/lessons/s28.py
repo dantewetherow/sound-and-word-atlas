@@ -32,7 +32,7 @@ LESSON = {
         'taught': ['tiger', 'seven', 'robot'],
         'transfer': [('baby', 'The baby is asleep.', 'open: ba + by'), ('pupil', 'A new pupil.', 'open: pu + pil'), ('salad', 'Eat your salad.', 'closed: sal + ad'), ('comet', 'A bright comet.', 'closed: com + et')],
         'limit': [('rabbit', 'A rabbit hops.', 'a double consonant settles it: rab + bit')],
-        'control': [('friend', 'My friend is here.'), ('people', 'Many people came.'), ('answer', 'Say the answer.')],
+        'control': 'MID',
         'invented': [(None, 'tibon', 'open first syllable: one b', 'tibon, said tie-bon'), (None, 'vemit', 'closed first syllable', 'vemit, said vem-it')],
     },
     "notes": [('syllables.html', 'Where a syllable swoop ends')],

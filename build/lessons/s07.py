@@ -29,7 +29,7 @@ LESSON = {
         'taught': ['would', 'could', 'should'],
         'transfer': [('should&rsquo;ve', 'You should&rsquo;ve seen it.', 'should + &rsquo;ve'), ('could&rsquo;ve', 'I could&rsquo;ve won.', 'could + &rsquo;ve'), ('would&rsquo;ve', 'It would&rsquo;ve been fun.', 'would + &rsquo;ve')],
         'limit': [('wood', 'Chop the wood.', 'the same sound, spelled oo'), ('mould', 'Mould grew on the bread.', 'ould spells /old/ here')],
-        'control': [('you', 'I can see you.'), ('of', 'A cup of tea.'), ('they', 'They ran home.')],
+        'control': 'EARLY',
         'invented': [(None, 'tould', 'ould, as in would', 'tood, rhymes with would')],
     },
 }

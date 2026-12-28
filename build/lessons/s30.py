@@ -30,7 +30,7 @@ LESSON = {
         'taught': ['agreement', 'government', 'happiness'],
         'transfer': [('statement', 'Read the statement.', 'state + ment'), ('equipment', 'Pack the equipment.', 'equip + ment'), ('kindness', 'Thank you for your kindness.', 'kind + ness'), ('darkness', 'We sat in darkness.', 'dark + ness')],
         'limit': [('emptiness', 'The hall had an emptiness.', 'y turns to i: empt(y&rarr;i) + ness')],
-        'control': [('friend', 'My friend is here.'), ('people', 'Many people came.'), ('answer', 'Say the answer.')],
+        'control': 'MID',
         'invented': [('zarm + ment', 'zarmment', 'the base whole, then -ment', None), ('plim + ness', 'plimness', 'the base whole, then -ness', None)],
     },
 }

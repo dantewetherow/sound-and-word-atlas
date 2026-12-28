@@ -28,7 +28,7 @@ LESSON = {
         'taught': ['guess', 'build', 'ghost'],
         'transfer': [('guilty', 'He felt guilty.', 'gu'), ('guitar', 'She plays guitar.', 'gu'), ('builder', 'The builder fixed the roof.', 'bu'), ('science', 'We like science.', 'sc')],
         'limit': [('get', 'Get your coat.', 'no u: an old word with a hard g')],
-        'control': [('friend', 'My friend is here.'), ('people', 'Many people came.'), ('answer', 'Say the answer.')],
+        'control': 'MID',
         'invented': [],
     },
     "families": [('skei', 'sci')],

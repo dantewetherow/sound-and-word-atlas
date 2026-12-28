@@ -29,7 +29,7 @@ LESSON = {
         'taught': ['don&rsquo;t', 'isn&rsquo;t', 'we&rsquo;re'],
         'transfer': [('they&rsquo;re', 'They&rsquo;re late.', 'they + are'), ('hasn&rsquo;t', 'He hasn&rsquo;t come.', 'has + not'), ('I&rsquo;ll', 'I&rsquo;ll help.', 'I + will'), ('wasn&rsquo;t', 'It wasn&rsquo;t me.', 'was + not')],
         'limit': [('its', 'The dog wagged its tail.', 'no apostrophe: belonging, not <i>it is</i>')],
-        'control': [('friend', 'My friend is here.'), ('people', 'Many people came.'), ('answer', 'Say the answer.')],
+        'control': 'MID',
         'invented': [],
     },
 }

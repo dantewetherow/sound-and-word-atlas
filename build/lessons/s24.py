@@ -27,7 +27,7 @@ LESSON = {
         'taught': ['knife', 'write', 'climb'],
         'transfer': [('knock', 'Knock on the door.', 'kn'), ('wreck', 'The ship was a wreck.', 'wr'), ('comb', 'Comb your hair.', 'mb'), ('design', 'Design a hat.', 'the g of sign')],
         'limit': [('nail', 'Hit the nail.', 'no k: most /n/ is n'), ('ring', 'The phone will ring.', 'no w: most /r/ is r')],
-        'control': [('friend', 'My friend is here.'), ('people', 'Many people came.'), ('answer', 'Say the answer.')],
+        'control': 'MID',
         'invented': [],
     },
     "studies": [('studies/sign.html', 'Sign')],
