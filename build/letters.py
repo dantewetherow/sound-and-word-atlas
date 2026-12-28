@@ -38,7 +38,9 @@ def write(door_page, door_head):
     # each letter sounds the note the song gives it (27 December 2026, Dante: "can we also put a sound for each letter that
     # can be played automatically in full or one press at a time?"): F F E E for H I J K, D for L M N O, C for P
     TUNE = {"H": 349.23, "I": 349.23, "J": 329.63, "K": 329.63, "L": 293.66, "M": 293.66, "N": 293.66, "O": 293.66, "P": 261.63}
-    crowd = "".join(f'<button type="button" class="bt" style="--w:{w}" data-t="{t}" data-f="{TUNE[c]}" data-d="{w}" aria-label="{c}: play its note">{c}</button>'
+    # in the sung row the four crowded letters and the held P light in red, the others in blue (27 December 2026, Dante: "can
+    # we mark them in red or a colour to mark the crowding")
+    crowd = "".join(f'<button type="button" class="bt{"" if w == 1 else " bt-crowd"}" style="--w:{w}" data-t="{t}" data-f="{TUNE[c]}" data-d="{w}" aria-label="{c}: play its note">{c}</button>'
                     for c, w, t in [("H", 1, 0), ("I", 1, 1), ("J", 1, 2), ("K", 1, 3), ("L", .5, 4), ("M", .5, 4.5), ("N", .5, 5), ("O", .5, 5.5), ("P", 2, 6)])
     even = "".join(f'<button type="button" class="bt" style="--w:1" data-t="{t}" data-f="{TUNE[c]}" data-d="1" aria-label="{c}: play its note">{c}</button>' for t, c in enumerate("HIJKLMNOP"))
     # the note of the scale under each vowel (27 December 2026, Dante: "can we put a scale note above or below each vowel?";
@@ -96,7 +98,7 @@ def write(door_page, door_head):
 
 <section class="about" id="lmnop" aria-labelledby="lm-h" data-lp-tool="lmnop"><div class="wrap">
 <h2 id="lm-h">Elemeno: L, M, N, O, P</h2>
-<p class="sub">The song gives H, I, J and K a beat each, then crowds L, M, N and O into two beats and holds P. Many learners hear one long word, <i>elemeno</i>. Give each letter its own beat while they learn it, and the letters come apart. Press Play both to hear the two rows in full, or tap one letter at a time to hear its note.</p>
+<p class="sub">The song gives H, I, J and K a beat each, then crowds L, M, N and O into two beats and holds P. Those five light in red. Many learners hear one long word, <i>elemeno</i>. Give each letter its own beat while they learn it, and the letters come apart. Press Play both to hear the two rows in full, or tap one letter at a time to hear its note.</p>
 <div class="bt-rows">
   <div class="bt-row" data-row="crowd"><p class="bt-l">As it&rsquo;s sung</p><div class="bt-track">{crowd}</div></div>
   <div class="bt-row" data-row="even"><p class="bt-l">A beat each</p><div class="bt-track">{even}</div></div>
