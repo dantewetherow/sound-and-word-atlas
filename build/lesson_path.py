@@ -204,6 +204,10 @@ main:has(.lp-strip) .hero .lead, main:has(.lp-strip) .hero .sub { display: none;
 .lp-on .lp-sec .wrap { padding-block: 6px 6px; }
 .lp-on [data-lp-tool]:not([data-lp-tool="why"]) > .wrap > h2 { display: none; }
 .lp-on [data-lp-tool] > .wrap > .sub { order: 9; margin-top: 12px; }
+.lp-on [data-lp-tool] > .wrap > .lead { display: none; }      /* the stone above carries the learner's line */
+.lp-on [data-lp-tool] > .wrap > .lead.t-only { display: block; order: 8; font-size: 1rem; color: var(--soft); margin-top: 10px; }
+html[data-view="student"].lp-on [data-lp-tool] > .wrap > .lead.t-only { display: none; }
+.lp-circles { justify-content: center; gap: 18px 64px; margin: 10px 0; }
 .lp-on [data-lp-tool] > .wrap > button { align-self: flex-start; }
 /* the alphabet board under a stone: seven rows, tightened so the board sits on one classroom screen */
 .lp-on .lt-board { gap: 4px; }
