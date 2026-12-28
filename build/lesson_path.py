@@ -251,13 +251,16 @@ html[data-view="student"].lp-on [data-lp-tool] > .wrap > .lead.t-only { display:
 .lp-research { margin: 6px 0 0; max-width: 72ch; }
 .lp-research summary { cursor: pointer; padding: 8px 0; min-height: 40px; color: var(--ink); font-weight: 500; }
 .lp-research .lp-guide { padding: 4px 0 8px; }
-/* naming and sounding the letters need no graph paper, so the seven rows sit in two columns: four and three */
-@media (min-width: 761px) {
-  .lp-on[data-lp-stone="name"] .gp, .lp-on[data-lp-stone="sound"] .gp { display: none; }
-  .lp-on[data-lp-stone="name"] .lt-stage, .lp-on[data-lp-stone="sound"] .lt-stage { grid-template-columns: 1fr; }
-  .lp-on[data-lp-stone="name"] .lt-board, .lp-on[data-lp-stone="sound"] .lt-board { grid-auto-flow: column; grid-template-rows: repeat(4, auto); grid-template-columns: repeat(2, max-content); gap: 6px 56px; }
-  .lp-on[data-lp-stone="name"] .lt-box, .lp-on[data-lp-stone="sound"] .lt-box { height: 48px; }
-}
+/* naming and sounding the letters need no graph paper, so the stone has the alphabet to itself. The seven units read left to
+   right, one after another with a gap between them, and wrap to the next line like print (28 December 2026, Dante: "In the
+   alphabet that does not have the grid can we put them in a left to right reading with the gaps as we've made them rather than
+   a top down reading in two columns? The top down reading is good for the page with the grid."). On the writing stone, beside
+   the graph paper, the units stay one under another. */
+.lp-on[data-lp-stone="name"] .lt-stage { grid-template-columns: 1fr; }
+.lp-on[data-lp-stone="name"] .lt-board { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px 44px; }
+.lp-on[data-lp-stone="name"] .lt-row { flex-wrap: nowrap; }
+@media (min-width: 761px) { .lp-on[data-lp-stone="name"] .lt-box { height: 56px; } }
+@media (max-width: 760px) { .lp-on[data-lp-stone="name"] .lt-board { gap: 8px 18px; } }
 .lp-strip .lp-script p { font-size: 0.9rem; line-height: 1.4; }
 main.root-page:has(.lp) .hero .wrap { padding-block: 10px 2px; gap: 2px; }
 main.root-page:has(.lp) .hero h1 { margin: 0; font-size: clamp(1.7rem, 3.6vw, 2.3rem); }
