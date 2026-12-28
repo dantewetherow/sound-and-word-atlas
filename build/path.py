@@ -208,6 +208,19 @@ def write(door_page, X):
     import lesson_path, lesson
     circles = '<div class="group pair lp-circles">' + "".join(fig(w, "", 84) for w in ("it", "at", "on", "cat")) + "</div>"
     vpath = lesson_path.strip(*lesson.path_args("0.2"))
+    # The first stone shows the drawing from slide 10 of the first teacher presentation, "Sound circles": a, b, then a banana,
+    # a high red circle for each open sound and a low one for each closed sound (28 December 2026, Dante: "I also want to build
+    # in the banana slide for a vowels and consonants contrast as a stone in the right place"). It is read out of the deck's
+    # own file, so there is one copy. The slide's clicks become presses of a Next button; its fifth caption, on where sound
+    # circles come from, is for the teacher and sits under Research and reasons.
+    import pathlib, re
+    deck = (pathlib.Path(__file__).resolve().parent / "sessions" / "sounds-symbols-and-sentences.html").read_text(encoding="utf-8")
+    sc = deck[deck.index('<svg class="sc-svg"'):]; sc = sc[:sc.index("</svg>") + 6]
+    slide = deck[deck.index('<svg class="sc-svg"'):]; slide = slide[:slide.index("</section>")]        # this slide's captions only
+    caps = dict(re.findall(r'<p class="sc-cap" data-s="(\d)">(.*?)</p>', slide, flags=re.S)); assert set(caps) == set("012345") and sc.count("<circle") == 8
+    banana = (f'<div class="sc-stone" data-step="0">{sc}'
+              + "".join(f'<p class="sc-line" data-s="{k}">{caps[k]}</p>' for k in "01235")
+              + '<p class="ab-btns"><button type="button" class="bt-play sc-next">Next</button> <button type="button" class="bt-play sc-again">Start again</button></p></div>')
     door_page("vowels", "Vowels · Sounds and Words, Assembled",
               "Step 0, part 2: a, e, i, o, u and y, each with its short sound against its long one, and every vowel sound with the step where its spelling arrives.",
               f"""<section class="hero"><div class="wrap">
@@ -215,6 +228,10 @@ def write(door_page, X):
 <h1>Vowels</h1>
 </div></section>
 {vpath}
+<section class="about" data-lp-tool="banana"><div class="wrap">
+<h2 class="t-only">Open and closed: a, b, a banana</h2>
+{banana}
+</div></section>
 <section class="about" data-lp-tool="circles"><div class="wrap">
 <h2 class="t-only">A circle for each sound</h2>
 {circles}
@@ -234,7 +251,16 @@ def write(door_page, X):
 <script>(() => {{ const bs = [...document.querySelectorAll('.vb')], ps = [...document.querySelectorAll('.vp')];
   const show = v => {{ bs.forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); ps.forEach(p => p.hidden = p.dataset.v !== v); }};
   bs.forEach(b => b.addEventListener('click', () => show(b.dataset.v)));
-  const h = location.hash.replace('#v-', ''); if (bs.some(b => b.dataset.v === h)) show(h); }})();</script>""" + lesson_path.JS)
+  const h = location.hash.replace('#v-', ''); if (bs.some(b => b.dataset.v === h)) show(h);
+  // the banana drawing: each press of Next shows the parts of the slide marked for that step
+  const sc = document.querySelector('.sc-stone'), order = [0, 1, 2, 3, 5]; let at = 0;
+  const draw = () => {{ const s = String(order[at]); sc.dataset.step = s;
+    sc.querySelectorAll('[data-s]').forEach(el => {{ const on = el.dataset.s.indexOf(s) >= 0;
+      if (el.classList.contains('sc-line')) el.hidden = !on; else el.style.opacity = on ? 1 : 0; }});
+    sc.querySelector('.sc-next').disabled = at === order.length - 1; }};
+  sc.querySelector('.sc-next').addEventListener('click', () => {{ if (at < order.length - 1) {{ at++; draw(); }} }});
+  sc.querySelector('.sc-again').addEventListener('click', () => {{ at = 0; draw(); }});
+  draw(); }})();</script>""" + lesson_path.JS)
 
     # ---- C: the consonant contrasts
     prow = "".join(f'<tr><td><b class="cl">{a}</b>{fig(wa, "", 50)}</td><td><b class="cl">{b}</b>{fig(wb, "", 50)}</td>'

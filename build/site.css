@@ -996,6 +996,13 @@ button.bt { font-family: inherit; padding: 0; cursor: pointer; }
 .ab-stone .ab-pen.top.run { animation: abTop 9.88s linear forwards; }
 .ab-stone .ab-pen.song.run { animation: abSong 9.12s linear forwards; }
 .ab-btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+/* the drawing from the presentation's "Sound circles" slide, on the first stone of the vowels page (28 December 2026) */
+.sc-stone .sc-svg { display: block; width: 100%; max-width: 880px; height: auto; overflow: visible; }
+.sc-stone .sc-svg [data-s] { transition: opacity 0.5s ease; }
+.sc-stone .wave-draw { stroke-dasharray: 1000; stroke-dashoffset: 1000; transition: stroke-dashoffset 7s linear, opacity 0.3s ease; }
+.sc-stone[data-step="5"] .wave-draw { stroke-dashoffset: 0; }
+.sc-line { margin: 4px 0 12px; font-size: clamp(1.1rem, 2.4vw, 1.5rem); line-height: 1.4; max-width: 40ch; min-height: 2.8em; }
+@media (prefers-reduced-motion: reduce) { .sc-stone .sc-svg [data-s], .sc-stone .wave-draw { transition: none; } }
 .bt.bt-crowd.hit { background: var(--verb); color: var(--paper); border-color: var(--verb); }
 .bt.bt-hold.hit { background: var(--subject); color: var(--paper); border-color: var(--subject); }
 .bt.hit { background: var(--modal); color: var(--paper); border-color: var(--modal); }
