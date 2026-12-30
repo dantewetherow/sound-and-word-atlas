@@ -40,6 +40,7 @@ If a check fails, fix the cause. Do not add a page to an exemption list to get p
 - Order of trust for word histories: Watkins 2011 (the online appendix of the American Heritage Dictionary), the OED, Etymonline, Merriam-Webster, the Indo-European Lexicon. Wikipedia alone is not enough.
 - Where a source says uncertain or unknown, the page says so and stops.
 - A cited research review comes before a new teaching feature (13 December).
+- A new root family is checked against Merriam-Webster before it goes up (30 December: "every new family should get this checked before it goes up"). Open the entry for the first word of each group and for any word whose sum is not plain. Where Merriam-Webster gives a different source, or says probably, perhaps or uncertain where the page states the link plainly, the cluster's note says so, and a word sum the entry contradicts comes off. `briefs/06-merriam-webster-check.md` has the method; the notes from the first check of every family are in `MW_NOTES` at the end of the families in `build/roots.py`.
 - A word sum needs a seam. Look-alike words that are not in the family are labelled as not in the family. Say that a sound changed; do not say one word became another (9 December).
 
 ## How the pages are written
