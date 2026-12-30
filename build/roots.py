@@ -4960,7 +4960,7 @@ DHE_CLUSTERS = [
      "groups": [
          [("efficient", ["ef-", "fic", "-ient"], "getting it done with little waste"), ("sufficient", ["suf-", "fic", "-ient"], "enough"),
           ("deficient", ["de-", "fic", "-ient"], "not having enough"), ("difficult", ["dif-", "fic", "-ult"], "hard to do")],
-         [("office", ["of-", "fice"], "a place of work; a duty"), ("officer", ["of-", "fic(e)", "-er"], "one who holds an office")],
+         [("office", None, "a place of work; a duty", "fice"), ("officer", None, "one who holds an office", "fic")],
      ]},
     {"key": "thes", "label": "thes", "spells": ["thes"], "head": "a setting down",
      "road": "Greek <i>t&iacute;th&emacr;mi</i>, to put, and <i>th&eacute;sis</i>, a laying down, a proposition (Indo-European Lexicon)",
@@ -6639,6 +6639,57 @@ PENETR = {
     "label": "Base family: penetr", "desc": "The base penetr, to go into, and its family: penetrate, penetration, penetrable and impenetrable.",
 }
 ROOTS = ROOTS + [PENETR]
+
+# 30 December 2026. The families checked against Merriam-Webster (briefs/06, research/mw-check-part1 to part4). Dante asked
+# for the check ("Can we run a check with Merriam-Webster as a standard") and ruled on the result ("All four"): fix the
+# seven words where the page's source or cut looked wrong, and where Merriam-Webster hedges a link the page stated plainly,
+# say so. Each entry named here was opened by the lead that day and read as a fetched account of a stored copy, not as the
+# page itself. A sentence is added to the cluster's note, the road is replaced where it was wrong, and the entry goes in
+# the family's sources. Office and officer lost their word sum (of- + fice) in the family itself, above.
+_MW = "https://www.merriam-webster.com/dictionary/"
+MW_ROADS = {
+    ("bher", "birth"): "Old Norse <i>byrth</i>, akin to Old English <i>beran</i>, to carry (Merriam-Webster, <i>birth</i>). The Indo-European Lexicon gives Old English <i>gebyrd</i>, birth",
+    ("magh", "mag"): "Greek <i>magos</i>, a word of Iranian origin, akin to Old Persian <i>magu&scaron;</i> (Merriam-Webster, <i>magic</i>). Watkins 2011 glosses <i>magu&scaron;</i> as a member of a priestly caste",
+}
+MW_NOTES = {
+    ("dhe", "fic"): (["office"], "<i>Office</i> and <i>officer</i> are shown without a word sum. Merriam-Webster gives Latin <i>officium</i> as a contraction of <i>opificium</i>, from the word for work (<i>opus</i>) and <i>facere</i>, to make. So the fice is the root, and the first part is not the prefix of-."),
+    ("sem", "simul"): (["simulate"], "<i>Simulate</i> is spelled simul, but Merriam-Webster derives Latin <i>simul&amacr;re</i>, to pretend, from <i>similis</i>, like. By its history it goes with <i>similar</i>, and by its spelling it sits here."),
+    ("ghend", "get"): (["forget", "beget"], "<i>Get</i> itself came from Old Norse. <i>Forget</i> and <i>beget</i> did not: Merriam-Webster gives them as Old English <i>forgietan</i> and <i>begietan</i>, built on <i>gietan</i>, the Old English relative of the Norse verb."),
+    ("sta", "stand"): (["standard"], "<i>Standard</i> did not come down from <i>standan</i>. Merriam-Webster gives it as Anglo-French <i>estandard</i>, a banner, a word of Germanic origin that is akin to <i>standan</i>."),
+    ("ak", "acu"): (["acute"], "Merriam-Webster derives <i>acute</i> from Latin <i>ac&umacr;tus</i>, sharpened, from <i>acuere</i>, to sharpen, and treats <i>acus</i>, a needle, as a relative that was possibly formed on its own."),
+    ("magh", "mechan"): (["machine", "mechanic"], "Merriam-Webster is less sure than Watkins. It calls the Greek word of uncertain origin, says it is conventionally compared with this root, and reports one scholar who rejects the comparison."),
+    ("sker", "score"): (["shore"], "Merriam-Webster gives <i>shore</i> as Old English <i>scor</i> and says only &lsquo;perhaps&rsquo; for its link to <i>scieran</i>, to cut."),
+    ("skei", "sci"): (["science", "conscience"], "Merriam-Webster is less sure of the step from cutting to knowing. It says <i>sc&imacr;re</i> perhaps goes back to a base meaning to cut open, and it calls the change of meaning questionable."),
+    ("ar", "arm"): (["arm"], "Merriam-Webster says the arm of the body is usually claimed to come from the verb to fit, to join, and it lists forms in other languages that the claim does not explain well. It gives Latin <i>arma</i> from a presumed base of the same verb."),
+    ("aug", "eke"): (["waist"], "Merriam-Webster says <i>waist</i> is probably akin to Old English <i>weaxan</i>, to grow, and puts it no more strongly."),
+    ("deuk", "french"): (["subdue"], "Merriam-Webster gives <i>subdue</i> as Latin <i>subd&umacr;cere</i>, to withdraw, come through Anglo-French, where its form and meaning were influenced by Latin <i>subdere</i>, to subject, a verb that is not from <i>d&umacr;cere</i>."),
+    ("leuk", "lustr"): (["illustrious"], "Merriam-Webster gives <i>illustrious</i> as Latin <i>ill&umacr;stris</i>, which it says is probably from <i>ill&umacr;str&amacr;re</i>."),
+    ("leuk", "lun"): (["lune"], "Merriam-Webster says <i>lune</i> was probably borrowed from New Latin <i>l&umacr;na</i>."),
+    ("plek", "other"): (["display"], "Merriam-Webster is less sure of the route for <i>display</i>. It says the French verb was probably made from des- and <i>pleier</i>, to fold, and that older books trace it to Latin <i>displic&amacr;re</i>."),
+    ("leubh", "lieve"): (["belief"], "Merriam-Webster says <i>belief</i> is probably an alteration of Old English <i>gel&emacr;afa</i>."),
+    ("wel", "other"): (["walk"], "Merriam-Webster is less sure about <i>walk</i>. It calls the Germanic verb of uncertain origin, and reports the link to a root for rolling as a proposal."),
+    ("plat", "plate"): (["plate"], "Merriam-Webster traces French <i>plat</i> to a Vulgar Latin word that it says is probably from Greek <i>platys</i>, broad, flat."),
+    ("plat", "other"): (["flat"], "Merriam-Webster says <i>flat</i> is probably akin to Greek <i>platys</i>."),
+    ("pera", "parent"): (["parent"], "Merriam-Webster says <i>par&emacr;ns</i> is probably from a participle of <i>parere</i>."),
+    ("wed", "wash"): (["wash"], "Merriam-Webster says <i>wash</i> is perhaps akin to Old English <i>w&aelig;ter</i>, water, and puts it no more strongly."),
+    ("wed", "winter"): (["winter"], "Merriam-Webster says only &lsquo;perhaps&rsquo; for the link between <i>winter</i> and <i>water</i>."),
+    ("ghel", "other"): (["arsenic"], "Merriam-Webster says the Greek word for arsenic was probably borrowed from Aramaic, which took it from a Middle Iranian word built on the word for gold."),
+    ("sawel", "south"): (["south"], "Merriam-Webster says <i>south</i> is probably akin to Old English <i>sunne</i>, sun."),
+    ("pleu", "fly"): (["fly"], "Merriam-Webster says Old English <i>fl&emacr;ogan</i> is probably akin to <i>fl&omacr;wan</i>, to flow."),
+}
+_mw_seen = set()
+for _R in ROOTS:
+    for _C in _R.get("clusters", []):
+        _k = (_R["slug"], _C["key"])
+        if _k in MW_ROADS: _C["road"] = MW_ROADS[_k]; _mw_seen.add(_k)
+        if _k in MW_NOTES:
+            _words, _s = MW_NOTES[_k]; _C["note"] = ((_C.get("note") or "") + " " + _s).strip(); _mw_seen.add(_k)
+            _have = " ".join(u for _, u in _R["sources"])
+            _R["sources"] = list(_R["sources"]) + [("Merriam-Webster, <i>%s</i>" % w, _MW + w) for w in _words if (_MW + w) not in _have]
+    if _R["slug"] in ("bher", "magh"):
+        _w = {"bher": "birth", "magh": "magic"}[_R["slug"]]
+        if (_MW + _w) not in " ".join(u for _, u in _R["sources"]): _R["sources"] = list(_R["sources"]) + [("Merriam-Webster, <i>%s</i>" % _w, _MW + _w)]
+assert _mw_seen == set(MW_ROADS) | set(MW_NOTES), (set(MW_ROADS) | set(MW_NOTES)) - _mw_seen
 
 # 21 December 2026 (Dante: "*akw-&amacr;- water ... there are things like this throughout the site"): a family's label
 # is used in search results, breadcrumbs and card pages, some of which write it as plain text. So the label holds the
