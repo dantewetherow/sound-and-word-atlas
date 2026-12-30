@@ -1,0 +1,4212 @@
+[
+ {
+  "slug": "leg",
+  "page": "docs/roots/leg.html",
+  "root": "*leg-",
+  "gloss": "to gather, to collect",
+  "watkins": "leg-1",
+  "clusters": [
+   {
+    "label": "leg",
+    "claim": "Latin legere, to gather, to choose, to read",
+    "words": [
+     {
+      "word": "legend",
+      "sum": "leg + -end"
+     },
+     {
+      "word": "legible",
+      "sum": "leg + -ible"
+     },
+     {
+      "word": "legion",
+      "sum": "leg + -ion"
+     },
+     {
+      "word": "elegant",
+      "sum": "e- + leg + -ant"
+     }
+    ]
+   },
+   {
+    "label": "lect",
+    "claim": "Latin lectus, the past form of legere (Oxford Latin Dictionary). Dialect and eclectic come from Greek legein (Watkins 2011)",
+    "words": [
+     {
+      "word": "collect",
+      "sum": "col- + lect"
+     },
+     {
+      "word": "select",
+      "sum": "se- + lect"
+     },
+     {
+      "word": "elect",
+      "sum": "e- + lect"
+     },
+     {
+      "word": "neglect",
+      "sum": "neg- + lect"
+     },
+     {
+      "word": "intellect",
+      "sum": "intel- + lect"
+     },
+     {
+      "word": "lecture",
+      "sum": "lect + -ure"
+     },
+     {
+      "word": "dialect",
+      "sum": "dia- + lect"
+     }
+    ]
+   },
+   {
+    "label": "lig",
+    "claim": "Latin -ligere, the form of legere after a prefix, as in eligere and diligere. The past form kept the e: -lectus (Indo-European Lexicon)",
+    "words": [
+     {
+      "word": "eligible",
+      "sum": "e- + lig + -ible"
+     },
+     {
+      "word": "negligent",
+      "sum": "neg- + lig + -ent"
+     },
+     {
+      "word": "intelligent",
+      "sum": "intel- + lig + -ent"
+     },
+     {
+      "word": "diligent",
+      "sum": "di- + lig + -ent"
+     }
+    ]
+   },
+   {
+    "label": "les, lite",
+    "claim": "Two Latin words that came into English through French. Latin l&emacr;cti&omacr;, a reading, became Old French le&ccedil;on (Wiktionary, lesson). Latin &emacr;ligere, to choose, became Old French eslire, whose past form gave eslite (Merriam-Webster, elite)",
+    "words": [
+     {
+      "word": "lesson",
+      "sum": null
+     },
+     {
+      "word": "elite",
+      "sum": null
+     }
+    ]
+   },
+   {
+    "label": "log",
+    "claim": "Greek logos, speech, word, reason, from the same root as legein, to gather, to speak (Watkins 2011)",
+    "words": [
+     {
+      "word": "logic",
+      "sum": "log + -ic"
+     },
+     {
+      "word": "analogy",
+      "sum": "ana- + log + -y"
+     },
+     {
+      "word": "anthology",
+      "sum": "antho + log + -y"
+     },
+     {
+      "word": "biology",
+      "sum": "bio + log + -y"
+     }
+    ]
+   },
+   {
+    "label": "logue",
+    "claim": "Greek logos, speech, word (Watkins 2011). Canadian spelling keeps the -ue of these words",
+    "words": [
+     {
+      "word": "dialogue",
+      "sum": "dia- + logue"
+     }
+    ]
+   },
+   {
+    "label": "lex",
+    "claim": "Greek legein, to speak. Watkins 2011 lists lexicon and dyslexia under it",
+    "words": [
+     {
+      "word": "lexicon",
+      "sum": "lex + -ic + -on"
+     }
+    ]
+   },
+   {
+    "label": "lego",
+    "claim": "Greek l&eacute;g&omacr; and Latin leg&omacr;, the verb itself. In Greek it means I gather, I count, I say; in Latin, I gather, I choose, I read (Wiktionary)",
+    "words": [
+     {
+      "word": "legomorphic",
+      "sum": "leg + -o + morph + -ic"
+     },
+     {
+      "word": "prolegomenon",
+      "sum": "pro- + leg + -omenon"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "deuk",
+  "page": "docs/roots/deuk.html",
+  "root": "*deuk-",
+  "gloss": "to lead, to pull",
+  "watkins": "deuk-",
+  "clusters": [
+   {
+    "label": "duce",
+    "claim": "Latin d&umacr;cere, to lead, after a prefix",
+    "words": [
+     {
+      "word": "produce",
+      "sum": "pro- + duce"
+     },
+     {
+      "word": "reduce",
+      "sum": "re- + duce"
+     },
+     {
+      "word": "introduce",
+      "sum": "intro- + duce"
+     },
+     {
+      "word": "induce",
+      "sum": "in- + duce"
+     },
+     {
+      "word": "conduce",
+      "sum": "con- + duce"
+     },
+     {
+      "word": "traduce",
+      "sum": "tra- + duce"
+     }
+    ]
+   },
+   {
+    "label": "duct",
+    "claim": "Latin ductus, a leading, from d&umacr;cere (Merriam-Webster, duct)",
+    "words": [
+     {
+      "word": "duct",
+      "sum": "duct"
+     },
+     {
+      "word": "product",
+      "sum": "pro- + duct"
+     },
+     {
+      "word": "reduction",
+      "sum": "re- + duct + -ion"
+     },
+     {
+      "word": "introduction",
+      "sum": "intro- + duct + -ion"
+     },
+     {
+      "word": "conduct",
+      "sum": "con- + duct"
+     },
+     {
+      "word": "induct",
+      "sum": "in- + duct"
+     },
+     {
+      "word": "deduct",
+      "sum": "de- + duct"
+     },
+     {
+      "word": "abduct",
+      "sum": "ab- + duct"
+     }
+    ]
+   },
+   {
+    "label": "duc",
+    "claim": "Latin &emacr;duc&amacr;re, to lead out, to bring up",
+    "words": [
+     {
+      "word": "educate",
+      "sum": "e- + duc + -ate"
+     }
+    ]
+   },
+   {
+    "label": "duke, duch, duit, due",
+    "claim": "Latin dux, a leader, from d&umacr;cere, became Anglo-French duc (Merriam-Webster, duke). Conduit came through Anglo-French from Latin cond&umacr;cere (Merriam-Webster, conduit)",
+    "words": [
+     {
+      "word": "duke",
+      "sum": "duke"
+     },
+     {
+      "word": "conduit",
+      "sum": "con- + duit"
+     },
+     {
+      "word": "subdue",
+      "sum": "sub- + due"
+     }
+    ]
+   },
+   {
+    "label": "tow, tug, tie, team",
+    "claim": "Old English t&emacr;on, to pull (tug), and togian, to drag (tow). Also t&imacr;gan, to bind (tie), and t&emacr;am, a family, a brood (team). English inherited these words; it did not borrow them",
+    "words": [
+     {
+      "word": "tow",
+      "sum": null
+     },
+     {
+      "word": "tie",
+      "sum": null
+     },
+     {
+      "word": "team",
+      "sum": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "sem",
+  "page": "docs/roots/sem.html",
+  "root": "*sem-",
+  "gloss": "one; as one, together",
+  "watkins": "sem-1",
+  "clusters": [
+   {
+    "label": "simil",
+    "claim": "Latin similis, of the same kind, like",
+    "words": [
+     {
+      "word": "similar",
+      "sum": "simil + -ar"
+     },
+     {
+      "word": "simile",
+      "sum": null
+     },
+     {
+      "word": "assimilate",
+      "sum": "as- + simil + -ate"
+     }
+    ]
+   },
+   {
+    "label": "simul",
+    "claim": "Latin simul, at the same time",
+    "words": [
+     {
+      "word": "simulate",
+      "sum": "simul + -ate"
+     },
+     {
+      "word": "simultaneous",
+      "sum": null
+     }
+    ]
+   },
+   {
+    "label": "semble",
+    "claim": "Latin simul, at the same time, in assemble and ensemble; and similis, like, in resemble. Both came through Old French (Etymonline, assemble)",
+    "words": [
+     {
+      "word": "assemble",
+      "sum": "as- + semble"
+     },
+     {
+      "word": "resemble",
+      "sum": "re- + semble"
+     },
+     {
+      "word": "ensemble",
+      "sum": "en- + semble"
+     }
+    ]
+   },
+   {
+    "label": "sim, sin",
+    "claim": "Latin simplus and simplex, simple, built as &lsquo;one-fold&rsquo;, and singulus, alone, single. Simple came through French (OED)",
+    "words": [
+     {
+      "word": "simple",
+      "sum": "sim + ple"
+     },
+     {
+      "word": "single",
+      "sum": null
+     }
+    ]
+   },
+   {
+    "label": "homo",
+    "claim": "Greek homos, same",
+    "words": [
+     {
+      "word": "homophone",
+      "sum": "homo + phone"
+     }
+    ]
+   },
+   {
+    "label": "same, some, seem",
+    "claim": "Old Norse samr, same, and s&oelig;mr, fitting; Old English sum, one, a certain one. Some is inherited; same and seem came from Old Norse",
+    "words": [
+     {
+      "word": "same",
+      "sum": null
+     },
+     {
+      "word": "seem",
+      "sum": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "med",
+  "page": "docs/roots/med.html",
+  "root": "*med-",
+  "gloss": "to take the right measure",
+  "watkins": "med-",
+  "clusters": [
+   {
+    "label": "mod, mode",
+    "claim": "Latin modus, measure, size, limit, manner",
+    "words": [
+     {
+      "word": "mode",
+      "sum": "mode"
+     },
+     {
+      "word": "model",
+      "sum": null
+     },
+     {
+      "word": "moderate",
+      "sum": null
+     },
+     {
+      "word": "modest",
+      "sum": null
+     },
+     {
+      "word": "modern",
+      "sum": null
+     }
+    ]
+   },
+   {
+    "label": "mod, after com-",
+    "claim": "Latin commod&amacr;re, built on com- and modus (Etymonline, accommodate)",
+    "words": [
+     {
+      "word": "accommodate",
+      "sum": "ac- + com- + mod(e) + -ate"
+     },
+     {
+      "word": "commodity",
+      "sum": "com- + mod + -ity"
+     }
+    ]
+   },
+   {
+    "label": "med",
+    "claim": "Latin med&emacr;r&imacr;, to look after, to heal, and medit&amacr;r&imacr;, to think about, to consider",
+    "words": [
+     {
+      "word": "medical",
+      "sum": "med + -ic + -al"
+     },
+     {
+      "word": "remedy",
+      "sum": null
+     },
+     {
+      "word": "meditate",
+      "sum": null
+     }
+    ]
+   },
+   {
+    "label": "mould",
+    "claim": "From Latin modus (Watkins 2011 lists mold under it), through French molde (OED)",
+    "words": [
+     {
+      "word": "mould",
+      "sum": null
+     }
+    ]
+   },
+   {
+    "label": "mete, must",
+    "claim": "Old English metan, to measure, and, possibly, m&omacr;tan, to have occasion, to be permitted or obliged",
+    "words": [
+     {
+      "word": "mete",
+      "sum": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "leuk",
+  "page": "docs/roots/leuk.html",
+  "root": "*leuk-",
+  "gloss": "light, brightness",
+  "watkins": "leuk-",
+  "clusters": [
+   {
+    "label": "lustr, lustre",
+    "claim": "Latin l&umacr;str&amacr;re, to purify, to illuminate (Watkins 2011). Latin ill&umacr;str&amacr;re is in- + l&umacr;str&amacr;re (Etymonline, illustrate)",
+    "words": [
+     {
+      "word": "illustrate",
+      "sum": "il- + lustr + -ate"
+     },
+     {
+      "word": "illustrious",
+      "sum": "il- + lustr + -ious"
+     },
+     {
+      "word": "lustre",
+      "sum": null
+     }
+    ]
+   },
+   {
+    "label": "lumen, lumin",
+    "claim": "Latin l&umacr;men, light, an opening",
+    "words": [
+     {
+      "word": "illuminate",
+      "sum": "il- + lumin + -ate"
+     },
+     {
+      "word": "luminous",
+      "sum": "lumin + -ous"
+     },
+     {
+      "word": "lumen",
+      "sum": "lumen"
+     }
+    ]
+   },
+   {
+    "label": "luc, lux",
+    "claim": "Latin l&umacr;x, light, and l&umacr;c&emacr;re, to shine",
+    "words": [
+     {
+      "word": "lucid",
+      "sum": "luc + -id"
+     },
+     {
+      "word": "lucent",
+      "sum": "luc + -ent"
+     },
+     {
+      "word": "pellucid",
+      "sum": "pel- + luc + -id"
+     },
+     {
+      "word": "lux",
+      "sum": "lux"
+     }
+    ]
+   },
+   {
+    "label": "lun, lune",
+    "claim": "Latin l&umacr;na, the moon",
+    "words": [
+     {
+      "word": "lune",
+      "sum": "lune"
+     }
+    ]
+   },
+   {
+    "label": "leuk",
+    "claim": "Greek leukos, clear, white (Watkins 2011, leuk-; Etymonline). The 1985 edition did not list it under this root",
+    "words": [
+     {
+      "word": "leukemia",
+      "sum": "leuk + -emia"
+     }
+    ]
+   },
+   {
+    "label": "light",
+    "claim": "Old English l&emacr;oht, light, from Germanic",
+    "words": [
+     {
+      "word": "light",
+      "sum": "light"
+     },
+     {
+      "word": "lightning",
+      "sum": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "per",
+  "page": "docs/roots/per.html",
+  "root": "*per-",
+  "gloss": "to try, to risk",
+  "watkins": "per-4",
+  "clusters": [
+   {
+    "label": "peri",
+    "claim": "Latin exper&imacr;r&imacr;, to try, to learn by trying: ex- and the verb&rsquo;s stem, per&imacr;-",
+    "words": [
+     {
+      "word": "experiment",
+      "sum": "ex- + peri + -ment"
+     },
+     {
+      "word": "experience",
+      "sum": "ex- + peri + -ence"
+     }
+    ]
+   },
+   {
+    "label": "pert",
+    "claim": "Latin expertus, tried, proved: the past form of exper&imacr;r&imacr; (Lewis and Short)",
+    "words": [
+     {
+      "word": "expert",
+      "sum": "ex- + pert"
+     }
+    ]
+   },
+   {
+    "label": "peril, parl",
+    "claim": "Latin per&imacr;culum, a trial, a danger",
+    "words": [
+     {
+      "word": "peril",
+      "sum": null
+     }
+    ]
+   },
+   {
+    "label": "pir",
+    "claim": "Greek peira, a trial, an attempt, and peir&amacr;n, to attempt",
+    "words": [
+     {
+      "word": "empirical",
+      "sum": "em- + pir + -ic + -al"
+     },
+     {
+      "word": "pirate",
+      "sum": null
+     }
+    ]
+   },
+   {
+    "label": "fear",
+    "claim": "Old English f&aelig;r, danger, a sudden calamity, from Germanic. English inherited it; it was not borrowed",
+    "words": [
+     {
+      "word": "fear",
+      "sum": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "sign",
+  "page": "docs/roots/sign.html",
+  "root": "sign",
+  "gloss": "a mark",
+  "watkins": null,
+  "clusters": [
+   {
+    "label": "sign, g silent",
+    "claim": "sign at the end of a word, or with an English ending after it",
+    "words": [
+     {
+      "word": "sign",
+      "sum": "sign"
+     },
+     {
+      "word": "design",
+      "sum": "de- + sign"
+     },
+     {
+      "word": "assign",
+      "sum": "as- + sign"
+     },
+     {
+      "word": "resign",
+      "sum": "re- + sign"
+     }
+    ]
+   },
+   {
+    "label": "sign, g said",
+    "claim": "sign before -al, -ature, -ify and -ate: the g closes the syllable, sig, and the i is short",
+    "words": [
+     {
+      "word": "signal",
+      "sum": "sign + -al"
+     },
+     {
+      "word": "signature",
+      "sum": "sign + -ature"
+     },
+     {
+      "word": "signify",
+      "sum": "sign + -i + -fy"
+     },
+     {
+      "word": "designate",
+      "sum": "de- + sign + -ate"
+     },
+     {
+      "word": "resignation",
+      "sum": "re- + sign + -ation"
+     },
+     {
+      "word": "signet",
+      "sum": "sign + -et"
+     }
+    ]
+   },
+   {
+    "label": "seal, sig",
+    "claim": "Latin sigillum, a seal, a diminutive of signum (Merriam-Webster, seal)",
+    "words": [
+     {
+      "word": "seal",
+      "sum": "seal"
+     },
+     {
+      "word": "sigil",
+      "sum": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "steg",
+  "page": "docs/roots/steg.html",
+  "root": "*(s)teg-",
+  "gloss": "to cover",
+  "watkins": "(s)teg-",
+  "clusters": [
+   {
+    "label": "tect",
+    "claim": "Latin t&emacr;ctus, covered, the past form of tegere (latindictionary.io). With pro-, covered in front; with de-, uncovered",
+    "words": [
+     {
+      "word": "protect",
+      "sum": "pro- + tect"
+     },
+     {
+      "word": "protection",
+      "sum": "pro- + tect + -ion"
+     },
+     {
+      "word": "protectively",
+      "sum": "pro- + tect + -ive + -ly"
+     },
+     {
+      "word": "unprotected",
+      "sum": "un- + pro- + tect + -ed"
+     },
+     {
+      "word": "detect",
+      "sum": "de- + tect"
+     }
+    ]
+   },
+   {
+    "label": "tile, toga",
+    "claim": "Latin t&#x0113;gula, a tile, a word English has had since Old English (OED); Latin toga, a covering",
+    "words": [
+     {
+      "word": "tile",
+      "sum": null
+     }
+    ]
+   },
+   {
+    "label": "steg",
+    "claim": "Greek stegein, to cover (Watkins 2011), and stegos, a roof (Etymonline, *(s)teg-): the root with its s",
+    "words": [
+     {
+      "word": "stegosaurus",
+      "sum": null
+     }
+    ]
+   },
+   {
+    "label": "thatch, deck",
+    "claim": "Old English &thorn;eccan, to cover, and Middle Dutch dec, a roof, a covering. These Germanic words have k where Latin has g (Watkins 2011, table of sound correspondences)",
+    "words": [
+     {
+      "word": "thatch",
+      "sum": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "form",
+  "page": "docs/roots/form.html",
+  "root": "form",
+  "gloss": "a shape",
+  "watkins": null,
+  "clusters": [
+   {
+    "label": "form",
+    "claim": "Latin forma, form, shape, through Old French forme (Etymonline, form). De Vaan (2008, p. 233) calls its origin uncertain: perhaps from an older *morma, perhaps borrowed, like Greek morph&emacr;, from a third language. The verb inform is from Latin inf&omacr;rm&amacr;re, to shape, through Old French enformer (Dictionary.com, inform)",
+    "words": [
+     {
+      "word": "form",
+      "sum": "form"
+     },
+     {
+      "word": "formal",
+      "sum": "form + -al"
+     },
+     {
+      "word": "formation",
+      "sum": "form + -ation"
+     },
+     {
+      "word": "inform",
+      "sum": "in- + form"
+     },
+     {
+      "word": "misinform",
+      "sum": "mis- + in- + form"
+     },
+     {
+      "word": "reform",
+      "sum": "re- + form"
+     },
+     {
+      "word": "transform",
+      "sum": "trans- + form"
+     },
+     {
+      "word": "conform",
+      "sum": "con- + form"
+     },
+     {
+      "word": "uniform",
+      "sum": "uni- + form"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "aug",
+  "page": "docs/roots/aug.html",
+  "root": "*aug-",
+  "gloss": "to increase",
+  "watkins": "aug-1",
+  "clusters": [
+   {
+    "label": "author",
+    "claim": "Latin auctor, from auge&omacr;, to increase, to originate, through Old French autor (Wiktionary, author). The h is not in the Latin",
+    "words": [
+     {
+      "word": "author",
+      "sum": "author"
+     },
+     {
+      "word": "authorship",
+      "sum": "author + -ship"
+     },
+     {
+      "word": "authority",
+      "sum": "author + -ity"
+     },
+     {
+      "word": "authorize",
+      "sum": "author + -ize"
+     }
+    ]
+   },
+   {
+    "label": "aug, auct",
+    "claim": "Latin aug&emacr;re, to increase, and its past form auctus (latindictionary.io)",
+    "words": [
+     {
+      "word": "augment",
+      "sum": "aug + -ment"
+     },
+     {
+      "word": "auction",
+      "sum": "auct + -ion"
+     }
+    ]
+   },
+   {
+    "label": "eke, wax",
+    "claim": "Old English &emacr;acan, to increase, and weaxan, to grow. These came through Germanic, not through Latin",
+    "words": [
+     {
+      "word": "eke",
+      "sum": "eke"
+     },
+     {
+      "word": "waist",
+      "sum": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "skribh",
+  "page": "docs/roots/skribh.html",
+  "root": "*skribh-",
+  "gloss": "to cut, to separate, to sift",
+  "watkins": "skr&imacr;bh-",
+  "clusters": [
+   {
+    "label": "scribe",
+    "claim": "Latin scr&imacr;bere, to scratch, to incise, to write. Scribble is from Medieval Latin scr&imacr;bill&amacr;re (Merriam-Webster, scribble)",
+    "words": [
+     {
+      "word": "scribe",
+      "sum": "scribe"
+     },
+     {
+      "word": "scribble",
+      "sum": "scrib(e)+b + -le"
+     },
+     {
+      "word": "describe",
+      "sum": "de- + scribe"
+     },
+     {
+      "word": "prescribe",
+      "sum": "pre- + scribe"
+     },
+     {
+      "word": "subscribe",
+      "sum": "sub- + scribe"
+     },
+     {
+      "word": "inscribe",
+      "sum": "in- + scribe"
+     },
+     {
+      "word": "transcribe",
+      "sum": "tran- + scribe"
+     }
+    ]
+   },
+   {
+    "label": "script",
+    "claim": "Latin scr&imacr;ptus, written, the past form of scr&imacr;bere (Allen and Greenough, &sect;15.6)",
+    "words": [
+     {
+      "word": "script",
+      "sum": "script"
+     },
+     {
+      "word": "scripture",
+      "sum": "script + -ure"
+     },
+     {
+      "word": "description",
+      "sum": "de- + script + -ion"
+     },
+     {
+      "word": "prescription",
+      "sum": "pre- + script + -ion"
+     },
+     {
+      "word": "subscription",
+      "sum": "sub- + script + -ion"
+     },
+     {
+      "word": "inscription",
+      "sum": "in- + script + -ion"
+     },
+     {
+      "word": "transcript",
+      "sum": "tran- + script"
+     },
+     {
+      "word": "conscript",
+      "sum": "con- + script"
+     },
+     {
+      "word": "manuscript",
+      "sum": "manu + script"
+     }
+    ]
+   },
+   {
+    "label": "shrive",
+    "claim": "Old English scr&imacr;fan, to set down a penance, from Latin scr&imacr;bere (Etymonline, script)",
+    "words": [
+     {
+      "word": "shrive",
+      "sum": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "spek",
+  "page": "docs/roots/spek.html",
+  "root": "*spek-",
+  "gloss": "to look, to observe",
+  "watkins": "spek-",
+  "clusters": [
+   {
+    "label": "spec",
+    "claim": "Latin speci&emacr;s, a seeing, a sight, a form (Watkins 2011), also a kind; speci&amacr;lis, belonging to a particular kind (Etymonline, especial)",
+    "words": [
+     {
+      "word": "special",
+      "sum": "spec + -ial"
+     },
+     {
+      "word": "especially",
+      "sum": null
+     },
+     {
+      "word": "species",
+      "sum": "spec + -ies"
+     },
+     {
+      "word": "specific",
+      "sum": "spec + -ific"
+     }
+    ]
+   },
+   {
+    "label": "spect",
+    "claim": "Latin spect&amacr;re, to look at, a frequentative of specere (Wiktionary, exspect&omacr;)",
+    "words": [
+     {
+      "word": "spectacle",
+      "sum": "spect + -acle"
+     },
+     {
+      "word": "inspect",
+      "sum": "in- + spect"
+     },
+     {
+      "word": "respect",
+      "sum": "re- + spect"
+     },
+     {
+      "word": "expect",
+      "sum": "ex- + (s)pect"
+     },
+     {
+      "word": "suspect",
+      "sum": "su- + spect"
+     }
+    ]
+   },
+   {
+    "label": "spic",
+    "claim": "Latin -spicere, the form of specere after a prefix: pr&omacr;spicere is pr&omacr;- + speci&omacr; (Wiktionary, pr&omacr;spici&omacr;)",
+    "words": [
+     {
+      "word": "suspicion",
+      "sum": "su- + spic + -ion"
+     },
+     {
+      "word": "conspicuous",
+      "sum": "con- + spic + -uous"
+     },
+     {
+      "word": "auspicious",
+      "sum": "au + spic + -ious"
+     }
+    ]
+   },
+   {
+    "label": "scope",
+    "claim": "Greek skopein, to see, and skopos, one who watches, a goal; skeptesthai, to examine. English scope came through Italian scopo (OED)",
+    "words": [
+     {
+      "word": "scope",
+      "sum": "scope"
+     },
+     {
+      "word": "telescope",
+      "sum": "tele + scope"
+     },
+     {
+      "word": "skeptic",
+      "sum": "skept + -ic"
+     },
+     {
+      "word": "bishop",
+      "sum": null
+     }
+    ]
+   },
+   {
+    "label": "spy",
+    "claim": "Old French espier, to watch, from a Germanic word",
+    "words": [
+     {
+      "word": "spy",
+      "sum": "spy"
+     }
+    ]
+   },
+   {
+    "label": "spice",
+    "claim": "Old French espice, from Late Latin speci&emacr;s (Wiktionary, spice)",
+    "words": [
+     {
+      "word": "spice",
+      "sum": "spice"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "ghend",
+  "page": "docs/roots/ghend.html",
+  "root": "*ghend-",
+  "gloss": "to seize, to take",
+  "watkins": "ghend-",
+  "clusters": [
+   {
+    "label": "hend",
+    "claim": "Latin prehendere, to grasp or seize: prae-, before, and -hendere, a form not found without a prefix (Wiktionary, prehendo)",
+    "words": [
+     {
+      "word": "comprehend",
+      "sum": "com- + pre- + hend"
+     },
+     {
+      "word": "apprehend",
+      "sum": "ap- + pre- + hend"
+     }
+    ]
+   },
+   {
+    "label": "hens",
+    "claim": "Latin prehensum, a form of prehendere (Wiktionary, prehendo)",
+    "words": [
+     {
+      "word": "comprehension",
+      "sum": "com- + pre- + hens + -ion"
+     },
+     {
+      "word": "apprehension",
+      "sum": "ap- + pre- + hens + -ion"
+     },
+     {
+      "word": "reprehensible",
+      "sum": "re- + pre- + hens + -ible"
+     }
+    ]
+   },
+   {
+    "label": "prise",
+    "claim": "Old French prendre, to take, from Latin prehendere; its form prise, taken (Indo-European Lexicon; Etymonline, surprise)",
+    "words": [
+     {
+      "word": "surprise",
+      "sum": "sur- + prise"
+     },
+     {
+      "word": "comprise",
+      "sum": "com- + prise"
+     },
+     {
+      "word": "prize",
+      "sum": null
+     }
+    ]
+   },
+   {
+    "label": "prison",
+    "claim": "Old French prison, from Latin prehensionem, a seizing (Wiktionary, via Kaikki)",
+    "words": [
+     {
+      "word": "prison",
+      "sum": "prison"
+     }
+    ]
+   },
+   {
+    "label": "pred",
+    "claim": "Latin praeda, booty or game hunted, probably from earlier praeheda, something seized before (Etymonline, prey)",
+    "words": [
+     {
+      "word": "prey",
+      "sum": "prey"
+     },
+     {
+      "word": "predator",
+      "sum": "pred + -at(e) + -or"
+     }
+    ]
+   },
+   {
+    "label": "get",
+    "claim": "Old Norse geta, to obtain, from Proto-Germanic *getan (Etymonline, get)",
+    "words": [
+     {
+      "word": "get",
+      "sum": "get"
+     },
+     {
+      "word": "forget",
+      "sum": "for- + get"
+     },
+     {
+      "word": "beget",
+      "sum": "be- + get"
+     },
+     {
+      "word": "got",
+      "sum": "got"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "gno",
+  "page": "docs/roots/gno.html",
+  "root": "*gno-",
+  "gloss": "to know",
+  "watkins": "gno-",
+  "clusters": [
+   {
+    "label": "know",
+    "claim": "Old English cnawan, from Proto-Germanic *knew- and the root *gno- (Etymonline, known)",
+    "words": [
+     {
+      "word": "know",
+      "sum": "know"
+     },
+     {
+      "word": "knowledge",
+      "sum": "knowledge"
+     }
+    ]
+   },
+   {
+    "label": "couth",
+    "claim": "Old English cuþ, known, beside cunnan, to know how, be able (Indo-European Lexicon)",
+    "words": [
+     {
+      "word": "can",
+      "sum": null
+     },
+     {
+      "word": "uncouth",
+      "sum": "un- + couth"
+     }
+    ]
+   },
+   {
+    "label": "cogn, cognit",
+    "claim": "Latin cognoscere, to get to know, and cognitum, known; Latin wrote the root gnoscere or noscere (Indo-European Lexicon)",
+    "words": [
+     {
+      "word": "cognition",
+      "sum": "cognit + -ion"
+     },
+     {
+      "word": "recognize",
+      "sum": "re- + cogn + -ize"
+     },
+     {
+      "word": "incognito",
+      "sum": null
+     }
+    ]
+   },
+   {
+    "label": "quaint",
+    "claim": "Old French cointe and acointier; Latin accognitus, acquainted with, from cognitus (Etymonline, acquaint; Indo-European Lexicon)",
+    "words": [
+     {
+      "word": "quaint",
+      "sum": "quaint"
+     }
+    ]
+   },
+   {
+    "label": "not, notice",
+    "claim": "Latin (g)noscere, to get to know, with notio and notitia (Watkins 2011, gn&omacr;-)",
+    "words": [
+     {
+      "word": "notion",
+      "sum": "not + -ion"
+     }
+    ]
+   },
+   {
+    "label": "note",
+    "claim": "Latin nota, a mark, note, sign. Watkins (2011, gn&omacr;-) says it is &ldquo;traditionally but improbably&rdquo; referred to the root. The Indo-European Lexicon lists it there. De Vaan (2008, p. 414) is firmer: nota cannot come from the root for know.",
+    "words": [
+     {
+      "word": "note",
+      "sum": "note"
+     }
+    ]
+   },
+   {
+    "label": "noble",
+    "claim": "Latin nobilis, knowable, known, famous (Watkins 2011, gn&omacr;-; Wiktionary, nobilis, via Kaikki)",
+    "words": [
+     {
+      "word": "noble",
+      "sum": "noble"
+     }
+    ]
+   },
+   {
+    "label": "norm",
+    "claim": "Latin norma, a carpenter&rsquo;s square, a rule. Watkins (2011, gn&omacr;-) says it is &ldquo;traditionally but improbably&rdquo; referred to the root. The Indo-European Lexicon lists it there.",
+    "words": [
+     {
+      "word": "norm",
+      "sum": "norm"
+     }
+    ]
+   },
+   {
+    "label": "narr",
+    "claim": "Latin narrare, to tell, from gnarus, knowing, expert (Watkins 2011, gn&omacr;-; Wiktionary, narro)",
+    "words": [
+     {
+      "word": "narrate",
+      "sum": "narr + -ate"
+     }
+    ]
+   },
+   {
+    "label": "ignore",
+    "claim": "Latin ignorare, not to know, to disregard: i- for in-, not (Watkins 2011, gn&omacr;-)",
+    "words": [
+     {
+      "word": "ignore",
+      "sum": "ignore"
+     }
+    ]
+   },
+   {
+    "label": "gnos, gnost",
+    "claim": "Greek gignōskein, to come to know, gnōsis, knowledge, diagnōsis and prognōsis (Indo-European Lexicon)",
+    "words": [
+     {
+      "word": "diagnosis",
+      "sum": "dia- + gnos + -is"
+     },
+     {
+      "word": "diagnostic",
+      "sum": "dia- + gnost + -ic"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "skei",
+  "page": "docs/roots/skei.html",
+  "root": "*skei-",
+  "gloss": "to cut, to split",
+  "watkins": "skei-",
+  "clusters": [
+   {
+    "label": "sci",
+    "claim": "Latin sc&imacr;re, to know, from an older sense: &lsquo;to separate one thing from another&rsquo;, &lsquo;discern&rsquo; (Watkins 2011, skei-)",
+    "words": [
+     {
+      "word": "science",
+      "sum": "sci + -ence"
+     },
+     {
+      "word": "conscience",
+      "sum": "con- + sci + -ence"
+     },
+     {
+      "word": "omniscient",
+      "sum": "omni- + sci + -ent"
+     }
+    ]
+   },
+   {
+    "label": "nice",
+    "claim": "Latin nescius, not knowing, from nesc&imacr;re, not to know (Merriam-Webster, nice)",
+    "words": [
+     {
+      "word": "nice",
+      "sum": null
+     }
+    ]
+   },
+   {
+    "label": "scind",
+    "claim": "Latin scindere, to split (Watkins 2011)",
+    "words": [
+     {
+      "word": "rescind",
+      "sum": "re- + scind"
+     }
+    ]
+   },
+   {
+    "label": "schis",
+    "claim": "Greek skhizein, to split (Watkins 2011)",
+    "words": [
+     {
+      "word": "schism",
+      "sum": null
+     }
+    ]
+   },
+   {
+    "label": "shed, shin",
+    "claim": "Old English sc&emacr;adan, to separate, and scinu, the shin, from &lsquo;a piece cut off&rsquo; (Watkins 2011)",
+    "words": [
+     {
+      "word": "shed",
+      "sum": null
+     }
+    ]
+   },
+   {
+    "label": "ski",
+    "claim": "Old Norse sk&imacr;dh, a log, a stick, a snowshoe (Watkins 2011). English took ski from Norwegian in the 1700s (OED)",
+    "words": [
+     {
+      "word": "ski",
+      "sum": "ski"
+     }
+    ]
+   },
+   {
+    "label": "squire",
+    "claim": "Latin sc&umacr;tum, a shield, from &lsquo;a board&rsquo; (Watkins 2011)",
+    "words": [
+     {
+      "word": "esquire",
+      "sum": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "ar",
+  "page": "docs/roots/ar.html",
+  "root": "*ar-",
+  "gloss": "to fit together",
+  "watkins": "ar-",
+  "clusters": [
+   {
+    "label": "art",
+    "claim": "Latin ars, stem art-, art, skill, craft (Watkins 2011)",
+    "words": [
+     {
+      "word": "art",
+      "sum": "art"
+     },
+     {
+      "word": "artful",
+      "sum": "art + -ful"
+     },
+     {
+      "word": "artificial",
+      "sum": "art + -i + -fic + -ial"
+     },
+     {
+      "word": "artisan",
+      "sum": null
+     }
+    ]
+   },
+   {
+    "label": "arm",
+    "claim": "Old English earm, the arm, and Latin arma, tools, arms (Watkins 2011). Both come from one form of the root",
+    "words": [
+     {
+      "word": "arm",
+      "sum": "arm"
+     },
+     {
+      "word": "army",
+      "sum": null
+     }
+    ]
+   },
+   {
+    "label": "harmon",
+    "claim": "Greek harmonia, a joint, harmony, from harmos, a joint (Merriam-Webster, harmony; Watkins 2011)",
+    "words": [
+     {
+      "word": "harmony",
+      "sum": "harmon + -y"
+     }
+    ]
+   },
+   {
+    "label": "article, arthr",
+    "claim": "Latin artus, a joint, and Greek arthron, a joint (Watkins 2011)",
+    "words": [
+     {
+      "word": "article",
+      "sum": null
+     }
+    ]
+   },
+   {
+    "label": "aristo",
+    "claim": "Greek aristos, best (Watkins 2011)",
+    "words": [
+     {
+      "word": "aristocracy",
+      "sum": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "sta",
+  "page": "docs/roots/sta.html",
+  "root": "*sta-",
+  "gloss": "to stand",
+  "watkins": "sta-",
+  "clusters": [
+   {
+    "label": "stand",
+    "claim": "Old English standan, to stand (Watkins 2011)",
+    "words": [
+     {
+      "word": "stand",
+      "sum": "stand"
+     },
+     {
+      "word": "understand",
+      "sum": "under- + stand"
+     },
+     {
+      "word": "standard",
+      "sum": null
+     }
+    ]
+   },
+   {
+    "label": "stead",
+    "claim": "Old English stede, a place (Watkins 2011)",
+    "words": [
+     {
+      "word": "stead",
+      "sum": "stead"
+     }
+    ]
+   },
+   {
+    "label": "stat, state",
+    "claim": "Latin st&amacr;re, to stand, its past form status, and stat&umacr;ra, height (Watkins 2011)",
+    "words": [
+     {
+      "word": "station",
+      "sum": "stat + -ion"
+     },
+     {
+      "word": "state",
+      "sum": "state"
+     }
+    ]
+   },
+   {
+    "label": "stant, stance",
+    "claim": "Latin st&amacr;re, to stand, with its forms stans, stantis, standing (Watkins 2011)",
+    "words": [
+     {
+      "word": "distant",
+      "sum": "di- + stant"
+     },
+     {
+      "word": "instant",
+      "sum": "in- + stant"
+     },
+     {
+      "word": "constant",
+      "sum": "con- + stant"
+     }
+    ]
+   },
+   {
+    "label": "stitute",
+    "claim": "Latin statuere, to set up, to make stand, which after a prefix became -stituere (Watkins 2011)",
+    "words": [
+     {
+      "word": "institute",
+      "sum": "in- + stitute"
+     }
+    ]
+   },
+   {
+    "label": "sist",
+    "claim": "Latin sistere, to set, to stop, to stand (Watkins 2011)",
+    "words": [
+     {
+      "word": "assist",
+      "sum": "as- + sist"
+     },
+     {
+      "word": "insist",
+      "sum": "in- + sist"
+     },
+     {
+      "word": "exist",
+      "sum": "ex- + (s)ist"
+     }
+    ]
+   },
+   {
+    "label": "other spellings",
+    "claim": "Watkins 2011 lists all these under *sta-, through Latin, Greek and Old English",
+    "words": [
+     {
+      "word": "stable",
+      "sum": null
+     },
+     {
+      "word": "stool",
+      "sum": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "gene",
+  "page": "docs/roots/gene.html",
+  "root": "*gena-",
+  "gloss": "to give birth",
+  "watkins": "gena-",
+  "clusters": [
+   {
+    "label": "nat, nate",
+    "claim": "Latin n&amacr;sc&imacr;, to be born, earlier gn&amacr;sc&imacr;, and its past form n&amacr;tus, born (Watkins 2011)",
+    "words": [
+     {
+      "word": "nature",
+      "sum": "nat + -ure"
+     },
+     {
+      "word": "nation",
+      "sum": "nat + -ion"
+     },
+     {
+      "word": "native",
+      "sum": "nat + -ive"
+     }
+    ]
+   },
+   {
+    "label": "gener",
+    "claim": "Latin genus, race, kind, with the stem gener- (Watkins 2011)",
+    "words": [
+     {
+      "word": "generate",
+      "sum": "gener + -ate"
+     },
+     {
+      "word": "general",
+      "sum": "gener + -al"
+     },
+     {
+      "word": "gender",
+      "sum": null
+     }
+    ]
+   },
+   {
+    "label": "kin, kind, king",
+    "claim": "Old English cyn, family, kin, and gecynd, origin, kind (Watkins 2011)",
+    "words": [
+     {
+      "word": "kin",
+      "sum": "kin"
+     },
+     {
+      "word": "kind",
+      "sum": "kind"
+     },
+     {
+      "word": "king",
+      "sum": "king"
+     }
+    ]
+   },
+   {
+    "label": "gen",
+    "claim": "Greek -gen&emacr;s, born of, through French -g&egrave;ne (Etymonline, -gen)",
+    "words": [
+     {
+      "word": "hydrogen",
+      "sum": null
+     }
+    ]
+   },
+   {
+    "label": "other spellings",
+    "claim": "Watkins 2011 lists all these under *gena-",
+    "words": [
+     {
+      "word": "gentle",
+      "sum": null
+     },
+     {
+      "word": "germ",
+      "sum": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "port",
+  "page": "docs/roots/port.html",
+  "root": "*per-",
+  "gloss": "to lead, to pass over",
+  "watkins": "per-2",
+  "clusters": [
+   {
+    "label": "port: carry",
+    "claim": "Latin port&amacr;re, to carry (Watkins 2011)",
+    "words": [
+     {
+      "word": "export",
+      "sum": "ex- + port"
+     },
+     {
+      "word": "report",
+      "sum": "re- + port"
+     },
+     {
+      "word": "transport",
+      "sum": "trans- + port"
+     }
+    ]
+   },
+   {
+    "label": "port: harbour, gate",
+    "claim": "Latin portus, harbour, and porta, gate (Watkins 2011)",
+    "words": [
+     {
+      "word": "port",
+      "sum": "port"
+     }
+    ]
+   },
+   {
+    "label": "fare",
+    "claim": "Old English faran, to travel, to get along (Watkins 2011)",
+    "words": [
+     {
+      "word": "fare",
+      "sum": "fare"
+     }
+    ]
+   },
+   {
+    "label": "other spellings",
+    "claim": "Watkins 2011 lists all these under *per-2",
+    "words": [
+     {
+      "word": "ford",
+      "sum": null
+     },
+     {
+      "word": "sport",
+      "sum": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "sker",
+  "page": "docs/roots/sker.html",
+  "root": "*sker-",
+  "gloss": "to cut",
+  "watkins": "sker-1",
+  "clusters": [
+   {
+    "label": "share, shear",
+    "claim": "Old English sceran, to cut, and scearu, a portion (Watkins 2011)",
+    "words": [
+     {
+      "word": "share",
+      "sum": "share"
+     }
+    ]
+   },
+   {
+    "label": "sharp",
+    "claim": "Old English scearp, sharp (Watkins 2011)",
+    "words": [
+     {
+      "word": "sharp",
+      "sum": "sharp"
+     }
+    ]
+   },
+   {
+    "label": "short, shirt, skirt",
+    "claim": "Old English scort, cut, short, and scyrte, a cut piece; Old Norse skyrta, a shirt (Watkins 2011)",
+    "words": [
+     {
+      "word": "short",
+      "sum": "short"
+     },
+     {
+      "word": "shirt",
+      "sum": "shirt"
+     }
+    ]
+   },
+   {
+    "label": "score, shore",
+    "claim": "Old Norse skor, a notch, a tally; Old English scora, a shore (Watkins 2011)",
+    "words": [
+     {
+      "word": "score",
+      "sum": "score"
+     },
+     {
+      "word": "shore",
+      "sum": "shore"
+     }
+    ]
+   },
+   {
+    "label": "other spellings",
+    "claim": "Watkins 2011 lists all these under *sker-1",
+    "words": [
+     {
+      "word": "shard",
+      "sum": null
+     },
+     {
+      "word": "curt",
+      "sum": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "reg",
+  "page": "docs/roots/reg.html",
+  "root": "*reg-",
+  "gloss": "to move in a straight line; to rule",
+  "watkins": "reg-",
+  "clusters": [
+   {
+    "label": "right",
+    "claim": "Old English riht, right, just, correct, straight (Watkins 2011)",
+    "words": [
+     {
+      "word": "right",
+      "sum": "right"
+     }
+    ]
+   },
+   {
+    "label": "rect, reg",
+    "claim": "Latin regere, to lead straight, guide, rule, and its past form r&emacr;ctus, straight (Watkins 2011)",
+    "words": [
+     {
+      "word": "correct",
+      "sum": "cor- + rect"
+     },
+     {
+      "word": "direct",
+      "sum": "di- + rect"
+     },
+     {
+      "word": "erect",
+      "sum": "e- + rect"
+     }
+    ]
+   },
+   {
+    "label": "rule, rail",
+    "claim": "Latin r&emacr;gula, a straight piece of wood, a rod (Watkins 2011), through French reule (OED)",
+    "words": [
+     {
+      "word": "rule",
+      "sum": "rule"
+     },
+     {
+      "word": "rail",
+      "sum": "rail"
+     }
+    ]
+   },
+   {
+    "label": "rich",
+    "claim": "Old English r&imacr;ce, strong, powerful, and Old French riche, wealthy (Watkins 2011)",
+    "words": [
+     {
+      "word": "rich",
+      "sum": "rich"
+     }
+    ]
+   },
+   {
+    "label": "other spellings",
+    "claim": "Watkins 2011 lists all these under *reg-",
+    "words": [
+     {
+      "word": "royal",
+      "sum": null
+     },
+     {
+      "word": "address",
+      "sum": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "to",
+  "page": "docs/roots/to.html",
+  "root": "*to-",
+  "gloss": "that: a word for pointing",
+  "watkins": "to-",
+  "clusters": [
+   {
+    "label": "the, this, that",
+    "claim": "Old English th&emacr;, thes and th&aelig;t (Watkins 2011)",
+    "words": [
+     {
+      "word": "the",
+      "sum": "the"
+     }
+    ]
+   },
+   {
+    "label": "then, than, there, thus",
+    "claim": "Old English thanne, then, th&aelig;r, there, and thus (Watkins 2011)",
+    "words": [
+     {
+      "word": "then",
+      "sum": "then"
+     }
+    ]
+   },
+   {
+    "label": "they, them, their",
+    "claim": "Old Norse their, theim and theira, and Old English th&aelig;m (Watkins 2011)",
+    "words": [
+     {
+      "word": "they",
+      "sum": "they"
+     }
+    ]
+   },
+   {
+    "label": "other spellings",
+    "claim": "Watkins 2011 lists these under *to-",
+    "words": [
+     {
+      "word": "though",
+      "sum": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "kwo",
+  "page": "docs/roots/kwo.html",
+  "root": "*kwo-",
+  "gloss": "who, what: a word for asking",
+  "watkins": "kwo-",
+  "clusters": [
+   {
+    "label": "wh",
+    "claim": "Old English hw&amacr;, who, hw&aelig;t, what, hw&yacute;, why, hwilc, which, hwanne, when, and hw&aelig;r, where (Watkins 2011)",
+    "words": [
+     {
+      "word": "who",
+      "sum": "who"
+     },
+     {
+      "word": "what",
+      "sum": "what"
+     },
+     {
+      "word": "when",
+      "sum": "when"
+     },
+     {
+      "word": "whether",
+      "sum": "whether"
+     }
+    ]
+   },
+   {
+    "label": "how",
+    "claim": "Old English h&umacr;, how (Watkins 2011)",
+    "words": [
+     {
+      "word": "how",
+      "sum": "how"
+     }
+    ]
+   },
+   {
+    "label": "qu",
+    "claim": "Latin qu&amacr;lis, of what kind, quantus, how great, and quot, how many (Watkins 2011)",
+    "words": [
+     {
+      "word": "quality",
+      "sum": null
+     }
+    ]
+   },
+   {
+    "label": "other spellings",
+    "claim": "Watkins 2011 lists these under *kwo-",
+    "words": [
+     {
+      "word": "either",
+      "sum": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "oino",
+  "page": "docs/roots/oino.html",
+  "root": "*oi-no-",
+  "gloss": "one",
+  "watkins": "oi-no-",
+  "clusters": [
+   {
+    "label": "one, an",
+    "claim": "Old English &amacr;n, one (Watkins 2011)",
+    "words": [
+     {
+      "word": "one",
+      "sum": "one"
+     },
+     {
+      "word": "an",
+      "sum": "an"
+     }
+    ]
+   },
+   {
+    "label": "any",
+    "claim": "Old English &aelig;nig, one, anyone (Watkins 2011)",
+    "words": [
+     {
+      "word": "any",
+      "sum": "any"
+     }
+    ]
+   },
+   {
+    "label": "un, uni",
+    "claim": "Latin &umacr;nus, one (Watkins 2011), written oino in Old Latin (de Vaan 2008, p. 642)",
+    "words": [
+     {
+      "word": "union",
+      "sum": "un + -ion"
+     },
+     {
+      "word": "uniform",
+      "sum": "uni- + form"
+     }
+    ]
+   },
+   {
+    "label": "inch, ounce",
+    "claim": "Latin uncia, one twelfth of a unit (Watkins 2011)",
+    "words": [
+     {
+      "word": "inch",
+      "sum": null
+     }
+    ]
+   },
+   {
+    "label": "other spellings",
+    "claim": "Watkins 2011 lists these under *oi-no-",
+    "words": [
+     {
+      "word": "eleven",
+      "sum": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "magh",
+  "page": "docs/roots/magh.html",
+  "root": "*magh-",
+  "gloss": "to be able, to have power",
+  "watkins": "magh-",
+  "clusters": [
+   {
+    "label": "may",
+    "claim": "Old English magan, to be able (Watkins 2011)",
+    "words": [
+     {
+      "word": "may",
+      "sum": "may"
+     }
+    ]
+   },
+   {
+    "label": "might",
+    "claim": "Old English miht, power (Watkins 2011)",
+    "words": [
+     {
+      "word": "might",
+      "sum": "might"
+     }
+    ]
+   },
+   {
+    "label": "main",
+    "claim": "Old English m&aelig;gen, power (Watkins 2011)",
+    "words": [
+     {
+      "word": "main",
+      "sum": "main"
+     }
+    ]
+   },
+   {
+    "label": "mechan",
+    "claim": "Greek m&emacr;khan&emacr;, in Doric m&amacr;khan&amacr;, a device: &lsquo;that which enables&rsquo; (Watkins 2011)",
+    "words": [
+     {
+      "word": "mechanic",
+      "sum": "mechan + -ic"
+     }
+    ]
+   },
+   {
+    "label": "mag",
+    "claim": "Greek magos, from Old Persian magu&scaron;, a member of a priestly caste (Watkins 2011; Merriam-Webster)",
+    "words": [
+     {
+      "word": "magic",
+      "sum": "mag + -ic"
+     }
+    ]
+   },
+   {
+    "label": "other spellings",
+    "claim": "Watkins (2011) lists machine, mechanism and magus under the root",
+    "words": [
+     {
+      "word": "machine",
+      "sum": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "werg",
+  "page": "docs/roots/werg.html",
+  "root": "*werg-",
+  "gloss": "to do",
+  "watkins": "werg-",
+  "clusters": [
+   {
+    "label": "work",
+    "claim": "Old English weorc, work (Watkins 2011)",
+    "words": [
+     {
+      "word": "work",
+      "sum": "work"
+     }
+    ]
+   },
+   {
+    "label": "wright",
+    "claim": "Old English wryhta, a maker (Watkins 2011)",
+    "words": [
+     {
+      "word": "wright",
+      "sum": "wright"
+     }
+    ]
+   },
+   {
+    "label": "erg",
+    "claim": "Greek ergon, work, action (Watkins 2011)",
+    "words": [
+     {
+      "word": "energy",
+      "sum": null
+     }
+    ]
+   },
+   {
+    "label": "organ",
+    "claim": "Greek organon, a tool, an instrument (Watkins 2011; Merriam-Webster)",
+    "words": [
+     {
+      "word": "organ",
+      "sum": "organ"
+     },
+     {
+      "word": "organize",
+      "sum": "organ + -ize"
+     }
+    ]
+   },
+   {
+    "label": "other spellings",
+    "claim": "Watkins (2011) lists these under the root",
+    "words": [
+     {
+      "word": "handiwork",
+      "sum": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "ne",
+  "page": "docs/roots/ne.html",
+  "root": "*ne",
+  "gloss": "not",
+  "watkins": "ne",
+  "clusters": [
+   {
+    "label": "no, not, n",
+    "claim": "Old English ne, not, and n&amacr;, no (Watkins 2011)",
+    "words": [
+     {
+      "word": "no",
+      "sum": "no"
+     },
+     {
+      "word": "nothing",
+      "sum": "no + thing"
+     },
+     {
+      "word": "naught",
+      "sum": null
+     }
+    ]
+   },
+   {
+    "label": "neg, null",
+    "claim": "Latin neg&amacr;re, to deny, the prefix neg-, not, and n&umacr;llus, none (Watkins 2011)",
+    "words": [
+     {
+      "word": "negate",
+      "sum": "neg + -ate"
+     },
+     {
+      "word": "null",
+      "sum": "null"
+     }
+    ]
+   },
+   {
+    "label": "ny",
+    "claim": "Latin d&emacr;neg&amacr;re, to deny, reject; Middle English denyen (Indo-European Lexicon)",
+    "words": [
+     {
+      "word": "deny",
+      "sum": "de- + ny"
+     }
+    ]
+   },
+   {
+    "label": "nihil, nil",
+    "claim": "Latin nihil, n&imacr;l, nothing (Indo-European Lexicon); from ne h&imacr;lum, not a bit (de Vaan 2008, p. 285)",
+    "words": [
+     {
+      "word": "nil",
+      "sum": "nil"
+     }
+    ]
+   },
+   {
+    "label": "neuter, neutr",
+    "claim": "Latin ne-uter (Pokorny, p. 756)",
+    "words": [
+     {
+      "word": "neuter",
+      "sum": "neuter"
+     }
+    ]
+   },
+   {
+    "label": "un-, in-, non-",
+    "claim": "Old English un-, Latin in- and Greek a-, an-, all from the root (Watkins 2011)",
+    "words": [
+     {
+      "word": "unkind",
+      "sum": "un- + kind"
+     },
+     {
+      "word": "unhappy",
+      "sum": "un- + hap+p + -y"
+     },
+     {
+      "word": "nonsense",
+      "sum": "non- + sense"
+     }
+    ]
+   },
+   {
+    "label": "other spellings",
+    "claim": "Watkins 2011 lists these under *ne",
+    "words": [
+     {
+      "word": "nay",
+      "sum": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "ster",
+  "page": "docs/roots/ster.html",
+  "root": "*ster-",
+  "gloss": "to spread",
+  "watkins": "ster-2",
+  "clusters": [
+   {
+    "label": "strue",
+    "claim": "Latin struere, to heap up, to build (Merriam-Webster, structure); construere, to construct (Merriam-Webster, construe); instruere, to arrange (Merriam-Webster, instrument)",
+    "words": [
+     {
+      "word": "construe",
+      "sum": "con- + strue"
+     },
+     {
+      "word": "misconstrue",
+      "sum": "mis- + con- + strue"
+     },
+     {
+      "word": "instrument",
+      "sum": "in- + stru + -ment"
+     }
+    ]
+   },
+   {
+    "label": "struct",
+    "claim": "Latin structus, built, the past form of struere; structura, a building (Merriam-Webster, structure)",
+    "words": [
+     {
+      "word": "structure",
+      "sum": "struct + -ure"
+     },
+     {
+      "word": "construct",
+      "sum": "con- + struct"
+     },
+     {
+      "word": "instruct",
+      "sum": "in- + struct"
+     },
+     {
+      "word": "obstruct",
+      "sum": "ob- + struct"
+     },
+     {
+      "word": "destruction",
+      "sum": "de- + struct + -ion"
+     }
+    ]
+   },
+   {
+    "label": "stroy",
+    "claim": "Old French destruire, from Latin d&emacr;struere, d&emacr;- + struere, to build (Merriam-Webster, destroy)",
+    "words": [
+     {
+      "word": "destroy",
+      "sum": "de- + stroy"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "weid",
+  "page": "docs/roots/weid.html",
+  "root": "*weid-",
+  "gloss": "to see",
+  "watkins": "weid-",
+  "clusters": [
+   {
+    "label": "vide, vid",
+    "claim": "Latin vide&omacr;, vid&emacr;re, to see (Pokorny, p. 1125)",
+    "words": [
+     {
+      "word": "provide",
+      "sum": "pro- + vide"
+     },
+     {
+      "word": "evident",
+      "sum": "e- + vid + -ent"
+     },
+     {
+      "word": "video",
+      "sum": "vide + -o"
+     }
+    ]
+   },
+   {
+    "label": "vise, vis, visit",
+    "claim": "Latin v&imacr;sus, seen, the past form of vid&emacr;re; v&imacr;s&omacr;, to go to see (Pokorny, p. 1125)",
+    "words": [
+     {
+      "word": "vision",
+      "sum": "vis + -ion"
+     },
+     {
+      "word": "visit",
+      "sum": "visit"
+     },
+     {
+      "word": "revise",
+      "sum": "re- + vise"
+     }
+    ]
+   },
+   {
+    "label": "view",
+    "claim": "Old French vue, sight; Middle French entrevue, revue (Indo-European Lexicon)",
+    "words": [
+     {
+      "word": "view",
+      "sum": "view"
+     }
+    ]
+   },
+   {
+    "label": "wit",
+    "claim": "Old English witan, to know, and witt, understanding (Pokorny, pp. 1126&ndash;1127)",
+    "words": [
+     {
+      "word": "wit",
+      "sum": "wit"
+     }
+    ]
+   },
+   {
+    "label": "wise, wis",
+    "claim": "Old English w&imacr;s, wise (Pokorny, p. 1127); Old English w&imacr;sd&omacr;m (Indo-European Lexicon)",
+    "words": [
+     {
+      "word": "wise",
+      "sum": "wise"
+     }
+    ]
+   },
+   {
+    "label": "idea, ide",
+    "claim": "Greek id&eacute;a, outward form, look (Pokorny, p. 1127)",
+    "words": [
+     {
+      "word": "idea",
+      "sum": "idea"
+     }
+    ]
+   },
+   {
+    "label": "histor",
+    "claim": "Greek h&iacute;st&omacr;r, knowing, a judge; histor&iacute;a (Pokorny, p. 1127)",
+    "words": [
+     {
+      "word": "history",
+      "sum": "histor + -y"
+     }
+    ]
+   },
+   {
+    "label": "other spellings",
+    "claim": "The Indo-European Lexicon lists these under the root",
+    "words": [
+     {
+      "word": "guide",
+      "sum": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "bher",
+  "page": "docs/roots/bher.html",
+  "root": "*bher-",
+  "gloss": "to carry",
+  "watkins": "bher-1",
+  "clusters": [
+   {
+    "label": "fer",
+    "claim": "Latin fer&omacr;, ferre, to carry (Pokorny, p. 130)",
+    "words": [
+     {
+      "word": "transfer",
+      "sum": "trans- + fer"
+     },
+     {
+      "word": "reference",
+      "sum": "re- + fer + -ence"
+     },
+     {
+      "word": "referred",
+      "sum": "re- + fer+r + -ed"
+     }
+    ]
+   },
+   {
+    "label": "fert",
+    "claim": "Latin fertilis, fruitful (Pokorny, p. 130)",
+    "words": [
+     {
+      "word": "fertile",
+      "sum": "fert + -ile"
+     }
+    ]
+   },
+   {
+    "label": "bear",
+    "claim": "Old English beran, to bear, to give birth (Indo-European Lexicon)",
+    "words": [
+     {
+      "word": "bear",
+      "sum": "bear"
+     }
+    ]
+   },
+   {
+    "label": "birth",
+    "claim": "Old English gebyrd, birth (Indo-European Lexicon)",
+    "words": [
+     {
+      "word": "birth",
+      "sum": "birth"
+     }
+    ]
+   },
+   {
+    "label": "phor",
+    "claim": "Greek ph&eacute;rein, to carry; metaph&eacute;rein, to transfer (Indo-European Lexicon)",
+    "words": [
+     {
+      "word": "metaphor",
+      "sum": "meta- + phor"
+     }
+    ]
+   },
+   {
+    "label": "other spellings",
+    "claim": "The Indo-European Lexicon lists these under the root",
+    "words": [
+     {
+      "word": "born",
+      "sum": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "dhe",
+  "page": "docs/roots/dhe.html",
+  "root": "*dh&emacr;-",
+  "gloss": "to set, to put",
+  "watkins": "dhē-",
+  "clusters": [
+   {
+    "label": "do",
+    "claim": "Old English d&omacr;n, to do (Pokorny, p. 236)",
+    "words": [
+     {
+      "word": "do",
+      "sum": "do"
+     }
+    ]
+   },
+   {
+    "label": "deed",
+    "claim": "Old English d&#483;d, a deed, an act (Indo-European Lexicon)",
+    "words": [
+     {
+      "word": "deed",
+      "sum": "deed"
+     }
+    ]
+   },
+   {
+    "label": "fact",
+    "claim": "Latin factum, done, made, the past form of facere (Pokorny, p. 236)",
+    "words": [
+     {
+      "word": "fact",
+      "sum": "fact"
+     }
+    ]
+   },
+   {
+    "label": "face",
+    "claim": "Latin faci&emacr;s, look, appearance (Pokorny, p. 236)",
+    "words": [
+     {
+      "word": "face",
+      "sum": "face"
+     },
+     {
+      "word": "surface",
+      "sum": "sur- + face"
+     }
+    ]
+   },
+   {
+    "label": "fect",
+    "claim": "Latin -fectus, as in perfici&omacr;, to carry out, and &imacr;nfici&omacr;, to work in (Indo-European Lexicon)",
+    "words": [
+     {
+      "word": "perfect",
+      "sum": "per- + fect"
+     },
+     {
+      "word": "affect",
+      "sum": "af- + fect"
+     },
+     {
+      "word": "infect",
+      "sum": "in- + fect"
+     }
+    ]
+   },
+   {
+    "label": "fic, fice",
+    "claim": "Latin -ficere, as in effici&omacr;, to bring about, and d&emacr;fici&omacr;, to fail (Indo-European Lexicon)",
+    "words": [
+     {
+      "word": "efficient",
+      "sum": "ef- + fic + -ient"
+     },
+     {
+      "word": "office",
+      "sum": "of- + fice"
+     }
+    ]
+   },
+   {
+    "label": "thes",
+    "claim": "Greek t&iacute;th&emacr;mi, to put, and th&eacute;sis, a laying down, a proposition (Indo-European Lexicon)",
+    "words": [
+     {
+      "word": "thesis",
+      "sum": "thes + -is"
+     }
+    ]
+   },
+   {
+    "label": "theme",
+    "claim": "Greek th&eacute;ma (Watkins 2011; Indo-European Lexicon)",
+    "words": [
+     {
+      "word": "theme",
+      "sum": "theme"
+     }
+    ]
+   },
+   {
+    "label": "other spellings",
+    "claim": "The Indo-European Lexicon lists these under the root",
+    "words": [
+     {
+      "word": "doom",
+      "sum": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "men",
+  "page": "docs/roots/men.html",
+  "root": "*men-",
+  "gloss": "to think",
+  "watkins": "men-1",
+  "clusters": [
+   {
+    "label": "mind",
+    "claim": "Old English gemynd, mind, memory (Indo-European Lexicon)",
+    "words": [
+     {
+      "word": "mind",
+      "sum": "mind"
+     }
+    ]
+   },
+   {
+    "label": "ment",
+    "claim": "Latin m&emacr;ns, mentis, mind; menti&omacr;, a mention; commentus, thought up (Indo-European Lexicon)",
+    "words": [
+     {
+      "word": "mental",
+      "sum": "ment + -al"
+     }
+    ]
+   },
+   {
+    "label": "monit",
+    "claim": "Latin mone&omacr;, mon&emacr;re, monitus, to warn (Indo-European Lexicon)",
+    "words": [
+     {
+      "word": "monitor",
+      "sum": "monit + -or"
+     }
+    ]
+   },
+   {
+    "label": "mus",
+    "claim": "Greek Mousa, a Muse; mousik&emacr;, an art of the Muses; Mouseion, a place of the Muses (Watkins 2011; Merriam-Webster)",
+    "words": [
+     {
+      "word": "music",
+      "sum": "mus + -ic"
+     },
+     {
+      "word": "museum",
+      "sum": "mus + -eum"
+     }
+    ]
+   },
+   {
+    "label": "other spellings",
+    "claim": "The Indo-European Lexicon lists these under the root",
+    "words": [
+     {
+      "word": "monument",
+      "sum": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "tong",
+  "page": "docs/roots/tong.html",
+  "root": "*tong-",
+  "gloss": "to think, to feel",
+  "watkins": "tong-",
+  "clusters": [
+   {
+    "label": "think",
+    "claim": "Old English &thorn;encan, to think (Indo-European Lexicon)",
+    "words": [
+     {
+      "word": "think",
+      "sum": "think"
+     }
+    ]
+   },
+   {
+    "label": "thought",
+    "claim": "Old English &thorn;&omacr;hte, thought, and &thorn;&omacr;ht, a thought (Indo-European Lexicon)",
+    "words": [
+     {
+      "word": "thought",
+      "sum": "thought"
+     }
+    ]
+   },
+   {
+    "label": "thank",
+    "claim": "Old English &thorn;anc, thought; thanks, gratitude (Indo-European Lexicon)",
+    "words": [
+     {
+      "word": "thank",
+      "sum": "thank"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "dei",
+  "page": "docs/roots/dei.html",
+  "root": "*dei-",
+  "gloss": "to shine",
+  "watkins": null,
+  "clusters": [
+   {
+    "label": "di",
+    "claim": "Latin di&emacr;s, day (Indo-European Lexicon)",
+    "words": [
+     {
+      "word": "diary",
+      "sum": "di + -ary"
+     }
+    ]
+   },
+   {
+    "label": "journ",
+    "claim": "Latin diurnus, during the day (Indo-European Lexicon), worn down in French",
+    "words": [
+     {
+      "word": "journal",
+      "sum": "journ + -al"
+     }
+    ]
+   },
+   {
+    "label": "div",
+    "claim": "Latin d&imacr;vus, godlike, divine (Indo-European Lexicon)",
+    "words": [
+     {
+      "word": "divine",
+      "sum": "div + -ine"
+     }
+    ]
+   },
+   {
+    "label": "dei",
+    "claim": "Latin deus, a god (Indo-European Lexicon)",
+    "words": [
+     {
+      "word": "deity",
+      "sum": "dei + -ty"
+     }
+    ]
+   },
+   {
+    "label": "other spellings",
+    "claim": "The Indo-European Lexicon lists these under the root",
+    "words": [
+     {
+      "word": "Tuesday",
+      "sum": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "manu",
+  "page": "docs/roots/manu.html",
+  "root": "*man-",
+  "gloss": "a person",
+  "watkins": null,
+  "clusters": [
+   {
+    "label": "man",
+    "claim": "Old English mann, monn, man, person; mann-cynn, mankind; w&imacr;f-man, woman (Indo-European Lexicon)",
+    "words": [
+     {
+      "word": "man",
+      "sum": "man"
+     },
+     {
+      "word": "woman",
+      "sum": null
+     }
+    ]
+   },
+   {
+    "label": "other spellings",
+    "claim": "The Indo-European Lexicon lists these under the root",
+    "words": [
+     {
+      "word": "yeoman",
+      "sum": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "bheu",
+  "page": "docs/roots/bheu.html",
+  "root": "*bheu-",
+  "gloss": "to be, to grow",
+  "watkins": "bheuə-",
+  "clusters": [
+   {
+    "label": "be",
+    "claim": "Old English b&emacr;on, to be (Indo-European Lexicon)",
+    "words": [
+     {
+      "word": "be",
+      "sum": "be"
+     }
+    ]
+   },
+   {
+    "label": "build",
+    "claim": "Old English byldan, to build; bold, a house, a dwelling (Indo-European Lexicon)",
+    "words": [
+     {
+      "word": "build",
+      "sum": "build"
+     }
+    ]
+   },
+   {
+    "label": "fut",
+    "claim": "Latin fut&umacr;rus, about to be (Indo-European Lexicon)",
+    "words": [
+     {
+      "word": "future",
+      "sum": "fut + -ure"
+     }
+    ]
+   },
+   {
+    "label": "phys",
+    "claim": "Greek ph&yacute;sis, growth, nature; Latin physica, natural science (Indo-European Lexicon)",
+    "words": [
+     {
+      "word": "physics",
+      "sum": "phys + -ic + -s"
+     }
+    ]
+   },
+   {
+    "label": "other spellings",
+    "claim": "The Indo-European Lexicon lists these under the root",
+    "words": [
+     {
+      "word": "neighbour",
+      "sum": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "bha",
+  "page": "docs/roots/bha.html",
+  "root": "*bh&amacr;-",
+  "gloss": "to speak",
+  "watkins": "bhā-2",
+  "clusters": [
+   {
+    "label": "fab",
+    "claim": "Latin f&amacr;bula, a play, a fable, talk (Indo-European Lexicon)",
+    "words": [
+     {
+      "word": "fable",
+      "sum": null
+     }
+    ]
+   },
+   {
+    "label": "fame, fam",
+    "claim": "Latin f&amacr;ma, talk, report (Indo-European Lexicon)",
+    "words": [
+     {
+      "word": "fame",
+      "sum": "fame"
+     }
+    ]
+   },
+   {
+    "label": "fate, fat",
+    "claim": "Latin f&amacr;tum, fate, a divine utterance (Indo-European Lexicon)",
+    "words": [
+     {
+      "word": "fate",
+      "sum": "fate"
+     }
+    ]
+   },
+   {
+    "label": "fant",
+    "claim": "Latin &imacr;nf&amacr;ns, &imacr;nfantis, not able to speak; an infant (Indo-European Lexicon)",
+    "words": [
+     {
+      "word": "infant",
+      "sum": "in- + fant"
+     }
+    ]
+   },
+   {
+    "label": "fess",
+    "claim": "Latin confiteor, to admit, confess; profiteor, professus, to profess (Indo-European Lexicon)",
+    "words": [
+     {
+      "word": "confess",
+      "sum": "con- + fess"
+     }
+    ]
+   },
+   {
+    "label": "phone, phon",
+    "claim": "Greek ph&omacr;n&emacr;, voice (Indo-European Lexicon)",
+    "words": [
+     {
+      "word": "phone",
+      "sum": "phone"
+     }
+    ]
+   },
+   {
+    "label": "other spellings",
+    "claim": "The Indo-European Lexicon lists these under the root",
+    "words": [
+     {
+      "word": "preface",
+      "sum": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "ei",
+  "page": "docs/roots/ei.html",
+  "root": "*ei-",
+  "gloss": "to go",
+  "watkins": "ei-",
+  "clusters": [
+   {
+    "label": "it",
+    "claim": "Latin e&omacr;, &imacr;re, itus, to go; exitus, a going out; initium, a beginning; ambitus, a going round (Indo-European Lexicon)",
+    "words": [
+     {
+      "word": "exit",
+      "sum": "ex- + it"
+     },
+     {
+      "word": "initial",
+      "sum": "in- + it + -ial"
+     }
+    ]
+   },
+   {
+    "label": "other spellings",
+    "claim": "The Indo-European Lexicon lists these under the root",
+    "words": [
+     {
+      "word": "circuit",
+      "sum": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "kent",
+  "page": "docs/roots/kent.html",
+  "root": "*kent-",
+  "gloss": "to prick",
+  "watkins": "kent-",
+  "clusters": [
+   {
+    "label": "centre",
+    "claim": "Latin centrum, the centre of a circle, from Greek k&eacute;ntron, a sharp point (Indo-European Lexicon)",
+    "words": [
+     {
+      "word": "centre",
+      "sum": "centre"
+     },
+     {
+      "word": "concentric",
+      "sum": "con- + centr(e) + -ic"
+     },
+     {
+      "word": "concentrate",
+      "sum": "con- + centr(e) + -ate"
+     }
+    ]
+   },
+   {
+    "label": "other spellings",
+    "claim": "The Indo-European Lexicon lists these under the root",
+    "words": [
+     {
+      "word": "amniocentesis",
+      "sum": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "akwa",
+  "page": "docs/roots/akwa.html",
+  "root": "*akw-&amacr;-",
+  "gloss": "water",
+  "watkins": "akw-&amacr;-",
+  "clusters": [
+   {
+    "label": "aqua",
+    "claim": "Latin aqua, water (Watkins 2011)",
+    "words": [
+     {
+      "word": "aqua",
+      "sum": "aqua"
+     },
+     {
+      "word": "aquaculture",
+      "sum": "aqua + culture"
+     }
+    ]
+   },
+   {
+    "label": "other spellings",
+    "claim": "Watkins (2011) lists these under the root",
+    "words": [
+     {
+      "word": "island",
+      "sum": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "plek",
+  "page": "docs/roots/plek.html",
+  "root": "*plek-",
+  "gloss": "to plait",
+  "watkins": "plek-",
+  "clusters": [
+   {
+    "label": "plic",
+    "claim": "Latin plic&amacr;re, to fold (Watkins 2011)",
+    "words": [
+     {
+      "word": "complicate",
+      "sum": "com- + plic + -ate"
+     },
+     {
+      "word": "explicit",
+      "sum": "ex- + plic + -it"
+     },
+     {
+      "word": "application",
+      "sum": "ap- + plic + -at(e) + -ion"
+     }
+    ]
+   },
+   {
+    "label": "ply",
+    "claim": "Latin plic&amacr;re, through French (Merriam-Webster, ply)",
+    "words": [
+     {
+      "word": "ply",
+      "sum": "ply"
+     }
+    ]
+   },
+   {
+    "label": "ploy",
+    "claim": "Latin plic&amacr;re, through French (Watkins 2011 lists employ and deploy)",
+    "words": [
+     {
+      "word": "employ",
+      "sum": "em- + ploy"
+     }
+    ]
+   },
+   {
+    "label": "plex",
+    "claim": "Latin plectere, to plait, and -plex, -fold (Watkins 2011)",
+    "words": [
+     {
+      "word": "complex",
+      "sum": "com- + plex"
+     }
+    ]
+   },
+   {
+    "label": "other spellings",
+    "claim": "Watkins lists these under the root",
+    "words": [
+     {
+      "word": "display",
+      "sum": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "leubh",
+  "page": "docs/roots/leubh.html",
+  "root": "*leubh-",
+  "gloss": "to care, to love",
+  "watkins": "leubh-",
+  "clusters": [
+   {
+    "label": "lieve, lief",
+    "claim": "Old English bel&emacr;fan, to believe, and gel&emacr;afa, belief (Watkins 2011)",
+    "words": [
+     {
+      "word": "believe",
+      "sum": "be- + lieve"
+     },
+     {
+      "word": "believable",
+      "sum": "be- + liev(e) + -able"
+     },
+     {
+      "word": "belief",
+      "sum": "be- + lief"
+     }
+    ]
+   },
+   {
+    "label": "love",
+    "claim": "Old English lufu, love (Watkins 2011)",
+    "words": [
+     {
+      "word": "love",
+      "sum": "love"
+     },
+     {
+      "word": "lovable",
+      "sum": "lov(e) + -able"
+     }
+    ]
+   },
+   {
+    "label": "other spellings",
+    "claim": "Watkins (2011) lists these under the root",
+    "words": [
+     {
+      "word": "leave",
+      "sum": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "wel",
+  "page": "docs/roots/wel.html",
+  "root": "*wel-",
+  "gloss": "to turn, to roll",
+  "watkins": "wel-2",
+  "clusters": [
+   {
+    "label": "volve",
+    "claim": "Latin volvere, to roll (Watkins 2011)",
+    "words": [
+     {
+      "word": "evolve",
+      "sum": "e- + volve"
+     },
+     {
+      "word": "revolve",
+      "sum": "re- + volve"
+     },
+     {
+      "word": "involve",
+      "sum": "in- + volve"
+     }
+    ]
+   },
+   {
+    "label": "volute, volut",
+    "claim": "Latin vol&umacr;tus, rolled, the form of volvere that takes endings such as -ion",
+    "words": [
+     {
+      "word": "volute",
+      "sum": "volute"
+     },
+     {
+      "word": "evolution",
+      "sum": "e- + volut(e) + -ion"
+     },
+     {
+      "word": "revolution",
+      "sum": "re- + volut(e) + -ion"
+     },
+     {
+      "word": "convoluted",
+      "sum": "con- + volut(e) + -ed"
+     }
+    ]
+   },
+   {
+    "label": "other spellings",
+    "claim": "Watkins lists these under the root",
+    "words": [
+     {
+      "word": "volume",
+      "sum": null
+     },
+     {
+      "word": "walk",
+      "sum": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "plat",
+  "page": "docs/roots/plat.html",
+  "root": "*plat-",
+  "gloss": "to spread",
+  "watkins": "plat-",
+  "clusters": [
+   {
+    "label": "place",
+    "claim": "Latin platea, a broad street, through French (Merriam-Webster; Watkins 2011)",
+    "words": [
+     {
+      "word": "place",
+      "sum": "place"
+     },
+     {
+      "word": "replace",
+      "sum": "re- + place"
+     },
+     {
+      "word": "fireplace",
+      "sum": "fire + place"
+     }
+    ]
+   },
+   {
+    "label": "plate, plat",
+    "claim": "French plat, plate, flat (Merriam-Webster; Watkins 2011)",
+    "words": [
+     {
+      "word": "plate",
+      "sum": "plate"
+     }
+    ]
+   },
+   {
+    "label": "other spellings",
+    "claim": "Watkins (2011) lists these under the root",
+    "words": [
+     {
+      "word": "flat",
+      "sum": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "pera",
+  "page": "docs/roots/pera.html",
+  "root": "*pera-",
+  "gloss": "to produce, to get",
+  "watkins": "pera-1",
+  "clusters": [
+   {
+    "label": "pare, par",
+    "claim": "Latin par&amacr;re, to try to get, to prepare (Watkins 2011)",
+    "words": [
+     {
+      "word": "prepare",
+      "sum": "pre- + pare"
+     },
+     {
+      "word": "separate",
+      "sum": "se- + par(e) + -ate"
+     }
+    ]
+   },
+   {
+    "label": "parent",
+    "claim": "Latin par&emacr;ns, a parent, from parere, to give birth (Watkins 2011)",
+    "words": [
+     {
+      "word": "parent",
+      "sum": "parent"
+     }
+    ]
+   },
+   {
+    "label": "other spellings",
+    "claim": "Watkins lists these under the root",
+    "words": [
+     {
+      "word": "repair",
+      "sum": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "part",
+  "page": "docs/roots/part.html",
+  "root": "*pera-",
+  "gloss": "to grant, to allot",
+  "watkins": "pera-2",
+  "clusters": [
+   {
+    "label": "part",
+    "claim": "Latin pars, stem part-, a share, a part (Watkins 2011)",
+    "words": [
+     {
+      "word": "part",
+      "sum": "part"
+     },
+     {
+      "word": "depart",
+      "sum": "de- + part"
+     },
+     {
+      "word": "impart",
+      "sum": "im- + part"
+     }
+    ]
+   },
+   {
+    "label": "portion",
+    "claim": "Latin porti&omacr;, a part, a share: the two dictionaries disagree about where it comes from",
+    "words": [
+     {
+      "word": "portion",
+      "sum": null
+     }
+    ]
+   },
+   {
+    "label": "other spellings",
+    "claim": "Watkins and Etymonline list these under the root",
+    "words": [
+     {
+      "word": "parcel",
+      "sum": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "ger",
+  "page": "docs/roots/ger.html",
+  "root": "*ger-",
+  "gloss": "to gather",
+  "watkins": "ger-",
+  "clusters": [
+   {
+    "label": "greg",
+    "claim": "Latin grex, stem greg-, a herd, a flock (Watkins 2011; Merriam-Webster)",
+    "words": [
+     {
+      "word": "congregate",
+      "sum": "con- + greg + -ate"
+     },
+     {
+      "word": "segregate",
+      "sum": "se- + greg + -ate"
+     },
+     {
+      "word": "aggregate",
+      "sum": "ag- + greg + -ate"
+     }
+    ]
+   },
+   {
+    "label": "other spellings",
+    "claim": "Watkins lists these under the root",
+    "words": [
+     {
+      "word": "category",
+      "sum": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "kleu",
+  "page": "docs/roots/kleu.html",
+  "root": "*kleu-",
+  "gloss": "a hook, a peg",
+  "watkins": "kleu-3",
+  "clusters": [
+   {
+    "label": "clude",
+    "claim": "Latin claudere, to close, after a prefix (Watkins 1985)",
+    "words": [
+     {
+      "word": "include",
+      "sum": "in- + clude"
+     },
+     {
+      "word": "exclude",
+      "sum": "ex- + clude"
+     },
+     {
+      "word": "seclude",
+      "sum": "se- + clude"
+     }
+    ]
+   },
+   {
+    "label": "clus",
+    "claim": "Latin clausus, closed, the form of claudere that takes -ion",
+    "words": [
+     {
+      "word": "inclusion",
+      "sum": "in- + clus + -ion"
+     }
+    ]
+   },
+   {
+    "label": "close",
+    "claim": "Latin clausus, closed, through French (Watkins 1985)",
+    "words": [
+     {
+      "word": "close",
+      "sum": "close"
+     }
+    ]
+   },
+   {
+    "label": "other spellings",
+    "claim": "Watkins (1985) lists these under the root",
+    "words": [
+     {
+      "word": "clause",
+      "sum": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "ked",
+  "page": "docs/roots/ked.html",
+  "root": "*ked-",
+  "gloss": "to go, to yield",
+  "watkins": "ked-",
+  "clusters": [
+   {
+    "label": "cede",
+    "claim": "Latin c&emacr;dere, to go, to yield (Watkins 2011)",
+    "words": [
+     {
+      "word": "cede",
+      "sum": "cede"
+     },
+     {
+      "word": "concede",
+      "sum": "con- + cede"
+     }
+    ]
+   },
+   {
+    "label": "ceed",
+    "claim": "Latin c&emacr;dere, through French (Watkins 2011 lists proceed, succeed and exceed)",
+    "words": [
+     {
+      "word": "proceed",
+      "sum": "pro- + ceed"
+     }
+    ]
+   },
+   {
+    "label": "cess",
+    "claim": "Latin cessus, the form of c&emacr;dere that makes nouns",
+    "words": [
+     {
+      "word": "access",
+      "sum": "ac- + cess"
+     },
+     {
+      "word": "excess",
+      "sum": "ex- + cess"
+     }
+    ]
+   },
+   {
+    "label": "other spellings",
+    "claim": "Watkins lists these under the root",
+    "words": [
+     {
+      "word": "cease",
+      "sum": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "krei",
+  "page": "docs/roots/krei.html",
+  "root": "*krei-",
+  "gloss": "to sieve, to tell apart",
+  "watkins": "krei-",
+  "clusters": [
+   {
+    "label": "cret",
+    "claim": "Latin s&emacr;cr&emacr;tus, set apart (Merriam-Webster; Watkins 2011)",
+    "words": [
+     {
+      "word": "secret",
+      "sum": "se- + cret"
+     }
+    ]
+   },
+   {
+    "label": "cern",
+    "claim": "Latin cernere, to sift, to separate, to decide (Watkins 2011)",
+    "words": [
+     {
+      "word": "concern",
+      "sum": "con- + cern"
+     }
+    ]
+   },
+   {
+    "label": "other spellings",
+    "claim": "Watkins lists these under the root",
+    "words": [
+     {
+      "word": "certain",
+      "sum": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "rep",
+  "page": "docs/roots/rep.html",
+  "root": "*rep-",
+  "gloss": "to snatch",
+  "watkins": "rep-",
+  "clusters": [
+   {
+    "label": "rept",
+    "claim": "Latin subripere, surripere, to take away unseen, past form surreptus (Merriam-Webster)",
+    "words": [
+     {
+      "word": "subreption",
+      "sum": "sub- + rept + -ion"
+     }
+    ]
+   },
+   {
+    "label": "rap",
+    "claim": "Latin rapidus, swiftly moving, from rapere (Merriam-Webster)",
+    "words": [
+     {
+      "word": "rapid",
+      "sum": "rap + -id"
+     }
+    ]
+   },
+   {
+    "label": "rapt",
+    "claim": "Latin raptus, seized (Watkins 1985 lists rapt)",
+    "words": [
+     {
+      "word": "rapt",
+      "sum": "rapt"
+     }
+    ]
+   },
+   {
+    "label": "other spellings",
+    "claim": "Watkins (1985) lists these under the root",
+    "words": [
+     {
+      "word": "ravish",
+      "sum": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "repc",
+  "page": "docs/roots/repc.html",
+  "root": "*rep-",
+  "gloss": "to creep",
+  "watkins": "rep-1",
+  "clusters": [
+   {
+    "label": "reptile, reptil",
+    "claim": "Latin r&emacr;pere, to crawl (Merriam-Webster; Watkins 1985)",
+    "words": [
+     {
+      "word": "reptile",
+      "sum": "reptile"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "wed",
+  "page": "docs/roots/wed.html",
+  "root": "*wed-",
+  "gloss": "water; wet",
+  "watkins": "wed-1",
+  "clusters": [
+   {
+    "label": "water",
+    "claim": "Old English w&aelig;ter, water (Watkins 2011)",
+    "words": [
+     {
+      "word": "water",
+      "sum": "water"
+     }
+    ]
+   },
+   {
+    "label": "wet",
+    "claim": "Old English w&#483;t, wet (Watkins 2011)",
+    "words": [
+     {
+      "word": "wet",
+      "sum": "wet"
+     }
+    ]
+   },
+   {
+    "label": "wash",
+    "claim": "Old English w&aelig;scan, to wash (Watkins 2011)",
+    "words": [
+     {
+      "word": "wash",
+      "sum": "wash"
+     }
+    ]
+   },
+   {
+    "label": "winter",
+    "claim": "Old English winter, from a Germanic word Watkins (2011) glosses as wet season",
+    "words": [
+     {
+      "word": "winter",
+      "sum": "winter"
+     }
+    ]
+   },
+   {
+    "label": "hydr",
+    "claim": "Greek hud&omacr;r, water (Watkins 2011)",
+    "words": [
+     {
+      "word": "hydrant",
+      "sum": "hydr + -ant"
+     }
+    ]
+   },
+   {
+    "label": "und",
+    "claim": "Latin unda, a wave (Watkins 2011)",
+    "words": [
+     {
+      "word": "abundant",
+      "sum": null
+     }
+    ]
+   },
+   {
+    "label": "other spellings",
+    "claim": "Watkins (2011) lists these under the root",
+    "words": [
+     {
+      "word": "otter",
+      "sum": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "ghel",
+  "page": "docs/roots/ghel.html",
+  "root": "*ghel-",
+  "gloss": "to shine",
+  "watkins": "ghel-2",
+  "clusters": [
+   {
+    "label": "gold",
+    "claim": "Old English gold, from a Germanic word for gold (Watkins 2011)",
+    "words": [
+     {
+      "word": "gold",
+      "sum": "gold"
+     }
+    ]
+   },
+   {
+    "label": "yellow",
+    "claim": "Old English geolu, yellow (Watkins 2011)",
+    "words": [
+     {
+      "word": "yellow",
+      "sum": "yellow"
+     }
+    ]
+   },
+   {
+    "label": "glass",
+    "claim": "Old English gl&aelig;s, glass (Watkins 2011)",
+    "words": [
+     {
+      "word": "glass",
+      "sum": "glass"
+     }
+    ]
+   },
+   {
+    "label": "glow, gleam, glad",
+    "claim": "Old English gl&omacr;wan, to glow, gl&#483;m, a bright light, gl&aelig;d, shining, joyful (Watkins 2011)",
+    "words": [
+     {
+      "word": "glow",
+      "sum": null
+     },
+     {
+      "word": "glare",
+      "sum": null
+     }
+    ]
+   },
+   {
+    "label": "chlor",
+    "claim": "Greek khl&omacr;ros, greenish yellow (Watkins 2011)",
+    "words": [
+     {
+      "word": "chlorine",
+      "sum": "chlor + -ine"
+     }
+    ]
+   },
+   {
+    "label": "other spellings",
+    "claim": "Watkins (2011) lists these under the root",
+    "words": [
+     {
+      "word": "arsenic",
+      "sum": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "newo",
+  "page": "docs/roots/newo.html",
+  "root": "*newo-",
+  "gloss": "new",
+  "watkins": "newo-",
+  "clusters": [
+   {
+    "label": "new",
+    "claim": "Old English n&emacr;owe, n&imacr;we, new (Watkins 2011)",
+    "words": [
+     {
+      "word": "new",
+      "sum": "new"
+     }
+    ]
+   },
+   {
+    "label": "nov",
+    "claim": "Latin novus, new (Watkins 2011)",
+    "words": [
+     {
+      "word": "renovate",
+      "sum": "re- + nov + -ate"
+     }
+    ]
+   },
+   {
+    "label": "other spellings",
+    "claim": "Greek neos, new (Watkins 2011)",
+    "words": [
+     {
+      "word": "neon",
+      "sum": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "sawel",
+  "page": "docs/roots/sawel.html",
+  "root": "*sāwel-",
+  "gloss": "the sun",
+  "watkins": "sawel-",
+  "clusters": [
+   {
+    "label": "sun",
+    "claim": "Old English sunne, the sun (Watkins 2011)",
+    "words": [
+     {
+      "word": "sun",
+      "sum": "sun"
+     }
+    ]
+   },
+   {
+    "label": "south",
+    "claim": "Old English s&umacr;th, south (Watkins 2011)",
+    "words": [
+     {
+      "word": "south",
+      "sum": "south"
+     }
+    ]
+   },
+   {
+    "label": "sol",
+    "claim": "Latin s&omacr;l, the sun (Watkins 2011)",
+    "words": [
+     {
+      "word": "solar",
+      "sum": "sol + -ar"
+     }
+    ]
+   },
+   {
+    "label": "other spellings",
+    "claim": "Greek h&emacr;lios, the sun (Watkins 2011)",
+    "words": [
+     {
+      "word": "helium",
+      "sum": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "gwere",
+  "page": "docs/roots/gwere.html",
+  "root": "*gʷerə-",
+  "gloss": "heavy",
+  "watkins": "gwere-1",
+  "clusters": [
+   {
+    "label": "grav",
+    "claim": "Latin gravis, heavy (Watkins 2011)",
+    "words": [
+     {
+      "word": "grave",
+      "sum": null
+     }
+    ]
+   },
+   {
+    "label": "grief, grieve",
+    "claim": "Latin gravis, through Old French (Watkins 2011)",
+    "words": [
+     {
+      "word": "grief",
+      "sum": null
+     }
+    ]
+   },
+   {
+    "label": "bar",
+    "claim": "Greek barus, heavy, and baros, weight (Watkins 2011)",
+    "words": [
+     {
+      "word": "barium",
+      "sum": null
+     }
+    ]
+   },
+   {
+    "label": "other spellings",
+    "claim": "Watkins (2011) lists these under the root",
+    "words": [
+     {
+      "word": "guru",
+      "sum": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "ak",
+  "page": "docs/roots/ak.html",
+  "root": "*ak-",
+  "gloss": "sharp",
+  "watkins": "ak-",
+  "clusters": [
+   {
+    "label": "edge",
+    "claim": "Old English ecg, the sharp side of a blade (Watkins 2011)",
+    "words": [
+     {
+      "word": "edge",
+      "sum": "edge"
+     }
+    ]
+   },
+   {
+    "label": "acid",
+    "claim": "Latin ac&emacr;re, to be sharp (Watkins 2011)",
+    "words": [
+     {
+      "word": "acid",
+      "sum": "acid"
+     }
+    ]
+   },
+   {
+    "label": "acu",
+    "claim": "Latin acus, a needle (Watkins 2011)",
+    "words": [
+     {
+      "word": "acute",
+      "sum": null
+     }
+    ]
+   },
+   {
+    "label": "other spellings",
+    "claim": "Watkins (2011) lists these under the root",
+    "words": [
+     {
+      "word": "oxygen",
+      "sum": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "ker",
+  "page": "docs/roots/ker.html",
+  "root": "*ker-",
+  "gloss": "heat; fire",
+  "watkins": "ker-3",
+  "clusters": [
+   {
+    "label": "hearth",
+    "claim": "Old English heorth, a hearth (Watkins 2011)",
+    "words": [
+     {
+      "word": "hearth",
+      "sum": "hearth"
+     }
+    ]
+   },
+   {
+    "label": "carbon",
+    "claim": "Latin carb&omacr;, charcoal, an ember (Watkins 2011)",
+    "words": [
+     {
+      "word": "carbon",
+      "sum": "carbon"
+     }
+    ]
+   },
+   {
+    "label": "other spellings",
+    "claim": "Watkins (2011) lists these under the root",
+    "words": [
+     {
+      "word": "cremate",
+      "sum": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "arg",
+  "page": "docs/roots/arg.html",
+  "root": "*arg-",
+  "gloss": "to shine; white; silver",
+  "watkins": "arg-",
+  "clusters": [
+   {
+    "label": "argue",
+    "claim": "Latin arguere, to make clear, to show (Watkins 2011)",
+    "words": [
+     {
+      "word": "argue",
+      "sum": "argue"
+     }
+    ]
+   },
+   {
+    "label": "other spellings",
+    "claim": "Latin argentum and Greek arguros, silver (Watkins 2011)",
+    "words": [
+     {
+      "word": "argent",
+      "sum": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "pleu",
+  "page": "docs/roots/pleu.html",
+  "root": "*pleu-",
+  "gloss": "to flow",
+  "watkins": "pleu-",
+  "clusters": [
+   {
+    "label": "flow",
+    "claim": "Old English fl&omacr;wan, to flow (Watkins 2011)",
+    "words": [
+     {
+      "word": "flow",
+      "sum": "flow"
+     },
+     {
+      "word": "overflow",
+      "sum": "over- + flow"
+     },
+     {
+      "word": "airflow",
+      "sum": "air + flow"
+     }
+    ]
+   },
+   {
+    "label": "flood",
+    "claim": "Old English fl&omacr;d, a flood (Watkins 2011)",
+    "words": [
+     {
+      "word": "flood",
+      "sum": "flood"
+     }
+    ]
+   },
+   {
+    "label": "float",
+    "claim": "Old English flotian, to float (Watkins 2011)",
+    "words": [
+     {
+      "word": "float",
+      "sum": "float"
+     },
+     {
+      "word": "flotsam",
+      "sum": null
+     }
+    ]
+   },
+   {
+    "label": "fleet",
+    "claim": "Old English fl&emacr;otan, to float (Watkins 2011)",
+    "words": [
+     {
+      "word": "fleet",
+      "sum": "fleet"
+     }
+    ]
+   },
+   {
+    "label": "fly, flight",
+    "claim": "Old English fl&emacr;ogan, to fly, and flyht, a flying, from a longer form of the root (Watkins 2011)",
+    "words": [
+     {
+      "word": "fly",
+      "sum": "fly"
+     },
+     {
+      "word": "flight",
+      "sum": "flight"
+     },
+     {
+      "word": "flee",
+      "sum": null
+     }
+    ]
+   },
+   {
+    "label": "other spellings",
+    "claim": "Latin pluere, to rain; Latin pulm&omacr; and Greek pneum&omacr;n, a lung, at first &lsquo;a floater&rsquo; (Watkins 2011)",
+    "words": [
+     {
+      "word": "pluvial",
+      "sum": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "penetr",
+  "page": "docs/roots/penetr.html",
+  "root": "penetr",
+  "gloss": "to go into, to get inside",
+  "watkins": null,
+  "clusters": [
+   {
+    "label": "penetr",
+    "claim": "Latin penetr&amacr;re, to put or get into (Merriam-Webster; Etymonline)",
+    "words": [
+     {
+      "word": "penetrate",
+      "sum": "penetr + -ate"
+     },
+     {
+      "word": "penetration",
+      "sum": "penetr + -at(e) + -ion"
+     },
+     {
+      "word": "penetrable",
+      "sum": "penetr + -able"
+     },
+     {
+      "word": "impenetrably",
+      "sum": null
+     }
+    ]
+   }
+  ]
+ }
+]
