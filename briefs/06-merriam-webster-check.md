@@ -50,3 +50,9 @@ Commit on your own branch with the trailer below. Your final message is the repo
 Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01EBe5YS3G1aEsWeRdQiXfd5
 ```
+
+## Second pass (30 December, later)
+
+Dante ruled "All four": fix the seven, add Merriam-Webster's hedge to the 22, check hap, hope, code and human, and run a second pass on every word. The second pass uses the same task and rules with two new files: `research/mw-check-worklist-2.json` (every word the first pass did not cover, with hap, hope, code and human added; plain -s, -ed and -ing forms of a word already in the family are left out) and `research/mw-check-slices-2.json` (slices 5 to 11). Write `research/mw-check-part<N>.md` for your slice.
+
+Two additions for this pass. Many of these words are derived forms (*preparation*, *departure*) whose entries have no etymology section: mark those `silent` in the table with "no etymology of its own" and do not follow them further, unless the entry points somewhere with "more at". And look harder at the word sum: where the entry shows the word was not built from the parts the page gives (as *partner* is an alteration of *parcener*, and *office* is a contraction of *opificium*), that is `differs`.
