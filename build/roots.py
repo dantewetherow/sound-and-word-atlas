@@ -666,6 +666,7 @@ DEUK_CLUSTERS = [
     {"key": "french", "label": "duke, duch, duit, due", "spells": ["duke", "duch", "duc", "duit", "due"], "head": "a leader; and words that came through French",
      "road": "Latin <i>dux</i>, a leader, from <i>d&umacr;cere</i>, became Anglo-French <i>duc</i> (Merriam-Webster, <i>duke</i>). "
              "<i>Conduit</i> came through Anglo-French from Latin <i>cond&umacr;cere</i> (Merriam-Webster, <i>conduit</i>)",
+         "note": "Merriam-Webster gives <i>subdue</i> as Latin <i>subd&umacr;cere</i>, to withdraw, come through Anglo-French, where its form and meaning were influenced by Latin <i>subdere</i>, to subject, a verb that is not from <i>d&umacr;cere</i>.",
      "groups": [
          [("duke", ["duke"], "a leader; a noble next below a prince"), ("duchess", ["duch", "-ess"], "a woman of a duke&rsquo;s rank"),
           ("duchy", None, "the land a duke rules", "duch"), ("ducal", ["duc", "-al"], "having to do with a duke")],
@@ -728,6 +729,8 @@ DEUK = {
                 ("Etymonline: <i>educate</i>, from Latin <i>educare</i>", "https://www.etymonline.com/search?q=educate"),
                 ("Etymonline: <i>subdue</i>", "https://www.etymonline.com/search?q=subdue"),
                 ("Edward Carney, <i>A Survey of English Spelling</i> (Routledge, 1994): the long vowel before a final e, and the soft c before e. His pages are listed with steps 9 and 10", "../progressions.html")],
+    "mw_sources": [
+        ("Merriam-Webster, <i>subdue</i>", "https://www.merriam-webster.com/dictionary/subdue")],
     "roads": DEUK_ROADS, "clusters": DEUK_CLUSTERS, "parts": PARTS, "root_parts": ROOT_PARTS,
     "extra": [
         ("stress", "Stress tells the verb from the noun",
@@ -787,6 +790,7 @@ SEM_CLUSTERS = [
      ]},
     {"key": "simul", "label": "simul", "spells": ["simul"], "head": "together, at one time; make like",
      "road": "Latin <i>simul</i>, at the same time",
+         "note": "<i>Simulate</i> is spelled simul, but Merriam-Webster derives Latin <i>simul&amacr;re</i>, to pretend, from <i>similis</i>, like. By its history it goes with <i>similar</i>, and by its spelling it sits here.",
      "groups": [
          [("simulate", ["simul", "-ate"], "copy, act like"), ("simulation", ["simul", "-at(e)", "-ion"], "a copy that acts like the real thing")],
          [("simultaneous", None, "happening at one time", "simul")],
@@ -852,6 +856,8 @@ SEM = {
                 ("Etymonline, *sem- (1)", "https://www.etymonline.com/search?q=*sem-"),
                 ("Etymonline: <i>assimilate</i>, <i>assemble</i>, <i>accommodate</i>, and the prefixes <i>ad-</i>, <i>com-</i>, <i>in-</i>, <i>sub-</i>, <i>ob-</i>, <i>dis-</i> and <i>ex-</i>, each with the forms it takes", "https://www.etymonline.com/search?q=ad-"),
                 ("Edward Carney, <i>A Survey of English Spelling</i> (Routledge, 1994), on doubled consonants: his pages are listed with step 14", "../steps/14.html")],
+    "mw_sources": [
+        ("Merriam-Webster, <i>simulate</i>", "https://www.merriam-webster.com/dictionary/simulate")],
     "roads": SEM_ROADS, "clusters": SEM_CLUSTERS, "parts": PARTS, "root_parts": ROOT_PARTS,
     "extra": [
         ("front", "A double at the front of a word",
@@ -1004,6 +1010,7 @@ LEUK_ROADS = [
 LEUK_CLUSTERS = [
     {"key": "lustr", "label": "lustr, lustre", "spells": ["lustr", "lustre"], "head": "make bright; a shine",
      "road": "Latin <i>l&umacr;str&amacr;re</i>, to purify, to illuminate (Watkins 2011). Latin <i>ill&umacr;str&amacr;re</i> is <i>in-</i> + <i>l&umacr;str&amacr;re</i> (Etymonline, <i>illustrate</i>)",
+         "note": "Merriam-Webster gives <i>illustrious</i> as Latin <i>ill&umacr;stris</i>, which it says is probably from <i>ill&umacr;str&amacr;re</i>.",
      "groups": [
          [("illustrate", ["il-", "lustr", "-ate"], "throw light on: make clear, by an example or a picture"),
           ("illustration", ["il-", "lustr", "-at(e)", "-ion"], "an example or a picture that makes something clear"),
@@ -1033,6 +1040,7 @@ LEUK_CLUSTERS = [
      ]},
     {"key": "lun", "label": "lun, lune", "spells": ["lun", "lune", "lun(e)"], "head": "the moon",
      "road": "Latin <i>l&umacr;na</i>, the moon",
+         "note": "Merriam-Webster says <i>lune</i> was probably borrowed from New Latin <i>l&umacr;na</i>.",
      "groups": [[("lune", ["lune"], "a crescent, the shape of a new moon"), ("lunar", ["lun(e)", "-ar"], "having to do with the moon")]]},
     {"key": "greek", "label": "leuk", "spells": ["leuk", "leuko"], "head": "white, bright",
      "road": "Greek <i>leukos</i>, clear, white (Watkins 2011, <i>leuk-</i>; Etymonline). The 1985 edition did not list it under this root",
@@ -1090,6 +1098,9 @@ LEUK = {
                 ("Etymonline: <i>illustrate</i>, from Latin <i>ill&umacr;str&amacr;re</i>, in- + <i>l&umacr;str&amacr;re</i>", "https://www.etymonline.com/search?q=illustrate"),
                 ("Etymonline: <i>illuminate</i>, from Latin in- + <i>l&umacr;men</i>", "https://www.etymonline.com/word/Illuminate"),
                 ("Etymonline, *legwh-: the root of <i>light</i>, not heavy, and of <i>lung</i>", "https://www.etymonline.com/word/*legwh-")],
+    "mw_sources": [
+        ("Merriam-Webster, <i>illustrious</i>", "https://www.merriam-webster.com/dictionary/illustrious"),
+        ("Merriam-Webster, <i>lune</i>", "https://www.merriam-webster.com/dictionary/lune")],
     "roads": LEUK_ROADS, "clusters": LEUK_CLUSTERS, "debated": LEUK_DEBATED, "parts": PARTS, "root_parts": ROOT_PARTS,
     "extra": [
         ("il", "Il-: in- before l",
@@ -1170,6 +1181,7 @@ PER_CLUSTERS = [
      ]},
     {"key": "fear", "label": "fear", "spells": ["fear"], "head": "danger, and the feeling it brings",
      "road": "Old English <i>f&aelig;r</i>, danger, a sudden calamity, from Germanic. English inherited it; it was not borrowed",
+         "note": "Merriam-Webster says the Germanic word perhaps goes back to this root. It calls that the usual account in dictionaries, and says the first meaning of the Germanic word is uncertain.",
      "groups": [
          [("fear", None, "the feeling that danger is near", "fear"), ("fearful", ["fear", "-ful"], "full of fear")],
      ]},
@@ -1255,6 +1267,8 @@ PER = {
                 ("Etymonline: <i>experiment</i>, <i>experience</i>, <i>expert</i>, <i>peril</i>, <i>empirical</i>, <i>pirate</i> and <i>fear</i>, each with its history", "https://www.etymonline.com/search?q=experiment"),
                 ("Noam Chomsky and Morris Halle, <i>The Sound Pattern of English</i> (Harper &amp; Row, 1968). On vowels shortening three syllables from the end, and lengthening before i and a vowel", "../credits.html"),
                 ("Geoffrey Chaucer, the Wife of Bath&rsquo;s Prologue, which opens on <i>experience</i> against the authority of books", "https://www.etymonline.com/search?q=experience")],
+    "mw_sources": [
+        ("Merriam-Webster, <i>fear</i>", "https://www.merriam-webster.com/dictionary/fear")],
     "roads": PER_ROADS, "clusters": PER_CLUSTERS, "parts": PARTS, "root_parts": ROOT_PARTS,
     "extra": [
         ("one", "Two words that were one",
@@ -1718,7 +1732,8 @@ AUG_CLUSTERS = [
      ]},
     {"key": "eke", "label": "eke, wax", "spells": ["eke", "wax"], "head": "grow, add to",
      "road": "Old English <i>&emacr;acan</i>, to increase, and <i>weaxan</i>, to grow. These came through Germanic, not through Latin",
-     "note": "This <i>wax</i> is the one the moon does when it grows. The wax of a candle is a different word.",
+     "note": "This <i>wax</i> is the one the moon does when it grows. The wax of a candle is a different word."
+             " Merriam-Webster says <i>waist</i> is probably akin to Old English <i>weaxan</i>, to grow, and puts it no more strongly.",
      "groups": [
          [("eke", ["eke"], "add to, a little at a time: eke out"), ("wax", ["wax"], "grow, as the moon waxes")],
          [("waist", [], "the middle of the body"),
@@ -1751,6 +1766,8 @@ AUG = {
                 ("Etymonline, <i>author</i>", "https://www.etymonline.com/word/author"),
                 ("Indo-European Lexicon, *aug-, after Pokorny", "https://lrc.la.utexas.edu/lex/master/0139"),
                 ("Christopher Upward and George Davidson, <i>The History of English Spelling</i> (2011), pp. 160 and 192", "https://onlinelibrary.wiley.com/doi/book/10.1002/9781444342994")],
+    "mw_sources": [
+        ("Merriam-Webster, <i>waist</i>", "https://www.merriam-webster.com/dictionary/waist")],
     "roads": AUG_ROADS, "clusters": AUG_CLUSTERS, "parts": PARTS, "root_parts": ROOT_PARTS,
     "extra": [
         ("th", "The h in author",
@@ -1949,7 +1966,8 @@ SPEK_CLUSTERS = [
     {"key": "spect", "label": "spect", "spells": ["spect"], "head": "look at, watch",
      "road": "Latin <i>spect&amacr;re</i>, to look at, a frequentative of <i>specere</i> (Wiktionary, <i>exspect&omacr;</i>)",
      "note": "Every prefix joins spect without change, except one. After <i>ex-</i> the s is not written again: the x already "
-             "ends in that sound. The sum shows it in brackets: ex + (s)pect.",
+             "ends in that sound. The sum shows it in brackets: ex + (s)pect."
+             " Merriam-Webster says <i>retrospect</i> was probably made from retro- and the end of <i>prospect</i>. The sum retro + spect is our reading of the spelling.",
      "groups": [
          [("spectacle", ["spect", "-acle"], "something to look at: a show"), ("spectacles", ["spect", "-acle", "-s"], "glasses: things to look through"),
           ("spectator", ["spect", "-at(e)", "-or"], "someone who watches")],
@@ -1966,7 +1984,8 @@ SPEK_CLUSTERS = [
      ]},
     {"key": "spic", "label": "spic", "spells": ["spic"], "head": "look",
      "road": "Latin <i>-spicere</i>, the form of <i>specere</i> after a prefix: <i>pr&omacr;spicere</i> is <i>pr&omacr;-</i> + <i>speci&omacr;</i> (Wiktionary, <i>pr&omacr;spici&omacr;</i>)",
-     "note": "Before <i>-ion</i> and <i>-ious</i> the c and the i spell one sound, as they do in <i>special</i>.",
+     "note": "Before <i>-ion</i> and <i>-ious</i> the c and the i spell one sound, as they do in <i>special</i>."
+             " Merriam-Webster gives <i>despicable</i> as Latin <i>d&emacr;spic&amacr;r&imacr;</i>, to despise, and takes it back no further, so the link to <i>-spicere</i> does not come from that entry.",
      "groups": [
          [("suspicion", ["su-", "spic", "-ion"], "a feeling that something is wrong"), ("suspicious", ["su-", "spic", "-ious"], "full of suspicion")],
          [("conspicuous", ["con-", "spic", "-uous"], "easy to see"), ("despicable", ["de-", "spic", "-able"], "fit to be looked down on")],
@@ -2035,6 +2054,9 @@ SPEK = {
                 ("Wiktionary, Latin <i>pr&omacr;spici&omacr;</i>: <i>pr&omacr;-</i> + <i>speci&omacr;</i>", "https://en.wiktionary.org/wiki/prospicio"),
                 ("Wiktionary, <i>spice</i>: Old French <i>espice</i>, from Late Latin <i>speci&emacr;s</i>; a doublet of <i>species</i>", "https://en.wiktionary.org/wiki/spice"),
                 ("Indo-European Lexicon, spek&#785;-, after Pokorny", "https://lrc.la.utexas.edu/lex/master/1831")],
+    "mw_sources": [
+        ("Merriam-Webster, <i>retrospect</i>", "https://www.merriam-webster.com/dictionary/retrospect"),
+        ("Merriam-Webster, <i>despicable</i>", "https://www.merriam-webster.com/dictionary/despicable")],
     "roads": SPEK_ROADS, "clusters": SPEK_CLUSTERS, "parts": PARTS, "root_parts": ROOT_PARTS,
     "extra": [
         ("ci", "special and specific: one sound or two",
@@ -2111,7 +2133,8 @@ GHEND_CLUSTERS = [
      ]},
     {"key": "prise", "label": "prise", "spells": ["prise"], "head": "taken",
      "road": "Old French <i>prendre</i>, to take, from Latin <i>prehendere</i>; its form <i>prise</i>, taken (Indo-European Lexicon; Etymonline, <i>surprise</i>)",
-     "note": "French shortened <i>prehendere</i> to <i>prendre</i>. Its form <i>prise</i> came into English in these words.",
+     "note": "French shortened <i>prehendere</i> to <i>prendre</i>. Its form <i>prise</i> came into English in these words."
+             " <i>Reprisal</i> is shown without a word sum. Merriam-Webster traces it through Medieval Latin and Old Italian to <i>riprendere</i>, to take back, from Latin <i>prehendere</i>, so it did not come by way of French <i>prise</i>.",
      "groups": [
          [("surprise", ["sur-", "prise"], "something unexpected; first, an unexpected attack"), ("surprised", ["sur-", "pris(e)", "-ed"], "caught by something unexpected"),
           ("surprising", ["sur-", "pris(e)", "-ing"], "unexpected")],
@@ -2137,7 +2160,8 @@ GHEND_CLUSTERS = [
      ]},
     {"key": "get", "label": "get", "spells": ["get", "got"], "head": "obtain, take",
      "road": "Old Norse <i>geta</i>, to obtain, from Proto-Germanic <i>*getan</i> (Etymonline, <i>get</i>)",
-     "note": "The same root came into English through the Germanic languages. Its first sound is g here and h in Latin <i>-hendere</i>.",
+     "note": "The same root came into English through the Germanic languages. Its first sound is g here and h in Latin <i>-hendere</i>."
+             " <i>Get</i> itself came from Old Norse. <i>Forget</i> and <i>beget</i> did not: Merriam-Webster gives them as Old English <i>forgietan</i> and <i>begietan</i>, built on <i>gietan</i>, the Old English relative of the Norse verb.",
      "groups": [
          [("get", ["get"], "obtain; receive"), ("gets", ["get", "-s"], "obtains; receives"), ("getting", ["get+t", "-ing"], "obtaining; receiving")],
          [("forget", ["for-", "get"], "lose from memory"), ("forgetting", ["for-", "get+t", "-ing"], "losing from memory"),
@@ -2181,6 +2205,10 @@ GHEND = {
                 ("Etymonline, <i>get</i>, with <i>beget</i> and <i>forget</i>", "https://www.etymonline.com/tw/word/get"),
                 ("Etymonline, <i>apprentice</i>, with <i>apprehend</i>", "https://www.etymonline.net/tw/word/apprentice"),
                 ("Kaikki (from Wiktionary), Old French <i>prison</i>", "https://kaikki.org/dictionary/Old%20French/meaning/p/pr/prison.html")],
+    "mw_sources": [
+        ("Merriam-Webster, <i>reprisal</i>", "https://www.merriam-webster.com/dictionary/reprisal"),
+        ("Merriam-Webster, <i>forget</i>", "https://www.merriam-webster.com/dictionary/forget"),
+        ("Merriam-Webster, <i>beget</i>", "https://www.merriam-webster.com/dictionary/beget")],
     "roads": GHEND_ROADS, "clusters": GHEND_CLUSTERS, "parts": PARTS, "root_parts": ROOT_PARTS,
     "extra": [
         ("hendhens", "hend and hens",
@@ -2413,7 +2441,8 @@ SKEI_CLUSTERS = [
     {"key": "sci", "label": "sci", "spells": ["sci"], "head": "know",
      "road": "Latin <i>sc&imacr;re</i>, to know, from an older sense: &lsquo;to separate one thing from another&rsquo;, &lsquo;discern&rsquo; (Watkins 2011, <i>skei-</i>)",
      "note": "Every word here keeps sci. The sounds change. In <i>science</i> the sc spells /s/ and the i is long. In "
-             "<i>conscious</i> and <i>conscience</i>, s, c and i together spell /sh/.",
+             "<i>conscious</i> and <i>conscience</i>, s, c and i together spell /sh/."
+             " Merriam-Webster is less sure of the step from cutting to knowing. It says <i>sc&imacr;re</i> perhaps goes back to a base meaning to cut open, and it calls the change of meaning questionable.",
      "groups": [
          [("science", ["sci", "-ence"], "knowledge of the world, found by watching, measuring and testing"),
           ("scientist", ["sci", "-ent", "-ist"], "a person who works in science"),
@@ -2492,6 +2521,9 @@ SKEI = {
                 ("Merriam-Webster, <i>nice</i>: from Latin <i>nescius</i>, ignorant, from <i>nesc&imacr;re</i>, not to know", "https://www.merriam-webster.com/dictionary/nice"),
                 ("Dictionary.com, <i>scissors</i>: the sc spelling by association with Latin <i>scindere</i>", "https://www.dictionary.com/browse/scissors"),
                 ("Dictionary.com, <i>esquire</i>: Latin <i>sc&umacr;t&amacr;rius</i>, shield bearer", "https://dictionary.com/browse/esquire")],
+    "mw_sources": [
+        ("Merriam-Webster, <i>science</i>", "https://www.merriam-webster.com/dictionary/science"),
+        ("Merriam-Webster, <i>conscience</i>", "https://www.merriam-webster.com/dictionary/conscience")],
     "roads": SKEI_ROADS, "clusters": SKEI_CLUSTERS, "debated": SKEI_DEBATED, "parts": PARTS, "root_parts": ROOT_PARTS,
     "extra": [
         ("sci", "One part, two sounds",
@@ -2559,7 +2591,8 @@ AR_CLUSTERS = [
      ]},
     {"key": "arm", "label": "arm", "spells": ["arm"], "head": "the arm; tools, weapons",
      "road": "Old English <i>earm</i>, the arm, and Latin <i>arma</i>, tools, arms (Watkins 2011). Both come from one form of the root",
-     "note": "English has two words spelled arm. One is the arm you raise. The other is in <i>arms</i>, <i>army</i> and <i>disarm</i>: weapons.",
+     "note": "English has two words spelled arm. One is the arm you raise. The other is in <i>arms</i>, <i>army</i> and <i>disarm</i>: weapons."
+             " Merriam-Webster says the arm of the body is usually claimed to come from the verb to fit, to join, and it lists forms in other languages that the claim does not explain well. It gives Latin <i>arma</i> from a presumed base of the same verb.",
      "groups": [
          [("arm", ["arm"], "the part of the body from the shoulder to the hand; to give weapons to"),
           ("armed", ["arm", "-ed"], "carrying weapons"), ("unarmed", ["un-", "arm", "-ed"], "without weapons"),
@@ -2641,6 +2674,8 @@ AR = {
                 ("Merriam-Webster, <i>inert</i>: Latin <i>iners</i>, unskilled, idle, from in- + <i>ars</i>, skill", "https://www.merriam-webster.com/dictionary/inert"),
                 ("Merriam-Webster, <i>harmony</i>: Latin <i>harmonia</i>, from Greek, joint, harmony, from <i>harmos</i>, joint", "https://www.merriam-webster.com:443/dictionary/harmony"),
                 ("Merriam-Webster, <i>alarm</i>: from Italian <i>all&rsquo;arme</i>, to arms!", "https://www.merriam-webster.com:443/dictionary/alarm")],
+    "mw_sources": [
+        ("Merriam-Webster, <i>arm</i>", "https://www.merriam-webster.com/dictionary/arm")],
     "roads": AR_ROADS, "clusters": AR_CLUSTERS, "debated": AR_DEBATED, "parts": PARTS, "root_parts": ROOT_PARTS,
     "extra": [
         ("arm", "Two arms, one root",
@@ -2864,7 +2899,8 @@ STA_ROADS = [
 STA_CLUSTERS = [
     {"key": "stand", "label": "stand", "spells": ["stand"], "head": "to stand",
      "road": "Old English <i>standan</i>, to stand (Watkins 2011)",
-     "note": "The English word itself. <i>Understand</i> was Old English <i>understandan</i>, to stand under: to know (Watkins 2011).",
+     "note": "The English word itself. <i>Understand</i> was Old English <i>understandan</i>, to stand under: to know (Watkins 2011)."
+             " <i>Standard</i> did not come down from <i>standan</i>. Merriam-Webster gives it as Anglo-French <i>estandard</i>, a banner, a word of Germanic origin that is akin to <i>standan</i>.",
      "groups": [
          [("stand", ["stand"], "be upright on your feet; put something upright"),
           ("standing", ["stand", "-ing"], "upright; staying in place"),
@@ -2941,7 +2977,8 @@ STA_CLUSTERS = [
      ]},
     {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",
      "road": "Watkins 2011 lists all these under *sta-, through Latin, Greek and Old English",
-     "note": "These have no word sum here: the root is in them, but it is hard to see as a part. <i>Astatine</i> is from Greek <i>astatos</i>, unstable: <i>a-</i>, not, and <i>statos</i>, standing (Etymonline). The element was named in 1947 because no form of it lasts. It is on the <a href=\"../elements.html\">table of the elements</a>.",
+     "note": "These have no word sum here: the root is in them, but it is hard to see as a part. <i>Astatine</i> is from Greek <i>astatos</i>, unstable: <i>a-</i>, not, and <i>statos</i>, standing (Etymonline). The element was named in 1947 because no form of it lasts. It is on the <a href=\"../elements.html\">table of the elements</a>."
+             " Merriam-Webster says <i>stem</i> is probably akin to the Greek verb for setting and standing.",
      "groups": [
          [("stable", None, "steady, not likely to fall; a building for horses: Latin <i>stabilis</i>, <i>stabulum</i>", ""),
           ("establish", None, "set up firmly: from Latin <i>stabilis</i>", ""),
@@ -2982,6 +3019,9 @@ STA = {
     "cite": "Forms and meanings in the headings: Watkins 2011, <i>st&amacr;-</i>.",
     "drawn": ("understand", "understand, marked: under + stand"),
     "sources": [WSRC("sta-"), ("Etymonline, <i>astatine</i>: Greek <i>astatos</i>, unstable, from <i>a-</i> and <i>statos</i>, and the root", "https://www.etymonline.com/word/astatine")],
+    "mw_sources": [
+        ("Merriam-Webster, <i>standard</i>", "https://www.merriam-webster.com/dictionary/standard"),
+        ("Merriam-Webster, <i>stem</i>", "https://www.merriam-webster.com/dictionary/stem")],
     "roads": STA_ROADS, "clusters": STA_CLUSTERS, "parts": PARTS, "root_parts": ROOT_PARTS,
     "extra": [
         ("hidden", "Cost, rest, post and steer: the root worn down",
@@ -3191,7 +3231,8 @@ PORT_CLUSTERS = [
      ]},
     {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",
      "road": "Watkins 2011 lists all these under *per-2",
-     "note": "These have no word sum here: the root is in them, but it is hard to see as a part.",
+     "note": "These have no word sum here: the root is in them, but it is hard to see as a part."
+             " Merriam-Webster builds Latin <i>opport&umacr;nus</i> on <i>portus</i>, harbour, and says its first sense was probably that of a wind blowing toward harbour.",
      "groups": [
          [("ford", None, "a shallow place to cross a river: Old English <i>ford</i>", ""),
           ("ferry", None, "a boat that carries people across water: Old English <i>ferian</i>, to transport", ""),
@@ -3218,6 +3259,8 @@ PORT = {
     "cite": "Forms and meanings in the headings: Watkins 2011, <i>per-</i>2.",
     "drawn": ("transport", "transport, marked: trans + port"),
     "sources": [WSRC("per-2")],
+    "mw_sources": [
+        ("Merriam-Webster, <i>opportune</i>", "https://www.merriam-webster.com/dictionary/opportune")],
     "roads": PORT_ROADS, "clusters": PORT_CLUSTERS, "parts": PARTS, "root_parts": ROOT_PARTS,
     "extra": [
         ("three", "One spelling, three Latin words",
@@ -3289,7 +3332,8 @@ SKER_CLUSTERS = [
      ]},
     {"key": "score", "label": "score, shore", "spells": ["score", "shore"], "head": "a notch; the edge of land",
      "road": "Old Norse <i>skor</i>, a notch, a tally; Old English <i>scora</i>, a shore (Watkins 2011)",
-     "note": "A score was a notch cut to keep count. Watkins lists <i>shore</i>, the edge of the land, under the same root.",
+     "note": "A score was a notch cut to keep count. Watkins lists <i>shore</i>, the edge of the land, under the same root."
+             " Merriam-Webster gives <i>shore</i> as Old English <i>scor</i> and says only &lsquo;perhaps&rsquo; for its link to <i>scieran</i>, to cut.",
      "groups": [
          [("score", ["score"], "the points in a game; to get a point"),
           ("scoreboard", ["score", "board"], "a board that shows the score"),
@@ -3328,6 +3372,8 @@ SKER = {
     "cite": "Forms and meanings in the headings: Watkins 2011, <i>sker-</i>1.",
     "drawn": ("sharpen", "sharpen, marked: sharp + en"),
     "sources": [WSRC("sker-1")],
+    "mw_sources": [
+        ("Merriam-Webster, <i>shore</i>", "https://www.merriam-webster.com/dictionary/shore")],
     "roads": SKER_ROADS, "clusters": SKER_CLUSTERS, "parts": PARTS, "root_parts": ROOT_PARTS,
     "extra": [
         ("shirt", "Shirt and skirt: one word, two spellings",
@@ -3417,7 +3463,8 @@ REG_CLUSTERS = [
      ]},
     {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",
      "road": "Watkins 2011 lists all these under *reg-",
-     "note": "These have no word sum here: the root is in them, but it is hard to see as a part.",
+     "note": "These have no word sum here: the root is in them, but it is hard to see as a part."
+             " Merriam-Webster traces <i>surge</i> to Latin <i>surgere</i>, in part directly and in part, it says probably, through a Middle French verb for casting anchor.",
      "groups": [
          [("royal", None, "of a king or queen: Latin <i>r&emacr;x</i>, king", ""),
           ("regal", None, "fit for a king: Latin <i>r&emacr;x</i>, king", ""),
@@ -3446,6 +3493,8 @@ REG = {
     "cite": "Forms and meanings in the headings: Watkins 2011, <i>reg-</i>.",
     "drawn": ("direction", "direction, marked: di + rect + ion"),
     "sources": [WSRC("reg-")],
+    "mw_sources": [
+        ("Merriam-Webster, <i>surge</i>", "https://www.merriam-webster.com/dictionary/surge")],
     "roads": REG_ROADS, "clusters": REG_CLUSTERS, "parts": PARTS, "root_parts": ROOT_PARTS,
     "extra": [
         ("ruler", "A ruler and a ruler",
@@ -3772,7 +3821,8 @@ MAGH_ROADS = [
 MAGH_CLUSTERS = [
     {"key": "may", "label": "may", "spells": ["may"], "head": "to be able",
      "road": "Old English <i>magan</i>, to be able (Watkins 2011)",
-     "note": "<i>May</i> first meant to be able, to have the power to. <i>Dismay</i> came back into English through Old French <i>esmaier</i>, to frighten (Watkins 2011), so it has no word sum here.",
+     "note": "<i>May</i> first meant to be able, to have the power to. <i>Dismay</i> came back into English through Old French <i>esmaier</i>, to frighten (Watkins 2011), so it has no word sum here."
+             " Merriam-Webster gives <i>dismay</i> as Anglo-French <i>desmaier</i>, whose second part is of Germanic origin and akin to Old High German <i>magan</i>, to be able.",
      "groups": [[("may", ["may"], "be allowed to; be possible"), ("maybe", ["may", "be"], "it may be so; perhaps"),
                  ("dismay", None, "a sudden loss of courage", "may")]]},
     {"key": "might", "label": "might", "spells": ["might"], "head": "power",
@@ -3789,10 +3839,11 @@ MAGH_CLUSTERS = [
      "road": "Greek <i>m&emacr;khan&emacr;</i>, in Doric <i>m&amacr;khan&amacr;</i>, a device: &lsquo;that which enables&rsquo; (Watkins 2011)",
      "note": "A machine is a thing that gives the power to do a job. <i>Mechanic</i> kept the Greek spelling: c-h spells &lsquo;k&rsquo; said as in <i>kit</i>. "
              "<i>Machine</i> is the same Greek word by way of French. Its c-h spells &lsquo;sh&rsquo; said as in <i>ship</i>, and its i spells the name of e. "
-             "It is listed below without marks, because the site has not yet settled how to mark that French spelling.",
+             "It is listed below without marks, because the site has not yet settled how to mark that French spelling."
+             " Merriam-Webster is less sure than Watkins. It calls the Greek word of uncertain origin, says it is conventionally compared with this root, and reports one scholar who rejects the comparison.",
      "groups": [[("mechanic", ["mechan", "-ic"], "a person who fixes machines"), ("mechanical", ["mechan", "-ic", "-al"], "worked by a machine; of machines")]]},
     {"key": "mag", "label": "mag", "spells": ["mag"], "head": "a magos, a Persian priest",
-     "road": "Greek <i>magos</i>, from Old Persian <i>magu&scaron;</i>, a member of a priestly caste (Watkins 2011; Merriam-Webster)",
+     "road": "Greek <i>magos</i>, a word of Iranian origin, akin to Old Persian <i>magu&scaron;</i> (Merriam-Webster, <i>magic</i>). Watkins 2011 glosses <i>magu&scaron;</i> as a member of a priestly caste",
      "note": "Watkins (2011) puts <i>magic</i> and <i>magus</i> under this root with the word &lsquo;possibly&rsquo;: Old Persian <i>magu&scaron;</i> may have meant &lsquo;mighty one&rsquo;. "
              "Merriam-Webster traces <i>magic</i> to Greek <i>magik&emacr;</i>, from <i>magos</i>, a word of Iranian origin, and goes no further. "
              "So the link from <i>magic</i> to <i>might</i> is a maybe. The -ic and -ian of <i>magician</i> are the same parts as in <a href=\"men.html\">musician</a>, and the two bases are not related. The word sum here writes <i>magic</i> as mag + ic, because the -ic is the same part as in <i>heroic</i>. The <a href=\"../studies/music.html\">Music and magic</a> presentation keeps <i>magic</i> whole, because a learner meets it as one word and <i>mag</i> is no English word alone. Both are kept on purpose: the sum shows how the word is built, and the whole word is what is taught first. That choice is ours.",
@@ -3801,7 +3852,8 @@ MAGH_CLUSTERS = [
                  ("magicians", ["mag", "-ic", "-ian", "-s"], "more than one magician")]]},
     {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",
      "road": "Watkins (2011) lists <i>machine</i>, <i>mechanism</i> and <i>magus</i> under the root",
-     "note": "These have no word sum and no marks here.",
+     "note": "These have no word sum and no marks here."
+             " Merriam-Webster says <i>mechanism</i> was probably borrowed from New Latin <i>mechanismus</i>, which was made from the Greek word.",
      "groups": [[("machine", None, "a thing with moving parts that does a job: Greek, through French", ""),
                  ("machinery", None, "machines as a group; the working parts", ""),
                  ("mechanism", None, "the working parts of a machine", ""),
@@ -3824,6 +3876,11 @@ MAGH = {
     "drawn": ("might", "might: i-g-h spells the name of i"),
     "sources": [WSRC("magh-"),
                 ("Merriam-Webster, <i>magic</i> and <i>magus</i>, for the Greek and Old Persian forms", "https://www.merriam-webster.com/dictionary/magic")],
+    "mw_sources": [
+        ("Merriam-Webster, <i>dismay</i>", "https://www.merriam-webster.com/dictionary/dismay"),
+        ("Merriam-Webster, <i>machine</i>", "https://www.merriam-webster.com/dictionary/machine"),
+        ("Merriam-Webster, <i>mechanic</i>", "https://www.merriam-webster.com/dictionary/mechanic"),
+        ("Merriam-Webster, <i>mechanism</i>", "https://www.merriam-webster.com/dictionary/mechanism")],
     "roads": MAGH_ROADS, "clusters": MAGH_CLUSTERS, "parts": PARTS, "root_parts": ROOT_PARTS,
     "extra": [
         ("magician", "Magic and music: two bases, the same two endings",
@@ -4197,6 +4254,9 @@ OED_FACTSHEETS = ("<i>Oxford English Dictionary</i>, factsheets: how each word c
 for _R in ROOTS:
     if OED_FACTSHEETS not in _R["sources"]: _R["sources"] = list(_R["sources"]) + [OED_FACTSHEETS]
 
+# Merriam-Webster entries for the families above this line are held in "mw_sources", so that they list last.
+for _R in ROOTS: _R["sources"] = list(_R["sources"]) + _R.pop("mw_sources", [])
+
 def bold_root(word, spelling):
     i = word.find(spelling)
     return html.escape(word) if i < 0 else html.escape(word[:i]) + "<b>" + html.escape(spelling) + "</b>" + html.escape(word[i + len(spelling):])
@@ -4547,7 +4607,8 @@ STER_CLUSTERS = [
     {"key": "struct", "label": "struct", "spells": ["struct"], "head": "built",
      "road": "Latin <i>structus</i>, built, the past form of <i>struere</i>; <i>structura</i>, a building (Merriam-Webster, <i>structure</i>)",
      "note": "The past form of the verb, with a t, as <i>script</i> has a t beside <i>scribe</i>. Most of the nouns and describing words "
-             "are built on struct: <i>construe</i> and <i>construction</i>.",
+             "are built on struct: <i>construe</i> and <i>construction</i>."
+             " Merriam-Webster says <i>indestructible</i> is probably from Late Latin <i>ind&emacr;structibilis</i>.",
      "groups": [
          [("structure", ["struct", "-ure"], "something built; the way the parts fit together"), ("structures", ["struct", "-ure", "-s"], "more than one structure"),
           ("structural", ["struct", "-ur(e)", "-al"], "to do with how something is built"), ("structured", ["struct", "-ur(e)", "-ed"], "built in a planned way"),
@@ -4592,7 +4653,8 @@ STER = {
                 ("Merriam-Webster, <i>destruction</i>: Latin <i>d&emacr;structi&omacr;</i>", "https://merriam-webster.com/dictionary/destruction"),
                 ("Merriam-Webster, <i>construe</i>: Late Latin <i>construere</i>", "https://merriam-webster.com/dictionary/construe"),
                 ("Merriam-Webster, <i>instrument</i>: Latin <i>instr&umacr;mentum</i>, from <i>instruere</i>", "https://merriam-webster.com/dictionary/instrument"),
-                ("Wiktionary, <i>stru&omacr;</i>: stru&omacr;, struere, str&umacr;x&imacr;, str&umacr;ctum", "https://en.wiktionary.org/wiki/struo")],
+                ("Wiktionary, <i>stru&omacr;</i>: stru&omacr;, struere, str&umacr;x&imacr;, str&umacr;ctum", "https://en.wiktionary.org/wiki/struo"),
+                ("Merriam-Webster, <i>indestructible</i>", "https://www.merriam-webster.com/dictionary/indestructible")],
     "roads": STER_ROADS, "clusters": STER_CLUSTERS, "parts": PARTS, "root_parts": ROOT_PARTS,
     "extra": [
         ("t", "strue and struct: the t of the past form",
@@ -4794,7 +4856,8 @@ BHER_CLUSTERS = [
      "road": "Latin <i>fer&omacr;</i>, <i>ferre</i>, to carry (Pokorny, p. 130)",
      "note": "Each prefix says where the carrying goes: across, back, before, together, apart. "
              "The r doubles before -ed where the stress is on fer: <i>referred</i>, <i>preferred</i>. It stays single where the stress is "
-             "earlier: <i>offered</i>, <i>suffered</i>, <i>reference</i>. That is the site&rsquo;s reading of the spelling.",
+             "earlier: <i>offered</i>, <i>suffered</i>, <i>reference</i>. That is the site&rsquo;s reading of the spelling."
+             " <i>Defer</i> is two verbs in Merriam-Webster. To defer to someone is Latin <i>d&emacr;ferre</i>, de- and <i>ferre</i>. To defer a thing, to put it off, is Latin <i>differre</i>, the same verb as <i>differ</i>, so for that sense the sum de + fer is our reading of the spelling.",
      "groups": [
          [("transfer", ["trans-", "fer"], "carry across: move from one place to another"), ("refer", ["re-", "fer"], "carry back: send to, point to"),
           ("prefer", ["pre-", "fer"], "carry before: like better"), ("defer", ["de-", "fer"], "put off till later"),
@@ -4824,7 +4887,7 @@ BHER_CLUSTERS = [
           ("unbearable", ["un-", "bear", "-able"], "too hard to put up with")],
      ]},
     {"key": "birth", "label": "birth", "spells": ["birth"], "head": "a being born",
-     "road": "Old English <i>gebyrd</i>, birth (Indo-European Lexicon)",
+     "road": "Old Norse <i>byrth</i>, akin to Old English <i>beran</i>, to carry (Merriam-Webster, <i>birth</i>). The Indo-European Lexicon gives Old English <i>gebyrd</i>, birth",
      "note": "The carrying of a child, ended. <i>Born</i> and <i>burden</i> are the same Old English verb in other shapes.",
      "groups": [
          [("birth", ["birth"], "the start of a life"), ("births", ["birth", "-s"], "more than one birth"),
@@ -4839,7 +4902,8 @@ BHER_CLUSTERS = [
      ]},
     {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",
      "road": "The Indo-European Lexicon lists these under the root",
-     "note": "These have no word sum here: the root is in them, but it is hard to see as a part.",
+     "note": "These have no word sum here: the root is in them, but it is hard to see as a part."
+             " Merriam-Webster says Latin <i>fort&umacr;na</i> is akin to <i>fors</i>, chance, and only perhaps to <i>ferre</i>.",
      "groups": [
          [("born", None, "brought into life: Old English <i>boren</i>, carried", ""),
           ("burden", None, "a load to carry: Old English <i>byr&eth;en</i>", ""),
@@ -4860,7 +4924,10 @@ BHER = {
     "sources": [("Etymonline, <i>phosphorus</i>: Greek <i>Ph&omacr;sphoros</i>, torchbearer, from <i>ph&omacr;s</i>, light, and <i>phoros</i>, bearer, and the root", "https://www.etymonline.com/word/phosphorus"),
                 WSRC("bher-1", ": <i>bear</i>, <i>birth</i>, <i>burden</i>, <i>euphoria</i>, in the list this site uses"),
                 ("Pokorny, <i>Indogermanisches etymologisches W&ouml;rterbuch</i> (Bern: Francke, 1959), pp. 128&ndash;132: bher-, to carry, to bring; p. 130, Latin <i>fer&omacr;</i>. Read in the University of Toronto scan", "https://archive.org/details/indogermanisches01pokouoft"),
-                ("Indo-European Lexicon, bher-, after Pokorny: bear, birth, born, burden, confer, defer, differ, fertile, fortune, infer, metaphor, offer, prefer, refer, suffer, transfer", "https://lrc.la.utexas.edu/lex/master/0229")],
+                ("Indo-European Lexicon, bher-, after Pokorny: bear, birth, born, burden, confer, defer, differ, fertile, fortune, infer, metaphor, offer, prefer, refer, suffer, transfer", "https://lrc.la.utexas.edu/lex/master/0229"),
+                ("Merriam-Webster, <i>defer</i>", "https://www.merriam-webster.com/dictionary/defer"),
+                ("Merriam-Webster, <i>fortune</i>", "https://www.merriam-webster.com/dictionary/fortune"),
+                ("Merriam-Webster, <i>birth</i>", "https://www.merriam-webster.com/dictionary/birth")],
     "roads": BHER_ROADS, "clusters": BHER_CLUSTERS, "parts": PARTS, "root_parts": ROOT_PARTS,
     "extra": [
         ("past", "fer has no past form of its own",
@@ -4956,7 +5023,9 @@ DHE_CLUSTERS = [
      ]},
     {"key": "fic", "label": "fic, fice", "spells": ["fic", "fice"], "head": "do, make",
      "road": "Latin <i>-ficere</i>, as in <i>effici&omacr;</i>, to bring about, and <i>d&emacr;fici&omacr;</i>, to fail (Indo-European Lexicon)",
-     "note": "The present form after a prefix: fac turns to fic. Before -ient the c and the i spell sh.",
+     "note": "The present form after a prefix: fac turns to fic. Before -ient the c and the i spell sh."
+             " <i>Office</i> and <i>officer</i> are shown without a word sum. Merriam-Webster gives Latin <i>officium</i> as a contraction of <i>opificium</i>, from the word for work (<i>opus</i>) and <i>facere</i>, to make. So the fice is the root, and the first part is not the prefix of-."
+             " Merriam-Webster says <i>difficult</i> is probably a back-formation from <i>difficulty</i>, so the sum dif + fic + ult is our reading of the spelling.",
      "groups": [
          [("efficient", ["ef-", "fic", "-ient"], "getting it done with little waste"), ("sufficient", ["suf-", "fic", "-ient"], "enough"),
           ("deficient", ["de-", "fic", "-ient"], "not having enough"), ("difficult", ["dif-", "fic", "-ult"], "hard to do")],
@@ -5001,7 +5070,9 @@ DHE = {
     "drawn": ("perfect", "perfect, marked: per + fect"),
     "sources": [WSRC("dhē-", ": <i>deed</i>, <i>doom</i>, <i>face</i>, <i>theme</i>, in the list this site uses"),
                 ("Pokorny, <i>Indogermanisches etymologisches W&ouml;rterbuch</i> (Bern: Francke, 1959), pp. 235&ndash;239: dh&emacr;-, to set, to put, to lay; p. 236, Latin <i>faci&omacr;</i>, Old English <i>d&omacr;n</i>. Read in the University of Toronto scan", "https://archive.org/details/indogermanisches01pokouoft"),
-                ("Indo-European Lexicon, dh&emacr;-, after Pokorny: affect, deed, difficult, do, effect, efficient, face, fact, factory, infect, office, perfect, surface, theme, thesis; -fy, -dom", "https://lrc.la.utexas.edu/lex/master/0376")],
+                ("Indo-European Lexicon, dh&emacr;-, after Pokorny: affect, deed, difficult, do, effect, efficient, face, fact, factory, infect, office, perfect, surface, theme, thesis; -fy, -dom", "https://lrc.la.utexas.edu/lex/master/0376"),
+                ("Merriam-Webster, <i>office</i>", "https://www.merriam-webster.com/dictionary/office"),
+                ("Merriam-Webster, <i>difficult</i>", "https://www.merriam-webster.com/dictionary/difficult")],
     "roads": DHE_ROADS, "clusters": DHE_CLUSTERS, "parts": PARTS, "root_parts": ROOT_PARTS,
     "extra": [
         ("fic", "fact and fect, fac and fic",
@@ -5265,7 +5336,8 @@ BHA = {
     "watkins": "bhā-2", "cite": "Forms and meanings in the headings: Indo-European Lexicon, <i>bh&amacr;-</i>.",
     "drawn": ("phonics", "phonics, marked: phon(e) + ic + s"),
     "sources": [WSRC("bhā-2", ", in the list this site uses"), _POK(1, "pp. 105&ndash;106", "bh&amacr;-, to speak"),
-                ("Indo-European Lexicon, bh&amacr;-, after Pokorny: confess, fable, fame, famous, fate, infant, phone, phoneme, phonetic, preface, profess, prophet, symphony", "https://lrc.la.utexas.edu/lex/master/0180")],
+                ("Indo-European Lexicon, bh&amacr;-, after Pokorny: confess, fable, fame, famous, fate, infant, phone, phoneme, phonetic, preface, profess, prophet, symphony", "https://lrc.la.utexas.edu/lex/master/0180"),
+                ("Merriam-Webster, <i>phoneme</i>", "https://www.merriam-webster.com/dictionary/phoneme")],
     "roads": [("Latin <i>f&amacr;bula</i>, <i>f&amacr;ma</i>, <i>f&amacr;tum</i>", "a telling; talk; what was spoken", [("fab", "fab"), ("fame", "fame, fam"), ("fate", "fate, fat")]),
               ("Latin <i>&imacr;nf&amacr;ns</i>", "not able to speak", [("fant", "fant")]), ("Latin <i>conf&imacr;t&emacr;r&imacr;</i>, <i>profit&emacr;r&imacr;</i>", "to admit; to say openly", [("fess", "fess")]),
               ("Greek <i>ph&omacr;n&emacr;</i>", "voice", [("phone", "phone, phon")])],
@@ -5290,7 +5362,8 @@ BHA = {
                      ("professor", ["pro-", "fess", "-or"], "a teacher at a university")]]},
         {"key": "phone", "label": "phone, phon", "spells": ["phone", "phon"], "head": "voice, sound",
          "road": "Greek <i>ph&omacr;n&emacr;</i>, voice (Indo-European Lexicon)",
-         "note": "The Greek spelling, with ph. Phonics is the teaching of the sounds, and a phoneme is one sound of a language.",
+         "note": "The Greek spelling, with ph. Phonics is the teaching of the sounds, and a phoneme is one sound of a language."
+                 " Merriam-Webster gives <i>phoneme</i> as French <i>phon&egrave;me</i>, from Greek <i>ph&omacr;n&emacr;ma</i>, which divides as <i>ph&omacr;n&emacr;-</i> and <i>-ma</i>. The sum phon(e) + eme is our reading of the spelling.",
          "groups": [[("phone", ["phone"], "a device for talking at a distance"), ("telephone", ["tele-", "phone"], "a phone: far voice"),
                      ("microphone", ["micro-", "phone"], "a device that picks up sound"), ("phonics", ["phon(e)", "-ic", "-s"], "teaching reading by the sounds letters spell"),
                      ("phoneme", ["phon(e)", "-eme"], "one sound of a language"), ("symphony", ["sym-", "phon(e)", "-y"], "a long work for an orchestra: sounds together")]]},
@@ -5480,7 +5553,10 @@ PLEK = {
                 ("Merriam-Webster, <i>ply</i>: Latin <i>plicare</i>, to fold, bend, with a stem related to <i>plectere</i>, to plait", "https://www.merriam-webster.com/dictionary/ply"),
                 ("Merriam-Webster, <i>reply</i>: Middle English <i>replien</i>, to fold back, to answer, from Latin <i>replic&amacr;re</i>", "https://www.merriam-webster.com/dictionary/reply"),
                 ("Merriam-Webster, <i>imply</i>: Middle English <i>implien</i>, to enfold, matched to Medieval Latin <i>implic&amacr;re</i>", "https://www.merriam-webster.com/dictionary/imply"),
-                ("Merriam-Webster, <i>multiply</i>: Latin <i>multiplicare</i>, from <i>multiplex</i>, multiple", "https://www.merriam-webster.com/dictionary/multiply")],
+                ("Merriam-Webster, <i>multiply</i>: Latin <i>multiplicare</i>, from <i>multiplex</i>, multiple", "https://www.merriam-webster.com/dictionary/multiply"),
+                ("Merriam-Webster, <i>deploy</i>", "https://www.merriam-webster.com/dictionary/deploy"),
+                ("Merriam-Webster, <i>display</i>", "https://www.merriam-webster.com/dictionary/display"),
+                ("Merriam-Webster, <i>accomplice</i>", "https://www.merriam-webster.com/dictionary/accomplice")],
     "roads": [("Latin <i>plic&amacr;re</i>", "to fold", [("plic", "plic"), ("ply", "ply"), ("ploy", "ploy")]),
               ("Latin <i>plectere</i>, <i>-plex</i>", "to plait; -fold", [("plex", "plex")])],
     "clusters": [
@@ -5503,13 +5579,15 @@ PLEK = {
         {"key": "ply", "label": "ply", "spells": ["ply"], "head": "fold",
          "road": "Latin <i>plic&amacr;re</i>, through French (Merriam-Webster, <i>ply</i>)",
          "note": "In French the c of <i>plic&amacr;re</i> was lost, and English spells what is left as ply. <i>Reply</i> first meant to fold back (Merriam-Webster). "
-                 "<i>Plywood</i> is wood in folds, or layers.",
+                 "<i>Plywood</i> is wood in folds, or layers."
+                 " Merriam-Webster says <i>imply</i> was probably adapted from an Anglo-French verb to match Medieval Latin <i>implic&amacr;re</i>.",
          "groups": [[("ply", ["ply"], "a layer or fold, as in two-ply"), ("apply", ["ap-", "ply"], "put on; put to use; ask for"),
                      ("reply", ["re-", "ply"], "answer"), ("imply", ["im-", "ply"], "mean without saying"),
                      ("multiply", ["multi-", "ply"], "add a number to itself many times; grow in number")]]},
         {"key": "ploy", "label": "ploy", "spells": ["ploy"], "head": "fold",
          "road": "Latin <i>plic&amacr;re</i>, through French (Watkins 2011 lists <i>employ</i> and <i>deploy</i>)",
-         "note": "Ploy is a second French spelling of the same Latin verb. To <i>deploy</i> is to unfold, to spread out.",
+         "note": "Ploy is a second French spelling of the same Latin verb. To <i>deploy</i> is to unfold, to spread out."
+                 " Merriam-Webster traces <i>deploy</i> to the same Old French verb as <i>display</i>, and it says only probably for that verb&rsquo;s link to folding.",
          "groups": [[("employ", ["em-", "ploy"], "give work to; use"), ("employer", ["em-", "ploy", "-er"], "a person or company that gives work"),
                      ("employment", ["em-", "ploy", "-ment"], "paid work"), ("deploy", ["de-", "ploy"], "spread out, ready for use")]]},
         {"key": "plex", "label": "plex", "spells": ["plex"], "head": "plaited; -fold",
@@ -5519,7 +5597,9 @@ PLEK = {
                      ("perplex", ["per-", "plex"], "puzzle, mix up"), ("duplex", ["du", "plex"], "a house built as two homes")]]},
         {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",
          "road": "Watkins lists these under the root",
-         "note": "These have no word sum and no marks here. <i>Display</i> is the same Latin verb again: to unfold. Its last part is spelled like the word <i>play</i>, which is not in this family.",
+         "note": "These have no word sum and no marks here. <i>Display</i> is the same Latin verb again: to unfold. Its last part is spelled like the word <i>play</i>, which is not in this family."
+                 " Merriam-Webster is less sure of the route for <i>display</i>. It says the French verb was probably made from des- and <i>pleier</i>, to fold, and that older books trace it to Latin <i>displic&amacr;re</i>."
+                 " Merriam-Webster gives <i>accomplice</i> as Anglo-French, from <i>complice</i>, an associate, and says the origin of the a- at its front is unclear.",
          "groups": [[("display", None, "show; a show of things", ""), ("accomplice", None, "a partner in a crime", ""), ("pliant", None, "easy to bend", ""),
                      ("plait", None, "a braid; to braid", ""), ("flax", None, "a plant whose threads are woven into linen", "")]]},
     ], "parts": PARTS, "root_parts": ROOT_PARTS,
@@ -5549,7 +5629,8 @@ LEUBH = {
     "watkins": "leubh-",
     "cite": "Forms and meanings in the headings: Watkins 2011, <i>leubh-</i>.",
     "drawn": ("believe", "believe, marked: be + lieve"),
-    "sources": [WSRC("leubh-")],
+    "sources": [WSRC("leubh-"),
+                ("Merriam-Webster, <i>belief</i>", "https://www.merriam-webster.com/dictionary/belief")],
     "roads": [("Old English <i>bel&emacr;fan</i>, <i>gel&emacr;afa</i>", "to hold dear, to trust; faith", [("lieve", "lieve, lief")]),
               ("Old English <i>lufu</i>", "love", [("love", "love")])],
     "clusters": [
@@ -5557,7 +5638,8 @@ LEUBH = {
          "road": "Old English <i>bel&emacr;fan</i>, to believe, and <i>gel&emacr;afa</i>, belief (Watkins 2011)",
          "note": "The doing word ends in v-e and the naming word ends in f: believe, belief. The same switch is in <i>prove</i> and <i>proof</i>, <i>grieve</i> and <i>grief</i>. "
                  "The letters i-e spell the name of e, as in <i>field</i>. English words don&rsquo;t end in v, so <i>believe</i> has an e after it. "
-                 "Before a vowel suffix that e drops: believ(e) + ed, believ(e) + er, believ(e) + able. Watkins gives the be- of <i>believe</i> as &lsquo;about&rsquo;.",
+                 "Before a vowel suffix that e drops: believ(e) + ed, believ(e) + er, believ(e) + able. Watkins gives the be- of <i>believe</i> as &lsquo;about&rsquo;."
+                 " Merriam-Webster says <i>belief</i> is probably an alteration of Old English <i>gel&emacr;afa</i>.",
          "groups": [[("believe", ["be-", "lieve"], "think that something is true; trust", "lieve"),
                      ("believes", ["be-", "lieve", "-s"], "thinks that something is true", "lieve"),
                      ("believed", ["be-", "liev(e)", "-ed"], "thought that something was true", "liev"),
@@ -5613,7 +5695,10 @@ WEL = {
                 ("Merriam-Webster, <i>evolve</i>: Latin <i>&emacr;volvere</i>, to roll out, unwind, from <i>&emacr;-</i> and <i>volvere</i>, to roll", "https://www.merriam-webster.com/dictionary/evolve"),
                 ("Merriam-Webster, <i>revolution</i>: from Latin <i>revolvere</i>, to roll back to a starting point, to travel in a circle", "https://www.merriam-webster.com/dictionary/revolution"),
                 ("Merriam-Webster, <i>volume</i>: Latin <i>volumen</i>, a roll, a scroll, from <i>volvere</i>, to roll", "https://www.merriam-webster.com/dictionary/volume"),
-                ("Merriam-Webster, <i>revolt</i>: Italian <i>revoltare</i>, to turn over, going back to Latin <i>volvere</i>", "https://www.merriam-webster.com/dictionary/revolt")],
+                ("Merriam-Webster, <i>revolt</i>: Italian <i>revoltare</i>, to turn over, going back to Latin <i>volvere</i>", "https://www.merriam-webster.com/dictionary/revolt"),
+                ("Merriam-Webster, <i>walk</i>", "https://www.merriam-webster.com/dictionary/walk"),
+                ("Merriam-Webster, <i>valve</i>", "https://www.merriam-webster.com/dictionary/valve"),
+                ("Merriam-Webster, <i>well</i>", "https://www.merriam-webster.com/dictionary/well")],
     "roads": [("Latin <i>volvere</i>", "to roll", [("volve", "volve")]), ("Latin <i>vol&umacr;tus</i>", "rolled", [("volute", "volut")])],
     "clusters": [
         {"key": "volve", "label": "volve", "spells": ["volve", "volv"], "head": "roll, turn",
@@ -5643,7 +5728,9 @@ WEL = {
         {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",
          "road": "Watkins lists these under the root",
          "note": "These have no word sum and no marks here. A <i>volume</i> was first a roll of writing, a scroll (Merriam-Webster). A <i>revolt</i> is a turning over (Merriam-Webster). "
-                 "The Old English words came down without Latin. To <i>walk</i> was to roll about, and a <i>well</i> is water that rolls up from the ground (Watkins). <i>Helix</i> is the Greek word for a spiral.",
+                 "The Old English words came down without Latin. To <i>walk</i> was to roll about, and a <i>well</i> is water that rolls up from the ground (Watkins). <i>Helix</i> is the Greek word for a spiral."
+                 " Merriam-Webster is less sure about <i>walk</i>. It calls the Germanic verb of uncertain origin, and reports the link to a root for rolling as a proposal."
+                 " Merriam-Webster says Latin <i>valva</i> perhaps goes back to the base of <i>volvere</i>. For <i>well</i> it gives a Germanic verb meaning to well up, to bubble, and it reports the link to rolling as a view that some hold and that one scholar it names disputes.",
          "groups": [[("volume", None, "a book; how loud a sound is; how much space a thing fills", ""), ("revolt", None, "rise up against rulers", ""),
                      ("vault", None, "an arched roof; to leap over", ""), ("valve", None, "a part that opens and shuts a pipe", "")],
                     [("walk", None, "go on foot", ""), ("wallow", None, "roll about in mud or water", ""), ("waltz", None, "a dance that turns", ""),
@@ -5679,14 +5766,17 @@ PLAT = {
                 WSRC("plat-"),
                 ("Merriam-Webster, <i>place</i>: Anglo-French, an open space, from Latin <i>platea</i>, a broad street, from a Greek word for broad, flat", "https://www.merriam-webster.com/dictionary/place"),
                 ("Merriam-Webster, <i>plate</i>: Anglo-French, from an adjective meaning flat, probably from the Greek word for broad, flat", "https://www.merriam-webster.com/dictionary/plate"),
-                ("Merriam-Webster, <i>platform</i>: Middle French <i>plate-forme</i>, literally flat form", "https://www.merriam-webster.com/dictionary/platform")],
+                ("Merriam-Webster, <i>platform</i>: Middle French <i>plate-forme</i>, literally flat form", "https://www.merriam-webster.com/dictionary/platform"),
+                ("Merriam-Webster, <i>displace</i>", "https://www.merriam-webster.com/dictionary/displace"),
+                ("Merriam-Webster, <i>flat</i>", "https://www.merriam-webster.com/dictionary/flat")],
     "roads": [("Greek <i>plateia</i>, Latin <i>platea</i>", "a broad street", [("place", "place")]),
               ("French <i>plat</i>, <i>plate</i>", "flat", [("plate", "plate, plat")])],
     "clusters": [
         {"key": "place", "label": "place", "spells": ["place", "plac"], "head": "an open space",
          "road": "Latin <i>platea</i>, a broad street, through French (Merriam-Webster; Watkins 2011)",
          "note": "The e of place does two jobs. It lets the a spell its name, and it keeps the c before it spelling the first sound of <i>city</i>. "
-                 "Before -ed and -ing the e drops and the suffix&rsquo;s own e or i does both jobs: plac(e) + ed, plac(e) + ing. Before -ment it stays.",
+                 "Before -ed and -ing the e drops and the suffix&rsquo;s own e or i does both jobs: plac(e) + ed, plac(e) + ing. Before -ment it stays."
+                 " Merriam-Webster says <i>displace</i> is probably from Middle French <i>desplacer</i>.",
          "groups": [[("place", ["place"], "a spot, a space; to put", "place"), ("places", ["place", "-s"], "spots; puts", "place"),
                      ("placed", ["plac(e)", "-ed"], "put", "plac"), ("placing", ["plac(e)", "-ing"], "putting", "plac"),
                      ("placement", ["place", "-ment"], "the putting of a thing where it goes", "place")],
@@ -5699,12 +5789,14 @@ PLAT = {
                      ("workplace", ["work", "place"], "the place where people work", "place")]]},
         {"key": "plate", "label": "plate, plat", "spells": ["plate", "plat"], "head": "flat",
          "road": "French <i>plat</i>, <i>plate</i>, flat (Merriam-Webster; Watkins 2011)",
-         "note": "A plate is a flat thing. Merriam-Webster gives <i>platform</i> as French for a flat form.",
+         "note": "A plate is a flat thing. Merriam-Webster gives <i>platform</i> as French for a flat form."
+                 " Merriam-Webster traces French <i>plat</i> to a Vulgar Latin word that it says is probably from Greek <i>platys</i>, broad, flat.",
          "groups": [[("plate", ["plate"], "a flat dish; a flat sheet of metal", "plate"), ("plates", ["plate", "-s"], "more than one plate", "plate"),
                      ("platform", ["plat", "form"], "a flat form: a raised, level floor", "plat")]]},
         {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",
          "road": "Watkins (2011) lists these under the root",
-         "note": "These have no word sum and no marks here. <i>Flat</i> came from Old Norse. <i>Plaza</i> is the Spanish form of <i>place</i> and <i>piazza</i> the Italian. <i>Platinum</i> is from Spanish <i>platina</i>, little silver, from <i>plata</i>, silver, a word that first meant a sheet of metal (Etymonline). It is on the <a href=\"../elements.html\">table of the elements</a>.",
+         "note": "These have no word sum and no marks here. <i>Flat</i> came from Old Norse. <i>Plaza</i> is the Spanish form of <i>place</i> and <i>piazza</i> the Italian. <i>Platinum</i> is from Spanish <i>platina</i>, little silver, from <i>plata</i>, silver, a word that first meant a sheet of metal (Etymonline). It is on the <a href=\"../elements.html\">table of the elements</a>."
+                 " Merriam-Webster says <i>flat</i> is probably akin to Greek <i>platys</i>.",
          "groups": [[("flat", None, "level, with no bumps", ""), ("plaza", None, "an open square in a town", ""), ("piazza", None, "an open square in an Italian town", ""),
                      ("plateau", None, "high, flat land", ""), ("platinum", None, "a silver-white metal", "")]]},
     ], "parts": PARTS, "root_parts": ROOT_PARTS,
@@ -5737,7 +5829,8 @@ PERA = {
     "cite": "Forms and meanings in the headings: Watkins 2011, <i>per&#601;-</i><sup>1</sup>.",
     "drawn": ("prepare", "prepare, marked: pre + pare"),
     "sources": [WSRC("pera-1"),
-                ("Merriam-Webster, <i>separate</i>: Latin <i>separare</i>, from <i>se-</i>, apart, and <i>parare</i>, to prepare, procure", "https://www.merriam-webster.com/dictionary/separate")],
+                ("Merriam-Webster, <i>separate</i>: Latin <i>separare</i>, from <i>se-</i>, apart, and <i>parare</i>, to prepare, procure", "https://www.merriam-webster.com/dictionary/separate"),
+                ("Merriam-Webster, <i>parent</i>", "https://www.merriam-webster.com/dictionary/parent")],
     "roads": [("Latin <i>par&amacr;re</i>", "to get ready", [("pare", "pare, par")]), ("Latin <i>parere</i>", "to give birth", [("parent", "parent")])],
     "clusters": [
         {"key": "pare", "label": "pare, par", "spells": ["pare", "par"], "head": "make ready",
@@ -5752,7 +5845,8 @@ PERA = {
                      ("separation", ["se-", "par(e)", "-at(e)", "-ion"], "a setting apart", "par")]]},
         {"key": "parent", "label": "parent", "spells": ["parent"], "head": "one who gives birth",
          "road": "Latin <i>par&emacr;ns</i>, a parent, from <i>parere</i>, to give birth (Watkins 2011)",
-         "note": "In <i>parent</i> the beat is on the first part. In <i>parental</i> it moves to the second and the first a is weak.",
+         "note": "In <i>parent</i> the beat is on the first part. In <i>parental</i> it moves to the second and the first a is weak."
+                 " Merriam-Webster says <i>par&emacr;ns</i> is probably from a participle of <i>parere</i>.",
          "groups": [[("parent", ["parent"], "a mother or a father", "parent"), ("parents", ["parent", "-s"], "mothers and fathers", "parent"),
                      ("parental", ["parent", "-al"], "of a parent", "parent"), ("grandparent", ["grand", "parent"], "a parent of a parent", "parent")]]},
         {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",
@@ -5865,7 +5959,9 @@ GER = {
                 ("Merriam-Webster, <i>segregate</i>: Latin <i>segregare</i>, from <i>se-</i>, apart, and <i>greg-</i>, <i>grex</i>, herd", "https://www.merriam-webster.com/dictionary/segregate"),
                 ("Merriam-Webster, <i>aggregate</i>: Latin <i>aggreg&amacr;re</i>, from <i>ad-</i>, to, and a base meaning flock, herd, group", "https://www.merriam-webster.com/dictionary/aggregate"),
                 ("Merriam-Webster, <i>gregarious</i>: Latin <i>gregarius</i>, of a flock or herd, from <i>greg-</i>, <i>grex</i>", "https://www.merriam-webster.com/dictionary/gregarious"),
-                ("Merriam-Webster, <i>egregious</i>: Latin <i>egregius</i>, from <i>e-</i> and <i>greg-</i>, <i>grex</i>, herd; at first it meant outstanding", "https://www.merriam-webster.com/dictionary/egregious")],
+                ("Merriam-Webster, <i>egregious</i>: Latin <i>egregius</i>, from <i>e-</i> and <i>greg-</i>, <i>grex</i>, herd; at first it meant outstanding", "https://www.merriam-webster.com/dictionary/egregious"),
+                ("Merriam-Webster, <i>allegory</i>", "https://www.merriam-webster.com/dictionary/allegory"),
+                ("Merriam-Webster, <i>agora</i>", "https://www.merriam-webster.com/dictionary/agora")],
     "roads": [("Latin <i>grex</i>, <i>greg-</i>", "a herd, a flock", [("greg", "greg")])],
     "clusters": [
         {"key": "greg", "label": "greg", "spells": ["greg"], "head": "a herd, a flock",
@@ -5885,7 +5981,8 @@ GER = {
                      ("egregious", ["e-", "greg", "-ious"], "very bad in a way that stands out", "greg")]]},
         {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",
          "road": "Watkins lists these under the root",
-         "note": "These have no word sum and no marks here. The Greek ones come from <i>agora</i>, the marketplace, where people gathered.",
+         "note": "These have no word sum and no marks here. The Greek ones come from <i>agora</i>, the marketplace, where people gathered."
+                 " Merriam-Webster is doubtful here. It calls the Greek verb behind <i>agora</i> of uncertain origin, and it calls the comparisons that would join it to Latin <i>grex</i>, a flock, &lsquo;extremely tenuous&rsquo;.",
          "groups": [[("category", None, "a class or group of things", ""), ("allegory", None, "a tale whose people and events stand for other things", ""),
                      ("cram", None, "stuff a space full", "")]]},
     ], "parts": PARTS, "root_parts": ROOT_PARTS,
@@ -5916,7 +6013,8 @@ KLEU = {
     "cite": "Forms and meanings in the headings: Watkins 1985, <i>kleu-</i><sup>3</sup>.",
     "drawn": ("include", "include, marked: in + clude"),
     "sources": [("Calvert Watkins, ed., <i>The American Heritage Dictionary of Indo-European Roots</i> (Houghton Mifflin, 1985), <i>kleu-</i><sup>3</sup>. The entry was read in this edition only", "../credits.html"),
-                ("Merriam-Webster, <i>seclude</i>: Latin <i>secludere</i>, from <i>se-</i>, apart, and <i>claudere</i>, to close", "https://www.merriam-webster.com/dictionary/seclude")],
+                ("Merriam-Webster, <i>seclude</i>: Latin <i>secludere</i>, from <i>se-</i>, apart, and <i>claudere</i>, to close", "https://www.merriam-webster.com/dictionary/seclude"),
+                ("Merriam-Webster, <i>enclose</i>", "https://www.merriam-webster.com/dictionary/enclose")],
     "roads": [("Latin <i>claudere</i>, past form <i>clausus</i>", "to close; closed", [("clude", "clude"), ("clus", "clus"), ("close", "close")])],
     "clusters": [
         {"key": "clude", "label": "clude", "spells": ["clude", "clud"], "head": "close, shut",
@@ -5937,7 +6035,8 @@ KLEU = {
                      ("conclusion", ["con-", "clus", "-ion"], "an end; what is decided", "clus")]]},
         {"key": "close", "label": "close", "spells": ["close", "clos"], "head": "shut",
          "road": "Latin <i>clausus</i>, closed, through French (Watkins 1985)",
-         "note": "Close is the same Latin verb as a free word. The e drops before -ed: clos(e) + ed.",
+         "note": "Close is the same Latin verb as a free word. The e drops before -ed: clos(e) + ed."
+                 " Merriam-Webster says <i>enclose</i> is probably from Anglo-French <i>enclos</i>, the past form of <i>enclore</i>.",
          "groups": [[("close", ["close"], "shut", "close"), ("closed", ["clos(e)", "-ed"], "shut", "clos"),
                      ("enclose", ["en-", "close"], "shut in on all sides", "close"), ("disclose", ["dis-", "close"], "make known: un-shut", "close")]]},
         {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",
@@ -5971,7 +6070,8 @@ KED = {
     "cite": "Forms and meanings in the headings: Watkins 2011, <i>ked-</i>.",
     "drawn": ("recede", "recede, marked: re + cede"),
     "sources": [WSRC("ked-"),
-                ("Merriam-Webster, <i>secede</i>: Latin <i>secedere</i>, from <i>se-</i>, apart, and <i>cedere</i>, to go", "https://www.merriam-webster.com/dictionary/secede")],
+                ("Merriam-Webster, <i>secede</i>: Latin <i>secedere</i>, from <i>se-</i>, apart, and <i>cedere</i>, to go", "https://www.merriam-webster.com/dictionary/secede"),
+                ("Merriam-Webster, <i>necessary</i>", "https://www.merriam-webster.com/dictionary/necessary")],
     "roads": [("Latin <i>c&emacr;dere</i>, past form <i>cessus</i>", "to go, to yield; gone", [("cede", "cede"), ("ceed", "ceed"), ("cess", "cess")])],
     "clusters": [
         {"key": "cede", "label": "cede", "spells": ["cede"], "head": "go, yield",
@@ -5994,7 +6094,8 @@ KED = {
                     [("excess", ["ex-", "cess"], "more than is needed: a going out", "cess"), ("recess", ["re-", "cess"], "a break; a space set back", "cess")]]},
         {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",
          "road": "Watkins lists these under the root",
-         "note": "These have no word sum and no marks here. An <i>ancestor</i> is one who went before.",
+         "note": "These have no word sum and no marks here. An <i>ancestor</i> is one who went before."
+                 " Merriam-Webster says Latin <i>necesse</i> is probably from ne-, not, and <i>c&emacr;dere</i>, to withdraw.",
          "groups": [[("cease", None, "stop", ""), ("ancestor", None, "a person in your family who lived long ago", ""),
                      ("necessary", None, "needed", ""), ("predecessor", None, "the person who had a job before", "")]]},
     ], "parts": PARTS, "root_parts": ROOT_PARTS,
@@ -6021,7 +6122,8 @@ KREI = {
     "cite": "Forms and meanings in the headings: Watkins 2011, <i>krei-</i>.",
     "drawn": ("secret", "secret, marked: se + cret"),
     "sources": [WSRC("krei-"),
-                ("Merriam-Webster, <i>secret</i>: Latin <i>secretus</i>, from <i>secernere</i>, to separate, from <i>se-</i>, apart, and <i>cernere</i>, to sift", "https://www.merriam-webster.com/dictionary/secret")],
+                ("Merriam-Webster, <i>secret</i>: Latin <i>secretus</i>, from <i>secernere</i>, to separate, from <i>se-</i>, apart, and <i>cernere</i>, to sift", "https://www.merriam-webster.com/dictionary/secret"),
+                ("Merriam-Webster, <i>crime</i>", "https://www.merriam-webster.com/dictionary/crime")],
     "roads": [("Latin <i>cernere</i>, past form <i>cr&emacr;tus</i>", "to sift; sifted", [("cern", "cern"), ("cret", "cret")])],
     "clusters": [
         {"key": "cret", "label": "cret", "spells": ["cret"], "head": "sifted, set apart",
@@ -6037,7 +6139,8 @@ KREI = {
                      ("discern", ["dis-", "cern"], "see or tell apart", "cern")]]},
         {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",
          "road": "Watkins lists these under the root",
-         "note": "These have no word sum and no marks here. What is <i>certain</i> has been sifted and decided. The Greek words are from <i>kr&imacr;nein</i>, to separate, to judge.",
+         "note": "These have no word sum and no marks here. What is <i>certain</i> has been sifted and decided. The Greek words are from <i>kr&imacr;nein</i>, to separate, to judge."
+                 " Merriam-Webster says Latin <i>cr&imacr;men</i> is probably formed on a stem of <i>cernere</i>.",
          "groups": [[("certain", None, "sure", ""), ("crisis", None, "a time when things must be decided", ""), ("critic", None, "a person who judges", ""),
                      ("crime", None, "an act against the law", ""), ("riddle", None, "a large sieve", "")]]},
     ], "parts": PARTS, "root_parts": ROOT_PARTS,
@@ -6168,7 +6271,9 @@ WED = {
     "sources": [WSRC("wed-1"),
                 ("Indo-European Lexicon, Pokorny <i>au&#815;(e)-</i>, <i>au&#815;ed-</i>, to wet, to flow; water: water, wet, wash, winter, otter, hydrant, abound, surround", "https://lrc.la.utexas.edu/lex/master/0136"),
                 ("Etymonline, <i>hydrogen</i>: French <i>hydrog&egrave;ne</i>, 1787, from Greek <i>hydr-</i>, water, and the root", "https://www.etymonline.com/word/hydrogen"),
-                ("Etymonline, <i>hydrargyrum</i>: Greek <i>hydrargyros</i>, quicksilver, from <i>hydor</i>, water, and <i>argyros</i>, silver", "https://www.etymonline.com/word/hydrargyrum")],
+                ("Etymonline, <i>hydrargyrum</i>: Greek <i>hydrargyros</i>, quicksilver, from <i>hydor</i>, water, and <i>argyros</i>, silver", "https://www.etymonline.com/word/hydrargyrum"),
+                ("Merriam-Webster, <i>wash</i>", "https://www.merriam-webster.com/dictionary/wash"),
+                ("Merriam-Webster, <i>winter</i>", "https://www.merriam-webster.com/dictionary/winter")],
     "roads": [("Old English <i>w&aelig;ter</i>", "water", [("water", "water")]), ("Old English <i>w&#483;t</i>", "wet", [("wet", "wet")]),
               ("Old English <i>w&aelig;scan</i>", "to wash", [("wash", "wash")]), ("Old English <i>winter</i>", "the wet season", [("winter", "winter")]),
               ("Greek <i>hud&omacr;r</i>", "water", [("hydr", "hydr")]), ("Latin <i>unda</i>", "a wave", [("und", "und")])],
@@ -6185,13 +6290,15 @@ WED = {
          "groups": [[("wet", ["wet"], "covered with water"), ("wetland", ["wet", "land"], "low ground that holds water"), ("wetlands", ["wet", "land", "-s"], "more than one wetland")]]},
         {"key": "wash", "label": "wash", "spells": ["wash"], "head": "to wash",
          "road": "Old English <i>w&aelig;scan</i>, to wash (Watkins 2011)",
-         "note": "To wash was at first to put in water. After sh, the plural and the he-she-it form take -es: <i>washes</i>.",
+         "note": "To wash was at first to put in water. After sh, the plural and the he-she-it form take -es: <i>washes</i>."
+                 " Merriam-Webster says <i>wash</i> is perhaps akin to Old English <i>w&aelig;ter</i>, water, and puts it no more strongly.",
          "groups": [[("wash", ["wash"], "to clean with water"), ("washes", ["wash", "-es"], "cleans with water"), ("washed", ["wash", "-ed"], "cleaned with water"),
                      ("washing", ["wash", "-ing"], "cleaning with water"), ("washer", ["wash", "-er"], "a machine that washes"),
                      ("dishwasher", ["dish", "wash", "-er"], "a machine that washes dishes")]]},
         {"key": "winter", "label": "winter", "spells": ["winter"], "head": "the wet season",
          "road": "Old English <i>winter</i>, from a Germanic word Watkins (2011) glosses as wet season",
-         "note": "Winter is the wet season by its history. The n is part of the old form and is no prefix.",
+         "note": "Winter is the wet season by its history. The n is part of the old form and is no prefix."
+                 " Merriam-Webster says only &lsquo;perhaps&rsquo; for the link between <i>winter</i> and <i>water</i>.",
          "groups": [[("winter", ["winter"], "the coldest season"), ("winters", ["winter", "-s"], "more than one winter"),
                      ("midwinter", ["mid-", "winter"], "the middle of winter"), ("wintry", None, "like winter: the e of winter is dropped", "wint")]]},
         {"key": "hydr", "label": "hydr", "spells": ["hydr"], "head": "water",
@@ -6245,7 +6352,9 @@ GHEL = {
     "sources": [WSRC("ghel-2"),
                 ("Indo-European Lexicon, Pokorny <i>g&#785;hel-</i>, to shine, glow; gold, yellow: gold, gild, yellow, glass, gleam, glow, glad, chlorine, arsenic", "https://lrc.la.utexas.edu/lex/master/0637"),
                 ("Etymonline, <i>gold</i>: Old English <i>gold</i>, from the root, after Watkins", "https://www.etymonline.com/word/gold"),
-                ("Etymonline, <i>arsenic</i>: through Greek and Syriac from a Persian word meaning gold-coloured, and the root", "https://www.etymonline.com/word/arsenic")],
+                ("Etymonline, <i>arsenic</i>: through Greek and Syriac from a Persian word meaning gold-coloured, and the root", "https://www.etymonline.com/word/arsenic"),
+                ("Merriam-Webster, <i>arsenic</i>", "https://www.merriam-webster.com/dictionary/arsenic"),
+                ("Merriam-Webster, <i>choler</i>", "https://www.merriam-webster.com/dictionary/choler")],
     "roads": [("Old English <i>gold</i>", "gold", [("gold", "gold")]), ("Old English <i>geolu</i>", "yellow", [("yellow", "yellow")]),
               ("Old English <i>gl&aelig;s</i>", "glass", [("glass", "glass")]), ("Greek <i>khl&omacr;ros</i>", "greenish yellow", [("chlor", "chlor")])],
     "clusters": [
@@ -6283,7 +6392,9 @@ GHEL = {
          "road": "Watkins (2011) lists these under the root",
          "note": "These have no word sum and no marks here. <i>Arsenic</i> came through Greek and Syriac from a Persian word meaning gold-coloured, for a yellow mineral (Etymonline); "
                  "it is on the <a href=\"../elements.html\">table of the elements</a>. <i>Gall</i> is bile, a yellow fluid, and Greek <i>khol&emacr;</i>, bile, is in <i>melancholy</i>. "
-                 "The z&#322;oty is the money of Poland, from the Polish word for gold.",
+                 "The z&#322;oty is the money of Poland, from the Polish word for gold."
+                 " Merriam-Webster says the Greek word for arsenic was probably borrowed from Aramaic, which took it from a Middle Iranian word built on the word for gold."
+                 " Merriam-Webster calls Greek <i>chol&eacute;ra</i> of uncertain origin, and says it was ancient medical writers who linked it with <i>chol&emacr;</i>, bile.",
          "groups": [[("arsenic", None, "a poisonous element", ""), ("gall", None, "bile, a bitter yellow fluid", ""), ("melancholy", None, "a deep sadness: black bile, in Greek", ""),
                      ("cholera", None, "a disease of the gut", ""), ("zloty", None, "the money of Poland", "")]]},
     ], "parts": PARTS, "root_parts": ROOT_PARTS,
@@ -6354,7 +6465,8 @@ SAWEL = {
     "lead": "*s&amacr;wel- is a reconstructed root meaning the sun (Watkins 2011). English kept <i>sun</i> and <i>south</i> from it. Latin <i>s&omacr;l</i>, the sun, gives <b>sol</b> in <i>solar</i>, "
             "and Greek <i>h&emacr;lios</i>, the sun, gives <i>helium</i>, a gas first detected in the light of the sun.",
     "watkins": "sawel-", "cite": "Forms and meanings in the headings: Watkins 2011, <i>s&amacr;wel-</i>.",
-    "drawn": ("sun", "sun, marked"), "sources": [WSRC("sawel-")],
+    "drawn": ("sun", "sun, marked"), "sources": [WSRC("sawel-"),
+                ("Merriam-Webster, <i>south</i>", "https://www.merriam-webster.com/dictionary/south")],
     "roads": [("Old English <i>sunne</i>", "the sun", [("sun", "sun")]), ("Old English <i>s&umacr;th</i>", "south", [("south", "south")]), ("Latin <i>s&omacr;l</i>", "the sun", [("sol", "sol")])],
     "clusters": [
         {"key": "sun", "label": "sun", "spells": ["sun"], "head": "the sun",
@@ -6365,7 +6477,8 @@ SAWEL = {
                      ("sunrise", ["sun", "rise"], "when the sun comes up"), ("Sunday", ["sun", "day"], "the day of the sun")]]},
         {"key": "south", "label": "south", "spells": ["south"], "head": "south",
          "road": "Old English <i>s&umacr;th</i>, south (Watkins 2011)",
-         "note": "South is the side where the sun stands at midday, seen from the north of the world; that reading of Watkins&rsquo;s entry is ours. The vowel of <i>southern</i> is short, though the spelling stays.",
+         "note": "South is the side where the sun stands at midday, seen from the north of the world; that reading of Watkins&rsquo;s entry is ours. The vowel of <i>southern</i> is short, though the spelling stays."
+                 " Merriam-Webster says <i>south</i> is probably akin to Old English <i>sunne</i>, sun.",
          "groups": [[("south", ["south"], "the direction to the right of the sunrise"), ("southern", ["south", "-ern"], "of the south")]]},
         {"key": "sol", "label": "sol", "spells": ["sol"], "head": "the sun",
          "road": "Latin <i>s&omacr;l</i>, the sun (Watkins 2011)",
@@ -6390,7 +6503,8 @@ GWERE = {
     "lead": "*g&#695;er&#601;- is a reconstructed root meaning heavy (Watkins 2011). Latin <i>gravis</i>, heavy, gives <b>grav</b> in <i>gravity</i> and <i>grave</i>, and <i>grief</i> through French. "
             "Greek <i>barus</i>, heavy, gives <i>barium</i> and <i>barometer</i>. No everyday English word came down from the root on the Germanic side except <i>quern</i>, a hand mill.",
     "watkins": "gwere-1", "cite": "Forms and meanings in the headings: Watkins 2011, <i>g&#695;er&#601;-</i>1.",
-    "drawn": ("grave", "grave, marked"), "sources": [WSRC("gwere-1")],
+    "drawn": ("grave", "grave, marked"), "sources": [WSRC("gwere-1"),
+                ("Merriam-Webster, <i>isobar</i>", "https://www.merriam-webster.com/dictionary/isobar")],
     "roads": [("Latin <i>gravis</i>", "heavy", [("grav", "grav")])],
     "clusters": [
         {"key": "grav", "label": "grav", "spells": ["grav"], "head": "heavy",
@@ -6405,7 +6519,8 @@ GWERE = {
          "groups": [[("grief", None, "deep sadness", ""), ("grieve", None, "to feel deep sadness", ""), ("grieved", None, "felt deep sadness", ""), ("grievance", None, "a complaint about a wrong", "")]]},
         {"key": "bar", "label": "bar", "spells": [""], "head": "heavy; weight",
          "road": "Greek <i>barus</i>, heavy, and <i>baros</i>, weight (Watkins 2011)",
-         "note": f"The root&rsquo;s first sound became b in Greek. <i>Barium</i> was named for a heavy mineral, and it is on the {_EL}. A barometer measures the weight of the air, and a baritone is a deep, heavy voice.",
+         "note": f"The root&rsquo;s first sound became b in Greek. <i>Barium</i> was named for a heavy mineral, and it is on the {_EL}. A barometer measures the weight of the air, and a baritone is a deep, heavy voice."
+                 " Merriam-Webster says <i>isobar</i> was probably borrowed from Greek <i>isobar&emacr;s</i>.",
          "groups": [[("barium", None, "a soft, heavy metal", "bar"), ("barometer", None, "a tool that measures the pressure of the air", "bar"),
                      ("baritone", None, "a deep singing voice", "bar"), ("isobar", None, "a line on a weather map joining places of equal pressure", "bar")]]},
         {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",
@@ -6427,7 +6542,9 @@ AK = {
     "lead": "*ak- is a reconstructed root meaning sharp (Watkins 2011). English kept <i>edge</i> from it. Latin gives <i>acid</i>, sharp to the taste, and <b>acu</b>, a needle, in <i>acute</i>. "
             "Greek <i>oxus</i>, sharp or sour, gives the <i>oxy</i> of <i>oxygen</i>.",
     "watkins": "ak-", "cite": "Forms and meanings in the headings: Watkins 2011, <i>ak-</i>.",
-    "drawn": ("edge", "edge, marked"), "sources": [WSRC("ak-")],
+    "drawn": ("edge", "edge, marked"), "sources": [WSRC("ak-"),
+                ("Merriam-Webster, <i>acute</i>", "https://www.merriam-webster.com/dictionary/acute"),
+                ("Merriam-Webster, <i>hammer</i>", "https://www.merriam-webster.com/dictionary/hammer")],
     "roads": [("Old English <i>ecg</i>", "the sharp side", [("edge", "edge")]), ("Latin <i>ac&emacr;re</i>", "to be sharp", [("acid", "acid")]), ("Latin <i>acus</i>", "a needle", [("acu", "acu")])],
     "clusters": [
         {"key": "edge", "label": "edge", "spells": ["edge"], "head": "the sharp side",
@@ -6442,13 +6559,15 @@ AK = {
                      ("acidic", ["acid", "-ic"], "like an acid"), ("acidity", ["acid", "-ity"], "how acid a thing is")]]},
         {"key": "acu", "label": "acu", "spells": ["acu"], "head": "a needle",
          "road": "Latin <i>acus</i>, a needle (Watkins 2011)",
-         "note": "An acute angle is a sharp one, and an acute pain is a sharp one. These came whole from Latin, so they are shown without a word sum.",
+         "note": "An acute angle is a sharp one, and an acute pain is a sharp one. These came whole from Latin, so they are shown without a word sum."
+                 " Merriam-Webster derives <i>acute</i> from Latin <i>ac&umacr;tus</i>, sharpened, from <i>acuere</i>, to sharpen, and treats <i>acus</i>, a needle, as a relative that was possibly formed on its own.",
          "groups": [[("acute", None, "sharp; less than a right angle", "acu"), ("acutely", None, "sharply", "acu"), ("acupuncture", None, "treatment with fine needles", "acu"), ("acumen", None, "sharpness of mind", "acu")]]},
         {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",
          "road": "Watkins (2011) lists these under the root",
          "note": f"These have no word sum and no marks here. Latin <i>&amacr;cer</i>, sharp or bitter, is in <i>acrid</i>, <i>eager</i> and the <i>egar</i> of <i>vinegar</i>. Greek <i>akros</i>, topmost, is in <i>acrobat</i>, "
                  f"and Greek <i>oxus</i>, sharp or sour, is in <i>oxygen</i>, which is on the {_EL} and in the <a href=\"gene.html\">*gen&#601;- family</a> for its <i>gen</i>. "
-                 "Watkins also lists <i>hammer</i> and <i>heaven</i> here, from an old word for a stone.",
+                 "Watkins also lists <i>hammer</i> and <i>heaven</i> here, from an old word for a stone."
+                 " Merriam-Webster says only perhaps for the link between <i>hammer</i> and the Slavic word for a stone and the Greek word for a point.",
          "groups": [[("oxygen", None, "the gas we breathe, once thought to make acids", ""), ("acrid", None, "sharp and bitter to smell", ""), ("eager", None, "keen", ""),
                      ("vinegar", None, "sour wine", ""), ("acrobat", None, "a performer who walks on tiptoe, high up", ""), ("acme", None, "the highest point", ""),
                      ("hammer", None, "a tool for hitting", ""), ("heaven", None, "the sky", "")]]},
@@ -6541,7 +6660,9 @@ PLEU = {
             "A longer form of the root gives <i>fly</i> and <i>flight</i>, so a bird and a river move by words from one source. "
             "<i>Fluent</i>, <i>fluid</i> and <i>influence</i> are not in this family, although they look like <i>flow</i> and mean much the same: they are from Latin <i>fluere</i>, to flow, which Watkins 2011 puts under another root, <i>bhleu-</i>.",
     "watkins": "pleu-", "cite": "Forms and meanings in the headings: Watkins 2011, <i>pleu-</i>.",
-    "drawn": ("flow", "flow, marked"), "sources": [WSRC("pleu-"), WSRC("bhleu-")],
+    "drawn": ("flow", "flow, marked"), "sources": [WSRC("pleu-"), WSRC("bhleu-"),
+                ("Merriam-Webster, <i>fly</i>", "https://www.merriam-webster.com/dictionary/fly"),
+                ("Merriam-Webster, <i>fowl</i>", "https://www.merriam-webster.com/dictionary/fowl")],
     "roads": [("Old English <i>fl&omacr;wan</i>, <i>fl&omacr;d</i>, <i>flotian</i>, <i>fl&emacr;otan</i>", "to flow; a flood; to float", [("flow", "flow"), ("flood", "flood"), ("float", "float"), ("fleet", "fleet")]),
               ("Old English <i>fl&emacr;ogan</i>, <i>flyht</i>", "to fly; a flying", [("fly", "fly, flight")])],
     "clusters": [
@@ -6574,7 +6695,9 @@ PLEU = {
         {"key": "fly", "label": "fly, flight", "spells": ["fly", "flight"], "head": "to move through the air",
          "road": "Old English <i>fl&emacr;ogan</i>, to fly, and <i>flyht</i>, a flying, from a longer form of the root (Watkins 2011)",
          "note": "<i>Fly</i> and <i>flight</i> are two bases here, since neither is built from the other with a part that English still uses. "
-                 "Watkins 2011 lists <i>flee</i>, <i>fledge</i> and <i>fowl</i> with them.",
+                 "Watkins 2011 lists <i>flee</i>, <i>fledge</i> and <i>fowl</i> with them."
+                 " Merriam-Webster says Old English <i>fl&emacr;ogan</i> is probably akin to <i>fl&omacr;wan</i>, to flow."
+                 " Merriam-Webster says <i>fowl</i>, Old English <i>fugel</i>, is probably akin to <i>fl&emacr;ogan</i>.",
          "groups": [[("fly", ["fly"], "to move through the air"), ("flying", ["fly", "-ing"], "moving through the air")],
                     [("flight", ["flight"], "a trip through the air"), ("flights", ["flight", "-s"], "more than one flight")],
                     [("flee", None, "to run away", "fly"), ("fowl", None, "a bird, most often a farm bird", "fly")]]},
@@ -6640,90 +6763,10 @@ PENETR = {
 }
 ROOTS = ROOTS + [PENETR]
 
-# 30 December 2026. The families checked against Merriam-Webster (briefs/06, research/mw-check-part1 to part4). Dante asked
-# for the check ("Can we run a check with Merriam-Webster as a standard") and ruled on the result ("All four"): fix the
-# seven words where the page's source or cut looked wrong, and where Merriam-Webster hedges a link the page stated plainly,
-# say so. Each entry named here was opened by the lead that day and read as a fetched account of a stored copy, not as the
-# page itself. A sentence is added to the cluster's note, the road is replaced where it was wrong, and the entry goes in
-# the family's sources. Office and officer lost their word sum (of- + fice) in the family itself, above.
-_MW = "https://www.merriam-webster.com/dictionary/"
-MW_ROADS = {
-    ("bher", "birth"): "Old Norse <i>byrth</i>, akin to Old English <i>beran</i>, to carry (Merriam-Webster, <i>birth</i>). The Indo-European Lexicon gives Old English <i>gebyrd</i>, birth",
-    ("magh", "mag"): "Greek <i>magos</i>, a word of Iranian origin, akin to Old Persian <i>magu&scaron;</i> (Merriam-Webster, <i>magic</i>). Watkins 2011 glosses <i>magu&scaron;</i> as a member of a priestly caste",
-}
-MW_NOTES = {
-    ("dhe", "fic"): (["office"], "<i>Office</i> and <i>officer</i> are shown without a word sum. Merriam-Webster gives Latin <i>officium</i> as a contraction of <i>opificium</i>, from the word for work (<i>opus</i>) and <i>facere</i>, to make. So the fice is the root, and the first part is not the prefix of-."),
-    ("sem", "simul"): (["simulate"], "<i>Simulate</i> is spelled simul, but Merriam-Webster derives Latin <i>simul&amacr;re</i>, to pretend, from <i>similis</i>, like. By its history it goes with <i>similar</i>, and by its spelling it sits here."),
-    ("ghend", "get"): (["forget", "beget"], "<i>Get</i> itself came from Old Norse. <i>Forget</i> and <i>beget</i> did not: Merriam-Webster gives them as Old English <i>forgietan</i> and <i>begietan</i>, built on <i>gietan</i>, the Old English relative of the Norse verb."),
-    ("sta", "stand"): (["standard"], "<i>Standard</i> did not come down from <i>standan</i>. Merriam-Webster gives it as Anglo-French <i>estandard</i>, a banner, a word of Germanic origin that is akin to <i>standan</i>."),
-    ("ak", "acu"): (["acute"], "Merriam-Webster derives <i>acute</i> from Latin <i>ac&umacr;tus</i>, sharpened, from <i>acuere</i>, to sharpen, and treats <i>acus</i>, a needle, as a relative that was possibly formed on its own."),
-    ("magh", "mechan"): (["machine", "mechanic"], "Merriam-Webster is less sure than Watkins. It calls the Greek word of uncertain origin, says it is conventionally compared with this root, and reports one scholar who rejects the comparison."),
-    ("sker", "score"): (["shore"], "Merriam-Webster gives <i>shore</i> as Old English <i>scor</i> and says only &lsquo;perhaps&rsquo; for its link to <i>scieran</i>, to cut."),
-    ("skei", "sci"): (["science", "conscience"], "Merriam-Webster is less sure of the step from cutting to knowing. It says <i>sc&imacr;re</i> perhaps goes back to a base meaning to cut open, and it calls the change of meaning questionable."),
-    ("ar", "arm"): (["arm"], "Merriam-Webster says the arm of the body is usually claimed to come from the verb to fit, to join, and it lists forms in other languages that the claim does not explain well. It gives Latin <i>arma</i> from a presumed base of the same verb."),
-    ("aug", "eke"): (["waist"], "Merriam-Webster says <i>waist</i> is probably akin to Old English <i>weaxan</i>, to grow, and puts it no more strongly."),
-    ("deuk", "french"): (["subdue"], "Merriam-Webster gives <i>subdue</i> as Latin <i>subd&umacr;cere</i>, to withdraw, come through Anglo-French, where its form and meaning were influenced by Latin <i>subdere</i>, to subject, a verb that is not from <i>d&umacr;cere</i>."),
-    ("leuk", "lustr"): (["illustrious"], "Merriam-Webster gives <i>illustrious</i> as Latin <i>ill&umacr;stris</i>, which it says is probably from <i>ill&umacr;str&amacr;re</i>."),
-    ("leuk", "lun"): (["lune"], "Merriam-Webster says <i>lune</i> was probably borrowed from New Latin <i>l&umacr;na</i>."),
-    ("plek", "other"): (["display"], "Merriam-Webster is less sure of the route for <i>display</i>. It says the French verb was probably made from des- and <i>pleier</i>, to fold, and that older books trace it to Latin <i>displic&amacr;re</i>."),
-    ("leubh", "lieve"): (["belief"], "Merriam-Webster says <i>belief</i> is probably an alteration of Old English <i>gel&emacr;afa</i>."),
-    ("wel", "other"): (["walk"], "Merriam-Webster is less sure about <i>walk</i>. It calls the Germanic verb of uncertain origin, and reports the link to a root for rolling as a proposal."),
-    ("plat", "plate"): (["plate"], "Merriam-Webster traces French <i>plat</i> to a Vulgar Latin word that it says is probably from Greek <i>platys</i>, broad, flat."),
-    ("plat", "other"): (["flat"], "Merriam-Webster says <i>flat</i> is probably akin to Greek <i>platys</i>."),
-    ("pera", "parent"): (["parent"], "Merriam-Webster says <i>par&emacr;ns</i> is probably from a participle of <i>parere</i>."),
-    ("wed", "wash"): (["wash"], "Merriam-Webster says <i>wash</i> is perhaps akin to Old English <i>w&aelig;ter</i>, water, and puts it no more strongly."),
-    ("wed", "winter"): (["winter"], "Merriam-Webster says only &lsquo;perhaps&rsquo; for the link between <i>winter</i> and <i>water</i>."),
-    ("ghel", "other"): (["arsenic"], "Merriam-Webster says the Greek word for arsenic was probably borrowed from Aramaic, which took it from a Middle Iranian word built on the word for gold."),
-    ("sawel", "south"): (["south"], "Merriam-Webster says <i>south</i> is probably akin to Old English <i>sunne</i>, sun."),
-    ("pleu", "fly"): (["fly"], "Merriam-Webster says Old English <i>fl&emacr;ogan</i> is probably akin to <i>fl&omacr;wan</i>, to flow."),
-}
-# 30 December 2026, the second pass (every remaining word; research/mw-check-part5 to part11). Dante: "Yes, let's make
-# those changes", and of negligible, "My impulse is to leave that one alone", so negligible is untouched. Reprisal lost its
-# word sum in the family above. Aquarium and accomplice needed no change to their sums: the page already gave
-# Merriam-Webster's account of aquarium, and accomplice had no sum. Each entry was opened by the lead that day.
-MW_NOTES_2 = {
-    ("per", "fear"): (["fear"], "Merriam-Webster says the Germanic word perhaps goes back to this root. It calls that the usual account in dictionaries, and says the first meaning of the Germanic word is uncertain."),
-    ("spek", "spect"): (["retrospect"], "Merriam-Webster says <i>retrospect</i> was probably made from retro- and the end of <i>prospect</i>. The sum retro + spect is our reading of the spelling."),
-    ("spek", "spic"): (["despicable"], "Merriam-Webster gives <i>despicable</i> as Latin <i>d&emacr;spic&amacr;r&imacr;</i>, to despise, and takes it back no further, so the link to <i>-spicere</i> does not come from that entry."),
-    ("ghend", "prise"): (["reprisal"], "<i>Reprisal</i> is shown without a word sum. Merriam-Webster traces it through Medieval Latin and Old Italian to <i>riprendere</i>, to take back, from Latin <i>prehendere</i>, so it did not come by way of French <i>prise</i>."),
-    ("sta", "other"): (["stem"], "Merriam-Webster says <i>stem</i> is probably akin to the Greek verb for setting and standing."),
-    ("port", "other"): (["opportune"], "Merriam-Webster builds Latin <i>opport&umacr;nus</i> on <i>portus</i>, harbour, and says its first sense was probably that of a wind blowing toward harbour."),
-    ("reg", "other"): (["surge"], "Merriam-Webster traces <i>surge</i> to Latin <i>surgere</i>, in part directly and in part, it says probably, through a Middle French verb for casting anchor."),
-    ("magh", "may"): (["dismay"], "Merriam-Webster gives <i>dismay</i> as Anglo-French <i>desmaier</i>, whose second part is of Germanic origin and akin to Old High German <i>magan</i>, to be able."),
-    ("magh", "other"): (["mechanism"], "Merriam-Webster says <i>mechanism</i> was probably borrowed from New Latin <i>mechanismus</i>, which was made from the Greek word."),
-    ("ster", "struct"): (["indestructible"], "Merriam-Webster says <i>indestructible</i> is probably from Late Latin <i>ind&emacr;structibilis</i>."),
-    ("bher", "fer"): (["defer"], "<i>Defer</i> is two verbs in Merriam-Webster. To defer to someone is Latin <i>d&emacr;ferre</i>, de- and <i>ferre</i>. To defer a thing, to put it off, is Latin <i>differre</i>, the same verb as <i>differ</i>, so for that sense the sum de + fer is our reading of the spelling."),
-    ("bher", "other"): (["fortune"], "Merriam-Webster says Latin <i>fort&umacr;na</i> is akin to <i>fors</i>, chance, and only perhaps to <i>ferre</i>."),
-    ("dhe", "fic"): (["difficult"], "Merriam-Webster says <i>difficult</i> is probably a back-formation from <i>difficulty</i>, so the sum dif + fic + ult is our reading of the spelling."),
-    ("bha", "phone"): (["phoneme"], "Merriam-Webster gives <i>phoneme</i> as French <i>phon&egrave;me</i>, from Greek <i>ph&omacr;n&emacr;ma</i>, which divides as <i>ph&omacr;n&emacr;-</i> and <i>-ma</i>. The sum phon(e) + eme is our reading of the spelling."),
-    ("plek", "ply"): (["imply"], "Merriam-Webster says <i>imply</i> was probably adapted from an Anglo-French verb to match Medieval Latin <i>implic&amacr;re</i>."),
-    ("plek", "ploy"): (["deploy"], "Merriam-Webster traces <i>deploy</i> to the same Old French verb as <i>display</i>, and it says only probably for that verb&rsquo;s link to folding."),
-    ("plek", "other"): (["accomplice"], "Merriam-Webster gives <i>accomplice</i> as Anglo-French, from <i>complice</i>, an associate, and says the origin of the a- at its front is unclear."),
-    ("wel", "other"): (["valve", "well"], "Merriam-Webster says Latin <i>valva</i> perhaps goes back to the base of <i>volvere</i>. For <i>well</i> it gives a Germanic verb meaning to well up, to bubble, and it reports the link to rolling as a view that some hold and that one scholar it names disputes."),
-    ("plat", "place"): (["displace"], "Merriam-Webster says <i>displace</i> is probably from Middle French <i>desplacer</i>."),
-    ("ger", "other"): (["allegory", "agora"], "Merriam-Webster is doubtful here. It calls the Greek verb behind <i>agora</i> of uncertain origin, and it calls the comparisons that would join it to Latin <i>grex</i>, a flock, &lsquo;extremely tenuous&rsquo;."),
-    ("kleu", "close"): (["enclose"], "Merriam-Webster says <i>enclose</i> is probably from Anglo-French <i>enclos</i>, the past form of <i>enclore</i>."),
-    ("ked", "other"): (["necessary"], "Merriam-Webster says Latin <i>necesse</i> is probably from ne-, not, and <i>c&emacr;dere</i>, to withdraw."),
-    ("krei", "other"): (["crime"], "Merriam-Webster says Latin <i>cr&imacr;men</i> is probably formed on a stem of <i>cernere</i>."),
-    ("ghel", "other"): (["choler"], "Merriam-Webster calls Greek <i>chol&eacute;ra</i> of uncertain origin, and says it was ancient medical writers who linked it with <i>chol&emacr;</i>, bile."),
-    ("gwere", "bar"): (["isobar"], "Merriam-Webster says <i>isobar</i> was probably borrowed from Greek <i>isobar&emacr;s</i>."),
-    ("ak", "other"): (["hammer"], "Merriam-Webster says only perhaps for the link between <i>hammer</i> and the Slavic word for a stone and the Greek word for a point."),
-    ("pleu", "fly"): (["fowl"], "Merriam-Webster says <i>fowl</i>, Old English <i>fugel</i>, is probably akin to <i>fl&emacr;ogan</i>."),
-}
-_mw_seen = set()
-for _R in ROOTS:
-    for _C in _R.get("clusters", []):
-        _k = (_R["slug"], _C["key"])
-        if _k in MW_ROADS: _C["road"] = MW_ROADS[_k]; _mw_seen.add(_k)
-        for _D in (MW_NOTES, MW_NOTES_2):
-            if _k not in _D: continue
-            _words, _s = _D[_k]; _C["note"] = ((_C.get("note") or "") + " " + _s).strip(); _mw_seen.add(_k)
-            _have = " ".join(u for _, u in _R["sources"])
-            _R["sources"] = list(_R["sources"]) + [("Merriam-Webster, <i>%s</i>" % w, _MW + w) for w in _words if (_MW + w) not in _have]
-    if _R["slug"] in ("bher", "magh"):
-        _w = {"bher": "birth", "magh": "magic"}[_R["slug"]]
-        if (_MW + _w) not in " ".join(u for _, u in _R["sources"]): _R["sources"] = list(_R["sources"]) + [("Merriam-Webster, <i>%s</i>" % _w, _MW + _w)]
-assert _mw_seen == set(MW_ROADS) | set(MW_NOTES) | set(MW_NOTES_2), (set(MW_ROADS) | set(MW_NOTES) | set(MW_NOTES_2)) - _mw_seen
+# 30 December 2026. Every root family was checked against Merriam-Webster (briefs/06, research/mw-check-part1 to part11).
+# Dante ruled "All four" on the first pass and "Yes, let's make those changes" on the second; negligible was left alone at
+# his word ("My impulse is to leave that one alone"). The lead opened each entry that day and read it as a fetched account
+# of a stored copy. The notes, roads and sources now sit in each family's clusters and sources.
 
 # 21 December 2026 (Dante: "*akw-&amacr;- water ... there are things like this throughout the site"): a family's label
 # is used in search results, breadcrumbs and card pages, some of which write it as plain text. So the label holds the

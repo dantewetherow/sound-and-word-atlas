@@ -50,3 +50,26 @@ Claude-Session: https://claude.ai/code/session_01EBe5YS3G1aEsWeRdQiXfd5
 ```
 
 ## Report
+
+Done 30 December 2026 (Claude Sonnet 5.6).
+
+Moved: 2 roads; 51 note sentences (24 from `MW_NOTES`, 27 from `MW_NOTES_2`) into 46 clusters, 5 of which had one from each; 55 source entries. The three dictionaries and the loop are gone. `CLAUDE.md`'s Sources line now points at the cluster notes.
+
+One departure from the task. Fourteen families (deuk, sem, leuk, per, aug, spek, ghend, skei, ar, sta, port, sker, reg, magh) are defined above the loops that add the de Vaan and OED factsheet lines to `"sources"`. Entries written into their `"sources"` would have listed before those lines and changed the pages. Their entries are in a `"mw_sources"` key beside `"sources"`, and a one-line loop after the OED loop appends them and removes the key. The other families have the entries at the end of `"sources"`.
+
+Exit test:
+
+```
+19:gloss check | 1784 glosses, 335 parts, all within the rules
+20:mark check | 2196 hand-checked codes, 0 to look at | 3253 rule-made, 0 to look at | 1209 checked against word sums
+21:style check | 606 pages, 34 flags on 18 pages (docs/style-audit.json) | reviewed and clean: 35 of 35
+audit | 606 pages, 0 with flags | sources 0, rhetoric 0, headings 0, bold lead-ins 0
+git status --short docs: (nothing)
+grep -c "MW_NOTES\|MW_ROADS" build/roots.py: 0
+```
+
+Also checked: `roots.ROOTS` loaded before and after the change holds the same values (compared field by field; the one item that did not compare equal, `hope` `extra[0][4]`, showed no difference in its text).
+
+Harder to find: five clusters had no `"note"` at all, so the sentence became the note, after `"road"`: sem `simul`, deuk `french`, leuk `lustr`, leuk `lun`, per `fear`. The older families' clusters are in separate `*_CLUSTERS` lists, away from the family's `"sources"`.
+
+Not checked: no page was opened in a browser (`docs/` did not change), no Merriam-Webster entry was reopened, and the to-do list was not touched. Nothing was pushed.
