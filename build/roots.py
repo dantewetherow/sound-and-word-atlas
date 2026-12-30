@@ -2116,7 +2116,7 @@ GHEND_CLUSTERS = [
          [("surprise", ["sur-", "prise"], "something unexpected; first, an unexpected attack"), ("surprised", ["sur-", "pris(e)", "-ed"], "caught by something unexpected"),
           ("surprising", ["sur-", "pris(e)", "-ing"], "unexpected")],
          [("comprise", ["com-", "prise"], "be made up of"), ("enterprise", ["enter-", "prise"], "a project taken on; a business"),
-          ("reprisal", ["re-", "pris(e)", "-al"], "an act of revenge")],
+          ("reprisal", None, "an act of revenge", "pris")],
          [("prize", [], "something taken by force, such as a ship captured in war", ""),
           ("apprentice", [], "someone learning a trade: Old French <i>aprentis</i>, from <i>aprendre</i>, to learn", "")],
      ]},
@@ -6677,19 +6677,53 @@ MW_NOTES = {
     ("sawel", "south"): (["south"], "Merriam-Webster says <i>south</i> is probably akin to Old English <i>sunne</i>, sun."),
     ("pleu", "fly"): (["fly"], "Merriam-Webster says Old English <i>fl&emacr;ogan</i> is probably akin to <i>fl&omacr;wan</i>, to flow."),
 }
+# 30 December 2026, the second pass (every remaining word; research/mw-check-part5 to part11). Dante: "Yes, let's make
+# those changes", and of negligible, "My impulse is to leave that one alone", so negligible is untouched. Reprisal lost its
+# word sum in the family above. Aquarium and accomplice needed no change to their sums: the page already gave
+# Merriam-Webster's account of aquarium, and accomplice had no sum. Each entry was opened by the lead that day.
+MW_NOTES_2 = {
+    ("per", "fear"): (["fear"], "Merriam-Webster says the Germanic word perhaps goes back to this root. It calls that the usual account in dictionaries, and says the first meaning of the Germanic word is uncertain."),
+    ("spek", "spect"): (["retrospect"], "Merriam-Webster says <i>retrospect</i> was probably made from retro- and the end of <i>prospect</i>. The sum retro + spect is our reading of the spelling."),
+    ("spek", "spic"): (["despicable"], "Merriam-Webster gives <i>despicable</i> as Latin <i>d&emacr;spic&amacr;r&imacr;</i>, to despise, and takes it back no further, so the link to <i>-spicere</i> does not come from that entry."),
+    ("ghend", "prise"): (["reprisal"], "<i>Reprisal</i> is shown without a word sum. Merriam-Webster traces it through Medieval Latin and Old Italian to <i>riprendere</i>, to take back, from Latin <i>prehendere</i>, so it did not come by way of French <i>prise</i>."),
+    ("sta", "other"): (["stem"], "Merriam-Webster says <i>stem</i> is probably akin to the Greek verb for setting and standing."),
+    ("port", "other"): (["opportune"], "Merriam-Webster builds Latin <i>opport&umacr;nus</i> on <i>portus</i>, harbour, and says its first sense was probably that of a wind blowing toward harbour."),
+    ("reg", "other"): (["surge"], "Merriam-Webster traces <i>surge</i> to Latin <i>surgere</i>, in part directly and in part, it says probably, through a Middle French verb for casting anchor."),
+    ("magh", "may"): (["dismay"], "Merriam-Webster gives <i>dismay</i> as Anglo-French <i>desmaier</i>, whose second part is of Germanic origin and akin to Old High German <i>magan</i>, to be able."),
+    ("magh", "other"): (["mechanism"], "Merriam-Webster says <i>mechanism</i> was probably borrowed from New Latin <i>mechanismus</i>, which was made from the Greek word."),
+    ("ster", "struct"): (["indestructible"], "Merriam-Webster says <i>indestructible</i> is probably from Late Latin <i>ind&emacr;structibilis</i>."),
+    ("bher", "fer"): (["defer"], "<i>Defer</i> is two verbs in Merriam-Webster. To defer to someone is Latin <i>d&emacr;ferre</i>, de- and <i>ferre</i>. To defer a thing, to put it off, is Latin <i>differre</i>, the same verb as <i>differ</i>, so for that sense the sum de + fer is our reading of the spelling."),
+    ("bher", "other"): (["fortune"], "Merriam-Webster says Latin <i>fort&umacr;na</i> is akin to <i>fors</i>, chance, and only perhaps to <i>ferre</i>."),
+    ("dhe", "fic"): (["difficult"], "Merriam-Webster says <i>difficult</i> is probably a back-formation from <i>difficulty</i>, so the sum dif + fic + ult is our reading of the spelling."),
+    ("bha", "phone"): (["phoneme"], "Merriam-Webster gives <i>phoneme</i> as French <i>phon&egrave;me</i>, from Greek <i>ph&omacr;n&emacr;ma</i>, which divides as <i>ph&omacr;n&emacr;-</i> and <i>-ma</i>. The sum phon(e) + eme is our reading of the spelling."),
+    ("plek", "ply"): (["imply"], "Merriam-Webster says <i>imply</i> was probably adapted from an Anglo-French verb to match Medieval Latin <i>implic&amacr;re</i>."),
+    ("plek", "ploy"): (["deploy"], "Merriam-Webster traces <i>deploy</i> to the same Old French verb as <i>display</i>, and it says only probably for that verb&rsquo;s link to folding."),
+    ("plek", "other"): (["accomplice"], "Merriam-Webster gives <i>accomplice</i> as Anglo-French, from <i>complice</i>, an associate, and says the origin of the a- at its front is unclear."),
+    ("wel", "other"): (["valve", "well"], "Merriam-Webster says Latin <i>valva</i> perhaps goes back to the base of <i>volvere</i>. For <i>well</i> it gives a Germanic verb meaning to well up, to bubble, and it reports the link to rolling as a view that some hold and that one scholar it names disputes."),
+    ("plat", "place"): (["displace"], "Merriam-Webster says <i>displace</i> is probably from Middle French <i>desplacer</i>."),
+    ("ger", "other"): (["allegory", "agora"], "Merriam-Webster is doubtful here. It calls the Greek verb behind <i>agora</i> of uncertain origin, and it calls the comparisons that would join it to Latin <i>grex</i>, a flock, &lsquo;extremely tenuous&rsquo;."),
+    ("kleu", "close"): (["enclose"], "Merriam-Webster says <i>enclose</i> is probably from Anglo-French <i>enclos</i>, the past form of <i>enclore</i>."),
+    ("ked", "other"): (["necessary"], "Merriam-Webster says Latin <i>necesse</i> is probably from ne-, not, and <i>c&emacr;dere</i>, to withdraw."),
+    ("krei", "other"): (["crime"], "Merriam-Webster says Latin <i>cr&imacr;men</i> is probably formed on a stem of <i>cernere</i>."),
+    ("ghel", "other"): (["choler"], "Merriam-Webster calls Greek <i>chol&eacute;ra</i> of uncertain origin, and says it was ancient medical writers who linked it with <i>chol&emacr;</i>, bile."),
+    ("gwere", "bar"): (["isobar"], "Merriam-Webster says <i>isobar</i> was probably borrowed from Greek <i>isobar&emacr;s</i>."),
+    ("ak", "other"): (["hammer"], "Merriam-Webster says only perhaps for the link between <i>hammer</i> and the Slavic word for a stone and the Greek word for a point."),
+    ("pleu", "fly"): (["fowl"], "Merriam-Webster says <i>fowl</i>, Old English <i>fugel</i>, is probably akin to <i>fl&emacr;ogan</i>."),
+}
 _mw_seen = set()
 for _R in ROOTS:
     for _C in _R.get("clusters", []):
         _k = (_R["slug"], _C["key"])
         if _k in MW_ROADS: _C["road"] = MW_ROADS[_k]; _mw_seen.add(_k)
-        if _k in MW_NOTES:
-            _words, _s = MW_NOTES[_k]; _C["note"] = ((_C.get("note") or "") + " " + _s).strip(); _mw_seen.add(_k)
+        for _D in (MW_NOTES, MW_NOTES_2):
+            if _k not in _D: continue
+            _words, _s = _D[_k]; _C["note"] = ((_C.get("note") or "") + " " + _s).strip(); _mw_seen.add(_k)
             _have = " ".join(u for _, u in _R["sources"])
             _R["sources"] = list(_R["sources"]) + [("Merriam-Webster, <i>%s</i>" % w, _MW + w) for w in _words if (_MW + w) not in _have]
     if _R["slug"] in ("bher", "magh"):
         _w = {"bher": "birth", "magh": "magic"}[_R["slug"]]
         if (_MW + _w) not in " ".join(u for _, u in _R["sources"]): _R["sources"] = list(_R["sources"]) + [("Merriam-Webster, <i>%s</i>" % _w, _MW + _w)]
-assert _mw_seen == set(MW_ROADS) | set(MW_NOTES), (set(MW_ROADS) | set(MW_NOTES)) - _mw_seen
+assert _mw_seen == set(MW_ROADS) | set(MW_NOTES) | set(MW_NOTES_2), (set(MW_ROADS) | set(MW_NOTES) | set(MW_NOTES_2)) - _mw_seen
 
 # 21 December 2026 (Dante: "*akw-&amacr;- water ... there are things like this throughout the site"): a family's label
 # is used in search results, breadcrumbs and card pages, some of which write it as plain text. So the label holds the
