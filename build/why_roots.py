@@ -32,7 +32,7 @@ NAMES = {
     "dei": ("Shine", "di, journ, div"), "manu": ("Person", "man"), "bheu": ("Be, grow", "be, build, phys"), "bha": ("Speak", "fame, fab, phon"),
     "ei": ("Go", "it"), "kent": ("Prick", "centre, center, centr"), "akwa": ("Water", "aqua, aqu"), "plek": ("Plait", "ply, plic, plex"),
     "leubh": ("Care, love", "love, lieve"), "wel": ("Turn, roll", "volve, volut"), "plat": ("Spread", "place, plate, plat"),
-    "pera": ("Produce, get", "pare, par, parent"), "part": ("Grant, share out", "part, portion"), "ger": ("Gather", "greg"), "kleu": ("Hook, peg", "clude, clus, close"),
+    "pera": ("Produce, get", "pare, par, parent"), "part": ("Grant, share out", "part"), "ger": ("Gather", "greg"), "kleu": ("Hook, peg", "clude, clus, close"),
     "ked": ("Go, yield", "cede, ceed, cess"), "krei": ("Sieve, tell apart", "cret, cern"), "rep": ("Snatch", "rap, rapt"), "repc": ("Creep", "reptil"),
     "wed": ("Water, wet", "water, wet, hydr"), "ghel": ("Shine", "gold, yellow, glass"), "newo": ("New", "new, nov"), "pleu": ("Flow", "flow, flood, float"), "penetr": ("Go into", "penetr"), "sawel": ("Sun", "sun, sol"),
     "gwere": ("Heavy", "grav"), "ak": ("Sharp", "edge, acid, acu"), "ker": ("Heat, fire", "hearth, carbon"), "arg": ("Shine, white", "argue"),

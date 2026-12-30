@@ -955,11 +955,7 @@
 "compartment": "c.c b.o c.m + | c.p r.ar c.t + | c.m b.e c.nt ; schwa 1 ; schwa 7",
 "counterpart": "c.c t.ou c.n | c.t r.er + | c.p r.ar c.t",
 "partial": "c.p r.ar | g.ti b.a c.l ; seam 3 ; schwa 3",
-"portions": "c.p r.or | g.ti b.o c.n + c.s ; schwa 3",
-"proportion": "c.pr b.o + | c.p r.or | g.ti b.o c.n ; schwa 1 ; schwa 5",
-"proportions": "c.pr b.o + | c.p r.or | g.ti b.o c.n + c.s ; schwa 1 ; schwa 5",
 "part": "c.p r.ar c.t",
 "parts": "c.p r.ar c.t + c.s",
-"depart": "c.d b.e + | c.p r.ar c.t ; schwa 1",
-"portion": "c.p r.or | g.ti b.o c.n ; schwa 3"
+"depart": "c.d b.e + | c.p r.ar c.t ; schwa 1"
 }

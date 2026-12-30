@@ -99,7 +99,6 @@ PART_SRC = {
     "pare": "pera-1",
     "parent": "pera-1",
     "part": "pera-2",
-    "portion": "pera-2",
     "se-": "s(w)e-",
     "work": "werg-",
     "water": "wed-1", "wet": "wed-1", "wash": "wed-1", "winter": "wed-1", "hydr": "wed-1", "und": "wed-1",
@@ -5782,27 +5781,34 @@ ROOTS = ROOTS + [PERA]
 # peer, compare. Etymonline, *pere- (2), read the same way, adds apart, apartment, depart, department, partner and others.
 # Made 30 December 2026 (Dante sent the Etymonline page for *pere- and chose "Build the part family"; the first root has its
 # family above). The port of transport is Latin portare, to carry, in the family "port".
+# 30 December, later: checked against Merriam-Webster at Dante's request (fetched accounts of part, depart, impart,
+# compartment, partial, apart, partner, portion, proportion, pare, pair). M-W traces the part words to Latin pars and gives no
+# reconstructed root ("perhaps akin to" parare). It says portio is probably from the phrase pro ratione and does not link it
+# to pars, so portion and proportion lost their word sums and sit in a cluster of their own, labelled as not certain.
 W_REN["pera-2"] = "per&#601;-2"
-ROOT_PARTS.update({"part": "a share: Latin <i>pars</i>, stem <i>part-</i>", "portion": "a share: Latin <i>porti&omacr;</i>"})
+ROOT_PARTS.update({"part": "a share: Latin <i>pars</i>, stem <i>part-</i>"})
 PARTS.setdefault("counter", "against; matching")
-PARTS.setdefault("pro-", "for; in front of")
 PART = {
     "slug": "part", "root": "*pera-", "gloss": "to grant, to allot", "kind": "a root family",
     "h1_s": "*pera- means &lsquo;to grant, to allot&rsquo;",
-    "lead": "*pera- is a reconstructed root meaning to grant, to allot (Watkins 2011). Latin had <i>pars</i>, a share, with the stem <i>part-</i>, and <i>porti&omacr;</i>, a part. "
-            "English has the first as <b>part</b>, in <i>depart</i> and <i>department</i>, and the second as <b>portion</b>. "
-            "Watkins puts <i>porti&omacr;</i> under this root with the word <i>possibly</i>, so that link is not certain. "
+    "lead": "*pera- is a reconstructed root meaning to grant, to allot (Watkins 2011). Latin had <i>pars</i>, a share, with the stem <i>part-</i>. "
+            "English has it as <b>part</b>, in <i>depart</i>, <i>impart</i> and <i>department</i>, and Merriam-Webster traces each of those words to <i>pars</i>. "
+            "The step from <i>pars</i> back to the root is Watkins&rsquo;s. Merriam-Webster names no root, and says only that <i>pars</i> is perhaps akin to Latin <i>par&amacr;re</i>, to prepare. "
+            "<i>Portion</i> is often put here too, but the two dictionaries do not agree about it, so it is shown below as a word whose place is not certain. "
             "This is the second of two roots spelled *pera-. The first means to produce, and it has <a href=\"pera.html\">a family of its own</a>, with <i>prepare</i> and <i>parent</i>.",
     "watkins": "pera-2",
     "cite": "Forms and meanings in the headings: Watkins 2011, <i>per&#601;-</i><sup>2</sup>.",
     "drawn": ("department", "department, marked: de + part + ment"),
     "sources": [WSRC("pera-2"),
-                ("Etymonline, <i>*pere-</i> (2), to grant, allot: the list of English words from the root, with <i>depart</i>, <i>department</i>, <i>apart</i> and <i>partner</i>", "https://www.etymonline.com/word/*pere-")],
-    "roads": [("Latin <i>pars</i>, <i>part-</i>", "a share, a part", [("part", "part")]), ("Latin <i>porti&omacr;</i>", "a part", [("portion", "portion")])],
+                ("Etymonline, <i>*pere-</i> (2), to grant, allot: the list of English words from the root, with <i>depart</i>, <i>department</i>, <i>apart</i> and <i>partner</i>", "https://www.etymonline.com/word/*pere-"),
+                ("Merriam-Webster, <i>part</i>: from Latin <i>part-</i>, <i>pars</i>, perhaps akin to <i>par&amacr;re</i>. The entries for <i>depart</i>, <i>impart</i>, <i>compartment</i> and <i>partial</i> give the same source", "https://www.merriam-webster.com/dictionary/part"),
+                ("Merriam-Webster, <i>portion</i>: Latin <i>porti&omacr;</i>, probably from the phrase <i>pr&omacr; rati&omacr;ne</i>", "https://www.merriam-webster.com/dictionary/portion"),
+                ("Merriam-Webster, <i>partner</i>: an alteration of <i>parcener</i>", "https://www.merriam-webster.com/dictionary/partner")],
+    "roads": [("Latin <i>pars</i>, <i>part-</i>", "a share, a part", [("part", "part")])],
     "clusters": [
         {"key": "part", "label": "part", "spells": ["part"], "head": "a share",
          "road": "Latin <i>pars</i>, stem <i>part-</i>, a share, a part (Watkins 2011)",
-         "note": "Watkins lists <i>part</i> and <i>impart</i> under the root. <i>Depart</i> and <i>department</i> are on Etymonline&rsquo;s list for it. "
+         "note": "Watkins lists <i>part</i> and <i>impart</i> under the root. <i>Depart</i> and <i>department</i> are on Etymonline&rsquo;s list for it. Merriam-Webster gives <i>depart</i> as de- and <i>partir</i>, to divide, and <i>impart</i> as in- and <i>part&imacr;re</i>, to divide. "
                  "In <i>departure</i> the t and the u spell one sound, as in <i>nature</i>. In <i>partial</i> the t and the i spell the sound of sh. "
                  "The port of <i>transport</i> and <i>report</i> is not in this family. It is Latin <i>port&amacr;re</i>, to carry, which has <a href=\"port.html\">a family of its own</a>.",
          "groups": [[("part", ["part"], "a piece of a whole; to divide", "part"), ("parts", ["part", "-s"], "pieces of a whole", "part"),
@@ -5813,26 +5819,26 @@ PART = {
                      ("department", ["de-", "part", "-ment"], "one part of a larger body, such as a store or a school", "part")],
                     [("impart", ["im-", "part"], "give a share of; pass on", "part"), ("compartment", ["com-", "part", "-ment"], "one of the parts a space is divided into", "part"),
                      ("counterpart", ["counter", "part"], "the part that matches another", "part"), ("partial", ["part", "-ial"], "of a part only, not whole", "part")]]},
-        {"key": "portion", "label": "portion", "spells": ["portion"], "head": "a share",
-         "road": "Latin <i>porti&omacr;</i>, a part (Watkins 2011, who gives it under this root with the word <i>possibly</i>)",
-         "note": "In <i>portion</i> the t and the i spell the sound of sh, and the o after them is weak.",
-         "groups": [[("portion", ["portion"], "a share of something", "portion"), ("portions", ["portion", "-s"], "shares", "portion"),
-                     ("proportion", ["pro-", "portion"], "the size of one part set against another, or against the whole", "portion"),
-                     ("proportions", ["pro-", "portion", "-s"], "the sizes of the parts of a thing", "portion")]]},
+        {"key": "portion", "label": "portion", "spells": [""], "head": "a link that is not certain",
+         "road": "Latin <i>porti&omacr;</i>, a part, a share: the two dictionaries disagree about where it comes from",
+         "note": "These have no word sum and no marks here, because the sources do not agree. Watkins puts <i>porti&omacr;</i> under this root with the word <i>possibly</i>. "
+                 "Merriam-Webster does not link it to <i>pars</i>. It says <i>porti&omacr;</i> probably grew out of the phrase <i>pr&omacr; rati&omacr;ne</i>, in proportion, which would put it with <i>ratio</i> and <i>reason</i>, "
+                 "and it treats <i>proportion</i> as the Latin phrase <i>pr&omacr; porti&omacr;ne</i> run together into one word.",
+         "groups": [[("portion", None, "a share of something", ""), ("proportion", None, "the size of one part set against another, or against the whole", "")]]},
         {"key": "other", "label": "other spellings", "spells": [""], "head": "the root in other spellings",
          "road": "Watkins and Etymonline list these under the root",
-         "note": "These have no word sum and no marks here. Watkins lists <i>parcel</i>, <i>particle</i>, <i>party</i> and <i>participate</i>. Etymonline adds <i>apart</i>, <i>apartment</i> and <i>partner</i>. "
+         "note": "These have no word sum and no marks here. Watkins lists <i>parcel</i>, <i>particle</i>, <i>party</i> and <i>participate</i>. Etymonline adds <i>apart</i>, <i>apartment</i> and <i>partner</i>. Merriam-Webster gives <i>apart</i> as Anglo-French <i>a part</i>, to one side, and <i>partner</i> as an alteration of <i>parcener</i>, so <i>partner</i> is not part and an ending. "
                  "Watkins also puts Latin <i>p&amacr;r</i>, equal, under this root with the word <i>perhaps</i>, which would bring in <i>pair</i>, <i>compare</i> and <i>peer</i>. That link is not certain, so those words are not shown as part of this family.",
          "groups": [[("parcel", None, "a small package; a part of something larger", ""), ("particle", None, "a very small part", ""), ("party", None, "the people on one side; a gathering", ""),
                      ("participate", None, "take part", ""), ("apart", None, "to one side; in pieces", ""), ("apartment", None, "a set of rooms set apart in a building", ""),
                      ("partner", None, "one who shares in something with another", "")]]},
     ], "parts": PARTS, "root_parts": ROOT_PARTS,
-    "students": ["part", "depart", "department", "portion"],
+    "students": ["part", "depart", "department", "partial"],
     "s_lead": "These words come from an old root that means <i>give a share</i>.",
     "s_pair": [("depart", "Part and go away."), ("department", "One part of a bigger thing.")],
-    "s_paras": ["<b>de + part</b>: go away.", "<b>de + part + ment</b>: one part of a larger body.", "<b>pro + portion</b>: one part set against another."],
-    "uc": "made 30 December 2026 from Watkins, <i>per&#601;-</i><sup>2</sup>, and Etymonline, <i>*pere-</i> (2). Both were read as a fetched account of the page, and the page itself was not seen.",
-    "label": "Root family: *pera- (part)", "desc": "A family of sharing out: the root *pera-, to grant, to allot, and part, depart, department, impart, partial, portion and proportion.",
+    "s_paras": ["<b>de + part</b>: go away.", "<b>de + part + ment</b>: one part of a larger body.", "<b>part + ial</b>: of a part only."],
+    "uc": "made 30 December 2026 from Watkins, <i>per&#601;-</i><sup>2</sup>, and Etymonline, <i>*pere-</i> (2), and checked the same day against Merriam-Webster. All three were read as a fetched account of the page, and the page itself was not seen.",
+    "label": "Root family: *pera- (part)", "desc": "A family of sharing out: the root *pera-, to grant, to allot, and part, depart, department, impart, compartment and partial.",
     "extra": [],
 }
 ROOTS = ROOTS + [PART]
