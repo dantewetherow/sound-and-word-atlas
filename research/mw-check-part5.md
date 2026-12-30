@@ -1,22 +1,36 @@
-# Merriam-Webster check, part 5 (second pass), incomplete
+# Merriam-Webster check, part 5 (second pass)
 
-This covers slice 5 in research/mw-check-slices-2.json (leg, hap, deuk, sem, med, leuk, per, sign, steg), 131 words, checked on 30 December 2026. Only 34 words were opened: the whole leg family and aqueduct from deuk. At about 19:19 UTC the web fetch tool reported that its hourly limit was likely used up and told me not to fetch again until the next UTC hour, so the other 97 words are marked not opened. Each opened word was searched for on merriam-webster.com and its entry read as a fetched account, a summary of a stored copy made by the fetch tool; I did not see the pages themselves. The result is 17 agrees, 16 silent, 1 differs and 97 not opened. Where the account shows no etymology, that may be the fetch tool leaving it out, so treat those rows as weak evidence of what the live page holds (election and selection are ones I would look at again). I did not check meanings, reconstructed roots, or page text outside the worklist except the leg page for negligible. Hap, which Dante asked to have checked, was not reached.
+I checked all 131 words in slice 5 of research/mw-check-slices-2.json (leg, hap, deuk, sem, med, leuk, per, sign, steg) on 30 December 2026, in two runs, the second after the web fetch tool's hourly limit had reset. Each word was searched for on merriam-webster.com and its entry read as a fetched account, which is a summary of a stored copy of the page made by the fetch tool; I did not see the pages themselves, so wording, hedges and missing sections all rest on that account. The result is 81 agrees, 47 silent, 3 differs and 0 not opened. Where an entry pointed to a base word ("see deduct", "conduce + -ive", or a linked word it was built from) I followed it, sometimes further than once, and the note says so. Entries with no etymology were left there. I did not check meanings, dates of first use, reconstructed roots, or page text outside the worklist except where a word seemed to differ. No "no etymology" result was confirmed by a second fetch.
 
 ## Words that differ
 
 ### leg (docs/roots/leg.html)
 
-negligible. The page gives neg- + lig + -ible and says lig is Latin -ligere, the form of legere after a prefix. Merriam-Webster: the word is a Latinized form of French négligeable, from négliger, which goes back to Latin neglegere or neclegere, with e. On that account the i in negligible does not come from a Latin -ligere form. The cut and the tie to legere hold. The weak point in calling this a difference is that Latin may also have had a spelling with i for this verb; I recall one but did not check it. https://www.merriam-webster.com/dictionary/negligible
+negligible. The page says lig is Latin -ligere, the form of legere after a prefix, and cuts neg- + lig + -ible. Merriam-Webster: a Latinized form of French négligeable, from négliger, which goes back to Latin neglegere or neclegere, with e. On that account the i does not come from a Latin -ligere form. The cut and the tie to legere hold. The weak point is that Latin may also have had an i spelling of this verb; I recall one and did not check it. https://www.merriam-webster.com/dictionary/negligible
+
+### sem (docs/roots/sem.html)
+
+simulation. The page puts it under simul, Latin simul, at the same time, and cites Watkins 2011 for that. Merriam-Webster: from Latin simulare, which it derives from similis, like. On that account simulation belongs with simil. It stays in the *sem- family either way. I did not reread Watkins. Simulate, named beside it on the page, rests on the same entry. https://www.merriam-webster.com/dictionary/simulate
+
+### per (docs/roots/per.html)
+
+fearful. The page says Old English fær, danger, is the source of fear and lists it in the per- family, citing Watkins 2011. Merriam-Webster agrees that fear is from Old English fær, but says it "perhaps" goes back to *per-, and that the tie is uncertain. The hedge applies to the word fear and every word under that spelling. https://www.merriam-webster.com/dictionary/fear
 
 ## Other things seen
 
-The words ending in -logy (geology, ecology, psychology, technology) are silent only because the entries stop at -logia. A search did not turn up a Merriam-Webster entry for the suffix, so I did not follow it. For apologize, lexical and neglectful I followed the base word named in the etymology, although the entry has no "more at" pointer.
+These do not change a verdict.
 
-For the next run: searches were already made for the deuk words from producer to ducal and for tug, and each returned a dictionary address except reducible, which returned only the medical entry at https://www.merriam-webster.com/medical/reducible. The search tool also returned one rate limit refusal (HTTP 429) at the same time.
+- peril (per): Merriam-Webster gives the usual link between periculum and experiri, and also an alternative that joins periculum to parere, to bring forth. The page already reports a disagreement of this kind from De Vaan. https://www.merriam-webster.com/dictionary/peril
+- deck (steg): the account says Merriam-Webster marks Middle Dutch dec with an asterisk, meaning not recorded, and says it is "probably" from Middle Low German vordeck. The page gives Middle Dutch dec plainly. Worth a second look at the live page. https://www.merriam-webster.com/dictionary/deck
+- tug (deuk): the page says English inherited tug, from teon. Merriam-Webster stops at Middle English and calls it akin to togian, so it is marked silent. https://www.merriam-webster.com/dictionary/tug
+- duc (deuk): none of education, educator or educational has an etymology of its own, so the page's claim about Latin educare was not tested. I did not open educate.
+- immoderate and immodest (med): Merriam-Webster has moderare and modestus as kin of modus, not as made from it.
+- hap: Merriam-Webster gives Old Norse happ, good luck, akin to Old English gehæp, suitable, and Old Church Slavic kobĭ, lot, fate. That fits the page's Old Norse source and its root *kob-. It does not name the root itself, and I did not check the date of 1200. https://www.merriam-webster.com/dictionary/hap
+- -logy words (leg): geology, ecology, psychology and technology are silent only because the entries stop at -logia. I found no entry for the suffix.
 
 ## Every word
 
-Entry addresses are https://www.merriam-webster.com/dictionary/ followed by the word.
+Each entry was read at https://www.merriam-webster.com/dictionary/ followed by the word, except where the note names another entry.
 
 | family | word | verdict | note |
 |---|---|---|---|
@@ -31,7 +45,7 @@ Entry addresses are https://www.merriam-webster.com/dictionary/ followed by the 
 | leg | selective | silent | no etymology of its own in the fetched account. Fetched account, stored copy 2026-12-17. |
 | leg | election | silent | no etymology of its own in the fetched account. Fetched account, stored copy 2026-12-27. |
 | leg | elector | silent | no etymology of its own in the fetched account. Fetched account, stored copy 2026-11-06. |
-| leg | neglectful | agrees | neglect + -ful; the neglect entry gives Latin neglectus, past participle of neglegere (nec + legere). Fetched account, stored copy 2026-11-12; neglect 12-30. |
+| leg | neglectful | agrees | neglect + -ful; the neglect entry gives Latin neglectus, past participle of neglegere (nec + legere). Fetched account, stored copy 2026-11-12; neglect 2026-12-30. |
 | leg | lecturer | silent | no etymology of its own in the fetched account. Fetched account, stored copy 2026-11-19. |
 | leg | eclectic | agrees | Greek eklektikos, from eklegein, to pick out. Fetched account, stored copy 2026-12-14. |
 | leg | negligible | differs | Latinized from French negligeable; the Latin verb is neglegere, with e (see above). Fetched account, stored copy 2026-12-27. |
@@ -40,114 +54,114 @@ Entry addresses are https://www.merriam-webster.com/dictionary/ followed by the 
 | leg | diligence | agrees | Anglo-French from Latin diligentia. Fetched account, stored copy 2026-12-23. |
 | leg | logical | silent | no etymology of its own in the fetched account. Fetched account, stored copy 2026-12-09. |
 | leg | illogical | silent | no etymology of its own in the fetched account. Fetched account, stored copy 2026-11-08. |
-| leg | apology | agrees | French and Late Latin from Greek apologia; the apologetic entry ("more at") names logos. Fetched account, stored copy 2026-12-30; apologetic 11-06. |
+| leg | apology | agrees | French and Late Latin from Greek apologia; the apologetic entry ("more at") names logos. Fetched account, stored copy 2026-12-30; apologetic 2026-11-06. |
 | leg | apologize | agrees | apology + -ize; Greek reached through the apology and apologetic entries. Fetched account, stored copy 2026-12-30. |
 | leg | geology | silent | New Latin ge- + -logia; logos not named. Fetched account, stored copy 2026-12-24. |
 | leg | ecology | silent | German Okologie, with -logie; no Greek logos named. Fetched account, stored copy 2026-12-23. |
 | leg | psychology | silent | New Latin psych- + -logia; logos not named. Fetched account, stored copy 2026-12-30. |
 | leg | technology | silent | Greek technologia, techne + -logia; logos not named. Fetched account, stored copy 2026-12-30. |
 | leg | monologue | silent | Middle French, mon- + -logue; stops before Greek. Fetched account, stored copy 2026-12-24. |
-| leg | prologue | agrees | Through French and Latin to Greek prologos, with legein, to speak. Fetched account, stored copy date not given (accessed line 12-30). |
+| leg | prologue | agrees | Through French and Latin to Greek prologos, with legein, to speak. Fetched account, stored copy not shown. |
 | leg | epilogue | agrees | Greek, from epilegein, epi- + legein. Fetched account, stored copy 2026-12-11. |
 | leg | catalogue | agrees | Greek, from katalegein, kata- + legein. Fetched account, stored copy 2026-12-08. |
 | leg | analogue | agrees | French from Greek analogos; logos is named in the "Did you know?" note, not the etymology. Fetched account, stored copy 2026-12-26. |
-| leg | lexical | agrees | lexicon + -al; the lexicon entry gives Greek lexis, from legein. Fetched account, stored copy 2026-10-09; lexicon 12-14. |
-| leg | dyslexia | silent | German and French, dys- + -lexie; stops before Greek (the -lexia entry gives Greek lexis). Fetched account, stored copy 2026-12-19; -lexia 11-04. |
-| hap | happy | not opened | Web fetch hourly limit reached |
-| hap | happen | not opened | Web fetch hourly limit reached |
-| hap | happily | not opened | Web fetch hourly limit reached |
-| hap | happiness | not opened | Web fetch hourly limit reached |
-| hap | unhappy | not opened | Web fetch hourly limit reached |
-| hap | hapless | not opened | Web fetch hourly limit reached |
-| hap | haply | not opened | Web fetch hourly limit reached |
-| hap | haphazard | not opened | Web fetch hourly limit reached |
-| hap | mishap | not opened | Web fetch hourly limit reached |
-| hap | perhaps | not opened | Web fetch hourly limit reached |
-| hap | mayhap | not opened | Web fetch hourly limit reached |
-| deuk | producer | not opened | Web fetch hourly limit reached |
-| deuk | reproduce | not opened | Web fetch hourly limit reached |
-| deuk | reducible | not opened | Web fetch hourly limit reached |
-| deuk | deduce | not opened | Web fetch hourly limit reached |
-| deuk | educe | not opened | Web fetch hourly limit reached |
-| deuk | adduce | not opened | Web fetch hourly limit reached |
-| deuk | conducive | not opened | Web fetch hourly limit reached |
-| deuk | transducer | not opened | Web fetch hourly limit reached |
-| deuk | ductile | not opened | Web fetch hourly limit reached |
+| leg | lexical | agrees | lexicon + -al; the lexicon entry gives Greek lexis, from legein. Fetched account, stored copy 2026-10-09; lexicon 2026-12-14. |
+| leg | dyslexia | silent | German and French, dys- + -lexie; stops before Greek (the -lexia entry gives Greek lexis). Fetched account, stored copy 2026-12-19; -lexia 2026-11-04. |
+| hap | happy | agrees | From hap; the hap entry gives Old Norse happ. Fetched account, stored copy 2026-12-21; hap 2026-12-23. |
+| hap | happen | agrees | From hap. Fetched account, stored copy 2026-12-27. |
+| hap | happily | silent | no etymology of its own in the fetched account. Fetched account, stored copy not shown. |
+| hap | happiness | agrees | "see happy", which is from hap. Fetched account, stored copy 2026-12-16. |
+| hap | unhappy | silent | no etymology of its own in the fetched account. Fetched account, stored copy 2026-11-25. |
+| hap | hapless | agrees | hap + -less. Fetched account, stored copy 2026-12-30. |
+| hap | haply | silent | no etymology of its own in the fetched account. Fetched account, stored copy 2026-12-22. |
+| hap | haphazard | agrees | hap + hazard. Fetched account, stored copy 2026-12-21. |
+| hap | mishap | agrees | mis- + hap. Fetched account, stored copy 2026-12-10. |
+| hap | perhaps | agrees | per + hap, plural -s. Fetched account, stored copy 2026-12-21. |
+| hap | mayhap | agrees | From the phrase "may hap". Fetched account, stored copy 2026-12-21. |
+| deuk | producer | silent | no etymology of its own in the fetched account. Fetched account, stored copy 2026-11-30. |
+| deuk | reproduce | silent | no etymology of its own in the fetched account. Fetched account, stored copy 2026-12-28. |
+| deuk | reducible | agrees | Middle English from Latin reducere, re- + ducere. Fetched account, stored copy 2026-10-07. |
+| deuk | deduce | agrees | Latin deducere, de- + ducere. Fetched account, stored copy 2026-12-27. |
+| deuk | educe | agrees | Latin educere, e- + ducere. Fetched account, stored copy 2026-11-30. |
+| deuk | adduce | agrees | Latin adducere, ad- + ducere. Fetched account, stored copy 2026-12-21. |
+| deuk | conducive | agrees | conduce + -ive; the conduce entry gives Latin conducere, con- + ducere. Fetched account, stored copy 2026-12-30; conduce 2026-12-27. |
+| deuk | transducer | silent | no etymology of its own in the fetched account. Fetched account, stored copy not shown. |
+| deuk | ductile | agrees | Latin ductilis, from ducere. Fetched account, stored copy 2026-12-10. |
 | deuk | aqueduct | agrees | Latin aquaeductus, aqua + ductus, act of leading. Fetched account, stored copy 2026-12-22. |
-| deuk | production | not opened | Web fetch hourly limit reached |
-| deuk | productive | not opened | Web fetch hourly limit reached |
-| deuk | productivity | not opened | Web fetch hourly limit reached |
-| deuk | reproduction | not opened | Web fetch hourly limit reached |
-| deuk | conductor | not opened | Web fetch hourly limit reached |
-| deuk | conduction | not opened | Web fetch hourly limit reached |
-| deuk | misconduct | not opened | Web fetch hourly limit reached |
-| deuk | induction | not opened | Web fetch hourly limit reached |
-| deuk | inductive | not opened | Web fetch hourly limit reached |
-| deuk | deduction | not opened | Web fetch hourly limit reached |
-| deuk | deductive | not opened | Web fetch hourly limit reached |
-| deuk | abduction | not opened | Web fetch hourly limit reached |
-| deuk | education | not opened | Web fetch hourly limit reached |
-| deuk | educator | not opened | Web fetch hourly limit reached |
-| deuk | educational | not opened | Web fetch hourly limit reached |
-| deuk | duchess | not opened | Web fetch hourly limit reached |
-| deuk | duchy | not opened | Web fetch hourly limit reached |
-| deuk | ducal | not opened | Web fetch hourly limit reached |
-| deuk | tug | not opened | Web fetch hourly limit reached |
-| sem | similarity | not opened | Web fetch hourly limit reached |
-| sem | dissimilar | not opened | Web fetch hourly limit reached |
-| sem | assimilation | not opened | Web fetch hourly limit reached |
-| sem | simulation | not opened | Web fetch hourly limit reached |
-| sem | assembly | not opened | Web fetch hourly limit reached |
-| sem | resemblance | not opened | Web fetch hourly limit reached |
-| sem | simplicity | not opened | Web fetch hourly limit reached |
-| sem | singular | not opened | Web fetch hourly limit reached |
-| sem | homograph | not opened | Web fetch hourly limit reached |
-| sem | homonym | not opened | Web fetch hourly limit reached |
-| sem | some | not opened | Web fetch hourly limit reached |
-| med | modal | not opened | Web fetch hourly limit reached |
-| med | module | not opened | Web fetch hourly limit reached |
-| med | modulate | not opened | Web fetch hourly limit reached |
-| med | immoderate | not opened | Web fetch hourly limit reached |
-| med | immodest | not opened | Web fetch hourly limit reached |
-| med | modicum | not opened | Web fetch hourly limit reached |
-| med | accommodation | not opened | Web fetch hourly limit reached |
-| med | commodious | not opened | Web fetch hourly limit reached |
-| med | commode | not opened | Web fetch hourly limit reached |
-| med | medicate | not opened | Web fetch hourly limit reached |
-| med | medicine | not opened | Web fetch hourly limit reached |
-| med | must | not opened | Web fetch hourly limit reached |
-| leuk | illustration | not opened | Web fetch hourly limit reached |
-| leuk | illustrative | not opened | Web fetch hourly limit reached |
-| leuk | lacklustre | not opened | Web fetch hourly limit reached |
-| leuk | illumination | not opened | Web fetch hourly limit reached |
-| leuk | luminary | not opened | Web fetch hourly limit reached |
-| leuk | elucidate | not opened | Web fetch hourly limit reached |
-| leuk | translucent | not opened | Web fetch hourly limit reached |
-| leuk | lunar | not opened | Web fetch hourly limit reached |
-| leuk | leukocyte | not opened | Web fetch hourly limit reached |
-| leuk | lighten | not opened | Web fetch hourly limit reached |
-| per | experimental | not opened | Web fetch hourly limit reached |
-| per | experimentation | not opened | Web fetch hourly limit reached |
-| per | experiential | not opened | Web fetch hourly limit reached |
-| per | expertise | not opened | Web fetch hourly limit reached |
-| per | perilous | not opened | Web fetch hourly limit reached |
-| per | parlous | not opened | Web fetch hourly limit reached |
-| per | fearful | not opened | Web fetch hourly limit reached |
-| sign | designer | not opened | Web fetch hourly limit reached |
-| sign | assignment | not opened | Web fetch hourly limit reached |
-| sign | consign | not opened | Web fetch hourly limit reached |
-| sign | signatory | not opened | Web fetch hourly limit reached |
-| sign | significant | not opened | Web fetch hourly limit reached |
-| sign | significance | not opened | Web fetch hourly limit reached |
-| sign | designation | not opened | Web fetch hourly limit reached |
-| sign | insignia | not opened | Web fetch hourly limit reached |
-| steg | protective | not opened | Web fetch hourly limit reached |
-| steg | protector | not opened | Web fetch hourly limit reached |
-| steg | protectiveness | not opened | Web fetch hourly limit reached |
-| steg | overprotective | not opened | Web fetch hourly limit reached |
-| steg | detection | not opened | Web fetch hourly limit reached |
-| steg | detective | not opened | Web fetch hourly limit reached |
-| steg | detector | not opened | Web fetch hourly limit reached |
-| steg | undetected | not opened | Web fetch hourly limit reached |
-| steg | toga | not opened | Web fetch hourly limit reached |
-| steg | deck | not opened | Web fetch hourly limit reached |
+| deuk | production | silent | no etymology of its own in the fetched account. Fetched account, stored copy 2026-12-29. |
+| deuk | productive | silent | no etymology of its own in the fetched account. Fetched account, stored copy 2026-12-22. |
+| deuk | productivity | silent | no etymology of its own in the fetched account. Fetched account, stored copy 2026-12-28. |
+| deuk | reproduction | silent | no etymology of its own in the fetched account. Fetched account, stored copy 2026-12-24. |
+| deuk | conductor | agrees | French and Medieval Latin, back to Latin conducere. Fetched account, stored copy 2026-12-22. |
+| deuk | conduction | agrees | Medieval Latin from Latin conducere. Fetched account, stored copy 2026-11-25. |
+| deuk | misconduct | silent | no etymology of its own in the fetched account. Fetched account, stored copy 2026-12-30. |
+| deuk | induction | silent | no etymology of its own in the fetched account. Fetched account, stored copy 2026-12-28. |
+| deuk | inductive | silent | no etymology of its own in the fetched account. Fetched account, stored copy 2026-11-08. |
+| deuk | deduction | agrees | "see deduct": Latin deductus, past participle of deducere. Fetched account, stored copy 2026-12-28; deduct 2026-12-19. |
+| deuk | deductive | agrees | "see deduct": the same Latin deductus. Fetched account, stored copy 2026-11-26; deduct 2026-12-19. |
+| deuk | abduction | agrees | Late Latin abductio, from Latin abducere. Fetched account, stored copy 2026-12-27. |
+| deuk | education | silent | no etymology of its own in the fetched account. Fetched account, stored copy 2026-12-24. |
+| deuk | educator | silent | no etymology of its own in the fetched account. Fetched account, stored copy 2026-12-03. |
+| deuk | educational | silent | no etymology of its own in the fetched account. Fetched account, stored copy 2026-12-03. |
+| deuk | duchess | agrees | Anglo-French duchesse, from duc, duke. Fetched account, stored copy not shown. |
+| deuk | duchy | agrees | Anglo-French duche, from duc. Fetched account, stored copy 2026-10-22. |
+| deuk | ducal | agrees | Late Latin ducalis, from Latin dux, ducis, leader. Fetched account, stored copy 2026-10-22. |
+| deuk | tug | silent | Middle English tuggen; only "akin to" Old English togian, with no Old English source for tug. The tow entry names teon. Fetched account, stored copy 2026-12-13; tow 2026-12-30. |
+| sem | similarity | agrees | New Latin from Medieval Latin similaris; the similar entry gives Latin similis. Fetched account, stored copy 2026-11-23; similar not shown. |
+| sem | dissimilar | agrees | New Latin dissimilaris, from dis- + similaris (Latin similis). Fetched account, stored copy 2026-10-25. |
+| sem | assimilation | agrees | Medieval Latin from assimilare or assimulare; the chain through assimilate and simulate reaches similis. Fetched account, stored copy 2026-12-06. |
+| sem | simulation | differs | From simulare; the simulate entry makes it a derivative of similis, not simul (see above). Fetched account, stored copy 2026-12-29; simulate 2026-12-17. |
+| sem | assembly | agrees | Anglo-French; the assemble entry gives Vulgar Latin assimulare, from as- + simul. Fetched account, stored copy 2026-12-28; assemble 2026-12-23. |
+| sem | resemblance | agrees | Anglo-French resembler; through the semblance and simulate entries to Latin similis. Fetched account, stored copy 2026-10-22; resemble 2026-12-28. |
+| sem | simplicity | agrees | French from Latin simplicitas, from simplex. Fetched account, stored copy 2026-12-04. |
+| sem | singular | agrees | French from Latin singularis, from singulus. Fetched account, stored copy 2026-12-27. |
+| sem | homograph | silent | no etymology of its own in the fetched account. Fetched account, stored copy 2026-12-23. |
+| sem | homonym | agrees | Latin from Greek homonymon; the Kids Definition names homos, same. Fetched account, stored copy 2026-12-19. |
+| sem | some | agrees | Old English sum. Fetched account, stored copy 2026-12-30. |
+| med | modal | agrees | Medieval Latin modalis, from Latin modus. Fetched account, stored copy 2026-12-17. |
+| med | module | agrees | Latin modulus; the modulate entry calls it a diminutive of modus. Fetched account, stored copy 2026-12-27. |
+| med | modulate | agrees | Latin modulari; modulus is a diminutive of modus. Fetched account, stored copy 2026-12-19. |
+| med | immoderate | agrees | Latin immoderatus; the moderate entry has moderare "akin to" modus, so kin and not a direct source. Fetched account, stored copy 2026-12-12; moderate 2026-12-25. |
+| med | immodest | agrees | Latin immodestus; the modest entry has modestus "akin to" modus, so kin and not a direct source. Fetched account, stored copy not shown; modest 2026-12-30. |
+| med | modicum | agrees | Latin, from modicus, from modus. Fetched account, stored copy 2026-12-13. |
+| med | accommodation | agrees | French and Latin accommodatio; the accommodate and commode entries reach commodus, com- + modus. Fetched account, stored copy 2026-12-26; accommodate 2026-12-28. |
+| med | commodious | agrees | Medieval Latin commodosus, from Latin commodus. Fetched account, stored copy 2026-12-17. |
+| med | commode | agrees | French from Latin commodus, com- + modus. Fetched account, stored copy 2026-12-09. |
+| med | medicate | agrees | Latin medicare, from medicus; the medical entry has medicus from mederi. Fetched account, stored copy 2026-11-06; medical 2026-12-24. |
+| med | medicine | agrees | French from Latin medicina, from medicus (mederi, per the medical entry). Fetched account, stored copy 2026-12-25; medical 2026-12-24. |
+| med | must | agrees | Old English moste, past of motan; no link to measuring is offered either way. Fetched account, stored copy 2026-12-30. |
+| leuk | illustration | silent | no etymology of its own in the fetched account. Fetched account, stored copy 2026-12-25. |
+| leuk | illustrative | silent | no etymology of its own in the fetched account. Fetched account, stored copy 2026-12-06. |
+| leuk | lacklustre | silent | Given only as the British spelling of lackluster, which has no etymology. Fetched account, stored copy 2026-10-08; lackluster 2026-12-10. |
+| leuk | illumination | agrees | Medieval Latin, back to a Latin verb "to give light"; the illuminate entry names lumen. Fetched account, stored copy 2026-11-03; illuminate 2026-12-16. |
+| leuk | luminary | agrees | Through French and Late Latin to Latin lumen. Fetched account, stored copy 2026-12-22. |
+| leuk | elucidate | agrees | Late Latin elucidare, e- + a derivative of lucidus. Fetched account, stored copy 2026-12-14. |
+| leuk | translucent | agrees | Latin translucere, trans- + lucere. Fetched account, stored copy 2026-12-20. |
+| leuk | lunar | agrees | Latin lunaris, from luna. Fetched account, stored copy 2026-12-01. |
+| leuk | leukocyte | agrees | Entry says only International Scientific Vocabulary; the leuko- entry gives Greek leukos. Fetched account, stored copy 2026-11-11; leuko- not shown. |
+| leuk | lighten | agrees | Middle English from light; the light entry gives Old English leoht. Fetched account, stored copy not shown; light 2026-12-26. |
+| per | experimental | agrees | Medieval Latin from experimentum; the experiment entry gives experiri. Fetched account, stored copy 2026-12-30; experiment 2026-12-29. |
+| per | experimentation | silent | no etymology of its own in the fetched account. Fetched account, stored copy 2026-11-07. |
+| per | experiential | agrees | New Latin from experientia; the experience entry gives experiri. Fetched account, stored copy not shown; experience 2026-12-29. |
+| per | expertise | agrees | French from expert; the expert entry gives Latin expertus, from experiri. Fetched account, stored copy 2026-12-27; expert 2026-12-28. |
+| per | perilous | agrees | Anglo-French from Latin periculosus, from periculum. Fetched account, stored copy 2026-12-27. |
+| per | parlous | agrees | Middle English variant of perilous. Fetched account, stored copy 2026-12-28. |
+| per | fearful | differs | From fear; the fear entry only "perhaps" ties Old English faer to *per- (see above). Fetched account, stored copy 2026-12-30; fear 2026-12-21. |
+| sign | designer | silent | no etymology of its own in the fetched account. Fetched account, stored copy 2026-12-10. |
+| sign | assignment | agrees | "see assign": Latin assignare, from signare and signum. Fetched account, stored copy 2026-12-21; assign 2026-12-22. |
+| sign | consign | agrees | French from Latin consignare, com- + signum. Fetched account, stored copy 2026-11-15. |
+| sign | signatory | agrees | Latin signatorius, from signare. Fetched account, stored copy 2026-11-25. |
+| sign | significant | agrees | Latin significare; the signify entry names signum. Fetched account, stored copy 2026-12-30; signify 2026-12-23. |
+| sign | significance | silent | no etymology of its own in the fetched account. Fetched account, stored copy 2026-12-27. |
+| sign | designation | agrees | "see designate": Latin designare; the design entry gives de- + signare. Fetched account, stored copy 2026-12-12; designate 2026-12-18; design 2026-12-29. |
+| sign | insignia | agrees | Latin insignia, from in- + signum. Fetched account, stored copy 2026-11-08. |
+| steg | protective | agrees | Latin protectus, from protegere, pro- + tegere. Fetched account, stored copy 2026-12-20. |
+| steg | protector | silent | no etymology of its own in the fetched account. Fetched account, stored copy 2026-12-29. |
+| steg | protectiveness | silent | no etymology of its own in the fetched account. Fetched account, stored copy not shown. |
+| steg | overprotective | silent | no etymology of its own in the fetched account. Fetched account, stored copy 2026-10-23. |
+| steg | detection | silent | no etymology of its own in the fetched account. Fetched account, stored copy 2026-11-15. |
+| steg | detective | silent | no etymology of its own in the fetched account. Fetched account, stored copy 2026-12-07. |
+| steg | detector | silent | no etymology of its own in the fetched account. Fetched account, stored copy 2026-11-27. |
+| steg | undetected | silent | no etymology of its own in the fetched account. Fetched account, stored copy not shown. |
+| steg | toga | agrees | Latin; "akin to" tegere, to cover. Fetched account, stored copy 2026-11-09. |
+| steg | deck | agrees | Noun from Middle Dutch dec, a covering (marked as unrecorded, see below); verb from Dutch dekken. Fetched account, stored copy 2026-12-26. |
