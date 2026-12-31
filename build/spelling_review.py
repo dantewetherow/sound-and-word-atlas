@@ -84,14 +84,14 @@ def write(OUT, door_page, X):
     body = """<section class="hero"><div class="wrap">
 <p class="eyebrow t-only"><a href="explanations.html">Reasons and sources</a> &middot; Spelling and morphology</p>
 <h1>Spelling and morphology: what the reviews found</h1>
-<p class="lead">This page is for a teacher or a learning assistance teacher who wants to know what the research supports before using a spelling or morphology program, this one included. We read nine reviews in full and a tenth in part. Each review pools the controlled studies on a question and reports an average effect. We also read the thesis in which Structured Word Inquiry was named, and the one large trial of it.</p>
+<p class="lead">This page is for a teacher or a learning assistance teacher who wants to know what the research supports before using a spelling or morphology program, this one included. We read nine reviews in full and a tenth in part. Each review pools the controlled studies on a question and reports an average effect. We also read the thesis in which Structured Word Inquiry was named, and the one large trial of it. That English spelling keeps the parts of words in view is a fact about the writing system, and <a href="premise.html">The premise of legomorphics</a> gives examples. Whether a given way of teaching those parts helps learners is a separate question, and it is the question this page is about.</p>
 <p class="lead">The reviews support five practices: teaching spelling on purpose, teaching letter-sound correspondences and decoding to weak readers, having learners spell the words they are learning to read, adding the parts of words to that teaching, and showing a learner how, practising with them, and then having them work on their own. The reviews do not support memorized word lists as a route to spelling new words, morphology in place of sound-and-letter teaching, a tool handed over without teaching, or programs chosen by a learner&rsquo;s diagnosis. Nobody has tested word sums, families, roots or any notation as separate tools in teaching, and that includes the marks and the word flows on this site. The word matrix has been tested once by itself, in an experiment on what undergraduates remember, which is described near the end of the page.</p>
 <p class="lead">Every figure on this page is an average with limits, and a separate page, <a href="education-research.html">How education research works, and where it fails</a>, explains how such figures are made and why they shrink under strict tests.</p>
 </div></section>
 
 <section class="about" id="six"><div class="wrap">
 <h2>The reviews and how we read them</h2>
-<p>We read each of the first nine papers below in full, text and tables, from a copy I got through a library or from the publisher. We did not read their reference lists or online supplements. We read Donolato and others in part: the summary, the effects, and the authors&rsquo; implications. Where a number on this page comes from a paper we have not read, the sentence names the review that reports it, and the paper is listed with a link near the end of the page.</p>
+<p>We read each of the first nine papers below in full, text and tables, from a copy I got through a library or from the publisher. We did not read their reference lists or online supplements. We read Donolato and others in part: the summary, the effects, and the authors&rsquo; implications. Where a number on this page comes from a paper we have not read, the sentence names the review that reports it, and the paper is listed with a link near the end of the page. We chose these reviews ourselves, from searches and from what each review cited, and we did not follow a fixed method of searching, so there may be reviews we have missed.</p>
 <div class="rv-scroll"><table class="rv-table">
 <thead><tr><th>Review</th><th>What was taught</th><th>Learners</th><th>Studies</th></tr></thead>
 <tbody>
@@ -130,7 +130,7 @@ def write(OUT, door_page, X):
 <p class="rv-here">On this site, a teacher using a step should have learners spell the step&rsquo;s words as well as read them, in the same lesson. The marks show the sounds of a word in order, which is the sound-by-sound route.</p>
 
 <h3 class="rv-find">The parts of words are worth adding to sound-and-letter teaching</h3>
-<p>All three morphology reviews found a spelling gain over ordinary classroom teaching: 0.49 in Bowers, Kirby and Deacon (2010), a plain average with no weighting for the size of each study; 0.20 in Goodwin and Ahn (2010), for learners with literacy difficulties, from 11 effect sizes; and 0.38 in Colenbrander and others (2024), for primary learners taught in English. Colenbrander and others also separated taught words from untaught words. The spelling effect was 0.85 on taught words, from six studies, and 0.55 on words that had not been taught, from seven. That is the one place in all of these reviews where a gain on untaught words was found. The authors rate their confidence in it as low, because the studies were few and their results varied widely.</p>
+<p>All three morphology reviews found a spelling gain over ordinary classroom teaching: 0.49 in Bowers, Kirby and Deacon (2010), a plain average with no weighting for the size of each study; 0.20 in Goodwin and Ahn (2010), for learners with literacy difficulties, from 11 effect sizes; and 0.38 in Colenbrander and others (2024), for primary learners taught in English. Colenbrander and others also separated taught words from untaught words. The spelling effect was 0.85 on taught words, from six studies, and 0.55 on words that had not been taught, from seven. For reading the same review found 0.83 on taught words and 0.31 on untaught words, and the 0.31, from three studies, could not be told apart from zero. So spelling is the one place in all of these reviews where a gain on untaught words was found. The authors rate their confidence in it as low, because the studies were few and their results varied widely.</p>
 <p>Goodwin and Ahn found that morphology worked inside a wider program. Where it was taught together with sounds, decoding or spelling the effect was 0.36, from 67 effect sizes. Colenbrander and others did not find that difference again (0.25 for morphology alone and 0.17 for multi-component teaching), and their review counted a study only if morphology filled at least half of the teaching time.</p>
 <p class="rv-here">On this site, the parts of words are taught on top of the steps. The families, word sums and flows are there for the gain on untaught words that Colenbrander and others found, and no study has tested whether these particular tools produce it.</p>
 
@@ -141,11 +141,12 @@ def write(OUT, door_page, X):
 
 <h3 class="rv-find">More hours and an earlier start go with larger gains</h3>
 <p>In Hall and others (2023) each added hour of teaching went with a small added gain, about 0.1 for every 50 hours, and the programs averaged 55 hours. Kindergarten to grade 2 gave 0.36 and grades 3 to 5 gave 0.16, a difference that was not reliable with only eight studies of the older grades. Goodwin and Ahn (2010) found no reliable effect below 10 hours of morphology teaching and about 0.3 above it. Colenbrander and others (2024) found 0.14 below 10 hours and 0.54 above 20, again not a reliable difference. For spelling teaching, Chandler and others (2025) found that the number of minutes did not predict the gain.</p>
-<p class="rv-here">On this site, a teacher should plan on ten hours or more with the parts of words before judging them.</p>
+<p class="rv-here">On this site, a teacher should not judge the parts of words on a few lessons. Two reviews found little below ten hours, so ten hours is a rough guide, although neither review fixes a least amount.</p>
 
 <h3 class="rv-find">One scripted program that mixes sounds, patterns, morphemes and whole words did well</h3>
 <p>Chandler and others (2025) report a mean effect of 1.14 for Spelling Mastery, a Direct Instruction program, across three studies of learners with learning disabilities. All three were by one research team, with 28 to 42 learners each. We have not read those studies.</p>
-<p class="rv-here">On this site, that result is a reason to give teachers fixed routines with the wording worked out, and it is not evidence for this site&rsquo;s own materials.</p>
+<p>The same review put together the programs that taught several kinds of knowledge about words at once, such as sounds, letter patterns and word parts. Those programs gave 0.43 on spelling and 0.10 on word reading. Word parts were taught in 18 in a hundred of the programs in the review, which was too few to analyse alone, so the review cannot say how much of the 0.43 came from them.</p>
+<p class="rv-here">On this site, the teaching mixes sounds, letter patterns and word parts, so it belongs with the programs that gave 0.43, and it has not itself been tested. The result for Spelling Mastery is a reason to give teachers fixed routines with the wording worked out, and it is not evidence for this site&rsquo;s own materials.</p>
 </div></section>
 
 <section class="about" id="out"><div class="wrap">
@@ -156,8 +157,8 @@ def write(OUT, door_page, X):
 [[fig:list]]
 <p class="rv-here">On this site, a drill that is scored only on its own words has shown that a learner learned those words. After a family or a pattern, a teacher should dictate a few words from it that the learner has not practised. The drills here do not yet build that check in.</p>
 
-<h3 class="rv-find">Morphology in place of sound-and-letter teaching did nothing for learners with difficulties</h3>
-<p>In Goodwin and Ahn (2010), where morphology was taught alone to learners with literacy difficulties, the effect was &minus;0.05, from 12 effect sizes. Hall and others (2023) found that adding morphology or vocabulary to word-reading teaching for learners with or at risk for dyslexia made no measurable difference to reading (0.34 with and 0.33 without), and only a fifth of those programs had any morphology in them.</p>
+<h3 class="rv-find">Morphology in place of sound-and-letter teaching showed no gain for learners with difficulties</h3>
+<p>In Goodwin and Ahn (2010), where morphology was taught alone to learners with literacy difficulties, the effect was &minus;0.05, from 12 effect sizes. Hall and others (2023) found that adding morphology or vocabulary to word-reading teaching for learners with or at risk for dyslexia made no measurable difference to reading (0.34 with and 0.33 without), and only a fifth of those programs had any morphology in them. Neither result proves that morphology taught alone does nothing. A figure near zero from 12 effect sizes leaves room for a small gain or a small loss.</p>
 [[fig:alone]]
 <p class="rv-here">On this site, the families are an addition for a learner who can already decode the words in them. They are not a way in for a learner who cannot.</p>
 
@@ -218,7 +219,7 @@ def write(OUT, door_page, X):
 <li>Teach each tool: show, practise together, then have the learner work alone. A matrix or a flow that is only shown should be expected to do little.</li>
 <li>Use a fixed routine, so that the lesson does not depend on how much linguistics the adult knows.</li>
 <li>Choose families whose words the learner will need to read and write, because most of the gain in every review was on the words taught.</li>
-<li>Plan on ten hours or more with the parts of words before judging them.</li>
+<li>Do not judge the parts of words on a few lessons. Ten hours is a rough guide, and no review fixes a least amount.</li>
 <li>Treat the marks, word sums, flows and roots as untested. The reviews support including morphology, and they say nothing for or against these tools.</li>
 </ol>
 <p>The <a href="invented-spelling.html">article on invented spelling</a> covers the studies of young children&rsquo;s own spellings, which these reviews do not include.</p>
