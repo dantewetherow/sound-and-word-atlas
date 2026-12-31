@@ -14,6 +14,15 @@ How each source was read.
   Bloom 1984: the opening paragraph only, as the same search returned it, and the two-sigma figure as later papers
   state it. The page says so.
 The five questions, the steps for testing a practice in one's own room, and the percentages are ours.
+
+31 December 2026: Dante sent a generated outside review of this page and said to use it "as feedback and fodder".
+Taken from it: the five reasons are of two kinds (three change the question, two inflate the number); the Galuschka
+gap by who taught was a trend (p = .09, from our notes on the paper read in full) and the reason given for it is a
+guess; 0.17 is an average and not a forecast; a shrinking lead is not the same as forgetting; multisensory programs
+showed no advantage in five programs, which does not prove they are equal (Hall and others 2023, read in full); the
+tutoring line is a reference point and cost matters (Kraft 2020, abstract re-read that day on the Annenberg page);
+"a large trial"; ten hours is a rough guide. Not taken: a section on confidence intervals (offered to Dante, not
+asked for), the three kinds of knowledge, a new title.
 """
 import effect_curves as ec
 
@@ -51,8 +60,8 @@ def write(OUT, door_page, X):
     body = f"""<section class="hero"><div class="wrap">
 <p class="eyebrow t-only"><a href="explanations.html">Reasons and sources</a> &middot; Education research</p>
 <h1>How education research works, and where it fails</h1>
-<p class="lead">This page is for a teacher who is told that a practice is &ldquo;evidence-based&rdquo; and wants to know what that is worth. It explains how a study decides that teaching worked, what an effect size is, and why most published effects are larger than the effect a school should expect. It ends with five questions to ask of any study and a way to test a practice in one&rsquo;s own room.</p>
-<p class="lead">The claim of the page is this. Education research can show what kind of teaching tends to help, and it has done so for a few things, such as teaching letter-sound correspondences to beginning and struggling readers. It can rarely show which lesson, which tool or which wording made the difference. The numbers it reports depend on what the comparison group was doing, on who wrote the test and on who did the teaching, and when those three are made strict the numbers shrink, often to less than a third of their size. A teacher can still use the research, but only by reading past the number to those three things.</p>
+<p class="lead">This page is for a teacher who is told that a practice is &ldquo;evidence-based&rdquo; and wants to know what that is worth. It explains how a study decides that teaching worked, what an effect size is, and why a published effect is seldom the effect a school should expect. It ends with five questions to ask of any study and a way to test a practice in one&rsquo;s own room.</p>
+<p class="lead">The claim of the page is this. Education research can show what kind of teaching tends to help, and it has done so for a few things, such as teaching letter-sound correspondences to beginning and struggling readers. It can rarely show which lesson, which tool or which wording made the difference. The numbers it reports depend on what the comparison group was doing, on who wrote the test and on who did the teaching, and when those three are made strict the numbers shrink, often to less than a third of their size. A smaller number from a stricter test is partly a correction and partly the answer to a harder question, and the page keeps the two apart. A teacher can still use the research, but only by reading past the number to those three things.</p>
 </div></section>
 
 <section class="about" id="study"><div class="wrap">
@@ -61,7 +70,7 @@ def write(OUT, door_page, X):
 <p>What the comparison group does in the meantime matters as much as the teaching. There are three common arrangements. In the first, the comparison group gets no teaching on the subject at all: it waits, or does something unrelated. On this site we call that digging in the sand. In the second, the comparison group carries on with the school&rsquo;s usual teaching. In the third, the comparison group is taught a different program with the same care and for the same number of hours. A practice that beats the sandbox has shown that teaching is better than no teaching. Only a practice that beats another well-taught program has shown that it is the better way to teach.</p>
 <p>The gap between the groups is reported as an effect size: the difference between the two averages, counted in standard deviations, which is a measure of how spread out the scores are. An effect size of 0 means the groups scored the same. On a normal curve, an effect of 0.29 puts the average taught learner ahead of 61 in 100 learners of the comparison group, where no effect would put them ahead of 50. The percentages on this page are our arithmetic from the normal curve.</p>
 {f_read}
-<p>The first row is what a study finds when the teaching did nothing. The second is one of the strongest results there is from randomized trials in ordinary schools: tutoring, at 0.29. Nickow and others (2023) pooled the randomized trials of tutoring from preschool to grade 12 and call it one of the most versatile tools available. We have read that review&rsquo;s abstract and not the paper. Its dashed line is on every figure on this page and on the <a href="spelling-review.html">review of spelling and morphology</a>, so that each result can be judged against it.</p>
+<p>The first row is what a study finds when the teaching did nothing. The second is one of the strongest results there is from randomized trials in ordinary schools: tutoring, at 0.29. Nickow and others (2023) pooled the randomized trials of tutoring from preschool to grade 12 and call it one of the most versatile tools available. We have read that review&rsquo;s abstract and not the paper. Its dashed line is on every figure on this page and on the <a href="spelling-review.html">review of spelling and morphology</a>, so that each result can be set beside it. The line is a reference point and no more. What a result is worth also depends on what it costs: a five-minute routine with an effect of 0.15 can be a better use of a school&rsquo;s time than a costly program with an effect of 0.29. That example is ours, and Kraft (2020) argues in his abstract that effects should be weighed against cost and against how widely a program can be run.</p>
 </div></section>
 
 <section class="about" id="review"><div class="wrap">
@@ -72,18 +81,19 @@ def write(OUT, door_page, X):
 </div></section>
 
 <section class="about" id="large"><div class="wrap">
-<h2>Five reasons a published effect is larger than the one a school will get</h2>
+<h2>Five reasons a published effect is not the one a school will get</h2>
+<p>The five reasons are of two kinds, and it matters which is which. The first three change the question a study answers: what the comparison group did, who wrote the test and who did the teaching. A study with a stricter version of any of these asks a harder question, so its smaller number and the larger number from an easier study can both be true. The last two inflate the number itself: small studies give unsteady results, and studies that found nothing tend not to be published. Only those two make a published figure wrong.</p>
 
 <h3 class="rv-find">The comparison group was digging in the sand</h3>
-<p>Petersen-Brown and Kromminga (2024) sorted spelling studies by what the comparison group did. Against no spelling teaching the effect was 0.52. Against a school&rsquo;s usual teaching or another method it was about 0.17. A school that already teaches spelling is in the second position, and should expect the second number.</p>
+<p>Petersen-Brown and Kromminga (2024) sorted spelling studies by what the comparison group did. Against no spelling teaching the effect was 0.52. Against a school&rsquo;s usual teaching or another method it was about 0.17. A school that already teaches spelling is in the second position, so the second number is the nearer guide. Both numbers are true: the first says that teaching spelling beats not teaching it, and the second says how much a new method added to teaching that was already there. The 0.17 is an average over many schools and programs, and it does not forecast what one school will get.</p>
 {f_cmp}
 
 <h3 class="rv-find">The researchers wrote the test</h3>
-<p>A test written for a study usually samples what the study taught. Cheung and Slavin (2016) looked at 645 studies of school programs and report in their abstract that effects were roughly twice as large on tests made by the experimenters as on independent tests. In the spelling review above, the effect was 0.64 on the words that had been taught and 0.07 on words that had not.</p>
+<p>A test written for a study usually samples what the study taught. Cheung and Slavin (2016) looked at 645 studies of school programs and report in their abstract that effects were roughly twice as large on tests made by the experimenters as on independent tests. In the spelling review above, the effect was 0.64 on the words that had been taught and 0.07 on words that had not. The two kinds of test ask different things. A test of the taught words asks whether the learners learned what they were taught, and a test of other words asks whether that learning carried anywhere. A broad standardized test can also be too blunt to show a real gain on what was taught, so a small effect on such a test does not prove that nothing was learned.</p>
 {f_test}
 
 <h3 class="rv-find">The people who built the program taught it</h3>
-<p>In the randomized trials pooled by Galuschka and others (2014), the effect was 0.81 where the authors of the study did the teaching and 0.25 where teachers did. A developer knows the program, believes in it and is teaching a small group under good conditions. A school gets the program without the developer.</p>
+<p>In the randomized trials pooled by Galuschka and others (2014), the effect was 0.81 where the authors of the study did the teaching and 0.25 where teachers did. By the review&rsquo;s own test that gap fell short of the usual bar (p = .09), and the authors warn that their subgroups overlap, so something else about those studies may explain it. A likely reason is that a developer knows the program, believes in it and teaches a small group under good conditions, but the review did not test that reason. What is certain is that a school gets the program without the developer.</p>
 {f_who}
 
 <h3 class="rv-find">The studies were small</h3>
@@ -97,7 +107,7 @@ def write(OUT, door_page, X):
 <h2>What happens when the tests are made strict</h2>
 <p>Two public bodies, the Education Endowment Foundation in England and the National Center for Education Evaluation in the United States, pay for large randomized trials of school programs, with independent tests and with teachers doing the teaching. Lortie-Forgues and Inglis (2019) gathered 141 of these trials, covering more than 1.2 million learners. The average effect was 0.06, and the range of uncertainty around each result was wide enough that the authors call the trials often uninformative. Kraft (2023) reports that 36 in 100 effect sizes from randomized trials with standardized tests are below 0.05.</p>
 <p>Results are also seldom checked by a second team. Makel and Plucker (2014) searched the whole history of the hundred leading education journals and found that 0.13 in 100 articles were replications. Most of those replications agreed with the original study, but fewer agreed when no author of the original was among the authors of the replication.</p>
-<p>Gains fade. Suggate (2014) gathered reading studies that tested learners again, on average eleven months later. The effect was 0.37 at the end of teaching and 0.22 at the later test, and the abstract says that phonics and fluency programs held up less well than comprehension programs. Most studies never test again: in the reviews of spelling teaching we read, about one in three did.</p>
+<p>The lead over the comparison group shrinks with time. Suggate (2014) gathered reading studies that tested learners again, on average eleven months later. The effect was 0.37 at the end of teaching and 0.22 at the later test, and the abstract says that phonics and fluency programs held up less well than comprehension programs. A smaller lead does not have to mean that the taught learners lost what they had learned, because the comparison group may have caught up in the meantime. Most studies never test again: in the reviews of spelling teaching we read, about one in three did.</p>
 {f_fade}
 <p>Because of all this, Kraft (2020) argues in his abstract that the old rule of thumb from Jacob Cohen, by which 0.2 is small and 0.8 is large, does not fit school programs, where effects that the rule calls small are large beside what most programs achieve in the field. On that view tutoring at 0.29 is a large effect, and it is the reason for the dashed line.</p>
 </div></section>
@@ -110,7 +120,7 @@ def write(OUT, door_page, X):
 <h3 class="rv-find">Reading and spelling left to be picked up</h3>
 <p>For a generation many schools in North America taught reading without systematic teaching of letter-sound correspondences, on the view that children would work the code out from reading and writing. The National Reading Panel&rsquo;s analysis (Ehri and others 2001) found that systematic phonics gave 0.41 on reading over unsystematic phonics or none, and 0.55 when it began by grade 1; we have read its abstract. The <a href="invented-spelling.html">article on invented spelling</a> follows one strand of that period.</p>
 <h3 class="rv-find">Treatments sold on a cause</h3>
-<p>Coloured overlays and lenses, auditory training and other treatments were sold on a theory of what causes reading difficulty. In randomized trials they gave effects that could not be told apart from zero, and coloured lenses did no better than placebo lenses (Galuschka and others 2014). Programs sold as multisensory did no better than other explicit, systematic programs (Hall and others 2023).</p>
+<p>Coloured overlays and lenses, auditory training and other treatments were sold on a theory of what causes reading difficulty. In randomized trials they gave effects that could not be told apart from zero, and coloured lenses did no better than placebo lenses (Galuschka and others 2014). Programs sold as multisensory showed no advantage over other explicit, systematic programs in the five that Hall and others (2023) could compare. Five programs are too few to prove that the two kinds are equal, and the authors conclude only that there is not enough evidence to require multisensory programs.</p>
 </div></section>
 
 <section class="about" id="limits"><div class="wrap">
@@ -134,12 +144,12 @@ def write(OUT, door_page, X):
 
 <section class="about" id="own"><div class="wrap">
 <h2>Testing a practice in your own room</h2>
-<p>A teacher cannot run a trial, and can still collect evidence that is better than an impression. The steps below are ours. They follow the single-case designs that the spelling reviews count as evidence: Chandler and others (2025) include 20 such studies and Petersen-Brown and Kromminga (2024) include 38.</p>
+<p>A teacher cannot run a large trial, and can still collect evidence that is better than an impression. The steps below are ours. They follow the single-case designs that the spelling reviews count as evidence: Chandler and others (2025) include 20 such studies and Petersen-Brown and Kromminga (2024) include 38.</p>
 <ol>
 <li>Decide what you will measure before you start, and choose something the learner has not been taught. For spelling, that is a short dictation of words from the pattern that will not be practised.</li>
 <li>Measure it two or three times before the teaching begins, so that you know where the learner was and whether they were already improving.</li>
 <li>Change one thing. If a new tool and a new routine start in the same week, a gain cannot be traced to either.</li>
-<li>Teach for long enough. The morphology reviews found little below ten hours.</li>
+<li>Teach for long enough. Two morphology reviews found little below ten hours, though neither fixes a least amount.</li>
 <li>Measure again with new unpractised words, and once more a month after the teaching stops.</li>
 <li>Write down the result when nothing changed. That is the result that goes missing from the research, and it is worth as much to the next teacher as a gain.</li>
 </ol>
