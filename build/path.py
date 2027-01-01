@@ -83,16 +83,22 @@ def matrix(md, chapters):
         return ", ".join(f"<i>{html.escape(x)}</i>" for x in v[:most]) + (" and others" if len(v) > most else "")
     def srow(key, href, name, cells):
         return f'<tr><th scope="row"><a href="{href}"><b>{key}</b><span>{name}</span></a></th>' + "".join(f"<td>{c or '&nbsp;'}</td>" for c in cells) + "</tr>"
+    # New spellings: made by rule from the marks by build/units_by_step.py --write, which saves the file read here. Run it
+    # again when a step's words change. It is a draft Dante has not corrected, and the page says so.
+    import json as _json, pathlib as _pl
+    _new = _json.loads((_pl.Path(__file__).resolve().parent / "data" / "new_spellings.json").read_text(encoding="utf-8"))
+    def news(n):
+        return ", ".join(f'{(k + " ") if k else ""}<b>{html.escape(l)}</b> (<i>{html.escape(w)}</i>)' for k, l, w in _new.get(str(n), []))
     ss = []
     for n, cname, what, rng in chapters:
-        ss.append(f'<tr class="lm-ch"><th colspan="6" scope="colgroup"><b>{cname}</b><span>{what}</span></th></tr>')
+        ss.append(f'<tr class="lm-ch"><th colspan="7" scope="colgroup"><b>{cname}</b><span>{what}</span></th></tr>')
         for r in LESSONS:
             if r["chapter"] != n: continue
             if rng is None:
-                ss.append(srow(r["key"], r["href"], r["title_md"], [r["scope"], md(r["contrast_md"]), r["marks"], "", ""]))
+                ss.append(srow(r["key"], r["href"], r["title_md"], [r["scope"], "", md(r["contrast_md"]), r["marks"], "", ""]))
             else:
                 chk = f'<a href="lists/{r["check"]}-check.html">Check</a>' if r["check"] else ""
-                ss.append(srow(r["key"], r["href"], md(r["title_md"]), [plist(r["words"], 8), _contrast(r, md), md(r["marks"]), plist(r["parts"]), chk]))
+                ss.append(srow(r["key"], r["href"], md(r["title_md"]), [plist(r["words"], 8), news(r["key"]), _contrast(r, md), md(r["marks"]), plist(r["parts"]), chk]))
     return f"""<section class="lm-wrap" id="matrix" aria-labelledby="lm-h">
 <h2 id="lm-h">The lesson matrix</h2>
 <div class="lm-views t-only" role="group" aria-label="Two views of the lesson matrix"><button type="button" aria-pressed="true" data-lm="with">What goes with each lesson</button><button type="button" aria-pressed="false" data-lm="scope">Scope and sequence</button></div>
@@ -103,9 +109,9 @@ def matrix(md, chapters):
 <tbody>{"".join(out)}</tbody></table></div>
 </div>
 <div id="scope" class="t-only">
-<p class="sub">The same lessons, read as a scope and sequence for the teacher: what each lesson teaches, in the order it is taught. The words are the ones the lesson is taught on, the contrast is the pair that shows what is new, the marks are those the lesson uses, and the parts are the prefixes and suffixes it meets. Each lesson assumes the ones above it. Every cell is read from the lesson&rsquo;s own page, so this table cannot drift from the lessons.</p>
+<p class="sub">The same lessons, read as a scope and sequence for the teacher: what each lesson teaches, in the order it is taught. The words are the ones the lesson is taught on. The new spellings are every spelling in those words that no earlier lesson&rsquo;s words have, with the first word that shows it; that column is made by rule from the marks, and I have not yet corrected it. The contrast is the pair that shows what is new, the marks are those the lesson uses, and the parts are the prefixes and suffixes it meets. Each lesson assumes the ones above it. Every cell is read from the lesson&rsquo;s own page, so this table cannot drift from the lessons.</p>
 <div class="lm-scroll" tabindex="0" role="region" aria-label="Scope and sequence, scrolls sideways"><table class="lm lm-ss">
-<thead><tr><th scope="col">Lesson</th><th scope="col">Taught on</th><th scope="col">Contrast</th><th scope="col">Marks</th><th scope="col">Parts</th><th scope="col">Check</th></tr></thead>
+<thead><tr><th scope="col">Lesson</th><th scope="col">Taught on</th><th scope="col">New spellings</th><th scope="col">Contrast</th><th scope="col">Marks</th><th scope="col">Parts</th><th scope="col">Check</th></tr></thead>
 <tbody>{"".join(ss)}</tbody></table></div>
 </div>
 <script>(function(){{

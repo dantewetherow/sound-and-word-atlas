@@ -84,6 +84,7 @@ Test every sentence a learner will read: would a grade 8 boy snicker. Dante, 18 
 
 ## Where things go
 
+- Legomorphics is its own method (1 January 2027: "I think it needs to be its own method"). The course can be taught alone, so its lessons teach everything a learner needs, the consonant sounds included. A crosswalk to another program is something we build beside it, "with the understanding that the program can be used as a standalone program, but it also allows somebody to have an existing program and to integrate legomorphics into their existing program if they choose". The UFLI crosswalk is the template for others, and the check against the Early Literacy Profile words is kept up.
 - A root family: `build/roots.py` (copy a recent one such as `WED` or `REP`), then its group in `BANDS` in `build/doors.py`.
 - A prefix or suffix "family": an entry in the Parts dictionary, `build/parts.py` (`MEANS`, `LESSONS`, `SUMS`), like `-ule` and `-ium`.
 - A new page: its own file in `build/`, registered in `build/doors.py` (`NAV_GROUPS`, `PAGES`, `MENU_TILES`, `JUMPS`, and the import near the other writers). Page styles go in the page's file and are appended to `build/site.css`.

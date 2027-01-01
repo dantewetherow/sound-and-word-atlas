@@ -176,10 +176,36 @@ Totals: {len(steps)} steps; {n_taught} taught words ({len(taught_words)} differe
     return "\n\n".join([head] + blocks + ["\n".join(tail)]) + "\n"
 
 
+SHORT = {"c": "", "q": "", "k": "unit", "g": "green", "x": "box", "s": "short", "l": "long", "b": "bare", "w": "two-sound", "t": "team",
+         "r": "with r", "le": "final", "e0": "silent", "e>": "vaulting", "z": "silent", "ap": "apostrophe"}
+DATA = HERE / "data" / "new_spellings.json"
+
+
+def by_step():
+    """For each step, the spellings in its taught words that no earlier step's taught words have: [name, letters, word].
+    The same rule as the report. build/path.py reads the saved file for the New spellings column of Scope and sequence
+    (1 January 2027, after Dante ruled that the course is its own method and can be taught alone)."""
+    codes, rule = page_codes()
+    LW.W.clear(); LW.W.update(codes)
+    seen, out = set(), {}
+    for s in lesson.steps():
+        row = []
+        for w in dict.fromkeys(lesson.record(s["n"])["words"]):
+            us = []
+            for u in units_of(w) or []:             # a group of consonants with a sound each (st, ld) counts letter by letter
+                us += [("c", x) for x in u[1]] if u[0] == "c" else [u]
+            for u in us:
+                if u not in seen:
+                    seen.add(u); row.append([SHORT.get(u[0], u[0]), u[1], w])
+        out[str(s["n"])] = row
+    return out
+
+
 if __name__ == "__main__":
     text = report()
     if "--write" in sys.argv[1:]:
         OUT.write_text(text, encoding="utf-8")
+        DATA.write_text(json.dumps(by_step(), ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
         print(f"written: {OUT.relative_to(HERE.parent)}")
     else:
         try:
