@@ -663,8 +663,11 @@
   var tools = [].slice.call(document.querySelectorAll('[data-lp-tool]'));
   var teach = document.querySelector('.lp-teach'), scripts = teach ? [].slice.call(teach.querySelectorAll('[data-for]')) : [], gtools = teach ? (teach.getAttribute('data-guide-tools') || '').split(' ') : [];
   var hasGuide = panels.length && panels[0].id === 'lp-guide';     // a family's path still has its guide as the first tab
-  if (teach && tools.length) { var last = tools[tools.length - 1]; last.parentNode.insertBefore(teach, last.nextSibling);      // the teacher's part goes under the tools,
+  var demos = teach ? [].slice.call(teach.querySelectorAll('[data-demo]')) : [], dtools = demos.map(function (d) { return d.getAttribute('data-demo'); });
+  var ltools = tools.filter(function (el) { return dtools.indexOf(el.getAttribute('data-lp-tool')) < 0; });      // the tools the learner's stones use
+  if (teach && ltools.length) { var last = ltools[ltools.length - 1]; last.parentNode.insertBefore(teach, last.nextSibling);      // the teacher's part goes under the tools,
     tools.forEach(function (el) { if (gtools.indexOf(el.getAttribute('data-lp-tool')) >= 0) teach.parentNode.insertBefore(el, teach.nextSibling); }); }   // and the teacher's map under that
+  demos.forEach(function (d) { tools.forEach(function (el) { if (el.getAttribute('data-lp-tool') === d.getAttribute('data-demo')) d.appendChild(el); }); });   // a demonstration's tool sits under its script, in the teacher's part
   var count = root.querySelector('.lp-count'), prev = root.querySelector('.lp-prev'), next = root.querySelector('.lp-next'), allb = root.querySelector('.lp-allbtn'), at = 0;
   root.classList.add('lp-js'); if (tools.length) document.documentElement.classList.add('lp-on');
   function open(on) { if (!whole) return; whole.hidden = !on; allb.setAttribute('aria-expanded', on ? 'true' : 'false'); allb.textContent = on ? 'Hide the whole family' : 'The whole family on one page'; }
@@ -677,7 +680,7 @@
     prev.disabled = at === 0; next.disabled = at === panels.length - 1;
     document.documentElement.setAttribute('data-lp-stone', panels[at].id.slice(3));
     if (tools.length) { var want = (panels[at].getAttribute('data-tools') || '').split(' ');
-      tools.forEach(function (el) { var n = el.getAttribute('data-lp-tool'); el.hidden = want.indexOf(n) < 0 && gtools.indexOf(n) < 0; });
+      tools.forEach(function (el) { var n = el.getAttribute('data-lp-tool'); el.hidden = want.indexOf(n) < 0 && gtools.indexOf(n) < 0 && dtools.indexOf(n) < 0; });
       window.dispatchEvent(new Event('resize')); }
     if (!quiet && history.replaceState) history.replaceState(null, '', '#' + panels[at].id);
     if (!quiet) root.scrollIntoView({block: 'start'});
@@ -697,7 +700,7 @@
     if (el && whole && whole.contains(el)) { open(true); el.scrollIntoView({block: 'start'}); }
     var tool = el && el.closest && el.closest('[data-lp-tool]');          // an address inside a tool opens the first stone that uses it
     if (tool && gtools.indexOf(tool.getAttribute('data-lp-tool')) >= 0) { show(0, true); el.scrollIntoView({block: 'start'}); return true; }
-    if (tool) { var name = tool.getAttribute('data-lp-tool'), j = panels.findIndex(function (p) { return (p.getAttribute('data-tools') || '').split(' ').indexOf(name) >= 0; });
+    if (tool) { var name = tool.getAttribute('data-lp-tool'), j = panels.findIndex(function (p) { return ((p.getAttribute('data-tools') || '') + ' ' + (p.getAttribute('data-demos') || '')).split(' ').indexOf(name) >= 0; });
       if (j >= 0) { show(j, true); return true; } }
     return false;
   }

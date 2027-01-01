@@ -114,13 +114,26 @@ def strip(guide, stones, label, guide_tools="", research=""):
     top of each stone to be student facing and everything below to be teacher facing ... and then we can have a research
     toggle below the guide"). So the tabs are the stones only. Under the tool, in Details and never in Board view, come
     the stone's script, then the guide, then the research behind the guide, closed until it is opened, then the page
-    section named by guide_tools (the teacher's map). The script on the page moves that block under the tools."""
+    section named by guide_tools (the teacher's map). The script on the page moves that block under the tools.
+
+    A stone may also carry demonstrations ("demos" in the lesson file: each a title, a Show, Together, On their own
+    script and the tool it uses). They were stones until 1 January 2027. Dante, 31 December 2026: Step 0 "goes at cross
+    purposes for teacher learning and student learning"; the three stones made from slides of the teacher presentation
+    (L, M, N, O, P; Open and closed; Sounds in a line) were the cause, and he agreed to take them off the learner path
+    ("That's good"). A demonstration shows under its stone's script, in Details only, and the script on the page moves
+    its tool there."""
     for k, tab, title, line, *_ in stones:
         assert len(re.sub(r"<[^>]+>", "", line).split()) <= 12, line
-    def panel(k, tab, title, line, show, together, alone, extra="", tools=""):
-        return f'<section class="lp-panel" id="lp-{k}" role="tabpanel" aria-label="{tab}" data-tools="{tools}"><h3>{title}</h3><p class="lp-sent">{line}</p>{extra}</section>'
-    def script(k, tab, title, line, show, together, alone, extra="", tools=""):
-        return f'<div class="lp-script lp-tblock" data-for="lp-{k}"><h4>Show</h4><p>{show}</p><h4>Together</h4><p>{together}</p><h4>On their own</h4><p>{alone}</p></div>'
+    def dem(demos):
+        return f' data-demos="{" ".join(d["tool"] for d in demos)}"' if demos else ""
+    def panel(k, tab, title, line, show, together, alone, extra="", tools="", demos=""):
+        return f'<section class="lp-panel" id="lp-{k}" role="tabpanel" aria-label="{tab}" data-tools="{tools}"{dem(demos)}><h3>{title}</h3><p class="lp-sent">{line}</p>{extra}</section>'
+    def script(k, tab, title, line, show, together, alone, extra="", tools="", demos=""):
+        own = f'<div class="lp-script lp-tblock" data-for="lp-{k}"><h4>Show</h4><p>{show}</p><h4>Together</h4><p>{together}</p><h4>On their own</h4><p>{alone}</p></div>'
+        return own + "".join(
+            f'<div class="lp-demo lp-tblock" data-for="lp-{k}" data-demo="{d["tool"]}"><p class="lp-for">A demonstration to go with this stone: {d["title"]}</p>'
+            f'<div class="lp-script"><h4>Show</h4><p>{d["show"]}</p><h4>Together</h4><p>{d["together"]}</p><h4>On their own</h4><p>{d["alone"]}</p></div></div>'
+            for d in demos or [])
     tabs = "".join(f'<button type="button" role="tab" aria-controls="lp-{st[0]}" aria-selected="{"true" if i == 0 else "false"}">{st[1]}</button>' for i, st in enumerate(stones))
     more = f'<details class="lp-research"><summary>Research and reasons</summary><div class="lp-guide">{research}</div></details>' if research else ""
     teach = (f'<section class="about lp-teach t-only" id="lp-guide" data-guide-tools="{guide_tools}" aria-label="For the teacher"><div class="wrap">'
@@ -138,8 +151,11 @@ JS = """<script>(function(){
   var tools = [].slice.call(document.querySelectorAll('[data-lp-tool]'));
   var teach = document.querySelector('.lp-teach'), scripts = teach ? [].slice.call(teach.querySelectorAll('[data-for]')) : [], gtools = teach ? (teach.getAttribute('data-guide-tools') || '').split(' ') : [];
   var hasGuide = panels.length && panels[0].id === 'lp-guide';     // a family's path still has its guide as the first tab
-  if (teach && tools.length) { var last = tools[tools.length - 1]; last.parentNode.insertBefore(teach, last.nextSibling);      // the teacher's part goes under the tools,
+  var demos = teach ? [].slice.call(teach.querySelectorAll('[data-demo]')) : [], dtools = demos.map(function (d) { return d.getAttribute('data-demo'); });
+  var ltools = tools.filter(function (el) { return dtools.indexOf(el.getAttribute('data-lp-tool')) < 0; });      // the tools the learner's stones use
+  if (teach && ltools.length) { var last = ltools[ltools.length - 1]; last.parentNode.insertBefore(teach, last.nextSibling);      // the teacher's part goes under the tools,
     tools.forEach(function (el) { if (gtools.indexOf(el.getAttribute('data-lp-tool')) >= 0) teach.parentNode.insertBefore(el, teach.nextSibling); }); }   // and the teacher's map under that
+  demos.forEach(function (d) { tools.forEach(function (el) { if (el.getAttribute('data-lp-tool') === d.getAttribute('data-demo')) d.appendChild(el); }); });   // a demonstration's tool sits under its script, in the teacher's part
   var count = root.querySelector('.lp-count'), prev = root.querySelector('.lp-prev'), next = root.querySelector('.lp-next'), allb = root.querySelector('.lp-allbtn'), at = 0;
   root.classList.add('lp-js'); if (tools.length) document.documentElement.classList.add('lp-on');
   function open(on) { if (!whole) return; whole.hidden = !on; allb.setAttribute('aria-expanded', on ? 'true' : 'false'); allb.textContent = on ? 'Hide the whole family' : 'The whole family on one page'; }
@@ -152,7 +168,7 @@ JS = """<script>(function(){
     prev.disabled = at === 0; next.disabled = at === panels.length - 1;
     document.documentElement.setAttribute('data-lp-stone', panels[at].id.slice(3));
     if (tools.length) { var want = (panels[at].getAttribute('data-tools') || '').split(' ');
-      tools.forEach(function (el) { var n = el.getAttribute('data-lp-tool'); el.hidden = want.indexOf(n) < 0 && gtools.indexOf(n) < 0; });
+      tools.forEach(function (el) { var n = el.getAttribute('data-lp-tool'); el.hidden = want.indexOf(n) < 0 && gtools.indexOf(n) < 0 && dtools.indexOf(n) < 0; });
       window.dispatchEvent(new Event('resize')); }
     if (!quiet && history.replaceState) history.replaceState(null, '', '#' + panels[at].id);
     if (!quiet) root.scrollIntoView({block: 'start'});
@@ -172,7 +188,7 @@ JS = """<script>(function(){
     if (el && whole && whole.contains(el)) { open(true); el.scrollIntoView({block: 'start'}); }
     var tool = el && el.closest && el.closest('[data-lp-tool]');          // an address inside a tool opens the first stone that uses it
     if (tool && gtools.indexOf(tool.getAttribute('data-lp-tool')) >= 0) { show(0, true); el.scrollIntoView({block: 'start'}); return true; }
-    if (tool) { var name = tool.getAttribute('data-lp-tool'), j = panels.findIndex(function (p) { return (p.getAttribute('data-tools') || '').split(' ').indexOf(name) >= 0; });
+    if (tool) { var name = tool.getAttribute('data-lp-tool'), j = panels.findIndex(function (p) { return ((p.getAttribute('data-tools') || '') + ' ' + (p.getAttribute('data-demos') || '')).split(' ').indexOf(name) >= 0; });
       if (j >= 0) { show(j, true); return true; } }
     return false;
   }
@@ -247,6 +263,9 @@ html[data-view="student"].lp-on [data-lp-tool] > .wrap > .lead.t-only { display:
 .lp-teach [data-for][hidden] { display: none; }
 .lp-teach .lp-tblock { margin: 0 0 18px; }
 .lp-teach .lp-tblock > .lp-script { margin: 0 0 10px; }
+.lp-teach .lp-demo { padding-top: 14px; border-top: 1px solid var(--line); }
+.lp-teach .lp-demo > [data-lp-tool] { padding: 0; }
+.lp-teach .lp-demo > [data-lp-tool] > .wrap { padding-inline: 0; max-width: none; }
 .lp-teach .lp-guide h3 { margin: 0 0 8px; font-size: 1.15rem; }
 .lp-research { margin: 6px 0 0; max-width: 72ch; }
 .lp-research summary { cursor: pointer; padding: 8px 0; min-height: 40px; color: var(--ink); font-weight: 500; }

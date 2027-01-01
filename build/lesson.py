@@ -77,7 +77,7 @@ def ufli_map():
     return _by_step("ufli")
 
 
-STONE_KEYS = ("key", "tab", "title", "line", "show", "together", "alone", "extra", "tools")
+STONE_KEYS = ("key", "tab", "title", "line", "show", "together", "alone", "extra", "tools", "demos")
 
 
 def path_args(key):
