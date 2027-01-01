@@ -76,6 +76,8 @@ Dante rules by tap on four things: which setting the course is tried in first; w
 
 Done when the rulings are in `CLAUDE.md` and on the to-do list, and Step 0 is marked read.
 
+Sorted on 1 January 2027, at Dante's word, so the redesign waits on as little as possible. The to-do list had 49 open calls. Two stay as calls: whether the course is a companion to a school's phonics program or a program by itself (that one ruling also settles where the consonant sounds are taught, whether j and qu need taught words, and whether Step 0 sits in front of Step 1 or beside the early steps), and his read of Step 0. For the others a default was taken and written on the item, for him to overturn. The defaults that bear on this plan: the course is tried first in his own small groups; the names lesson, stone, check, word flow and lesson matrix stay; after a check a learner at the bar goes on, a learner under it gets the same row again in a small group, and a learner under it twice goes back to the row where the missed pattern was taught; a lesson names what it teaches that is not a spelling; the banned-word list applies in full to every new learner sentence; and no more slides of the first presentation become stones. These are defaults and not his rulings, so none of them is in `CLAUDE.md`.
+
 ### Phase 1. One record for each lesson
 
 A lesson's data sat in eight places: `build/data/route.json` (words, marks, contrast, parts), `build/data/more_words.json`, `build/path.py` (studies, families, tools, notes), `build/step_lists.py` and `build/lists.py` (the spelling lists), `build/checks.py` (their checks), `build/doors.py` (chapters and jumps) and `build/data/ufli_crosswalk.json`.

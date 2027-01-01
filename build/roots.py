@@ -4371,13 +4371,9 @@ def clusters_html(R):
     data = {"parts": {k: {"m": meaning(k), "s": part_src(k, R), "w": v} for k, v in carriers.items()},
             "ids": {w: doors.word_id(w) for c, w, *_ in words}}
     script_data = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    return f"""<section class="about t-only" aria-labelledby="rd-h"><div class="wrap">
-<h2 id="rd-h">Where the words come from</h2>
-<p class="sub">{("The words came into English by " + doors.NUMBER[len(R["roads"])].lower() + " routes, and each route gave its own spellings.") if len(R["roads"]) > 1 else "The words came into English by one route, with one spelling."} This is the <a href="../definitions.html#def-diachronic">diachronic</a> view: how the words came to be.{" Choose a spelling to see its words." if len(R["clusters"]) > 1 else ""}</p>
-<div class="roads-wrap"><table class="roads"><thead><tr><th>From</th><th>Meaning</th><th>Spellings in English</th></tr></thead><tbody>{roads}</tbody></table></div>
-<p class="srcnote">{R.get("cite") or old_note(R)}</p>
-</div></section>
-<section class="about cx" aria-labelledby="fam-h"><div class="wrap">
+    # The words come first and where they come from comes after them (1 January 2027: the learner's part of a page is on top
+    # and the teacher's under it; 19 December 2026: "flows come first and what is said about them comes after").
+    return f"""<section class="about cx" aria-labelledby="fam-h"><div class="wrap">
 <h2 id="fam-h">The words, by spelling of the root</h2>
 <p class="sub t-only">Each word is shown as a <a href="../definitions.html#def-word-sum">word sum</a>. The root&rsquo;s spelling is in red. Tap a part to see its meaning and the other words that have it. Each word links to its entry in Etymonline, the source for its history.</p>
 {f'<p class="srcnote t-only">{R["cite"]}</p>' if R.get("cite") else ""}
@@ -4388,7 +4384,13 @@ def clusters_html(R):
 <div class="pcard" hidden aria-live="polite"></div>
 <script type="application/json" id="cx-data">{script_data}</script>
 </div></section>
-{debated}<section class="about t-only" aria-labelledby="pt-h"><div class="wrap">
+{debated}<section class="about t-only" aria-labelledby="rd-h"><div class="wrap">
+<h2 id="rd-h">Where the words come from</h2>
+<p class="sub">{("The words came into English by " + doors.NUMBER[len(R["roads"])].lower() + " routes, and each route gave its own spellings.") if len(R["roads"]) > 1 else "The words came into English by one route, with one spelling."} This is the <a href="../definitions.html#def-diachronic">diachronic</a> view: how the words came to be.{" Choose a spelling to see its words." if len(R["clusters"]) > 1 else ""}</p>
+<div class="roads-wrap"><table class="roads"><thead><tr><th>From</th><th>Meaning</th><th>Spellings in English</th></tr></thead><tbody>{roads}</tbody></table></div>
+<p class="srcnote">{R.get("cite") or old_note(R)}</p>
+</div></section>
+<section class="about t-only" aria-labelledby="pt-h"><div class="wrap">
 <h2 id="pt-h">The parts and their meanings</h2>
 <p class="sub">Each part in the word sums above, with the words that have it.</p>
 <div class="pgcols">{gloss(roots, "The root&rsquo;s spellings")}{gloss(pre, "Before the root")}{gloss(suf, "After the root")}{gloss(base, "Other roots") if base else ""}</div>
