@@ -71,6 +71,7 @@ Test every sentence a learner will read: would a grade 8 boy snicker. Dante, 18 
 
 - A thing a person has, gets or holds is *a* or *the* and one noun, with no describing word. Describing words go on the doer only.
 - Nothing in or on a person or an animal. People come only after "by" or "with".
+- The banned words are a guard for sentences only. A word list may hold any of them (1 January 2027: "We don't need to ban any words in lists, only when we're constructing sentences to avoid uncomfortable constructions"). What is judged in a sentence is how it is built.
 - The banned words are in `BANNED` in `build/seed_dog_man.py` (about 65: bun, mop, clam, bag, box, nut, wet, hot, tan, damp, plum, bed, log, yam, fig, pole, stick and others). The build stops on them in the dog-and-man passes. The list does not catch everything: "Mom has a wet mop" passed a word check. Read each sentence.
 - Do not generate learner sentences in bulk. 1,080 generated sentences were taken off the site on 19 December for this reason. Sentences are written by hand.
 - Words for strong drink are left off pages learners read.

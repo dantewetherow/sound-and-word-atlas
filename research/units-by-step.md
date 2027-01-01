@@ -12,7 +12,7 @@ What it cannot see:
 - Words named only in a step's contrast line are not read, unless they are also among the taught or extra words.
 - "(by rule)" after a word means its code was made by rule and has not been checked by hand.
 
-Totals: 47 steps; 505 taught words (487 different); 1135 extra words (997 different); 148 different units in taught words; 24 more that appear only in extra words; 0 words with no code.
+Totals: 47 steps; 513 taught words (495 different); 1133 extra words (995 different); 150 different units in taught words; 22 more that appear only in extra words; 0 words with no code.
 
 ## Step 1: Open or closed
 
@@ -57,48 +57,45 @@ Taught words (9): he, me, we, be, my, by, so, no, go
 
 ## Step 4: One consonant closes it
 
-Taught words (14): be, bed, me, met, we, wet, go, got, no, not, hi, him, hit, yes
+Taught words (17): be, bed, me, met, we, wet, go, got, no, not, hi, him, hit, yes, run, lid, jam
 
 | New in the taught words | In extra words only, not yet in a taught word |
 |---|---|
-| short vowel `e`: bed | consonant `r`: red (by rule) |
-| consonant `d`: bed | consonant `l`: led (by rule) |
-| consonant `y`: yes (by rule) | consonant `c`: cat |
-|  | consonant `v`: vat (by rule) |
-|  | consonant `j`: jog (by rule) |
-|  | consonant `k`: kid |
-|  | consonant `x`: box |
-|  | consonant `z`: zip (by rule) |
-|  | qu pair `qu`: quit (by rule) |
+| short vowel `e`: bed | consonant `c`: cat |
+| consonant `d`: bed | consonant `v`: vat (by rule) |
+| consonant `y`: yes (by rule) | consonant `k`: kid |
+| consonant `r`: run | consonant `x`: box |
+| consonant `l`: lid (by rule) | consonant `z`: zip (by rule) |
+| consonant `j`: jam | qu pair `qu`: quit (by rule) |
 
 ## Step 5: Two letters, one sound
 
-Taught words (8): the, she, this, that, with, much, such, which
+Taught words (10): the, she, this, that, with, much, such, which, quit, fox
 
 | New in the taught words | In extra words only, not yet in a taught word |
 |---|---|
 | green unit `th`: the | consonant `c`: cop (by rule) (also listed at step 4) |
-| bare vowel `e`: the | consonant `r`: rich (also listed at step 4) |
-| green unit `sh`: she | consonant `l`: lunch (also listed at step 4) |
+| bare vowel `e`: the |  |
+| green unit `sh`: she |  |
 | green unit `ch`: much |  |
 | consonant unit `wh`: which |  |
+| qu pair `qu`: quit (by rule) |  |
+| consonant `x`: fox |  |
 
 ## Step 6: Closed words in the kernel
 
-Taught words (10): has, had, did, can, will, shall, must, get, went, spell
+Taught words (13): has, had, did, can, will, shall, must, get, went, spell, kid, van, zip
 
 | New in the taught words | In extra words only, not yet in a taught word |
 |---|---|
 | consonant `c`: can | consonant `sl`: slip (by rule) (also listed at step 3) |
-| consonant unit `ll`: will | consonant `l`: lip (by rule) (also listed at step 4) |
-| consonant `st`: must | consonant `fl`: flip (by rule) (also listed at step 3) |
-| consonant `nt`: went | consonant `tr`: trap (by rule) (also listed at step 3) |
-| consonant `sp`: spell | consonant `r`: rag (also listed at step 4) |
-|  | consonant `dr`: drag (by rule) (also listed at step 3) |
-|  | consonant unit `ck`: lack |
-|  | consonant `bl`: black (by rule) |
-|  | consonant unit `ss`: miss |
-|  | consonant `sm`: smell |
+| consonant unit `ll`: will | consonant `fl`: flip (by rule) (also listed at step 3) |
+| consonant `st`: must | consonant `tr`: trap (by rule) (also listed at step 3) |
+| consonant `nt`: went | consonant `dr`: drag (by rule) (also listed at step 3) |
+| consonant `sp`: spell | consonant unit `ck`: lack |
+| consonant `k`: kid | consonant `bl`: black (by rule) |
+| consonant `v`: van (by rule) | consonant unit `ss`: miss |
+| consonant `z`: zip (by rule) | consonant `sm`: smell |
 |  | consonant `scr`: script |
 |  | consonant `pt`: script |
 |  | consonant `pl`: plan |
@@ -109,7 +106,6 @@ Taught words (10): has, had, did, can, will, shall, must, get, went, spell
 |  | consonant `sw`: swim |
 |  | consonant `cr`: crab (by rule) (also listed at step 3) |
 |  | consonant `sk`: skip (by rule) (also listed at step 3) |
-|  | consonant `k`: kick (by rule) (also listed at step 4) |
 
 ## Step 7: One analog, three words
 
@@ -125,10 +121,8 @@ Taught words (5): have, has, had, give, live
 
 | New in the taught words | In extra words only, not yet in a taught word |
 |---|---|
-| consonant `v`: have | consonant `lv`: solve (by rule) |
-| silent e `e`: have | consonant `tw`: twelve |
-| consonant `l`: live |  |
-| silent e with vault `e`: live |  |
+| silent e `e`: have | consonant `lv`: solve (by rule) |
+| silent e with vault `e`: live | consonant `tw`: twelve |
 
 ## Step 9: The vault
 
@@ -136,15 +130,12 @@ Taught words (8): name, these, time, home, cube, type, gave, five
 
 | New in the taught words | In extra words only, not yet in a taught word |
 |---|---|
-| long vowel `a`: name | consonant `k`: kit (also listed at step 4) |
-| long vowel `u`: cube | consonant `r`: rod (also listed at step 4) |
-|  | consonant `sl`: slid (also listed at step 3) |
-|  | consonant `pl`: plan (also listed at step 6) |
+| long vowel `a`: name | consonant `sl`: slid (also listed at step 3) |
+| long vowel `u`: cube | consonant `pl`: plan (also listed at step 6) |
 |  | consonant `scr`: describe (also listed at step 6) |
 |  | bare vowel `u`: subscribe |
 |  | consonant `pr`: prescribe (also listed at step 3) |
 |  | consonant `cl`: close (also listed at step 6) |
-|  | consonant `z`: size (by rule) (also listed at step 4) |
 |  | consonant `dr`: drive (also listed at step 3) |
 
 ## Step 10: The nice-nudge
@@ -156,7 +147,6 @@ Taught words (10): nice, face, place, age, page, huge, cent, cell, gem, gym
 | consonant `pl`: place | consonant unit `ck`: lack (also listed at step 6) |
 | short vowel `y`: gym | consonant `sl`: slick (also listed at step 3) |
 |  | consonant `tr`: track (also listed at step 3) |
-|  | consonant `r`: rice (also listed at step 4) |
 |  | consonant `tw`: twice (also listed at step 8) |
 |  | consonant `pr`: price (also listed at step 3) |
 |  | consonant `nc`: fence |
@@ -167,12 +157,10 @@ Taught words (6): may, day, see, been, might, night
 
 | New in the taught words | In extra words only, not yet in a taught word |
 |---|---|
-| vowel team `ay`: may | consonant `r`: red (by rule) (also listed at step 4) |
-| vowel team `ee`: see | consonant `tr`: tray (also listed at step 3) |
-| vowel team `igh`: might | consonant `cl`: clay (also listed at step 6) |
-|  | consonant `fr`: free (also listed at step 3) |
+| vowel team `ay`: may | consonant `tr`: tray (also listed at step 3) |
+| vowel team `ee`: see | consonant `cl`: clay (also listed at step 6) |
+| vowel team `igh`: might | consonant `fr`: free (also listed at step 3) |
 |  | consonant `gr`: green (also listed at step 6) |
-|  | consonant `k`: keep (also listed at step 4) |
 |  | consonant `sl`: sleep (by rule) (also listed at step 3) |
 |  | consonant `sw`: sweet (also listed at step 6) |
 |  | consonant `br`: bright (by rule) |
@@ -183,8 +171,8 @@ Taught words (8): or, for, her, are, were, car, bird, turn
 
 | New in the taught words | In extra words only, not yet in a taught word |
 |---|---|
-| r-controlled `or`: or | consonant `j`: jar (also listed at step 4) |
-| r-controlled `er`: her | consonant `k`: park (also listed at step 4) |
+| r-controlled `or`: or | none |
+| r-controlled `er`: her |  |
 | r-controlled `ar`: are |  |
 | r-controlled `ir`: bird |  |
 | r-controlled `ur`: turn |  |
@@ -195,19 +183,15 @@ Taught words (6): gets, sees, going, doing, being, played
 
 | New in the taught words | In extra words only, not yet in a taught word |
 |---|---|
-| consonant unit `ng`: going | consonant `j`: jump (by rule) (also listed at step 4) |
-| bare vowel `o`: doing | consonant `mp`: jump (by rule) |
-|  | consonant `lp`: help |
+| consonant unit `ng`: going | consonant `mp`: jump (by rule) |
+| bare vowel `o`: doing | consonant `lp`: help |
 |  | consonant `fl`: fly (also listed at step 3) |
-|  | consonant `x`: box (also listed at step 4) |
 |  | consonant `scr`: script (also listed at step 6) |
 |  | consonant `pt`: script (also listed at step 6) |
 |  | consonant `tr`: trees (also listed at step 3) |
-|  | consonant `k`: kicks (also listed at step 4) |
 |  | consonant unit `ck`: kicks (also listed at step 6) |
 |  | consonant `cr`: crying (also listed at step 3) |
 |  | consonant `fr`: frying (also listed at step 3) |
-|  | consonant `r`: rings (by rule) (also listed at step 4) |
 |  | consonant `br`: brings (by rule) (also listed at step 11) |
 
 ## Step 14: The box blocks the vault
@@ -216,13 +200,12 @@ Taught words (9): spell, spelling, get, getting, help, helped, sun, sunny, happy
 
 | New in the taught words | In extra words only, not yet in a taught word |
 |---|---|
-| block box `ll`: spelling | consonant `r`: run (also listed at step 4) |
-| block box `tt`: getting | block box `gg`: bigger |
-| consonant `lp`: help | block box `dd`: muddy |
-| block box `nn`: sunny | consonant `sw`: swim (also listed at step 6) |
-| bare vowel `y`: sunny | block box `mm`: swimming |
-| block box `pp`: happy | consonant `cl`: clapping (also listed at step 6) |
-|  | consonant `dr`: dropped (also listed at step 3) |
+| block box `ll`: spelling | block box `gg`: bigger |
+| block box `tt`: getting | block box `dd`: muddy |
+| consonant `lp`: help | consonant `sw`: swim (also listed at step 6) |
+| block box `nn`: sunny | block box `mm`: swimming |
+| bare vowel `y`: sunny | consonant `cl`: clapping (also listed at step 6) |
+| block box `pp`: happy | consonant `dr`: dropped (also listed at step 3) |
 
 ## Step 15: The e drops, its jobs move
 
@@ -230,13 +213,12 @@ Taught words (8): make, making, have, having, race, racing, ice, icy
 
 | New in the taught words | In extra words only, not yet in a taught word |
 |---|---|
-| consonant `k`: make | block box `dd`: ridding (also listed at step 14) |
-| consonant `r`: race | consonant `scr`: scraped (by rule) (also listed at step 6) |
+| none | block box `dd`: ridding (also listed at step 14) |
+|  | consonant `scr`: scraped (by rule) (also listed at step 6) |
 |  | bare vowel `u`: subscribe (also listed at step 9) |
 |  | consonant `sm`: smiling (also listed at step 6) |
 |  | consonant `sk`: skating (also listed at step 3) |
 |  | consonant `sl`: sliding (also listed at step 3) |
-|  | consonant `j`: joking (also listed at step 4) |
 
 ## Step 16: Long before two consonants
 
@@ -281,12 +263,11 @@ Taught words (9): too, moon, food, new, grew, blue, true, you, soup
 | New in the taught words | In extra words only, not yet in a taught word |
 |---|---|
 | vowel team `oo`: too | consonant `fl`: flew (also listed at step 3) |
-| vowel team `ew`: new | consonant `z`: zoo (also listed at step 4) |
-| consonant `bl`: blue | consonant `br`: broom (also listed at step 11) |
-| vowel team `ue`: blue | consonant `dr`: drew (also listed at step 3) |
-| consonant `tr`: true | consonant `gl`: glue (also listed at step 17) |
-| vowel team `ou`: you | consonant `cl`: clue (also listed at step 6) |
-|  | vowel team `ui`: fruit (by rule) |
+| vowel team `ew`: new | consonant `br`: broom (also listed at step 11) |
+| consonant `bl`: blue | consonant `dr`: drew (also listed at step 3) |
+| vowel team `ue`: blue | consonant `gl`: glue (also listed at step 17) |
+| consonant `tr`: true | consonant `cl`: clue (also listed at step 6) |
+| vowel team `ou`: you | vowel team `ui`: fruit (by rule) |
 
 ## Step 20: A team's second sound
 
@@ -305,11 +286,11 @@ Taught words (10): saw, draw, law, because, want, wash, water, all, small, walk
 
 | New in the taught words | In extra words only, not yet in a taught word |
 |---|---|
-| vowel team `aw`: saw | consonant `j`: jaw (also listed at step 4) |
-| consonant `dr`: draw | consonant `cl`: claw (also listed at step 6) |
-| vowel team `au`: because | consonant `str`: straw |
-| consonant `sm`: small | consonant unit `ck`: tack (also listed at step 6) |
-| vowel team `al`: walk | consonant `cr`: crawl (also listed at step 3) |
+| vowel team `aw`: saw | consonant `cl`: claw (also listed at step 6) |
+| consonant `dr`: draw | consonant `str`: straw |
+| vowel team `au`: because | consonant unit `ck`: tack (also listed at step 6) |
+| consonant `sm`: small | consonant `cr`: crawl (also listed at step 3) |
+| vowel team `al`: walk |  |
 
 ## Step 22: The ouch and oil sounds
 
@@ -321,7 +302,6 @@ Taught words (10): out, round, found, how, now, down, coin, point, boy, toy
 | vowel team `oy`: boy | vowel team `oe`: toe (by rule) |
 |  | consonant `cl`: cloud (also listed at step 6) |
 |  | consonant `fl`: flower (also listed at step 3) |
-|  | consonant `j`: joy (by rule) (also listed at step 4) |
 
 ## Step 23: More teams with a second sound
 
@@ -351,7 +331,7 @@ Taught words (27): guess, guest, guide, guy, guard, build, built, buy, ghost, gn
 
 | New in the taught words | In extra words only, not yet in a taught word |
 |---|---|
-| consonant unit `gu`: guess | qu pair `qu`: quest (by rule) (also listed at step 4) |
+| consonant unit `gu`: guess | none |
 | consonant unit `ss`: guess |  |
 | consonant unit `bu`: build |  |
 | consonant `lt`: built |  |
@@ -373,7 +353,7 @@ Taught words (10): hair, hear, our, your, their, more, before, care, there, wher
 |---|---|
 | r-controlled `air`: hair | consonant `fl`: flour (also listed at step 3) |
 | r-controlled `ear`: hear | consonant `sc`: score (also listed at step 16) |
-| r-controlled `our`: your | qu pair `qu`: square (by rule) (also listed at step 4) |
+| r-controlled `our`: your |  |
 | r-controlled `eir`: their |  |
 
 ## Step 27: or and ar after w, and eer and oar
@@ -391,8 +371,7 @@ Taught words (11): tiger, paper, robot, super, later, robin, visit, habit, cabin
 
 | New in the taught words | In extra words only, not yet in a taught word |
 |---|---|
-| none | consonant `z`: zero (also listed at step 4) |
-|  | consonant `x`: exit (also listed at step 4) |
+| none | none |
 
 ## Step 29: A weak vowel in a two-syllable word
 
@@ -400,9 +379,7 @@ Taught words (17): open, seven, lemon, human, bacon, moment, model, planet, tick
 
 | New in the taught words | In extra words only, not yet in a taught word |
 |---|---|
-| block box `ss`: lesson | consonant `j`: jacket (by rule) (also listed at step 4) |
-|  | block box `dd`: hidden (also listed at step 14) |
-|  | consonant `z`: frozen (also listed at step 4) |
+| block box `ss`: lesson | block box `dd`: hidden (also listed at step 14) |
 |  | block box `tch`: kitchen |
 |  | r-controlled `re`: centre |
 
@@ -432,7 +409,6 @@ Taught words (6): table, bugle, title, little, apple, middle
 | final le `le`: table | consonant `scr`: scribe (also listed at step 6) |
 | block box `dd`: middle | consonant `cr`: cradle (also listed at step 3) |
 |  | block box `zz`: puzzle |
-|  | consonant `j`: jungle (by rule) (also listed at step 4) |
 
 ## Step 33: Two words join
 
@@ -469,7 +445,6 @@ Taught words (6): sadly, slowly, happily, happier, tried, carries
 |---|---|
 | consonant `sl`: slowly | consonant `cr`: cry (also listed at step 3) |
 | block box `rr`: carries | consonant `ft`: softly |
-|  | qu pair `qu`: quickly (also listed at step 4) |
 |  | consonant `gl`: gladly (also listed at step 17) |
 |  | consonant `sw`: sweetly (also listed at step 6) |
 
@@ -479,8 +454,7 @@ Taught words (8): undo, untie, unhappy, unlock, redo, replay, refill, reread
 
 | New in the taught words | In extra words only, not yet in a taught word |
 |---|---|
-| consonant unit `ck`: unlock | consonant `z`: unzip (also listed at step 4) |
-|  | consonant `scr`: unscripted (also listed at step 6) |
+| consonant unit `ck`: unlock | consonant `scr`: unscripted (also listed at step 6) |
 |  | consonant `pt`: unscripted (also listed at step 6) |
 
 ## Step 38: A suffix that starts with a consonant
@@ -501,7 +475,6 @@ Taught words (12): protect, produce, describe, design, inform, inspect, conduct,
 | consonant `ct`: protect |  |
 | consonant `scr`: describe |  |
 | silent consonant `g`: design |  |
-| consonant `x`: extend |  |
 | consonant `ns`: transform |  |
 
 ## Step 40: Latin prefixes that change or lose a letter
@@ -510,7 +483,7 @@ Taught words (11): collect, connect, command, assign, attend, arrive, approve, a
 
 | New in the taught words | In extra words only, not yet in a taught word |
 |---|---|
-| consonant `nc`: announce | qu pair `qu`: acquaint (also listed at step 4) |
+| consonant `nc`: announce | none |
 
 ## Step 41: -ate, -or and -ive
 
@@ -559,7 +532,6 @@ Taught words (20): readable, washable, fixable, teachable, comfortable, possible
 |---|---|
 | consonant `fl`: flexible | none |
 | green unit `sci`: conscious |  |
-| consonant `z`: recognize |  |
 
 ## Step 46: Greek parts: ph, ch for /k/, ps and y
 
@@ -588,12 +560,12 @@ Counts are for the taught words. "Uses" counts each unit each time a step's word
 
 | Code | Kind | Uses | Different spellings | What it means |
 |---|---|---|---|---|
-| `c` | consonant | 1006 | 45 | consonant letters, one sound each, with a black circle each; a unit may hold more than one, as in st |
-| `q` | qu pair | 0 | 0 | qu, the two letters that come together: one bar, and a circle under each letter |
+| `c` | consonant | 1021 | 46 | consonant letters, one sound each, with a black circle each; a unit may hold more than one, as in st |
+| `q` | qu pair | 1 | 1 | qu, the two letters that come together: one bar, and a circle under each letter |
 | `k` | consonant unit | 86 | 23 | letters that work as one consonant unit: two letters for one sound, or a doubled spelling |
 | `g` | green unit | 69 | 9 | sh, th, ch and the other spellings drawn green, such as tch and ti, for one sound |
 | `x` | block box | 27 | 10 | a pair in a block box, which stops a vowel after it from reaching back |
-| `s` | short vowel | 253 | 6 | a vowel that keeps its short sound |
+| `s` | short vowel | 261 | 6 | a vowel that keeps its short sound |
 | `l` | long vowel | 148 | 6 | a vowel that spells its name |
 | `b` | bare vowel | 229 | 6 | a vowel with no cup and no bar: it borrows another vowel's sound, or is unstressed |
 | `w` | two-sound vowel | 0 | 0 | a vowel letter that spells a consonant sound and then a vowel sound, as the o of one |
