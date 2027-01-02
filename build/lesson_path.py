@@ -264,6 +264,12 @@ html[data-view="student"].lp-on [data-lp-tool] > .wrap > .lead.t-only { display:
 .lp-teach .lp-tblock { margin: 0 0 18px; }
 .lp-teach .lp-tblock > .lp-script { margin: 0 0 10px; }
 .lp-teach .lp-demo { padding-top: 14px; border-top: 1px solid var(--line); }
+/* a step page drawn as a lesson (from Step 1, 1 January 2027): its sections sit inside the page's one column */
+main.step-lp .wrap { padding-inline: 0; max-width: none; }
+main.step-lp .step-head { padding-block: 14px 0; gap: 4px; }
+main.step-lp .lp-tool > .wrap { padding-block: 0 18px; }
+main.step-lp .lp-tool .words { justify-content: center; }
+main.step-lp .lp-teach, main.step-lp .lp-sec { padding-inline: 0; }
 .lp-teach .lp-demo > [data-lp-tool] { padding: 0; }
 .lp-teach .lp-demo > [data-lp-tool] > .wrap { padding-inline: 0; max-width: none; }
 .lp-teach .lp-guide h3 { margin: 0 0 8px; font-size: 1.15rem; }

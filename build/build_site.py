@@ -326,12 +326,14 @@ for i, s in enumerate(STEPS):
         for g in groups:
             inner = word_cells(g, 58, seen)
             cells.append(f'<div class="group{" pair" if len(inner) > 1 else ""}">' + "".join(inner) + "</div>")
+    cut = [len(cells)]                       # where the step's own words end, then its contrasts, then its more words
     # The contrasts, drawn: each pair side by side, so the one difference shows (since 10 November 2026).
     cons = contrasts_of(s)
     if cons:
         cells.append('<p class="set-label">Contrast</p>')
         for g in cons:
             cells.append('<div class="group pair">' + "".join(word_cells(g, 58)) + "</div>")
+    cut.append(len(cells))
     # More words: the step's pattern in more words, contrasts first, side by side; then singles (since 19 November 2026).
     more = MORE.get(str(n))
     if more:
@@ -343,6 +345,7 @@ for i, s in enumerate(STEPS):
         singles = [w for w in more["words"] if w not in own]
         for cl in clusters(singles):         # clustered by a shared ending or beginning (28 November 2026), not left loose
             cells.append('<div class="group more">' + "".join(word_cells(cl, 58, seen)) + "</div>")
+    cut.append(len(cells))
     # The affixes and roots placed at this step (the manual's "Parts on the steps"): each marked as the step's words are,
     # with its meaning, and a link to every word that has it.
     if s.get("parts"):
@@ -408,8 +411,32 @@ for i, s in enumerate(STEPS):
     pn += (f'<a class="prev" href="{fname(prev_s["n"])}"><span>Step {prev_s["n"]}</span><b class="t-only">{md(prev_s["title"])}</b></a>' if prev_s else '<span></span>')
     pn += (f'<a class="next" href="{fname(next_s["n"])}"><span>Step {next_s["n"]}</span><b class="t-only">{md(next_s["title"])}</b></a>' if next_s else '<span></span>')
     pn += "</nav>"
+    # A step whose lesson file has a path (from Step 1, 1 January 2027) is drawn as a lesson: the stones on top, and the
+    # step's words cut into the tools the stones show (its contrast pairs, its own words, its more words). The parts and
+    # the notes are the teacher's map under the guide. Without a path the page is as it was.
+    has_path = bool(lesson._file(n).get("path"))
+    if has_path:
+        import lesson_path
+        def tool(name, part, label):
+            inner = "".join(x for x in part if 'class="set-label"' not in x)
+            return f'<section class="lp-tool" data-lp-tool="{name}" aria-label="{label}"><div class="wrap"><div class="words">{inner}</div></div></section>' if inner else ""
+        plate = (lesson_path.strip(*lesson.path_args(n)) + tool("pair", cells[cut[0]:cut[1]], "The contrast pairs, marked") +
+                 tool("words", cells[:cut[0]], "The step's words, marked") + tool("more", cells[cut[1]:cut[2]], "More words, marked") +
+                 f'<section class="lp-tool t-only" data-lp-tool="notes" aria-label="Notes for the teacher"><div class="wrap"><div class="plate">'
+                 f'<section class="words" aria-label="Affixes and roots at this step">{"".join(cells[cut[2]:])}{um}</section>'
+                 f'<aside class="notes">{"".join(notes)}</aside></div></div></section>')
+    else:
+        plate = f"""<div class="plate">
+<section class="words" aria-label="The step's words, marked">
+{''.join(cells)}
+{um}
+</section>
+<aside class="notes t-only">
+{''.join(notes)}
+</aside>
+</div>"""
     body = f"""{header(1)}
-<main class="wrap">
+<main class="wrap{' step-lp' if has_path else ''}">
 <div class="step-head">
 <p class="eyebrow t-only"><a href="../progressions.html#band-{re.sub(r'[^a-z]+', '-', band.lower()).strip('-')}">{html.escape(band)}</a> · Step {n} of {N}</p>
 <h1 class="t-only">{md(s['title'])}</h1>
@@ -419,21 +446,13 @@ for i, s in enumerate(STEPS):
 <p class="step-drill"><a href="../word-drill.html#step-{n}">Drill this step</a> <span class="t-only">its words and contrasts, one at a time</span>{(' &middot; <a href="../spelling-drill.html#step-' + str(n) + '">Spell this step</a> <span class="t-only">hear each word, then spell it</span>') if n in SPELL_STEPS() else ""}</p>
 {path.step_row(n)}
 </div>
-<div class="plate">
-<section class="words" aria-label="The step's words, marked">
-{''.join(cells)}
-{um}
-</section>
-<aside class="notes t-only">
-{''.join(notes)}
-</aside>
-</div>
+{plate}
 {deck_slide.for_step(n)}
 {pn}
 </main>
 {popwalk.DIALOG}
 {footer(1)}
-{popwalk.SCRIPT}"""
+{popwalk.SCRIPT}{lesson_path.JS if has_path else ''}"""
     t = f"Step {n}: {plain(s['title'])}"
     (OUT / "steps" / fname(n)).write_text(page(t, body, 1, f"{t}: a step on the path, a lesson in reading and spelling."), encoding="utf-8")
 
